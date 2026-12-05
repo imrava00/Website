@@ -7,7 +7,7 @@ interface NavbarProps {
 
 const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: 'about', label: 'About' },
-  { id: 'competitions', label: 'Competitions' },
+  { id: 'competitions', label: 'Mentorship' },
   { id: 'chemistry-tools', label: 'Chemistry Tools' },
 ];
 

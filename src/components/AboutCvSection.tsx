@@ -192,7 +192,7 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                   }}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 whitespace-nowrap shrink-0"
                 >
-                  Competitions Spotlight
+                  Mentorship
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
