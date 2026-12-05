@@ -1,0 +1,6 @@
+{
+  "name": "Imanuel Rava — Chemistry, Interactive Periodic Table & Research CV",
+  "description": "Personal chemistry website of Imanuel Rava (Ph.D. in Chemistry, HKUST) featuring an interactive 118-element periodic table with Bohr shell models, research publications, and teaching curriculum vitae.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
