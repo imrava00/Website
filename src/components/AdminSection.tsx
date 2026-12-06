@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   BookOpen,
+  CalendarDays,
   CheckCircle2,
   Columns2,
   Copy,
@@ -22,6 +23,7 @@ import type {
   ProblemSetPayload,
   ProblemSetStatus,
 } from '../types/problemSets';
+import { ConsultationScheduleSection } from './ConsultationScheduleSection';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 
 interface AdminSectionProps {
@@ -137,6 +139,7 @@ export function AdminSection({
   const [statusFilter, setStatusFilter] = useState<'all' | ProblemSetStatus>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const [adminTab, setAdminTab] = useState<'problem-sets' | 'schedule'>('problem-sets');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<ProblemSetPayload>(() => createBlankDraft(0));
   const [tagsText, setTagsText] = useState('');
@@ -590,24 +593,55 @@ export function AdminSection({
             Admin Studio · {publishedCount} Published · {draftCount} Drafts
           </p>
           <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            Daily Writing &amp; LaTeX Problem Set Manager
+            {adminTab === 'problem-sets'
+              ? 'Daily Writing & LaTeX Problem Set Manager'
+              : 'Consultation & Busy Schedule Calendar'}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleNewEntry}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            New Problem Set
-          </button>
+          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+            <button
+              type="button"
+              onClick={() => setAdminTab('problem-sets')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                adminTab === 'problem-sets'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              Problem Sets
+            </button>
+            <button
+              type="button"
+              onClick={() => setAdminTab('schedule')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                adminTab === 'schedule'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              Schedule Calendar
+            </button>
+          </div>
+
+          {adminTab === 'problem-sets' && (
+            <button
+              type="button"
+              onClick={handleNewEntry}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              New Problem Set
+            </button>
+          )}
           <a
-            href="#problem-sets"
+            href={adminTab === 'problem-sets' ? '#problem-sets' : '#competitions'}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('problem-sets');
+              onNavigate(adminTab === 'problem-sets' ? 'problem-sets' : 'competitions');
             }}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
           >
@@ -625,7 +659,15 @@ export function AdminSection({
         </div>
       </div>
 
-      {/* Main Studio Split */}
+      {adminTab === 'schedule' ? (
+        <div className="mt-6">
+          <ConsultationScheduleSection
+            adminToken={adminToken}
+            onAdminTokenChange={onAdminTokenChange}
+            embeddedInAdmin={true}
+          />
+        </div>
+      ) : (
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Entry Manager */}
         <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-4">
@@ -1027,6 +1069,7 @@ export function AdminSection({
           </div>
         </div>
       </div>
+      )}
     </section>
   );
 }

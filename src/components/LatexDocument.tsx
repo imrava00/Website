@@ -30,10 +30,10 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div className="my-3.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/70 px-3 py-2.5">
+    <div className="my-2.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/80 px-3 py-2">
       <div ref={ref} className="min-w-0 flex-1 overflow-x-auto text-center text-slate-900" />
       {equationNumber !== undefined && (
-        <span className="shrink-0 font-latex text-sm text-slate-500 tabular-nums">
+        <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums">
           ({equationNumber})
         </span>
       )}
@@ -794,6 +794,130 @@ interface EnvBlockViewProps {
   defaultRevealSolutions: boolean;
 }
 
+function ProblemClusterView({
+  problem,
+  attachments,
+  defaultRevealSolutions,
+}: {
+  problem: Extract<BlockNode, { type: 'env' }>;
+  attachments: Array<Extract<BlockNode, { type: 'env' }>>;
+  defaultRevealSolutions: boolean;
+}) {
+  const [openIndices, setOpenIndices] = useState<Record<number, boolean>>(() => {
+    const init: Record<number, boolean> = {};
+    attachments.forEach((att, idx) => {
+      if (att.kind === 'solution' && defaultRevealSolutions) {
+        init[idx] = true;
+      }
+    });
+    return init;
+  });
+
+  useEffect(() => {
+    setOpenIndices((prev) => {
+      const next = { ...prev };
+      attachments.forEach((att, idx) => {
+        if (att.kind === 'solution') {
+          next[idx] = defaultRevealSolutions;
+        }
+      });
+      return next;
+    });
+  }, [defaultRevealSolutions, attachments]);
+
+  const toggleIndex = (idx: number) => {
+    setOpenIndices((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  return (
+    <div className="my-3.5 overflow-hidden rounded-lg border border-slate-200 bg-white first:mt-0">
+      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2">
+        <span className="text-xs font-semibold text-blue-700">
+          Problem {problem.number ?? ''}
+        </span>
+        {problem.title && (
+          <span className="font-serif text-sm font-semibold text-slate-900">
+            {renderInlineRichText(problem.title)}
+          </span>
+        )}
+      </div>
+
+      <div className="px-4 py-3 text-sm leading-relaxed text-slate-700">
+        <BlockList nodes={problem.children} defaultRevealSolutions={defaultRevealSolutions} />
+      </div>
+
+      {attachments.length > 0 && (
+        <div className="border-t border-slate-100 bg-slate-50/40">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2">
+            {attachments.map((att, idx) => {
+              const isHint = att.kind === 'hint';
+              const isOpen = !!openIndices[idx];
+              const label = isHint ? 'Hint' : 'Solution';
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => toggleIndex(idx)}
+                  aria-expanded={isOpen}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    isOpen
+                      ? isHint
+                        ? 'border-amber-300 bg-amber-50 text-amber-900'
+                        : 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {isHint ? (
+                    <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2
+                      className="h-3.5 w-3.5 shrink-0 text-emerald-700"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>
+                    {isOpen ? `Hide ${label}` : `Show ${label}`}
+                    {att.title ? ` — ${att.title}` : ''}
+                  </span>
+                  {isOpen ? (
+                    <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {attachments.map((att, idx) => {
+            if (!openIndices[idx]) return null;
+            const isHint = att.kind === 'hint';
+            return (
+              <div
+                key={`body-${idx}`}
+                className={`border-t px-4 py-3 text-sm leading-relaxed text-slate-700 ${
+                  isHint
+                    ? 'border-amber-200/70 bg-amber-50/30'
+                    : 'border-emerald-200/70 bg-emerald-50/25'
+                }`}
+              >
+                <p
+                  className={`mb-1.5 text-[11px] font-semibold uppercase tracking-wide ${
+                    isHint ? 'text-amber-700' : 'text-emerald-700'
+                  }`}
+                >
+                  {isHint ? 'Hint' : 'Solution'}
+                </p>
+                <BlockList nodes={att.children} defaultRevealSolutions={defaultRevealSolutions} />
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
   const isCollapsible = node.kind === 'solution' || node.kind === 'hint';
   const [open, setOpen] = useState(
@@ -827,7 +951,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
     const isHint = node.kind === 'hint';
     return (
       <div
-        className={`my-4 rounded-xl border ${
+        className={`my-3 rounded-lg border ${
           isHint
             ? 'border-amber-200 bg-amber-50/40'
             : 'border-emerald-200 bg-emerald-50/30'
@@ -837,13 +961,13 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between px-4 py-3 text-left text-xs sm:text-sm font-semibold text-slate-900 cursor-pointer"
+          className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-semibold text-slate-900 cursor-pointer"
         >
           <span className="inline-flex flex-wrap items-center gap-2">
             {isHint ? (
-              <Lightbulb className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
             )}
             <span>
               {open ? `Hide ${baseLabel}` : `Show ${baseLabel}`}
@@ -856,14 +980,14 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
             </span>
           </span>
           {open ? (
-            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
           ) : (
-            <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
           )}
         </button>
 
         {open && (
-          <div className="border-t border-slate-200/70 px-4 py-3.5 text-sm leading-relaxed text-slate-700">
+          <div className="border-t border-slate-200/70 px-3.5 py-3 text-sm leading-relaxed text-slate-700">
             <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
           </div>
         )}
@@ -871,37 +995,28 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
     );
   }
 
-  const isProblem = node.kind === 'problem';
   const isProof = node.kind === 'proof';
 
   return (
     <div
-      className={`my-5 rounded-xl border px-5 py-4 ${
-        isProblem
-          ? 'border-slate-200 bg-white'
-          : isProof
+      className={`my-3.5 rounded-lg border px-4 py-3 ${
+        isProof
           ? 'border-slate-200/80 bg-slate-50/50'
-          : 'border-blue-200/80 bg-blue-50/30'
+          : 'border-blue-200/80 bg-blue-50/25'
       }`}
     >
-      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-2">
-        <span
-          className={`text-xs font-semibold tracking-wide ${
-            isProblem ? 'text-blue-700' : 'text-slate-900'
-          }`}
-        >
-          {baseLabel}
-        </span>
+      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-1.5">
+        <span className="text-xs font-semibold text-slate-900">{baseLabel}</span>
         {node.title && (
-          <span className="font-serif text-base font-semibold text-slate-900">
+          <span className="font-serif text-sm font-semibold text-slate-900">
             {renderInlineRichText(node.title)}
           </span>
         )}
       </div>
-      <div className="mt-3 text-[15px] leading-relaxed text-slate-700">
+      <div className="mt-2 text-sm leading-relaxed text-slate-700">
         <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
         {isProof && (
-          <div className="mt-2 flex justify-end text-slate-500">
+          <div className="mt-1.5 flex justify-end text-slate-500">
             <KatexInline tex="\square" />
           </div>
         )}
@@ -910,25 +1025,77 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
   );
 }
 
+type RenderEntry =
+  | { kind: 'block'; node: BlockNode }
+  | {
+      kind: 'cluster';
+      problem: Extract<BlockNode, { type: 'env' }>;
+      attachments: Array<Extract<BlockNode, { type: 'env' }>>;
+    };
+
+function groupRenderEntries(nodes: BlockNode[]): RenderEntry[] {
+  const entries: RenderEntry[] = [];
+  for (let i = 0; i < nodes.length; i += 1) {
+    const cur = nodes[i];
+    if (cur.type === 'env' && cur.kind === 'problem') {
+      const attachments: Array<Extract<BlockNode, { type: 'env' }>> = [];
+      while (i + 1 < nodes.length) {
+        const next = nodes[i + 1];
+        if (next.type === 'env' && (next.kind === 'hint' || next.kind === 'solution')) {
+          attachments.push(next);
+          i += 1;
+        } else {
+          break;
+        }
+      }
+      entries.push({ kind: 'cluster', problem: cur, attachments });
+    } else {
+      entries.push({ kind: 'block', node: cur });
+    }
+  }
+  return entries;
+}
+
 function BlockList({
   nodes,
   defaultRevealSolutions,
+  activeProblemNumber = null,
 }: {
   nodes: BlockNode[];
   defaultRevealSolutions: boolean;
+  activeProblemNumber?: number | null;
 }) {
+  const entries = useMemo(() => {
+    const grouped = groupRenderEntries(nodes);
+    if (activeProblemNumber == null) return grouped;
+    return grouped.filter(
+      (entry) => entry.kind === 'cluster' && entry.problem.number === activeProblemNumber
+    );
+  }, [nodes, activeProblemNumber]);
+
   return (
     <>
-      {nodes.map((node, idx) => {
+      {entries.map((entry, idx) => {
+        if (entry.kind === 'cluster') {
+          return (
+            <ProblemClusterView
+              key={`cluster-${entry.problem.number ?? idx}`}
+              problem={entry.problem}
+              attachments={entry.attachments}
+              defaultRevealSolutions={defaultRevealSolutions}
+            />
+          );
+        }
+        const node = entry.node;
         if (node.type === 'hr') {
-          return <hr key={idx} className="my-6 border-slate-200" />;
+          return <hr key={idx} className="my-4 border-slate-200" />;
         }
         if (node.type === 'heading') {
           if (node.level === 1) {
             return (
               <h2
                 key={idx}
-                className="mt-6 mb-3 font-serif text-xl font-semibold tracking-tight text-slate-900 first:mt-0"
+                className="mt-4 mb-2 font-serif text-base font-semibold tracking-tight text-slate-900 first:mt-0"
               >
                 {renderInlineRichText(node.text)}
               </h2>
@@ -938,14 +1105,14 @@ function BlockList({
             return (
               <h3
                 key={idx}
-                className="mt-5 mb-2.5 font-serif text-lg font-semibold text-slate-900 first:mt-0"
+                className="mt-3.5 mb-1.5 font-serif text-sm font-semibold text-slate-900 first:mt-0"
               >
                 {renderInlineRichText(node.text)}
               </h3>
             );
           }
           return (
-            <h4 key={idx} className="mt-4 mb-2 text-sm font-semibold text-slate-900 first:mt-0">
+            <h4 key={idx} className="mt-3 mb-1.5 text-xs font-semibold text-slate-900 first:mt-0">
               {renderInlineRichText(node.text)}
             </h4>
           );
@@ -964,7 +1131,7 @@ function BlockList({
           return (
             <Tag
               key={idx}
-              className={`my-3 space-y-2 pl-5 text-[15px] leading-relaxed text-slate-700 ${
+              className={`my-2 space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 ${
                 node.ordered ? 'list-decimal' : 'list-disc'
               }`}
             >
@@ -1008,7 +1175,7 @@ function BlockList({
           );
         }
         return (
-          <p key={idx} className="my-3 text-[15px] leading-[1.7] text-slate-700 first:mt-0 last:mb-0">
+          <p key={idx} className="my-2 text-sm leading-relaxed text-slate-700 first:mt-0 last:mb-0">
             {renderInlineRichText(node.text)}
           </p>
         );
@@ -1020,20 +1187,33 @@ function BlockList({
 interface LatexDocumentProps {
   source: string;
   defaultRevealSolutions?: boolean;
+  activeProblemNumber?: number | null;
+  onProblemCountChange?: (count: number) => void;
 }
 
 export const LatexDocument = memo(function LatexDocument({
   source,
   defaultRevealSolutions = false,
+  activeProblemNumber = null,
+  onProblemCountChange,
 }: LatexDocumentProps) {
-  const blocks = useMemo(() => {
+  const { blocks, problemCount } = useMemo(() => {
     const state: ParseState = { eqCounter: 0, problemCounter: 0, theoremCounter: 0 };
-    return parseBlocks(source, state);
+    const parsed = parseBlocks(source, state);
+    return { blocks: parsed, problemCount: state.problemCounter };
   }, [source]);
+
+  useEffect(() => {
+    onProblemCountChange?.(problemCount);
+  }, [problemCount, onProblemCountChange]);
 
   return (
     <div className="max-w-none">
-      <BlockList nodes={blocks} defaultRevealSolutions={defaultRevealSolutions} />
+      <BlockList
+        nodes={blocks}
+        defaultRevealSolutions={defaultRevealSolutions}
+        activeProblemNumber={activeProblemNumber}
+      />
     </div>
   );
 });

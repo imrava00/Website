@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, FlaskConical } from 'lucide-react';
+import { FlaskConical } from 'lucide-react';
 import type { PageId } from '../App';
 
 interface HeroSectionProps {
@@ -22,27 +22,36 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               conceptual DFT, and elementary pathways in organometallic catalysis.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#competitions"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('competitions');
+                }}
+                className="inline-flex min-h-10 items-center rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              >
+                Mentorship
+              </a>
+              <a
+                href="#problem-sets"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('problem-sets');
+                }}
+                className="inline-flex min-h-10 items-center rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+              >
+                Problem Sets
+              </a>
               <a
                 href="#chemistry-tools"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('chemistry-tools');
                 }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                className="inline-flex min-h-10 items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
                 Chemistry Tools
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#periodic-table"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('periodic-table');
-                }}
-                className="inline-flex min-h-11 items-center px-2 py-2 text-sm font-semibold text-slate-700 hover:text-blue-700 hover:underline hover:underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-              >
-                Periodic Table
               </a>
             </div>
           </div>

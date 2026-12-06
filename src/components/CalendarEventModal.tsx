@@ -1,0 +1,512 @@
+import { useState, type FormEvent } from 'react';
+import { Lock, ShieldCheck, Trash2, X } from 'lucide-react';
+import { DAY_NAMES_FULL } from '../data/consultationSchedule';
+import type {
+  CalendarBlockType,
+  CalendarEvent,
+  CalendarEventPayload,
+  CalendarRecurrence,
+} from '../types/schedule';
+
+interface CalendarEventModalProps {
+  initialEvent: CalendarEvent | null;
+  prefillDate: string;
+  prefillDayOfWeek: number;
+  prefillStartTime: string;
+  prefillEndTime: string;
+  adminToken: string;
+  onClose: () => void;
+  onSaved: (event: CalendarEvent, isNew: boolean) => void;
+  onDeleted: (id: string) => void;
+  onAuthExpired: () => void;
+}
+
+export function CalendarEventModal({
+  initialEvent,
+  prefillDate,
+  prefillDayOfWeek,
+  prefillStartTime,
+  prefillEndTime,
+  adminToken,
+  onClose,
+  onSaved,
+  onDeleted,
+  onAuthExpired,
+}: CalendarEventModalProps) {
+  const isEditing = initialEvent !== null;
+  const [type, setType] = useState<CalendarBlockType>(initialEvent?.type ?? 'available');
+  const [title, setTitle] = useState(
+    initialEvent?.title ?? (type === 'available' ? 'Consultation & Tutoring' : 'Busy')
+  );
+  const [recurrence, setRecurrence] = useState<CalendarRecurrence>(
+    initialEvent?.recurrence ?? 'once'
+  );
+  const [dayOfWeek, setDayOfWeek] = useState<number>(
+    initialEvent?.dayOfWeek ?? prefillDayOfWeek
+  );
+  const [date, setDate] = useState(initialEvent?.date ?? prefillDate);
+  const [startTime, setStartTime] = useState(initialEvent?.startTime ?? prefillStartTime);
+  const [endTime, setEndTime] = useState(initialEvent?.endTime ?? prefillEndTime);
+  const [format, setFormat] = useState(
+    initialEvent?.format ?? (type === 'available' ? 'Online' : '')
+  );
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleTypeChange = (nextType: CalendarBlockType) => {
+    setType(nextType);
+    if (!isEditing) {
+      if (nextType === 'busy' && title === 'Consultation & Tutoring') {
+        setTitle('Busy');
+        if (format === 'Online') setFormat('');
+      } else if (nextType === 'available' && title === 'Busy') {
+        setTitle('Consultation & Tutoring');
+        if (!format) setFormat('Online');
+      }
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (!title.trim()) {
+      setError('Enter a title for this calendar block.');
+      return;
+    }
+    if (endTime <= startTime) {
+      setError('End time must be later than start time.');
+      return;
+    }
+
+    const payload: CalendarEventPayload = {
+      type,
+      title: title.trim(),
+      recurrence,
+      dayOfWeek: recurrence === 'weekly' ? dayOfWeek : undefined,
+      date: recurrence === 'once' ? date : undefined,
+      startTime,
+      endTime,
+      format: format.trim(),
+      note: initialEvent?.note ?? '',
+    };
+
+    setSaving(true);
+    try {
+      const url = isEditing
+        ? `/api/admin/schedule/${encodeURIComponent(initialEvent.id)}`
+        : '/api/admin/schedule';
+      const res = await fetch(url, {
+        method: isEditing ? 'PUT' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      if (res.status === 401) {
+        onAuthExpired();
+        onClose();
+        return;
+      }
+      const data = (await res.json()) as { event?: CalendarEvent; error?: string };
+      if (!res.ok || !data.event) {
+        setError(data.error ?? 'Failed to save calendar event.');
+        return;
+      }
+      onSaved(data.event, !isEditing);
+      onClose();
+    } catch {
+      setError('Network error while saving calendar event.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!initialEvent) return;
+    setDeleting(true);
+    setError(null);
+    try {
+      const res = await fetch(
+        `/api/admin/schedule/${encodeURIComponent(initialEvent.id)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${adminToken}` },
+        }
+      );
+      if (res.status === 401) {
+        onAuthExpired();
+        onClose();
+        return;
+      }
+      if (!res.ok) {
+        setError('Failed to delete calendar event.');
+        return;
+      }
+      onDeleted(initialEvent.id);
+      onClose();
+    } catch {
+      setError('Network error while deleting calendar event.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cal-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+    >
+      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <h3 id="cal-modal-title" className="font-serif text-base font-semibold text-slate-900">
+            {isEditing ? 'Edit Calendar Block' : 'Add Calendar Block'}
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-5">
+          {/* Type Switcher */}
+          <div>
+            <span className="block text-xs font-medium text-slate-700">Block Type</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1">
+              <button
+                type="button"
+                onClick={() => handleTypeChange('available')}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  type === 'available'
+                    ? 'bg-emerald-700 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Available
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTypeChange('busy')}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  type === 'busy'
+                    ? 'bg-rose-700 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Busy / Unavailable
+              </button>
+            </div>
+          </div>
+
+          {/* Title */}
+          <div>
+            <label htmlFor="cal-ev-title" className="block text-xs font-medium text-slate-700">
+              Title
+            </label>
+            <input
+              id="cal-ev-title"
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={
+                type === 'available' ? 'e.g., Consultation & Tutoring' : 'e.g., Star Generation Class'
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+
+          {/* Recurrence & Day/Date */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="cal-ev-recurrence" className="block text-xs font-medium text-slate-700">
+                Schedule
+              </label>
+              <select
+                id="cal-ev-recurrence"
+                value={recurrence}
+                onChange={(e) => setRecurrence(e.target.value as CalendarRecurrence)}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+              >
+                <option value="once">Specific Date</option>
+                <option value="weekly">Every Week</option>
+              </select>
+            </div>
+
+            {recurrence === 'weekly' ? (
+              <div>
+                <label htmlFor="cal-ev-dow" className="block text-xs font-medium text-slate-700">
+                  Day of Week (WIB)
+                </label>
+                <select
+                  id="cal-ev-dow"
+                  value={dayOfWeek}
+                  onChange={(e) => setDayOfWeek(Number(e.target.value))}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                >
+                  {DAY_NAMES_FULL.map((name, idx) => (
+                    <option key={name} value={idx}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <div>
+                <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
+                  Date (WIB)
+                </label>
+                <input
+                  id="cal-ev-date"
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Start & End Time (WIB) */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="cal-ev-start" className="block text-xs font-medium text-slate-700">
+                Start (WIB · UTC+7)
+              </label>
+              <input
+                id="cal-ev-start"
+                type="time"
+                required
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="cal-ev-end" className="block text-xs font-medium text-slate-700">
+                End (WIB · UTC+7)
+              </label>
+              <input
+                id="cal-ev-end"
+                type="time"
+                required
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Format / Location */}
+          <div>
+            <label htmlFor="cal-ev-format" className="block text-xs font-medium text-slate-700">
+              Location / Label (optional)
+            </label>
+            <input
+              id="cal-ev-format"
+              type="text"
+              value={format}
+              onChange={(e) => setFormat(e.target.value)}
+              placeholder={type === 'available' ? 'Online / Jakarta' : 'Optional note'}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+
+          {error && (
+            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+              {error}
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+            {isEditing ? (
+              confirmDelete ? (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={() => void handleDelete()}
+                    className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50 cursor-pointer"
+                  >
+                    {deleting ? 'Deleting...' : 'Confirm Delete'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDelete(false)}
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Delete
+                </button>
+              )
+            ) : (
+              <span />
+            )}
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+              >
+                {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Add to Calendar'}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+interface AdminUnlockModalProps {
+  onClose: () => void;
+  onAuthenticated: (token: string) => void;
+}
+
+export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalProps) {
+  const [passcode, setPasscode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notConfigured, setNotConfigured] = useState(false);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setNotConfigured(false);
+    if (!passcode) {
+      setError('Enter your admin passcode.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: passcode }),
+      });
+      const data = (await res.json()) as { token?: string; error?: string };
+      if (res.status === 403) {
+        setNotConfigured(true);
+        setError(data.error ?? 'ADMIN_PASSCODE is not configured on this server.');
+        return;
+      }
+      if (!res.ok || !data.token) {
+        setError(data.error ?? 'Invalid admin passcode.');
+        return;
+      }
+      onAuthenticated(data.token);
+      onClose();
+    } catch {
+      setError('Unable to reach server authentication endpoint.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cal-unlock-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+    >
+      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Owner Calendar Access</span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-5">
+          <div>
+            <h3 id="cal-unlock-title" className="font-serif text-lg font-semibold text-slate-900">
+              Sign in to Edit Calendar
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Enter your admin passcode to add, edit, or remove availability and busy schedule blocks.
+            </p>
+          </div>
+
+          <div>
+            <label htmlFor="cal-admin-pass" className="block text-xs font-medium text-slate-700">
+              Admin Passcode
+            </label>
+            <input
+              id="cal-admin-pass"
+              type="password"
+              autoComplete="current-password"
+              value={passcode}
+              onChange={(e) => setPasscode(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+
+          {error && (
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+              <p className="font-medium">{error}</p>
+              {notConfigured && (
+                <p className="mt-1 text-[11px] text-rose-700">
+                  Set <code className="font-mono">ADMIN_PASSCODE</code> in AI Studio Secrets or your
+                  environment variables to enable calendar editing.
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              {busy ? 'Signing in...' : 'Unlock'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

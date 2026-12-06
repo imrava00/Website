@@ -162,7 +162,10 @@ export default function App() {
           ) : (
             <Suspense fallback={<SectionFallback />}>
               {activePage === 'competitions' ? (
-                <CompetitionsSection onNavigate={handleNavigate} />
+                <CompetitionsSection
+                  adminToken={adminToken}
+                  onAdminTokenChange={setAdminToken}
+                />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
               ) : activePage === 'admin' ? (
@@ -177,7 +180,7 @@ export default function App() {
             </Suspense>
           )}
         </main>
-        <Footer onNavigate={handleNavigate} />
+        <Footer />
       </div>
     </ErrorBoundary>
   );

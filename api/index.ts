@@ -3,7 +3,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
+import { SEED_CALENDAR_EVENTS } from '../src/data/consultationSchedule.js';
 import { SEED_PROBLEM_SETS } from '../src/data/seedProblemSets.js';
+import type { CalendarBlockType, CalendarEvent, CalendarEventPayload, CalendarRecurrence } from '../src/types/schedule.js';
 
 type ProblemSetDiscipline =
   | 'Chemistry Olympiad'
@@ -51,11 +53,14 @@ const VALID_DIFFICULTIES = new Set<ProblemSetDifficulty>([
 ]);
 
 const VALID_STATUSES = new Set<ProblemSetStatus>(['draft', 'published']);
+const VALID_CAL_TYPES = new Set<CalendarBlockType>(['available', 'busy']);
+const VALID_RECURRENCES = new Set<CalendarRecurrence>(['weekly', 'once']);
 
 const DATA_DIR = process.env.VERCEL
   ? path.join('/tmp', 'imanuel-website-data')
   : path.resolve(process.cwd(), 'data');
 const PROBLEM_SETS_FILE = resolveDataPath('problem-sets.json');
+const SCHEDULE_FILE = resolveDataPath('schedule-events.json');
 const ADMIN_AUTH_FILE = resolveDataPath('admin-auth.json');
 
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
@@ -112,6 +117,94 @@ function loadProblemSets(): ProblemSetRecord[] {
   } catch {
     return [...SEED_PROBLEM_SETS];
   }
+}
+
+function loadScheduleEvents(): CalendarEvent[] {
+  try {
+    ensureDataDir();
+    if (!fs.existsSync(SCHEDULE_FILE)) {
+      atomicWriteJson(SCHEDULE_FILE, SEED_CALENDAR_EVENTS);
+      return [...SEED_CALENDAR_EVENTS];
+    }
+    const raw = fs.readFileSync(SCHEDULE_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as CalendarEvent[]) : [...SEED_CALENDAR_EVENTS];
+  } catch {
+    return [...SEED_CALENDAR_EVENTS];
+  }
+}
+
+function isValidTimeHHMM(val: string): boolean {
+  return /^([01]\d|2[0-3]):([0-5]\d)$/.test(val);
+}
+
+function validateSchedulePayload(
+  body: unknown
+): { ok: true; data: CalendarEventPayload } | { ok: false; error: string } {
+  if (!body || typeof body !== 'object') {
+    return { ok: false, error: 'Request body must be a JSON object.' };
+  }
+  const b = body as Record<string, unknown>;
+  const type = typeof b.type === 'string' ? (b.type as CalendarBlockType) : null;
+  const title = typeof b.title === 'string' ? b.title.trim() : '';
+  const recurrence = typeof b.recurrence === 'string' ? (b.recurrence as CalendarRecurrence) : null;
+  const startTime = typeof b.startTime === 'string' ? b.startTime.trim() : '';
+  const endTime = typeof b.endTime === 'string' ? b.endTime.trim() : '';
+  const format = typeof b.format === 'string' ? b.format.trim() : '';
+  const note = typeof b.note === 'string' ? b.note.trim() : '';
+
+  if (!type || !VALID_CAL_TYPES.has(type)) {
+    return { ok: false, error: 'Event type must be "available" or "busy".' };
+  }
+  if (title.length < 1 || title.length > 80) {
+    return { ok: false, error: 'Title must be between 1 and 80 characters.' };
+  }
+  if (!recurrence || !VALID_RECURRENCES.has(recurrence)) {
+    return { ok: false, error: 'Recurrence must be "weekly" or "once".' };
+  }
+  if (!isValidTimeHHMM(startTime) || !isValidTimeHHMM(endTime)) {
+    return { ok: false, error: 'Times must use 24-hour HH:MM format.' };
+  }
+  if (endTime <= startTime) {
+    return { ok: false, error: 'End time must be after start time.' };
+  }
+  if (format.length > 48) {
+    return { ok: false, error: 'Format must be 48 characters or fewer.' };
+  }
+  if (note.length > 240) {
+    return { ok: false, error: 'Note must be 240 characters or fewer.' };
+  }
+
+  let dayOfWeek: number | undefined;
+  let date: string | undefined;
+
+  if (recurrence === 'weekly') {
+    if (typeof b.dayOfWeek !== 'number' || !Number.isInteger(b.dayOfWeek) || b.dayOfWeek < 0 || b.dayOfWeek > 6) {
+      return { ok: false, error: 'Weekly events require a valid dayOfWeek (0–6).' };
+    }
+    dayOfWeek = b.dayOfWeek;
+  } else {
+    const rawDate = typeof b.date === 'string' ? b.date.trim() : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      return { ok: false, error: 'Single-date events require a YYYY-MM-DD date.' };
+    }
+    date = rawDate;
+  }
+
+  return {
+    ok: true,
+    data: {
+      type,
+      title,
+      recurrence,
+      dayOfWeek,
+      date,
+      startTime,
+      endTime,
+      format,
+      note,
+    },
+  };
 }
 
 function loadAdminCredential(): StoredAdminCredential | null {
@@ -311,14 +404,21 @@ export function createApiApp() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
-  // Ensure initial seed file exists on boot
+  // Ensure initial seed files exist on boot
   loadProblemSets();
+  loadScheduleEvents();
 
   // Public read route: published problem sets only
   app.get('/api/problem-sets', (_req: Request, res: Response) => {
     const all = loadProblemSets();
     const published = sortProblemSets(all.filter((p) => p.status === 'published'));
     res.json({ problemSets: published });
+  });
+
+  // Public read route: consultation & busy schedule calendar events
+  app.get('/api/schedule', (_req: Request, res: Response) => {
+    const events = loadScheduleEvents();
+    res.json({ events });
   });
 
   const loginFailures = new Map<string, { count: number; resetAt: number }>();
@@ -471,6 +571,76 @@ export function createApiApp() {
       return;
     }
     atomicWriteJson(PROBLEM_SETS_FILE, next);
+    res.json({ ok: true });
+  });
+
+  // Protected admin schedule CRUD routes
+  app.get('/api/admin/schedule', requireAdmin, (_req: Request, res: Response) => {
+    const events = loadScheduleEvents();
+    res.json({ events });
+  });
+
+  app.post('/api/admin/schedule', requireAdmin, (req: Request, res: Response) => {
+    const check = validateSchedulePayload(req.body);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+    const all = loadScheduleEvents();
+    const baseSlug = sanitizeId(`${check.data.type}-${check.data.title}`) || 'cal-event';
+    const uniqueId = `${baseSlug}-${crypto.randomBytes(3).toString('hex')}`;
+    const now = new Date().toISOString();
+    const record: CalendarEvent = {
+      id: uniqueId,
+      ...check.data,
+      createdAt: now,
+      updatedAt: now,
+    };
+    atomicWriteJson(SCHEDULE_FILE, [...all, record]);
+    res.status(201).json({ event: record });
+  });
+
+  app.put('/api/admin/schedule/:id', requireAdmin, (req: Request, res: Response) => {
+    const rawId = typeof req.params.id === 'string' ? req.params.id : '';
+    if (!/^[a-zA-Z0-9_-]{1,96}$/.test(rawId)) {
+      res.status(400).json({ error: 'Invalid calendar event ID.' });
+      return;
+    }
+    const check = validateSchedulePayload(req.body);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+    const all = loadScheduleEvents();
+    const idx = all.findIndex((item) => item.id === rawId);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Calendar event not found.' });
+      return;
+    }
+    const updated: CalendarEvent = {
+      ...all[idx],
+      ...check.data,
+      updatedAt: new Date().toISOString(),
+    };
+    const next = [...all];
+    next[idx] = updated;
+    atomicWriteJson(SCHEDULE_FILE, next);
+    res.json({ event: updated });
+  });
+
+  app.delete('/api/admin/schedule/:id', requireAdmin, (req: Request, res: Response) => {
+    const rawId = typeof req.params.id === 'string' ? req.params.id : '';
+    if (!/^[a-zA-Z0-9_-]{1,96}$/.test(rawId)) {
+      res.status(400).json({ error: 'Invalid calendar event ID.' });
+      return;
+    }
+    const all = loadScheduleEvents();
+    const next = all.filter((item) => item.id !== rawId);
+    if (next.length === all.length) {
+      res.status(404).json({ error: 'Calendar event not found.' });
+      return;
+    }
+    atomicWriteJson(SCHEDULE_FILE, next);
     res.json({ ok: true });
   });
 

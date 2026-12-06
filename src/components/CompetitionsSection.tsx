@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import type { PageId } from '../App';
+import { ConsultationScheduleSection } from './ConsultationScheduleSection';
 import { KatexProse } from './KatexInline';
 
 interface CompetitionsSectionProps {
-  onNavigate: (page: PageId) => void;
+  adminToken?: string | null;
+  onAdminTokenChange?: (token: string | null) => void;
 }
 
 type TrackFilterId = 'all' | 'math-olympiad' | 'chem-olympiad' | 'international-exams';
@@ -168,7 +168,10 @@ const MENTORSHIP_PILLARS = [
   },
 ];
 
-export function CompetitionsSection({ onNavigate }: CompetitionsSectionProps) {
+export function CompetitionsSection({
+  adminToken = null,
+  onAdminTokenChange,
+}: CompetitionsSectionProps) {
   const [selectedTrack, setSelectedTrack] = useState<TrackFilterId>('all');
 
   const filteredPrograms = useMemo(() => {
@@ -178,31 +181,20 @@ export function CompetitionsSection({ onNavigate }: CompetitionsSectionProps) {
 
   return (
     <div className="bg-slate-50">
-      {/* Simple Header */}
+      {/* Header */}
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium text-blue-700">
-                Teaching &amp; Olympiad Tutoring
-              </p>
-              <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-                Mentorship
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                A simple overview of national and international mathematics and chemistry olympiad
-                mentorship, alongside ongoing IB Chemistry tutoring.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('chemistry-tools')}
-              className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Chemistry Tools
-              <ArrowRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
-            </button>
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-blue-700">
+              Teaching &amp; Olympiad Tutoring
+            </p>
+            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Mentorship
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              A simple overview of national and international mathematics and chemistry olympiad
+              mentorship, alongside ongoing IB Chemistry tutoring.
+            </p>
           </div>
         </div>
       </section>
@@ -330,6 +322,12 @@ export function CompetitionsSection({ onNavigate }: CompetitionsSectionProps) {
             ))}
           </div>
         </div>
+
+        {/* Consultation Schedule & Availability */}
+        <ConsultationScheduleSection
+          adminToken={adminToken}
+          onAdminTokenChange={onAdminTokenChange}
+        />
 
         {/* Approach */}
         <div className="mt-10 border-t border-slate-200 pt-10">

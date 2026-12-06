@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, ExternalLink, Mail, MapPin } from 'lucide-react';
 import type { PageId } from '../App';
 
 const RESEARCH_SUBJECTS = [
@@ -105,6 +105,35 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                   <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
                   North Jakarta, Indonesia
                 </span>
+                {onNavigate && (
+                  <a
+                    href="#competitions"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      try {
+                        window.sessionStorage.setItem('scrollToTarget', 'consultation-schedule');
+                      } catch {
+                        // Ignore storage access restrictions
+                      }
+                      onNavigate('competitions');
+                      window.setTimeout(() => {
+                        const target = document.getElementById('consultation-schedule');
+                        if (target) {
+                          try {
+                            window.sessionStorage.removeItem('scrollToTarget');
+                          } catch {
+                            // Ignore storage access restrictions
+                          }
+                          target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }, 80);
+                    }}
+                    className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 transition-colors"
+                  >
+                    <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                    Consultation Schedule
+                  </a>
+                )}
               </div>
             </div>
           </div>
