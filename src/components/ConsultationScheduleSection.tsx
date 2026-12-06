@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   CalendarClock,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -9,6 +10,7 @@ import {
   Mail,
   Pencil,
   Plus,
+  Send,
 } from 'lucide-react';
 import {
   BASE_TIMEZONE_OFFSET_MINUTES,
@@ -23,7 +25,11 @@ import {
   getWeekDatesMondayStart,
   type PositionedCalendarInstance,
 } from '../data/consultationSchedule';
-import type { CalendarEvent } from '../types/schedule';
+import type {
+  CalendarEvent,
+  ConsultationBookingPayload,
+  ConsultationBookingRequest,
+} from '../types/schedule';
 import {
   AdminUnlockModal,
   CalendarEventModal,
@@ -83,9 +89,15 @@ export function ConsultationScheduleSection({
   const [modalTarget, setModalTarget] = useState<ModalDraftTarget | null>(null);
 
   const [selectedInstance, setSelectedInstance] = useState<PositionedCalendarInstance | null>(null);
+  const [useFlexibleTime, setUseFlexibleTime] = useState(false);
   const [topic, setTopic] = useState<string>(CONSULTATION_TOPICS[0]);
   const [studentName, setStudentName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [submittingBooking, setSubmittingBooking] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [submittedRequest, setSubmittedRequest] = useState<ConsultationBookingRequest | null>(null);
   const [copied, setCopied] = useState(false);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -198,24 +210,35 @@ export function ConsultationScheduleSection({
     return `${baseText} (${selectedInstance.wibRange} WIB)`;
   }, [selectedInstance, activeTimezone]);
 
+  const activeSlotSummary = useMemo(() => {
+    if (useFlexibleTime || !selectedInstance) return 'Flexible / By Arrangement';
+    return selectedSummary;
+  }, [useFlexibleTime, selectedInstance, selectedSummary]);
+
   const requestBody = useMemo(() => {
     const lines = [
       'Hello Imanuel,',
       '',
       'I would like to schedule a consultation.',
       `Topic: ${topic}`,
-      `Preferred Slot: ${selectedInstance ? selectedSummary : 'Flexible / By Arrangement'}`,
-      `Format: ${selectedInstance?.event.format || 'Online'}`,
+      `Preferred Slot: ${activeSlotSummary}`,
+      `Format: ${!useFlexibleTime && selectedInstance?.event.format ? selectedInstance.event.format : 'Online'}`,
     ];
     if (studentName.trim()) {
       lines.push(`Name: ${studentName.trim()}`);
+    }
+    if (contactEmail.trim()) {
+      lines.push(`Email: ${contactEmail.trim()}`);
+    }
+    if (contactPhone.trim()) {
+      lines.push(`Phone / WhatsApp: ${contactPhone.trim()}`);
     }
     if (notes.trim()) {
       lines.push(`Notes: ${notes.trim()}`);
     }
     lines.push('', 'Thank you!');
     return lines.join('\n');
-  }, [topic, selectedInstance, selectedSummary, studentName, notes]);
+  }, [topic, activeSlotSummary, useFlexibleTime, selectedInstance, studentName, contactEmail, contactPhone, notes]);
 
   const mailtoHref = useMemo(() => {
     const subject = `Consultation Request — ${topic}`;
@@ -231,6 +254,56 @@ export function ConsultationScheduleSection({
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard blocked in restricted browser contexts
+    }
+  };
+
+  const handleSubmitBooking = async (e: FormEvent) => {
+    e.preventDefault();
+    setBookingError(null);
+    if (studentName.trim().length < 2) {
+      setBookingError('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) {
+      setBookingError('Please enter a valid email address so I can reply.');
+      return;
+    }
+
+    const useSlot = Boolean(!useFlexibleTime && selectedInstance);
+    const payload: ConsultationBookingPayload = {
+      studentName: studentName.trim(),
+      contactEmail: contactEmail.trim(),
+      contactPhone: contactPhone.trim(),
+      topic,
+      preferredDate: useSlot && selectedInstance ? selectedInstance.baseDate : 'Flexible',
+      preferredStartTime: useSlot && selectedInstance ? selectedInstance.event.startTime : '',
+      preferredEndTime: useSlot && selectedInstance ? selectedInstance.event.endTime : '',
+      displaySummary: activeSlotSummary,
+      format: useSlot && selectedInstance?.event.format ? selectedInstance.event.format : 'Online',
+      notes: notes.trim(),
+    };
+
+    setSubmittingBooking(true);
+    try {
+      const res = await fetch('/api/consultations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        request?: ConsultationBookingRequest;
+        error?: string;
+      };
+      if (!res.ok || !data.request) {
+        setBookingError(data.error ?? 'Failed to submit consultation request.');
+        return;
+      }
+      setSubmittedRequest(data.request);
+      setNotes('');
+    } catch {
+      setBookingError('Network error while submitting request. You can also send via email below.');
+    } finally {
+      setSubmittingBooking(false);
     }
   };
 
@@ -271,6 +344,8 @@ export function ConsultationScheduleSection({
     }
     if (inst.event.type === 'available') {
       setSelectedInstance(inst);
+      setUseFlexibleTime(false);
+      setSubmittedRequest(null);
     }
   };
 
@@ -595,103 +670,195 @@ export function ConsultationScheduleSection({
           </div>
         </div>
 
-        {/* Visitor Consultation Request Sidebar (hidden inside Admin tab) */}
+        {/* Visitor Direct Booking Request Sidebar (hidden inside Admin tab) */}
         {!embeddedInAdmin && (
           <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
-            <div className="flex items-start gap-2.5 border-b border-slate-100 pb-3.5">
-              <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
-              <div>
-                <h3 className="font-serif text-base font-semibold text-slate-900">
-                  Request a Consultation
-                </h3>
-                <p className="mt-0.5 text-xs text-slate-600 tabular-nums">{selectedSummary}</p>
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h3 className="font-serif text-base font-semibold text-slate-900">
+                    Book a Consultation
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
+                    {activeSlotSummary}
+                  </p>
+                </div>
               </div>
+              {selectedInstance && (
+                <button
+                  type="button"
+                  onClick={() => setUseFlexibleTime((v) => !v)}
+                  className="shrink-0 text-[11px] font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer"
+                >
+                  {useFlexibleTime ? 'Use slot' : 'Flexible'}
+                </button>
+              )}
             </div>
 
-            <div className="mt-4 space-y-3.5">
-              <div>
-                <label
-                  htmlFor="consultation-topic"
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Consultation Focus
-                </label>
-                <select
-                  id="consultation-topic"
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
-                >
-                  {CONSULTATION_TOPICS.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="consultation-name"
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Student or Parent Name (optional)
-                </label>
-                <input
-                  id="consultation-name"
-                  type="text"
-                  value={studentName}
-                  onChange={(e) => setStudentName(e.target.value)}
-                  placeholder="Your name"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="consultation-notes"
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Grade / Exam Goal (optional)
-                </label>
-                <textarea
-                  id="consultation-notes"
-                  rows={2}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="e.g., Grade 11 IB HL Chemistry, or OSN Kimia prep"
-                  className="mt-1 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <a
-                  href={mailtoHref}
-                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  Request via Email
-                </a>
+            {submittedRequest ? (
+              <div className="mt-4 space-y-4">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                  <div className="flex items-center gap-2 text-emerald-800">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-semibold">Request Received</span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                    Thank you, <span className="font-semibold">{submittedRequest.studentName}</span>.
+                    Your request for <span className="font-semibold">{submittedRequest.topic}</span>{' '}
+                    ({submittedRequest.displaySummary}) has been saved. Imanuel will follow up at{' '}
+                    <span className="font-medium text-slate-900">{submittedRequest.contactEmail}</span>.
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] text-slate-500">
+                    Ref: {submittedRequest.id}
+                  </p>
+                </div>
 
                 <button
                   type="button"
-                  onClick={() => void handleCopyRequest()}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  onClick={() => setSubmittedRequest(null)}
+                  className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                      Copy Details
-                    </>
-                  )}
+                  Submit Another Request
                 </button>
               </div>
-            </div>
+            ) : (
+              <form onSubmit={(e) => void handleSubmitBooking(e)} className="mt-4 space-y-3">
+                <div>
+                  <label
+                    htmlFor="consultation-topic"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Consultation Focus
+                  </label>
+                  <select
+                    id="consultation-topic"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                  >
+                    {CONSULTATION_TOPICS.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consultation-name"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Student or Parent Name <span className="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="consultation-name"
+                    type="text"
+                    required
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="Your full name"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="consultation-email"
+                      className="block text-xs font-medium text-slate-700"
+                    >
+                      Email Address <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="consultation-email"
+                      type="email"
+                      required
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="consultation-phone"
+                      className="block text-xs font-medium text-slate-700"
+                    >
+                      WhatsApp / Phone
+                    </label>
+                    <input
+                      id="consultation-phone"
+                      type="tel"
+                      value={contactPhone}
+                      onChange={(e) => setContactPhone(e.target.value)}
+                      placeholder="Optional"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consultation-notes"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Grade / Exam Goal (optional)
+                  </label>
+                  <textarea
+                    id="consultation-notes"
+                    rows={2}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="e.g., Grade 11 IB HL Chemistry, or OSN Kimia prep"
+                    className="mt-1 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                  />
+                </div>
+
+                {bookingError && (
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+                    {bookingError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submittingBooking}
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  {submittingBooking ? 'Sending Request...' : 'Submit Booking Request'}
+                </button>
+
+                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyRequest()}
+                    className="inline-flex items-center gap-1 hover:text-slate-800 cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                        Copied details
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        Copy details
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1 hover:text-blue-700 hover:underline underline-offset-4"
+                  >
+                    <Mail className="h-3 w-3" aria-hidden="true" />
+                    Send via email app
+                  </a>
+                </div>
+              </form>
+            )}
           </div>
         )}
       </div>

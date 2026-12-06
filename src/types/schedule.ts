@@ -19,3 +19,36 @@ export interface CalendarEvent {
 }
 
 export type CalendarEventPayload = Omit<CalendarEvent, 'id' | 'createdAt' | 'updatedAt'>;
+
+export type BookingStatus = 'pending' | 'approved' | 'declined';
+
+export interface ConsultationBookingRequest {
+  id: string;
+  studentName: string;
+  contactEmail: string;
+  contactPhone: string;
+  topic: string;
+  preferredDate: string; // YYYY-MM-DD (Asia/Jakarta UTC+7) or 'Flexible'
+  preferredStartTime: string; // HH:MM (WIB) or ''
+  preferredEndTime: string; // HH:MM (WIB) or ''
+  displaySummary: string;
+  format: string;
+  notes: string;
+  status: BookingStatus;
+  calendarEventId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ConsultationBookingPayload {
+  studentName: string;
+  contactEmail: string;
+  contactPhone: string;
+  topic: string;
+  preferredDate: string;
+  preferredStartTime: string;
+  preferredEndTime: string;
+  displaySummary: string;
+  format: string;
+  notes: string;
+}

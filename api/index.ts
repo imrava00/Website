@@ -5,7 +5,15 @@ import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { SEED_CALENDAR_EVENTS } from '../src/data/consultationSchedule.js';
 import { SEED_PROBLEM_SETS } from '../src/data/seedProblemSets.js';
-import type { CalendarBlockType, CalendarEvent, CalendarEventPayload, CalendarRecurrence } from '../src/types/schedule.js';
+import type {
+  BookingStatus,
+  CalendarBlockType,
+  CalendarEvent,
+  CalendarEventPayload,
+  CalendarRecurrence,
+  ConsultationBookingPayload,
+  ConsultationBookingRequest,
+} from '../src/types/schedule.js';
 
 type ProblemSetDiscipline =
   | 'Chemistry Olympiad'
@@ -55,12 +63,14 @@ const VALID_DIFFICULTIES = new Set<ProblemSetDifficulty>([
 const VALID_STATUSES = new Set<ProblemSetStatus>(['draft', 'published']);
 const VALID_CAL_TYPES = new Set<CalendarBlockType>(['available', 'busy']);
 const VALID_RECURRENCES = new Set<CalendarRecurrence>(['weekly', 'once']);
+const VALID_BOOKING_STATUSES = new Set<BookingStatus>(['pending', 'approved', 'declined']);
 
 const DATA_DIR = process.env.VERCEL
   ? path.join('/tmp', 'imanuel-website-data')
   : path.resolve(process.cwd(), 'data');
 const PROBLEM_SETS_FILE = resolveDataPath('problem-sets.json');
 const SCHEDULE_FILE = resolveDataPath('schedule-events.json');
+const BOOKINGS_FILE = resolveDataPath('consultation-requests.json');
 const ADMIN_AUTH_FILE = resolveDataPath('admin-auth.json');
 
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
@@ -132,6 +142,90 @@ function loadScheduleEvents(): CalendarEvent[] {
   } catch {
     return [...SEED_CALENDAR_EVENTS];
   }
+}
+
+function loadConsultationRequests(): ConsultationBookingRequest[] {
+  try {
+    ensureDataDir();
+    if (!fs.existsSync(BOOKINGS_FILE)) {
+      return [];
+    }
+    const raw = fs.readFileSync(BOOKINGS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ConsultationBookingRequest[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function validateBookingPayload(
+  body: unknown
+): { ok: true; data: ConsultationBookingPayload } | { ok: false; error: string } {
+  if (!body || typeof body !== 'object') {
+    return { ok: false, error: 'Request body must be a JSON object.' };
+  }
+  const b = body as Record<string, unknown>;
+  const studentName = typeof b.studentName === 'string' ? b.studentName.trim() : '';
+  const contactEmail = typeof b.contactEmail === 'string' ? b.contactEmail.trim() : '';
+  const contactPhone = typeof b.contactPhone === 'string' ? b.contactPhone.trim() : '';
+  const topic = typeof b.topic === 'string' ? b.topic.trim() : '';
+  const preferredDate = typeof b.preferredDate === 'string' ? b.preferredDate.trim() : '';
+  const preferredStartTime =
+    typeof b.preferredStartTime === 'string' ? b.preferredStartTime.trim() : '';
+  const preferredEndTime =
+    typeof b.preferredEndTime === 'string' ? b.preferredEndTime.trim() : '';
+  const displaySummary = typeof b.displaySummary === 'string' ? b.displaySummary.trim() : '';
+  const format = typeof b.format === 'string' ? b.format.trim() : '';
+  const notes = typeof b.notes === 'string' ? b.notes.trim() : '';
+
+  if (studentName.length < 2 || studentName.length > 80) {
+    return { ok: false, error: 'Please enter your name (2–80 characters).' };
+  }
+  if (
+    contactEmail.length < 5 ||
+    contactEmail.length > 120 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)
+  ) {
+    return { ok: false, error: 'Please enter a valid email address.' };
+  }
+  if (contactPhone.length > 40) {
+    return { ok: false, error: 'Phone or WhatsApp number must be 40 characters or fewer.' };
+  }
+  if (topic.length < 2 || topic.length > 100) {
+    return { ok: false, error: 'Please choose a consultation topic.' };
+  }
+  const isFlexible = preferredDate === '' || preferredDate === 'Flexible';
+  if (!isFlexible && !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate)) {
+    return { ok: false, error: 'Preferred date must be YYYY-MM-DD or Flexible.' };
+  }
+  if (!isFlexible && (!isValidTimeHHMM(preferredStartTime) || !isValidTimeHHMM(preferredEndTime))) {
+    return { ok: false, error: 'Preferred times must use HH:MM format.' };
+  }
+  if (displaySummary.length > 160) {
+    return { ok: false, error: 'Slot summary is too long.' };
+  }
+  if (format.length > 60) {
+    return { ok: false, error: 'Format must be 60 characters or fewer.' };
+  }
+  if (notes.length > 600) {
+    return { ok: false, error: 'Notes must be 600 characters or fewer.' };
+  }
+
+  return {
+    ok: true,
+    data: {
+      studentName,
+      contactEmail,
+      contactPhone,
+      topic,
+      preferredDate: isFlexible ? 'Flexible' : preferredDate,
+      preferredStartTime: isFlexible ? '' : preferredStartTime,
+      preferredEndTime: isFlexible ? '' : preferredEndTime,
+      displaySummary: displaySummary || (isFlexible ? 'Flexible / By Arrangement' : preferredDate),
+      format: format || 'Online',
+      notes,
+    },
+  };
 }
 
 function isValidTimeHHMM(val: string): boolean {
@@ -437,6 +531,74 @@ export function createApiApp() {
     res.json({ events });
   });
 
+  const bookingSubmissions = new Map<string, { count: number; resetAt: number }>();
+  const BOOKING_WINDOW_MS = 15 * 60 * 1000;
+  const MAX_BOOKING_SUBMISSIONS = 8;
+
+  function isBookingRateLimited(clientKey: string): { limited: boolean; retryAfterSec: number } {
+    const now = Date.now();
+    const record = bookingSubmissions.get(clientKey);
+    if (!record) return { limited: false, retryAfterSec: 0 };
+    if (now >= record.resetAt) {
+      bookingSubmissions.delete(clientKey);
+      return { limited: false, retryAfterSec: 0 };
+    }
+    if (record.count >= MAX_BOOKING_SUBMISSIONS) {
+      return {
+        limited: true,
+        retryAfterSec: Math.max(1, Math.ceil((record.resetAt - now) / 1000)),
+      };
+    }
+    return { limited: false, retryAfterSec: 0 };
+  }
+
+  function recordBookingSubmission(clientKey: string) {
+    const now = Date.now();
+    const existing = bookingSubmissions.get(clientKey);
+    if (!existing || now >= existing.resetAt) {
+      bookingSubmissions.set(clientKey, { count: 1, resetAt: now + BOOKING_WINDOW_MS });
+    } else {
+      existing.count += 1;
+    }
+  }
+
+  // Public write route: submit an in-page consultation booking request
+  app.post('/api/consultations', (req: Request, res: Response) => {
+    const clientKey = getClientKey(req);
+    const rateCheck = isBookingRateLimited(clientKey);
+    if (rateCheck.limited) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      res.status(429).json({
+        error: `Too many requests submitted recently. Please try again in ${Math.ceil(
+          rateCheck.retryAfterSec / 60
+        )} minute(s).`,
+      });
+      return;
+    }
+
+    const check = validateBookingPayload(req.body);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+
+    recordBookingSubmission(clientKey);
+    const now = new Date().toISOString();
+    const id = `req-${Date.now().toString(36)}-${crypto.randomBytes(3).toString('hex')}`;
+    const record: ConsultationBookingRequest = {
+      id,
+      ...check.data,
+      status: 'pending',
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    const existing = loadConsultationRequests();
+    const next = [record, ...existing].slice(0, 500);
+    atomicWriteJson(BOOKINGS_FILE, next);
+    res.status(201).json({ request: record });
+  });
+
   const loginFailures = new Map<string, { count: number; resetAt: number }>();
   const LOGIN_WINDOW_MS = 15 * 60 * 1000;
   const MAX_LOGIN_ATTEMPTS = 5;
@@ -735,6 +897,100 @@ export function createApiApp() {
 
     const next = all.filter((item) => item.id !== rawId);
     atomicWriteJson(SCHEDULE_FILE, next);
+    res.json({ ok: true, deletedId: rawId });
+  });
+
+  // Protected admin consultation booking management routes
+  app.get('/api/admin/consultations', requireAdmin, (_req: Request, res: Response) => {
+    const requests = loadConsultationRequests().sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt)
+    );
+    res.json({ requests });
+  });
+
+  app.patch('/api/admin/consultations/:id', requireAdmin, (req: Request, res: Response) => {
+    const rawId = typeof req.params.id === 'string' ? req.params.id : '';
+    if (!/^[a-zA-Z0-9_-]{1,96}$/.test(rawId)) {
+      res.status(400).json({ error: 'Invalid booking request ID.' });
+      return;
+    }
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const nextStatus = typeof body.status === 'string' ? (body.status as BookingStatus) : null;
+    if (!nextStatus || !VALID_BOOKING_STATUSES.has(nextStatus)) {
+      res.status(400).json({ error: 'Invalid status. Must be pending, approved, or declined.' });
+      return;
+    }
+    const blockCalendar = body.blockCalendar === true;
+
+    const all = loadConsultationRequests();
+    const idx = all.findIndex((r) => r.id === rawId);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Booking request not found.' });
+      return;
+    }
+
+    const existing = all[idx];
+    const now = new Date().toISOString();
+    let calendarEvent: CalendarEvent | undefined;
+    let linkedCalendarId = existing.calendarEventId;
+
+    if (
+      nextStatus === 'approved' &&
+      blockCalendar &&
+      !linkedCalendarId &&
+      /^\d{4}-\d{2}-\d{2}$/.test(existing.preferredDate) &&
+      isValidTimeHHMM(existing.preferredStartTime) &&
+      isValidTimeHHMM(existing.preferredEndTime) &&
+      existing.preferredEndTime > existing.preferredStartTime
+    ) {
+      const calEvents = loadScheduleEvents();
+      const baseSlug = sanitizeId(`busy-${existing.studentName}`) || 'cal-booked';
+      const newEventId = `${baseSlug}-${crypto.randomBytes(3).toString('hex')}`;
+      calendarEvent = {
+        id: newEventId,
+        type: 'busy',
+        title: `Consultation · ${existing.studentName}`.slice(0, 80),
+        recurrence: 'once',
+        date: existing.preferredDate,
+        startTime: existing.preferredStartTime,
+        endTime: existing.preferredEndTime,
+        format: (existing.format || 'Booked').slice(0, 48),
+        note: existing.topic.slice(0, 240),
+        createdAt: now,
+        updatedAt: now,
+      };
+      atomicWriteJson(SCHEDULE_FILE, [...calEvents, calendarEvent]);
+      linkedCalendarId = newEventId;
+    }
+
+    const updated: ConsultationBookingRequest = {
+      ...existing,
+      status: nextStatus,
+      ...(linkedCalendarId ? { calendarEventId: linkedCalendarId } : {}),
+      updatedAt: now,
+    };
+    const nextRequests = [...all];
+    nextRequests[idx] = updated;
+    atomicWriteJson(BOOKINGS_FILE, nextRequests);
+    res.json({ request: updated, ...(calendarEvent ? { calendarEvent } : {}) });
+  });
+
+  app.delete('/api/admin/consultations/:id', requireAdmin, (req: Request, res: Response) => {
+    const rawId = typeof req.params.id === 'string' ? req.params.id : '';
+    if (!/^[a-zA-Z0-9_-]{1,96}$/.test(rawId)) {
+      res.status(400).json({ error: 'Invalid booking request ID.' });
+      return;
+    }
+    const all = loadConsultationRequests();
+    const next = all.filter((item) => item.id !== rawId);
+    if (next.length === all.length) {
+      res.status(404).json({ error: 'Booking request not found.' });
+      return;
+    }
+    atomicWriteJson(BOOKINGS_FILE, next);
     res.json({ ok: true, deletedId: rawId });
   });
 

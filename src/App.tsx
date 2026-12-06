@@ -175,7 +175,10 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
               ) : (
-                <ChemistryToolsSection activePage={activePage} onNavigate={handleNavigate} />
+                <ChemistryToolsSection
+                  activePage={activePage}
+                  onNavigate={handleNavigate}
+                />
               )}
             </Suspense>
           )}
