@@ -126,6 +126,7 @@ export function AdminSection({
 }: AdminSectionProps) {
   const [status, setStatus] = useState<AdminStatusResponse | null>(null);
   const [statusLoading, setStatusLoading] = useState(true);
+  const [apiUnavailable, setApiUnavailable] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
 
@@ -150,18 +151,26 @@ export function AdminSection({
 
   const fetchStatus = useCallback(async () => {
     setStatusLoading(true);
+    setApiUnavailable(false);
     try {
       const headers: Record<string, string> = {};
       if (adminToken) {
         headers.Authorization = `Bearer ${adminToken}`;
       }
       const res = await fetch('/api/admin/status', { headers });
+      const contentType = res.headers.get('content-type') ?? '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        setApiUnavailable(true);
+        setStatus(null);
+        return;
+      }
       const data = (await res.json()) as AdminStatusResponse;
       setStatus(data);
       if (!data.authenticated && adminToken) {
         onAdminTokenChange(null);
       }
     } catch {
+      setApiUnavailable(true);
       setAuthError('Unable to reach server authentication endpoint.');
     } finally {
       setStatusLoading(false);
@@ -480,7 +489,21 @@ export function AdminSection({
             <span>Private Admin Access</span>
           </div>
 
-          {!isConfigured ? (
+          {apiUnavailable ? (
+            <>
+              <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                Admin API Unavailable
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                The <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">/api/admin/status</code>{' '}
+                endpoint did not respond. Redeploy with serverless API routes enabled and set{' '}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
+                  ADMIN_PASSCODE
+                </code>{' '}
+                in your host environment variables.
+              </p>
+            </>
+          ) : !isConfigured ? (
             <>
               <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                 Admin Access Locked
@@ -490,7 +513,8 @@ export function AdminSection({
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
                   ADMIN_PASSCODE
                 </code>{' '}
-                in Settings → Secrets to unlock private sign-in.
+                in Vercel Project Settings → Environment Variables (or AI Studio Settings → Secrets)
+                and redeploy to unlock private sign-in.
               </p>
             </>
           ) : (
