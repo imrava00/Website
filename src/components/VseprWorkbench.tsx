@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Minus, Plus } from 'lucide-react';
 import {
   ATOMS,
@@ -104,7 +105,7 @@ export function VseprWorkbench() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-blue-700">Theory 04 · VSEPR &amp; Polarity</p>
+            <ToolChapterKicker toolId="molecular-geometry" />
             <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               VSEPR Molecular Geometry &amp; 3D Structure
             </h1>

@@ -15,8 +15,6 @@ export interface TitrationViewer3DProps {
   indicatorOpacity: number; // 0.14 (nearly colorless) to 0.72 (saturated)
   isDripping: boolean;
   dropTriggerCount: number;
-  titrantLabel: string;
-  analyteLabel: string;
 }
 
 type CameraPresetId = 'stand' | 'flask' | 'meniscus';

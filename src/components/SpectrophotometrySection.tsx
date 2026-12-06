@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Eye, EyeOff, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { SpectrophotometerViewer3D } from './SpectrophotometerViewer3D';
@@ -301,9 +302,7 @@ export function SpectrophotometrySection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 05 · Optical Spectroscopy
-        </p>
+        <ToolChapterKicker toolId="spectrophotometry" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           UV-Vis Spectrophotometry &amp; Beer-Lambert Law
         </h1>

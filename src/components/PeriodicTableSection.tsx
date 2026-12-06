@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import {
   CATEGORY_META,
@@ -290,7 +291,7 @@ export function PeriodicTableSection() {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-blue-700">Theory 01 · Reference Matrix</p>
+            <ToolChapterKicker toolId="periodic-table" />
             <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               Periodic Table of the Elements
             </h1>

@@ -60,7 +60,7 @@ export const LEWIS_ACIDS: HsabSpecies[] = [
     covalentWeight: 0.14,
     characteristicTex: 'I_2 = 75.6\\text{ eV},\\; r_{\\mathrm{ion}} = 0.76\\text{ \\AA}',
     description:
-      'Compact $1s^2$ noble-gas core resists polarization; governs 1,2-carbonyl addition and $O$-coordination in organolithium aggregates.',
+      'Compact $1s^2$ noble-gas core resists polarization; governs 1,2-carbonyl addition and $\\mathrm{O}$-coordination in organolithium aggregates.',
   },
   {
     id: 'mg_2plus',

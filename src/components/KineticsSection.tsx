@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Clock, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { KineticsViewer3D } from './KineticsViewer3D';
@@ -215,9 +216,7 @@ export function KineticsSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 10 · Reaction Dynamics
-        </p>
+        <ToolChapterKicker toolId="kinetics-lab" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Chemical Kinetics &amp; Iodine Clock Reactor
         </h1>

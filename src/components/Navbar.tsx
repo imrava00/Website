@@ -8,6 +8,7 @@ interface NavbarProps {
 const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: 'about', label: 'About' },
   { id: 'competitions', label: 'Mentorship' },
+  { id: 'problem-sets', label: 'Problem Sets' },
   { id: 'chemistry-tools', label: 'Chemistry Tools' },
 ];
 
@@ -36,7 +37,12 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 ? activePage === 'about'
                 : item.id === 'competitions'
                 ? activePage === 'competitions'
-                : activePage !== 'about' && activePage !== 'competitions';
+                : item.id === 'problem-sets'
+                ? activePage === 'problem-sets'
+                : activePage !== 'about' &&
+                  activePage !== 'competitions' &&
+                  activePage !== 'problem-sets' &&
+                  activePage !== 'admin';
             return (
               <a
                 key={item.id}

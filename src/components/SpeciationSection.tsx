@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 
@@ -425,9 +426,7 @@ export function SpeciationSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="border-b border-slate-200 pb-6">
-          <p className="text-xs font-medium text-blue-700">
-            Theory 10 · Ionic Equilibria
-          </p>
+          <ToolChapterKicker toolId="speciation-equilibria" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Polyprotic Acid–Base Speciation &amp; Bjerrum Diagrams
           </h1>

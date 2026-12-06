@@ -18,6 +18,7 @@ export const KatexInline = memo(function KatexInline({
       throwOnError: false,
       displayMode: false,
       strict: false,
+      trust: false,
     });
   }, [tex]);
 

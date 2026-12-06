@@ -22,9 +22,23 @@ const ChemistryToolsSection = lazy(() =>
   }))
 );
 
+const ProblemSetsSection = lazy(() =>
+  import('./components/ProblemSetsSection').then((m) => ({
+    default: m.ProblemSetsSection,
+  }))
+);
+
+const AdminSection = lazy(() =>
+  import('./components/AdminSection').then((m) => ({
+    default: m.AdminSection,
+  }))
+);
+
 export type PageId =
   | 'about'
   | 'competitions'
+  | 'problem-sets'
+  | 'admin'
   | 'chemistry-tools'
   | 'periodic-table'
   | 'atomic-orbitals'
@@ -44,16 +58,24 @@ export type PageId =
   | 'kinetics-lab'
   | 'electrolysis-lab'
   | 'distillation-lab'
+  | 'chromatography-lab'
   | 'equation-balancer'
   | 'morse-oscillator'
   | 'thermodynamics-phase'
   | 'speciation-equilibria'
+  | 'pourbaix-diagram'
+  | 'dewar-chatt-duncanson'
   | 'particle-box'
-  | 'huckel-mo';
+  | 'huckel-mo'
+  | 'rydberg-spectroscopy'
+  | 'cyclic-voltammetry'
+  | 'slater-shielding';
 
 const VALID_PAGES = new Set<PageId>([
   'about',
   'competitions',
+  'problem-sets',
+  'admin',
   'chemistry-tools',
   'periodic-table',
   'atomic-orbitals',
@@ -73,12 +95,18 @@ const VALID_PAGES = new Set<PageId>([
   'kinetics-lab',
   'electrolysis-lab',
   'distillation-lab',
+  'chromatography-lab',
   'equation-balancer',
   'morse-oscillator',
   'thermodynamics-phase',
   'speciation-equilibria',
+  'pourbaix-diagram',
+  'dewar-chatt-duncanson',
   'particle-box',
   'huckel-mo',
+  'rydberg-spectroscopy',
+  'cyclic-voltammetry',
+  'slater-shielding',
 ]);
 
 function getPageFromHash(): PageId {
@@ -97,6 +125,7 @@ function SectionFallback() {
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
+  const [adminToken, setAdminToken] = useState<string | null>(null);
 
   useEffect(() => {
     const syncFromLocation = () => {
@@ -134,13 +163,21 @@ export default function App() {
             <Suspense fallback={<SectionFallback />}>
               {activePage === 'competitions' ? (
                 <CompetitionsSection onNavigate={handleNavigate} />
+              ) : activePage === 'problem-sets' ? (
+                <ProblemSetsSection />
+              ) : activePage === 'admin' ? (
+                <AdminSection
+                  adminToken={adminToken}
+                  onAdminTokenChange={setAdminToken}
+                  onNavigate={handleNavigate}
+                />
               ) : (
                 <ChemistryToolsSection activePage={activePage} onNavigate={handleNavigate} />
               )}
             </Suspense>
           )}
         </main>
-        <Footer />
+        <Footer onNavigate={handleNavigate} />
       </div>
     </ErrorBoundary>
   );

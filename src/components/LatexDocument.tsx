@@ -1,0 +1,1039 @@
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import katex from 'katex';
+import { ChevronDown, ChevronRight, Lightbulb, CheckCircle2 } from 'lucide-react';
+import { KatexInline } from './KatexInline';
+
+function sanitizeMathTex(tex: string): string {
+  return tex.replace(/\\label\{[^}]*\}/g, '').trim();
+}
+
+interface KatexDisplayBlockProps {
+  tex: string;
+  equationNumber?: number;
+}
+
+const KatexDisplayBlock = memo(function KatexDisplayBlock({
+  tex,
+  equationNumber,
+}: KatexDisplayBlockProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const cleanTex = useMemo(() => sanitizeMathTex(tex), [tex]);
+
+  useLayoutEffect(() => {
+    if (!ref.current) return;
+    katex.render(cleanTex, ref.current, {
+      throwOnError: false,
+      displayMode: true,
+      strict: false,
+      trust: false,
+    });
+  }, [cleanTex]);
+
+  return (
+    <div className="my-3.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/70 px-3 py-2.5">
+      <div ref={ref} className="min-w-0 flex-1 overflow-x-auto text-center text-slate-900" />
+      {equationNumber !== undefined && (
+        <span className="shrink-0 font-latex text-sm text-slate-500 tabular-nums">
+          ({equationNumber})
+        </span>
+      )}
+    </div>
+  );
+});
+
+const MATH_ENV_WRAPPERS: Record<string, { inner?: string; numbered: boolean }> = {
+  equation: { numbered: true },
+  'equation*': { numbered: false },
+  align: { inner: 'aligned', numbered: true },
+  'align*': { inner: 'aligned', numbered: false },
+  gather: { inner: 'gathered', numbered: true },
+  'gather*': { inner: 'gathered', numbered: false },
+  multline: { inner: 'gathered', numbered: true },
+  'multline*': { inner: 'gathered', numbered: false },
+  eqnarray: { inner: 'aligned', numbered: true },
+  'eqnarray*': { inner: 'aligned', numbered: false },
+};
+
+const DIRECT_KATEX_ENVS = new Set([
+  'aligned',
+  'gathered',
+  'split',
+  'cases',
+  'dcases',
+  'rcases',
+  'pmatrix',
+  'bmatrix',
+  'Bmatrix',
+  'vmatrix',
+  'Vmatrix',
+  'matrix',
+  'smallmatrix',
+  'array',
+  'CD',
+]);
+
+type EnvKind =
+  | 'problem'
+  | 'solution'
+  | 'hint'
+  | 'theorem'
+  | 'lemma'
+  | 'proposition'
+  | 'corollary'
+  | 'definition'
+  | 'proof'
+  | 'remark'
+  | 'note'
+  | 'example';
+
+interface ListItemNode {
+  label?: string;
+  blocks: BlockNode[];
+}
+
+type BlockNode =
+  | { type: 'heading'; level: 1 | 2 | 3; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'hr' }
+  | { type: 'math'; tex: string; numbered: boolean; eqNumber?: number }
+  | { type: 'list'; ordered: boolean; items: ListItemNode[] }
+  | {
+      type: 'env';
+      kind: EnvKind;
+      title?: string;
+      number?: number;
+      children: BlockNode[];
+    };
+
+const DOC_ENVS = new Set<string>([
+  'problem',
+  'solution',
+  'hint',
+  'theorem',
+  'lemma',
+  'proposition',
+  'corollary',
+  'definition',
+  'proof',
+  'remark',
+  'note',
+  'example',
+]);
+
+interface ParseState {
+  eqCounter: number;
+  problemCounter: number;
+  theoremCounter: number;
+}
+
+function findClosingBrace(str: string, openBraceIdx: number): number {
+  let depth = 1;
+  for (let i = openBraceIdx + 1; i < str.length; i += 1) {
+    if (str[i] === '\\') {
+      i += 1;
+      continue;
+    }
+    if (str[i] === '{') depth += 1;
+    else if (str[i] === '}') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * Extracts a balanced `[...]` optional LaTeX argument starting at `startIdx`,
+ * safely handling nested brackets inside `{...}` (e.g. `\ce{[Cu(H2O)6]^{2+}}`),
+ * inline `$...$` intervals (`$[0, 1)$`), and escaped characters.
+ */
+function extractOptionalBracketArg(
+  source: string,
+  startIdx: number
+): { value: string; nextIdx: number } | null {
+  let pos = startIdx;
+  while (pos < source.length && (source[pos] === ' ' || source[pos] === '\t')) {
+    pos += 1;
+  }
+  if (source[pos] !== '[') return null;
+
+  let braceDepth = 0;
+  let bracketDepth = 0;
+  let inDollar = false;
+
+  for (let i = pos + 1; i < source.length; i += 1) {
+    const ch = source[i];
+    if (ch === '\\') {
+      i += 1;
+      continue;
+    }
+    if (ch === '$') {
+      inDollar = !inDollar;
+      continue;
+    }
+    if (ch === '{') {
+      braceDepth += 1;
+      continue;
+    }
+    if (ch === '}' && braceDepth > 0) {
+      braceDepth -= 1;
+      continue;
+    }
+    if (!inDollar && braceDepth === 0) {
+      if (ch === '[') {
+        bracketDepth += 1;
+      } else if (ch === ']') {
+        if (bracketDepth === 0) {
+          return {
+            value: source.slice(pos + 1, i),
+            nextIdx: i + 1,
+          };
+        }
+        bracketDepth -= 1;
+      }
+    }
+  }
+
+  return null;
+}
+
+function findMatchingEnvEnd(source: string, envName: string, searchFrom: number): number {
+  const beginToken = `\\begin{${envName}}`;
+  const endToken = `\\end{${envName}}`;
+  let depth = 1;
+  let pos = searchFrom;
+
+  while (pos < source.length) {
+    const nextBegin = source.indexOf(beginToken, pos);
+    const nextEnd = source.indexOf(endToken, pos);
+    if (nextEnd === -1) return -1;
+    if (nextBegin !== -1 && nextBegin < nextEnd) {
+      depth += 1;
+      pos = nextBegin + beginToken.length;
+    } else {
+      depth -= 1;
+      if (depth === 0) return nextEnd;
+      pos = nextEnd + endToken.length;
+    }
+  }
+  return -1;
+}
+
+function isAsciiLetter(ch: string | undefined): boolean {
+  return !!ch && ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'));
+}
+
+function splitLatexItems(content: string): Array<{ label?: string; body: string }> {
+  const rawItems: Array<{ label?: string; body: string }> = [];
+  let envDepth = 0;
+  let currentLabel: string | undefined;
+  let itemStart = -1;
+  let i = 0;
+
+  while (i < content.length) {
+    if (content[i] === '\\') {
+      if (content.startsWith('\\begin{', i)) {
+        const close = content.indexOf('}', i + 7);
+        if (close !== -1) {
+          envDepth += 1;
+          i = close + 1;
+          continue;
+        }
+      }
+      if (content.startsWith('\\end{', i)) {
+        const close = content.indexOf('}', i + 5);
+        if (close !== -1) {
+          envDepth = Math.max(0, envDepth - 1);
+          i = close + 1;
+          continue;
+        }
+      }
+      if (
+        envDepth === 0 &&
+        content.startsWith('\\item', i) &&
+        !isAsciiLetter(content[i + 5])
+      ) {
+        if (itemStart !== -1) {
+          const body = content.slice(itemStart, i).trim();
+          if (body || currentLabel) {
+            rawItems.push({ label: currentLabel, body });
+          }
+        }
+        const opt = extractOptionalBracketArg(content, i + 5);
+        if (opt) {
+          currentLabel = opt.value.trim() || undefined;
+          itemStart = opt.nextIdx;
+          i = opt.nextIdx;
+        } else {
+          currentLabel = undefined;
+          itemStart = i + 5;
+          i += 5;
+        }
+        continue;
+      }
+      i += 2;
+      continue;
+    }
+    i += 1;
+  }
+
+  if (itemStart !== -1) {
+    const body = content.slice(itemStart).trim();
+    if (body || currentLabel) {
+      rawItems.push({ label: currentLabel, body });
+    }
+  } else {
+    const fallback = content.trim();
+    if (fallback) {
+      rawItems.push({ body: fallback });
+    }
+  }
+
+  return rawItems;
+}
+
+/**
+ * Splits a buffered paragraph around any inline-appearing `$$...$$` or `\[...\]`
+ * display math blocks (ignoring escaped sequences and `$...$` inline math),
+ * ensuring display math never stays raw or puts `<div>` inside `<p>`.
+ */
+function splitParagraphWithDisplayMath(rawParagraph: string): BlockNode[] {
+  const out: BlockNode[] = [];
+  let textStart = 0;
+  let i = 0;
+  let inInlineDollar = false;
+  let inInlineParen = false;
+
+  const pushPara = (slice: string) => {
+    const cleaned = slice.replace(/\\label\{[^}]*\}/g, '').trim();
+    if (cleaned) {
+      out.push({ type: 'paragraph', text: cleaned });
+    }
+  };
+
+  while (i < rawParagraph.length) {
+    if (rawParagraph[i] === '\\') {
+      if (!inInlineDollar && !inInlineParen && rawParagraph.startsWith('\\[', i)) {
+        const closeIdx = rawParagraph.indexOf('\\]', i + 2);
+        if (closeIdx !== -1) {
+          pushPara(rawParagraph.slice(textStart, i));
+          const mathTex = rawParagraph.slice(i + 2, closeIdx).trim();
+          if (mathTex) {
+            out.push({ type: 'math', tex: mathTex, numbered: false });
+          }
+          i = closeIdx + 2;
+          textStart = i;
+          continue;
+        }
+      }
+      if (!inInlineDollar && rawParagraph.startsWith('\\(', i)) {
+        inInlineParen = true;
+        i += 2;
+        continue;
+      }
+      if (inInlineParen && rawParagraph.startsWith('\\)', i)) {
+        inInlineParen = false;
+        i += 2;
+        continue;
+      }
+      i += 2;
+      continue;
+    }
+
+    if (!inInlineParen && rawParagraph.startsWith('$$', i)) {
+      if (!inInlineDollar) {
+        const closeIdx = rawParagraph.indexOf('$$', i + 2);
+        if (closeIdx !== -1) {
+          pushPara(rawParagraph.slice(textStart, i));
+          const mathTex = rawParagraph.slice(i + 2, closeIdx).trim();
+          if (mathTex) {
+            out.push({ type: 'math', tex: mathTex, numbered: false });
+          }
+          i = closeIdx + 2;
+          textStart = i;
+          continue;
+        }
+      }
+    }
+
+    if (!inInlineParen && rawParagraph[i] === '$') {
+      inInlineDollar = !inInlineDollar;
+      i += 1;
+      continue;
+    }
+
+    i += 1;
+  }
+
+  pushPara(rawParagraph.slice(textStart));
+  return out;
+}
+
+function parseBlocks(source: string, state: ParseState): BlockNode[] {
+  const nodes: BlockNode[] = [];
+  const text = source.replace(/\r\n/g, '\n');
+  let cursor = 0;
+
+  const flushParagraphBuffer = (buf: string[]) => {
+    const joined = buf.join('\n').trim();
+    if (!joined) return;
+    nodes.push(...splitParagraphWithDisplayMath(joined));
+  };
+
+  let paraBuf: string[] = [];
+
+  while (cursor < text.length) {
+    const lineEnd = text.indexOf('\n', cursor);
+    const rawLine = lineEnd === -1 ? text.slice(cursor) : text.slice(cursor, lineEnd);
+    const trimmed = rawLine.trim();
+
+    // 0. Skip pure LaTeX comment lines
+    if (trimmed.startsWith('%')) {
+      cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+      continue;
+    }
+
+    // 1. Check for \begin{env} at start of line
+    const envBeginMatch = trimmed.match(/^\\begin\{([a-zA-Z*]+)\}/);
+    if (envBeginMatch) {
+      const envName = envBeginMatch[1];
+      const beginTag = `\\begin{${envName}}`;
+      const beginTagIdx = text.indexOf(beginTag, cursor);
+      const afterBeginBrace = beginTagIdx + beginTag.length;
+
+      const optArg = extractOptionalBracketArg(text, afterBeginBrace);
+      const optTitle = optArg ? optArg.value.trim() : undefined;
+      const afterBeginTag = optArg ? optArg.nextIdx : afterBeginBrace;
+
+      const endIdx = findMatchingEnvEnd(text, envName, afterBeginTag);
+      if (endIdx !== -1) {
+        flushParagraphBuffer(paraBuf);
+        paraBuf = [];
+
+        const innerRaw = text.slice(afterBeginTag, endIdx).trim();
+        const endTokenLen = `\\end{${envName}}`.length;
+        const afterEnd = endIdx + endTokenLen;
+        const nextLineBreak = text.indexOf('\n', afterEnd);
+        const trailingOnLine =
+          nextLineBreak === -1 ? text.slice(afterEnd) : text.slice(afterEnd, nextLineBreak);
+        cursor =
+          trailingOnLine.trim().length === 0
+            ? nextLineBreak === -1
+              ? text.length
+              : nextLineBreak + 1
+            : afterEnd;
+
+        if (envName in MATH_ENV_WRAPPERS) {
+          const spec = MATH_ENV_WRAPPERS[envName];
+          const tex = spec.inner
+            ? `\\begin{${spec.inner}}\n${innerRaw}\n\\end{${spec.inner}}`
+            : innerRaw;
+          let eqNumber: number | undefined;
+          if (spec.numbered) {
+            state.eqCounter += 1;
+            eqNumber = state.eqCounter;
+          }
+          nodes.push({ type: 'math', tex, numbered: spec.numbered, eqNumber });
+          continue;
+        }
+
+        if (DIRECT_KATEX_ENVS.has(envName)) {
+          nodes.push({
+            type: 'math',
+            tex: `\\begin{${envName}}\n${innerRaw}\n\\end{${envName}}`,
+            numbered: false,
+          });
+          continue;
+        }
+
+        if (envName === 'itemize' || envName === 'enumerate') {
+          const rawItems = splitLatexItems(innerRaw);
+          const parsedItems: ListItemNode[] = rawItems.map((item) => ({
+            label: item.label,
+            blocks: parseBlocks(item.body, state),
+          }));
+          nodes.push({
+            type: 'list',
+            ordered: envName === 'enumerate',
+            items: parsedItems,
+          });
+          continue;
+        }
+
+        if (DOC_ENVS.has(envName)) {
+          const kind = envName as EnvKind;
+          let number: number | undefined;
+          if (kind === 'problem') {
+            state.problemCounter += 1;
+            number = state.problemCounter;
+          } else if (
+            kind === 'theorem' ||
+            kind === 'lemma' ||
+            kind === 'proposition' ||
+            kind === 'corollary' ||
+            kind === 'definition'
+          ) {
+            state.theoremCounter += 1;
+            number = state.theoremCounter;
+          }
+          nodes.push({
+            type: 'env',
+            kind,
+            title: optTitle || undefined,
+            number,
+            children: parseBlocks(innerRaw, state),
+          });
+          continue;
+        }
+
+        // Fallback for unrecognized wrapper environments (e.g., center, quote, flushleft)
+        nodes.push(...parseBlocks(innerRaw, state));
+        continue;
+      }
+    }
+
+    // 2. Display math $$ ... $$ or \[ ... \] starting a line
+    if (trimmed.startsWith('$$') || trimmed.startsWith('\\[')) {
+      const isBracket = trimmed.startsWith('\\[');
+      const openTok = isBracket ? '\\[' : '$$';
+      const closeTok = isBracket ? '\\]' : '$$';
+      const openIdx = text.indexOf(openTok, cursor);
+      const closeIdx = text.indexOf(closeTok, openIdx + openTok.length);
+      if (closeIdx !== -1) {
+        flushParagraphBuffer(paraBuf);
+        paraBuf = [];
+        const mathContent = text.slice(openIdx + openTok.length, closeIdx).trim();
+        if (mathContent) {
+          nodes.push({ type: 'math', tex: mathContent, numbered: false });
+        }
+        const afterClose = closeIdx + closeTok.length;
+        const nextNl = text.indexOf('\n', afterClose);
+        const trailingOnLine =
+          nextNl === -1 ? text.slice(afterClose) : text.slice(afterClose, nextNl);
+        cursor =
+          trailingOnLine.trim().length === 0
+            ? nextNl === -1
+              ? text.length
+              : nextNl + 1
+            : afterClose;
+        continue;
+      }
+    }
+
+    // 3. Blank line
+    if (!trimmed) {
+      flushParagraphBuffer(paraBuf);
+      paraBuf = [];
+      cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+      continue;
+    }
+
+    // 4. Horizontal rule
+    if (trimmed === '---' || trimmed === '\\hrule') {
+      flushParagraphBuffer(paraBuf);
+      paraBuf = [];
+      nodes.push({ type: 'hr' });
+      cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+      continue;
+    }
+
+    // 5. LaTeX section headings (supports nested braces such as \ce{...} or \frac{...}{...})
+    const latexSecPrefix = trimmed.match(/^\\(section|subsection|subsubsection|paragraph)\*?\{/);
+    if (latexSecPrefix) {
+      const openBraceIdx = latexSecPrefix[0].length - 1;
+      const closeBraceIdx = findClosingBrace(trimmed, openBraceIdx);
+      if (closeBraceIdx !== -1) {
+        const trailing = trimmed.slice(closeBraceIdx + 1).replace(/\\label\{[^}]*\}/g, '').trim();
+        if (trailing === '') {
+          flushParagraphBuffer(paraBuf);
+          paraBuf = [];
+          const level =
+            latexSecPrefix[1] === 'section'
+              ? 1
+              : latexSecPrefix[1] === 'subsection'
+              ? 2
+              : 3;
+          nodes.push({
+            type: 'heading',
+            level,
+            text: trimmed.slice(openBraceIdx + 1, closeBraceIdx).trim(),
+          });
+          cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+          continue;
+        }
+      }
+    }
+
+    // Markdown headings
+    const mdHeadMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+    if (mdHeadMatch) {
+      flushParagraphBuffer(paraBuf);
+      paraBuf = [];
+      const level = Math.min(3, mdHeadMatch[1].length) as 1 | 2 | 3;
+      nodes.push({ type: 'heading', level, text: mdHeadMatch[2].trim() });
+      cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+      continue;
+    }
+
+    // 6. Markdown unordered / ordered lists
+    if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+      flushParagraphBuffer(paraBuf);
+      paraBuf = [];
+      const ordered = /^\d+\.\s+/.test(trimmed);
+      const items: ListItemNode[] = [];
+      let listCursor = cursor;
+      while (listCursor < text.length) {
+        const nl = text.indexOf('\n', listCursor);
+        const ln = (nl === -1 ? text.slice(listCursor) : text.slice(listCursor, nl)).trim();
+        const itemMatch = ordered ? ln.match(/^\d+\.\s+(.+)$/) : ln.match(/^[-*]\s+(.+)$/);
+        if (!itemMatch) break;
+        items.push({ blocks: [{ type: 'paragraph', text: itemMatch[1].trim() }] });
+        listCursor = nl === -1 ? text.length : nl + 1;
+      }
+      nodes.push({ type: 'list', ordered, items });
+      cursor = listCursor;
+      continue;
+    }
+
+    // Otherwise accumulate paragraph line
+    paraBuf.push(rawLine);
+    cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+  }
+
+  flushParagraphBuffer(paraBuf);
+  return nodes;
+}
+
+export function renderInlineRichText(text: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+  let buf = '';
+  let keyIdx = 0;
+
+  const flushText = () => {
+    if (buf.length > 0) {
+      nodes.push(<Fragment key={`t-${keyIdx++}`}>{buf}</Fragment>);
+      buf = '';
+    }
+  };
+
+  while (i < text.length) {
+    // Inline $...$
+    if (text[i] === '$' && text[i + 1] !== '$') {
+      let end = i + 1;
+      while (end < text.length) {
+        if (text[end] === '\\') {
+          end += 2;
+          continue;
+        }
+        if (text[end] === '$') break;
+        end += 1;
+      }
+      if (end < text.length && text[end] === '$' && end > i + 1) {
+        flushText();
+        nodes.push(
+          <KatexInline key={`m-${keyIdx++}`} tex={sanitizeMathTex(text.slice(i + 1, end))} />
+        );
+        i = end + 1;
+        continue;
+      }
+    }
+
+    // Inline \( ... \)
+    if (text.startsWith('\\(', i)) {
+      const end = text.indexOf('\\)', i + 2);
+      if (end !== -1) {
+        flushText();
+        nodes.push(
+          <KatexInline key={`m-${keyIdx++}`} tex={sanitizeMathTex(text.slice(i + 2, end))} />
+        );
+        i = end + 2;
+        continue;
+      }
+    }
+
+    // Inline \ce{...} or \pu{...} used directly in prose
+    if (text.startsWith('\\ce{', i) || text.startsWith('\\pu{', i)) {
+      const close = findClosingBrace(text, i + 3);
+      if (close !== -1) {
+        flushText();
+        nodes.push(<KatexInline key={`ce-${keyIdx++}`} tex={text.slice(i, close + 1)} />);
+        i = close + 1;
+        continue;
+      }
+    }
+
+    // LaTeX text commands: \textbf{...}, \textit{...}, \emph{...}, \texttt{...}, \underline{...}
+    const cmdMatch = text.slice(i).match(/^\\(textbf|textit|emph|texttt|underline)\{/);
+    if (cmdMatch) {
+      const cmd = cmdMatch[1];
+      const braceStart = i + cmdMatch[0].length - 1;
+      const braceEnd = findClosingBrace(text, braceStart);
+      if (braceEnd !== -1) {
+        flushText();
+        const inner = text.slice(braceStart + 1, braceEnd);
+        const rendered = renderInlineRichText(inner);
+        if (cmd === 'textbf') {
+          nodes.push(
+            <strong key={`b-${keyIdx++}`} className="font-semibold text-slate-900">
+              {rendered}
+            </strong>
+          );
+        } else if (cmd === 'texttt') {
+          nodes.push(
+            <code
+              key={`c-${keyIdx++}`}
+              className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-slate-800"
+            >
+              {inner}
+            </code>
+          );
+        } else if (cmd === 'underline') {
+          nodes.push(
+            <span key={`u-${keyIdx++}`} className="underline underline-offset-4">
+              {rendered}
+            </span>
+          );
+        } else {
+          nodes.push(
+            <em key={`e-${keyIdx++}`} className="italic">
+              {rendered}
+            </em>
+          );
+        }
+        i = braceEnd + 1;
+        continue;
+      }
+    }
+
+    // Markdown **bold**
+    if (text.startsWith('**', i)) {
+      const end = text.indexOf('**', i + 2);
+      if (end !== -1 && end > i + 2) {
+        flushText();
+        nodes.push(
+          <strong key={`mb-${keyIdx++}`} className="font-semibold text-slate-900">
+            {renderInlineRichText(text.slice(i + 2, end))}
+          </strong>
+        );
+        i = end + 2;
+        continue;
+      }
+    }
+
+    // Markdown `code`
+    if (text[i] === '`') {
+      const end = text.indexOf('`', i + 1);
+      if (end !== -1 && end > i + 1) {
+        flushText();
+        nodes.push(
+          <code
+            key={`mc-${keyIdx++}`}
+            className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-slate-800"
+          >
+            {text.slice(i + 1, end)}
+          </code>
+        );
+        i = end + 1;
+        continue;
+      }
+    }
+
+    // Escaped LaTeX line break and symbols in prose
+    if (text.startsWith('\\\\', i)) {
+      flushText();
+      nodes.push(<br key={`br-${keyIdx++}`} />);
+      i += 2;
+      continue;
+    }
+    if (
+      text[i] === '\\' &&
+      i + 1 < text.length &&
+      ['%', '&', '$', '#', '_', '{', '}'].includes(text[i + 1])
+    ) {
+      buf += text[i + 1];
+      i += 2;
+      continue;
+    }
+
+    if (text.startsWith('---', i)) {
+      buf += '—';
+      i += 3;
+      continue;
+    }
+    if (text.startsWith('--', i)) {
+      buf += '–';
+      i += 2;
+      continue;
+    }
+    if (text.startsWith('``', i)) {
+      buf += '“';
+      i += 2;
+      continue;
+    }
+    if (text.startsWith("''", i)) {
+      buf += '”';
+      i += 2;
+      continue;
+    }
+
+    buf += text[i];
+    i += 1;
+  }
+
+  flushText();
+  return nodes;
+}
+
+export const LatexInlineText = memo(function LatexInlineText({ text }: { text: string }) {
+  return <>{renderInlineRichText(text)}</>;
+});
+
+interface EnvBlockViewProps {
+  node: Extract<BlockNode, { type: 'env' }>;
+  defaultRevealSolutions: boolean;
+}
+
+function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
+  const isCollapsible = node.kind === 'solution' || node.kind === 'hint';
+  const [open, setOpen] = useState(
+    node.kind === 'solution' ? defaultRevealSolutions : false
+  );
+
+  useEffect(() => {
+    if (node.kind === 'solution') {
+      setOpen(defaultRevealSolutions);
+    }
+  }, [defaultRevealSolutions, node.kind]);
+
+  const labelMap: Record<EnvKind, string> = {
+    problem: `Problem ${node.number ?? ''}`.trim(),
+    solution: 'Solution',
+    hint: 'Hint',
+    theorem: `Theorem ${node.number ?? ''}`.trim(),
+    lemma: `Lemma ${node.number ?? ''}`.trim(),
+    proposition: `Proposition ${node.number ?? ''}`.trim(),
+    corollary: `Corollary ${node.number ?? ''}`.trim(),
+    definition: `Definition ${node.number ?? ''}`.trim(),
+    proof: 'Proof',
+    remark: 'Remark',
+    note: 'Note',
+    example: 'Example',
+  };
+
+  const baseLabel = labelMap[node.kind];
+
+  if (isCollapsible) {
+    const isHint = node.kind === 'hint';
+    return (
+      <div
+        className={`my-4 rounded-xl border ${
+          isHint
+            ? 'border-amber-200 bg-amber-50/40'
+            : 'border-emerald-200 bg-emerald-50/30'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="flex w-full items-center justify-between px-4 py-3 text-left text-xs sm:text-sm font-semibold text-slate-900 cursor-pointer"
+        >
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {isHint ? (
+              <Lightbulb className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+            )}
+            <span>
+              {open ? `Hide ${baseLabel}` : `Show ${baseLabel}`}
+              {node.title && (
+                <>
+                  {' — '}
+                  {renderInlineRichText(node.title)}
+                </>
+              )}
+            </span>
+          </span>
+          {open ? (
+            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+          )}
+        </button>
+
+        {open && (
+          <div className="border-t border-slate-200/70 px-4 py-3.5 text-sm leading-relaxed text-slate-700">
+            <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const isProblem = node.kind === 'problem';
+  const isProof = node.kind === 'proof';
+
+  return (
+    <div
+      className={`my-5 rounded-xl border px-5 py-4 ${
+        isProblem
+          ? 'border-slate-200 bg-white'
+          : isProof
+          ? 'border-slate-200/80 bg-slate-50/50'
+          : 'border-blue-200/80 bg-blue-50/30'
+      }`}
+    >
+      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-2">
+        <span
+          className={`text-xs font-semibold tracking-wide ${
+            isProblem ? 'text-blue-700' : 'text-slate-900'
+          }`}
+        >
+          {baseLabel}
+        </span>
+        {node.title && (
+          <span className="font-serif text-base font-semibold text-slate-900">
+            {renderInlineRichText(node.title)}
+          </span>
+        )}
+      </div>
+      <div className="mt-3 text-[15px] leading-relaxed text-slate-700">
+        <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
+        {isProof && (
+          <div className="mt-2 flex justify-end text-slate-500">
+            <KatexInline tex="\square" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BlockList({
+  nodes,
+  defaultRevealSolutions,
+}: {
+  nodes: BlockNode[];
+  defaultRevealSolutions: boolean;
+}) {
+  return (
+    <>
+      {nodes.map((node, idx) => {
+        if (node.type === 'hr') {
+          return <hr key={idx} className="my-6 border-slate-200" />;
+        }
+        if (node.type === 'heading') {
+          if (node.level === 1) {
+            return (
+              <h2
+                key={idx}
+                className="mt-6 mb-3 font-serif text-xl font-semibold tracking-tight text-slate-900 first:mt-0"
+              >
+                {renderInlineRichText(node.text)}
+              </h2>
+            );
+          }
+          if (node.level === 2) {
+            return (
+              <h3
+                key={idx}
+                className="mt-5 mb-2.5 font-serif text-lg font-semibold text-slate-900 first:mt-0"
+              >
+                {renderInlineRichText(node.text)}
+              </h3>
+            );
+          }
+          return (
+            <h4 key={idx} className="mt-4 mb-2 text-sm font-semibold text-slate-900 first:mt-0">
+              {renderInlineRichText(node.text)}
+            </h4>
+          );
+        }
+        if (node.type === 'math') {
+          return (
+            <KatexDisplayBlock
+              key={idx}
+              tex={node.tex}
+              equationNumber={node.eqNumber}
+            />
+          );
+        }
+        if (node.type === 'list') {
+          const Tag = node.ordered ? 'ol' : 'ul';
+          return (
+            <Tag
+              key={idx}
+              className={`my-3 space-y-2 pl-5 text-[15px] leading-relaxed text-slate-700 ${
+                node.ordered ? 'list-decimal' : 'list-disc'
+              }`}
+            >
+              {node.items.map((item, itemIdx) => {
+                if (item.blocks.length === 1 && item.blocks[0].type === 'paragraph') {
+                  return (
+                    <li key={itemIdx}>
+                      {item.label && (
+                        <strong className="mr-1.5 font-semibold text-slate-900">
+                          {renderInlineRichText(item.label)}
+                        </strong>
+                      )}
+                      {renderInlineRichText(item.blocks[0].text)}
+                    </li>
+                  );
+                }
+                return (
+                  <li key={itemIdx}>
+                    {item.label && (
+                      <div className="mb-1 font-semibold text-slate-900">
+                        {renderInlineRichText(item.label)}
+                      </div>
+                    )}
+                    <BlockList
+                      nodes={item.blocks}
+                      defaultRevealSolutions={defaultRevealSolutions}
+                    />
+                  </li>
+                );
+              })}
+            </Tag>
+          );
+        }
+        if (node.type === 'env') {
+          return (
+            <EnvBlockView
+              key={idx}
+              node={node}
+              defaultRevealSolutions={defaultRevealSolutions}
+            />
+          );
+        }
+        return (
+          <p key={idx} className="my-3 text-[15px] leading-[1.7] text-slate-700 first:mt-0 last:mb-0">
+            {renderInlineRichText(node.text)}
+          </p>
+        );
+      })}
+    </>
+  );
+}
+
+interface LatexDocumentProps {
+  source: string;
+  defaultRevealSolutions?: boolean;
+}
+
+export const LatexDocument = memo(function LatexDocument({
+  source,
+  defaultRevealSolutions = false,
+}: LatexDocumentProps) {
+  const blocks = useMemo(() => {
+    const state: ParseState = { eqCounter: 0, problemCounter: 0, theoremCounter: 0 };
+    return parseBlocks(source, state);
+  }, [source]);
+
+  return (
+    <div className="max-w-none">
+      <BlockList nodes={blocks} defaultRevealSolutions={defaultRevealSolutions} />
+    </div>
+  );
+});

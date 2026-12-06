@@ -10,7 +10,6 @@ import {
 
 export interface AlphaTrack3D {
   id: number;
-  impactNm: number;
   angleDeg: number;
   sign: 1 | -1;
 }

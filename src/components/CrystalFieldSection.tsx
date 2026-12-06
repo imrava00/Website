@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { AlertTriangle, CheckCircle2, GitCompareArrows } from 'lucide-react';
 import {
   CFT_BENCHMARKS,
@@ -113,9 +114,7 @@ export function CrystalFieldSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="border-b border-slate-200 pb-6">
-          <p className="text-xs font-medium text-blue-700">
-            Theory 06 · Coordination Chemistry
-          </p>
+          <ToolChapterKicker toolId="crystal-field" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Crystal Field Splitting &amp; Spin-State Explorer
           </h1>

@@ -1,6 +1,11 @@
+import type { PageId } from '../App';
 import { KatexInline } from './KatexInline';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (page: PageId) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="border-t border-slate-200 bg-slate-50 py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -31,11 +36,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 text-xs text-slate-500">
+        <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
             © <span className="font-latex">2026</span> Imanuel Rava. All rights reserved. Atomic
             weights per IUPAC standard intervals.
           </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="#problem-sets"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('problem-sets');
+              }}
+              className="hover:text-slate-900 hover:underline underline-offset-4"
+            >
+              Problem Sets
+            </a>
+          </div>
         </div>
       </div>
     </footer>

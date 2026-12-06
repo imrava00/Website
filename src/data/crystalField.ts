@@ -395,10 +395,8 @@ export interface CrystalFieldResult {
   effectiveSplitCmInv: number; // Delta_o or Delta_t
   splitLabel: string;
   splitTex: string;
-  deltaKjMol: number;
   deltaEv: number;
   lambdaNm: number;
-  absorbedColorName: string;
   solutionColorNote: string;
   swatchHex: string;
   selectionRuleNote: string;
@@ -420,29 +418,28 @@ export interface CrystalFieldResult {
 }
 
 function estimateSolutionColor(lambdaNm: number): {
-  absorbed: string;
   solution: string;
   swatchHex: string;
 } {
   if (lambdaNm < 400) {
-    return { absorbed: 'Ultraviolet (<400 nm)', solution: 'Colorless / Pale Yellow', swatchHex: '#fef9c3' };
+    return { solution: 'Colorless / Pale Yellow', swatchHex: '#fef9c3' };
   }
   if (lambdaNm < 450) {
-    return { absorbed: 'Violet (400–450 nm)', solution: 'Yellow-Amber', swatchHex: '#fbbf24' };
+    return { solution: 'Yellow-Amber', swatchHex: '#fbbf24' };
   }
   if (lambdaNm < 490) {
-    return { absorbed: 'Blue (450–490 nm)', solution: 'Orange-Red', swatchHex: '#f97316' };
+    return { solution: 'Orange-Red', swatchHex: '#f97316' };
   }
   if (lambdaNm < 560) {
-    return { absorbed: 'Green (490–560 nm)', solution: 'Purple-Magenta', swatchHex: '#a855f7' };
+    return { solution: 'Purple-Magenta', swatchHex: '#a855f7' };
   }
   if (lambdaNm < 600) {
-    return { absorbed: 'Yellow (560–600 nm)', solution: 'Violet-Blue', swatchHex: '#4f46e5' };
+    return { solution: 'Violet-Blue', swatchHex: '#4f46e5' };
   }
   if (lambdaNm < 750) {
-    return { absorbed: 'Red-Orange (600–750 nm)', solution: 'Blue-Green', swatchHex: '#06b6d4' };
+    return { solution: 'Blue-Green', swatchHex: '#06b6d4' };
   }
-  return { absorbed: 'Near-IR (>750 nm)', solution: 'Pale Blue / Colorless', swatchHex: '#e0f2fe' };
+  return { solution: 'Pale Blue / Colorless', swatchHex: '#e0f2fe' };
 }
 
 export function computeCrystalFieldState(
@@ -695,10 +692,8 @@ export function computeCrystalFieldState(
     effectiveSplitCmInv,
     splitLabel,
     splitTex,
-    deltaKjMol: effectiveSplitCmInv * 0.0119627,
     deltaEv: effectiveSplitCmInv / 8065.54,
     lambdaNm,
-    absorbedColorName: colorEst.absorbed,
     solutionColorNote: colorEst.solution,
     swatchHex: colorEst.swatchHex,
     selectionRuleNote,

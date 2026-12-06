@@ -187,7 +187,7 @@ export function CrystalFieldDiagram({
       ? `Strong-field regime: $\\Delta_o\\;(${result.deltaOCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}}) > P\\;(${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$ favors spin pairing`
       : `Weak-field regime: $\\Delta_o\\;(${result.deltaOCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}}) < P\\;(${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$ favors maximum spin multiplicity`
     : geometry === 'tetrahedral'
-      ? `Tetrahedral splitting $\\Delta_t \\approx \\tfrac{4}{9}\\Delta_o\\;(${result.effectiveSplitCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$ is smaller than $P\\;(${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$, keeping complex high-spin`
+      ? `Tetrahedral splitting $\\Delta_t \\approx \\dfrac{4}{9}\\Delta_o\\;(${result.effectiveSplitCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$ is smaller than $P\\;(${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})$, keeping complex high-spin`
       : geometry === 'square-planar'
         ? `Large axial loss stabilizes $d_{z^2}$ and raises $d_{x^2-y^2}$ strongly, favoring low-spin pairing`
         : `Ground-state electron count yields ${result.unpairedCount} unpaired electron${result.unpairedCount === 1 ? '' : 's'} ($S = ${result.spinTotalS.toFixed(1)}$)`;

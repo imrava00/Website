@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { GoldFoilViewer3D, type AlphaTrack3D } from './GoldFoilViewer3D';
@@ -82,7 +83,6 @@ export function GoldFoilSection() {
         if (i >= batchSize - 10) {
           spawned.push({
             id: nextIdRef.current++,
-            impactNm: bFm,
             angleDeg,
             sign: Math.random() > 0.5 ? 1 : -1,
           });
@@ -128,9 +128,7 @@ export function GoldFoilSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 02 · Foundational Apparatus
-        </p>
+        <ToolChapterKicker toolId="gold-foil" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Gold Foil Experiment
         </h1>
@@ -179,7 +177,7 @@ export function GoldFoilSection() {
             >
               {TARGET_FOILS.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.name} — {f.symbol} (Z = {f.z})
+                  {f.name.replace(' Foil', '')}
                 </option>
               ))}
             </select>

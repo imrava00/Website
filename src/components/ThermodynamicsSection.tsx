@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -433,9 +434,7 @@ export function ThermodynamicsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="border-b border-slate-200 pb-6">
-          <p className="text-xs font-medium text-blue-700">
-            Theory 09 · Chemical Thermodynamics
-          </p>
+          <ToolChapterKicker toolId="thermodynamics-phase" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Gibbs Free Energy, Van&apos;t Hoff &amp; Reaction Extent
           </h1>

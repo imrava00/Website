@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Droplets, Pause, Play, RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { TitrationViewer3D } from './TitrationViewer3D';
@@ -382,9 +383,7 @@ export function TitrationSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 04 · Volumetric Bench
-        </p>
+        <ToolChapterKicker toolId="titration" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           3D Acid-Base Titration Workbench
         </h1>
@@ -590,8 +589,6 @@ export function TitrationSection() {
               indicatorOpacity={appearance.opacity}
               isDripping={autoTitrate}
               dropTriggerCount={dropTriggerCount}
-              titrantLabel={system.titrantFormula}
-              analyteLabel={system.analyteFormula}
             />
           </div>
 

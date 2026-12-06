@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { ArrowLeftRight, Unplug, Zap } from 'lucide-react';
 import { GalvanicCellViewer3D } from './GalvanicCellViewer3D';
 import { KatexInline } from './KatexInline';
@@ -183,9 +184,7 @@ export function GalvanicCellSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 07 · Electrochemistry Bench
-        </p>
+        <ToolChapterKicker toolId="galvanic-cell" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Galvanic Cell &amp; Nernst Potentiometer
         </h1>

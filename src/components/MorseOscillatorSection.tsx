@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -358,9 +359,7 @@ export function MorseOscillatorSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="border-b border-slate-200 pb-6">
-          <p className="text-xs font-medium text-blue-700">
-            Theory 08 · Vibrational Spectroscopy
-          </p>
+          <ToolChapterKicker toolId="morse-oscillator" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Morse Potential &amp; Anharmonic Oscillator
           </h1>
@@ -650,7 +649,7 @@ export function MorseOscillatorSection() {
                   {showHarmonic && (
                     <span className="inline-flex items-center gap-1.5">
                       <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
-                      Harmonic <KatexInline tex="\frac{1}{2}k(r-r_e)^2" />
+                      Harmonic <KatexInline tex="\dfrac{1}{2}k(r-r_e)^2" />
                     </span>
                   )}
                   <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">

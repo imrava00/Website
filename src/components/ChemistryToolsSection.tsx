@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +12,17 @@ import {
   X,
 } from 'lucide-react';
 import type { PageId } from '../App';
+import {
+  ALL_CHAPTERS,
+  CHEMISTRY_TOOLS,
+  LAB_CHAPTERS,
+  LAB_TOOLS,
+  THEORETICAL_CHAPTERS,
+  THEORETICAL_TOOLS,
+  type ChapterDefinition,
+  type EnrichedToolEntry,
+  type ToolCategory,
+} from '../data/chemistryCurriculum';
 import { KatexProse } from './KatexInline';
 
 const AtomicOrbitalsSection = lazy(() =>
@@ -23,8 +34,14 @@ const CalorimetrySection = lazy(() =>
 const CathodeRaySection = lazy(() =>
   import('./CathodeRaySection').then((m) => ({ default: m.CathodeRaySection }))
 );
+const ChromatographySection = lazy(() =>
+  import('./ChromatographySection').then((m) => ({ default: m.ChromatographySection }))
+);
 const CrystalFieldSection = lazy(() =>
   import('./CrystalFieldSection').then((m) => ({ default: m.CrystalFieldSection }))
+);
+const DewarChattSection = lazy(() =>
+  import('./DewarChattSection').then((m) => ({ default: m.DewarChattSection }))
 );
 const DistillationSection = lazy(() =>
   import('./DistillationSection').then((m) => ({ default: m.DistillationSection }))
@@ -71,6 +88,9 @@ const ParticleBoxSection = lazy(() =>
 const PeriodicTableSection = lazy(() =>
   import('./PeriodicTableSection').then((m) => ({ default: m.PeriodicTableSection }))
 );
+const PourbaixSection = lazy(() =>
+  import('./PourbaixSection').then((m) => ({ default: m.PourbaixSection }))
+);
 const SpeciationSection = lazy(() =>
   import('./SpeciationSection').then((m) => ({ default: m.SpeciationSection }))
 );
@@ -86,279 +106,28 @@ const TitrationSection = lazy(() =>
 const VseprWorkbench = lazy(() =>
   import('./VseprWorkbench').then((m) => ({ default: m.VseprWorkbench }))
 );
-
-type ChemistryToolId = Exclude<PageId, 'about' | 'competitions' | 'chemistry-tools'>;
-
-type ToolCategory = 'lab' | 'theoretical';
+const RydbergPrismSection = lazy(() =>
+  import('./RydbergPrismSection').then((m) => ({ default: m.RydbergPrismSection }))
+);
+const CyclicVoltammetrySection = lazy(() =>
+  import('./CyclicVoltammetrySection').then((m) => ({ default: m.CyclicVoltammetrySection }))
+);
+const SlaterShieldingSection = lazy(() =>
+  import('./SlaterShieldingSection').then((m) => ({ default: m.SlaterShieldingSection }))
+);
 
 interface ChemistryToolsSectionProps {
-  activePage: Exclude<PageId, 'about' | 'competitions'>;
+  activePage: Exclude<PageId, 'about' | 'competitions' | 'problem-sets' | 'admin'>;
   onNavigate: (page: PageId) => void;
 }
 
-interface ToolEntry {
-  id: ChemistryToolId;
-  category: ToolCategory;
-  indexLabel: string;
-  title: string;
-  scopeMeta: string;
-  description: string;
-  ctaLabel: string;
-}
-
-const LAB_TOOLS: ToolEntry[] = [
-  {
-    id: 'cathode-ray',
-    category: 'lab',
-    indexLabel: 'Lab 01 · Foundational Apparatus',
-    title: 'Cathode Ray Experiment',
-    scopeMeta: 'J.J. Thomson (1897) · $E$ & $B$ Fields · $e/m_e$',
-    description:
-      'Deflect an electron beam across parallel electric plates and perpendicular magnetic fields, balance crossed fields ($E = vB$), and measure the universal $e/m_e$ ratio.',
-    ctaLabel: 'Open Cathode Ray Tube',
-  },
-  {
-    id: 'gold-foil',
-    category: 'lab',
-    indexLabel: 'Lab 02 · Foundational Apparatus',
-    title: 'Gold Foil Experiment',
-    scopeMeta: 'Rutherford (1909) · $\\alpha$-Scattering · Nucleus',
-    description:
-      'Compare Thomson plum-pudding vs. Rutherford nuclear scattering across $\\mathrm{Au}$, $\\mathrm{Ag}$, and $\\mathrm{Al}$ foils with live $\\alpha$ trajectories, backscatter counts, and closest approach.',
-    ctaLabel: 'Open Gold Foil Experiment',
-  },
-  {
-    id: 'oil-drop',
-    category: 'lab',
-    indexLabel: 'Lab 03 · Foundational Apparatus',
-    title: 'Oil Drop Experiment',
-    scopeMeta: 'Millikan (1909) · Stokes Law · Quantized $e$',
-    description:
-      'Determine droplet mass from terminal velocity, tune plate voltage to suspend charged droplets under X-ray ionization, and log integer multiples of $e$.',
-    ctaLabel: 'Open Oil Drop Experiment',
-  },
-  {
-    id: 'titration',
-    category: 'lab',
-    indexLabel: 'Lab 04 · Volumetric Bench',
-    title: 'Titration Tools',
-    scopeMeta: '3D Burette · Exact $\\mathrm{pH}$ Curve · Indicators',
-    description:
-      'Dispense titrant from a graduated 3D burette into a stirred flask with live digital $\\mathrm{pH}$ readout, indicator color changes, and real-time titration curves.',
-    ctaLabel: 'Open Titration Tools',
-  },
-  {
-    id: 'spectrophotometry',
-    category: 'lab',
-    indexLabel: 'Lab 05 · Optical Spectroscopy',
-    title: 'UV-Vis Spectrophotometry',
-    scopeMeta: 'Monochromator · Quartz Cuvette · Beer-Lambert',
-    description:
-      'Tune a 3D diffraction grating monochromator across visible wavelengths $\\lambda$, measure sample absorbance and transmittance, and fit Beer-Lambert calibration curves.',
-    ctaLabel: 'Open Spectrophotometer',
-  },
-  {
-    id: 'calorimetry',
-    category: 'lab',
-    indexLabel: 'Lab 06 · Thermochemistry Bench',
-    title: 'Calorimetry & Enthalpy',
-    scopeMeta: 'Insulated Vessel · Thermistor · $\\Delta H_{\\mathrm{rxn}}$',
-    description:
-      'Run exothermic and endothermic reactions inside an insulated 3D calorimeter, record live $T$ vs. $t$ thermograms, and extract molar enthalpy.',
-    ctaLabel: 'Open Calorimeter',
-  },
-  {
-    id: 'galvanic-cell',
-    category: 'lab',
-    indexLabel: 'Lab 07 · Electrochemistry Bench',
-    title: 'Galvanic Cell & Nernst Potentiometer',
-    scopeMeta: 'Half-Cells · Salt Bridge · Nernst Equation',
-    description:
-      'Assemble two metal-ion half-cells with an aqueous $\\mathrm{KNO_3}$ salt bridge, observe 3D electron and ion flow, and measure non-standard potentials via the Nernst equation.',
-    ctaLabel: 'Open Galvanic Cell',
-  },
-  {
-    id: 'flame-test',
-    category: 'lab',
-    indexLabel: 'Lab 08 · Atomic Spectroscopy',
-    title: 'Flame Test & Emission Spectroscope',
-    scopeMeta: 'Bunsen Burner · Cobalt Filter · NIST Line Spectrum',
-    description:
-      'Introduce metal chloride salts into a tunable 3D Bunsen burner flame, slide in a cobalt-blue filter to isolate potassium, and inspect atomic emission lines.',
-    ctaLabel: 'Open Flame Test Lab',
-  },
-  {
-    id: 'gas-laws',
-    category: 'lab',
-    indexLabel: 'Lab 09 · Kinetic Molecular Theory',
-    title: 'Gas Laws & Piston Compression',
-    scopeMeta: '3D Piston · Bourdon Gauge · Ideal vs. Van der Waals',
-    description:
-      'Compress and heat real gases inside a 3D borosilicate cylinder with animated molecular collisions, live Bourdon gauge readouts, and $P\\text{–}V$ isotherm curves.',
-    ctaLabel: 'Open Gas Laws Lab',
-  },
-  {
-    id: 'kinetics-lab',
-    category: 'lab',
-    indexLabel: 'Lab 10 · Reaction Dynamics',
-    title: 'Chemical Kinetics & Iodine Clock',
-    scopeMeta: 'Thermostat Bath · Gas Syringe · Arrhenius $E_a$ Fit',
-    description:
-      'Time iodine clock transitions, dye bleaching, and $\\mathrm{H_2O_2}$ decomposition in a 3D stirred reactor and construct Arrhenius plots to determine activation energy.',
-    ctaLabel: 'Open Kinetics Lab',
-  },
-  {
-    id: 'electrolysis-lab',
-    category: 'lab',
-    indexLabel: 'Lab 11 · Electrochemistry & Faraday’s Law',
-    title: 'Electrolysis & Faraday Apparatus',
-    scopeMeta: 'Hofmann Tubes · Electroplating · $Q = It$',
-    description:
-      'Drive aqueous electrolysis with a DC power supply, observe real-time metal plating and stoichiometric $\\mathrm{H_2}/\\mathrm{O_2}/\\mathrm{Cl_2}$ gas evolution, and quantify Faraday yields.',
-    ctaLabel: 'Open Electrolysis Lab',
-  },
-  {
-    id: 'distillation-lab',
-    category: 'lab',
-    indexLabel: 'Lab 12 · Phase Separation & VLE',
-    title: 'Fractional & Vacuum Distillation',
-    scopeMeta: 'Vigreux Column · Antoine VLE · Azeotrope',
-    description:
-      'Separate binary liquid mixtures across multi-plate Vigreux glassware under atmospheric or vacuum pressure with live $T\\text{-}x\\text{-}y$ phase diagrams and distillate tracking.',
-    ctaLabel: 'Open Distillation Lab',
-  },
-];
-
-const THEORETICAL_TOOLS: ToolEntry[] = [
-  {
-    id: 'periodic-table',
-    category: 'theoretical',
-    indexLabel: 'Theory 01 · Reference Matrix',
-    title: 'Periodic Table of the Elements',
-    scopeMeta: '118 Elements · Bohr Shells · Periodic Trends',
-    description:
-      'Inspect electron configurations, atomic radii, electron affinities, ionization energies, and Pauling electronegativities with Period and Group trend plots.',
-    ctaLabel: 'Open Periodic Table',
-  },
-  {
-    id: 'atomic-orbitals',
-    category: 'theoretical',
-    indexLabel: 'Theory 02 · Quantum Wavefunctions',
-    title: 'Hydrogenic Atomic Orbitals',
-    scopeMeta: '$n = 1\\text{–}4$ · 3D Isosurfaces · Radial Penetration',
-    description:
-      'Explore real spherical harmonics and full 3D hydrogenic wavefunctions $\\psi_{nlm}$ alongside 2D planar cross-sections, radial distribution nodes, and shell penetration.',
-    ctaLabel: 'Open Atomic Orbitals',
-  },
-  {
-    id: 'molecular-orbitals',
-    category: 'theoretical',
-    indexLabel: 'Theory 03 · LCAO-MO Theory',
-    title: 'Diatomic Molecular Orbitals',
-    scopeMeta: '$\\mathrm{H_2}$ to $\\mathrm{Ne_2}$ · $\\mathrm{CO},\\;\\mathrm{NO},\\;\\mathrm{CN}$ · Redox States',
-    description:
-      'Compare $2s\\text{–}2p$ configuration mixing, Walsh-style energy correlation diagrams, 3D orbital lobes, axial density profiles, and oxidation-state bond order.',
-    ctaLabel: 'Open Molecular Orbitals',
-  },
-  {
-    id: 'molecular-geometry',
-    category: 'theoretical',
-    indexLabel: 'Theory 04 · VSEPR & Polarity',
-    title: 'Molecular Geometry & Dipole Explorer',
-    scopeMeta: '$\\mathrm{AX_2}$ to $\\mathrm{AX_6}$ · 3D Dipoles · Symmetry Elements',
-    description:
-      'Manipulate steric numbers and lone pairs in real-time 3D, overlay bond/net dipole vectors $\\vec{\\mu}$ and point-group symmetry, and deform angles via Coulson hybridization.',
-    ctaLabel: 'Open Molecular Geometry',
-  },
-  {
-    id: 'hsab',
-    category: 'theoretical',
-    indexLabel: 'Theory 05 · Reactivity & Descriptors',
-    title: 'Hard & Soft Acids and Bases (HSAB)',
-    scopeMeta: 'Parr–Pearson $\\eta/S$ · Klopman–Salem · Competition',
-    description:
-      'Evaluate Lewis acid–base complementarity using chemical hardness $\\eta$, Mulliken electronegativity $\\chi$, frontier orbital alignment, and partner displacement rankings.',
-    ctaLabel: 'Open HSAB Analyzer',
-  },
-  {
-    id: 'crystal-field',
-    category: 'theoretical',
-    indexLabel: 'Theory 06 · Coordination Chemistry',
-    title: 'Crystal Field Splitting & Spin-State Explorer',
-    scopeMeta: '$d^1\\text{–}d^9$ · High/Low Spin · $\\mathrm{CFSE}$ & $\\mu_{\\mathrm{eff}}$',
-    description:
-      'Analyze $d$-orbital splitting across octahedral, tetrahedral, square-planar, and Jahn-Teller complexes, spin-pairing competition, magnetic moments, and $d\\text{–}d$ color.',
-    ctaLabel: 'Open Crystal Field Explorer',
-  },
-  {
-    id: 'equation-balancer',
-    category: 'theoretical',
-    indexLabel: 'Theory 07 · Stoichiometry',
-    title: 'Chemical Equation Balancer',
-    scopeMeta: 'Matrix $A$ · Animated RREF · Null Space Kernel',
-    description:
-      'Balance molecular, coordination, and ionic equations by reducing atom and charge conservation matrices to exact rational RREF and scaling $\\ker(A)$.',
-    ctaLabel: 'Open Equation Balancer',
-  },
-  {
-    id: 'morse-oscillator',
-    category: 'theoretical',
-    indexLabel: 'Theory 08 · Vibrational Spectroscopy',
-    title: 'Morse Potential & Anharmonic Oscillator',
-    scopeMeta: 'Anharmonic Well · Eigenfunctions $\\psi_v$ · Isotope Shift',
-    description:
-      'Compare harmonic parabolas against exact Morse potentials, inspect analytical vibrational wavefunctions, and compute IR overtones and deuteration shifts.',
-    ctaLabel: 'Open Morse Oscillator',
-  },
-  {
-    id: 'thermodynamics-phase',
-    category: 'theoretical',
-    indexLabel: 'Theory 09 · Chemical Thermodynamics',
-    title: 'Gibbs Free Energy & Equilibrium Well',
-    scopeMeta: '$\\Delta G^\\circ(T)$ Crossover · Van’t Hoff $K_{\\mathrm{eq}}$ · Extent $\\xi$',
-    description:
-      'Explore temperature-driven spontaneity flips, crossover temperatures $T^*$, reaction quotient driving forces, and convex Gibbs energy wells across reaction extent.',
-    ctaLabel: 'Open Thermodynamics Explorer',
-  },
-  {
-    id: 'speciation-equilibria',
-    category: 'theoretical',
-    indexLabel: 'Theory 10 · Ionic Equilibria',
-    title: 'Polyprotic Speciation & Bjerrum Diagrams',
-    scopeMeta: '$\\alpha_k(\\mathrm{pH})$ · Sillén Log Plot · Van Slyke $\\beta$',
-    description:
-      'Trace fractional protonation states, logarithmic Sillén-Bjerrum concentration lines, average bound protons, and Van Slyke buffer capacity from $\\mathrm{pH}\\;0\\text{ to }14$.',
-    ctaLabel: 'Open Speciation Explorer',
-  },
-  {
-    id: 'particle-box',
-    category: 'theoretical',
-    indexLabel: 'Theory 11 · Quantum Mechanics',
-    title: 'Particle in a Box & Polyene FEMO',
-    scopeMeta: '$E_n \\propto n^2/L^2$ · Finite Tunneling · $\\lambda_{\\max}$',
-    description:
-      'Compare infinite and finite square-well eigenstates, barrier tunneling probabilities, and free-electron $\\mathrm{HOMO} \\to \\mathrm{LUMO}$ absorptions in conjugated polyenes.',
-    ctaLabel: 'Open Quantum Well',
-  },
-  {
-    id: 'huckel-mo',
-    category: 'theoretical',
-    indexLabel: 'Theory 12 · Conjugated Pi Systems',
-    title: 'Hückel Molecular Orbital Explorer',
-    scopeMeta: 'Frost Circle · $\\mathrm{DE}_\\pi$ · Coulson $p_{rs},\\;q_r$',
-    description:
-      'Diagonalize topological $\\pi$-Hamiltonians for cyclic, linear, and heterocyclic systems to inspect Frost–Musulin circles, LCAO $p_z$ lobes, and $4n+2$ aromaticity.',
-    ctaLabel: 'Open Hückel MO',
-  },
-];
-
-const CHEMISTRY_TOOLS: ToolEntry[] = [...LAB_TOOLS, ...THEORETICAL_TOOLS];
-
 function ToolCard({
   tool,
+  showChapterInKicker,
   onNavigate,
 }: {
-  tool: ToolEntry;
+  tool: EnrichedToolEntry;
+  showChapterInKicker: boolean;
   onNavigate: (page: PageId) => void;
 }) {
   const isLab = tool.category === 'lab';
@@ -370,7 +139,17 @@ function ToolCard({
             isLab ? 'text-emerald-700' : 'text-blue-700'
           }`}
         >
-          {tool.indexLabel}
+          <span>{tool.moduleCode}</span>
+          <span aria-hidden="true" className="mx-1.5 text-slate-300">
+            ·
+          </span>
+          {showChapterInKicker ? (
+            <span>
+              Chapter {tool.chapterNumber}: {tool.chapterTitle}
+            </span>
+          ) : (
+            <KatexProse text={tool.sublabel} />
+          )}
         </p>
         <h3 className="mt-1.5 font-serif text-xl font-semibold text-slate-900">
           <a
@@ -381,7 +160,7 @@ function ToolCard({
             }}
             className="hover:text-blue-700 transition-colors"
           >
-            {tool.title}
+            <KatexProse text={tool.title} />
           </a>
         </h3>
         <p className="mt-1 text-xs text-slate-500">
@@ -409,11 +188,141 @@ function ToolCard({
   );
 }
 
+function CategoryOverviewSection({
+  category,
+  title,
+  subtitle,
+  chapters,
+  tools,
+  chapterFilter,
+  sortOrder,
+  onNavigate,
+}: {
+  category: ToolCategory;
+  title: string;
+  subtitle: string;
+  chapters: ChapterDefinition[];
+  tools: EnrichedToolEntry[];
+  chapterFilter: string;
+  sortOrder: 'curriculum' | 'alphabetical';
+  onNavigate: (page: PageId) => void;
+}) {
+  const isLab = category === 'lab';
+  const filteredTools = useMemo(() => {
+    const base =
+      chapterFilter === 'all' ? tools : tools.filter((t) => t.chapterId === chapterFilter);
+    return sortOrder === 'alphabetical'
+      ? [...base].sort((a, b) => a.title.localeCompare(b.title))
+      : base;
+  }, [tools, chapterFilter, sortOrder]);
+
+  if (filteredTools.length === 0) return null;
+
+  const visibleChapters = chapters.filter(
+    (ch) => chapterFilter === 'all' || ch.id === chapterFilter
+  );
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div className="flex items-center gap-2.5">
+          <span
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
+              isLab
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                : 'border-blue-200 bg-blue-50 text-blue-700'
+            }`}
+          >
+            {isLab ? (
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Atom className="h-4 w-4" aria-hidden="true" />
+            )}
+          </span>
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-slate-900">{title}</h2>
+            <p className="text-xs text-slate-500">
+              <KatexProse text={subtitle} />
+            </p>
+          </div>
+        </div>
+        <span
+          className={`font-mono text-xs font-medium tabular-nums ${
+            isLab ? 'text-emerald-700' : 'text-blue-700'
+          }`}
+        >
+          {filteredTools.length} {filteredTools.length === 1 ? 'Module' : 'Modules'}
+        </span>
+      </div>
+
+      {sortOrder === 'curriculum' ? (
+        <div className="mt-8 space-y-10">
+          {visibleChapters.map((chapter) => {
+            const chapterTools = filteredTools.filter((t) => t.chapterId === chapter.id);
+            if (chapterTools.length === 0) return null;
+            return (
+              <div key={chapter.id}>
+                <div className="flex flex-col gap-1 border-b border-slate-200/80 pb-2.5 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 className="font-serif text-lg font-semibold text-slate-900">
+                      <span
+                        className={`mr-2 font-sans text-xs font-semibold ${
+                          isLab ? 'text-emerald-700' : 'text-blue-700'
+                        }`}
+                      >
+                        Chapter {chapter.chapterNumber}
+                      </span>
+                      <span aria-hidden="true" className="mr-2 text-slate-300">
+                        ·
+                      </span>
+                      {chapter.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      <KatexProse text={chapter.learningFocus} />
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] font-medium text-slate-500 tabular-nums shrink-0">
+                    {chapterTools.length} {chapterTools.length === 1 ? 'Module' : 'Modules'}
+                  </span>
+                </div>
+
+                <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {chapterTools.map((tool) => (
+                    <ToolCard
+                      key={tool.id}
+                      tool={tool}
+                      showChapterInKicker={false}
+                      onNavigate={onNavigate}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredTools.map((tool) => (
+            <ToolCard
+              key={tool.id}
+              tool={tool}
+              showChapterInKicker={true}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ChemistryToolsSection({
   activePage,
   onNavigate,
 }: ChemistryToolsSectionProps) {
   const [categoryFilter, setCategoryFilter] = useState<'all' | ToolCategory>('all');
+  const [chapterFilter, setChapterFilter] = useState<string>('all');
+  const [sortOrder, setSortOrder] = useState<'curriculum' | 'alphabetical'>('curriculum');
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [switcherQuery, setSwitcherQuery] = useState('');
   const [mobileGroupTab, setMobileGroupTab] = useState<ToolCategory>('lab');
@@ -458,30 +367,48 @@ export function ChemistryToolsSection({
     };
   }, [switcherOpen]);
 
+  const availableChapters = useMemo(() => {
+    if (categoryFilter === 'lab') return LAB_CHAPTERS;
+    if (categoryFilter === 'theoretical') return THEORETICAL_CHAPTERS;
+    return ALL_CHAPTERS;
+  }, [categoryFilter]);
+
+  const handleCategoryChange = (nextCategory: 'all' | ToolCategory) => {
+    setCategoryFilter(nextCategory);
+    if (
+      chapterFilter !== 'all' &&
+      nextCategory !== 'all' &&
+      !ALL_CHAPTERS.some((ch) => ch.id === chapterFilter && ch.category === nextCategory)
+    ) {
+      setChapterFilter('all');
+    }
+  };
+
   const normalizedQuery = switcherQuery.trim().toLowerCase();
-  const matchesQuery = (tool: ToolEntry) => {
+  const matchesQuery = (tool: EnrichedToolEntry) => {
     if (!normalizedQuery) return true;
     const cleanScope = tool.scopeMeta.replace(/[\\${}]/g, '').toLowerCase();
+    const cleanSublabel = tool.sublabel.replace(/[\\${}]/g, '').toLowerCase();
+    const chapterText = `chapter ${tool.chapterNumber} ${tool.chapterTitle}`.toLowerCase();
     return (
       tool.title.toLowerCase().includes(normalizedQuery) ||
       cleanScope.includes(normalizedQuery) ||
-      tool.indexLabel.toLowerCase().includes(normalizedQuery)
+      tool.moduleCode.toLowerCase().includes(normalizedQuery) ||
+      cleanSublabel.includes(normalizedQuery) ||
+      chapterText.includes(normalizedQuery)
     );
   };
 
-  const activeCategoryIdx = activeTool
-    ? activeTool.category === 'lab'
-      ? LAB_TOOLS.findIndex((t) => t.id === activeTool.id)
-      : THEORETICAL_TOOLS.findIndex((t) => t.id === activeTool.id)
-    : -1;
-  const activeBadgeLabel =
-    activeTool && activeCategoryIdx >= 0
-      ? `${activeTool.category === 'lab' ? 'Lab' : 'Theory'} ${String(activeCategoryIdx + 1).padStart(2, '0')}`
-      : '';
+  const showLabSection =
+    (categoryFilter === 'all' || categoryFilter === 'lab') &&
+    (chapterFilter === 'all' || chapterFilter.startsWith('lab-'));
+  const showTheoreticalSection =
+    (categoryFilter === 'all' || categoryFilter === 'theoretical') &&
+    (chapterFilter === 'all' || chapterFilter.startsWith('theory-'));
 
   return (
     <div className="bg-slate-50">
-      {/* Dedicated Tool Sub-Navigation Bar (compact single-row across all modules) */}
+      {/* Dedicated Tool Sub-Navigation Bar */}
       {!isOverview && activeTool && (
         <div className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -497,20 +424,28 @@ export function ChemistryToolsSection({
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Chemistry Tools
               </a>
-              <span aria-hidden="true" className="hidden md:inline shrink-0 text-slate-300">
+              <span aria-hidden="true" className="hidden lg:inline shrink-0 text-slate-300">
                 /
               </span>
               <span
-                className={`hidden md:inline shrink-0 font-medium ${
+                className={`hidden lg:inline shrink-0 font-medium ${
                   activeTool.category === 'lab' ? 'text-emerald-700' : 'text-blue-700'
                 }`}
               >
                 {activeTool.category === 'lab' ? 'Lab Simulation' : 'Theoretical Simulation'}
               </span>
+              <span aria-hidden="true" className="hidden md:inline shrink-0 text-slate-300">
+                /
+              </span>
+              <span className="hidden md:inline truncate max-w-[240px] text-slate-500">
+                Chapter {activeTool.chapterNumber}: {activeTool.chapterTitle}
+              </span>
               <span aria-hidden="true" className="shrink-0 text-slate-300">
                 /
               </span>
-              <span className="truncate text-slate-700">{activeTool.title}</span>
+              <span className="truncate text-slate-800 font-medium">
+                <KatexProse text={activeTool.title} />
+              </span>
             </div>
 
             <nav
@@ -551,12 +486,14 @@ export function ChemistryToolsSection({
                         activeTool.category === 'lab' ? 'text-emerald-700' : 'text-blue-700'
                       }`}
                     >
-                      {activeBadgeLabel}
+                      {activeTool.moduleCode}
                     </span>
                     <span className="text-slate-300 shrink-0" aria-hidden="true">
                       ·
                     </span>
-                    <span className="truncate">{activeTool.title}</span>
+                    <span className="truncate">
+                      <KatexProse text={activeTool.title} />
+                    </span>
                   </span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform ${
@@ -570,7 +507,7 @@ export function ChemistryToolsSection({
                   <div
                     role="dialog"
                     aria-label="Quick experiment and tool switcher"
-                    className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,700px)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg sm:left-auto sm:right-0"
+                    className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,720px)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg sm:left-auto sm:right-0"
                   >
                     {/* Top Search + Mobile Category Switch */}
                     <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
@@ -584,7 +521,7 @@ export function ChemistryToolsSection({
                           type="text"
                           value={switcherQuery}
                           onChange={(e) => setSwitcherQuery(e.target.value)}
-                          placeholder="Filter experiments or topics..."
+                          placeholder="Filter experiments, chapters, or topics..."
                           className="h-8 w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-7 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
                         />
                         {switcherQuery && (
@@ -599,11 +536,10 @@ export function ChemistryToolsSection({
                         )}
                       </div>
 
-                      {/* Mobile-only category select so small screens show one column cleanly */}
                       <select
                         aria-label="Filter mobile tool directory group"
                         value={mobileGroupTab}
-                        onChange={(e) => setMobileGroupTab(e.target.value as 'lab' | 'theoretical')}
+                        onChange={(e) => setMobileGroupTab(e.target.value as ToolCategory)}
                         className="h-8 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:bg-white focus:outline-none cursor-pointer sm:hidden"
                       >
                         <option value="lab">Labs ({LAB_TOOLS.length})</option>
@@ -611,53 +547,72 @@ export function ChemistryToolsSection({
                       </select>
                     </div>
 
-                    {/* Two-Column Directory (Zero Scrolling on Desktop) */}
-                    <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {/* Two-Column Directory Grouped by Chapter */}
+                    <div className="mt-3 max-h-[68vh] overflow-y-auto grid grid-cols-1 gap-4 sm:grid-cols-2">
                       {/* Column 1: Lab Simulations */}
                       <div
                         className={`${
                           mobileGroupTab === 'lab' || normalizedQuery ? 'block' : 'hidden sm:block'
                         }`}
                       >
-                        <div className="mb-1.5 flex items-center justify-between px-2 text-[11px] font-semibold text-emerald-700">
+                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-emerald-700">
                           <span className="inline-flex items-center gap-1.5">
                             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                             Lab Simulation
                           </span>
                           <span className="font-mono tabular-nums">{LAB_TOOLS.length}</span>
                         </div>
-                        <div className="space-y-0.5">
-                          {LAB_TOOLS.map((tool, idx) => {
-                            if (!matchesQuery(tool)) return null;
-                            const isSelected = tool.id === activeTool.id;
+                        <div className="space-y-2.5">
+                          {LAB_CHAPTERS.map((chapter) => {
+                            const chapterTools = LAB_TOOLS.filter(
+                              (t) => t.chapterId === chapter.id && matchesQuery(t)
+                            );
+                            if (chapterTools.length === 0) return null;
                             return (
-                              <button
-                                key={tool.id}
-                                type="button"
-                                onClick={() => {
-                                  setSwitcherOpen(false);
-                                  onNavigate(tool.id);
-                                }}
-                                className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-emerald-50 font-semibold text-emerald-900'
-                                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                                }`}
-                              >
-                                <span className="flex min-w-0 items-center gap-2">
-                                  <span
-                                    className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                                      isSelected ? 'text-emerald-700' : 'text-slate-400'
-                                    }`}
-                                  >
-                                    {String(idx + 1).padStart(2, '0')}
-                                  </span>
-                                  <span className="truncate">{tool.title}</span>
-                                </span>
-                                {isSelected && (
-                                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
-                                )}
-                              </button>
+                              <div key={chapter.id}>
+                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400">
+                                  Ch. {chapter.chapterNumber} · {chapter.title}
+                                </p>
+                                <div className="space-y-0.5">
+                                  {chapterTools.map((tool) => {
+                                    const isSelected = tool.id === activeTool.id;
+                                    return (
+                                      <button
+                                        key={tool.id}
+                                        type="button"
+                                        onClick={() => {
+                                          setSwitcherOpen(false);
+                                          onNavigate(tool.id);
+                                        }}
+                                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                                          isSelected
+                                            ? 'bg-emerald-50 font-semibold text-emerald-900'
+                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                                        }`}
+                                      >
+                                        <span className="flex min-w-0 items-center gap-2">
+                                          <span
+                                            className={`font-mono text-[11px] tabular-nums shrink-0 ${
+                                              isSelected ? 'text-emerald-700' : 'text-slate-400'
+                                            }`}
+                                          >
+                                            {String(tool.moduleNumber).padStart(2, '0')}
+                                          </span>
+                                          <span className="truncate">
+                                            <KatexProse text={tool.title} />
+                                          </span>
+                                        </span>
+                                        {isSelected && (
+                                          <Check
+                                            className="h-3.5 w-3.5 shrink-0 text-emerald-700"
+                                            aria-hidden="true"
+                                          />
+                                        )}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
                             );
                           })}
                         </div>
@@ -671,45 +626,66 @@ export function ChemistryToolsSection({
                             : 'hidden sm:block'
                         } sm:border-l sm:border-slate-100 sm:pl-4`}
                       >
-                        <div className="mb-1.5 flex items-center justify-between px-2 text-[11px] font-semibold text-blue-700">
+                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-blue-700">
                           <span className="inline-flex items-center gap-1.5">
                             <Atom className="h-3.5 w-3.5" aria-hidden="true" />
                             Theoretical Simulation
                           </span>
-                          <span className="font-mono tabular-nums">{THEORETICAL_TOOLS.length}</span>
+                          <span className="font-mono tabular-nums">
+                            {THEORETICAL_TOOLS.length}
+                          </span>
                         </div>
-                        <div className="space-y-0.5">
-                          {THEORETICAL_TOOLS.map((tool, idx) => {
-                            if (!matchesQuery(tool)) return null;
-                            const isSelected = tool.id === activeTool.id;
+                        <div className="space-y-2.5">
+                          {THEORETICAL_CHAPTERS.map((chapter) => {
+                            const chapterTools = THEORETICAL_TOOLS.filter(
+                              (t) => t.chapterId === chapter.id && matchesQuery(t)
+                            );
+                            if (chapterTools.length === 0) return null;
                             return (
-                              <button
-                                key={tool.id}
-                                type="button"
-                                onClick={() => {
-                                  setSwitcherOpen(false);
-                                  onNavigate(tool.id);
-                                }}
-                                className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-blue-50 font-semibold text-blue-900'
-                                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                                }`}
-                              >
-                                <span className="flex min-w-0 items-center gap-2">
-                                  <span
-                                    className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                                      isSelected ? 'text-blue-700' : 'text-slate-400'
-                                    }`}
-                                  >
-                                    {String(idx + 1).padStart(2, '0')}
-                                  </span>
-                                  <span className="truncate">{tool.title}</span>
-                                </span>
-                                {isSelected && (
-                                  <Check className="h-3.5 w-3.5 shrink-0 text-blue-700" aria-hidden="true" />
-                                )}
-                              </button>
+                              <div key={chapter.id}>
+                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400">
+                                  Ch. {chapter.chapterNumber} · {chapter.title}
+                                </p>
+                                <div className="space-y-0.5">
+                                  {chapterTools.map((tool) => {
+                                    const isSelected = tool.id === activeTool.id;
+                                    return (
+                                      <button
+                                        key={tool.id}
+                                        type="button"
+                                        onClick={() => {
+                                          setSwitcherOpen(false);
+                                          onNavigate(tool.id);
+                                        }}
+                                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                                          isSelected
+                                            ? 'bg-blue-50 font-semibold text-blue-900'
+                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                                        }`}
+                                      >
+                                        <span className="flex min-w-0 items-center gap-2">
+                                          <span
+                                            className={`font-mono text-[11px] tabular-nums shrink-0 ${
+                                              isSelected ? 'text-blue-700' : 'text-slate-400'
+                                            }`}
+                                          >
+                                            {String(tool.moduleNumber).padStart(2, '0')}
+                                          </span>
+                                          <span className="truncate">
+                                            <KatexProse text={tool.title} />
+                                          </span>
+                                        </span>
+                                        {isSelected && (
+                                          <Check
+                                            className="h-3.5 w-3.5 shrink-0 text-blue-700"
+                                            aria-hidden="true"
+                                          />
+                                        )}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
                             );
                           })}
                         </div>
@@ -745,108 +721,141 @@ export function ChemistryToolsSection({
 
       {/* Tools Hub Overview vs. Dedicated Tool View */}
       {isOverview ? (
-        <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <>
+          <section className="border-b border-slate-200 bg-white">
+            <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
-                <p className="text-sm font-medium text-blue-700">Interactive Reference Suite</p>
+                <p className="text-xs font-medium text-blue-700">Interactive Reference Suite</p>
                 <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
                   Chemistry Tools
                 </h1>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">
-                  Organized into interactive 3D laboratory apparatus simulations and theoretical
-                  computational models for electronic structure, bonding, and stoichiometry.
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Interactive 3D laboratory simulations and theoretical chemistry models organized by
+                  chapter.
                 </p>
               </div>
+            </div>
+          </section>
 
-              {/* Category Filter Dropdown */}
-              <div className="flex flex-col gap-1 self-start md:self-auto shrink-0 sm:min-w-[230px]">
-                <label
-                  htmlFor="chemistry-tools-category"
-                  className="text-[11px] font-semibold text-slate-500"
-                >
-                  Category View
-                </label>
-                <select
-                  id="chemistry-tools-category"
-                  value={categoryFilter}
-                  onChange={(e) =>
-                    setCategoryFilter(e.target.value as 'all' | 'lab' | 'theoretical')
-                  }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
-                >
-                  <option value="all">All Tools ({CHEMISTRY_TOOLS.length})</option>
-                  <option value="lab">Lab Simulation ({LAB_TOOLS.length})</option>
-                  <option value="theoretical">
-                    Theoretical Simulation ({THEORETICAL_TOOLS.length})
-                  </option>
-                </select>
+          <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              {/* Category, Chapter, and Sort Dropdowns */}
+              <div className="flex flex-wrap items-end gap-3">
+                <div className="flex w-full flex-col gap-1 sm:w-56">
+                  <label
+                    htmlFor="chemistry-tools-category"
+                    className="text-[11px] font-semibold text-slate-500"
+                  >
+                    Category View
+                  </label>
+                  <select
+                    id="chemistry-tools-category"
+                    value={categoryFilter}
+                    onChange={(e) =>
+                      handleCategoryChange(e.target.value as 'all' | ToolCategory)
+                    }
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                  >
+                    <option value="all">All Tools ({CHEMISTRY_TOOLS.length})</option>
+                    <option value="lab">Lab Simulation ({LAB_TOOLS.length})</option>
+                    <option value="theoretical">
+                      Theoretical Simulation ({THEORETICAL_TOOLS.length})
+                    </option>
+                  </select>
+                </div>
+
+                <div className="flex w-full flex-col gap-1 sm:w-80">
+                  <label
+                    htmlFor="chemistry-tools-chapter"
+                    className="text-[11px] font-semibold text-slate-500"
+                  >
+                    Chapter
+                  </label>
+                  <select
+                    id="chemistry-tools-chapter"
+                    value={chapterFilter}
+                    onChange={(e) => setChapterFilter(e.target.value)}
+                    className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                  >
+                    <option value="all">All Chapters</option>
+                    {categoryFilter === 'all' ? (
+                      <>
+                        <optgroup label="Lab Simulation">
+                          {LAB_CHAPTERS.map((ch) => (
+                            <option key={ch.id} value={ch.id}>
+                              Ch. {ch.chapterNumber} · {ch.title}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Theoretical Simulation">
+                          {THEORETICAL_CHAPTERS.map((ch) => (
+                            <option key={ch.id} value={ch.id}>
+                              Ch. {ch.chapterNumber} · {ch.title}
+                            </option>
+                          ))}
+                        </optgroup>
+                      </>
+                    ) : (
+                      availableChapters.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          Ch. {ch.chapterNumber} · {ch.title}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                </div>
+
+                <div className="flex w-full flex-col gap-1 sm:w-48">
+                  <label
+                    htmlFor="chemistry-tools-sort"
+                    className="text-[11px] font-semibold text-slate-500"
+                  >
+                    Sort Order
+                  </label>
+                  <select
+                    id="chemistry-tools-sort"
+                    value={sortOrder}
+                    onChange={(e) =>
+                      setSortOrder(e.target.value as 'curriculum' | 'alphabetical')
+                    }
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                  >
+                    <option value="curriculum">By Chapter &amp; Topic</option>
+                    <option value="alphabetical">Alphabetical (A–Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="mt-10 space-y-14">
+                {showLabSection && (
+                  <CategoryOverviewSection
+                    category="lab"
+                    title="Lab Simulation"
+                    subtitle="3D laboratory apparatus, particle experiments, spectroscopy, and analytical benchtop simulations."
+                    chapters={LAB_CHAPTERS}
+                    tools={LAB_TOOLS}
+                    chapterFilter={chapterFilter}
+                    sortOrder={sortOrder}
+                    onNavigate={onNavigate}
+                  />
+                )}
+
+                {showTheoreticalSection && (
+                  <CategoryOverviewSection
+                    category="theoretical"
+                    title="Theoretical Simulation"
+                    subtitle="Quantum mechanics, molecular structure, bonding theory, and equilibrium computational models."
+                    chapters={THEORETICAL_CHAPTERS}
+                    tools={THEORETICAL_TOOLS}
+                    chapterFilter={chapterFilter}
+                    sortOrder={sortOrder}
+                    onNavigate={onNavigate}
+                  />
+                )}
               </div>
             </div>
-
-            <div className="mt-10 space-y-12">
-              {/* Section 1: Lab Simulation */}
-              {(categoryFilter === 'all' || categoryFilter === 'lab') && (
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
-                        <FlaskConical className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h2 className="font-serif text-2xl font-semibold text-slate-900">
-                          Lab Simulation
-                        </h2>
-                        <p className="text-xs text-slate-500">
-                          3D benchtop apparatus, classical particle experiments, and volumetric titration.
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs font-medium text-emerald-700 tabular-nums">
-                      {LAB_TOOLS.length} Modules
-                    </span>
-                  </div>
-
-                  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {LAB_TOOLS.map((tool) => (
-                      <ToolCard key={tool.id} tool={tool} onNavigate={onNavigate} />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Section 2: Theoretical Simulation */}
-              {(categoryFilter === 'all' || categoryFilter === 'theoretical') && (
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
-                        <Atom className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h2 className="font-serif text-2xl font-semibold text-slate-900">
-                          Theoretical Simulation
-                        </h2>
-                        <p className="text-xs text-slate-500">
-                          <KatexProse text={'Quantum wavefunctions, Hückel $\\pi$-MOs, VSEPR geometry, HSAB descriptors, crystal field theory, thermodynamics, and exact stoichiometry.'} />
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs font-medium text-blue-700 tabular-nums">
-                      {THEORETICAL_TOOLS.length} Modules
-                    </span>
-                  </div>
-
-                  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {THEORETICAL_TOOLS.map((tool) => (
-                      <ToolCard key={tool.id} tool={tool} onNavigate={onNavigate} />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+          </section>
+        </>
       ) : (
         <Suspense
           fallback={
@@ -873,12 +882,18 @@ export function ChemistryToolsSection({
           {activePage === 'kinetics-lab' && <KineticsSection />}
           {activePage === 'electrolysis-lab' && <ElectrolysisSection />}
           {activePage === 'distillation-lab' && <DistillationSection />}
+          {activePage === 'chromatography-lab' && <ChromatographySection />}
           {activePage === 'equation-balancer' && <EquationBalancerSection />}
           {activePage === 'morse-oscillator' && <MorseOscillatorSection />}
           {activePage === 'thermodynamics-phase' && <ThermodynamicsSection />}
           {activePage === 'speciation-equilibria' && <SpeciationSection />}
+          {activePage === 'pourbaix-diagram' && <PourbaixSection />}
+          {activePage === 'dewar-chatt-duncanson' && <DewarChattSection />}
           {activePage === 'particle-box' && <ParticleBoxSection />}
           {activePage === 'huckel-mo' && <HuckelMoSection />}
+          {activePage === 'rydberg-spectroscopy' && <RydbergPrismSection />}
+          {activePage === 'cyclic-voltammetry' && <CyclicVoltammetrySection />}
+          {activePage === 'slater-shielding' && <SlaterShieldingSection />}
         </Suspense>
       )}
     </div>

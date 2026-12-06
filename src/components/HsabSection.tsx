@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { AlertTriangle, CheckCircle2, GitCompareArrows } from 'lucide-react';
 import {
   LEWIS_ACIDS,
@@ -105,9 +106,7 @@ export function HsabSection() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-blue-700">
-              Theory 05 · Reactivity &amp; Descriptors
-            </p>
+            <ToolChapterKicker toolId="hsab" />
             <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               Hard and Soft Acids &amp; Bases
             </h1>

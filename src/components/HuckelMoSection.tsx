@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -599,9 +600,7 @@ export function HuckelMoSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-blue-700">
-              Theory 12 · Conjugated Pi Systems
-            </p>
+            <ToolChapterKicker toolId="huckel-mo" />
             <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               H&uuml;ckel Molecular Orbital (<KatexInline tex="\pi\text{-HMO}" />) Explorer
             </h1>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import {
   Check,
   ChevronLeft,
@@ -141,9 +142,7 @@ export function EquationBalancerSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-blue-700">
-          Theory 07 · Stoichiometry
-        </p>
+        <ToolChapterKicker toolId="equation-balancer" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Chemical Equation Balancer
         </h1>

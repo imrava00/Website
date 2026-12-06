@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { CheckCircle2, Pause, Play, Plus, RotateCcw, Zap } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { OilDropViewer3D } from './OilDropViewer3D';
@@ -141,9 +142,7 @@ export function OilDropSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 03 · Foundational Apparatus
-        </p>
+        <ToolChapterKicker toolId="oil-drop" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Oil Drop Experiment
         </h1>

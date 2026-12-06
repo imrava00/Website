@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw, Scale } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { CathodeRayViewer3D, type CathodeRayPhysics } from './CathodeRayViewer3D';
@@ -79,9 +80,7 @@ export function CathodeRaySection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 01 · Foundational Apparatus
-        </p>
+        <ToolChapterKicker toolId="cathode-ray" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Cathode Ray Tube Experiment
         </h1>

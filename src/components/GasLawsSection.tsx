@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Gauge } from 'lucide-react';
 import { GasLawsViewer3D } from './GasLawsViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
@@ -128,9 +129,7 @@ export function GasLawsSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 09 · Kinetic Molecular Theory
-        </p>
+        <ToolChapterKicker toolId="gas-laws" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Gas Laws &amp; Piston Compression Apparatus
         </h1>

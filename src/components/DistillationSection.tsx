@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ToolChapterKicker } from './ToolChapterKicker';
 import { Flame, Pause, Play, RotateCcw } from 'lucide-react';
 import { DistillationViewer3D } from './DistillationViewer3D';
 import { KatexInline } from './KatexInline';
@@ -249,9 +250,7 @@ export function DistillationSection() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-xs font-medium text-emerald-700">
-          Lab 12 · Phase Separation &amp; VLE
-        </p>
+        <ToolChapterKicker toolId="distillation-lab" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
           Fractional &amp; Vacuum Distillation Apparatus
         </h1>
