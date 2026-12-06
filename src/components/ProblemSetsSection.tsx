@@ -120,15 +120,13 @@ export function ProblemSetsSection() {
       <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-6 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-medium tracking-wide text-blue-700">
-            Daily Writing · Problem Sets
+            Advanced Problem Sets for Olympiad & Research Preparation
           </p>
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Daily Problem Sets &amp; Mathematical Notes
+            Problem Sets Archive
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-            Original Olympiad chemistry, physical chemistry, and mathematics problem sets typeset in
-            LaTeX and KaTeX with interactive hints, aligned derivations, and complete worked
-            solutions.
+            Curated problem sets in Olympiad chemistry, physical chemistry, and mathematics, with interactive hints, aligned derivations, and complete worked solutions.
           </p>
         </div>
 
