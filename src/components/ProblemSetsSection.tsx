@@ -10,6 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import type { ProblemSetDiscipline, ProblemSetEntry } from '../types/problemSets';
+import { SEED_PROBLEM_SETS } from '../data/seedProblemSets';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 
 type DisciplineFilter = 'all' | ProblemSetDiscipline;
@@ -38,8 +39,16 @@ export function ProblemSetsSection() {
     setErrorMsg(null);
     try {
       const res = await fetch('/api/problem-sets');
-      if (!res.ok) {
-        throw new Error('Unable to load problem sets.');
+      const contentType = res.headers.get('content-type') ?? '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
+        setProblemSets(publishedSeeds);
+        setActiveId((prev) =>
+          prev && publishedSeeds.some((item) => item.id === prev)
+            ? prev
+            : publishedSeeds[0]?.id ?? null
+        );
+        return;
       }
       const data = (await res.json()) as { problemSets?: ProblemSetEntry[] };
       const list = Array.isArray(data.problemSets) ? data.problemSets : [];
@@ -47,8 +56,14 @@ export function ProblemSetsSection() {
       setActiveId((prev) =>
         prev && list.some((item) => item.id === prev) ? prev : list[0]?.id ?? null
       );
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Unable to load problem sets.');
+    } catch {
+      const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
+      setProblemSets(publishedSeeds);
+      setActiveId((prev) =>
+        prev && publishedSeeds.some((item) => item.id === prev)
+          ? prev
+          : publishedSeeds[0]?.id ?? null
+      );
     } finally {
       setLoading(false);
     }
