@@ -1,28 +1,42 @@
 import { useState, type FormEvent } from 'react';
 import { Lock, ShieldCheck, Trash2, X } from 'lucide-react';
-import { DAY_NAMES_FULL } from '../data/consultationSchedule';
+import { DAY_NAMES_FULL, getDayOfWeekFromYmd } from '../data/consultationSchedule';
 import type {
   CalendarBlockType,
+  CalendarEditScope,
   CalendarEvent,
   CalendarEventPayload,
   CalendarRecurrence,
 } from '../types/schedule';
 
+export interface CalendarSaveResult {
+  event: CalendarEvent;
+  updatedSeries?: CalendarEvent;
+  isNew: boolean;
+}
+
+export interface CalendarDeleteResult {
+  deletedId?: string;
+  updatedSeries?: CalendarEvent;
+}
+
 interface CalendarEventModalProps {
   initialEvent: CalendarEvent | null;
+  occurrenceDate: string;
   prefillDate: string;
   prefillDayOfWeek: number;
   prefillStartTime: string;
   prefillEndTime: string;
   adminToken: string;
   onClose: () => void;
-  onSaved: (event: CalendarEvent, isNew: boolean) => void;
-  onDeleted: (id: string) => void;
+  onSaved: (result: CalendarSaveResult) => void;
+  onDeleted: (result: CalendarDeleteResult) => void;
   onAuthExpired: () => void;
 }
 
 export function CalendarEventModal({
   initialEvent,
+  occurrenceDate,
   prefillDate,
   prefillDayOfWeek,
   prefillStartTime,
@@ -34,6 +48,9 @@ export function CalendarEventModal({
   onAuthExpired,
 }: CalendarEventModalProps) {
   const isEditing = initialEvent !== null;
+  const isWeeklySeries = isEditing && initialEvent.recurrence === 'weekly';
+
+  const [editScope, setEditScope] = useState<CalendarEditScope>('single');
   const [type, setType] = useState<CalendarBlockType>(initialEvent?.type ?? 'available');
   const [title, setTitle] = useState(
     initialEvent?.title ?? (type === 'available' ? 'Consultation & Tutoring' : 'Busy')
@@ -44,7 +61,7 @@ export function CalendarEventModal({
   const [dayOfWeek, setDayOfWeek] = useState<number>(
     initialEvent?.dayOfWeek ?? prefillDayOfWeek
   );
-  const [date, setDate] = useState(initialEvent?.date ?? prefillDate);
+  const [date, setDate] = useState(initialEvent?.date ?? (occurrenceDate || prefillDate));
   const [startTime, setStartTime] = useState(initialEvent?.startTime ?? prefillStartTime);
   const [endTime, setEndTime] = useState(initialEvent?.endTime ?? prefillEndTime);
   const [format, setFormat] = useState(
@@ -54,6 +71,8 @@ export function CalendarEventModal({
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const isSingleOccurrenceOverride = isWeeklySeries && editScope === 'single';
 
   const handleTypeChange = (nextType: CalendarBlockType) => {
     setType(nextType);
@@ -65,6 +84,13 @@ export function CalendarEventModal({
         setTitle('Consultation & Tutoring');
         if (!format) setFormat('Online');
       }
+    }
+  };
+
+  const handleDateChange = (nextDate: string) => {
+    setDate(nextDate);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(nextDate) && !isEditing) {
+      setDayOfWeek(getDayOfWeekFromYmd(nextDate));
     }
   };
 
@@ -80,16 +106,29 @@ export function CalendarEventModal({
       return;
     }
 
-    const payload: CalendarEventPayload = {
+    const effectiveRecurrence: CalendarRecurrence = isSingleOccurrenceOverride
+      ? 'once'
+      : recurrence;
+
+    const payload: CalendarEventPayload & {
+      editScope?: CalendarEditScope;
+      occurrenceDate?: string;
+    } = {
       type,
       title: title.trim(),
-      recurrence,
-      dayOfWeek: recurrence === 'weekly' ? dayOfWeek : undefined,
-      date: recurrence === 'once' ? date : undefined,
+      recurrence: effectiveRecurrence,
+      dayOfWeek: effectiveRecurrence === 'weekly' ? dayOfWeek : undefined,
+      date: effectiveRecurrence === 'once' ? date : undefined,
       startTime,
       endTime,
       format: format.trim(),
       note: initialEvent?.note ?? '',
+      ...(isEditing
+        ? {
+            editScope: isWeeklySeries ? editScope : 'series',
+            occurrenceDate,
+          }
+        : {}),
     };
 
     setSaving(true);
@@ -110,12 +149,20 @@ export function CalendarEventModal({
         onClose();
         return;
       }
-      const data = (await res.json()) as { event?: CalendarEvent; error?: string };
+      const data = (await res.json()) as {
+        event?: CalendarEvent;
+        updatedSeries?: CalendarEvent;
+        error?: string;
+      };
       if (!res.ok || !data.event) {
         setError(data.error ?? 'Failed to save calendar event.');
         return;
       }
-      onSaved(data.event, !isEditing);
+      onSaved({
+        event: data.event,
+        updatedSeries: data.updatedSeries,
+        isNew: !isEditing,
+      });
       onClose();
     } catch {
       setError('Network error while saving calendar event.');
@@ -129,8 +176,11 @@ export function CalendarEventModal({
     setDeleting(true);
     setError(null);
     try {
+      const query = isSingleOccurrenceOverride
+        ? `?scope=single&date=${encodeURIComponent(occurrenceDate)}`
+        : '';
       const res = await fetch(
-        `/api/admin/schedule/${encodeURIComponent(initialEvent.id)}`,
+        `/api/admin/schedule/${encodeURIComponent(initialEvent.id)}${query}`,
         {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${adminToken}` },
@@ -141,11 +191,19 @@ export function CalendarEventModal({
         onClose();
         return;
       }
+      const data = (await res.json()) as {
+        deletedId?: string;
+        updatedSeries?: CalendarEvent;
+        error?: string;
+      };
       if (!res.ok) {
-        setError('Failed to delete calendar event.');
+        setError(data.error ?? 'Failed to delete calendar event.');
         return;
       }
-      onDeleted(initialEvent.id);
+      onDeleted({
+        deletedId: data.deletedId ?? (!isSingleOccurrenceOverride ? initialEvent.id : undefined),
+        updatedSeries: data.updatedSeries,
+      });
       onClose();
     } catch {
       setError('Network error while deleting calendar event.');
@@ -177,6 +235,45 @@ export function CalendarEventModal({
         </div>
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-5">
+          {/* Scope Switcher (only when editing a weekly recurring event) */}
+          {isWeeklySeries && (
+            <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3">
+              <span className="block text-xs font-semibold text-blue-950">
+                Apply changes to
+              </span>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-md bg-white p-1 border border-blue-100">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditScope('single');
+                    setConfirmDelete(false);
+                  }}
+                  className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    editScope === 'single'
+                      ? 'bg-blue-700 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  This date ({occurrenceDate})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditScope('series');
+                    setConfirmDelete(false);
+                  }}
+                  className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    editScope === 'series'
+                      ? 'bg-blue-700 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  All weekly occurrences
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Type Switcher */}
           <div>
             <span className="block text-xs font-medium text-slate-700">Block Type</span>
@@ -225,56 +322,72 @@ export function CalendarEventModal({
           </div>
 
           {/* Recurrence & Day/Date */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {isSingleOccurrenceOverride ? (
             <div>
-              <label htmlFor="cal-ev-recurrence" className="block text-xs font-medium text-slate-700">
-                Schedule
+              <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
+                Date (WIB · overrides {occurrenceDate})
               </label>
-              <select
-                id="cal-ev-recurrence"
-                value={recurrence}
-                onChange={(e) => setRecurrence(e.target.value as CalendarRecurrence)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
-              >
-                <option value="once">Specific Date</option>
-                <option value="weekly">Every Week</option>
-              </select>
+              <input
+                id="cal-ev-date"
+                type="date"
+                required
+                value={date}
+                onChange={(e) => handleDateChange(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+              />
             </div>
-
-            {recurrence === 'weekly' ? (
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="cal-ev-dow" className="block text-xs font-medium text-slate-700">
-                  Day of Week (WIB)
+                <label htmlFor="cal-ev-recurrence" className="block text-xs font-medium text-slate-700">
+                  Schedule
                 </label>
                 <select
-                  id="cal-ev-dow"
-                  value={dayOfWeek}
-                  onChange={(e) => setDayOfWeek(Number(e.target.value))}
+                  id="cal-ev-recurrence"
+                  value={recurrence}
+                  onChange={(e) => setRecurrence(e.target.value as CalendarRecurrence)}
                   className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
                 >
-                  {DAY_NAMES_FULL.map((name, idx) => (
-                    <option key={name} value={idx}>
-                      {name}
-                    </option>
-                  ))}
+                  <option value="once">Specific Date</option>
+                  <option value="weekly">Every Week</option>
                 </select>
               </div>
-            ) : (
-              <div>
-                <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
-                  Date (WIB)
-                </label>
-                <input
-                  id="cal-ev-date"
-                  type="date"
-                  required
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
-                />
-              </div>
-            )}
-          </div>
+
+              {recurrence === 'weekly' ? (
+                <div>
+                  <label htmlFor="cal-ev-dow" className="block text-xs font-medium text-slate-700">
+                    Day of Week (WIB)
+                  </label>
+                  <select
+                    id="cal-ev-dow"
+                    value={dayOfWeek}
+                    onChange={(e) => setDayOfWeek(Number(e.target.value))}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                  >
+                    {DAY_NAMES_FULL.map((name, idx) => (
+                      <option key={name} value={idx}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
+                <div>
+                  <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
+                    Date (WIB)
+                  </label>
+                  <input
+                    id="cal-ev-date"
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => handleDateChange(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Start & End Time (WIB) */}
           <div className="grid grid-cols-2 gap-3">
@@ -337,7 +450,13 @@ export function CalendarEventModal({
                     onClick={() => void handleDelete()}
                     className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50 cursor-pointer"
                   >
-                    {deleting ? 'Deleting...' : 'Confirm Delete'}
+                    {deleting
+                      ? 'Removing...'
+                      : isSingleOccurrenceOverride
+                      ? 'Confirm Remove Date'
+                      : isWeeklySeries
+                      ? 'Confirm Delete Series'
+                      : 'Confirm Delete'}
                   </button>
                   <button
                     type="button"
@@ -354,7 +473,7 @@ export function CalendarEventModal({
                   className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Delete
+                  {isSingleOccurrenceOverride ? 'Remove This Date' : 'Delete'}
                 </button>
               )
             ) : (

@@ -191,6 +191,21 @@ function validateSchedulePayload(
     date = rawDate;
   }
 
+  let excludedDates: string[] | undefined;
+  if (Array.isArray(b.excludedDates)) {
+    const clean = Array.from(
+      new Set(
+        b.excludedDates
+          .filter((d): d is string => typeof d === 'string')
+          .map((d) => d.trim())
+          .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+      )
+    ).slice(0, 365);
+    if (clean.length > 0) {
+      excludedDates = clean;
+    }
+  }
+
   return {
     ok: true,
     data: {
@@ -199,6 +214,7 @@ function validateSchedulePayload(
       recurrence,
       dayOfWeek,
       date,
+      excludedDates,
       startTime,
       endTime,
       format,
@@ -606,6 +622,14 @@ export function createApiApp() {
       res.status(400).json({ error: 'Invalid calendar event ID.' });
       return;
     }
+    const rawBody = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const editScope = rawBody.editScope === 'single' ? 'single' : 'series';
+    const occurrenceDate =
+      typeof rawBody.occurrenceDate === 'string' ? rawBody.occurrenceDate.trim() : '';
+
     const check = validateSchedulePayload(req.body);
     if (!check.ok) {
       res.status(400).json({ error: check.error });
@@ -617,10 +641,54 @@ export function createApiApp() {
       res.status(404).json({ error: 'Calendar event not found.' });
       return;
     }
+
+    const existing = all[idx];
+    const now = new Date().toISOString();
+
+    if (
+      existing.recurrence === 'weekly' &&
+      editScope === 'single' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(occurrenceDate)
+    ) {
+      const nextExcluded = Array.from(
+        new Set([...(existing.excludedDates ?? []), occurrenceDate])
+      ).slice(0, 365);
+      const updatedSeries: CalendarEvent = {
+        ...existing,
+        excludedDates: nextExcluded,
+        updatedAt: now,
+      };
+      const baseSlug = sanitizeId(`${check.data.type}-${check.data.title}`) || 'cal-event';
+      const overrideId = `${baseSlug}-${crypto.randomBytes(3).toString('hex')}`;
+      const overrideEvent: CalendarEvent = {
+        id: overrideId,
+        type: check.data.type,
+        title: check.data.title,
+        recurrence: 'once',
+        date: check.data.date ?? occurrenceDate,
+        startTime: check.data.startTime,
+        endTime: check.data.endTime,
+        format: check.data.format,
+        note: check.data.note,
+        createdAt: now,
+        updatedAt: now,
+      };
+      const next = [...all];
+      next[idx] = updatedSeries;
+      next.push(overrideEvent);
+      atomicWriteJson(SCHEDULE_FILE, next);
+      res.json({ event: overrideEvent, updatedSeries });
+      return;
+    }
+
     const updated: CalendarEvent = {
-      ...all[idx],
+      ...existing,
       ...check.data,
-      updatedAt: new Date().toISOString(),
+      excludedDates:
+        check.data.recurrence === 'weekly'
+          ? check.data.excludedDates ?? existing.excludedDates
+          : undefined,
+      updatedAt: now,
     };
     const next = [...all];
     next[idx] = updated;
@@ -634,14 +702,40 @@ export function createApiApp() {
       res.status(400).json({ error: 'Invalid calendar event ID.' });
       return;
     }
+    const scope = req.query.scope === 'single' ? 'single' : 'series';
+    const occDate = typeof req.query.date === 'string' ? req.query.date.trim() : '';
+
     const all = loadScheduleEvents();
-    const next = all.filter((item) => item.id !== rawId);
-    if (next.length === all.length) {
+    const idx = all.findIndex((item) => item.id === rawId);
+    if (idx === -1) {
       res.status(404).json({ error: 'Calendar event not found.' });
       return;
     }
+
+    const existing = all[idx];
+    if (
+      existing.recurrence === 'weekly' &&
+      scope === 'single' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(occDate)
+    ) {
+      const nextExcluded = Array.from(
+        new Set([...(existing.excludedDates ?? []), occDate])
+      ).slice(0, 365);
+      const updatedSeries: CalendarEvent = {
+        ...existing,
+        excludedDates: nextExcluded,
+        updatedAt: new Date().toISOString(),
+      };
+      const next = [...all];
+      next[idx] = updatedSeries;
+      atomicWriteJson(SCHEDULE_FILE, next);
+      res.json({ ok: true, updatedSeries });
+      return;
+    }
+
+    const next = all.filter((item) => item.id !== rawId);
     atomicWriteJson(SCHEDULE_FILE, next);
-    res.json({ ok: true });
+    res.json({ ok: true, deletedId: rawId });
   });
 
   return app;

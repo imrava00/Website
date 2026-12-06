@@ -24,7 +24,12 @@ import {
   type PositionedCalendarInstance,
 } from '../data/consultationSchedule';
 import type { CalendarEvent } from '../types/schedule';
-import { AdminUnlockModal, CalendarEventModal } from './CalendarEventModal';
+import {
+  AdminUnlockModal,
+  CalendarEventModal,
+  type CalendarDeleteResult,
+  type CalendarSaveResult,
+} from './CalendarEventModal';
 
 const HOUR_HEIGHT_PX = 40;
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -37,6 +42,7 @@ interface ConsultationScheduleSectionProps {
 
 interface ModalDraftTarget {
   event: CalendarEvent | null;
+  occurrenceDate: string;
   date: string;
   dayOfWeek: number;
   startTime: string;
@@ -229,12 +235,18 @@ export function ConsultationScheduleSection({
   };
 
   const openNewEventModal = (dateYmd: string, hour: number) => {
-    const startH = String(Math.min(22, Math.max(0, hour))).padStart(2, '0');
-    const endH = String(Math.min(23, Math.max(1, hour + 1))).padStart(2, '0');
+    const wibMinTotal = hour * 60 - (activeTimezone.offsetMinutes - BASE_TIMEZONE_OFFSET_MINUTES);
+    const dayShift = Math.floor(wibMinTotal / 1440);
+    const wibDate = addDaysToYmd(dateYmd, dayShift);
+    const wibMinOfDay = ((wibMinTotal % 1440) + 1440) % 1440;
+    const startHour = Math.min(22, Math.max(0, Math.floor(wibMinOfDay / 60)));
+    const startH = String(startHour).padStart(2, '0');
+    const endH = String(startHour + 1).padStart(2, '0');
     setModalTarget({
       event: null,
-      date: dateYmd,
-      dayOfWeek: getDayOfWeekFromYmd(dateYmd),
+      occurrenceDate: wibDate,
+      date: wibDate,
+      dayOfWeek: getDayOfWeekFromYmd(wibDate),
       startTime: `${startH}:00`,
       endTime: `${endH}:00`,
     });
@@ -249,8 +261,9 @@ export function ConsultationScheduleSection({
     if (editMode && adminToken) {
       setModalTarget({
         event: inst.event,
-        date: inst.event.date ?? inst.displayDate,
-        dayOfWeek: inst.event.dayOfWeek ?? getDayOfWeekFromYmd(inst.displayDate),
+        occurrenceDate: inst.baseDate,
+        date: inst.event.date ?? inst.baseDate,
+        dayOfWeek: inst.event.dayOfWeek ?? getDayOfWeekFromYmd(inst.baseDate),
         startTime: inst.event.startTime,
         endTime: inst.event.endTime,
       });
@@ -269,14 +282,29 @@ export function ConsultationScheduleSection({
     setEditMode((v) => !v);
   };
 
-  const handleSavedEvent = (saved: CalendarEvent, isNew: boolean) => {
-    setEvents((prev) =>
-      isNew ? [...prev, saved] : prev.map((item) => (item.id === saved.id ? saved : item))
-    );
+  const handleSavedEvent = ({ event: saved, updatedSeries, isNew }: CalendarSaveResult) => {
+    setEvents((prev) => {
+      let next = prev;
+      if (updatedSeries) {
+        next = next.map((item) => (item.id === updatedSeries.id ? updatedSeries : item));
+      }
+      if (isNew || updatedSeries) {
+        return [...next, saved];
+      }
+      return next.map((item) => (item.id === saved.id ? saved : item));
+    });
   };
 
-  const handleDeletedEvent = (id: string) => {
-    setEvents((prev) => prev.filter((item) => item.id !== id));
+  const handleDeletedEvent = ({ deletedId, updatedSeries }: CalendarDeleteResult) => {
+    setEvents((prev) => {
+      if (updatedSeries) {
+        return prev.map((item) => (item.id === updatedSeries.id ? updatedSeries : item));
+      }
+      if (deletedId) {
+        return prev.filter((item) => item.id !== deletedId);
+      }
+      return prev;
+    });
   };
 
   const isEditingActive = Boolean(adminToken && editMode);
@@ -672,6 +700,7 @@ export function ConsultationScheduleSection({
       {modalTarget && adminToken && (
         <CalendarEventModal
           initialEvent={modalTarget.event}
+          occurrenceDate={modalTarget.occurrenceDate}
           prefillDate={modalTarget.date}
           prefillDayOfWeek={modalTarget.dayOfWeek}
           prefillStartTime={modalTarget.startTime}

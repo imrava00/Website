@@ -213,6 +213,7 @@ export function getWeekDatesMondayStart(anchorYmd: string): string[] {
 export interface PositionedCalendarInstance {
   instanceKey: string;
   event: CalendarEvent;
+  baseDate: string; // YYYY-MM-DD in Asia/Jakarta (UTC+7)
   displayDate: string; // YYYY-MM-DD in target timezone
   startMin: number; // 0..1440 in target timezone
   endMin: number; // 0..1440 in target timezone
@@ -260,8 +261,9 @@ export function buildWeekCalendarInstances(
         matchingBaseDates.push(ev.date);
       }
     } else if (ev.recurrence === 'weekly' && typeof ev.dayOfWeek === 'number') {
+      const excluded = ev.excludedDates?.length ? new Set(ev.excludedDates) : null;
       for (const bd of candidateBaseDates) {
-        if (getDayOfWeekFromYmd(bd) === ev.dayOfWeek) {
+        if (getDayOfWeekFromYmd(bd) === ev.dayOfWeek && !excluded?.has(bd)) {
           matchingBaseDates.push(bd);
         }
       }
@@ -287,6 +289,7 @@ export function buildWeekCalendarInstances(
         byDate[targetDate].push({
           instanceKey: `${ev.id}-${bd}-${dayOff}`,
           event: ev,
+          baseDate: bd,
           displayDate: targetDate,
           startMin: sliceStart,
           endMin: sliceEnd,
