@@ -134,7 +134,7 @@ export function ProblemSetsSection() {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Curated problem sets in Olympiad chemistry, physical chemistry, and mathematics,
-              complete with step-by-step LaTeX solutions.
+              complete with step-by-step solutions.
             </p>
           </div>
         </div>
