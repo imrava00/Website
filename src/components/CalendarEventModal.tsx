@@ -13,11 +13,13 @@ export interface CalendarSaveResult {
   event: CalendarEvent;
   updatedSeries?: CalendarEvent;
   isNew: boolean;
+  persistentStorage?: boolean;
 }
 
 export interface CalendarDeleteResult {
   deletedId?: string;
   updatedSeries?: CalendarEvent;
+  persistentStorage?: boolean;
 }
 
 interface CalendarEventModalProps {
@@ -152,6 +154,7 @@ export function CalendarEventModal({
       const data = (await res.json()) as {
         event?: CalendarEvent;
         updatedSeries?: CalendarEvent;
+        persistentStorage?: boolean;
         error?: string;
       };
       if (!res.ok || !data.event) {
@@ -162,6 +165,7 @@ export function CalendarEventModal({
         event: data.event,
         updatedSeries: data.updatedSeries,
         isNew: !isEditing,
+        persistentStorage: data.persistentStorage,
       });
       onClose();
     } catch {
@@ -194,6 +198,7 @@ export function CalendarEventModal({
       const data = (await res.json()) as {
         deletedId?: string;
         updatedSeries?: CalendarEvent;
+        persistentStorage?: boolean;
         error?: string;
       };
       if (!res.ok) {
@@ -203,6 +208,7 @@ export function CalendarEventModal({
       onDeleted({
         deletedId: data.deletedId ?? (!isSingleOccurrenceOverride ? initialEvent.id : undefined),
         updatedSeries: data.updatedSeries,
+        persistentStorage: data.persistentStorage,
       });
       onClose();
     } catch {

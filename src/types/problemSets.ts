@@ -40,4 +40,6 @@ export interface ProblemSetPayload {
 export interface AdminStatusResponse {
   configured: boolean;
   authenticated: boolean;
+  persistentStorage?: boolean;
+  storageMode?: 'postgres' | 'local-file' | 'ephemeral-tmp';
 }

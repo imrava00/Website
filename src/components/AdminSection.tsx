@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
+  AlertTriangle,
   BookOpen,
   CalendarCheck2,
   CalendarDays,
@@ -29,6 +30,7 @@ import type {
   ProblemSetStatus,
 } from '../types/problemSets';
 import type { BookingStatus, ConsultationBookingRequest } from '../types/schedule';
+import { notifyScheduleChanged } from '../lib/scheduleSync';
 import { ConsultationScheduleSection } from './ConsultationScheduleSection';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 
@@ -173,7 +175,7 @@ export function AdminSection({
       if (adminToken) {
         headers.Authorization = `Bearer ${adminToken}`;
       }
-      const res = await fetch('/api/admin/status', { headers });
+      const res = await fetch('/api/admin/status', { headers, cache: 'no-store' });
       const contentType = res.headers.get('content-type') ?? '';
       if (!res.ok || !contentType.includes('application/json')) {
         setApiUnavailable(true);
@@ -202,6 +204,7 @@ export function AdminSection({
       try {
         const res = await fetch('/api/admin/problem-sets', {
           headers: { Authorization: `Bearer ${tok}` },
+          cache: 'no-store',
         });
         if (res.status === 401) {
           onAdminTokenChange(null);
@@ -245,6 +248,7 @@ export function AdminSection({
       try {
         const res = await fetch('/api/admin/consultations', {
           headers: { Authorization: `Bearer ${tok}` },
+          cache: 'no-store',
         });
         if (res.status === 401) {
           onAdminTokenChange(null);
@@ -519,6 +523,7 @@ export function AdminSection({
       }
       const data = (await res.json()) as {
         request?: ConsultationBookingRequest;
+        calendarEvent?: unknown;
         error?: string;
       };
       if (!res.ok || !data.request) {
@@ -526,6 +531,9 @@ export function AdminSection({
         return;
       }
       setBookings((prev) => prev.map((r) => (r.id === id ? data.request! : r)));
+      if (blockCalendar && data.calendarEvent) {
+        notifyScheduleChanged();
+      }
     } catch {
       setBookingsError('Network error while updating booking request.');
     } finally {
@@ -786,12 +794,27 @@ export function AdminSection({
         </div>
       </div>
 
+      {status?.persistentStorage === false && (
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <p className="leading-relaxed">
+            <span className="font-semibold">Temporary Vercel storage active:</span> edits are
+            currently stored only in ephemeral <code className="font-mono">/tmp</code> storage, so
+            other browsers or serverless cold starts may revert to defaults. Set{' '}
+            <code className="font-mono">DATABASE_URL</code> to your{' '}
+            <span className="font-semibold">Neon PostgreSQL</span> connection string in Vercel
+            Project Settings → Environment Variables and redeploy so all changes persist globally.
+          </p>
+        </div>
+      )}
+
       {adminTab === 'schedule' ? (
         <div className="mt-6">
           <ConsultationScheduleSection
             adminToken={adminToken}
             onAdminTokenChange={onAdminTokenChange}
             embeddedInAdmin={true}
+            persistentStorage={status?.persistentStorage ?? null}
           />
         </div>
       ) : adminTab === 'bookings' ? (

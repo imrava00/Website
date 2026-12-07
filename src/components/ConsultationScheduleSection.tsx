@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
+  AlertTriangle,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -36,6 +37,7 @@ import {
   type CalendarDeleteResult,
   type CalendarSaveResult,
 } from './CalendarEventModal';
+import { notifyScheduleChanged, subscribeScheduleChanged } from '../lib/scheduleSync';
 
 const HOUR_HEIGHT_PX = 40;
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -44,6 +46,7 @@ interface ConsultationScheduleSectionProps {
   adminToken?: string | null;
   onAdminTokenChange?: (token: string | null) => void;
   embeddedInAdmin?: boolean;
+  persistentStorage?: boolean | null;
 }
 
 interface ModalDraftTarget {
@@ -79,9 +82,14 @@ export function ConsultationScheduleSection({
   adminToken = null,
   onAdminTokenChange,
   embeddedInAdmin = false,
+  persistentStorage: persistentStorageProp = null,
 }: ConsultationScheduleSectionProps) {
   const [events, setEvents] = useState<CalendarEvent[]>(SEED_CALENDAR_EVENTS);
   const [loadingEvents, setLoadingEvents] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [detectedPersistentStorage, setDetectedPersistentStorage] = useState<boolean | null>(
+    persistentStorageProp
+  );
   const [timezoneId, setTimezoneId] = useState<string>('wib');
   const [weekOffset, setWeekOffset] = useState(0);
   const [editMode, setEditMode] = useState(embeddedInAdmin);
@@ -121,28 +129,89 @@ export function ConsultationScheduleSection({
     }
   }, []);
 
-  const fetchSchedule = useCallback(async () => {
-    setLoadingEvents(true);
+  useEffect(() => {
+    if (persistentStorageProp !== null && persistentStorageProp !== undefined) {
+      setDetectedPersistentStorage(persistentStorageProp);
+    }
+  }, [persistentStorageProp]);
+
+  const fetchSchedule = useCallback(async (options?: { silent?: boolean }) => {
+    const silent = options?.silent ?? false;
+    if (!silent) {
+      setLoadingEvents(true);
+    }
     try {
-      const res = await fetch('/api/schedule');
+      const res = await fetch('/api/schedule', { cache: 'no-store' });
       const contentType = res.headers.get('content-type') ?? '';
       if (res.ok && contentType.includes('application/json')) {
         const data = (await res.json()) as { events?: CalendarEvent[] };
         if (Array.isArray(data.events)) {
           setEvents(data.events);
+          setLoadError(null);
           return;
         }
       }
+      if (!silent) {
+        setLoadError('Unable to load latest schedule from the server.');
+      }
     } catch {
-      // Fall back to seed events
+      if (!silent) {
+        setLoadError('Unable to reach the schedule server. Showing default blocks.');
+      }
     } finally {
-      setLoadingEvents(false);
+      if (!silent) {
+        setLoadingEvents(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void fetchSchedule();
   }, [fetchSchedule]);
+
+  useEffect(() => {
+    const unsubscribe = subscribeScheduleChanged(() => {
+      void fetchSchedule({ silent: true });
+    });
+    const handleFocus = () => {
+      void fetchSchedule({ silent: true });
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void fetchSchedule({ silent: true });
+      }
+    };
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      unsubscribe();
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [fetchSchedule]);
+
+  useEffect(() => {
+    if (!adminToken || embeddedInAdmin || persistentStorageProp !== null) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch('/api/admin/status', {
+          headers: { Authorization: `Bearer ${adminToken}` },
+          cache: 'no-store',
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { persistentStorage?: boolean };
+        if (!cancelled && typeof data.persistentStorage === 'boolean') {
+          setDetectedPersistentStorage(data.persistentStorage);
+        }
+      } catch {
+        // Ignore transient status fetch failures
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [adminToken, embeddedInAdmin, persistentStorageProp]);
 
   // Scroll the calendar grid to 08:00 on initial load (just like Google Calendar)
   useEffect(() => {
@@ -357,7 +426,15 @@ export function ConsultationScheduleSection({
     setEditMode((v) => !v);
   };
 
-  const handleSavedEvent = ({ event: saved, updatedSeries, isNew }: CalendarSaveResult) => {
+  const handleSavedEvent = ({
+    event: saved,
+    updatedSeries,
+    isNew,
+    persistentStorage,
+  }: CalendarSaveResult) => {
+    if (typeof persistentStorage === 'boolean') {
+      setDetectedPersistentStorage(persistentStorage);
+    }
     setEvents((prev) => {
       let next = prev;
       if (updatedSeries) {
@@ -368,9 +445,18 @@ export function ConsultationScheduleSection({
       }
       return next.map((item) => (item.id === saved.id ? saved : item));
     });
+    notifyScheduleChanged();
+    void fetchSchedule({ silent: true });
   };
 
-  const handleDeletedEvent = ({ deletedId, updatedSeries }: CalendarDeleteResult) => {
+  const handleDeletedEvent = ({
+    deletedId,
+    updatedSeries,
+    persistentStorage,
+  }: CalendarDeleteResult) => {
+    if (typeof persistentStorage === 'boolean') {
+      setDetectedPersistentStorage(persistentStorage);
+    }
     setEvents((prev) => {
       if (updatedSeries) {
         return prev.map((item) => (item.id === updatedSeries.id ? updatedSeries : item));
@@ -380,6 +466,8 @@ export function ConsultationScheduleSection({
       }
       return prev;
     });
+    notifyScheduleChanged();
+    void fetchSchedule({ silent: true });
   };
 
   const isEditingActive = Boolean(adminToken && editMode);
@@ -455,6 +543,33 @@ export function ConsultationScheduleSection({
           )}
         </div>
       </div>
+
+      {isEditingActive && !embeddedInAdmin && detectedPersistentStorage === false && (
+        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <p className="leading-relaxed">
+            <span className="font-semibold">Temporary server storage active:</span> edits on this
+            deployment currently write to ephemeral <code className="font-mono">/tmp</code> storage
+            and may reset across requests or other browsers. Set{' '}
+            <code className="font-mono">DATABASE_URL</code> to your{' '}
+            <span className="font-semibold">Neon PostgreSQL</span> connection string in Vercel
+            Environment Variables and redeploy for global persistence.
+          </p>
+        </div>
+      )}
+
+      {loadError && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={() => void fetchSchedule()}
+            className="rounded-md border border-rose-300 bg-white px-2.5 py-1 font-medium text-rose-800 hover:bg-rose-100 cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Main Split: Google Calendar Grid + Request Sidebar (or Full-Width Grid in Admin) */}
       <div

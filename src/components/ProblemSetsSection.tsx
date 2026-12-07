@@ -40,7 +40,7 @@ export function ProblemSetsSection() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const res = await fetch('/api/problem-sets');
+      const res = await fetch('/api/problem-sets', { cache: 'no-store' });
       const contentType = res.headers.get('content-type') ?? '';
       if (!res.ok || !contentType.includes('application/json')) {
         const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
