@@ -708,21 +708,45 @@ export function AdminSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Studio Top Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 md:flex-row md:items-center">
-        <div>
-          <p className="text-xs font-medium text-blue-700">
-            Admin Studio · {publishedCount} Published · {draftCount} Drafts
-          </p>
-          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            {adminTab === 'problem-sets'
-              ? 'Daily Writing & LaTeX Problem Set Manager'
-              : adminTab === 'schedule'
-              ? 'Consultation & Busy Schedule Calendar'
-              : 'Consultation Booking Requests'}
-          </h1>
+      <div className="border-b border-slate-200 pb-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-blue-700 tabular-nums">
+              Admin Studio · {publishedCount} Published · {draftCount} Drafts
+            </p>
+            <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl sm:leading-tight">
+              {adminTab === 'problem-sets'
+                ? 'Problem Set Manager'
+                : adminTab === 'schedule'
+                ? 'Schedule & Availability'
+                : 'Booking Requests'}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href={adminTab === 'problem-sets' ? '#problem-sets' : '#competitions'}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(adminTab === 'problem-sets' ? 'problem-sets' : 'competitions');
+              }}
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              View Public Page
+            </a>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <LogOut className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              Sign Out
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
             <button
               type="button"
@@ -751,7 +775,7 @@ export function AdminSection({
             <button
               type="button"
               onClick={() => setAdminTab('bookings')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 adminTab === 'bookings'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -762,35 +786,18 @@ export function AdminSection({
             </button>
           </div>
 
-          {adminTab === 'problem-sets' && (
-            <button
-              type="button"
-              onClick={handleNewEntry}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              New Problem Set
-            </button>
-          )}
-          <a
-            href={adminTab === 'problem-sets' ? '#problem-sets' : '#competitions'}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(adminTab === 'problem-sets' ? 'problem-sets' : 'competitions');
-            }}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
-          >
-            <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-            View Public Page
-          </a>
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <LogOut className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-            Sign Out
-          </button>
+          <div className="flex h-10 items-center">
+            {adminTab === 'problem-sets' && (
+              <button
+                type="button"
+                onClick={handleNewEntry}
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                New Problem Set
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
