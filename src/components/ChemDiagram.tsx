@@ -3,7 +3,6 @@ import { Molecule } from 'openchemlib';
 import { KatexInline } from './KatexInline';
 
 const INK = '#0f172a';
-const MUTED = '#475569';
 const BLUE = '#1d4ed8';
 const ROSE = '#be123c';
 const EMERALD = '#047857';
@@ -952,6 +951,100 @@ function Ps028HammettScheme() {
   );
 }
 
+function Ps031MobiusTopologyDiagram() {
+  const ringNodes = (n: number, cx: number, cy: number, r: number, mobius: boolean) =>
+    Array.from({ length: n }, (_, k) => {
+      const ang = -Math.PI / 2 + (2 * Math.PI * k) / n;
+      const x = cx + r * Math.cos(ang);
+      const y = cy + r * Math.sin(ang);
+      const twist = mobius ? (Math.PI * k) / n : 0;
+      const dx = Math.cos(ang) * 9;
+      const dy = Math.sin(ang) * 9;
+      const topColor = twist > Math.PI / 2 ? ROSE : BLUE;
+      const botColor = twist > Math.PI / 2 ? BLUE : ROSE;
+      return { k, x, y, dx, dy, topColor, botColor };
+    });
+
+  const huckelNodes = ringNodes(6, 72, 62, 34, false);
+  const mobiusNodes = ringNodes(8, 72, 62, 36, true);
+
+  return (
+    <div className="grid grid-cols-1 gap-3 py-1.5 sm:grid-cols-2">
+      {/* Hückel Cylinder */}
+      <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-slate-50/40 px-3 py-2.5">
+        <span className="text-[11px] font-semibold text-slate-900">
+          <KatexInline tex={String.raw`\text{Hückel Ring }(0\text{ half-twists, }4n+2)`} />
+        </span>
+        <div className="mt-2 flex items-center gap-3">
+          <svg viewBox="0 0 144 124" width="132" height="114" className="select-none" role="img" aria-label="Hückel ring in-phase p-orbital topology">
+            <circle cx="72" cy="62" r="34" fill="none" stroke="#94a3b8" strokeWidth="1.4" />
+            {huckelNodes.map((n) => (
+              <g key={n.k}>
+                <circle cx={n.x + n.dx} cy={n.y + n.dy} r="5.5" fill={BLUE} fillOpacity="0.18" stroke={BLUE} strokeWidth="1.2" />
+                <circle cx={n.x - n.dx} cy={n.y - n.dy} r="5.5" fill={ROSE} fillOpacity="0.18" stroke={ROSE} strokeWidth="1.2" />
+                <circle cx={n.x} cy={n.y} r="2.2" fill={INK} />
+              </g>
+            ))}
+          </svg>
+          <div className="flex flex-col items-center">
+            <svg viewBox="0 0 88 92" width="84" height="88" className="select-none" role="img" aria-label="Hückel Frost circle vertex-down">
+              <circle cx="44" cy="48" r="32" fill="none" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="3 2.5" />
+              <line x1="8" y1="48" x2="80" y2="48" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2.5 2.5" />
+              <polygon points="44,80 72,64 72,32 44,16 16,32 16,64" fill="none" stroke={BLUE} strokeWidth="1.4" />
+              <circle cx="44" cy="80" r="3" fill={BLUE} />
+              <circle cx="72" cy="64" r="2.6" fill={BLUE} />
+              <circle cx="16" cy="64" r="2.6" fill={BLUE} />
+            </svg>
+            <span className="-mt-0.5 text-[10px] text-slate-600">
+              <KatexInline tex={String.raw`4n + 2\;e^-\;\text{closed shell}`} />
+            </span>
+          </div>
+        </div>
+        <span className="mt-1.5 text-[10.5px] text-slate-600">
+          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{2\pi j}{N}\right)\;\;(\text{vertex down})`} />
+        </span>
+      </div>
+
+      {/* Möbius Strip */}
+      <div className="flex flex-col items-center rounded-lg border border-emerald-200 bg-emerald-50/25 px-3 py-2.5">
+        <span className="text-[11px] font-semibold text-emerald-950">
+          <KatexInline tex={String.raw`\text{Möbius Ring }(1\text{ half-twist, }4n)`} />
+        </span>
+        <div className="mt-2 flex items-center gap-3">
+          <svg viewBox="0 0 144 124" width="132" height="114" className="select-none" role="img" aria-label="Möbius ring antiperiodic p-orbital phase inversion">
+            <circle cx="72" cy="62" r="36" fill="none" stroke="#94a3b8" strokeWidth="1.4" />
+            <line x1="72" y1="18" x2="72" y2="37" stroke={EMERALD} strokeWidth="1.6" strokeDasharray="2.5 2" />
+            {mobiusNodes.map((n) => (
+              <g key={n.k}>
+                <circle cx={n.x + n.dx} cy={n.y + n.dy} r="4.8" fill={n.topColor} fillOpacity="0.18" stroke={n.topColor} strokeWidth="1.15" />
+                <circle cx={n.x - n.dx} cy={n.y - n.dy} r="4.8" fill={n.botColor} fillOpacity="0.18" stroke={n.botColor} strokeWidth="1.15" />
+                <circle cx={n.x} cy={n.y} r="2" fill={INK} />
+              </g>
+            ))}
+          </svg>
+          <div className="flex flex-col items-center">
+            <svg viewBox="0 0 88 92" width="84" height="88" className="select-none" role="img" aria-label="Möbius Frost circle edge-down">
+              <circle cx="44" cy="48" r="32" fill="none" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="3 2.5" />
+              <line x1="8" y1="48" x2="80" y2="48" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2.5 2.5" />
+              <polygon points="32,77.5 56,77.5 73.5,60 73.5,36 56,18.5 32,18.5 14.5,36 14.5,60" fill="none" stroke={EMERALD} strokeWidth="1.4" />
+              <circle cx="32" cy="77.5" r="2.8" fill={EMERALD} />
+              <circle cx="56" cy="77.5" r="2.8" fill={EMERALD} />
+              <circle cx="14.5" cy="60" r="2.6" fill={EMERALD} />
+              <circle cx="73.5" cy="60" r="2.6" fill={EMERALD} />
+            </svg>
+            <span className="-mt-0.5 text-[10px] text-emerald-700">
+              <KatexInline tex={String.raw`4n\;e^-\;\text{closed shell}`} />
+            </span>
+          </div>
+        </div>
+        <span className="mt-1.5 text-[10.5px] text-slate-600">
+          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{(2j+1)\pi}{N}\right)\;\;(\text{edge down})`} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 const DIAGRAM_REGISTRY: Record<
   string,
   { render: () => React.ReactNode; defaultCaption: string }
@@ -1016,7 +1109,22 @@ const DIAGRAM_REGISTRY: Record<
     render: () => <Ps028HammettScheme />,
     defaultCaption: 'Parallel SN1 and SN2 solvolysis pathways in substituted benzyl bromides.',
   },
+  'ps031-mobius-topology-diagram': {
+    render: () => <Ps031MobiusTopologyDiagram />,
+    defaultCaption:
+      'Comparison of Hückel ($0$ half-twists, vertex-down Frost polygon) and Heilbronner Möbius ($1$ half-twist, edge-down Frost polygon) $\\pi$-systems.',
+  },
 };
+
+function renderCaptionWithLatex(text: string): React.ReactNode {
+  const parts = text.split(/(\$[^$]+\$)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+      return <KatexInline key={idx} tex={part.slice(1, -1)} />;
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 export const ChemDiagram = memo(function ChemDiagram({
   diagramId,
@@ -1041,7 +1149,7 @@ export const ChemDiagram = memo(function ChemDiagram({
       <div className="overflow-x-auto">{entry.render()}</div>
       {displayCaption && (
         <figcaption className="mt-2 border-t border-slate-100 pt-1.5 text-center text-[11px] leading-snug text-slate-500">
-          {displayCaption}
+          {renderCaptionWithLatex(displayCaption)}
         </figcaption>
       )}
     </figure>

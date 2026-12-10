@@ -45,6 +45,7 @@ const DISCIPLINES: ProblemSetDiscipline[] = [
   'Mathematics Olympiad',
   'Physical & Quantum',
   'Organic & Inorganic',
+  'Physics',
 ];
 
 const DIFFICULTIES: ProblemSetDifficulty[] = [

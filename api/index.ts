@@ -20,7 +20,8 @@ type ProblemSetDiscipline =
   | 'Chemistry Olympiad'
   | 'Mathematics Olympiad'
   | 'Physical & Quantum'
-  | 'Organic & Inorganic';
+  | 'Organic & Inorganic'
+  | 'Physics';
 
 type ProblemSetDifficulty = 'Introductory' | 'Intermediate' | 'Olympiad' | 'Research';
 type ProblemSetStatus = 'draft' | 'published';
@@ -52,6 +53,7 @@ const VALID_DISCIPLINES = new Set<ProblemSetDiscipline>([
   'Mathematics Olympiad',
   'Physical & Quantum',
   'Organic & Inorganic',
+  'Physics',
 ]);
 
 const VALID_DIFFICULTIES = new Set<ProblemSetDifficulty>([
@@ -403,6 +405,44 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
     await sql`
       INSERT INTO app_settings (key, value, updated_at)
       VALUES ('problem_sets_seeded_v4', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV5 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v6'`;
+  if (metaV5.length === 0) {
+    const newProblemSetIds = new Set([
+      'ps-031-mobius-aromaticity-heilbronner-topology',
+      'ps-032-dirac-weyl-majorana-fermions',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => newProblemSetIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          set_code = EXCLUDED.set_code,
+          title = EXCLUDED.title,
+          set_date = EXCLUDED.set_date,
+          discipline = EXCLUDED.discipline,
+          difficulty = EXCLUDED.difficulty,
+          source_note = EXCLUDED.source_note,
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          tags = EXCLUDED.tags,
+          status = EXCLUDED.status,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v6', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
       ON CONFLICT (key) DO NOTHING
     `;
   }

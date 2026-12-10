@@ -21,6 +21,7 @@ const DISCIPLINE_OPTIONS: Array<{ id: DisciplineFilter; label: string }> = [
   { id: 'Mathematics Olympiad', label: 'Mathematics Olympiad' },
   { id: 'Physical & Quantum', label: 'Physical & Quantum' },
   { id: 'Organic & Inorganic', label: 'Organic & Inorganic' },
+  { id: 'Physics', label: 'Physics' },
 ];
 
 export function ProblemSetsSection() {
@@ -133,8 +134,8 @@ export function ProblemSetsSection() {
               Problem Sets
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Curated problem sets in Olympiad chemistry, physical chemistry, and mathematics,
-              complete with step-by-step solutions.
+              Curated problem sets in Olympiad chemistry, physical chemistry, physics, and
+              mathematics, complete with step-by-step solutions.
             </p>
           </div>
         </div>
