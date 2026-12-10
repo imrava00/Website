@@ -288,12 +288,35 @@ function rowToBooking(row: Record<string, unknown>): ConsultationBookingRequest 
 }
 
 async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Promise<void> {
-  const meta = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v1'`;
-  if (meta.length > 0) return;
+  const metaV1 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v1'`;
+  if (metaV1.length === 0) {
+    const countRows = await sql`SELECT COUNT(*)::int AS cnt FROM problem_sets`;
+    const existingCount = Number(countRows[0]?.cnt ?? 0);
+    if (existingCount === 0) {
+      for (const item of SEED_PROBLEM_SETS) {
+        await sql`
+          INSERT INTO problem_sets (
+            id, set_code, title, set_date, discipline, difficulty,
+            source_note, summary, body_tex, tags, status, created_at, updated_at
+          ) VALUES (
+            ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+            ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+            ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+            ${item.status}, ${item.createdAt}, ${item.updatedAt}
+          )
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v1', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
 
-  const countRows = await sql`SELECT COUNT(*)::int AS cnt FROM problem_sets`;
-  const existingCount = Number(countRows[0]?.cnt ?? 0);
-  if (existingCount === 0) {
+  const metaV2 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v2'`;
+  if (metaV2.length === 0) {
     for (const item of SEED_PROBLEM_SETS) {
       await sql`
         INSERT INTO problem_sets (
@@ -308,12 +331,81 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
         ON CONFLICT (id) DO NOTHING
       `;
     }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v2', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
   }
-  await sql`
-    INSERT INTO app_settings (key, value, updated_at)
-    VALUES ('problem_sets_seeded_v1', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
-    ON CONFLICT (key) DO NOTHING
-  `;
+
+  const metaV3 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v3'`;
+  if (metaV3.length === 0) {
+    const correctedIds = new Set([
+      'ps-002-functional-rigidity-cauchy-inequality',
+      'ps-005-debye-huckel-polyprotic-equilibria',
+      'ps-009-asymmetric-synthesis-zimmerman-traxler',
+      'ps-022-sharpless-felkin-anh-stereocontrol',
+      'ps-029-nonadiabatic-conical-intersection-berry',
+      'ps-030-sabatier-volcano-degree-rate-control',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => correctedIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v3', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV4 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v4'`;
+  if (metaV4.length === 0) {
+    const diagramUpdatedIds = new Set([
+      'ps-007-woodward-hoffmann-isotope-kinetics',
+      'ps-009-asymmetric-synthesis-zimmerman-traxler',
+      'ps-022-sharpless-felkin-anh-stereocontrol',
+      'ps-023-huckel-secular-frost-aromaticity',
+      'ps-026-conceptual-dft-fukui-hsab',
+      'ps-027-nickel-co-activation-organometallic',
+      'ps-028-hammett-lfer-isokinetic',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => diagramUpdatedIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v4', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
 }
 
 async function ensureScheduleSeeded(sql: NeonQueryFunction<false, false>): Promise<void> {

@@ -1,6 +1,7 @@
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import { ChevronDown, ChevronRight, Lightbulb, CheckCircle2 } from 'lucide-react';
+import { ChemDiagram } from './ChemDiagram';
 import { KatexInline } from './KatexInline';
 
 function sanitizeMathTex(tex: string): string {
@@ -96,6 +97,7 @@ type BlockNode =
   | { type: 'paragraph'; text: string }
   | { type: 'hr' }
   | { type: 'math'; tex: string; numbered: boolean; eqNumber?: number }
+  | { type: 'chemdiagram'; diagramId: string; caption?: string }
   | { type: 'list'; ordered: boolean; items: ListItemNode[] }
   | {
       type: 'env';
@@ -535,6 +537,33 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       nodes.push({ type: 'hr' });
       cursor = lineEnd === -1 ? text.length : lineEnd + 1;
       continue;
+    }
+
+    // 4b. Chemical structure / reaction scheme diagram: \chemdiagram[optional caption]{diagram-id}
+    if (trimmed.startsWith('\\chemdiagram')) {
+      const cmdLen = '\\chemdiagram'.length;
+      const optCaption = extractOptionalBracketArg(trimmed, cmdLen);
+      let afterOpt = optCaption ? optCaption.nextIdx : cmdLen;
+      while (afterOpt < trimmed.length && (trimmed[afterOpt] === ' ' || trimmed[afterOpt] === '\t')) {
+        afterOpt += 1;
+      }
+      if (trimmed[afterOpt] === '{') {
+        const closeIdx = findClosingBrace(trimmed, afterOpt);
+        if (closeIdx !== -1 && trimmed.slice(closeIdx + 1).trim() === '') {
+          const diagramId = trimmed.slice(afterOpt + 1, closeIdx).trim();
+          if (diagramId) {
+            flushParagraphBuffer(paraBuf);
+            paraBuf = [];
+            nodes.push({
+              type: 'chemdiagram',
+              diagramId,
+              caption: optCaption?.value.trim() || undefined,
+            });
+            cursor = lineEnd === -1 ? text.length : lineEnd + 1;
+            continue;
+          }
+        }
+      }
     }
 
     // 5. LaTeX section headings (supports nested braces such as \ce{...} or \frac{...}{...})
@@ -1123,6 +1152,15 @@ function BlockList({
               key={idx}
               tex={node.tex}
               equationNumber={node.eqNumber}
+            />
+          );
+        }
+        if (node.type === 'chemdiagram') {
+          return (
+            <ChemDiagram
+              key={idx}
+              diagramId={node.diagramId}
+              caption={node.caption}
             />
           );
         }
