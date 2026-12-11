@@ -1,11 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ConsultationScheduleSection } from './ConsultationScheduleSection';
 import { KatexProse } from './KatexInline';
-
-interface CompetitionsSectionProps {
-  adminToken?: string | null;
-  onAdminTokenChange?: (token: string | null) => void;
-}
 
 type TrackFilterId = 'all' | 'math-olympiad' | 'chem-olympiad' | 'international-exams';
 
@@ -168,10 +162,7 @@ const MENTORSHIP_PILLARS = [
   },
 ];
 
-export function CompetitionsSection({
-  adminToken = null,
-  onAdminTokenChange,
-}: CompetitionsSectionProps) {
+export function CompetitionsSection() {
   const [selectedTrack, setSelectedTrack] = useState<TrackFilterId>('all');
 
   const filteredPrograms = useMemo(() => {
@@ -322,12 +313,6 @@ export function CompetitionsSection({
             ))}
           </div>
         </div>
-
-        {/* Consultation Schedule & Availability */}
-        <ConsultationScheduleSection
-          adminToken={adminToken}
-          onAdminTokenChange={onAdminTokenChange}
-        />
 
         {/* Approach */}
         <div className="mt-10 border-t border-slate-200 pt-10">

@@ -38,7 +38,7 @@ export interface PourbaixMetalPreset {
 
 export const R_GAS = 8.314462618; // J / (mol K)
 export const FARADAY = 96485.33212; // C / mol
-export const DG_H2O_298 = -237.13; // kJ / mol H2O(l)
+const DG_H2O_298 = -237.13; // kJ / mol H2O(l)
 
 export const POURBAIX_PRESETS: PourbaixMetalPreset[] = [
   {
@@ -521,7 +521,7 @@ export interface PourbaixPointEval {
   evaluations: SpeciesPotentialEval[];
 }
 
-export function getNernstSlope(tempK: number): number {
+function getNernstSlope(tempK: number): number {
   return (R_GAS * tempK * Math.LN10) / FARADAY;
 }
 
@@ -533,7 +533,7 @@ export function waterLineO2(ph: number, tempK: number): number {
   return 1.229 - getNernstSlope(tempK) * ph;
 }
 
-export function evaluateSpeciesPhi(
+function evaluateSpeciesPhi(
   species: PourbaixSpecies,
   ph: number,
   eSheV: number,

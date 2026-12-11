@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 let cachedSoftwareGl: boolean | null = null;
 
-export function detectSoftwareWebGL(): boolean {
+function detectSoftwareWebGL(): boolean {
   if (cachedSoftwareGl !== null) return cachedSoftwareGl;
   try {
     const probe = document.createElement('canvas').getContext('webgl2');

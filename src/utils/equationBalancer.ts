@@ -11,7 +11,7 @@ function absBigInt(a: bigint): bigint {
   return a < 0n ? -a : a;
 }
 
-export function gcdBigInt(a: bigint, b: bigint): bigint {
+function gcdBigInt(a: bigint, b: bigint): bigint {
   let x = absBigInt(a);
   let y = absBigInt(b);
   while (y !== 0n) {
@@ -22,12 +22,12 @@ export function gcdBigInt(a: bigint, b: bigint): bigint {
   return x === 0n ? 1n : x;
 }
 
-export function lcmBigInt(a: bigint, b: bigint): bigint {
+function lcmBigInt(a: bigint, b: bigint): bigint {
   if (a === 0n || b === 0n) return 0n;
   return absBigInt((a / gcdBigInt(a, b)) * b);
 }
 
-export function makeFrac(num: bigint | number, den: bigint | number = 1n): Fraction {
+function makeFrac(num: bigint | number, den: bigint | number = 1n): Fraction {
   let n = typeof num === 'bigint' ? num : BigInt(num);
   let d = typeof den === 'bigint' ? den : BigInt(den);
   if (d === 0n) {
@@ -44,27 +44,27 @@ export function makeFrac(num: bigint | number, den: bigint | number = 1n): Fract
   return { num: n / g, den: d / g };
 }
 
-export function addFrac(a: Fraction, b: Fraction): Fraction {
+function addFrac(a: Fraction, b: Fraction): Fraction {
   return makeFrac(a.num * b.den + b.num * a.den, a.den * b.den);
 }
 
-export function subFrac(a: Fraction, b: Fraction): Fraction {
+function subFrac(a: Fraction, b: Fraction): Fraction {
   return makeFrac(a.num * b.den - b.num * a.den, a.den * b.den);
 }
 
-export function mulFrac(a: Fraction, b: Fraction): Fraction {
+function mulFrac(a: Fraction, b: Fraction): Fraction {
   return makeFrac(a.num * b.num, a.den * b.den);
 }
 
-export function divFrac(a: Fraction, b: Fraction): Fraction {
+function divFrac(a: Fraction, b: Fraction): Fraction {
   return makeFrac(a.num * b.den, a.den * b.num);
 }
 
-export function negFrac(a: Fraction): Fraction {
+function negFrac(a: Fraction): Fraction {
   return { num: -a.num, den: a.den };
 }
 
-export function isZeroFrac(a: Fraction): boolean {
+function isZeroFrac(a: Fraction): boolean {
   return a.num === 0n;
 }
 
@@ -191,7 +191,7 @@ function formulaToTex(formula: string, charge: number, phase: string | null): st
   return tex;
 }
 
-export function parseSpecies(rawInput: string): ParsedSpecies {
+function parseSpecies(rawInput: string): ParsedSpecies {
   let token = rawInput.trim();
   if (!token) {
     throw new Error('Empty species found near a "+" or reaction arrow.');

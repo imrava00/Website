@@ -793,7 +793,7 @@ export function computeCoulsonHybridization(
   };
 }
 
-export function getBondUnitVectors(
+function getBondUnitVectors(
   vseprId: VseprClassId,
   angleDegrees?: number
 ): Array<[number, number, number]> {

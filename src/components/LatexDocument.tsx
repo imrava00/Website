@@ -633,7 +633,7 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
   return nodes;
 }
 
-export function renderInlineRichText(text: string): React.ReactNode[] {
+function renderInlineRichText(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let i = 0;
   let buf = '';

@@ -2008,9 +2008,6 @@ At the quasi-equilibrated volcano peak ($k_{-1} \gg k_2$, $K_1 P_{\mathrm{A}} = 
     createdAt: '2026-12-21T03:00:00.000Z',
     updatedAt: '2026-12-21T03:00:00.000Z',
   },
-  // =========================================================================
-  // MÖBIUS AROMATICITY & RELATIVISTIC FERMIONS (PS-031 to PS-032)
-  // =========================================================================
   {
     id: 'ps-031-mobius-aromaticity-heilbronner-topology',
     setCode: 'PS-031',

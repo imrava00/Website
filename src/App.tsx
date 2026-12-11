@@ -162,10 +162,7 @@ export default function App() {
           ) : (
             <Suspense fallback={<SectionFallback />}>
               {activePage === 'competitions' ? (
-                <CompetitionsSection
-                  adminToken={adminToken}
-                  onAdminTokenChange={setAdminToken}
-                />
+                <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
               ) : activePage === 'admin' ? (

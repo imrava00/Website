@@ -2,23 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import {
   AlertTriangle,
   BookOpen,
-  CalendarCheck2,
-  CalendarDays,
-  Check,
   CheckCircle2,
   Columns2,
   Copy,
   Eye,
   FileCode2,
-  Inbox,
   Lock,
   LogOut,
-  Mail,
   Plus,
   Save,
   ShieldCheck,
   Trash2,
-  XCircle,
 } from 'lucide-react';
 import type { PageId } from '../App';
 import type {
@@ -29,9 +23,6 @@ import type {
   ProblemSetPayload,
   ProblemSetStatus,
 } from '../types/problemSets';
-import type { BookingStatus, ConsultationBookingRequest } from '../types/schedule';
-import { notifyScheduleChanged } from '../lib/scheduleSync';
-import { ConsultationScheduleSection } from './ConsultationScheduleSection';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 
 interface AdminSectionProps {
@@ -148,14 +139,6 @@ export function AdminSection({
   const [statusFilter, setStatusFilter] = useState<'all' | ProblemSetStatus>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [adminTab, setAdminTab] = useState<'problem-sets' | 'schedule' | 'bookings'>('problem-sets');
-  const [bookings, setBookings] = useState<ConsultationBookingRequest[]>([]);
-  const [bookingsLoading, setBookingsLoading] = useState(false);
-  const [bookingFilter, setBookingFilter] = useState<'all' | BookingStatus>('all');
-  const [bookingActionId, setBookingActionId] = useState<string | null>(null);
-  const [confirmDeleteBookingId, setConfirmDeleteBookingId] = useState<string | null>(null);
-  const [bookingsError, setBookingsError] = useState<string | null>(null);
-
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<ProblemSetPayload>(() => createBlankDraft(0));
   const [tagsText, setTagsText] = useState('');
@@ -240,32 +223,6 @@ export function AdminSection({
     [adminToken, editingId, onAdminTokenChange]
   );
 
-  const loadBookings = useCallback(
-    async (tokenOverride?: string) => {
-      const tok = tokenOverride ?? adminToken;
-      if (!tok) return;
-      setBookingsLoading(true);
-      setBookingsError(null);
-      try {
-        const res = await fetch('/api/admin/consultations', {
-          headers: { Authorization: `Bearer ${tok}` },
-          cache: 'no-store',
-        });
-        if (res.status === 401) {
-          onAdminTokenChange(null);
-          return;
-        }
-        const data = (await res.json()) as { requests?: ConsultationBookingRequest[] };
-        setBookings(Array.isArray(data.requests) ? data.requests : []);
-      } catch {
-        setBookingsError('Failed to load consultation booking requests.');
-      } finally {
-        setBookingsLoading(false);
-      }
-    },
-    [adminToken, onAdminTokenChange]
-  );
-
   useEffect(() => {
     void fetchStatus();
   }, [fetchStatus]);
@@ -273,9 +230,8 @@ export function AdminSection({
   useEffect(() => {
     if (status?.authenticated && adminToken) {
       void loadAdminEntries();
-      void loadBookings();
     }
-  }, [status?.authenticated, adminToken, loadAdminEntries, loadBookings]);
+  }, [status?.authenticated, adminToken, loadAdminEntries]);
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
@@ -299,7 +255,7 @@ export function AdminSection({
       setPasswordInput('');
       onAdminTokenChange(data.token);
       setStatus((prev) => (prev ? { ...prev, authenticated: true } : prev));
-      await Promise.all([loadAdminEntries(data.token), loadBookings(data.token)]);
+      await loadAdminEntries(data.token);
     } catch {
       setAuthError('Network error during login.');
     } finally {
@@ -315,7 +271,6 @@ export function AdminSection({
     }
     onAdminTokenChange(null);
     setEntries([]);
-    setBookings([]);
     setEditingId(null);
   };
 
@@ -501,73 +456,6 @@ export function AdminSection({
     });
   };
 
-  const handleUpdateBookingStatus = async (
-    id: string,
-    nextStatus: BookingStatus,
-    blockCalendar = false
-  ) => {
-    if (!adminToken) return;
-    setBookingActionId(id);
-    setBookingsError(null);
-    try {
-      const res = await fetch(`/api/admin/consultations/${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${adminToken}`,
-        },
-        body: JSON.stringify({ status: nextStatus, blockCalendar }),
-      });
-      if (res.status === 401) {
-        onAdminTokenChange(null);
-        return;
-      }
-      const data = (await res.json()) as {
-        request?: ConsultationBookingRequest;
-        calendarEvent?: unknown;
-        error?: string;
-      };
-      if (!res.ok || !data.request) {
-        setBookingsError(data.error ?? 'Failed to update booking request.');
-        return;
-      }
-      setBookings((prev) => prev.map((r) => (r.id === id ? data.request! : r)));
-      if (blockCalendar && data.calendarEvent) {
-        notifyScheduleChanged();
-      }
-    } catch {
-      setBookingsError('Network error while updating booking request.');
-    } finally {
-      setBookingActionId(null);
-    }
-  };
-
-  const handleDeleteBooking = async (id: string) => {
-    if (!adminToken) return;
-    setBookingActionId(id);
-    setBookingsError(null);
-    try {
-      const res = await fetch(`/api/admin/consultations/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${adminToken}` },
-      });
-      if (res.status === 401) {
-        onAdminTokenChange(null);
-        return;
-      }
-      if (!res.ok) {
-        setBookingsError('Failed to delete booking request.');
-        return;
-      }
-      setBookings((prev) => prev.filter((item) => item.id !== id));
-      setConfirmDeleteBookingId(null);
-    } catch {
-      setBookingsError('Network error while deleting booking request.');
-    } finally {
-      setBookingActionId(null);
-    }
-  };
-
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return entries.filter((item) => {
@@ -578,16 +466,6 @@ export function AdminSection({
         .includes(q);
     });
   }, [entries, statusFilter, searchQuery]);
-
-  const filteredBookings = useMemo(() => {
-    if (bookingFilter === 'all') return bookings;
-    return bookings.filter((b) => b.status === bookingFilter);
-  }, [bookings, bookingFilter]);
-
-  const pendingBookingCount = useMemo(
-    () => bookings.filter((b) => b.status === 'pending').length,
-    [bookings]
-  );
 
   const publishedCount = useMemo(
     () => entries.filter((e) => e.status === 'published').length,
@@ -709,96 +587,44 @@ export function AdminSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Studio Top Bar */}
-      <div className="border-b border-slate-200 pb-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-blue-700 tabular-nums">
-              Admin Studio · {publishedCount} Published · {draftCount} Drafts
-            </p>
-            <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl sm:leading-tight">
-              {adminTab === 'problem-sets'
-                ? 'Problem Set Manager'
-                : adminTab === 'schedule'
-                ? 'Schedule & Availability'
-                : 'Booking Requests'}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href={adminTab === 'problem-sets' ? '#problem-sets' : '#competitions'}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(adminTab === 'problem-sets' ? 'problem-sets' : 'competitions');
-              }}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-              View Public Page
-            </a>
-            <button
-              type="button"
-              onClick={() => void handleLogout()}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <LogOut className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-              Sign Out
-            </button>
-          </div>
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-blue-700 tabular-nums">
+            Admin Studio · {publishedCount} Published · {draftCount} Drafts
+          </p>
+          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl sm:leading-tight">
+            Problem Set Manager
+          </h1>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
-            <button
-              type="button"
-              onClick={() => setAdminTab('problem-sets')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                adminTab === 'problem-sets'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              Problem Sets
-            </button>
-            <button
-              type="button"
-              onClick={() => setAdminTab('schedule')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                adminTab === 'schedule'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              Schedule Calendar
-            </button>
-            <button
-              type="button"
-              onClick={() => setAdminTab('bookings')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
-                adminTab === 'bookings'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Inbox className="h-3.5 w-3.5" aria-hidden="true" />
-              Bookings{pendingBookingCount > 0 ? ` (${pendingBookingCount})` : ''}
-            </button>
-          </div>
-
-          <div className="flex h-10 items-center">
-            {adminTab === 'problem-sets' && (
-              <button
-                type="button"
-                onClick={handleNewEntry}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                New Problem Set
-              </button>
-            )}
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleNewEntry}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            New Problem Set
+          </button>
+          <a
+            href="#problem-sets"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('problem-sets');
+            }}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            View Public Page
+          </a>
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <LogOut className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            Sign Out
+          </button>
         </div>
       </div>
 
@@ -816,210 +642,6 @@ export function AdminSection({
         </div>
       )}
 
-      {adminTab === 'schedule' ? (
-        <div className="mt-6">
-          <ConsultationScheduleSection
-            adminToken={adminToken}
-            onAdminTokenChange={onAdminTokenChange}
-            embeddedInAdmin={true}
-            persistentStorage={status?.persistentStorage ?? null}
-          />
-        </div>
-      ) : adminTab === 'bookings' ? (
-        <div className="mt-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
-              {(['all', 'pending', 'approved', 'declined'] as const).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setBookingFilter(tab)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer whitespace-nowrap ${
-                    bookingFilter === tab
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => void loadBookings()}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              Refresh
-            </button>
-          </div>
-
-          {bookingsError && (
-            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
-              {bookingsError}
-            </p>
-          )}
-
-          {bookingsLoading ? (
-            <div className="space-y-3">
-              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white" />
-              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white" />
-            </div>
-          ) : filteredBookings.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
-              <Inbox className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-              <h2 className="mt-3 font-serif text-lg font-semibold text-slate-900">
-                No consultation requests
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Incoming requests submitted from the Consultation Calendar form appear here.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {filteredBookings.map((req) => {
-                const isBusy = bookingActionId === req.id;
-                const hasDatedSlot =
-                  /^\d{4}-\d{2}-\d{2}$/.test(req.preferredDate) &&
-                  req.preferredStartTime &&
-                  req.preferredEndTime;
-                return (
-                  <article
-                    key={req.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5"
-                  >
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                      <div className="min-w-0 space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 tabular-nums">
-                          <span
-                            className={`font-semibold capitalize ${
-                              req.status === 'approved'
-                                ? 'text-emerald-700'
-                                : req.status === 'declined'
-                                ? 'text-rose-700'
-                                : 'text-amber-700'
-                            }`}
-                          >
-                            {req.status}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{req.topic}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{new Date(req.createdAt).toLocaleDateString()}</span>
-                        </div>
-
-                        <h2 className="font-serif text-lg font-semibold text-slate-900">
-                          {req.studentName}
-                        </h2>
-
-                        <p className="text-xs text-slate-700 tabular-nums">
-                          <span className="font-medium text-slate-900">Slot:</span>{' '}
-                          {req.displaySummary}
-                          {hasDatedSlot
-                            ? ` (${req.preferredDate} · ${req.preferredStartTime}–${req.preferredEndTime} WIB)`
-                            : ''}
-                          {' · '}
-                          {req.format}
-                        </p>
-
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
-                          <a
-                            href={`mailto:${req.contactEmail}`}
-                            className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline underline-offset-4"
-                          >
-                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                            {req.contactEmail}
-                          </a>
-                          {req.contactPhone && <span>Phone/WA: {req.contactPhone}</span>}
-                          {req.calendarEventId && (
-                            <span className="font-medium text-emerald-700">
-                              Calendar slot blocked
-                            </span>
-                          )}
-                        </div>
-
-                        {req.notes && (
-                          <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                            {req.notes}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        {req.status !== 'approved' && hasDatedSlot && !req.calendarEventId && (
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => void handleUpdateBookingStatus(req.id, 'approved', true)}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                          >
-                            <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            Approve &amp; Block Slot
-                          </button>
-                        )}
-                        {req.status !== 'approved' && (
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() =>
-                              void handleUpdateBookingStatus(req.id, 'approved', false)
-                            }
-                            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                          >
-                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                            Approve
-                          </button>
-                        )}
-                        {req.status !== 'declined' && (
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() =>
-                              void handleUpdateBookingStatus(req.id, 'declined', false)
-                            }
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                          >
-                            <XCircle className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-                            Decline
-                          </button>
-                        )}
-
-                        {confirmDeleteBookingId === req.id ? (
-                          <span className="inline-flex items-center gap-2">
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => void handleDeleteBooking(req.id)}
-                              className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer"
-                            >
-                              Confirm
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteBookingId(null)}
-                              className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setConfirmDeleteBookingId(req.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            Delete
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      ) : (
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Entry Manager */}
         <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-4">
@@ -1421,7 +1043,6 @@ export function AdminSection({
           </div>
         </div>
       </div>
-      )}
     </section>
   );
 }

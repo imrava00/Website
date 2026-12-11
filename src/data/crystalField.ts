@@ -343,7 +343,7 @@ export const CFT_BENCHMARKS: CftBenchmark[] = [
   },
 ];
 
-export function getGeometryLevels(geometry: CftGeometryId): OrbitalLevelDef[] {
+function getGeometryLevels(geometry: CftGeometryId): OrbitalLevelDef[] {
   if (geometry === 'octahedral') {
     return [
       { id: 'dxy', label: 'd_xy', symmetryGroup: 't₂g', energyUnitsDeltaO: -0.4, subIndex: 0, groupSize: 3 },

@@ -14,7 +14,7 @@
     font-family: var(--font-sans);
   }
 
-  h1, h2, .font-display {
+  h1, h2 {
     font-family: var(--font-serif);
     text-wrap: balance;
   }

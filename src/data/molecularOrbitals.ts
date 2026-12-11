@@ -452,7 +452,7 @@ export interface MoFillingSummary {
   effectiveSpMixing: boolean;
 }
 
-export function getOrderedMoTiers(spMixing: boolean): Array<{
+function getOrderedMoTiers(spMixing: boolean): Array<{
   tierKey: MoLevelSpec['tierKey'];
   levels: MoLevelSpec[];
 }> {
@@ -596,7 +596,7 @@ export function getLcaoEquationTex(spec: DiatomicSpec, level: MoLevelSpec): stri
 }
 
 // Evaluate simplified Slater-type 2s / 2p AO centered at origin in Bohr-like scaled coordinates
-export function evalAoValue(
+function evalAoValue(
   type: MoLevelSpec['orbitalType'],
   cx: number,
   cy: number,
@@ -618,7 +618,7 @@ export function evalAoValue(
   return 1.25 * cy * expTerm;
 }
 
-export function evalMoComponents(
+function evalMoComponents(
   diatomic: DiatomicSpec,
   moLevel: MoLevelSpec,
   cx: number,
