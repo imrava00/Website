@@ -342,29 +342,47 @@ export function CalorimetryViewer3D({
     thermalGlow.position.set(0, 0.8, 0);
     vesselGroup.add(thermalGlow);
 
-    // Motorized overhead stirrer shaft & propeller
+    // Motorized overhead stirrer shaft & symmetric 4-blade axial impeller
     const stirrerMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.26, 20), darkMetalMat);
     stirrerMotor.position.set(0, 2.1, 0);
     stirrerMotor.castShadow = true;
     vesselGroup.add(stirrerMotor);
 
+    // Lid bearing collar for stirrer shaft
+    const shaftBushing = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.1, 16), darkMetalMat);
+    shaftBushing.position.set(0, 1.71, 0);
+    vesselGroup.add(shaftBushing);
+
     const stirrerShaftGroup = new THREE.Group();
     stirrerShaftGroup.position.set(0, 0, 0);
     vesselGroup.add(stirrerShaftGroup);
 
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.65, 12), steelMat);
-    shaft.position.set(0, 1.18, 0);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.62, 14), steelMat);
+    shaft.position.set(0, 1.21, 0);
     stirrerShaftGroup.add(shaft);
 
-    const bladeGeo = new THREE.BoxGeometry(0.48, 0.07, 0.02);
-    const blade1 = new THREE.Mesh(bladeGeo, steelMat);
-    blade1.position.set(0, 0.38, 0);
-    blade1.rotation.x = 0.42;
-    const blade2 = new THREE.Mesh(bladeGeo, steelMat);
-    blade2.position.set(0, 0.38, 0);
-    blade2.rotation.y = Math.PI / 2;
-    blade2.rotation.z = 0.42;
-    stirrerShaftGroup.add(blade1, blade2);
+    const impellerHub = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.11, 18), steelMat);
+    impellerHub.position.set(0, 0.42, 0);
+    stirrerShaftGroup.add(impellerHub);
+
+    const impellerCap = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), steelMat);
+    impellerCap.position.set(0, 0.365, 0);
+    stirrerShaftGroup.add(impellerCap);
+
+    // 4 identical radial blades pitched symmetrically around their own span axes
+    const bladeGeo = new THREE.BoxGeometry(0.18, 0.072, 0.014);
+    for (let i = 0; i < 4; i += 1) {
+      const bladeHolder = new THREE.Group();
+      bladeHolder.position.set(0, 0.42, 0);
+      bladeHolder.rotation.y = (i * Math.PI) / 2;
+
+      const blade = new THREE.Mesh(bladeGeo, steelMat);
+      blade.position.set(0.13, 0, 0);
+      blade.rotation.x = 0.46;
+      bladeHolder.add(blade);
+
+      stirrerShaftGroup.add(bladeHolder);
+    }
 
     // Support stand rod behind vessel
     const standRod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.5, 16), steelMat);
@@ -377,14 +395,27 @@ export function CalorimetryViewer3D({
     standArm.rotation.y = -0.68;
     vesselGroup.add(standArm);
 
-    // Digital thermistor probe dipping into solution
+    // Digital thermistor probe dipping cleanly through lid grommet into solution
+    const probeGrommet = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.048, 0.095, 16), darkMetalMat);
+    probeGrommet.position.set(0.36, 1.71, 0.18);
+    vesselGroup.add(probeGrommet);
+
     const probeRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.48, 12), steelMat);
     probeRod.position.set(0.36, 1.16, 0.18);
     vesselGroup.add(probeRod);
 
-    const probeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.16, 14), darkMetalMat);
+    const probeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.16, 16), darkMetalMat);
     probeCap.position.set(0.36, 1.88, 0.18);
     vesselGroup.add(probeCap);
+
+    const rubberMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 });
+    const probeBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.036, 0.09, 14), rubberMat);
+    probeBoot.position.set(0.36, 2.005, 0.18);
+    vesselGroup.add(probeBoot);
+
+    const probeCableAnchor = new THREE.Object3D();
+    probeCableAnchor.position.set(0.36, 2.045, 0.18);
+    vesselGroup.add(probeCableAnchor);
 
     // Reagent addition funnel / drop capsule on left side of lid
     const funnelTube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.055, 0.42, 18), glassMat);
@@ -479,7 +510,7 @@ export function CalorimetryViewer3D({
     screenPlane.rotation.x = slopeAngleX;
     consoleGroup.add(screenPlane);
 
-    // Top-deck jack for thermistor cable
+    // Top-deck BNC/DIN jack + rubber plug boot for thermistor cable
     const jackPlug = new THREE.Mesh(
       new THREE.CylinderGeometry(0.038, 0.042, 0.08, 16),
       steelMat
@@ -487,16 +518,36 @@ export function CalorimetryViewer3D({
     jackPlug.position.set(-0.22, 0.81, -0.26);
     consoleGroup.add(jackPlug);
 
-    // Probe cable connecting probeCap -> thermometer console jack
+    const jackBoot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.032, 0.08, 14),
+      rubberMat
+    );
+    jackBoot.position.set(-0.22, 0.88, -0.26);
+    consoleGroup.add(jackBoot);
+
+    const jackCableAnchor = new THREE.Object3D();
+    jackCableAnchor.position.set(-0.22, 0.915, -0.26);
+    consoleGroup.add(jackCableAnchor);
+
+    scene.updateMatrixWorld(true);
+    const probeTipWorld = new THREE.Vector3();
+    probeCableAnchor.getWorldPosition(probeTipWorld);
+    const jackTipWorld = new THREE.Vector3();
+    jackCableAnchor.getWorldPosition(jackTipWorld);
+
+    // Probe cable routed UP over the calorimeter lid rim (clear of r=0.97) and smoothly down into the jack boot
     const cableCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.35 + 0.36, 1.94, 0.18),
-      new THREE.Vector3(0.32, 1.62, 0.18),
-      new THREE.Vector3(0.84, 1.12, 0.06),
-      new THREE.Vector3(1.16, 0.84, 0.0),
+      probeTipWorld.clone(),
+      new THREE.Vector3(probeTipWorld.x + 0.08, 2.24, probeTipWorld.z),
+      new THREE.Vector3(0.68, 2.05, 0.14),
+      new THREE.Vector3(0.84, 1.24, 0.08),
+      new THREE.Vector3(1.04, 1.06, 0.03),
+      jackTipWorld.clone().add(new THREE.Vector3(-0.02, 0.06, 0.01)),
+      jackTipWorld.clone(),
     ]);
     const cableMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(cableCurve, 28, 0.018, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 })
+      new THREE.TubeGeometry(cableCurve, 44, 0.017, 10, false),
+      rubberMat
     );
     scene.add(cableMesh);
 

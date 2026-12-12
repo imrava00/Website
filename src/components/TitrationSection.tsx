@@ -385,7 +385,7 @@ export function TitrationSection() {
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="titration" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
-          3D Acid-Base Titration Workbench
+          Acid-Base Titration
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Dispense titrant from a graduated 50 mL burette into a stirred analyte flask with live

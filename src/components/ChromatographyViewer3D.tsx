@@ -212,19 +212,22 @@ export function ChromatographyViewer3D({
     colGroup.position.set(-0.75, 0, 0);
     scene.add(colGroup);
 
-    const standBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.85), darkMetalMat);
-    standBase.position.set(-0.28, 0.04, -0.18);
+    // Stand base sits cleanly behind the sliding rack corridor (z = -0.26..-0.96)
+    const standBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.68), darkMetalMat);
+    standBase.position.set(-0.28, 0.04, -0.62);
     standBase.receiveShadow = true;
     colGroup.add(standBase);
 
     const standRod = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 3.35, 16), steelMat);
-    standRod.position.set(-0.52, 1.7, -0.28);
+    standRod.position.set(-0.52, 1.7, -0.44);
     standRod.castShadow = true;
     colGroup.add(standRod);
 
     for (const clampY of [1.35, 2.65]) {
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.07, 0.32), darkMetalMat);
-      arm.position.set(-0.26, clampY, -0.14);
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.62, 12), steelMat);
+      arm.rotation.z = Math.PI / 2;
+      arm.rotation.y = -0.7;
+      arm.position.set(-0.26, clampY, -0.22);
       colGroup.add(arm);
       const collar = new THREE.Mesh(
         new THREE.TorusGeometry(0.24, 0.025, 10, 24),
@@ -244,7 +247,7 @@ export function ChromatographyViewer3D({
     columnBarrel.renderOrder = 3;
     colGroup.add(columnBarrel);
 
-    // Tapered bottom tip & PTFE stopcock
+    // Tapered bottom tip & PTFE stopcock + glass delivery capillary
     const columnCone = new THREE.Mesh(
       new THREE.CylinderGeometry(0.22, 0.045, 0.22, 28, 1, true),
       glassMat
@@ -260,6 +263,14 @@ export function ChromatographyViewer3D({
     stopcock.rotation.z = Math.PI / 2;
     stopcock.position.set(0, 0.84, 0);
     colGroup.add(stopcock);
+
+    const deliveryTip = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.036, 0.018, 0.14, 16, 1, true),
+      glassMat
+    );
+    deliveryTip.position.set(0, 0.74, 0);
+    deliveryTip.renderOrder = 3;
+    colGroup.add(deliveryTip);
 
     // Packed white silica gel stationary phase bed (y = 1.12 -> 2.42, height = 1.30)
     const SILICA_BOTTOM = 1.12;
@@ -327,33 +338,50 @@ export function ChromatographyViewer3D({
     dropMesh.visible = false;
     colGroup.add(dropMesh);
 
-    // --- 2. Open Two-Tier Sliding 8-Tube Fraction Collector Rack ---
-    const rackGroup = new THREE.Group();
-    rackGroup.position.set(-0.75, 0, 0);
-    scene.add(rackGroup);
-
+    // --- 2. Linear Collector Track & Non-Clipping Sliding 8-Tube Fraction Rack ---
     const TUBE_SPACING = 0.2;
     const rackSpan = 7 * TUBE_SPACING + 0.36;
     const rackCenterX = (7 * TUBE_SPACING) * 0.5;
 
-    // Lower base tray + upper side support rails (open front/back so full liquid height is visible)
+    // Stationary linear guide track mounted on bench under the sliding rack (x from -2.4 to +1.0)
+    const slideTrack = new THREE.Mesh(
+      new THREE.BoxGeometry(3.3, 0.028, 0.24),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.35 })
+    );
+    slideTrack.position.set(-0.7, 0.014, 0);
+    slideTrack.receiveShadow = true;
+    scene.add(slideTrack);
+
+    const rackGroup = new THREE.Group();
+    rackGroup.position.set(-0.75, 0, 0);
+    scene.add(rackGroup);
+
+    // Base tray sits cleanly on top of linear guide rail (y = 0.028 .. 0.062)
     const rackBaseTray = new THREE.Mesh(
-      new THREE.BoxGeometry(rackSpan, 0.032, 0.3),
+      new THREE.BoxGeometry(rackSpan, 0.034, 0.32),
       darkMetalMat
     );
-    rackBaseTray.position.set(rackCenterX, 0.016, 0);
+    rackBaseTray.position.set(rackCenterX, 0.045, 0);
     rackBaseTray.castShadow = true;
     rackGroup.add(rackBaseTray);
 
-    for (const postX of [rackCenterX - rackSpan * 0.47, rackCenterX + rackSpan * 0.47]) {
+    // End posts & outer side handles well outside tubes 0 and 7
+    for (const endSide of [-1, 1]) {
+      const postX = rackCenterX + endSide * (rackSpan * 0.47);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.36, 12), steelMat);
-      post.position.set(postX, 0.19, 0);
+      post.position.set(postX, 0.24, 0);
       rackGroup.add(post);
+
+      const handleGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.18, 10), steelMat);
+      handleGrip.rotation.x = Math.PI / 2;
+      handleGrip.position.set(rackCenterX + endSide * (rackSpan * 0.5 + 0.03), 0.38, 0);
+      rackGroup.add(handleGrip);
     }
 
-    for (const railZ of [-0.075, 0.075]) {
-      const topRail = new THREE.Mesh(new THREE.BoxGeometry(rackSpan, 0.024, 0.022), darkMetalMat);
-      topRail.position.set(rackCenterX, 0.36, railZ);
+    // Upper support rails spaced outside glass tube radius (|z| = 0.108, inner face 0.098 > tube r 0.068)
+    for (const railZ of [-0.108, 0.108]) {
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(rackSpan, 0.024, 0.02), darkMetalMat);
+      topRail.position.set(rackCenterX, 0.4, railZ);
       rackGroup.add(topRail);
     }
 
@@ -361,21 +389,34 @@ export function ChromatographyViewer3D({
     const tubeMeniscusMeshes: THREE.Mesh[] = [];
     const meniscusGeo = new THREE.CircleGeometry(0.056, 20);
     const tubeBottomCapGeo = new THREE.CircleGeometry(0.068, 18);
+    const tubeHolderRingGeo = new THREE.TorusGeometry(0.078, 0.01, 10, 24);
+    const tubeCupGeo = new THREE.CylinderGeometry(0.078, 0.082, 0.024, 20, 1, true);
 
     for (let i = 0; i < 8; i += 1) {
       const tx = i * TUBE_SPACING;
 
+      // Recessed seating socket cup on base tray & upper collar ring bridging the outer rails
+      const seatCup = new THREE.Mesh(tubeCupGeo, steelMat);
+      seatCup.position.set(tx, 0.072, 0);
+      rackGroup.add(seatCup);
+
+      const holderRing = new THREE.Mesh(tubeHolderRingGeo, darkMetalMat);
+      holderRing.rotation.x = Math.PI / 2;
+      holderRing.position.set(tx, 0.4, 0);
+      rackGroup.add(holderRing);
+
+      // Tubes sit cleanly inside sockets (bottom y = 0.07, top rim y = 0.61)
       const glassTube = new THREE.Mesh(
         new THREE.CylinderGeometry(0.068, 0.068, 0.54, 20, 1, true),
         glassMat
       );
-      glassTube.position.set(tx, 0.31, 0);
+      glassTube.position.set(tx, 0.34, 0);
       glassTube.renderOrder = 3;
       rackGroup.add(glassTube);
 
       const glassCap = new THREE.Mesh(tubeBottomCapGeo, glassMat);
       glassCap.rotation.x = Math.PI / 2;
-      glassCap.position.set(tx, 0.041, 0);
+      glassCap.position.set(tx, 0.071, 0);
       glassCap.renderOrder = 3;
       rackGroup.add(glassCap);
 
@@ -388,7 +429,7 @@ export function ChromatographyViewer3D({
         opacity: 0.72,
       });
       const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.48, 18), liqMat);
-      liq.position.set(tx, 0.045, 0);
+      liq.position.set(tx, 0.075, 0);
       liq.renderOrder = 1;
       liq.visible = false;
       rackGroup.add(liq);
@@ -402,7 +443,7 @@ export function ChromatographyViewer3D({
       });
       const meniscus = new THREE.Mesh(meniscusGeo, menMat);
       meniscus.rotation.x = -Math.PI / 2;
-      meniscus.position.set(tx, 0.045, 0);
+      meniscus.position.set(tx, 0.075, 0);
       meniscus.renderOrder = 2;
       meniscus.visible = false;
       rackGroup.add(meniscus);
@@ -443,7 +484,7 @@ export function ChromatographyViewer3D({
     tlcPool.renderOrder = 1;
     tlcGroup.add(tlcPool);
 
-    // Tilted silica-backed TLC plate
+    // Tilted silica-backed TLC plate (lines and spots parented to plate so they tilt together)
     const tlcPlate = new THREE.Mesh(
       new THREE.BoxGeometry(0.56, 1.32, 0.026),
       new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.88 })
@@ -452,22 +493,20 @@ export function ChromatographyViewer3D({
     tlcPlate.rotation.x = -0.06;
     tlcGroup.add(tlcPlate);
 
-    // Baseline & Solvent Front line on TLC plate
     const baseline = new THREE.Mesh(
-      new THREE.BoxGeometry(0.48, 0.01, 0.03),
+      new THREE.BoxGeometry(0.48, 0.01, 0.008),
       new THREE.MeshBasicMaterial({ color: 0x64748b })
     );
-    baseline.position.set(0, 0.28, 0.015);
-    tlcGroup.add(baseline);
+    baseline.position.set(0, -0.5, 0.015);
+    tlcPlate.add(baseline);
 
     const solventFront = new THREE.Mesh(
-      new THREE.BoxGeometry(0.48, 0.012, 0.03),
+      new THREE.BoxGeometry(0.48, 0.012, 0.008),
       new THREE.MeshBasicMaterial({ color: 0x0284c7 })
     );
-    solventFront.position.set(0, 1.28, 0.015);
-    tlcGroup.add(solventFront);
+    solventFront.position.set(0, 0.5, 0.015);
+    tlcPlate.add(solventFront);
 
-    // TLC analyte spots (3 spots aligned horizontally by Rf)
     const tlcSpotMeshes: THREE.Mesh[] = [];
     for (let i = 0; i < 3; i += 1) {
       const spot = new THREE.Mesh(
@@ -475,8 +514,8 @@ export function ChromatographyViewer3D({
         new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 })
       );
       spot.scale.set(1.1, 1.1, 0.35);
-      spot.position.set((i - 1) * 0.15, 0.28, 0.02);
-      tlcGroup.add(spot);
+      spot.position.set((i - 1) * 0.15, -0.5, 0.018);
+      tlcPlate.add(spot);
       tlcSpotMeshes.push(spot);
     }
 
@@ -502,12 +541,12 @@ export function ChromatographyViewer3D({
           (mesh.material as THREE.MeshStandardMaterial).emissive.set(b.colorHex);
         }
 
-        // Update TLC spot height
+        // Update TLC spot height in tlcPlate local coordinates (-0.50 -> +0.50)
         const spot = tlcSpotMeshes[i];
         if (b) {
           spot.visible = true;
-          const tlcBase = 0.28;
-          const tlcTop = 1.28;
+          const tlcBase = -0.5;
+          const tlcTop = 0.5;
           spot.position.y = tlcBase + b.rf * (tlcTop - tlcBase);
           (spot.material as THREE.MeshStandardMaterial).color.set(b.colorHex);
         } else {
@@ -515,7 +554,7 @@ export function ChromatographyViewer3D({
         }
       }
 
-      // Update fraction collector tubes
+      // Update fraction collector tubes (bottom seated at y = 0.075)
       for (let i = 0; i < 8; i += 1) {
         const liq = tubeLiquidMeshes[i];
         const men = tubeMeniscusMeshes[i];
@@ -528,7 +567,7 @@ export function ChromatographyViewer3D({
           const liqH = 0.48 * hScale;
           liq.visible = true;
           liq.scale.set(1, hScale, 1);
-          liq.position.y = 0.045 + liqH * 0.5;
+          liq.position.y = 0.075 + liqH * 0.5;
           const mat = liq.material as THREE.MeshPhysicalMaterial;
           mat.color.set(tState.colorHex);
           mat.emissive.set(tState.colorHex);
@@ -536,7 +575,7 @@ export function ChromatographyViewer3D({
           mat.opacity = 0.64 + tState.tintOpacity * 0.3;
 
           men.visible = true;
-          men.position.y = 0.045 + liqH;
+          men.position.y = 0.075 + liqH;
           const menMat = men.material as THREE.MeshBasicMaterial;
           menMat.color.set(tState.colorHex).lerp(new THREE.Color(0xffffff), 0.35);
         }
@@ -612,7 +651,7 @@ export function ChromatographyViewer3D({
       if (p.isRunning && !prefersReduced) {
         dropMesh.visible = true;
         const dropCycle = (t * 1.8) % 1;
-        dropMesh.position.set(0, 0.76 - dropCycle * 0.42, 0);
+        dropMesh.position.set(0, 0.68 - dropCycle * 0.32, 0);
       } else {
         dropMesh.visible = false;
       }

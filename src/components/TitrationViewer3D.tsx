@@ -520,90 +520,230 @@ export function TitrationViewer3D({
     stopcockHandle.add(handleBar, handleCollar);
     apparatusGroup.add(stopcockHandle);
 
-    // 6. Benchtop Digital pH Meter (Sloped Console) & Combination Glass Electrode
+    // 6. Benchtop Digital pH Meter (Two-Tone Laboratory Console) & Stand-Mounted Glass Electrode
     const meterGroup = new THREE.Group();
-    meterGroup.position.set(1.75, 0, -0.05);
+    meterGroup.position.set(1.78, 0, -0.02);
+    meterGroup.rotation.y = -0.22;
     apparatusGroup.add(meterGroup);
 
+    const meterShellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.28,
+      metalness: 0.06,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.22,
+    });
+
+    // Four rubber instrument feet raising chassis slightly off benchtop
+    for (const [fx, fz] of [
+      [-0.46, -0.34],
+      [0.46, -0.34],
+      [-0.46, 0.34],
+      [0.46, 0.34],
+    ]) {
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.03, 14), rubberMat);
+      foot.position.set(fx, 0.015, fz);
+      meterGroup.add(foot);
+    }
+
     const meterProfile = new THREE.Shape();
-    meterProfile.moveTo(-0.45, 0);
-    meterProfile.lineTo(0.45, 0);
-    meterProfile.lineTo(0.45, 0.14);
-    meterProfile.lineTo(-0.02, 0.56);
-    meterProfile.lineTo(-0.45, 0.56);
+    meterProfile.moveTo(-0.42, 0.03);
+    meterProfile.lineTo(0.42, 0.03);
+    meterProfile.lineTo(0.42, 0.15);
+    meterProfile.lineTo(0.02, 0.52);
+    meterProfile.lineTo(-0.42, 0.52);
     meterProfile.closePath();
 
     const meterGeo = new THREE.ExtrudeGeometry(meterProfile, {
-      depth: 1.16,
-      bevelEnabled: false,
+      depth: 1.08,
+      bevelEnabled: true,
+      bevelSize: 0.018,
+      bevelThickness: 0.018,
+      bevelSegments: 3,
     });
-    meterGeo.translate(0, 0, -0.58);
+    meterGeo.translate(0, 0, -0.54);
     meterGeo.rotateY(-Math.PI / 2);
 
-    const meterBody = new THREE.Mesh(meterGeo, darkAnodizedMat);
+    const meterBody = new THREE.Mesh(meterGeo, meterShellMat);
     meterBody.castShadow = true;
     meterBody.receiveShadow = true;
     meterGroup.add(meterBody);
 
-    // Exact slope angle & outward normal for flush screen placement (no clipping)
-    const slopeAngleX = -Math.atan2(0.47, 0.42);
-    const nY = 0.47 / Math.hypot(0.42, 0.47);
-    const nZ = 0.42 / Math.hypot(0.42, 0.47);
+    // Dark side/base trim apron
+    const meterApron = new THREE.Mesh(
+      new THREE.BoxGeometry(1.13, 0.055, 0.89),
+      darkAnodizedMat
+    );
+    meterApron.position.set(0, 0.055, 0);
+    meterGroup.add(meterApron);
+
+    // Exact slope angle & outward normal for flush screen placement on beveled face
+    const slopeDy = 0.52 - 0.15; // 0.37
+    const slopeDz = 0.42 - 0.02; // 0.40
+    const slopeLen = Math.hypot(slopeDy, slopeDz);
+    const slopeAngleX = -Math.atan2(slopeDz, slopeDy);
+    const nY = slopeDz / slopeLen;
+    const nZ = slopeDy / slopeLen;
+    const midY = (0.52 + 0.15) * 0.5; // 0.335
+    const midZ = (0.02 + 0.42) * 0.5; // 0.22
+    const faceOffset = 0.018; // accounts for extrude bevel thickness
 
     const meterBezel = new THREE.Mesh(
-      new THREE.BoxGeometry(0.98, 0.48, 0.014),
-      rubberMat
+      new THREE.BoxGeometry(0.94, 0.44, 0.016),
+      darkAnodizedMat
     );
-    meterBezel.position.set(0, 0.35 + nY * 0.008, 0.215 + nZ * 0.008);
+    meterBezel.position.set(0, midY + nY * (faceOffset + 0.008), midZ + nZ * (faceOffset + 0.008));
     meterBezel.rotation.x = slopeAngleX;
     meterGroup.add(meterBezel);
 
     const meterFace = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.92, 0.42),
+      new THREE.PlaneGeometry(0.86, 0.38),
       new THREE.MeshBasicMaterial({ map: meterScreenTex })
     );
-    meterFace.position.set(0, 0.35 + nY * 0.017, 0.215 + nZ * 0.017);
+    meterFace.position.set(0, midY + nY * (faceOffset + 0.018), midZ + nZ * (faceOffset + 0.018));
     meterFace.rotation.x = slopeAngleX;
     meterGroup.add(meterFace);
 
-    // Top-deck BNC electrode jack where probe cable terminates
-    const bncJack = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 0.08, 16), steelMat);
-    bncJack.position.set(0, 0.6, -0.24);
+    // Tactile membrane buttons along lower front lip of pH meter
+    const btnColors = [0x0ea5e9, 0x334155, 0x334155, 0x10b981];
+    for (let i = 0; i < 4; i += 1) {
+      const btn = new THREE.Mesh(
+        new THREE.BoxGeometry(0.14, 0.045, 0.02),
+        new THREE.MeshStandardMaterial({ color: btnColors[i], roughness: 0.45 })
+      );
+      btn.position.set(-0.27 + i * 0.18, 0.12, 0.442);
+      meterGroup.add(btn);
+    }
+
+    // Top-deck BNC connector & strain-relief boot where probe cable terminates
+    const bncMount = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.03, 18), darkAnodizedMat);
+    bncMount.position.set(-0.22, 0.545, -0.22);
+    meterGroup.add(bncMount);
+
+    const bncJack = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.038, 0.075, 16), steelMat);
+    bncJack.position.set(-0.22, 0.59, -0.22);
     meterGroup.add(bncJack);
 
-    // Secondary Electrode Probe Arm dipping smoothly off-center into Erlenmeyer flask
-    const probeTip = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.55, 14), steelMat);
-    probeTip.position.set(0.08, 1.38, -0.04);
-    probeTip.rotation.z = -0.06;
-    apparatusGroup.add(probeTip);
+    const bncBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.07, 14), rubberMat);
+    bncBoot.position.set(-0.22, 0.655, -0.22);
+    meterGroup.add(bncBoot);
+
+    const bncTipAnchor = new THREE.Object3D();
+    bncTipAnchor.position.set(-0.22, 0.688, -0.22);
+    meterGroup.add(bncTipAnchor);
+
+    // Right-side pH meter electrode stand & articulated holder arm (below burette tip, clear of flask lip)
+    const elecStandBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.115, 0.125, 0.055, 20),
+      darkAnodizedMat
+    );
+    elecStandBase.position.set(1.16, 0.0275, -0.18);
+    elecStandBase.castShadow = true;
+    elecStandBase.receiveShadow = true;
+    apparatusGroup.add(elecStandBase);
+
+    const elecStandRod = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.026, 0.026, 1.94, 16),
+      steelMat
+    );
+    elecStandRod.position.set(1.16, 0.99, -0.18);
+    elecStandRod.castShadow = true;
+    apparatusGroup.add(elecStandRod);
+
+    const elecBoss = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.048, 0.048, 0.12, 16),
+      darkAnodizedMat
+    );
+    elecBoss.position.set(1.16, 1.88, -0.18);
+    apparatusGroup.add(elecBoss);
+
+    const armStart = new THREE.Vector3(1.16, 1.88, -0.18);
+    const armEnd = new THREE.Vector3(0.165, 1.88, -0.04);
+    const armLen = armStart.distanceTo(armEnd);
+    const elecArmPivot = new THREE.Group();
+    elecArmPivot.position.copy(armStart).lerp(armEnd, 0.5);
+    elecArmPivot.lookAt(armEnd);
+    const elecArm = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.019, 0.019, armLen, 14),
+      steelMat
+    );
+    elecArm.rotation.x = Math.PI / 2;
+    elecArm.castShadow = true;
+    elecArmPivot.add(elecArm);
+    apparatusGroup.add(elecArmPivot);
+
+    const elecHolderGrip = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.036, 0.036, 0.075, 16),
+      darkAnodizedMat
+    );
+    elecHolderGrip.position.set(0.161, 1.88, -0.04);
+    elecHolderGrip.rotation.z = -0.085;
+    apparatusGroup.add(elecHolderGrip);
+
+    // Coaxial Combination Glass pH Electrode (tilted outward so top clears burette tip completely)
+    const electrodeGroup = new THREE.Group();
+    electrodeGroup.position.set(0.11, 1.28, -0.04);
+    electrodeGroup.rotation.z = -0.085;
+    apparatusGroup.add(electrodeGroup);
+
+    const probeBody = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.28, 16), steelMat);
+    electrodeGroup.add(probeBody);
+
+    const probeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.06, 16), ptfeMat);
+    probeCollar.position.y = -0.58;
+    electrodeGroup.add(probeCollar);
 
     const probeBulb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.034, 14, 14),
+      new THREE.SphereGeometry(0.03, 16, 16),
       new THREE.MeshPhysicalMaterial({
         color: 0x38bdf8,
-        roughness: 0.1,
+        roughness: 0.08,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.78,
+        clearcoat: 1.0,
       })
     );
-    probeBulb.position.set(0.125, 0.61, -0.04);
-    apparatusGroup.add(probeBulb);
+    probeBulb.position.y = -0.665;
+    electrodeGroup.add(probeBulb);
+
+    const probeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.03, 0.1, 16), darkAnodizedMat);
+    probeCap.position.y = 0.69;
+    electrodeGroup.add(probeCap);
+
+    const probeStrainBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.026, 0.07, 14), rubberMat);
+    probeStrainBoot.position.y = 0.77;
+    electrodeGroup.add(probeStrainBoot);
+
+    const probeCableAnchor = new THREE.Object3D();
+    probeCableAnchor.position.set(0, 0.8, 0);
+    electrodeGroup.add(probeCableAnchor);
+
+    // Compute exact world anchors for smooth bench-routed coaxial cable
+    apparatusGroup.updateMatrixWorld(true);
+    const cableStartWorld = new THREE.Vector3();
+    const cableEndWorld = new THREE.Vector3();
+    probeCableAnchor.getWorldPosition(cableStartWorld);
+    bncTipAnchor.getWorldPosition(cableEndWorld);
 
     const probeCable = new THREE.Mesh(
       new THREE.TubeGeometry(
         new THREE.CatmullRomCurve3([
-          new THREE.Vector3(0.035, 2.14, -0.04),
-          new THREE.Vector3(0.65, 2.35, -0.2),
-          new THREE.Vector3(1.55, 1.05, -0.28),
-          new THREE.Vector3(1.75, 0.63, -0.29),
+          cableStartWorld,
+          new THREE.Vector3(cableStartWorld.x + 0.08, cableStartWorld.y + 0.12, cableStartWorld.z - 0.05),
+          new THREE.Vector3(0.68, 1.72, -0.22),
+          new THREE.Vector3(1.06, 0.82, -0.34),
+          new THREE.Vector3(1.36, 0.84, -0.3),
+          new THREE.Vector3(cableEndWorld.x, cableEndWorld.y + 0.08, cableEndWorld.z - 0.03),
+          cableEndWorld,
         ]),
-        28,
+        48,
         0.015,
-        8,
+        10,
         false
       ),
       rubberMat
     );
+    probeCable.castShadow = true;
     apparatusGroup.add(probeCable);
 
     // 7. Falling Droplet Pool + Splash Ripple Ring

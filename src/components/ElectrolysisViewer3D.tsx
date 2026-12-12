@@ -402,34 +402,68 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     anodeMesh.castShadow = true;
     cellGroup.add(anodeMesh);
 
-    // Terminal binding posts on bridge (- black cathode, + red anode)
+    // Outer terminal binding posts on bridge (- black cathode, + red anode) clear of Hofmann tubes
+    const catPostX = -0.78;
+    const anoPostX = 0.78;
+
     const catPost = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.12, 16), brassMat);
-    catPost.position.set(catX, 1.63, 0.08);
+    catPost.position.set(catPostX, 1.63, 0);
     cellGroup.add(catPost);
 
     const catCap = new THREE.Mesh(
       new THREE.CylinderGeometry(0.04, 0.04, 0.06, 16),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
     );
-    catCap.position.set(catX, 1.71, 0.08);
+    catCap.position.set(catPostX, 1.71, 0);
     cellGroup.add(catCap);
 
+    const catBusStrap = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.018, 0.052), brassMat);
+    catBusStrap.position.set(-0.61, 1.588, 0);
+    cellGroup.add(catBusStrap);
+
+    const catPlugAnchor = new THREE.Object3D();
+    catPlugAnchor.position.set(catPostX, 1.74, 0);
+    cellGroup.add(catPlugAnchor);
+
     const anoPost = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.12, 16), brassMat);
-    anoPost.position.set(anoX, 1.63, 0.08);
+    anoPost.position.set(anoPostX, 1.63, 0);
     cellGroup.add(anoPost);
 
     const anoCap = new THREE.Mesh(
       new THREE.CylinderGeometry(0.04, 0.04, 0.06, 16),
       new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 })
     );
-    anoCap.position.set(anoX, 1.71, 0.08);
+    anoCap.position.set(anoPostX, 1.71, 0);
     cellGroup.add(anoCap);
+
+    const anoBusStrap = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.018, 0.052), brassMat);
+    anoBusStrap.position.set(0.61, 1.588, 0);
+    cellGroup.add(anoBusStrap);
+
+    const anoPlugAnchor = new THREE.Object3D();
+    anoPlugAnchor.position.set(anoPostX, 1.74, 0);
+    cellGroup.add(anoPlugAnchor);
 
     // Twin Inverted Graduated Hofmann Gas-Collection Tubes (positioned cleanly above electrodes)
     const gradTex = createGraduationTexture(maxAniso);
     const tubeH = 1.62;
     const tubeR = 0.145;
     const tubeCenterY = 1.98; // bottom sits at y = 1.17 (submerged just above electrode top/tip)
+
+    // Rubber grommet collars where Hofmann tubes pass through the top mounting bridge
+    const catGrommet = new THREE.Mesh(
+      new THREE.CylinderGeometry(tubeR + 0.026, tubeR + 0.026, 0.1, 24),
+      darkChassisMat
+    );
+    catGrommet.position.set(catX, 1.54, 0);
+    cellGroup.add(catGrommet);
+
+    const anoGrommet = new THREE.Mesh(
+      new THREE.CylinderGeometry(tubeR + 0.026, tubeR + 0.026, 0.1, 24),
+      darkChassisMat
+    );
+    anoGrommet.position.set(anoX, 1.54, 0);
+    cellGroup.add(anoGrommet);
 
     const buildGasTube = (xPos: number, gasColor: number) => {
       const tubeGroup = new THREE.Group();
@@ -605,7 +639,10 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     dialMarker.position.set(0, 0.035, 0.042);
     dialKnob.add(dialMarker);
 
-    // Banana jacks (- black, + red) on front left apron of PSU
+    // Banana jacks (- black, + red) & inserted plug boots on front left apron of PSU
+    const blackLeadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+    const redLeadMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.55 });
+
     const blackJack = new THREE.Mesh(
       new THREE.CylinderGeometry(0.042, 0.042, 0.07, 16),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
@@ -613,6 +650,18 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     blackJack.rotation.x = Math.PI / 2;
     blackJack.position.set(-0.36, 0.17, chassisD / 2 + 0.03);
     psuGroup.add(blackJack);
+
+    const blackPlugBoot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.028, 0.09, 14),
+      blackLeadMat
+    );
+    blackPlugBoot.rotation.x = Math.PI / 2;
+    blackPlugBoot.position.set(-0.36, 0.17, chassisD / 2 + 0.085);
+    psuGroup.add(blackPlugBoot);
+
+    const blackJackAnchor = new THREE.Object3D();
+    blackJackAnchor.position.set(-0.36, 0.17, chassisD / 2 + 0.125);
+    psuGroup.add(blackJackAnchor);
 
     const redJack = new THREE.Mesh(
       new THREE.CylinderGeometry(0.042, 0.042, 0.07, 16),
@@ -622,28 +671,58 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     redJack.position.set(-0.14, 0.17, chassisD / 2 + 0.03);
     psuGroup.add(redJack);
 
-    // Insulated Banana Leads connecting PSU -> Cathode (-) and Anode (+)
+    const redPlugBoot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.028, 0.09, 14),
+      redLeadMat
+    );
+    redPlugBoot.rotation.x = Math.PI / 2;
+    redPlugBoot.position.set(-0.14, 0.17, chassisD / 2 + 0.085);
+    psuGroup.add(redPlugBoot);
+
+    const redJackAnchor = new THREE.Object3D();
+    redJackAnchor.position.set(-0.14, 0.17, chassisD / 2 + 0.125);
+    psuGroup.add(redJackAnchor);
+
+    scene.updateMatrixWorld(true);
+    const blackTipWorld = new THREE.Vector3();
+    blackJackAnchor.getWorldPosition(blackTipWorld);
+    const redTipWorld = new THREE.Vector3();
+    redJackAnchor.getWorldPosition(redTipWorld);
+    const catTipWorld = new THREE.Vector3();
+    catPlugAnchor.getWorldPosition(catTipWorld);
+    const anoTipWorld = new THREE.Vector3();
+    anoPlugAnchor.getWorldPosition(anoTipWorld);
+
+    // Insulated Banana Leads routed completely outside the glass tank & cell base
     const catWireCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(1.38 - 0.36, 0.17, 0.12 + chassisD / 2 + 0.05),
-      new THREE.Vector3(0.45, 0.16, 0.88),
-      new THREE.Vector3(-0.78, 0.72, 0.62),
-      new THREE.Vector3(-0.58 + catX, 1.72, 0.08),
+      blackTipWorld.clone(),
+      new THREE.Vector3(0.86, 0.08, 0.92),
+      new THREE.Vector3(0.05, 0.024, 0.92),
+      new THREE.Vector3(-1.05, 0.024, 0.88),
+      new THREE.Vector3(-1.72, 0.08, 0.62),
+      new THREE.Vector3(-1.74, 0.96, 0.22),
+      new THREE.Vector3(-1.64, 1.82, 0.08),
+      catTipWorld.clone().add(new THREE.Vector3(-0.06, 0.14, 0.02)),
+      catTipWorld.clone(),
     ]);
     const catWire = new THREE.Mesh(
-      new THREE.TubeGeometry(catWireCurve, 34, 0.018, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 })
+      new THREE.TubeGeometry(catWireCurve, 64, 0.017, 10, false),
+      blackLeadMat
     );
     scene.add(catWire);
 
     const anoWireCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(1.38 - 0.14, 0.17, 0.12 + chassisD / 2 + 0.05),
-      new THREE.Vector3(0.58, 0.24, 0.76),
-      new THREE.Vector3(0.18, 0.96, 0.45),
-      new THREE.Vector3(-0.58 + anoX, 1.72, 0.08),
+      redTipWorld.clone(),
+      new THREE.Vector3(1.12, 0.08, 0.84),
+      new THREE.Vector3(0.62, 0.024, 0.72),
+      new THREE.Vector3(0.58, 0.78, 0.24),
+      new THREE.Vector3(0.46, 1.8, 0.1),
+      anoTipWorld.clone().add(new THREE.Vector3(0.06, 0.14, 0.02)),
+      anoTipWorld.clone(),
     ]);
     const anoWire = new THREE.Mesh(
-      new THREE.TubeGeometry(anoWireCurve, 34, 0.018, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.55 })
+      new THREE.TubeGeometry(anoWireCurve, 56, 0.017, 10, false),
+      redLeadMat
     );
     scene.add(anoWire);
 
