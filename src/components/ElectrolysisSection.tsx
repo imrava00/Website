@@ -228,12 +228,12 @@ export function ElectrolysisSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="electrolysis-lab" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Electrolysis &amp; Faraday&apos;s Law Apparatus
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Drive non-spontaneous redox electrolysis with a constant-current DC supply, observe real-time
           electroplating and stoichiometric gas evolution in inverted Hofmann tubes, and quantify yield
           using <KatexInline tex="Q = I t" /> and{' '}
@@ -244,17 +244,17 @@ export function ElectrolysisSection() {
       {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           {/* Electrolyte Selection */}
           <div>
-            <label htmlFor="elec-electrolyte-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="elec-electrolyte-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Aqueous Electrolyte
             </label>
             <select
               id="elec-electrolyte-select"
               value={electrolyteId}
               onChange={(e) => handleSelectElectrolyte(e.target.value as ElectrolyteId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-xs focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
             >
               {ELECTROLYTES.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -262,14 +262,14 @@ export function ElectrolysisSection() {
                 </option>
               ))}
             </select>
-            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
-              <Zap className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200">
+              <Zap className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               <KatexInline tex={spec.shortLabelTex} />
             </div>
 
             {/* Anode Material Selector */}
             <div className="mt-3 flex items-center justify-between gap-2">
-              <label htmlFor="elec-anode-select" className="text-xs font-semibold text-slate-700">
+              <label htmlFor="elec-anode-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Anode Electrode
               </label>
               <select
@@ -277,7 +277,7 @@ export function ElectrolysisSection() {
                 value={outputs.effectiveAnode}
                 disabled={!spec.supportsActiveAnode}
                 onChange={(e) => setAnodeMode(e.target.value as AnodeMode)}
-                className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 cursor-pointer"
+                className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-slate-500 cursor-pointer"
               >
                 <option value="active">Active Metal</option>
                 <option value="inert">Inert Pt</option>
@@ -285,17 +285,17 @@ export function ElectrolysisSection() {
             </div>
 
             {/* Electrode Half-Reactions */}
-            <div className="mt-3 space-y-1.5 rounded-md border border-slate-100 bg-slate-50 px-3 py-2.5 text-xs text-slate-800">
+            <div className="mt-3 space-y-1.5 rounded-md border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-3 py-2.5 text-xs text-slate-800 dark:text-slate-200">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-slate-500 shrink-0">
+                <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
                   Cathode (-)
                 </span>
                 <span className="text-right">
                   <KatexInline tex={spec.cathodeHalfTex} />
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-2 border-t border-slate-200/70 pt-1.5">
-                <span className="font-mono text-[11px] font-semibold text-red-600 shrink-0">
+              <div className="flex items-baseline justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800 pt-1.5">
+                <span className="font-mono text-[11px] font-semibold text-red-600 dark:text-rose-400 shrink-0">
                   Anode (+)
                 </span>
                 <span className="text-right">
@@ -310,19 +310,19 @@ export function ElectrolysisSection() {
               </div>
             </div>
 
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={spec.note} />
             </p>
           </div>
 
           {/* DC Current & Timer Controls */}
-          <div className="border-t border-slate-100 pt-4 space-y-3.5">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3.5">
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   2. Applied Current (<KatexInline tex="I" />)
                 </span>
-                <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {currentA.toFixed(2)} A
                 </span>
               </div>
@@ -334,16 +334,16 @@ export function ElectrolysisSection() {
                 value={currentA}
                 onChange={(e) => setCurrentA(Number(e.target.value))}
                 aria-label="Applied DC electrolysis current in amperes"
-                className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                className="mt-1.5 w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   3. Electrolysis Time (<KatexInline tex="t" />)
                 </span>
-                <span className="font-mono font-semibold text-emerald-700 tabular-nums">
+                <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                   {elapsedTimeS} s ({(elapsedTimeS / 60).toFixed(1)} min)
                 </span>
               </div>
@@ -359,7 +359,7 @@ export function ElectrolysisSection() {
                       setIsRunning(true);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 px-3 py-1.5 text-xs font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {isRunning ? (
                     <>
@@ -379,7 +379,7 @@ export function ElectrolysisSection() {
                     setIsRunning(false);
                     setElapsedTimeS(0);
                   }}
-                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   Reset
@@ -397,7 +397,7 @@ export function ElectrolysisSection() {
                   setElapsedTimeS(Number(e.target.value));
                 }}
                 aria-label="Elapsed electrolysis time in seconds"
-                className="mt-2.5 w-full accent-blue-700 cursor-pointer"
+                className="mt-2.5 w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
               />
             </div>
           </div>
@@ -405,7 +405,7 @@ export function ElectrolysisSection() {
 
         {/* Right 3D Viewer & Live Faraday Plot */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <ElectrolysisViewer3D
               electrolyteId={spec.id}
               electrolyteLabel={spec.formulaLabel}
@@ -426,12 +426,12 @@ export function ElectrolysisSection() {
           </div>
 
           {/* Faraday Stoichiometry vs Time Chart */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="text-xs font-semibold text-slate-700">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Faraday Yield vs. Time (<KatexInline tex="Q = I t" />)
               </span>
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-400">
                 {hasMetal && (
                   <span className="inline-flex items-center gap-1.5 font-medium">
                     <span className="h-2 w-2 rounded-sm bg-amber-600" />
@@ -458,11 +458,11 @@ export function ElectrolysisSection() {
             </div>
 
             <div className={`relative mt-2 pb-6 ${hasMetal ? 'pl-7 pr-7' : 'pl-7'}`}>
-              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                 <KatexInline tex={hasMetal ? 'm_{\\mathrm{metal}}\\;(\\mathrm{g})' : 'V_{\\mathrm{gas}}\\;(\\mathrm{mL})'} />
               </div>
               {hasMetal && (hasCatGas || hasAnoGas) && (
-                <div className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 rotate-90 text-[10px] font-medium text-sky-700 whitespace-nowrap">
+                <div className="pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2 rotate-90 text-[10px] font-medium text-sky-700 dark:text-sky-400 whitespace-nowrap">
                   <KatexInline tex="V_{\mathrm{gas}}\;(\mathrm{mL})" />
                 </div>
               )}
@@ -482,7 +482,7 @@ export function ElectrolysisSection() {
                       x2={svgW - padR}
                       y1={y}
                       y2={y}
-                      stroke="#e2e8f0"
+                      stroke="var(--diagram-grid)"
                       strokeWidth="1"
                     />
                     {hasMetal && (
@@ -491,7 +491,7 @@ export function ElectrolysisSection() {
                         y={y + 3}
                         textAnchor="end"
                         fontSize="10"
-                        fill="#b45309"
+                        fill="var(--diagram-amber)"
                       >
                         {(frac * chartData.maxMassG).toFixed(2)}g
                       </text>
@@ -502,7 +502,7 @@ export function ElectrolysisSection() {
                         y={y + 3}
                         textAnchor={hasMetal ? 'start' : 'end'}
                         fontSize="10"
-                        fill="#0369a1"
+                        fill="var(--diagram-blue)"
                       >
                         {Math.round(frac * chartData.maxGasMl)} mL
                       </text>
@@ -519,7 +519,7 @@ export function ElectrolysisSection() {
                   y={svgH - 10}
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#64748b"
+                  fill="var(--diagram-muted)"
                 >
                   {tVal}s
                 </text>
@@ -533,7 +533,8 @@ export function ElectrolysisSection() {
                     y1={mapYMass(0)}
                     x2={mapX(MAX_TIME_S)}
                     y2={mapYMass(chartData.maxOutputs.cathodeMassG)}
-                    stroke="#fed7aa"
+                    stroke="var(--diagram-amber)"
+                    strokeOpacity="0.35"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
@@ -542,15 +543,15 @@ export function ElectrolysisSection() {
                     y1={mapYMass(0)}
                     x2={mapX(elapsedTimeS)}
                     y2={mapYMass(outputs.cathodeMassG)}
-                    stroke="#d97706"
+                    stroke="var(--diagram-amber)"
                     strokeWidth="2.6"
                   />
                   <circle
                     cx={mapX(elapsedTimeS)}
                     cy={mapYMass(outputs.cathodeMassG)}
                     r="4.5"
-                    fill="#d97706"
-                    stroke="#0f172a"
+                    fill="var(--diagram-amber)"
+                    stroke="var(--diagram-surface)"
                     strokeWidth="1.4"
                   />
                 </>
@@ -564,7 +565,8 @@ export function ElectrolysisSection() {
                     y1={mapYGas(0)}
                     x2={mapX(MAX_TIME_S)}
                     y2={mapYGas(chartData.maxOutputs.cathodeGasMl)}
-                    stroke="#bfdbfe"
+                    stroke="var(--diagram-blue)"
+                    strokeOpacity="0.35"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
@@ -573,15 +575,15 @@ export function ElectrolysisSection() {
                     y1={mapYGas(0)}
                     x2={mapX(elapsedTimeS)}
                     y2={mapYGas(outputs.cathodeGasMl)}
-                    stroke="#2563eb"
+                    stroke="var(--diagram-blue)"
                     strokeWidth="2.5"
                   />
                   <circle
                     cx={mapX(elapsedTimeS)}
                     cy={mapYGas(outputs.cathodeGasMl)}
                     r="4.5"
-                    fill="#2563eb"
-                    stroke="#0f172a"
+                    fill="var(--diagram-blue)"
+                    stroke="var(--diagram-surface)"
                     strokeWidth="1.4"
                   />
                 </>
@@ -595,7 +597,8 @@ export function ElectrolysisSection() {
                     y1={mapYGas(0)}
                     x2={mapX(MAX_TIME_S)}
                     y2={mapYGas(chartData.maxOutputs.anodeGasMl)}
-                    stroke="#bbf7d0"
+                    stroke="var(--diagram-emerald)"
+                    strokeOpacity="0.35"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
@@ -604,15 +607,15 @@ export function ElectrolysisSection() {
                     y1={mapYGas(0)}
                     x2={mapX(elapsedTimeS)}
                     y2={mapYGas(outputs.anodeGasMl)}
-                    stroke="#059669"
+                    stroke="var(--diagram-emerald)"
                     strokeWidth="2.5"
                   />
                   <circle
                     cx={mapX(elapsedTimeS)}
                     cy={mapYGas(outputs.anodeGasMl)}
                     r="4.5"
-                    fill="#059669"
-                    stroke="#0f172a"
+                    fill="var(--diagram-emerald)"
+                    stroke="var(--diagram-surface)"
                     strokeWidth="1.4"
                   />
                 </>
@@ -624,12 +627,12 @@ export function ElectrolysisSection() {
                 x2={mapX(elapsedTimeS)}
                 y1={padT}
                 y2={svgH - padB}
-                stroke="#64748b"
+                stroke="var(--diagram-muted)"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
             </svg>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="\text{Time } t\;(\mathrm{s})" />
               </div>
             </div>
@@ -638,24 +641,24 @@ export function ElectrolysisSection() {
       </div>
 
       {/* Quantitative Readout */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Total Charge &amp; Electrons</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Charge &amp; Electrons</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {outputs.chargeC.toFixed(0)} C
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex={`n_{e^-} = ${outputs.molesE.toFixed(4)}\\text{ mol } e^-`} />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Cathode Mass Plated</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-amber-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Cathode Mass Plated</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
               {hasMetal ? `${outputs.cathodeMassG.toFixed(3)} g` : '0.000 g'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {hasMetal ? (
                 <KatexInline
                   tex={`\\text{Eq. mass } M/z = ${(spec.molarMassGPerMol / spec.zMetal).toFixed(2)}\\text{ g/mol } e^-`}
@@ -669,11 +672,11 @@ export function ElectrolysisSection() {
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Cathode Gas (STP)</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Cathode Gas (STP)</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {outputs.cathodeGasMl.toFixed(1)} mL
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {hasCatGas ? (
                 <KatexInline tex="V_{\mathrm{H_2}} = \dfrac{n_{e^-}}{2} V_m" />
               ) : (
@@ -685,11 +688,11 @@ export function ElectrolysisSection() {
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Anode Gas &amp; Cell Voltage</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Anode Gas &amp; Cell Voltage</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {outputs.anodeGasMl.toFixed(1)} mL · {outputs.voltageV.toFixed(2)} V
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {outputs.anodeGasType === 'none' ? (
                 'Active anode dissolves cleanly'
               ) : outputs.anodeGasType === 'cl2' ? (

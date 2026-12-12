@@ -36,11 +36,11 @@ export function BohrModel({ element }: BohrModelProps) {
   const step = shellCount > 1 ? (maxRadius - minRadius) / (shellCount - 1) : 0;
 
   return (
-    <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <div className="flex flex-col items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
       <div className="flex w-full items-center justify-between gap-2 pb-2">
         <div>
-          <p className="text-xs font-semibold text-slate-700">Bohr Electron Shell Model</p>
-          <p className="font-latex text-xs text-slate-600 tabular-nums">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Bohr Electron Shell Model</p>
+          <p className="font-latex text-xs text-slate-600 dark:text-slate-400 tabular-nums">
             {element.shells.join(' · ')} ({element.number}{' '}
             <span className="font-latex-math">e</span>
             <sup className="text-[0.75em]">−</sup>)
@@ -50,7 +50,7 @@ export function BohrModel({ element }: BohrModelProps) {
           type="button"
           onClick={() => setIsPlaying((v) => !v)}
           aria-label={isPlaying ? 'Pause orbital rotation' : 'Resume orbital rotation'}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
           {isPlaying ? (
             <>
@@ -87,7 +87,8 @@ export function BohrModel({ element }: BohrModelProps) {
                 cy={130}
                 r={radius}
                 fill="none"
-                stroke={isValence ? '#93C5FD' : '#CBD5E1'}
+                stroke={isValence ? 'var(--diagram-blue)' : 'var(--diagram-border)'}
+                strokeOpacity={isValence ? 0.55 : 0.9}
                 strokeWidth={isValence ? 1.5 : 1}
                 strokeDasharray={isValence ? undefined : '3 3'}
               />
@@ -102,8 +103,8 @@ export function BohrModel({ element }: BohrModelProps) {
                     cx={cx}
                     cy={cy}
                     r={isValence ? 4 : 3}
-                    fill={isValence ? '#1D4ED8' : '#475569'}
-                    stroke="#FFFFFF"
+                    fill={isValence ? 'var(--diagram-blue)' : 'var(--diagram-muted)'}
+                    stroke="var(--diagram-surface-alt)"
                     strokeWidth={1}
                   />
                 );
@@ -113,7 +114,7 @@ export function BohrModel({ element }: BohrModelProps) {
         })}
 
         {/* Nucleus */}
-        <circle cx={130} cy={130} r={18} fill="#0F172A" />
+        <circle cx={130} cy={130} r={18} fill="#0F172A" stroke="var(--diagram-border)" strokeWidth={1.2} />
         <text
           x={130}
           y={127}
@@ -122,7 +123,7 @@ export function BohrModel({ element }: BohrModelProps) {
           fill="#FFFFFF"
           fontSize="13"
           fontWeight="600"
-          fontFamily="KaTeX_Main, Georgia, serif"
+          fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
         >
           {element.symbol}
         </text>
@@ -133,7 +134,7 @@ export function BohrModel({ element }: BohrModelProps) {
           dominantBaseline="central"
           fill="#CBD5E1"
           fontSize="8.5"
-          fontFamily="KaTeX_Main, Georgia, serif"
+          fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
         >
           Z = {element.number}
         </text>

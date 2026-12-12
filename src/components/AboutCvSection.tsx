@@ -63,12 +63,12 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <section id="research-cv" className="border-b border-slate-200 bg-white py-14 sm:py-16">
+    <section id="research-cv" className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Profile & Credentials Header */}
-        <div className="grid grid-cols-1 gap-8 border-b border-slate-200 pb-10 lg:grid-cols-12 lg:items-center">
+        <div className="grid grid-cols-1 gap-8 border-b border-slate-200 pb-10 dark:border-slate-800 lg:grid-cols-12 lg:items-center">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center lg:col-span-7">
-            <div className="h-32 w-32 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 sm:h-36 sm:w-36">
+            <div className="h-32 w-32 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-700 sm:h-36 sm:w-36">
               {!photoFailed ? (
                 <img
                   src="/src/assets/images/imanuel_rava_photo.png"
@@ -78,31 +78,31 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-slate-100 text-sm font-semibold text-slate-700">
+                <div className="flex h-full w-full items-center justify-center bg-slate-100 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   Imanuel Rava
                 </div>
               )}
             </div>
 
             <div>
-              <p className="text-sm font-medium text-blue-700">About &amp; Curriculum Vitae</p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-slate-900">
+              <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">About &amp; Curriculum Vitae</p>
+              <h2 className="mt-1 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Imanuel Rava
               </h2>
-              <div className="mt-2 space-y-0.5 text-sm font-medium text-slate-700">
+              <div className="mt-2 space-y-0.5 text-[15px] font-medium text-slate-700 dark:text-slate-300">
                 <p>Head of Competition Department · Star Generation</p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-slate-600 dark:text-slate-400">
                 <a
                   href="mailto:imanuelrava790@gmail.com"
-                  className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline hover:underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline hover:underline-offset-4 dark:hover:text-blue-400 transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   imanuelrava790@gmail.com
                 </a>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   North Jakarta, Indonesia
                 </span>
               </div>
@@ -110,33 +110,33 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
           </div>
 
           {/* Education & Research Focus */}
-          <div className="space-y-4 lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-8">
+          <div className="space-y-4 lg:col-span-5 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-8">
             <div>
-              <h3 className="text-xs font-semibold tracking-wide text-slate-500">Education</h3>
-              <dl className="mt-2 space-y-2 text-sm">
+              <h3 className="text-[13px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">Education</h3>
+              <dl className="mt-2 space-y-2 text-[15px]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="font-semibold text-slate-900">Ph.D. Chemistry</dt>
-                  <dd className="font-latex text-xs text-slate-600 tabular-nums text-right">
-                    <span className="font-sans">HKUST ·</span> 2026
+                  <dt className="font-semibold text-slate-900 dark:text-slate-100">Ph.D. Chemistry</dt>
+                  <dd className="text-[13px] text-slate-600 dark:text-slate-400 tabular-nums text-right">
+                    HKUST · 2026
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="font-semibold text-slate-900">B.Sc. Chemistry</dt>
-                  <dd className="font-latex text-xs text-slate-600 tabular-nums text-right">
-                    <span className="font-sans">HKUST ·</span> 2022
+                  <dt className="font-semibold text-slate-900 dark:text-slate-100">B.Sc. Chemistry</dt>
+                  <dd className="text-[13px] text-slate-600 dark:text-slate-400 tabular-nums text-right">
+                    HKUST · 2022
                   </dd>
                 </div>
               </dl>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
                 The Hong Kong University of Science and Technology
               </p>
             </div>
 
-            <div className="border-t border-slate-100 pt-3">
-              <h3 className="text-xs font-semibold tracking-wide text-slate-500">
+            <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
+              <h3 className="text-[13px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
                 Research Subjects
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
                 {RESEARCH_SUBJECTS.join(' · ')}
               </p>
             </div>
@@ -147,31 +147,29 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Selected Publication */}
           <div className="lg:col-span-5">
-            <h3 className="font-serif text-xl font-semibold text-slate-900">
+            <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
               Selected Publication
             </h3>
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <p className="text-xs font-medium text-slate-500">
-                Organic Chemistry Frontiers · <span className="font-latex">2025</span>
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
+              <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                Organic Chemistry Frontiers · 2025
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-800">
+              <p className="mt-2 text-[15px] leading-[1.65] text-slate-800 dark:text-slate-200 tabular-nums">
                 Zhu, J., Wang, Y.,{' '}
-                <span className="font-semibold text-slate-950 underline decoration-slate-300 underline-offset-2">
+                <span className="font-semibold text-slate-950 underline decoration-slate-300 underline-offset-2 dark:text-white dark:decoration-slate-600">
                   Rava, I.
                 </span>
-                , Chen, S., Zou, Z., Huang, Y., Lin, Z., &amp; Su, H. (
-                <span className="font-latex">2025</span>). Unravelling the evolution of
-                nickel-catalyzed C-O bond activation with data-driven strategies.{' '}
-                <em className="italic">Organic Chemistry Frontiers</em>,{' '}
-                <span className="font-latex">13(1), 182–193</span>.
+                , Chen, S., Zou, Z., Huang, Y., Lin, Z., &amp; Su, H. (2025). Unravelling the
+                evolution of nickel-catalyzed C-O bond activation with data-driven strategies.{' '}
+                <em className="italic">Organic Chemistry Frontiers</em>, 13(1), 182–193.
               </p>
               <a
                 href="https://doi.org/10.1039/d5qo00947b"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4"
+                className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 tabular-nums"
               >
-                Read paper (DOI: <span className="font-latex">10.1039/d5qo00947b</span>)
+                Read paper (DOI: 10.1039/d5qo00947b)
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -180,33 +178,33 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
           {/* Teaching & Olympiad Experience */}
           <div id="experience" className="lg:col-span-7 scroll-mt-20">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">
+              <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
                 Teaching &amp; Olympiad Experience
               </h3>
               {onNavigate && (
                 <a
-                  href="#competitions"
+                  href="#mentorship"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('competitions');
+                    onNavigate('mentorship');
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
                 >
                   Mentorship
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
             </div>
-            <div className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
+            <div className="mt-4 divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {EXPERIENCE.map((item) => (
                 <div key={`${item.year}-${item.role}`} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-sm font-semibold text-slate-900">{item.role}</h4>
-                    <span className="font-latex text-xs text-slate-500 tabular-nums">
+                    <h4 className="text-[15.5px] font-semibold text-slate-900 dark:text-slate-100">{item.role}</h4>
+                    <span className="text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400">{item.summary}</p>
                 </div>
               ))}
             </div>

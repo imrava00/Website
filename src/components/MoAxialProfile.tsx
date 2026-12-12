@@ -77,13 +77,13 @@ export function MoAxialProfile({
   const isBonding = moLevel.kind === 'bonding';
 
   return (
-    <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h4 className="text-xs font-semibold text-slate-900">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
             Internuclear Wavefunction Profile &amp; Overlap
           </h4>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             Slice along <KatexInline tex={sliceLabelTex} />
           </p>
         </div>
@@ -114,8 +114,8 @@ export function MoAxialProfile({
       </div>
 
       {/* Internuclear Separation Slider (Synced with 3D Viewer) */}
-      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2">
-        <label htmlFor="mo-bond-distance" className="text-[11px] font-medium text-slate-700 whitespace-nowrap">
+      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
+        <label htmlFor="mo-bond-distance" className="text-[11px] font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
           Separation <KatexInline tex="R" />:
         </label>
         <input
@@ -126,12 +126,12 @@ export function MoAxialProfile({
           step={0.1}
           value={bondDistance}
           onChange={(e) => onChangeBondDistance(parseFloat(e.target.value))}
-          className="h-1.5 min-w-[120px] flex-1 cursor-pointer accent-blue-700"
+          className="h-1.5 min-w-[120px] flex-1 cursor-pointer accent-blue-700 dark:accent-blue-500"
         />
-        <span className="font-latex text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-          {bondDistance.toFixed(1)} <KatexInline tex="a_0" className="font-normal text-slate-500" />
+        <span className="font-latex text-xs font-semibold text-slate-900 dark:text-slate-100 tabular-nums whitespace-nowrap">
+          {bondDistance.toFixed(1)} <KatexInline tex="a_0" className="font-normal text-slate-500 dark:text-slate-400" />
         </span>
-        <span className="border-l border-slate-200 pl-3 font-latex text-xs font-medium text-blue-700 tabular-nums whitespace-nowrap">
+        <span className="border-l border-slate-200 dark:border-slate-800 pl-3 font-latex text-xs font-medium text-blue-700 dark:text-blue-400 tabular-nums whitespace-nowrap">
           <KatexInline tex={`|S| \\approx ${overlapMagnitude.toFixed(2)}`} />
         </span>
         {Math.abs(bondDistance - 2.2) > 0.05 && (
@@ -139,7 +139,7 @@ export function MoAxialProfile({
             type="button"
             onClick={() => onChangeBondDistance(2.2)}
             aria-label="Reset internuclear separation"
-            className="inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Reset
@@ -148,7 +148,7 @@ export function MoAxialProfile({
       </div>
 
       {/* 1D Axial SVG Plot */}
-      <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2">
+      <div className="mt-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full select-none"
@@ -156,8 +156,8 @@ export function MoAxialProfile({
           aria-label={`Wavefunction profile for ${diatomic.name} ${moLevel.id}`}
         >
           {/* Grid & Zero Axis */}
-          <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#cbd5e1" strokeWidth="1" />
-          <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="#94a3b8" strokeWidth="1" />
+          <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--diagram-border)" strokeWidth="1" />
+          <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="var(--diagram-muted)" strokeWidth="1" />
 
           {/* Nuclear Positions */}
           <line
@@ -165,7 +165,7 @@ export function MoAxialProfile({
             y1={padT}
             x2={nucAX}
             y2={H - padB}
-            stroke="#94a3b8"
+            stroke="var(--diagram-muted)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -174,7 +174,7 @@ export function MoAxialProfile({
             y1={padT}
             x2={nucBX}
             y2={H - padB}
-            stroke="#94a3b8"
+            stroke="var(--diagram-muted)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -182,7 +182,7 @@ export function MoAxialProfile({
           {/* Shaded MO Region */}
           <path
             d={areaPath}
-            fill={isBonding ? '#2563eb' : '#e11d48'}
+            fill={isBonding ? 'var(--diagram-blue)' : 'var(--diagram-rose)'}
             fillOpacity={plotMode === 'density' ? 0.16 : 0.11}
           />
 
@@ -192,7 +192,7 @@ export function MoAxialProfile({
               <path
                 d={contribAPath}
                 fill="none"
-                stroke="#64748b"
+                stroke="var(--diagram-muted)"
                 strokeWidth="1.2"
                 strokeDasharray="4 3"
                 opacity="0.8"
@@ -200,7 +200,7 @@ export function MoAxialProfile({
               <path
                 d={contribBPath}
                 fill="none"
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1.2"
                 strokeDasharray="2 3"
                 opacity="0.85"
@@ -212,30 +212,30 @@ export function MoAxialProfile({
           <path
             d={psiPath}
             fill="none"
-            stroke={isBonding ? '#1d4ed8' : '#be123c'}
+            stroke={isBonding ? 'var(--diagram-blue)' : 'var(--diagram-rose)'}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
 
           {/* Nuclear Markers on Baseline */}
-          <circle cx={nucAX} cy={zeroY} r="4.5" fill={diatomic.atomAColor} stroke="#ffffff" strokeWidth="1.2" />
-          <circle cx={nucBX} cy={zeroY} r="4.5" fill={diatomic.atomBColor} stroke="#ffffff" strokeWidth="1.2" />
-          <text x={nucAX} y={H - 12} textAnchor="middle" className="fill-slate-700 text-[10px] font-semibold">
+          <circle cx={nucAX} cy={zeroY} r="4.5" fill={diatomic.atomAColor} stroke="var(--diagram-surface)" strokeWidth="1.2" />
+          <circle cx={nucBX} cy={zeroY} r="4.5" fill={diatomic.atomBColor} stroke="var(--diagram-surface)" strokeWidth="1.2" />
+          <text x={nucAX} y={H - 12} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold">
             {diatomic.atomASymbol} (-R/2)
           </text>
-          <text x={nucBX} y={H - 12} textAnchor="middle" className="fill-slate-700 text-[10px] font-semibold">
+          <text x={nucBX} y={H - 12} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold">
             {diatomic.atomBSymbol} (+R/2)
           </text>
 
           {/* Y-Axis Labels */}
-          <text x={padL - 6} y={padT + 8} textAnchor="end" className="fill-slate-400 text-[9px] tabular-nums">
+          <text x={padL - 6} y={padT + 8} textAnchor="end" className="fill-slate-400 dark:fill-slate-500 text-[9px] tabular-nums">
             {yMax.toFixed(2)}
           </text>
-          <text x={padL - 6} y={zeroY + 3} textAnchor="end" className="fill-slate-500 text-[9px] tabular-nums">
+          <text x={padL - 6} y={zeroY + 3} textAnchor="end" className="fill-slate-500 dark:fill-slate-400 text-[9px] tabular-nums">
             0
           </text>
           {plotMode === 'amplitude' && (
-            <text x={padL - 6} y={H - padB - 2} textAnchor="end" className="fill-slate-400 text-[9px] tabular-nums">
+            <text x={padL - 6} y={H - padB - 2} textAnchor="end" className="fill-slate-400 dark:fill-slate-500 text-[9px] tabular-nums">
               {yMin.toFixed(2)}
             </text>
           )}
@@ -248,22 +248,22 @@ export function MoAxialProfile({
                 y1={padT + 2}
                 x2={toX(0)}
                 y2={H - padB}
-                stroke="#e11d48"
+                stroke="var(--diagram-rose)"
                 strokeWidth="1.2"
                 strokeDasharray="3 2"
               />
-              <text x={toX(0)} y={padT + 11} textAnchor="middle" className="fill-rose-700 text-[9px] font-semibold">
+              <text x={toX(0)} y={padT + 11} textAnchor="middle" className="fill-rose-700 dark:fill-rose-400 text-[9px] font-semibold">
                 Node (ψ = 0)
               </text>
             </g>
           )}
         </svg>
 
-        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-1 pt-1.5 text-[10px] text-slate-500">
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 px-1 pt-1.5 text-[10px] text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
               <span
-                className={`h-0.5 w-4 ${isBonding ? 'bg-blue-700' : 'bg-rose-700'}`}
+                className={`h-0.5 w-4 ${isBonding ? 'bg-blue-700 dark:bg-blue-400' : 'bg-rose-700 dark:bg-rose-400'}`}
                 aria-hidden="true"
               />
               <KatexInline tex={plotMode === 'amplitude' ? '\\psi_{\\mathrm{MO}}' : '\\psi_{\\mathrm{MO}}^2'} />
@@ -271,11 +271,11 @@ export function MoAxialProfile({
             {plotMode === 'amplitude' && (
               <>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 border-t border-dashed border-slate-600" aria-hidden="true" />
+                  <span className="h-0.5 w-4 border-t border-dashed border-slate-600 dark:border-slate-400" aria-hidden="true" />
                   <KatexInline tex={`c_A\\phi_{\\mathrm{${diatomic.atomASymbol}}}`} />
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 border-t border-dotted border-slate-500" aria-hidden="true" />
+                  <span className="h-0.5 w-4 border-t border-dotted border-slate-500 dark:border-slate-400" aria-hidden="true" />
                   <KatexInline tex={`\\pm c_B\\phi_{\\mathrm{${diatomic.atomBSymbol}}}`} />
                 </span>
               </>

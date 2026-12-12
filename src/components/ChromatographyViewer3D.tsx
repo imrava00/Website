@@ -709,7 +709,7 @@ export function ChromatographyViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

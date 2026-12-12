@@ -470,27 +470,27 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
   }, [autoRotate]);
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
       {/* Top-Left Minimal Spec Header */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-          <KatexInline tex={diatomic.formulaTex} className="font-semibold text-slate-800" />
+      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <KatexInline tex={diatomic.formulaTex} className="font-semibold text-slate-800 dark:text-slate-200" />
           <span aria-hidden="true">·</span>
           <span>{moLevel.kind === 'bonding' ? 'Bonding MO' : 'Antibonding MO'}</span>
         </div>
-        <h3 className="mt-0.5 text-lg font-semibold text-slate-900">
+        <h3 className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={`\\psi(${moLevel.labelTex})`} />
         </h3>
-        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600">
+        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
             <KatexInline tex="\psi > 0" />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600 dark:bg-rose-400" aria-hidden="true" />
             <KatexInline tex="\psi < 0" />
           </span>
-          <span className="text-slate-400">
+          <span className="text-slate-400 dark:text-slate-500">
             ({diatomic.atomASymbol}–{diatomic.atomBSymbol})
           </span>
         </div>
@@ -504,8 +504,8 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
       >
         {webglUnavailable && (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <p className="text-sm font-semibold text-slate-800">3D WebGL Viewer Unavailable</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-600">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">3D WebGL Viewer Unavailable</p>
+            <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">
               <KatexInline tex={`\\psi(${moLevel.labelTex})`} /> for <KatexInline tex={diatomic.formulaTex} />.
             </p>
           </div>
@@ -517,7 +517,7 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-slate-100 cursor-pointer"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
           {dockCollapsed ? (
             <>
@@ -533,15 +533,15 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
         </button>
 
         {!dockCollapsed && (
-          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-sm">
+          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-2 shadow-sm">
             <button
               type="button"
               onClick={() => setShowNodes((v) => !v)}
               aria-pressed={showNodes}
               className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 showNodes
-                  ? 'border-blue-700 bg-blue-50 text-blue-800'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  ? 'border-blue-700 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
               Nodal Planes ({moLevel.nodalCount})
@@ -554,8 +554,8 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
                 aria-pressed={autoRotate}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   autoRotate
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 dark:border-blue-600 bg-slate-900 dark:bg-blue-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Orbit
@@ -564,7 +564,7 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
                 type="button"
                 onClick={() => sceneControlRef.current?.resetCamera()}
                 aria-label="Reset camera view"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset

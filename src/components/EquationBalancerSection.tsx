@@ -141,12 +141,12 @@ export function EquationBalancerSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="equation-balancer" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Chemical Equation Balancer
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Solve arbitrary molecular, coordination, and ionic equations by expressing atom and
           charge conservation as a homogeneous linear system{' '}
           <KatexInline tex="A\mathbf{x} = \mathbf{0}" />, reducing <KatexInline tex="A" /> to
@@ -158,16 +158,16 @@ export function EquationBalancerSection() {
       {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Input & Presets Column */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <div className="flex items-center justify-between">
-              <label htmlFor="eq-input" className="text-xs font-semibold text-slate-700">
+              <label htmlFor="eq-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Unbalanced Chemical Equation
               </label>
               <button
                 type="button"
                 onClick={() => updateEquation(PRESETS[0].equation)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset
@@ -185,9 +185,9 @@ export function EquationBalancerSection() {
               }}
               spellCheck={false}
               placeholder="e.g. KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O"
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-950"
             />
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               Supports parentheses <span className="font-mono">Cu(NO3)2</span>, coordination
               brackets <span className="font-mono">[Fe(CN)6]^4-</span>, ionic charges{' '}
               <span className="font-mono">Cr2O7^2-</span>, <span className="font-mono">H+</span>,
@@ -196,14 +196,14 @@ export function EquationBalancerSection() {
           </div>
 
           {parsed.error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-800">
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
               {parsed.error}
             </div>
           )}
 
           {/* Presets */}
-          <div className="border-t border-slate-100 pt-4">
-            <label htmlFor="eq-preset-select" className="block text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <label htmlFor="eq-preset-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Example Reaction Systems
             </label>
             <LatexSelect
@@ -230,36 +230,36 @@ export function EquationBalancerSection() {
                   label: (
                     <span className="inline-flex flex-wrap items-center gap-1.5">
                       <KatexInline tex={preset.labelTex} />
-                      <span className="text-slate-500 font-normal">({preset.category})</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-normal">({preset.category})</span>
                     </span>
                   ),
                 })),
               ]}
             />
             {activePreset && (
-              <p className="mt-1.5 text-[11px] text-slate-500">{activePreset.note}</p>
+              <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">{activePreset.note}</p>
             )}
           </div>
 
           {/* Multi-Dimensional Null Space Weights (only shown when nullity >= 2) */}
           {result && result.nullity >= 2 && (
-            <div className="border-t border-slate-100 pt-4">
-              <p className="text-xs font-semibold text-slate-700">
+            <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Free Parameter Weights (<KatexInline tex="\dim\ker(A) = " />
                 {result.nullity})
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 Combine independent basis vectors{' '}
                 <KatexInline tex="\mathbf{x} = \sum t_k \mathbf{v}_k" />:
               </p>
               <div className="mt-2.5 space-y-2.5">
                 {result.freeCols.map((freeCol, idx) => (
                   <div key={freeCol}>
-                    <div className="flex items-center justify-between text-xs text-slate-700">
-                      <span className="text-slate-800">
+                    <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+                      <span className="text-slate-800 dark:text-slate-200">
                         <KatexInline tex={`t_{${idx + 1}} \\,(x_{${freeCol + 1}})`} />
                       </span>
-                      <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                      <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                         {freeWeights[idx] ?? 1}
                       </span>
                     </div>
@@ -277,7 +277,7 @@ export function EquationBalancerSection() {
                           return next;
                         });
                       }}
-                      className="mt-1 w-full accent-blue-700"
+                      className="mt-1 w-full accent-blue-700 dark:accent-blue-500"
                     />
                   </div>
                 ))}
@@ -286,13 +286,13 @@ export function EquationBalancerSection() {
           )}
 
           {/* Matrix View Toggle */}
-          <div className="border-t border-slate-100 pt-4">
-            <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showRref}
                 onChange={(e) => setShowRref(e.target.checked)}
-                className="rounded border-slate-300 accent-blue-700"
+                className="rounded border-slate-300 dark:border-slate-700 accent-blue-700 dark:accent-blue-500"
               />
               Show Reduced Row Echelon Form (RREF)
             </label>
@@ -302,20 +302,20 @@ export function EquationBalancerSection() {
         {/* Right Linear Algebra Analysis & Matrix Workbench */}
         <div className="space-y-5 lg:col-span-8">
           {/* Balanced Result Banner Card */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <span className="text-xs font-semibold text-slate-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Balanced Chemical Equation
               </span>
               {result?.balancedEquationPlain && (
                 <button
                   type="button"
                   onClick={handleCopyPlain}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                       Copied
                     </>
                   ) : (
@@ -331,7 +331,7 @@ export function EquationBalancerSection() {
             {result ? (
               <div className="mt-4">
                 {result.balancedEquationTex ? (
-                  <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-center text-base text-slate-900 sm:text-lg">
+                  <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-center text-base text-slate-900 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-100 sm:text-lg">
                     {result.reactants.map((sp, idx) => {
                       const c = result.coefficients![idx];
                       const termTex = c === 1n ? sp.tex : `${c.toString()}\\,${sp.tex}`;
@@ -355,15 +355,15 @@ export function EquationBalancerSection() {
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                  <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                     {result.statusMessage}
                   </div>
                 )}
 
-                <p className="mt-2.5 text-xs text-slate-600">{result.statusMessage}</p>
+                <p className="mt-2.5 text-xs text-slate-600 dark:text-slate-400">{result.statusMessage}</p>
               </div>
             ) : (
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
                 Enter a valid reaction with reactants and products separated by{' '}
                 <span className="font-mono">-&gt;</span> to compute its conservation matrix.
               </p>
@@ -373,13 +373,13 @@ export function EquationBalancerSection() {
           {result && (
             <>
               {/* Step 1: Conservation Equations & Element Matrix A */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                  <span className="text-xs font-semibold text-slate-700">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     1. Atom &amp; Charge Conservation Matrix{' '}
                     <KatexInline tex={`A \\in \\mathbb{Q}^{${result.rowLabels.length}\\times ${allSpecies.length}}`} />
                   </span>
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     Reactants (<KatexInline tex="+" />) · Products (<KatexInline tex="-" />)
                   </span>
                 </div>
@@ -393,8 +393,8 @@ export function EquationBalancerSection() {
                         key={`${sp.raw}-${idx}`}
                         className={`rounded-md border px-2.5 py-1 text-xs tabular-nums ${
                           isReactant
-                            ? 'border-blue-200 bg-blue-50 text-blue-900'
-                            : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                            ? 'border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200'
+                            : 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200'
                         }`}
                       >
                         <span className="font-semibold">
@@ -410,24 +410,24 @@ export function EquationBalancerSection() {
                 <div className="mt-4">
                   <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                     <thead>
-                      <tr className="h-10 border-b border-slate-200 text-slate-500">
+                      <tr className="h-10 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
                         <th className="w-14 pr-1.5 text-left font-semibold sm:w-20 sm:pr-3">
                           Row
                         </th>
                         {allSpecies.map((_, idx) => (
                           <th key={idx} className="px-0.5 text-center font-semibold sm:px-2">
                             <KatexInline tex={`x_{${idx + 1}}`} />
-                            <span className="block font-sans text-[9px] font-normal text-slate-400 sm:inline sm:ml-1 sm:text-[11px]">
+                            <span className="block font-sans text-[9px] font-normal text-slate-400 dark:text-slate-500 sm:inline sm:ml-1 sm:text-[11px]">
                               ({idx < result.reactants.length ? '+' : '-'})
                             </span>
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {result.rowLabels.map((label, rIdx) => (
                         <tr key={label} className="h-10">
-                          <td className="pr-1.5 font-semibold text-slate-800 truncate sm:pr-3">
+                          <td className="pr-1.5 font-semibold text-slate-800 dark:text-slate-200 truncate sm:pr-3">
                             {label === 'Charge (q)' ? <KatexInline tex="q" /> : label}
                           </td>
                           {result.matrix[rIdx].map((cell, cIdx) => (
@@ -435,10 +435,10 @@ export function EquationBalancerSection() {
                               key={cIdx}
                               className={`px-0.5 text-center font-mono sm:px-2 ${
                                 cell.num === 0n
-                                  ? 'text-slate-300'
+                                  ? 'text-slate-300 dark:text-slate-700'
                                   : cell.num > 0n
-                                    ? 'text-blue-700 font-semibold'
-                                    : 'text-rose-700 font-semibold'
+                                    ? 'text-blue-700 dark:text-blue-400 font-semibold'
+                                    : 'text-rose-700 dark:text-rose-400 font-semibold'
                               }`}
                             >
                               {formatFracPlain(cell)}
@@ -451,15 +451,15 @@ export function EquationBalancerSection() {
                 </div>
 
                 {/* Linear Conservation Equations (wrapped cleanly below matrix) */}
-                <div className="mt-4 border-t border-slate-100 pt-3">
-                  <p className="text-[11px] font-semibold text-slate-600">
+                <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                     Conservation Equations
                   </p>
                   <div className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
                     {result.linearEquationsTex.map((eqTex, rIdx) => (
                       <div
                         key={result.rowLabels[rIdx]}
-                        className="rounded border border-slate-100 bg-slate-50/70 px-2.5 py-1.5 text-xs text-slate-700"
+                        className="rounded border border-slate-100 bg-slate-50/70 px-2.5 py-1.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300"
                       >
                         <KatexInline tex={eqTex} />
                       </div>
@@ -470,14 +470,14 @@ export function EquationBalancerSection() {
 
               {/* Step 2: Reduced Row Echelon Form (RREF) & Null Space Kernel */}
               {showRref && (
-                <div className="rounded-xl border border-slate-200 bg-white p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                      <Sigma className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+                <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Sigma className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                       2. Reduced Row Echelon Form (<KatexInline tex="\operatorname{RREF}(A)" />)
                       &amp; Null Space Basis
                     </span>
-                    <span className="text-xs text-slate-500 tabular-nums">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                       Pivot cols:{' '}
                       {result.pivotCols.map((c, i) => (
                         <span key={c}>
@@ -504,21 +504,21 @@ export function EquationBalancerSection() {
                     const activeMatrix = currentStep ? currentStep.matrix : result.matrix;
 
                     return (
-                      <div className="mt-4 border-b border-slate-100 pb-4">
+                      <div className="mt-4 border-b border-slate-100 pb-4 dark:border-slate-800">
                         <div className="flex flex-wrap items-center justify-between gap-2 min-h-[2.5rem]">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-semibold text-slate-700 tabular-nums">
+                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
                               Gauss-Jordan Step {clampedStepIndex} / {totalSteps}
                             </span>
                             {currentStep ? (
                               <span
                                 key={currentStep.stepNumber}
-                                className="inline-flex h-9 items-center rounded border border-blue-200 bg-blue-50 px-2.5 text-xs text-blue-900 transition-opacity duration-200"
+                                className="inline-flex h-9 items-center rounded border border-blue-200 bg-blue-50 px-2.5 text-xs text-blue-900 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200 transition-opacity duration-200"
                               >
                                 <KatexInline tex={currentStep.operationTex} />
                               </span>
                             ) : (
-                              <span className="inline-flex h-9 items-center rounded border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-600">
+                              <span className="inline-flex h-9 items-center rounded border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                                 Initial Matrix&nbsp;<KatexInline tex="A" />
                               </span>
                             )}
@@ -533,7 +533,7 @@ export function EquationBalancerSection() {
                               }}
                               disabled={clampedStepIndex === 0 && !isPlaying}
                               title="Reset to Step 0"
-                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -545,7 +545,7 @@ export function EquationBalancerSection() {
                               }}
                               disabled={clampedStepIndex === 0}
                               title="Previous Step"
-                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -561,7 +561,7 @@ export function EquationBalancerSection() {
                                   setIsPlaying(true);
                                 }
                               }}
-                              className="inline-flex items-center gap-1 rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+                              className="inline-flex items-center gap-1 rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               {isPlaying ? (
                                 <>
@@ -583,7 +583,7 @@ export function EquationBalancerSection() {
                               }}
                               disabled={clampedStepIndex >= totalSteps}
                               title="Next Step"
-                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white p-1.5 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -603,15 +603,15 @@ export function EquationBalancerSection() {
                               setActiveStepIndex(Number(e.target.value));
                             }}
                             aria-label="Gauss-Jordan elimination step"
-                            className="w-full accent-blue-700 cursor-pointer"
+                            className="w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                           />
                         </div>
 
                         {/* Single Animated Matrix Display (fixed row height, never resizes, scrollbar-free) */}
-                        <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/50 p-2 sm:p-3">
+                        <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/50 p-2 dark:border-slate-800 dark:bg-slate-950/60 sm:p-3">
                           <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                             <thead>
-                              <tr className="h-9 border-b border-slate-200 text-slate-500">
+                              <tr className="h-9 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                 <th className="w-10 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
                                   Row
                                 </th>
@@ -625,7 +625,7 @@ export function EquationBalancerSection() {
                                 ))}
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                               {activeMatrix.map((row, rIdx) => {
                                 const isTargetRow =
                                   currentStep !== null &&
@@ -635,10 +635,10 @@ export function EquationBalancerSection() {
                                   <tr
                                     key={rIdx}
                                     className={`h-11 transition-colors duration-300 ${
-                                      isTargetRow ? 'bg-blue-50/90' : ''
+                                      isTargetRow ? 'bg-blue-50/90 dark:bg-blue-950/40' : ''
                                     }`}
                                   >
-                                    <td className="pr-1 text-left text-slate-500 sm:pr-2">
+                                    <td className="pr-1 text-left text-slate-500 dark:text-slate-400 sm:pr-2">
                                       <div className="flex h-11 items-center">
                                         <KatexInline tex={`R_{${rIdx + 1}}`} />
                                       </div>
@@ -653,10 +653,10 @@ export function EquationBalancerSection() {
                                           key={cIdx}
                                           className={`px-0.5 text-center transition-colors duration-300 sm:px-2 ${
                                             isActivePivot
-                                              ? 'bg-blue-100/90 font-bold text-blue-800'
+                                              ? 'bg-blue-100/90 font-bold text-blue-800 dark:bg-blue-900/50 dark:text-blue-200'
                                               : cell.num === 0n
-                                                ? 'text-slate-300'
-                                                : 'text-slate-800'
+                                                ? 'text-slate-300 dark:text-slate-700'
+                                                : 'text-slate-800 dark:text-slate-200'
                                           }`}
                                         >
                                           <div className="flex h-11 items-center justify-center">
@@ -677,13 +677,13 @@ export function EquationBalancerSection() {
 
                   {/* Final RREF Matrix (fixed row height, scrollbar-free) */}
                   <div className="mt-4">
-                    <p className="text-xs font-semibold text-slate-700">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                       Final <KatexInline tex="\operatorname{RREF}(A)" />
                     </p>
                     <div className="mt-2">
                       <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                         <thead>
-                          <tr className="h-11 border-b border-slate-200 text-slate-500">
+                          <tr className="h-11 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
                             <th className="w-10 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
                               Row
                             </th>
@@ -693,12 +693,12 @@ export function EquationBalancerSection() {
                                 <th
                                   key={idx}
                                   className={`px-0.5 text-center font-semibold sm:px-2 ${
-                                    isFree ? 'bg-amber-50 text-amber-900' : 'text-slate-600'
+                                    isFree ? 'bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200' : 'text-slate-600 dark:text-slate-400'
                                   }`}
                                 >
                                   <KatexInline tex={`x_{${idx + 1}}`} />
                                   {isFree && (
-                                    <span className="block font-sans text-[9px] font-normal text-amber-700 sm:text-[10px]">
+                                    <span className="block font-sans text-[9px] font-normal text-amber-700 dark:text-amber-400 sm:text-[10px]">
                                       free
                                     </span>
                                   )}
@@ -707,12 +707,12 @@ export function EquationBalancerSection() {
                             })}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {result.rrefMatrix.map((row, rIdx) => {
                             const pivotCol = result.pivotCols[rIdx];
                             return (
                               <tr key={rIdx} className="h-11">
-                                <td className="pr-1 text-slate-500 sm:pr-2">
+                                <td className="pr-1 text-slate-500 dark:text-slate-400 sm:pr-2">
                                   <div className="flex h-11 items-center">
                                     <KatexInline tex={`R_{${rIdx + 1}}`} />
                                   </div>
@@ -724,13 +724,13 @@ export function EquationBalancerSection() {
                                     <td
                                       key={cIdx}
                                       className={`px-0.5 text-center sm:px-2 ${
-                                        isFree ? 'bg-amber-50/70' : ''
+                                        isFree ? 'bg-amber-50/70 dark:bg-amber-950/20' : ''
                                       } ${
                                         isPivot
-                                          ? 'font-bold text-blue-700'
+                                          ? 'font-bold text-blue-700 dark:text-blue-400'
                                           : cell.num === 0n
-                                            ? 'text-slate-300'
-                                            : 'text-slate-800'
+                                            ? 'text-slate-300 dark:text-slate-700'
+                                            : 'text-slate-800 dark:text-slate-200'
                                       }`}
                                     >
                                       <div className="flex h-11 items-center justify-center">
@@ -749,29 +749,29 @@ export function EquationBalancerSection() {
 
                   {/* Null Space Basis Vectors (wrapped, zero scrollbar) */}
                   {result.basisVectors.length > 0 && (
-                    <div className="mt-4 border-t border-slate-100 pt-4">
-                      <p className="text-xs font-semibold text-slate-700">
+                    <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+                      <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                         Exact Basis of <KatexInline tex="\ker(A)" />
                       </p>
                       <div className="mt-2 space-y-2">
                         {result.basisVectors.map((vec, bIdx) => (
                           <div
                             key={bIdx}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs tabular-nums"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950/60 tabular-nums"
                           >
-                            <div className="flex flex-wrap items-center gap-x-1 gap-y-1 text-slate-900">
+                            <div className="flex flex-wrap items-center gap-x-1 gap-y-1 text-slate-900 dark:text-slate-100">
                               <KatexInline tex={`\\mathbf{v}_{${bIdx + 1}} = \\big(`} />
                               {vec.map((entry, eIdx) => (
                                 <span key={eIdx} className="inline-flex items-center">
                                   <KatexInline tex={formatFracTex(entry)} />
                                   {eIdx < vec.length - 1 && (
-                                    <span className="mr-0.5 text-slate-500">,</span>
+                                    <span className="mr-0.5 text-slate-500 dark:text-slate-400">,</span>
                                   )}
                                 </span>
                               ))}
                               <KatexInline tex={`\\big)^{\\!T}`} />
                             </div>
-                            <span className="font-mono text-slate-600">
+                            <span className="font-mono text-slate-600 dark:text-slate-400">
                               Integer scale: [{result.basisIntegerVectors[bIdx].map((n) => n.toString()).join(', ')}]
                             </span>
                           </div>
@@ -787,41 +787,41 @@ export function EquationBalancerSection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Species &amp; Constraints</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Species &amp; Constraints</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {result ? `${result.rowLabels.length} × ${allSpecies.length}` : '-'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\text{Rows (elements + q)} \times \text{Species}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Matrix Rank</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Matrix Rank</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {result ? result.rank : '-'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\operatorname{rank}(A) = \text{pivot columns}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Nullity (Degrees of Freedom)</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Nullity (Degrees of Freedom)</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {result ? result.nullity : '-'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\operatorname{nullity}(A) = n - \operatorname{rank}(A)" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Conservation Check</p>
-            <p className="mt-1 text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Conservation Check</p>
+            <p className="mt-1 text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {result?.coefficients ? (
                 <span className="inline-flex items-center gap-1.5">
                   <KatexInline tex="A\mathbf{x} = \mathbf{0}" />
@@ -831,7 +831,7 @@ export function EquationBalancerSection() {
                 <span className="font-mono">Pending</span>
               )}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {result?.coefficients
                 ? `[${result.coefficients.map((c) => c.toString()).join(', ')}]`
                 : 'Exact BigInt rational solver'}

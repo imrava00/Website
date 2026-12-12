@@ -138,10 +138,10 @@ export function RadialWavefunctionPlot({
   const probeY = chart.toY(chart.probeVal);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="text-xs font-semibold text-slate-900">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
             {mode === 'P' ? (
               <>
                 Radial Distribution <KatexInline tex="P_{n,l}(r) = r^2 R_{n,l}^2(r)" />
@@ -156,7 +156,7 @@ export function RadialWavefunctionPlot({
               </>
             )}
           </h4>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             <KatexInline tex={`r_{\\mathrm{mp}} \\approx ${chart.peakR.toFixed(1)}\\,a_0`} />
             {' · '}
             <KatexInline tex={`\\langle r \\rangle = ${meanR.toFixed(1)}\\,a_0`} />
@@ -194,7 +194,7 @@ export function RadialWavefunctionPlot({
       <div className="relative mt-2.5 w-full">
         {meanR <= orbital.rMaxPlotA0 && (
           <div
-            className="pointer-events-none absolute top-0.5 text-[10px] font-medium text-slate-600 whitespace-nowrap"
+            className="pointer-events-none absolute top-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap"
             style={{ left: `${((meanX + 4) / chart.W) * 100}%` }}
           >
             <KatexInline tex="\langle r \rangle" />
@@ -212,7 +212,7 @@ export function RadialWavefunctionPlot({
             y1={chart.zeroY}
             x2={chart.W - chart.padR}
             y2={chart.zeroY}
-            stroke="#94a3b8"
+            stroke="var(--diagram-muted)"
             strokeWidth="1.1"
           />
           {/* Left Axis */}
@@ -221,7 +221,7 @@ export function RadialWavefunctionPlot({
             y1={chart.padT}
             x2={chart.padL}
             y2={chart.H - chart.padB}
-            stroke="#cbd5e1"
+            stroke="var(--diagram-border)"
             strokeWidth="1.1"
           />
 
@@ -232,7 +232,7 @@ export function RadialWavefunctionPlot({
               y1={chart.padT}
               x2={meanX}
               y2={chart.H - chart.padB}
-              stroke="#64748b"
+              stroke="var(--diagram-muted)"
               strokeWidth="1"
               strokeDasharray="2 3"
               opacity="0.7"
@@ -240,16 +240,16 @@ export function RadialWavefunctionPlot({
           )}
 
           {/* Positive & Negative Shaded Areas */}
-          <path d={chart.posAreaPath} fill="#2563eb" fillOpacity="0.13" />
+          <path d={chart.posAreaPath} fill="var(--diagram-blue)" fillOpacity="0.13" />
           {chart.negAreaPath && (
-            <path d={chart.negAreaPath} fill="#e11d48" fillOpacity="0.14" />
+            <path d={chart.negAreaPath} fill="var(--diagram-rose)" fillOpacity="0.14" />
           )}
 
           {/* Main Curve */}
           <path
             d={chart.linePath}
             fill="none"
-            stroke="#1d4ed8"
+            stroke="var(--diagram-blue)"
             strokeWidth="2.1"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -265,12 +265,12 @@ export function RadialWavefunctionPlot({
                   y1={chart.padT}
                   x2={nx}
                   y2={chart.H - chart.padB}
-                  stroke="#e11d48"
+                  stroke="var(--diagram-rose)"
                   strokeWidth="1"
                   strokeDasharray="3 3"
                   opacity="0.65"
                 />
-                <circle cx={nx} cy={chart.zeroY} r="3.5" fill="#e11d48" />
+                <circle cx={nx} cy={chart.zeroY} r="3.5" fill="var(--diagram-rose)" />
               </g>
             );
           })}
@@ -281,12 +281,12 @@ export function RadialWavefunctionPlot({
             y1={chart.padT}
             x2={probeX}
             y2={chart.H - chart.padB}
-            stroke="#0f172a"
+            stroke="var(--diagram-ink)"
             strokeWidth="1.1"
             strokeDasharray="4 2"
             opacity="0.6"
           />
-          <circle cx={probeX} cy={probeY} r="4" fill="#0f172a" stroke="#ffffff" strokeWidth="1.2" />
+          <circle cx={probeX} cy={probeY} r="4" fill="var(--diagram-ink)" stroke="var(--diagram-surface)" strokeWidth="1.2" />
 
           {/* X-axis ticks */}
           {chart.ticks.map((t) => {
@@ -298,15 +298,15 @@ export function RadialWavefunctionPlot({
                   y1={chart.H - chart.padB}
                   x2={x}
                   y2={chart.H - chart.padB + 4}
-                  stroke="#94a3b8"
+                  stroke="var(--diagram-muted)"
                   strokeWidth="1"
                 />
                 <text
                   x={x}
                   y={chart.H - chart.padB + 15}
                   textAnchor="middle"
-                  className="fill-slate-500 text-[10px]"
-                  style={{ fontFamily: 'KaTeX_Main, Georgia, serif' }}
+                  className="fill-slate-500 dark:fill-slate-400 text-[10px]"
+                  style={{ fontFamily: '"CMU Serif", "KaTeX_Main", Georgia, serif' }}
                 >
                   {t}
                 </text>
@@ -315,14 +315,14 @@ export function RadialWavefunctionPlot({
           })}
 
         </svg>
-        <div className="flex justify-end pr-2 text-[11px] font-medium text-slate-600">
+        <div className="flex justify-end pr-2 text-[11px] font-medium text-slate-600 dark:text-slate-400">
           <KatexInline tex="r / a_0" />
         </div>
       </div>
 
       {/* Interactive Radial Shell Probe Slider */}
-      <div className="mt-2.5 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-        <label htmlFor="radial-probe-slider" className="text-[11px] font-medium text-slate-700 whitespace-nowrap">
+      <div className="mt-2.5 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2">
+        <label htmlFor="radial-probe-slider" className="text-[11px] font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
           Shell Probe <KatexInline tex="r" />:
         </label>
         <input
@@ -333,12 +333,12 @@ export function RadialWavefunctionPlot({
           step={0.2}
           value={clampedProbeR}
           onChange={(e) => onChangeProbeR(parseFloat(e.target.value))}
-          className="h-1.5 min-w-[110px] flex-1 cursor-pointer accent-blue-700"
+          className="h-1.5 min-w-[110px] flex-1 cursor-pointer accent-blue-700 dark:accent-blue-500"
         />
-        <span className="font-latex text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-          {clampedProbeR.toFixed(1)} <KatexInline tex="a_0" className="font-normal text-slate-500" />
+        <span className="font-latex text-xs font-semibold text-slate-900 dark:text-slate-100 tabular-nums whitespace-nowrap">
+          {clampedProbeR.toFixed(1)} <KatexInline tex="a_0" className="font-normal text-slate-500 dark:text-slate-400" />
         </span>
-        <span className="border-l border-slate-200 pl-3 font-latex text-xs font-medium text-blue-700 tabular-nums whitespace-nowrap">
+        <span className="border-l border-slate-200 dark:border-slate-800 pl-3 font-latex text-xs font-medium text-blue-700 dark:text-blue-400 tabular-nums whitespace-nowrap">
           <KatexInline tex={`P(r \\le ${clampedProbeR.toFixed(1)}a_0) = ${enclosedPct.toFixed(1)}\\%`} />
         </span>
       </div>

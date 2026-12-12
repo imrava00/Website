@@ -110,11 +110,11 @@ function SpinArrows({ x, y, count }: { x: number; y: number; count: number }) {
   if (count === 1) {
     return (
       <g>
-        <line x1={x} y1={y + 8} x2={x} y2={y - 10} stroke="#1d4ed8" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1={x} y1={y + 8} x2={x} y2={y - 10} stroke="var(--diagram-blue)" strokeWidth="1.8" strokeLinecap="round" />
         <polyline
           points={`${x - 3.2},${y - 5} ${x},${y - 10} ${x + 3.2},${y - 5}`}
           fill="none"
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -124,20 +124,20 @@ function SpinArrows({ x, y, count }: { x: number; y: number; count: number }) {
   }
   return (
     <g>
-      <line x1={x - 5.5} y1={y + 8} x2={x - 5.5} y2={y - 10} stroke="#1d4ed8" strokeWidth="1.75" strokeLinecap="round" />
+      <line x1={x - 5.5} y1={y + 8} x2={x - 5.5} y2={y - 10} stroke="var(--diagram-blue)" strokeWidth="1.75" strokeLinecap="round" />
       <polyline
         points={`${x - 8.5},${y - 5} ${x - 5.5},${y - 10} ${x - 2.5},${y - 5}`}
         fill="none"
-        stroke="#1d4ed8"
+        stroke="var(--diagram-blue)"
         strokeWidth="1.55"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <line x1={x + 5.5} y1={y - 8} x2={x + 5.5} y2={y + 10} stroke="#0f172a" strokeWidth="1.75" strokeLinecap="round" />
+      <line x1={x + 5.5} y1={y - 8} x2={x + 5.5} y2={y + 10} stroke="var(--diagram-ink)" strokeWidth="1.75" strokeLinecap="round" />
       <polyline
         points={`${x + 2.5},${y + 5} ${x + 5.5},${y + 10} ${x + 8.5},${y + 5}`}
         fill="none"
-        stroke="#0f172a"
+        stroke="var(--diagram-ink)"
         strokeWidth="1.55"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -193,12 +193,12 @@ export function CrystalFieldDiagram({
         : `Ground-state electron count yields ${result.unpairedCount} unpaired electron${result.unpairedCount === 1 ? '' : 's'} ($S = ${result.spinTotalS.toFixed(1)}$)`;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 sm:flex-nowrap">
-        <p className="text-xs font-semibold text-slate-800 whitespace-nowrap">
+        <p className="text-xs font-semibold text-slate-800 whitespace-nowrap dark:text-slate-100">
           Crystal Field <KatexInline tex="d" />-Orbital Splitting Diagram
         </p>
-        <p className="text-[11px] font-medium text-slate-500 tabular-nums whitespace-nowrap">
+        <p className="text-[11px] font-medium text-slate-500 tabular-nums whitespace-nowrap dark:text-slate-400">
           <KatexInline tex={metal.formulaTex} /> · <KatexInline tex={ligand.formulaTex} /> ·{' '}
           {result.effectiveSpinState === 'high-spin'
             ? 'High-Spin'
@@ -209,14 +209,14 @@ export function CrystalFieldDiagram({
       </div>
 
       {/* Column Headers */}
-      <div className="mb-1 grid grid-cols-12 pl-6 text-center text-xs font-semibold text-slate-700">
+      <div className="mb-1 grid grid-cols-12 pl-6 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">
         <div className="col-span-4">Free Ion (Spherical)</div>
-        <div className="col-span-5 text-slate-900">Crystal Field Split Levels</div>
+        <div className="col-span-5 text-slate-900 dark:text-slate-100">Crystal Field Split Levels</div>
         <div className="col-span-3">Splitting Magnitude</div>
       </div>
 
       <div className="relative pl-6">
-        <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-500 whitespace-nowrap ml-2.5">
+        <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-500 whitespace-nowrap ml-2.5 dark:text-slate-400">
           Orbital Energy (<KatexInline tex="E" />)
         </span>
         <svg
@@ -226,8 +226,8 @@ export function CrystalFieldDiagram({
           aria-label={`Crystal field d-orbital splitting energy diagram for ${metal.label} with ${ligand.label} ligands in ${geometry} geometry`}
         >
           {/* Energy axis */}
-          <line x1="20" y1="308" x2="20" y2="24" stroke="#cbd5e1" strokeWidth="1.5" />
-          <polygon points="20,18 16,26 24,26" fill="#94a3b8" />
+          <line x1="20" y1="308" x2="20" y2="24" stroke="var(--diagram-border)" strokeWidth="1.5" />
+          <polygon points="20,18 16,26 24,26" fill="var(--diagram-faint)" />
 
         {/* Barycenter dashed reference segmented so it never collides with labels */}
         <line
@@ -235,7 +235,7 @@ export function CrystalFieldDiagram({
           y1={baryY}
           x2="208"
           y2={baryY}
-          stroke="#cbd5e1"
+          stroke="var(--diagram-border)"
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
@@ -244,7 +244,7 @@ export function CrystalFieldDiagram({
           y1={baryY}
           x2="420"
           y2={baryY}
-          stroke="#e2e8f0"
+          stroke="var(--diagram-grid)"
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
@@ -252,7 +252,7 @@ export function CrystalFieldDiagram({
           x="138"
           y={baryY + 27}
           textAnchor="middle"
-          className="fill-slate-500 text-[10.5px] font-medium"
+          className="fill-slate-500 text-[10.5px] font-medium dark:fill-slate-400"
         >
           Barycenter (0.00 <tspan fontStyle="italic">Δ</tspan><tspan dy="2" fontSize="8">o</tspan><tspan dy="-2">)</tspan>
         </text>
@@ -269,7 +269,7 @@ export function CrystalFieldDiagram({
                 y1={baryY}
                 x2={xEnd}
                 y2={baryY}
-                stroke="#475569"
+                stroke="var(--diagram-ink-soft)"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
@@ -297,7 +297,7 @@ export function CrystalFieldDiagram({
                 y1={baryY}
                 x2={groupStartX - 10}
                 y2={row.y}
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1.15"
                 strokeDasharray="4 4"
               />
@@ -315,7 +315,7 @@ export function CrystalFieldDiagram({
                       y1={row.y}
                       x2={bx2}
                       y2={row.y}
-                      stroke={isOccupied ? '#0f172a' : '#94a3b8'}
+                      stroke={isOccupied ? 'var(--diagram-ink)' : 'var(--diagram-faint)'}
                       strokeWidth={isOccupied ? '2.8' : '2.2'}
                       strokeLinecap="round"
                     />
@@ -324,7 +324,7 @@ export function CrystalFieldDiagram({
                       x={bMid}
                       y={row.y + 18}
                       textAnchor="middle"
-                      className="fill-slate-500 text-[10.5px] font-medium"
+                      className="fill-slate-500 text-[10.5px] font-medium dark:fill-slate-400"
                     >
                       {renderOrbitalSubLabel(occ.orbital.label)}
                     </text>
@@ -337,7 +337,7 @@ export function CrystalFieldDiagram({
                 x={groupEndX + 10}
                 y={row.y + 3}
                 textAnchor="start"
-                className="fill-slate-900 text-[11.5px] font-semibold"
+                className="fill-slate-900 text-[11.5px] font-semibold dark:fill-slate-100"
               >
                 {renderSymmetryLabel(row.symmetryGroup)}
               </text>
@@ -345,7 +345,7 @@ export function CrystalFieldDiagram({
                 x={groupEndX + 34}
                 y={row.y + 3}
                 textAnchor="start"
-                className="fill-slate-500 text-[10.5px] tabular-nums"
+                className="fill-slate-500 text-[10.5px] tabular-nums dark:fill-slate-400"
               >
                 ({energyStr} <tspan fontStyle="italic">Δ</tspan><tspan dy="2" fontSize="8">o</tspan><tspan dy="-2">)</tspan>
               </text>
@@ -359,7 +359,7 @@ export function CrystalFieldDiagram({
           y1={bracketTopY}
           x2={bracketX + 8}
           y2={bracketTopY}
-          stroke="#475569"
+          stroke="var(--diagram-ink-soft)"
           strokeWidth="1.1"
           strokeDasharray="3 3"
         />
@@ -368,7 +368,7 @@ export function CrystalFieldDiagram({
           y1={bracketBottomY}
           x2={bracketX + 8}
           y2={bracketBottomY}
-          stroke="#475569"
+          stroke="var(--diagram-ink-soft)"
           strokeWidth="1.1"
           strokeDasharray="3 3"
         />
@@ -379,13 +379,13 @@ export function CrystalFieldDiagram({
           y1={bracketTopY + 1.5}
           x2={bracketX}
           y2={bracketBottomY - 1.5}
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.75"
         />
         <polyline
           points={`${bracketX - 4},${bracketTopY + 7} ${bracketX},${bracketTopY + 1.5} ${bracketX + 4},${bracketTopY + 7}`}
           fill="none"
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -393,7 +393,7 @@ export function CrystalFieldDiagram({
         <polyline
           points={`${bracketX - 4},${bracketBottomY - 7} ${bracketX},${bracketBottomY - 1.5} ${bracketX + 4},${bracketBottomY - 7}`}
           fill="none"
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -402,25 +402,25 @@ export function CrystalFieldDiagram({
 
         {/* KaTeX Δ splitting badge */}
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-center shadow-xs whitespace-nowrap"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-center shadow-xs whitespace-nowrap dark:border-slate-700 dark:bg-slate-900"
           style={{
             left: `calc(1.5rem + ${(606 / width) * 100}% * (100% - 1.5rem) / 100%)`,
             top: `${(splitMidY / (height - 25)) * 100}%`,
           }}
         >
-          <p className="text-[11.5px] font-semibold text-blue-700 tabular-nums">
+          <p className="text-[11.5px] font-semibold text-blue-700 tabular-nums dark:text-blue-400">
             <KatexInline
               tex={`${splitTex} \\approx ${result.effectiveSplitCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}}`}
             />
           </p>
-          <p className="text-[10.5px] font-medium text-slate-600 tabular-nums">
+          <p className="text-[10.5px] font-medium text-slate-600 tabular-nums dark:text-slate-400">
             <KatexInline tex={`\\lambda_{\\max} \\approx ${result.lambdaNm}\\;\\mathrm{nm}`} />
           </p>
         </div>
       </div>
 
       {/* Bottom pairing-energy / spin note */}
-      <p className="mt-2 text-center text-[11px] leading-relaxed text-slate-600 tabular-nums">
+      <p className="mt-2 text-center text-[11px] leading-relaxed text-slate-600 tabular-nums dark:text-slate-400">
         <KatexProse text={bottomSpinNote} />
       </p>
     </div>

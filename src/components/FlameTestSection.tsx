@@ -180,12 +180,12 @@ export function FlameTestSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="flame-test" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Flame Test &amp; Atomic Emission Spectroscope
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Excite metal chloride salts on a platinum wire loop in an oxidizing Bunsen flame, inspect
           discrete atomic emission lines (<KatexInline tex="\Delta E = hc/\lambda" />), and test
           interference filtering using cobalt blue glass.
@@ -195,16 +195,16 @@ export function FlameTestSection() {
       {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
-            <label htmlFor="ft-cation-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="ft-cation-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               1. Metal Salt Sample
             </label>
             <select
               id="ft-cation-select"
               value={cationId}
               onChange={(e) => setCationId(e.target.value as CationId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
             >
               {CATIONS.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -212,29 +212,29 @@ export function FlameTestSection() {
                 </option>
               ))}
             </select>
-            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
               <span
-                className="h-3 w-3 rounded-sm border border-black/15 shrink-0"
+                className="h-3 w-3 rounded-sm border border-black/15 dark:border-white/20 shrink-0"
                 style={{ backgroundColor: cation.flameHex }}
               />
               <KatexInline tex={cation.saltFormulaTex} />
-              <span className="text-slate-500">· {cation.flameName}</span>
+              <span className="text-slate-500 dark:text-slate-400">· {cation.flameName}</span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={cation.note} />
             </p>
           </div>
 
-          <div className="border-t border-slate-100 pt-4 space-y-2.5">
-            <p className="text-xs font-semibold text-slate-700">2. Apparatus Controls</p>
+          <div className="border-t border-slate-100 pt-4 space-y-2.5 dark:border-slate-800">
+            <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">2. Apparatus Controls</p>
 
             <button
               type="button"
               onClick={() => setLoopInFlame((v) => !v)}
               className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 loopInFlame
-                  ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,8 +246,8 @@ export function FlameTestSection() {
               onClick={() => setAirCollarOpen((v) => !v)}
               className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 airCollarOpen
-                  ? 'border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100'
-                  : 'border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                  ? 'border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/60'
+                  : 'border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/60'
               }`}
             >
               <Wind className="h-3.5 w-3.5" aria-hidden="true" />
@@ -261,8 +261,8 @@ export function FlameTestSection() {
               onClick={() => setCobaltFilterOn((v) => !v)}
               className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 cobaltFilterOn
-                  ? 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  ? 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               <Glasses className="h-3.5 w-3.5" aria-hidden="true" />
@@ -273,7 +273,7 @@ export function FlameTestSection() {
 
         {/* Right 3D Viewer & Line Emission Spectroscope */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <FlameTestViewer3D
               ionSymbol={cation.symbol}
               flameHex={displayHex}
@@ -285,13 +285,13 @@ export function FlameTestSection() {
           </div>
 
           {/* Atomic Emission Line Spectroscope */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <FlaskConical className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <FlaskConical className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 Atomic Emission Line Spectrum (<KatexInline tex={cation.tex} />)
               </span>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 {cobaltFilterOn
                   ? 'Cobalt glass active (545-635 nm blocked)'
                   : '380-750 nm optical grating view'}
@@ -362,7 +362,7 @@ export function FlameTestSection() {
                           textAnchor="middle"
                           fontSize="9.5"
                           fill={line.hex}
-                          fontFamily="ui-monospace, monospace"
+                          fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                         >
                           {line.nm.toFixed(1)}
                         </text>
@@ -370,7 +370,7 @@ export function FlameTestSection() {
                     );
                   })}
               </svg>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="\lambda\;(\mathrm{nm})" />
               </div>
             </div>
@@ -379,16 +379,16 @@ export function FlameTestSection() {
               {cation.lines.map((line, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs tabular-nums"
+                  className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs tabular-nums dark:border-slate-800 dark:bg-slate-800/60"
                 >
-                  <span className="flex items-center gap-1.5 font-mono font-semibold text-slate-800">
+                  <span className="flex items-center gap-1.5 font-mono font-semibold text-slate-800 dark:text-slate-200">
                     <span
                       className="h-2.5 w-2.5 rounded-sm"
                       style={{ backgroundColor: line.hex }}
                     />
                     {line.nm.toFixed(1)} nm
                   </span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     <KatexInline tex={line.transitionTex} />
                   </span>
                 </div>
@@ -399,44 +399,44 @@ export function FlameTestSection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Analyte Cation</p>
-            <p className="mt-1 text-xl font-semibold text-slate-900">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Analyte Cation</p>
+            <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
               <KatexInline tex={cation.tex} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {cation.saltNameOnly} (<KatexInline tex={cation.saltFormulaTex} />)
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Observed Flame Color</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Observed Flame Color</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100">
               {cobaltFilterOn ? 'Filtered View' : cation.flameName}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {airCollarOpen ? 'Non-luminous oxidizing cone' : 'Luminous yellow carbon soot'}
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Dominant Emission Line</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Dominant Emission Line</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {cation.dominantNm.toFixed(1)} nm
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\lambda_{\text{emit}}" /> in visible spectrum
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Photon Transition Energy</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Photon Transition Energy</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {photonEnergyEv.toFixed(2)} eV
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\Delta E = hc/\lambda" />
             </p>
           </div>

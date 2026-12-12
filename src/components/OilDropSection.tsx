@@ -141,12 +141,12 @@ export function OilDropSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="oil-drop" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Oil Drop Experiment
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Measure terminal fall velocity with the electric field off to determine droplet mass via
           Stokes&apos; law, then tune the plate voltage to suspend the charged oil droplet and
           observe quantization in integer multiples of <KatexInline tex="e" />.
@@ -156,13 +156,13 @@ export function OilDropSection() {
       {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-700">
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Droplet #{activeDroplet.id}
               </p>
-              <p className="text-xs text-slate-500 tabular-nums">
+              <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 Radius <KatexInline tex={`${activeDroplet.radiusUm.toFixed(2)}\\;\\mu\\mathrm{m}`} />{' '}
                 · True charge <KatexInline tex={`${quantumN}e`} />
               </p>
@@ -170,19 +170,19 @@ export function OilDropSection() {
             <button
               type="button"
               onClick={handleSprayNew}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               New Drop
             </button>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
               <label htmlFor="od-voltage">
                 Plate Voltage (<KatexInline tex="V" />)
               </label>
-              <span className="font-mono text-blue-700 tabular-nums">
+              <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                 {fieldEnabled ? `${plateVoltage} V` : 'Field Off (0 V)'}
               </span>
             </div>
@@ -195,23 +195,23 @@ export function OilDropSection() {
               disabled={!fieldEnabled}
               value={plateVoltage}
               onChange={(e) => setPlateVoltage(Number(e.target.value))}
-              className="mt-2 w-full accent-blue-700 disabled:opacity-40"
+              className="mt-2 w-full accent-blue-700 dark:accent-blue-500 disabled:opacity-40"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-400 tabular-nums">
+            <div className="mt-1 flex justify-between text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
               <span>0 V</span>
               <span>600 V</span>
               <span>1200 V</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-4">
+          <div className="grid grid-cols-2 gap-2 border-t border-slate-100 dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={() => setFieldEnabled((v) => !v)}
               className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 fieldEnabled
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-slate-900 dark:border-blue-600 bg-slate-900 dark:bg-blue-600 text-white'
+                  : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
               }`}
             >
               {fieldEnabled ? 'Electric Field: ON' : 'Electric Field: OFF'}
@@ -220,18 +220,18 @@ export function OilDropSection() {
             <button
               type="button"
               onClick={handleIonize}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
             >
-              <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+              <Zap className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               X-Ray Ionize
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={handleSnapBalance}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 dark:bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Suspend Droplet
@@ -240,7 +240,7 @@ export function OilDropSection() {
               type="button"
               onClick={handleRecord}
               disabled={!fieldEnabled || plateVoltage <= 0}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
@@ -250,7 +250,7 @@ export function OilDropSection() {
             <button
               type="button"
               onClick={() => setIsRunning((r) => !r)}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 hover:bg-slate-50 transition-colors shrink-0"
+              className="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shrink-0"
               aria-label={isRunning ? 'Pause simulation' : 'Resume simulation'}
             >
               {isRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -259,12 +259,12 @@ export function OilDropSection() {
         </div>
 
         {/* Right Microscope Reticle & Quantization Plot */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span className="text-xs font-semibold text-slate-700">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               Parallel-Plate Chamber &amp; Microscope Reticle View
             </span>
-            <span className="font-mono text-xs text-slate-500 tabular-nums">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               {physics.isBalanced ? (
                 <>
                   Suspended (<KatexInline tex="qE = mg" />)
@@ -292,12 +292,12 @@ export function OilDropSection() {
             />
 
             {/* Quantization Ledger */}
-            <div className="flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 md:col-span-5">
+            <div className="flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 md:col-span-5">
               <div>
-                <p className="text-xs font-semibold text-slate-700">
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Logged Charge Quantization
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Suspend a droplet and click{' '}
                   <span className="font-semibold">
                     Log <KatexInline tex="q" />
@@ -306,7 +306,7 @@ export function OilDropSection() {
                 </p>
 
                 {records.length === 0 ? (
-                  <div className="mt-6 rounded-lg border border-dashed border-slate-300 bg-white p-5 text-center text-xs text-slate-500">
+                  <div className="mt-6 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 text-center text-xs text-slate-500 dark:text-slate-400">
                     No measurements logged yet. Click Suspend Droplet, then Log{' '}
                     <KatexInline tex="q" />.
                   </div>
@@ -315,17 +315,17 @@ export function OilDropSection() {
                     {records.map((rec) => (
                       <div
                         key={rec.id}
-                        className="flex items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs tabular-nums"
+                        className="flex items-center justify-between rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs tabular-nums"
                       >
-                        <span className="text-slate-600">
+                        <span className="text-slate-600 dark:text-slate-400">
                           #{rec.id} ({rec.voltageV} V)
                         </span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-slate-900 dark:text-slate-100">
                           <KatexInline
                             tex={`${(rec.chargeC / 1e-19).toFixed(2)} \\times 10^{-19}\\;\\mathrm{C}`}
                           />
                         </span>
-                        <span className="font-semibold text-blue-700">
+                        <span className="font-semibold text-blue-700 dark:text-blue-400">
                           <KatexInline tex={`${rec.multiple.toFixed(2)}e`} />
                         </span>
                       </div>
@@ -338,7 +338,7 @@ export function OilDropSection() {
                 <button
                   type="button"
                   onClick={() => setRecords([])}
-                  className="mt-4 self-end text-xs font-medium text-slate-500 hover:text-slate-800"
+                  className="mt-4 self-end text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                 >
                   Clear Log
                 </button>
@@ -349,45 +349,45 @@ export function OilDropSection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Effective Droplet Mass</p>
-            <p className="mt-1 text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Effective Droplet Mass</p>
+            <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               <KatexInline tex={`${physics.effectiveMassFg.toFixed(2)} \\times 10^{-18}\\;\\mathrm{kg}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="m_{\mathrm{eff}} = \dfrac{4}{3}\pi r^3(\rho_{\mathrm{oil}}-\rho_{\mathrm{air}})" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Vertical Velocity</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Vertical Velocity</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {physics.terminalVelocityMmS >= 0 ? '+' : ''}
               {physics.terminalVelocityMmS.toFixed(3)} <KatexInline tex="\mathrm{mm/s}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="v_y = \dfrac{m_{\mathrm{eff}}g - qE}{6\pi\eta r}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Exact Balance Voltage</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Exact Balance Voltage</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {physics.balanceVoltage.toFixed(1)} V
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="V_{\mathrm{bal}} = \dfrac{m_{\mathrm{eff}} g d}{q}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Elementary Charge Step</p>
-            <p className="mt-1 text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Elementary Charge Step</p>
+            <p className="mt-1 text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               <KatexInline tex="1.602 \times 10^{-19}\;\mathrm{C}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="q = n\,e \;(n \in \mathbb{Z}^+)" />
             </p>
           </div>

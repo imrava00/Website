@@ -189,9 +189,37 @@ export function createThreeSceneContext(
 
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
+  const isAdaptiveCanvas = options.background === 0xf8fafc;
+  const resolveSceneColor = () => {
+    if (
+      isAdaptiveCanvas &&
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('dark')
+    ) {
+      return 0x0b1220;
+    }
+    return options.background;
+  };
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(options.background);
-  scene.fog = new THREE.Fog(options.background, options.fogNear, options.fogFar);
+  const initialColor = resolveSceneColor();
+  scene.background = new THREE.Color(initialColor);
+  scene.fog = new THREE.Fog(initialColor, options.fogNear, options.fogFar);
+
+  let themeObserver: MutationObserver | null = null;
+  if (isAdaptiveCanvas && typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+    themeObserver = new MutationObserver(() => {
+      const nextColor = resolveSceneColor();
+      scene.background = new THREE.Color(nextColor);
+      if (scene.fog instanceof THREE.Fog) {
+        scene.fog.color.setHex(nextColor);
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
 
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
@@ -219,6 +247,7 @@ export function createThreeSceneContext(
   controls.autoRotateSpeed = options.autoRotateSpeed ?? 0.85;
 
   const dispose = () => {
+    themeObserver?.disconnect();
     controls.dispose();
     disposeObjectTree(scene);
     envTarget.dispose();

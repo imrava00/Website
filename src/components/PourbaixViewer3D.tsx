@@ -99,7 +99,7 @@ function createTextLabelSprite(
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.clearRect(0, 0, 256, 96);
-    ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.font = `600 ${fontSize}px "CMU Serif", "KaTeX_Main", Georgia, serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = color;
@@ -946,7 +946,7 @@ export function PourbaixViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[370px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"

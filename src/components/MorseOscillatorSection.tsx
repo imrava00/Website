@@ -355,15 +355,15 @@ export function MorseOscillatorSection() {
   const activeDisplayTex = isotopicSub ? activePreset.isoFormulaTex : activePreset.formulaTex;
 
   return (
-    <section id="morse-oscillator" className="border-b border-slate-200 bg-white py-10">
+    <section id="morse-oscillator" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="morse-oscillator" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
             Morse Potential &amp; Anharmonic Oscillator
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Compare the idealized harmonic parabola against the exact anharmonic Morse potential{' '}
             <KatexInline tex="V(r) = D_e(1 - e^{-a(r - r_e)})^2" />, inspect asymmetric vibrational
             eigenfunctions, and observe isotopic mass shifts under the Born–Oppenheimer surface.
@@ -371,11 +371,11 @@ export function MorseOscillatorSection() {
         </div>
 
         {/* Diatomic Presets Dropdown & Reference D_e Info Box */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
               htmlFor="morse-preset-select"
-              className="text-xs font-semibold text-slate-700 whitespace-nowrap"
+              className="text-xs font-semibold text-slate-700 whitespace-nowrap dark:text-slate-200"
             >
               Diatomic Bond
             </label>
@@ -386,7 +386,7 @@ export function MorseOscillatorSection() {
                 const found = DIATOMIC_PRESETS.find((p) => p.id === e.target.value);
                 if (found) selectPreset(found);
               }}
-              className="min-w-[220px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="min-w-[220px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               {DIATOMIC_PRESETS.map((preset) => (
                 <option key={preset.id} value={preset.id}>
@@ -395,11 +395,11 @@ export function MorseOscillatorSection() {
               ))}
             </select>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700">
-              <span className="font-medium text-slate-600">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+              <span className="font-medium text-slate-600 dark:text-slate-400">
                 Reference Dissociation Energy (<KatexInline tex="D_e" />):
               </span>
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">
+              <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                 {activePreset.deKjMol.toFixed(1)} <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
               </span>
             </div>
@@ -408,7 +408,7 @@ export function MorseOscillatorSection() {
           <button
             type="button"
             onClick={() => selectPreset(activePreset)}
-            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Bond
@@ -418,13 +418,13 @@ export function MorseOscillatorSection() {
         {/* Main Split Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Controls Column */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
-            <div className="space-y-2.5 border-b border-slate-200 pb-3.5">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-2.5 border-b border-slate-200 pb-3.5 dark:border-slate-800">
               <div>
-                <p className="text-xs font-medium text-slate-500">Active Oscillator</p>
-                <p className="mt-0.5 text-lg font-semibold text-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Active Oscillator</p>
+                <p className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={activeDisplayTex} /> ·{' '}
-                  <span className="font-mono text-sm tabular-nums text-slate-600">
+                  <span className="font-mono text-sm tabular-nums text-slate-600 dark:text-slate-400">
                     <KatexInline tex={`\\mu = ${physics.muAmu.toFixed(4)}\\;\\mathrm{u}`} />
                   </span>
                 </p>
@@ -466,10 +466,10 @@ export function MorseOscillatorSection() {
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="morse-de" className="font-medium text-slate-700">
+                  <label htmlFor="morse-de" className="font-medium text-slate-700 dark:text-slate-300">
                     Dissociation Depth (<KatexInline tex="D_e" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {deKjMol.toFixed(1)} <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
                   </span>
                 </div>
@@ -481,16 +481,16 @@ export function MorseOscillatorSection() {
                   step={5}
                   value={deKjMol}
                   onChange={(e) => setDeKjMol(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="morse-k" className="font-medium text-slate-700">
+                  <label htmlFor="morse-k" className="font-medium text-slate-700 dark:text-slate-300">
                     Bond Force Constant (<KatexInline tex="k" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {forceConstNm.toFixed(0)} <KatexInline tex="\mathrm{N\cdot m^{-1}}" />
                   </span>
                 </div>
@@ -502,16 +502,16 @@ export function MorseOscillatorSection() {
                   step={10}
                   value={forceConstNm}
                   onChange={(e) => setForceConstNm(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="morse-re" className="font-medium text-slate-700">
+                  <label htmlFor="morse-re" className="font-medium text-slate-700 dark:text-slate-300">
                     Equilibrium Length (<KatexInline tex="r_e" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {reAng.toFixed(3)} <KatexInline tex="\text{Å}" />
                   </span>
                 </div>
@@ -523,16 +523,16 @@ export function MorseOscillatorSection() {
                   step={0.01}
                   value={reAng}
                   onChange={(e) => setReAng(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="morse-v" className="font-medium text-slate-700">
+                  <label htmlFor="morse-v" className="font-medium text-slate-700 dark:text-slate-300">
                     Eigenstate Level (<KatexInline tex="v" />)
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                     <KatexInline
                       tex={`v = ${physics.clampedV}\\;(${chartData.levelObj.morseCm.toFixed(0)}\\;\\mathrm{cm^{-1}})`}
                     />
@@ -546,7 +546,7 @@ export function MorseOscillatorSection() {
                   step={1}
                   value={physics.clampedV}
                   onChange={(e) => setSelectedV(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
             </div>
@@ -556,7 +556,7 @@ export function MorseOscillatorSection() {
               <div>
                 <label
                   htmlFor="morse-wave-display"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                 >
                   Wavefunction Overlay
                 </label>
@@ -592,8 +592,8 @@ export function MorseOscillatorSection() {
                 aria-pressed={showHarmonic}
                 className={`w-full rounded-md border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showHarmonic
-                    ? 'border-amber-600 bg-amber-50 text-amber-900'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                    ? 'border-amber-600 bg-amber-50 text-amber-900 dark:border-amber-500 dark:bg-amber-950/60 dark:text-amber-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 {showHarmonic ? 'Harmonic Overlay On' : 'Show Harmonic Overlay'}
@@ -601,29 +601,29 @@ export function MorseOscillatorSection() {
             </div>
 
             {/* IR Fundamental & Overtone Transitions */}
-            <div className="rounded-lg border border-slate-200 bg-white p-3.5">
-              <p className="text-xs font-semibold text-slate-900">
+            <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Anharmonic IR Transitions (<KatexInline tex="v=0 \to v'" />)
               </p>
               <div className="mt-2.5 space-y-2">
                 {physics.irTransitions.map((tr) => (
                   <div key={tr.dv} className="flex items-center gap-2 text-xs">
-                    <span className="w-12 font-mono font-medium text-slate-600 tabular-nums shrink-0">
+                    <span className="w-12 font-mono font-medium text-slate-600 tabular-nums shrink-0 dark:text-slate-400">
                       <KatexInline tex={`0 \\to ${tr.dv}`} />
                     </span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-sm bg-slate-100">
+                    <div className="h-2 flex-1 overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
                       <div
-                        className="h-full bg-blue-700 transition-all"
+                        className="h-full bg-blue-700 transition-all dark:bg-blue-500"
                         style={{ width: `${Math.max(4, tr.relIntensity * 100)}%` }}
                       />
                     </div>
-                    <span className="w-24 text-right font-mono font-semibold text-slate-900 tabular-nums shrink-0">
+                    <span className="w-24 text-right font-mono font-semibold text-slate-900 tabular-nums shrink-0 dark:text-slate-100">
                       {tr.wavenumberCm.toFixed(1)} <KatexInline tex="\mathrm{cm^{-1}}" />
                     </span>
                   </div>
                 ))}
               </div>
-              <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                 <KatexProse text={activePreset.note} />
               </p>
             </div>
@@ -631,35 +631,35 @@ export function MorseOscillatorSection() {
 
           {/* Right Viewport Column: Potential Well + Spectroscopic Readout */}
           <div className="flex flex-col gap-5 lg:col-span-8">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Potential Energy Curve &amp; Bound Eigenstates
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Click any quantized vibrational rung to inspect its analytical eigenfunction
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-0.5 w-4 bg-blue-700" />
+                    <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
                     Morse <KatexInline tex="V(r)" />
                   </span>
                   {showHarmonic && (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
+                      <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600 dark:border-amber-400" />
                       Harmonic <KatexInline tex="\dfrac{1}{2}k(r-r_e)^2" />
                     </span>
                   )}
-                  <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                  <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
                     <KatexInline tex={`D_e = ${(physics.deCmInv / 1000).toFixed(2)} \\times 10^3\\;\\mathrm{cm^{-1}}`} />
                   </span>
                 </div>
               </div>
 
               <div className="relative pl-7 pb-6">
-                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap ml-3">
+                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap ml-3 dark:text-slate-400">
                   Energy (<KatexInline tex="\mathrm{cm^{-1}}" />)
                 </span>
                 <svg
@@ -679,7 +679,7 @@ export function MorseOscillatorSection() {
                           y1={yPos}
                           x2={chartData.W - chartData.padR}
                           y2={yPos}
-                          stroke={frac === 1.0 ? '#94a3b8' : '#e2e8f0'}
+                          stroke={frac === 1.0 ? 'var(--diagram-faint)' : 'var(--diagram-grid)'}
                           strokeDasharray={frac === 1.0 ? '5 4' : undefined}
                           strokeWidth={1}
                         />
@@ -687,7 +687,7 @@ export function MorseOscillatorSection() {
                           x={chartData.padL - 8}
                           y={yPos + 4}
                           textAnchor="end"
-                          className="fill-slate-500 font-mono text-[10px]"
+                          className="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
                         >
                           {(eVal / 1000).toFixed(1)}k
                         </text>
@@ -701,7 +701,7 @@ export function MorseOscillatorSection() {
                     y1={chartData.padT}
                     x2={chartData.padL}
                     y2={chartData.H - chartData.padB}
-                    stroke="#94a3b8"
+                    stroke="var(--diagram-faint)"
                     strokeWidth={1.2}
                   />
                   <line
@@ -709,7 +709,7 @@ export function MorseOscillatorSection() {
                     y1={chartData.H - chartData.padB}
                     x2={chartData.W - chartData.padR}
                     y2={chartData.H - chartData.padB}
-                    stroke="#94a3b8"
+                    stroke="var(--diagram-faint)"
                     strokeWidth={1.2}
                   />
 
@@ -719,7 +719,7 @@ export function MorseOscillatorSection() {
                     y1={chartData.padT}
                     x2={chartData.toX(reAng)}
                     y2={chartData.H - chartData.padB}
-                    stroke="#cbd5e1"
+                    stroke="var(--diagram-border)"
                     strokeDasharray="3 3"
                     strokeWidth={1}
                   />
@@ -729,7 +729,7 @@ export function MorseOscillatorSection() {
                     <path
                       d={chartData.harmonicPath}
                       fill="none"
-                      stroke="#d97706"
+                      stroke="var(--diagram-amber)"
                       strokeWidth={1.6}
                       strokeDasharray="6 4"
                       opacity={0.78}
@@ -740,7 +740,7 @@ export function MorseOscillatorSection() {
                   <path
                     d={chartData.morsePath}
                     fill="none"
-                    stroke="#1d4ed8"
+                    stroke="var(--diagram-blue)"
                     strokeWidth={2.4}
                   />
 
@@ -758,7 +758,7 @@ export function MorseOscillatorSection() {
                           y1={lvl.y}
                           x2={lvl.x2}
                           y2={lvl.y}
-                          stroke={isSel ? '#0f172a' : '#64748b'}
+                          stroke={isSel ? 'var(--diagram-ink)' : 'var(--diagram-muted)'}
                           strokeWidth={isSel ? 2.2 : 1.1}
                           opacity={isSel ? 1 : 0.55}
                         />
@@ -766,7 +766,7 @@ export function MorseOscillatorSection() {
                           <text
                             x={lvl.x2 + 6}
                             y={lvl.y + 3.5}
-                            className="fill-slate-900 font-mono text-[10px] font-semibold"
+                            className="fill-slate-900 font-mono text-[10px] font-semibold dark:fill-slate-100"
                           >
                             <tspan fontStyle="italic">v</tspan> = {lvl.v}
                           </text>
@@ -780,7 +780,7 @@ export function MorseOscillatorSection() {
                     <path
                       d={chartData.psiHarmPath}
                       fill="none"
-                      stroke="#f59e0b"
+                      stroke="var(--diagram-amber)"
                       strokeWidth={1.5}
                       strokeDasharray="3 3"
                       opacity={0.85}
@@ -789,11 +789,11 @@ export function MorseOscillatorSection() {
                   <path
                     d={chartData.psiMorsePath}
                     fill="none"
-                    stroke="#0284c7"
+                    stroke="var(--diagram-blue)"
                     strokeWidth={2.2}
                   />
                 </svg>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-600">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-600 dark:text-slate-400">
                   Internuclear Separation{' '}
                   <KatexInline tex={`r\\;(\\text{Å}) \\cdot r_e = ${reAng.toFixed(3)}\\;\\text{Å}`} />
                 </div>
@@ -802,49 +802,49 @@ export function MorseOscillatorSection() {
 
             {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Fundamental (<KatexInline tex="\tilde{\nu}_{0\to 1}" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {physics.fundamentalCmInv.toFixed(1)}
-                  <span className="ml-1 font-sans text-xs font-normal text-slate-500">
+                  <span className="ml-1 font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{cm^{-1}}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Zero-Point Energy (<KatexInline tex="E_0" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {physics.zpeCmInv.toFixed(1)}
-                  <span className="ml-1 font-sans text-xs font-normal text-slate-500">
+                  <span className="ml-1 font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{cm^{-1}}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Dissociation (<KatexInline tex="D_0" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {physics.d0KjMol.toFixed(1)}
-                  <span className="ml-1 font-sans text-xs font-normal text-slate-500">
+                  <span className="ml-1 font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Anharmonicity (<KatexInline tex="\chi_e" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   {(physics.chiE * 100).toFixed(3)}%
-                  <span className="ml-1.5 text-xs font-normal text-slate-500">
+                  <span className="ml-1.5 text-xs font-normal text-slate-500 dark:text-slate-400">
                     ({physics.vMaxBound} states)
                   </span>
                 </p>

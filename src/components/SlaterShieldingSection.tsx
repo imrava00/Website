@@ -445,12 +445,12 @@ export function SlaterShieldingSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Editorial Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="slater-shielding" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Slater’s Rules, Effective Nuclear Charge &amp; Electrostatic Screening
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Probe how core and same-group electrons screen nuclear attraction via{' '}
           <KatexInline tex="Z_{\mathrm{eff}} = Z - \sigma" />, compare the screened{' '}
           <KatexInline tex="-\dfrac{Z_{\mathrm{eff}}}{r}" /> potential funnel against the bare{' '}
@@ -463,12 +463,12 @@ export function SlaterShieldingSection() {
       {/* Primary Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Dropdown Control Rail & Breakdown Table */}
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label
                 htmlFor="sl-element-select"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 1. Element
               </label>
@@ -476,7 +476,7 @@ export function SlaterShieldingSection() {
                 id="sl-element-select"
                 value={atomicNumber}
                 onChange={(e) => handleElementChange(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               >
                 {availableElements.map((el) => (
                   <option key={el.number} value={el.number}>
@@ -487,9 +487,9 @@ export function SlaterShieldingSection() {
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="sl-charge-select">2. Ion Charge</label>
-                <span className="text-blue-700">
+                <span className="text-blue-700 dark:text-blue-400">
                   <KatexInline tex={ionLabelTex} />
                 </span>
               </div>
@@ -497,7 +497,7 @@ export function SlaterShieldingSection() {
                 id="sl-charge-select"
                 value={charge}
                 onChange={(e) => handleChargeChange(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               >
                 {CHARGE_OPTIONS.filter((opt) => atomicNumber - opt.value >= 1).map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -508,10 +508,10 @@ export function SlaterShieldingSection() {
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-3.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 pt-3.5 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
               <span>3. Probed Slater Electron Group</span>
-              <span className="text-blue-700">
+              <span className="text-blue-700 dark:text-blue-400">
                 <KatexInline tex={analysis.targetGroup.tex} />
               </span>
             </div>
@@ -530,8 +530,8 @@ export function SlaterShieldingSection() {
                     aria-pressed={isSelected}
                     className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'border-blue-700 bg-blue-50 text-blue-900'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white'
+                        ? 'border-blue-700 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800'
                     }`}
                   >
                     <KatexInline tex={grp.tex} />
@@ -540,8 +540,8 @@ export function SlaterShieldingSection() {
               })}
             </div>
 
-            <div className="mt-2.5 border-t border-slate-100 pt-2 text-xs text-slate-700">
-              <span className="text-[11px] font-medium text-slate-500">
+            <div className="mt-2.5 border-t border-slate-100 pt-2 text-xs text-slate-700 dark:border-slate-800 dark:text-slate-300">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 Slater Configuration:{' '}
               </span>
               <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
@@ -550,8 +550,8 @@ export function SlaterShieldingSection() {
                     key={grp.id}
                     className={
                       grp.id === activeGroupId
-                        ? 'font-semibold text-blue-700 underline underline-offset-4'
-                        : 'text-slate-700'
+                        ? 'font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-400'
+                        : 'text-slate-700 dark:text-slate-300'
                     }
                   >
                     <KatexInline tex={`${grp.tex}^{${occupancies[grp.id]}}`} />
@@ -562,18 +562,18 @@ export function SlaterShieldingSection() {
           </div>
 
           {/* Slater Rule Step-by-Step Breakdown Table */}
-          <div className="border-t border-slate-100 pt-3.5">
+          <div className="border-t border-slate-100 pt-3.5 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-slate-700">
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 4. Screening Sum <KatexInline tex="\sigma = \sum N_i s_i" />
               </p>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 <KatexInline tex={`n^* = ${analysis.targetGroup.nStar.toFixed(1)}`} />
               </span>
             </div>
-            <div className="mt-2 overflow-hidden border-t border-b border-slate-200">
+            <div className="mt-2 overflow-hidden border-t border-b border-slate-200 dark:border-slate-800">
               <table className="w-full text-left text-[11px] tabular-nums">
-                <thead className="bg-slate-50 text-slate-500">
+                <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                   <tr>
                     <th className="py-1.5 pr-2 font-semibold">Group</th>
                     <th className="px-2 py-1.5 font-semibold text-right">
@@ -587,35 +587,35 @@ export function SlaterShieldingSection() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {analysis.rows.map((row) => (
                     <tr
                       key={row.group.id}
                       className={
-                        row.group.id === activeGroupId ? 'bg-blue-50/70 font-semibold' : ''
+                        row.group.id === activeGroupId ? 'bg-blue-50/70 font-semibold dark:bg-blue-950/40' : ''
                       }
                     >
-                      <td className="py-1.5 pr-2 text-slate-800">
+                      <td className="py-1.5 pr-2 text-slate-800 dark:text-slate-200">
                         <KatexInline tex={row.group.tex} />
                       </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-slate-600">
+                      <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
                         {row.shieldingCount}
                       </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-slate-600">
+                      <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
                         {row.weight.toFixed(2)}
                       </td>
-                      <td className="py-1.5 pl-2 text-right font-mono text-slate-900">
+                      <td className="py-1.5 pl-2 text-right font-mono text-slate-900 dark:text-slate-100">
                         {row.contribution.toFixed(2)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900">
+                <tfoot className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
                   <tr>
                     <td colSpan={3} className="py-1.5 pr-2">
                       Total Screening <KatexInline tex="\sigma" />
                     </td>
-                    <td className="py-1.5 pl-2 text-right font-mono text-blue-700">
+                    <td className="py-1.5 pl-2 text-right font-mono text-blue-700 dark:text-blue-400">
                       {analysis.sigma.toFixed(2)}
                     </td>
                   </tr>
@@ -637,7 +637,7 @@ export function SlaterShieldingSection() {
             targetRadiusPm={analysis.bohrRadiusPm}
             shells={viewerShells}
           />
-          <p className="px-1 text-xs leading-relaxed text-slate-500">
+          <p className="px-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             <KatexProse
               text={`The $250^\\circ$ cutaway plots the revolved Slater radial probability ridges $P_{n^*}(r)$ above ($y > 0$) and the Coulomb potential well below ($y < 0$). Core screening density (amber) shifts the probed $${analysis.targetGroup.tex}$ peak outward from the unscreened bare-$Z$ wireframe ($r_{\\mathrm{bare}}$) to $r_{\\max} = ${analysis.bohrRadiusPm.toFixed(
                 0
@@ -648,16 +648,16 @@ export function SlaterShieldingSection() {
       </div>
 
       {/* Full-Width 4-Column Quantitative KPI Strip */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100 dark:lg:divide-slate-800">
           <div className="lg:pr-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Effective Nuclear Charge <KatexInline tex="Z_{\mathrm{eff}}" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-blue-700 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
               {analysis.zEff.toFixed(2)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline
                 tex={`Z - \\sigma = ${atomicNumber} - ${analysis.sigma.toFixed(2)}`}
               />{' '}
@@ -666,26 +666,26 @@ export function SlaterShieldingSection() {
           </div>
 
           <div className="lg:px-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Screening Constant <KatexInline tex="\sigma" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
               {analysis.sigma.toFixed(2)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Felt by <KatexInline tex={analysis.targetGroup.tex} /> (
               <KatexInline tex={`n^*=${analysis.targetGroup.nStar.toFixed(1)}`} />)
             </p>
           </div>
 
           <div className="lg:px-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Slater Orbital Energy <KatexInline tex="E_{nl}" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
               <KatexInline tex={`${analysis.orbitalEnergyEv.toFixed(2)}\\;\\mathrm{eV}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline
                 tex={`-13.61\\left(\\dfrac{Z_{\\mathrm{eff}}}{n^*}\\right)^2 \\;(${Math.round(
                   Math.abs(analysis.orbitalEnergyEv) * 96.4853
@@ -695,14 +695,14 @@ export function SlaterShieldingSection() {
           </div>
 
           <div className="lg:pl-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Slater Mean Radius <KatexInline tex="\langle r \rangle" /> &amp;{' '}
               <KatexInline tex="IE_1" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
               <KatexInline tex={`${analysis.bohrRadiusPm.toFixed(1)}\\;\\mathrm{pm}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Exp. <KatexInline tex="IE_1" />:{' '}
               {element.ionizationEnergy !== null ? (
                 <KatexInline tex={`${element.ionizationEnergy}\\;\\mathrm{kJ\\,mol^{-1}}`} />
@@ -717,15 +717,15 @@ export function SlaterShieldingSection() {
       {/* Lower Analytical Suite: Radial STO Profile + Ionization/Isoelectronic */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Radial Probability Density P(r) */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <Activity className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <Activity className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
               Radial Probability <KatexInline tex="P_{n^*}(r) \propto r^{2n^*} e^{-2 Z_{\mathrm{eff}} r / n^*}" />
             </span>
-            <div className="flex items-center gap-3 text-[11px] text-slate-500">
+            <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-3 rounded-xs bg-blue-700" />
+                <span className="h-2 w-3 rounded-xs bg-blue-700 dark:bg-blue-500" />
                 Screened <KatexInline tex="Z_{\mathrm{eff}}" />
               </span>
               <span className="inline-flex items-center gap-1">
@@ -738,13 +738,13 @@ export function SlaterShieldingSection() {
           <div className="mt-3">
             <div className="flex items-stretch gap-1.5">
               <div className="flex w-8 shrink-0 items-center justify-center">
-                <div className="-rotate-90 whitespace-nowrap text-[10px] font-medium text-slate-600">
+                <div className="-rotate-90 whitespace-nowrap text-[10px] font-medium text-slate-600 dark:text-slate-400">
                   <KatexInline tex="\dfrac{P(r)}{P_{\max}}" />
                 </div>
               </div>
               <svg
                 viewBox={`0 0 ${radW} ${radH}`}
-                className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50/70"
+                className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/70"
                 role="img"
                 aria-label="Slater orbital radial probability density curve comparing screened and bare nuclear charge"
               >
@@ -755,15 +755,15 @@ export function SlaterShieldingSection() {
                     x2={radW - radPadR}
                     y1={mapRadY(yVal)}
                     y2={mapRadY(yVal)}
-                    stroke={yVal === 0 ? '#cbd5e1' : 'rgba(148,163,184,0.22)'}
+                    stroke={yVal === 0 ? 'var(--diagram-border)' : 'var(--diagram-grid)'}
                   />
                   <text
                     x={radPadL - 6}
                     y={mapRadY(yVal) + 3}
                     textAnchor="end"
                     fontSize="9.5"
-                    fill="#64748b"
-                    fontFamily="ui-monospace, monospace"
+                    fill="var(--diagram-muted)"
+                    fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                   >
                     {yVal.toFixed(1)}
                   </text>
@@ -779,15 +779,15 @@ export function SlaterShieldingSection() {
                     y={radH - 10}
                     textAnchor="middle"
                     fontSize="9.5"
-                    fill="#64748b"
-                    fontFamily="ui-monospace, monospace"
+                    fill="var(--diagram-muted)"
+                    fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                   >
                     {radialProfile.rMaxPm < 25 ? rVal.toFixed(1) : rVal.toFixed(0)}
                   </text>
                 );
               })}
 
-              <path d={screenedStoArea} fill="rgba(29, 78, 216, 0.12)" />
+              <path d={screenedStoArea} fill="rgba(59, 130, 246, 0.16)" />
               <path
                 d={bareStoPath}
                 fill="none"
@@ -795,7 +795,7 @@ export function SlaterShieldingSection() {
                 strokeWidth="1.75"
                 strokeDasharray="4 3"
               />
-              <path d={screenedStoPath} fill="none" stroke="#1d4ed8" strokeWidth="2.3" />
+              <path d={screenedStoPath} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.3" />
 
               {/* Peak vertical markers */}
               <line
@@ -812,7 +812,7 @@ export function SlaterShieldingSection() {
                 x2={mapRadX(radialProfile.rPeakScreenedPm)}
                 y1={radPadT}
                 y2={mapRadY(0)}
-                stroke="#1d4ed8"
+                stroke="var(--diagram-blue)"
                 strokeDasharray="3 3"
                 strokeOpacity="0.65"
               />
@@ -821,25 +821,25 @@ export function SlaterShieldingSection() {
                 cy={mapRadY(1)}
                 r={3.8}
                 fill="#f59e0b"
-                stroke="#ffffff"
+                stroke="var(--diagram-surface)"
                 strokeWidth="1.2"
               />
               <circle
                 cx={mapRadX(radialProfile.rPeakScreenedPm)}
                 cy={mapRadY(1)}
                 r={4.2}
-                fill="#1d4ed8"
-                stroke="#ffffff"
+                fill="var(--diagram-blue)"
+                stroke="var(--diagram-surface)"
                 strokeWidth="1.5"
               />
             </svg>
             </div>
-            <div className="mt-1.5 pl-9 text-center text-[10px] font-medium text-slate-600">
+            <div className="mt-1.5 pl-9 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
               <KatexInline tex="r\;(\mathrm{pm})" />
             </div>
           </div>
 
-          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <KatexProse
               text={`Inner shielding expands the radial probability peak from $r_{\\mathrm{bare}} = ${radialProfile.rPeakBarePm.toFixed(
                 1
@@ -851,10 +851,10 @@ export function SlaterShieldingSection() {
         </div>
 
         {/* Tabbed Ionization Ladder / Isoelectronic Contraction */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <Layers className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <Layers className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               {rightAnalysisTab === 'ionization' ? (
                 <span>
                   Successive Ionization (<KatexInline tex="I_1 \to I_6" />)
@@ -866,14 +866,14 @@ export function SlaterShieldingSection() {
               )}
             </span>
 
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => setRightAnalysisTab('ionization')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   rightAnalysisTab === 'ionization'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 Core Jumps (<KatexInline tex="I_k" />)
@@ -883,8 +883,8 @@ export function SlaterShieldingSection() {
                 onClick={() => setRightAnalysisTab('isoelectronic')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   rightAnalysisTab === 'isoelectronic'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 <KatexInline tex="10e^-" /> Series
@@ -903,26 +903,26 @@ export function SlaterShieldingSection() {
                 return (
                   <div key={st.step} className="space-y-1">
                     <div className="flex items-center justify-between text-xs tabular-nums">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-slate-300">
                         <KatexInline tex={`I_${st.step}`} />{' '}
                         <KatexInline tex={st.removedGroupTex} />{' '}
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
                           (<KatexInline tex={`Z_{\\mathrm{eff}} = ${st.zEffVal.toFixed(2)}`} />)
                         </span>
                         {st.isCoreJump && (
-                          <span className="ml-2 font-semibold text-rose-700">Core Jump</span>
+                          <span className="ml-2 font-semibold text-rose-700 dark:text-rose-400">Core Jump</span>
                         )}
                       </span>
-                      <span className="font-mono font-semibold text-slate-900">
+                      <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                         <KatexInline
                           tex={`${Math.round(st.ieKjMol).toLocaleString()}\\;\\mathrm{kJ\\,mol^{-1}}`}
                         />
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          st.isCoreJump ? 'bg-rose-600' : 'bg-emerald-600'
+                          st.isCoreJump ? 'bg-rose-600 dark:bg-rose-500' : 'bg-emerald-600 dark:bg-emerald-500'
                         }`}
                         style={{ width: `${Math.max(4, pct)}%` }}
                       />
@@ -930,7 +930,7 @@ export function SlaterShieldingSection() {
                   </div>
                 );
               })}
-              <p className="pt-2 text-xs leading-relaxed text-slate-600">
+              <p className="pt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse
                   text={`Crossing from valence into an $(n-1)$ core shell causes $\\sigma$ to drop sharply, driving a steep jump in $Z_{\\mathrm{eff}}$ and fixing $\\mathrm{${element.symbol}}$’s preferred ionic stoichiometry.`}
                 />
@@ -938,9 +938,9 @@ export function SlaterShieldingSection() {
             </div>
           ) : (
             <div className="mt-3">
-              <div className="overflow-x-auto border-t border-b border-slate-200">
+              <div className="overflow-x-auto border-t border-b border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left text-xs tabular-nums">
-                  <thead className="bg-slate-50 text-slate-500">
+                  <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                     <tr>
                       <th className="py-1.5 pr-2 font-semibold">Ion</th>
                       <th className="px-2 py-1.5 font-semibold text-right">
@@ -957,7 +957,7 @@ export function SlaterShieldingSection() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {isoelectronicSeries.map((row) => {
                       const isActive = row.z === atomicNumber && row.q === charge;
                       return (
@@ -969,22 +969,22 @@ export function SlaterShieldingSection() {
                             setSelectedGroupId('2sp');
                           }}
                           className={`cursor-pointer transition-colors ${
-                            isActive ? 'bg-blue-50 font-semibold' : 'hover:bg-slate-50'
+                            isActive ? 'bg-blue-50 font-semibold dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-900'
                           }`}
                         >
-                          <td className="py-1.5 pr-2 text-slate-900">
+                          <td className="py-1.5 pr-2 text-slate-900 dark:text-slate-100">
                             <KatexInline tex={row.ionTex} />
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-slate-600">
+                          <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
                             {row.z}
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-slate-600">
+                          <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
                             {row.sigma.toFixed(2)}
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-blue-700">
+                          <td className="px-2 py-1.5 text-right font-mono text-blue-700 dark:text-blue-400">
                             {row.zEff.toFixed(2)}
                           </td>
-                          <td className="py-1.5 pl-2 text-right font-mono text-emerald-700">
+                          <td className="py-1.5 pl-2 text-right font-mono text-emerald-700 dark:text-emerald-400">
                             {row.radiusPm.toFixed(1)}
                           </td>
                         </tr>
@@ -993,7 +993,7 @@ export function SlaterShieldingSection() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse
                   text={`Click any row to load it in 3D. Across $(1s)^2(2s,2p)^8$, $\\sigma = 4.15$ stays identical while $Z$ climbs from $7 \\to 13$, raising $Z_{\\mathrm{eff}}$ by $+1.00$ per proton and contracting $\\langle r \\rangle$ from $74.3\\;\\mathrm{pm}$ to $23.9\\;\\mathrm{pm}$.`}
                 />
@@ -1004,21 +1004,21 @@ export function SlaterShieldingSection() {
       </div>
 
       {/* Periodicity Curve + Dynamic Conclusion */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-            <TrendingUp className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <TrendingUp className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
             Periodic Alignment (<KatexInline tex="Z = 1\text{–}36" />):{' '}
             <KatexInline tex="Z_{\mathrm{eff}}" /> vs. Experimental{' '}
             <KatexInline tex="IE_1" />
           </span>
-          <div className="flex items-center gap-4 text-[11px] text-slate-500">
+          <div className="flex items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1">
-              <span className="h-2 w-3 rounded-xs bg-blue-700" />
+              <span className="h-2 w-3 rounded-xs bg-blue-700 dark:bg-blue-500" />
               <KatexInline tex="Z_{\mathrm{eff}}" />
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2 w-3 rounded-xs bg-emerald-600" />
+              <span className="h-2 w-3 rounded-xs bg-emerald-600 dark:bg-emerald-500" />
               <KatexInline tex="IE_1\;(\mathrm{kJ\,mol^{-1}})" />
             </span>
           </div>
@@ -1027,13 +1027,13 @@ export function SlaterShieldingSection() {
         <div className="mt-3">
           <div className="flex items-stretch gap-1.5">
             <div className="flex w-7 shrink-0 items-center justify-center">
-              <div className="-rotate-90 whitespace-nowrap text-[10px] font-medium text-blue-700">
+              <div className="-rotate-90 whitespace-nowrap text-[10px] font-medium text-blue-700 dark:text-blue-400">
                 <KatexInline tex="Z_{\mathrm{eff}}" />
               </div>
             </div>
             <svg
               viewBox={`0 0 ${trW} ${trH}`}
-              className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50/70"
+              className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/70"
               role="img"
               aria-label="Periodic trend of Slater effective nuclear charge and first ionization energy"
             >
@@ -1044,7 +1044,7 @@ export function SlaterShieldingSection() {
                   x2={mapZ(ng)}
                   y1={padT}
                   y2={trH - padB}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeDasharray="3 3"
                 />
                 <text
@@ -1052,8 +1052,8 @@ export function SlaterShieldingSection() {
                   y={padT - 6}
                   textAnchor="middle"
                   fontSize="10.5"
-                  fill="#475569"
-                  fontFamily="ui-monospace, monospace"
+                  fill="var(--diagram-ink-soft)"
+                  fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                 >
                   {ELEMENTS[ng - 1]?.symbol}
                 </text>
@@ -1067,15 +1067,15 @@ export function SlaterShieldingSection() {
                   x2={trW - padR}
                   y1={mapZeffY(v)}
                   y2={mapZeffY(v)}
-                  stroke="rgba(148,163,184,0.22)"
+                  stroke="var(--diagram-grid)"
                 />
                 <text
                   x={padL - 8}
                   y={mapZeffY(v) + 3.5}
                   textAnchor="end"
                   fontSize="10.5"
-                  fill="#1d4ed8"
-                  fontFamily="ui-monospace, monospace"
+                  fill="var(--diagram-blue)"
+                  fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                 >
                   {v}
                 </text>
@@ -1088,8 +1088,8 @@ export function SlaterShieldingSection() {
                 x={trW - padR + 8}
                 y={mapIeY(ie) + 3.5}
                 fontSize="10.5"
-                fill="#059669"
-                fontFamily="ui-monospace, monospace"
+                fill="var(--diagram-emerald)"
+                fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
               >
                 {ie}
               </text>
@@ -1102,15 +1102,15 @@ export function SlaterShieldingSection() {
                 y={trH - 10}
                 textAnchor="middle"
                 fontSize="10.5"
-                fill="#64748b"
-                fontFamily="ui-monospace, monospace"
+                fill="var(--diagram-muted)"
+                fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
               >
                 {z}
               </text>
             ))}
 
-            <path d={iePath} fill="none" stroke="#059669" strokeWidth="2.0" />
-            <path d={zeffPath} fill="none" stroke="#1d4ed8" strokeWidth="2.4" />
+            <path d={iePath} fill="none" stroke="var(--diagram-emerald)" strokeWidth="2.0" />
+            <path d={zeffPath} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.4" />
 
             {atomicNumber <= 36 && (
               <g>
@@ -1126,28 +1126,28 @@ export function SlaterShieldingSection() {
                   cx={mapZ(atomicNumber)}
                   cy={mapZeffY(periodicitySeries[atomicNumber - 1].zEff)}
                   r={5}
-                  fill="#1d4ed8"
-                  stroke="#ffffff"
+                  fill="var(--diagram-blue)"
+                  stroke="var(--diagram-surface)"
                   strokeWidth="1.6"
                 />
                 <circle
                   cx={mapZ(atomicNumber)}
                   cy={mapIeY(periodicitySeries[atomicNumber - 1].ie1Kj)}
                   r={5}
-                  fill="#059669"
-                  stroke="#ffffff"
+                  fill="var(--diagram-emerald)"
+                  stroke="var(--diagram-surface)"
                   strokeWidth="1.6"
                 />
               </g>
             )}
             </svg>
             <div className="flex w-7 shrink-0 items-center justify-center">
-              <div className="rotate-90 whitespace-nowrap text-[10px] font-medium text-emerald-700">
+              <div className="rotate-90 whitespace-nowrap text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
                 <KatexInline tex="IE_1\;(\mathrm{kJ\,mol^{-1}})" />
               </div>
             </div>
           </div>
-          <div className="mt-1.5 px-8 text-center text-[10px] font-medium text-slate-600">
+          <div className="mt-1.5 px-8 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
             <KatexInline tex="\text{Atomic Number }Z" />
           </div>
         </div>

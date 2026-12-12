@@ -635,15 +635,15 @@ export function ParticleBoxSection() {
       : `\\mathrm{C_{${polyene3D.nCarbons}}H_{${polyene3D.nCarbons + 2}}}`;
 
   return (
-    <section id="particle-box" className="border-b border-slate-200 bg-white py-10">
+    <section id="particle-box" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="particle-box" />
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
               Particle in a Box &amp; Free-Electron Polyene Model
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse
                 text={
                   'Compare infinite square-well eigenvalues $E_n = \\dfrac{n^2 h^2}{8 m_e L^2}$ with numerically solved finite-barrier eigenstates exhibiting barrier tunneling, nodal structure, and $\\mathrm{HOMO} \\to \\mathrm{LUMO}$ optical absorptions across conjugated $\\pi$ chains.'
@@ -654,7 +654,7 @@ export function ParticleBoxSection() {
           <button
             type="button"
             onClick={resetCurrent}
-            className="inline-flex items-center gap-1.5 self-start rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 self-start rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Preset
@@ -662,12 +662,12 @@ export function ParticleBoxSection() {
         </div>
 
         {/* Molecule / System Dropdown */}
-        <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="pbox-molecule-select"
-                className="text-xs font-semibold uppercase tracking-wider text-slate-600 whitespace-nowrap"
+                className="text-xs font-semibold uppercase tracking-wider text-slate-600 whitespace-nowrap dark:text-slate-400"
               >
                 Molecule / System
               </label>
@@ -685,7 +685,7 @@ export function ParticleBoxSection() {
                   label: (
                     <span className="inline-flex flex-wrap items-center gap-1.5">
                       <span>{p.label}</span>
-                      <span className="text-slate-500 font-normal">
+                      <span className="text-slate-500 font-normal dark:text-slate-400">
                         (<KatexInline tex={`${p.piElectrons}\\pi,\\; L = ${p.lengthNm.toFixed(2)}\\;\\mathrm{nm}`} />)
                       </span>
                     </span>
@@ -693,19 +693,19 @@ export function ParticleBoxSection() {
                 }))}
               />
             </div>
-            <div className="text-xs font-medium text-slate-600">
-              <KatexInline tex={polyeneFormulaTex} className="font-semibold text-slate-800" />
-              <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+            <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <KatexInline tex={polyeneFormulaTex} className="font-semibold text-slate-800 dark:text-slate-100" />
+              <span className="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
               <span>
                 <KatexInline tex={`${piElectrons}\\pi`} /> electrons
               </span>
-              <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+              <span className="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
               <span>
                 <KatexInline tex={`L = ${lengthNm.toFixed(2)}\\;\\mathrm{nm}`} />
               </span>
             </div>
           </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <KatexProse text={activePreset.note} />
           </p>
         </div>
@@ -714,12 +714,12 @@ export function ParticleBoxSection() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Controls */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5 dark:border-slate-800 dark:bg-slate-900">
               {/* Boundary Condition Dropdown */}
               <div>
                 <label
                   htmlFor="pbox-mode-select"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                  className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
                 >
                   Potential Boundary Model
                 </label>
@@ -727,7 +727,7 @@ export function ParticleBoxSection() {
                   id="pbox-mode-select"
                   value={mode}
                   onChange={(e) => setMode(e.target.value as 'infinite' | 'finite')}
-                  className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+                  className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   <option value="infinite">Infinite Square Well</option>
                   <option value="finite">Finite Barrier Well</option>
@@ -739,8 +739,8 @@ export function ParticleBoxSection() {
                     aria-pressed={compareInfinite}
                     className={`mt-2 w-full rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       compareInfinite
-                        ? 'border-amber-600 bg-amber-50 text-amber-900'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                        ? 'border-amber-600 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                   >
                     {compareInfinite ? (
@@ -758,7 +758,7 @@ export function ParticleBoxSection() {
 
               {/* Well Width L */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
                     Well Width <KatexInline tex="L" />
                   </span>
@@ -770,13 +770,13 @@ export function ParticleBoxSection() {
                       title="Couple box length to conjugated Kuhn chain length"
                       className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
                         syncKuhnLength
-                          ? 'border-blue-700 bg-blue-50 text-blue-700'
-                          : 'border-slate-200 bg-white text-slate-500 hover:text-slate-800'
+                          ? 'border-blue-700 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                          : 'border-slate-200 bg-white text-slate-500 hover:text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400 dark:hover:text-slate-200'
                       }`}
                     >
                       <KatexInline tex="L = N_\pi d" />
                     </button>
-                    <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                    <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {lengthNm.toFixed(2)} <KatexInline tex="\mathrm{nm}" />
                     </span>
                   </div>
@@ -789,9 +789,9 @@ export function ParticleBoxSection() {
                   value={lengthNm}
                   onChange={(e) => handleLengthChange(parseFloat(e.target.value))}
                   aria-label="Box width in nanometers"
-                  className="mt-2 w-full accent-blue-700 cursor-pointer"
+                  className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                   <span>
                     0.40 <KatexInline tex="\mathrm{nm}" />
                   </span>
@@ -807,11 +807,11 @@ export function ParticleBoxSection() {
               {/* Finite Barrier Height V0 */}
               {mode === 'finite' && (
                 <div>
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span>
                       Barrier Depth <KatexInline tex="V_0" />
                     </span>
-                    <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                    <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {v0Ev.toFixed(1)} <KatexInline tex="\mathrm{eV}" />
                     </span>
                   </div>
@@ -823,9 +823,9 @@ export function ParticleBoxSection() {
                     value={v0Ev}
                     onChange={(e) => setV0Ev(parseFloat(e.target.value))}
                     aria-label="Finite barrier potential in electronvolts"
-                    className="mt-2 w-full accent-blue-700 cursor-pointer"
+                    className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                   />
-                  <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                  <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                     <span>
                       1.5 <KatexInline tex="\mathrm{eV}" />
                     </span>
@@ -841,11 +841,11 @@ export function ParticleBoxSection() {
 
               {/* Conjugated Electron Count */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
                     <KatexInline tex="\pi" /> Electrons (<KatexInline tex="N_\pi" />)
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {piElectrons} <KatexInline tex="\mathrm{e^-}" />
                   </span>
                 </div>
@@ -857,9 +857,9 @@ export function ParticleBoxSection() {
                   value={piElectrons}
                   onChange={(e) => handlePiElectronsChange(parseInt(e.target.value, 10))}
                   aria-label="Number of pi electrons"
-                  className="mt-2 w-full accent-blue-700 cursor-pointer"
+                  className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                   <span>
                     2 (<KatexInline tex="\mathrm{C_2}" />)
                   </span>
@@ -874,11 +874,11 @@ export function ParticleBoxSection() {
 
               {/* Eigenstate Selector */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <label htmlFor="pbox-level-select">
                     Inspected Level <KatexInline tex="n" />
                   </label>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                     {states.length} bound {states.length === 1 ? 'state' : 'states'}
                   </span>
                 </div>
@@ -897,7 +897,7 @@ export function ParticleBoxSection() {
                           <KatexInline
                             tex={`n = ${st.n},\\; E_${st.n} = ${st.energyEv.toFixed(2)}\\;\\mathrm{eV}`}
                           />
-                          <span className="text-slate-500 font-normal">
+                          <span className="text-slate-500 font-normal dark:text-slate-400">
                             ({st.parity}){roleTag}
                           </span>
                         </span>
@@ -911,7 +911,7 @@ export function ParticleBoxSection() {
               <div>
                 <label
                   htmlFor="pbox-display-select"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                  className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
                 >
                   Curve Overlay
                 </label>
@@ -944,30 +944,30 @@ export function ParticleBoxSection() {
             </div>
 
             {/* Observables & Uncertainty Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5">
-              <p className="font-semibold text-slate-800">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+              <p className="font-semibold text-slate-800 dark:text-slate-100">
                 Quantum Observables (<KatexInline tex={`n = ${effectiveSelectedN}`} />)
               </p>
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
-                  <p className="text-[11px] text-slate-500">
+                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Center <KatexInline tex="P(|x| \le L/4)" />
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {activeState ? `${(activeState.centerProb * 100).toFixed(1)}%` : 'N/A'}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
-                  <p className="text-[11px] text-slate-500">
+                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Heisenberg <KatexInline tex="\Delta x\,\Delta p_x" />
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {activeState ? activeState.uncertaintyHbar.toFixed(2) : 'N/A'}{' '}
                     <KatexInline tex="\hbar" />
                   </p>
                 </div>
               </div>
-              <div className="rounded-lg bg-slate-50 px-3.5 py-3 text-slate-900 space-y-2.5">
+              <div className="rounded-lg bg-slate-50 px-3.5 py-3 text-slate-900 space-y-2.5 dark:bg-slate-900 dark:text-slate-100">
                 {mode === 'infinite' ? (
                   <div className="flex flex-col items-center gap-3 py-1 text-base">
                     <KatexInline tex="\displaystyle E_n = \dfrac{n^2 h^2}{8 m_e L^2}" />
@@ -979,12 +979,12 @@ export function ParticleBoxSection() {
                       <KatexInline tex="\displaystyle \tan\!\left(\dfrac{k L}{2}\right) = \dfrac{\kappa}{k}\quad(\text{even})" />
                       <KatexInline tex="\displaystyle -\cot\!\left(\dfrac{k L}{2}\right) = \dfrac{\kappa}{k}\quad(\text{odd})" />
                     </div>
-                    <div className="border-t border-slate-200/80 pt-2 flex flex-wrap items-center justify-around gap-3 text-sm text-slate-800">
+                    <div className="border-t border-slate-200/80 pt-2 flex flex-wrap items-center justify-around gap-3 text-sm text-slate-800 dark:border-slate-800 dark:text-slate-200">
                       <KatexInline tex="\displaystyle k = \dfrac{\sqrt{2 m_e E_n}}{\hbar}" />
                       <KatexInline tex="\displaystyle \kappa = \dfrac{\sqrt{2 m_e (V_0 - E_n)}}{\hbar}" />
                     </div>
                     {activeState && (
-                      <div className="border-t border-slate-200/80 pt-1.5 flex flex-wrap items-center justify-around gap-2 font-mono text-xs text-slate-600">
+                      <div className="border-t border-slate-200/80 pt-1.5 flex flex-wrap items-center justify-around gap-2 font-mono text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
                         <span>
                           <KatexInline tex={`k = ${activeState.kNmInv.toFixed(2)}\\;\\mathrm{nm^{-1}}`} />
                         </span>
@@ -1023,24 +1023,24 @@ export function ParticleBoxSection() {
               />
             )}
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Potential Well <KatexInline tex="V(x)" /> &amp; Eigenstates{' '}
                     <KatexInline tex={displayKind === 'psi' ? '\\psi_n(x)' : '\\psi_n^2(x)'} />
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Click any quantized level to inspect phase lobes, nodes, and barrier penetration.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-blue-700" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-blue-700 dark:bg-blue-500" />
                     Selected <KatexInline tex={`n=${effectiveSelectedN}`} />
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" />
+                    <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600 dark:bg-emerald-500" />
                     Occupied (<KatexInline tex={`n \\le ${homoN}`} />)
                   </span>
                   {mode === 'finite' && displayKind === 'prob' && (
@@ -1053,10 +1053,10 @@ export function ParticleBoxSection() {
               </div>
 
               <div className="relative mt-4 pl-8 pb-6">
-                <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap">
+                <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                   <KatexInline tex="E\;(\mathrm{eV})" />
                 </div>
-                <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-600 whitespace-nowrap">
+                <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                   <KatexInline tex="x\;(\mathrm{nm})" />
                 </div>
 
@@ -1076,14 +1076,14 @@ export function ParticleBoxSection() {
                           x2={svgW - padR}
                           y1={y}
                           y2={y}
-                          stroke="#e2e8f0"
+                          stroke="var(--diagram-grid)"
                           strokeWidth={1}
                         />
                         <text
                           x={padL - 8}
                           y={y + 4}
                           textAnchor="end"
-                          className="fill-slate-500 font-mono text-[11px]"
+                          className="fill-slate-500 font-mono text-[11px] dark:fill-slate-400"
                         >
                           {val.toFixed(0)}
                         </text>
@@ -1099,25 +1099,25 @@ export function ParticleBoxSection() {
                         y={v0Y}
                         width={Math.max(0, leftWallX - padL)}
                         height={Math.max(0, zeroEY - v0Y)}
-                        fill="#f1f5f9"
+                        fill="var(--diagram-surface-alt)"
                       />
                       <rect
                         x={rightWallX}
                         y={v0Y}
                         width={Math.max(0, svgW - padR - rightWallX)}
                         height={Math.max(0, zeroEY - v0Y)}
-                        fill="#f1f5f9"
+                        fill="var(--diagram-surface-alt)"
                       />
                       <polyline
                         points={`${padL},${v0Y} ${leftWallX},${v0Y} ${leftWallX},${zeroEY} ${rightWallX},${zeroEY} ${rightWallX},${v0Y} ${svgW - padR},${v0Y}`}
                         fill="none"
-                        stroke="#0f172a"
+                        stroke="var(--diagram-ink)"
                         strokeWidth={2.5}
                       />
                       <text
                         x={padL + 8}
                         y={v0Y - 8}
-                        className="fill-slate-700 font-mono text-[11px] font-semibold"
+                        className="fill-slate-700 font-mono text-[11px] font-semibold dark:fill-slate-200"
                       >
                         V<tspan dy="3" fontSize="8.5">0</tspan>
                         <tspan dy="-3"> = {v0Ev.toFixed(1)} eV</tspan>
@@ -1130,19 +1130,19 @@ export function ParticleBoxSection() {
                         y={padT}
                         width={Math.max(0, leftWallX - padL)}
                         height={zeroEY - padT}
-                        fill="#f1f5f9"
+                        fill="var(--diagram-surface-alt)"
                       />
                       <rect
                         x={rightWallX}
                         y={padT}
                         width={Math.max(0, svgW - padR - rightWallX)}
                         height={zeroEY - padT}
-                        fill="#f1f5f9"
+                        fill="var(--diagram-surface-alt)"
                       />
                       <polyline
                         points={`${leftWallX},${padT} ${leftWallX},${zeroEY} ${rightWallX},${zeroEY} ${rightWallX},${padT}`}
                         fill="none"
-                        stroke="#0f172a"
+                        stroke="var(--diagram-ink)"
                         strokeWidth={2.5}
                       />
                     </>
@@ -1161,10 +1161,10 @@ export function ParticleBoxSection() {
                           x2={rightWallX - 4}
                           y1={yInf}
                           y2={yInf}
-                          stroke="#d97706"
+                          stroke="var(--diagram-amber)"
                           strokeWidth={1.1}
                           strokeDasharray="3 3"
-                          opacity={st.n === effectiveSelectedN ? 0.9 : 0.4}
+                          opacity={st.n === effectiveSelectedN ? 0.9 : 0.45}
                         />
                       );
                     })}
@@ -1177,13 +1177,13 @@ export function ParticleBoxSection() {
                         x2={rightWallX - 24}
                         y1={eToSvg(homoState.energyEv)}
                         y2={eToSvg(lumoState.energyEv) + 6}
-                        stroke="#d97706"
+                        stroke="var(--diagram-amber)"
                         strokeWidth={2}
                         strokeDasharray="4 3"
                       />
                       <polygon
                         points={`${rightWallX - 24},${eToSvg(lumoState.energyEv)} ${rightWallX - 28},${eToSvg(lumoState.energyEv) + 8} ${rightWallX - 20},${eToSvg(lumoState.energyEv) + 8}`}
-                        fill="#d97706"
+                        fill="var(--diagram-amber)"
                       />
                     </g>
                   )}
@@ -1219,13 +1219,13 @@ export function ParticleBoxSection() {
                             d={geom.posFill}
                             fill={
                               displayKind === 'psi'
-                                ? 'rgba(29, 78, 216, 0.16)'
-                                : 'rgba(2, 132, 199, 0.18)'
+                                ? 'rgba(59, 130, 246, 0.2)'
+                                : 'rgba(14, 165, 233, 0.22)'
                             }
                           />
                         )}
                         {isSel && geom?.negFill && displayKind === 'psi' && (
-                          <path d={geom.negFill} fill="rgba(225, 29, 72, 0.16)" />
+                          <path d={geom.negFill} fill="rgba(244, 63, 94, 0.2)" />
                         )}
                         {isSel && geom?.tunnelLeftFill && (
                           <path d={geom.tunnelLeftFill} fill="rgba(245, 158, 11, 0.34)" />
@@ -1240,7 +1240,7 @@ export function ParticleBoxSection() {
                           x2={rightWallX}
                           y1={y}
                           y2={y}
-                          stroke={isSel ? '#1d4ed8' : electronsHere > 0 ? '#059669' : '#94a3b8'}
+                          stroke={isSel ? 'var(--diagram-blue)' : electronsHere > 0 ? 'var(--diagram-emerald)' : 'var(--diagram-faint)'}
                           strokeWidth={isSel ? 1.8 : 1.15}
                           strokeDasharray={isSel ? undefined : '5 4'}
                         />
@@ -1250,9 +1250,9 @@ export function ParticleBoxSection() {
                           <path
                             d={geom.d}
                             fill="none"
-                            stroke={isSel ? '#1d4ed8' : electronsHere > 0 ? '#10b981' : '#94a3b8'}
+                            stroke={isSel ? 'var(--diagram-blue)' : electronsHere > 0 ? 'var(--diagram-emerald)' : 'var(--diagram-faint)'}
                             strokeWidth={isSel ? 2.5 : 1.1}
-                            opacity={isSel ? 1 : 0.4}
+                            opacity={isSel ? 1 : 0.45}
                           />
                         )}
 
@@ -1264,8 +1264,8 @@ export function ParticleBoxSection() {
                               cx={nx}
                               cy={y}
                               r={3.5}
-                              fill="white"
-                              stroke="#1d4ed8"
+                              fill="var(--diagram-surface)"
+                              stroke="var(--diagram-blue)"
                               strokeWidth={1.6}
                             />
                           ))}
@@ -1278,10 +1278,10 @@ export function ParticleBoxSection() {
                               y1={6}
                               x2={0}
                               y2={-7}
-                              stroke="#0f172a"
+                              stroke="var(--diagram-ink)"
                               strokeWidth={1.6}
                             />
-                            <polygon points="0,-9 -3,-4 3,-4" fill="#0f172a" />
+                            <polygon points="0,-9 -3,-4 3,-4" fill="var(--diagram-ink)" />
                           </g>
                         )}
                         {electronsHere === 2 && (
@@ -1291,10 +1291,10 @@ export function ParticleBoxSection() {
                               y1={-6}
                               x2={0}
                               y2={7}
-                              stroke="#0f172a"
+                              stroke="var(--diagram-ink)"
                               strokeWidth={1.6}
                             />
-                            <polygon points="0,9 -3,4 3,4" fill="#0f172a" />
+                            <polygon points="0,9 -3,4 3,4" fill="var(--diagram-ink)" />
                           </g>
                         )}
 
@@ -1304,7 +1304,7 @@ export function ParticleBoxSection() {
                             x={svgW - padR + 8}
                             y={y + 4}
                             className={`font-mono text-[10.5px] ${
-                              isSel ? 'fill-blue-700 font-bold' : 'fill-slate-600'
+                              isSel ? 'fill-blue-700 font-bold dark:fill-blue-400' : 'fill-slate-600 dark:fill-slate-400'
                             }`}
                           >
                             n={st.n} ({st.energyEv.toFixed(2)} eV)
@@ -1326,14 +1326,14 @@ export function ParticleBoxSection() {
                           x2={px}
                           y1={zeroEY}
                           y2={zeroEY + 5}
-                          stroke="#64748b"
+                          stroke="var(--diagram-muted)"
                           strokeWidth={1.2}
                         />
                         <text
                           x={px}
                           y={zeroEY + 18}
                           textAnchor="middle"
-                          className="fill-slate-500 font-mono text-[10.5px]"
+                          className="fill-slate-500 font-mono text-[10.5px] dark:fill-slate-400"
                         >
                           {label}
                         </text>
@@ -1345,13 +1345,13 @@ export function ParticleBoxSection() {
             </div>
 
             {/* Optical UV-Vis Absorption Strip */}
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Optical Transition Spectrum (<KatexInline tex={`n=${homoN} \\to ${lumoN}`} />)
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     <KatexProse
                       text={
                         'Free-electron molecular orbital (FEMO) $\\lambda_{\\max} = \\dfrac{hc}{\\Delta E_{\\mathrm{H} \\to \\mathrm{L}}}$ across $150\\text{–}750\\;\\mathrm{nm}$.'
@@ -1361,33 +1361,33 @@ export function ParticleBoxSection() {
                 </div>
                 {spectralInfo && lambdaNm !== null ? (
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800">
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
                       <span
-                        className="h-3 w-3 rounded-sm border border-slate-300"
+                        className="h-3 w-3 rounded-sm border border-slate-300 dark:border-slate-600"
                         style={{ backgroundColor: spectralInfo.hex }}
                       />
                       <span>Absorbs {spectralInfo.region}</span>
-                      <span className="font-mono text-slate-600 tabular-nums">
+                      <span className="font-mono text-slate-600 tabular-nums dark:text-slate-400">
                         ({lambdaNm.toFixed(1)} <KatexInline tex="\mathrm{nm}" />)
                       </span>
                     </div>
-                    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
                       <span
-                        className="h-3 w-3 rounded-sm border border-slate-300"
+                        className="h-3 w-3 rounded-sm border border-slate-300 dark:border-slate-600"
                         style={{ backgroundColor: spectralInfo.perceivedHex }}
                       />
                       <span>Appears {spectralInfo.perceivedName}</span>
                     </div>
                   </div>
                 ) : (
-                  <span className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
+                  <span className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                     <KatexInline tex={`n=${lumoN}`} /> lies above barrier <KatexInline tex="V_0" /> (unbound continuum)
                   </span>
                 )}
               </div>
 
               <div className="mt-4">
-                <div className="relative h-7 w-full overflow-hidden rounded-lg border border-slate-200">
+                <div className="relative h-7 w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
                   <div
                     className="h-full w-full"
                     style={{
@@ -1397,12 +1397,12 @@ export function ParticleBoxSection() {
                   />
                   {specPct !== null && (
                     <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-slate-950"
+                      className="absolute top-0 bottom-0 w-0.5 bg-slate-950 dark:bg-white"
                       style={{ left: `${specPct}%` }}
                     />
                   )}
                 </div>
-                <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500">
+                <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
                   <span>
                     150 <KatexInline tex="\mathrm{nm}" /> (UV)
                   </span>
@@ -1421,48 +1421,48 @@ export function ParticleBoxSection() {
 
             {/* 4-Column Quantitative KPI Grid */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Selected <KatexInline tex={`E_${effectiveSelectedN}`} />
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {activeState ? activeState.energyEv.toFixed(3) : 'N/A'}{' '}
-                  <span className="text-xs font-normal text-slate-500">
+                  <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{eV}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Gap <KatexInline tex="\Delta E_{\mathrm{H \to L}}" />
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {deltaEEv !== null ? deltaEEv.toFixed(3) : 'Unbound'}{' '}
                   {deltaEEv !== null && (
-                    <span className="text-xs font-normal text-slate-500">
+                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                       <KatexInline tex="\mathrm{eV}" />
                     </span>
                   )}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   <KatexInline tex="\lambda_{\max}" /> Prediction
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   {lambdaNm !== null ? lambdaNm.toFixed(1) : 'Continuum'}{' '}
                   {lambdaNm !== null && (
-                    <span className="text-xs font-normal text-slate-500">
+                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                       <KatexInline tex="\mathrm{nm}" />
                     </span>
                   )}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {mode === 'finite' ? (
                     <>
                       Tunneling <KatexInline tex="P(|x| > L/2)" />
@@ -1473,7 +1473,7 @@ export function ParticleBoxSection() {
                     </>
                   )}
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {mode === 'finite' && activeState
                     ? `${(activeState.tunnelProb * 100).toFixed(2)}%`
                     : `${effectiveSelectedN - 1}`}

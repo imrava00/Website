@@ -52,16 +52,16 @@ export function MolecularOrbitalsSection() {
   const bondOrderTex = `\\mathrm{BO} = \\dfrac{${filling.bondingElectrons} - ${filling.antibondingElectrons}}{2} = ${Number.isInteger(filling.bondOrder) ? filling.bondOrder : filling.bondOrder.toFixed(1)}`;
 
   return (
-    <section id="molecular-orbitals" className="border-b border-slate-200 bg-white py-10">
+    <section id="molecular-orbitals" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="molecular-orbitals" />
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
               Diatomic Molecular Orbitals
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Explore linear combinations of atomic orbitals (<KatexInline tex="\mathrm{LCAO}" />),
               <KatexInline tex="2s\text{–}2p" /> mixing, axial wavefunction overlap, frontier{' '}
               <KatexInline tex="\mathrm{HOMO/LUMO}" /> symmetry, and redox bond trends.
@@ -70,14 +70,14 @@ export function MolecularOrbitalsSection() {
 
           {/* Charge Selector */}
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[160px]">
-            <label htmlFor="mo-charge-select" className="text-[11px] font-semibold text-slate-500">
+            <label htmlFor="mo-charge-select" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Species Charge
             </label>
             <select
               id="mo-charge-select"
               value={charge}
               onChange={(e) => setCharge(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               {[-2, -1, 0, 1, 2].map((c) => (
                 <option key={c} value={c}>
@@ -89,9 +89,9 @@ export function MolecularOrbitalsSection() {
         </div>
 
         {/* Diatomic Molecules Selector */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-3">
-            <label htmlFor="mo-diatomic-select" className="text-xs font-semibold text-slate-700">
+            <label htmlFor="mo-diatomic-select" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               Diatomic Species:
             </label>
             <select
@@ -101,7 +101,7 @@ export function MolecularOrbitalsSection() {
                 const target = DIATOMICS.find((d) => d.id === e.target.value);
                 if (target) handleSelectDiatomic(target);
               }}
-              className="min-w-[230px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="min-w-[230px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               {DIATOMICS.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -110,7 +110,7 @@ export function MolecularOrbitalsSection() {
               ))}
             </select>
           </div>
-          <span className="text-xs text-slate-600">
+          <span className="text-xs text-slate-600 dark:text-slate-300">
             <KatexInline tex={formulaWithChargeTex} />
           </span>
         </div>
@@ -118,58 +118,60 @@ export function MolecularOrbitalsSection() {
         {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Summary Metrics, MO Energy Diagram, LCAO Wavefunction */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {diatomic.name} {diatomic.heteronuclear ? '(Heteronuclear)' : '(Homonuclear)'}
                 </p>
-                <p className="mt-0.5 text-2xl font-semibold text-slate-900">
+                <p className="mt-0.5 text-2xl font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={formulaWithChargeTex} />
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs font-medium text-slate-500">Valence Electrons</p>
-                <p className="mt-0.5 font-latex text-2xl font-semibold text-blue-700 tabular-nums">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Valence Electrons</p>
+                <p className="mt-0.5 font-latex text-2xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   {filling.totalValenceElectrons}{' '}
-                  <KatexInline tex="e^-" className="text-base font-normal text-slate-600" />
+                  <KatexInline tex="e^-" className="text-base font-normal text-slate-600 dark:text-slate-400" />
                 </p>
               </div>
             </div>
 
             {/* Key MO Readout Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] font-medium text-slate-500">Bond Order</p>
-                <div className="mt-1 text-xs font-semibold text-slate-900">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Bond Order</p>
+                <div className="mt-1 text-xs font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={bondOrderTex} />
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] font-medium text-slate-500">Magnetism</p>
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Magnetism</p>
                 <p
                   className={`mt-1 text-sm font-semibold ${
-                    filling.unpairedElectrons > 0 ? 'text-blue-700' : 'text-emerald-700'
+                    filling.unpairedElectrons > 0
+                      ? 'text-blue-700 dark:text-blue-400'
+                      : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
                   {filling.unpairedElectrons > 0 ? 'Paramagnetic' : 'Diamagnetic'}
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] font-medium text-slate-500">Unpaired Spins</p>
-                <p className="mt-1 font-latex text-base font-semibold text-slate-900 tabular-nums">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Unpaired Spins</p>
+                <p className="mt-1 font-latex text-base font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {filling.unpairedElectrons}{' '}
-                  <KatexInline tex="e^-" className="text-xs font-normal text-slate-500" />
+                  <KatexInline tex="e^-" className="text-xs font-normal text-slate-500 dark:text-slate-400" />
                 </p>
               </div>
             </div>
 
             {/* MO Electron Configuration */}
-            <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
-              <p className="text-[11px] font-semibold text-slate-500">
+            <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 Valence MO Configuration
               </p>
-              <div className="mt-1 text-sm leading-relaxed text-slate-900">
+              <div className="mt-1 text-sm leading-relaxed text-slate-900 dark:text-slate-100">
                 <KatexInline tex={filling.configTex} />
               </div>
             </div>
@@ -185,24 +187,24 @@ export function MolecularOrbitalsSection() {
             />
 
             {/* Selected MO LCAO Equation Card (no scrollbars, uses \dfrac) */}
-            <div className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-4">
+            <div className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div>
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Selected Orbital LCAO Wavefunction
                 </p>
-                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm">
+                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm dark:text-slate-100">
                   <KatexInline tex={lcaoTex} />
                 </div>
               </div>
-              <div className="border-t border-slate-100 pt-2">
-                <p className="text-[11px] font-semibold text-slate-500">Nodal Structure</p>
-                <div className="mt-1 text-xs leading-relaxed text-slate-700">
+              <div className="border-t border-slate-100 pt-2 dark:border-slate-800">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nodal Structure</p>
+                <div className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                   <KatexInline tex={selectedMo.nodalDescTex} />
                 </div>
               </div>
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={diatomic.summary} />
             </p>
           </div>

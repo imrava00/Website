@@ -301,12 +301,12 @@ export function SpectrophotometrySection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="spectrophotometry" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           UV-Vis Spectrophotometry &amp; Beer-Lambert Law
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Rotate the diffraction grating monochromator to select visible wavelengths, pass
           monochromatic light through a 3D quartz cuvette, and verify{' '}
           <KatexInline tex="A = \varepsilon(\lambda)\,b\,c" /> by scanning absorption spectra and
@@ -317,17 +317,17 @@ export function SpectrophotometrySection() {
       {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           {/* Analyte Solution Selector */}
           <div>
-            <label htmlFor="spec-analyte-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="spec-analyte-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               1. Aqueous Sample Solution
             </label>
             <select
               id="spec-analyte-select"
               value={analyteId}
               onChange={(e) => handleSelectAnalyte(e.target.value as AnalyteId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
             >
               {ANALYTES.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -335,28 +335,28 @@ export function SpectrophotometrySection() {
                 </option>
               ))}
             </select>
-            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
               <span
-                className="h-3 w-3 rounded-sm border border-black/15 shrink-0"
+                className="h-3 w-3 rounded-sm border border-black/15 dark:border-white/20 shrink-0"
                 style={{ backgroundColor: analyte.solutionHex }}
               />
               <KatexInline tex={analyte.tex} />
-              <span className="ml-auto font-mono text-[11px] text-slate-500">
+              <span className="ml-auto font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 <KatexInline tex={`\\lambda_{\\max} = ${analyte.lambdaMaxNm}\\;\\mathrm{nm}`} />
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={analyte.transitionNote} />
             </p>
           </div>
 
           {/* Monochromator Wavelength */}
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs text-slate-700">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
               <span className="font-semibold">2. Monochromator Wavelength</span>
               <span className="inline-flex items-center gap-1.5 font-mono font-semibold tabular-nums">
                 <span
-                  className="inline-block h-2.5 w-2.5 rounded-sm border border-black/15"
+                  className="inline-block h-2.5 w-2.5 rounded-sm border border-black/15 dark:border-white/20"
                   style={{ backgroundColor: beamHex }}
                 />
                 {wavelengthNm} nm
@@ -373,7 +373,7 @@ export function SpectrophotometrySection() {
                 setWavelengthNm(Number(e.target.value));
               }}
               aria-label="Monochromator wavelength in nanometers"
-              className="mt-2 w-full accent-blue-700 cursor-pointer"
+              className="mt-2 w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
             />
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <button
@@ -386,7 +386,7 @@ export function SpectrophotometrySection() {
                     setIsScanning(true);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {isScanning ? (
                   <>
@@ -406,7 +406,7 @@ export function SpectrophotometrySection() {
                   setIsScanning(false);
                   setWavelengthNm(Math.min(750, analyte.lambdaMaxNm));
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Jump to <KatexInline tex="\lambda_{\max}" />
@@ -415,13 +415,13 @@ export function SpectrophotometrySection() {
           </div>
 
           {/* Concentration & Path Length */}
-          <div className="border-t border-slate-100 pt-4 space-y-3">
+          <div className="border-t border-slate-100 pt-4 space-y-3 dark:border-slate-800">
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   3. Concentration (<KatexInline tex="c" />)
                 </span>
-                <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {concLabel}
                 </span>
               </div>
@@ -433,19 +433,19 @@ export function SpectrophotometrySection() {
                 value={concentrationM}
                 onChange={(e) => setConcentrationM(Number(e.target.value))}
                 aria-label="Solution molar concentration"
-                className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                className="mt-1.5 w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
               />
             </div>
 
             <div>
-              <label htmlFor="spec-pathlength-select" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="spec-pathlength-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Cuvette Path Length (<KatexInline tex="b" />)
               </label>
               <select
                 id="spec-pathlength-select"
                 value={pathLengthCm}
                 onChange={(e) => setPathLengthCm(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {[0.5, 1.0, 2.0].map((bVal) => (
                   <option key={bVal} value={bVal}>
@@ -459,7 +459,7 @@ export function SpectrophotometrySection() {
               <button
                 type="button"
                 onClick={() => setLidOpen((v) => !v)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {lidOpen ? (
                   <>
@@ -479,7 +479,7 @@ export function SpectrophotometrySection() {
 
         {/* Right 3D Viewer & Spectral Plots */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <SpectrophotometerViewer3D
               wavelengthNm={wavelengthNm}
               beamHex={beamHex}
@@ -496,17 +496,17 @@ export function SpectrophotometrySection() {
           {/* Dual SVG Analytical Plots */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {/* Plot 1: Absorption Spectrum A(lambda) */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <span className="text-xs font-semibold text-slate-700">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Absorption Spectrum <KatexInline tex="A(\lambda)" />
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   <KatexInline tex={analyte.tex} />
                 </span>
               </div>
               <div className="relative mt-2 pl-6 pb-5">
-                <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+                <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                   <KatexInline tex="A(\lambda)" />
                 </div>
                 <svg
@@ -537,7 +537,7 @@ export function SpectrophotometrySection() {
                         x2={specW - padR}
                         y1={y}
                         y2={y}
-                        stroke="#e2e8f0"
+                        stroke="var(--diagram-grid)"
                         strokeWidth="1"
                       />
                       <text
@@ -545,7 +545,7 @@ export function SpectrophotometrySection() {
                         y={y + 3}
                         textAnchor="end"
                         fontSize="10"
-                        fill="#64748b"
+                        fill="var(--diagram-muted)"
                       >
                         {val.toFixed(1)}
                       </text>
@@ -570,7 +570,7 @@ export function SpectrophotometrySection() {
                     y={specH - 8}
                     textAnchor="middle"
                     fontSize="10"
-                    fill="#64748b"
+                    fill="var(--diagram-muted)"
                   >
                     {nm}
                   </text>
@@ -597,27 +597,27 @@ export function SpectrophotometrySection() {
                   cy={mapSpecY(absorbance)}
                   r="4.5"
                   fill={beamHex}
-                  stroke="#0f172a"
+                  stroke="var(--diagram-ink)"
                   strokeWidth="1.5"
                 />
               </svg>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-[10px] font-medium text-slate-600">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                   <KatexInline tex="\lambda\;(\mathrm{nm})" />
                 </div>
               </div>
             </div>
 
             {/* Plot 2: Beer-Lambert Calibration Curve */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                <span className="text-xs font-semibold text-slate-700">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Beer-Lambert Curve (<KatexInline tex="A" /> vs <KatexInline tex="c" />)
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={handleLogCalibrationPoint}
-                    className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                     Log Point
@@ -627,7 +627,7 @@ export function SpectrophotometrySection() {
                       type="button"
                       onClick={() => setCalibrationPoints([])}
                       title="Clear calibration points"
-                      className="inline-flex items-center rounded border border-slate-200 bg-slate-50 p-1 text-slate-500 hover:text-rose-700 cursor-pointer"
+                      className="inline-flex items-center rounded border border-slate-200 bg-slate-50 p-1 text-slate-500 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-rose-400 cursor-pointer"
                     >
                       <Trash2 className="h-3 w-3" aria-hidden="true" />
                     </button>
@@ -636,7 +636,7 @@ export function SpectrophotometrySection() {
               </div>
 
               <div className="relative mt-2 pl-6 pb-5">
-                <div className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+                <div className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                   <KatexInline tex="A" />
                 </div>
                 <svg
@@ -655,7 +655,7 @@ export function SpectrophotometrySection() {
                         x2={specW - padR}
                         y1={y}
                         y2={y}
-                        stroke="#e2e8f0"
+                        stroke="var(--diagram-grid)"
                         strokeWidth="1"
                       />
                       <text
@@ -663,7 +663,7 @@ export function SpectrophotometrySection() {
                         y={y + 3}
                         textAnchor="end"
                         fontSize="10"
-                        fill="#64748b"
+                        fill="var(--diagram-muted)"
                       >
                         {val.toFixed(1)}
                       </text>
@@ -676,7 +676,7 @@ export function SpectrophotometrySection() {
                   y1={mapCalY(0)}
                   x2={mapCalX(analyte.maxConcM)}
                   y2={mapCalY(eps * pathLengthCm * analyte.maxConcM)}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                 />
@@ -687,7 +687,7 @@ export function SpectrophotometrySection() {
                     y1={mapCalY(regression.intercept)}
                     x2={mapCalX(analyte.maxConcM)}
                     y2={mapCalY(regression.slope * analyte.maxConcM + regression.intercept)}
-                    stroke="#0284c7"
+                    stroke="var(--diagram-blue)"
                     strokeWidth="2"
                   />
                 )}
@@ -698,8 +698,8 @@ export function SpectrophotometrySection() {
                     cx={mapCalX(pt.concM)}
                     cy={mapCalY(pt.absorbance)}
                     r="4"
-                    fill="#0284c7"
-                    stroke="#ffffff"
+                    fill="var(--diagram-blue)"
+                    stroke="var(--diagram-surface)"
                     strokeWidth="1.5"
                   />
                 ))}
@@ -709,11 +709,11 @@ export function SpectrophotometrySection() {
                   cy={mapCalY(absorbance)}
                   r="4.5"
                   fill={beamHex}
-                  stroke="#0f172a"
+                  stroke="var(--diagram-ink)"
                   strokeWidth="1.5"
                 />
               </svg>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-[10px] font-medium text-slate-600">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                   <KatexInline tex={`c\\;(\\mathrm{${analyte.concUnit}})`} /> ·{' '}
                   {regression ? (
                     <KatexInline tex={`R^2 = ${regression.r2.toFixed(4)}`} />
@@ -728,44 +728,44 @@ export function SpectrophotometrySection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Selected Wavelength</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Selected Wavelength</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {wavelengthNm} nm
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex={`\\lambda_{\\max} = ${analyte.lambdaMaxNm}\\;\\text{nm}`} />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Molar Absorptivity</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Molar Absorptivity</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {eps >= 100 ? eps.toFixed(0) : eps.toFixed(2)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\varepsilon(\lambda)\;(\text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1})" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Absorbance</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Absorbance</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {absorbance.toFixed(3)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {rawAbsorbance > 3.0 ? 'Detector near saturation (> 3.0)' : <KatexInline tex="A = -\log_{10}(I/I_0)" />}
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Transmittance</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Transmittance</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {transmittancePct.toFixed(2)}%
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\%T = 100 \times 10^{-A}" />
             </p>
           </div>

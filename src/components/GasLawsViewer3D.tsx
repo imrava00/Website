@@ -82,16 +82,16 @@ function createGaugeDialTexture(maxAniso: number): THREE.CanvasTexture {
 
       if (isMajor) {
         ctx.fillStyle = atm >= 40 ? '#b91c1c' : '#0f172a';
-        ctx.font = 'bold 30px ui-monospace, monospace';
+        ctx.font = 'bold 30px "CMU Serif", "KaTeX_Main", Georgia, serif';
         ctx.fillText(String(atm), 256 + Math.cos(angle) * 145, 256 + Math.sin(angle) * 145);
       }
     }
 
     ctx.fillStyle = '#334155';
-    ctx.font = 'bold 32px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 32px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('ATM', 256, 352);
     ctx.fillStyle = '#64748b';
-    ctx.font = '600 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('BOURDON GAUGE', 256, 392);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -606,7 +606,7 @@ export function GasLawsViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

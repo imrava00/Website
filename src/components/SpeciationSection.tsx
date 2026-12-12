@@ -15,13 +15,13 @@ interface AcidSystemPreset {
 }
 
 const SPECIES_COLORS = [
-  '#1d4ed8',
-  '#0d9488',
-  '#d97706',
-  '#dc2626',
-  '#7c3aed',
-  '#0284c7',
-  '#059669',
+  'var(--diagram-blue)',
+  '#14b8a6',
+  'var(--diagram-amber)',
+  'var(--diagram-rose)',
+  'var(--diagram-violet)',
+  '#0ea5e9',
+  'var(--diagram-emerald)',
 ];
 
 const ACID_SYSTEMS: AcidSystemPreset[] = [
@@ -422,15 +422,18 @@ export function SpeciationSection() {
   };
 
   return (
-    <section id="speciation-equilibria" className="border-b border-slate-200 bg-white py-10">
+    <section
+      id="speciation-equilibria"
+      className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="speciation-equilibria" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
             Polyprotic Acid–Base Speciation &amp; Bjerrum Diagrams
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Explore exact ionization fractions{' '}
             <KatexInline tex="\alpha_k(\mathrm{pH}) = \dfrac{[\mathrm{H}_{n-k}\mathrm{A}]}{C_T}" />,
             logarithmic Sillén-Bjerrum curves with <KatexInline tex="\mathrm{p}K_a" /> system
@@ -440,11 +443,11 @@ export function SpeciationSection() {
         </div>
 
         {/* Acid System Selector Dropdown */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
               htmlFor="spec-system-select"
-              className="text-xs font-semibold text-slate-800 whitespace-nowrap"
+              className="text-xs font-semibold text-slate-800 whitespace-nowrap dark:text-slate-200"
             >
               Acid–Base System
             </label>
@@ -455,7 +458,7 @@ export function SpeciationSection() {
                 const found = ACID_SYSTEMS.find((s) => s.id === e.target.value);
                 if (found) selectSystem(found);
               }}
-              className="min-w-[240px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="min-w-[240px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               {ACID_SYSTEMS.map((sys) => (
                 <option key={sys.id} value={sys.id}>
@@ -463,14 +466,14 @@ export function SpeciationSection() {
                 </option>
               ))}
             </select>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex={activeSystem.formulaTex} />
             </span>
           </div>
           <button
             type="button"
             onClick={() => selectSystem(basePreset)}
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset System
@@ -480,10 +483,12 @@ export function SpeciationSection() {
         {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Controls */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
-            <div className="border-b border-slate-200 pb-3">
-              <p className="text-xs font-medium text-slate-500">Stepwise Dissociation Constants</p>
-              <div className="mt-1 text-xs font-medium text-slate-800 tabular-nums">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Stepwise Dissociation Constants
+              </p>
+              <div className="mt-1 text-xs font-medium text-slate-800 tabular-nums dark:text-slate-200">
                 <KatexInline
                   tex={`\\mathrm{p}K_a = [${activeSystem.pkas.map((v) => v.toFixed(2)).join(',\\; ')}]`}
                 />
@@ -493,10 +498,10 @@ export function SpeciationSection() {
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="spec-ph" className="font-medium text-slate-700">
+                  <label htmlFor="spec-ph" className="font-medium text-slate-700 dark:text-slate-300">
                     Solution <KatexInline tex="\mathrm{pH}" />
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                     <KatexInline tex={`\\mathrm{pH}\\;${ph.toFixed(2)}`} />
                   </span>
                 </div>
@@ -508,16 +513,16 @@ export function SpeciationSection() {
                   step={0.05}
                   value={ph}
                   onChange={(e) => setPh(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="spec-ct" className="font-medium text-slate-700">
+                  <label htmlFor="spec-ct" className="font-medium text-slate-700 dark:text-slate-300">
                     Analytical Concentration (<KatexInline tex="C_T" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {totalConcM.toFixed(2)} <KatexInline tex="\mathrm{M}" />
                   </span>
                 </div>
@@ -529,23 +534,26 @@ export function SpeciationSection() {
                   step={0.01}
                   value={totalConcM}
                   onChange={(e) => setTotalConcM(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                 />
               </div>
             </div>
 
             {/* Custom Acid Editor */}
             {systemId === 'custom' && (
-              <div className="rounded-lg border border-blue-200 bg-white p-3.5 space-y-3">
+              <div className="rounded-lg border border-blue-200 bg-white p-3.5 space-y-3 dark:border-blue-800 dark:bg-slate-950/60">
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="spec-proticity-select" className="text-xs font-semibold text-slate-900">
+                  <label
+                    htmlFor="spec-proticity-select"
+                    className="text-xs font-semibold text-slate-900 dark:text-slate-100"
+                  >
                     Proticity (<KatexInline tex="n" />)
                   </label>
                   <select
                     id="spec-proticity-select"
                     value={String(customCount)}
                     onChange={(e) => setCustomCount(Number(e.target.value))}
-                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <option value="1">n = 1 (Monoprotic HA)</option>
                     <option value="2">n = 2 (Diprotic H₂A)</option>
@@ -555,10 +563,10 @@ export function SpeciationSection() {
                 {Array.from({ length: customCount }, (_, idx) => (
                   <div key={idx}>
                     <div className="flex justify-between text-[11px]">
-                      <span className="font-medium text-slate-600">
+                      <span className="font-medium text-slate-600 dark:text-slate-400">
                         <KatexInline tex={`\\mathrm{p}K_{a${idx + 1}}`} />
                       </span>
-                      <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                      <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                         {customPkas[idx].toFixed(2)}
                       </span>
                     </div>
@@ -577,7 +585,7 @@ export function SpeciationSection() {
                         next[idx] = Number(e.target.value);
                         setCustomPkas(next);
                       }}
-                      className="mt-1 w-full accent-blue-700 cursor-pointer"
+                      className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-500"
                     />
                   </div>
                 ))}
@@ -585,8 +593,8 @@ export function SpeciationSection() {
             )}
 
             {/* Fractional Breakdown */}
-            <div className="rounded-lg border border-slate-200 bg-white p-4">
-              <p className="text-xs font-semibold text-slate-900">
+            <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950/60">
+              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Fractional Speciation at <KatexInline tex={`\\mathrm{pH}\\;${ph.toFixed(2)}`} />
               </p>
               <div className="mt-3 space-y-2.5">
@@ -598,20 +606,20 @@ export function SpeciationSection() {
                   return (
                     <div key={tex} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-200">
                           <span
                             className="inline-block h-2.5 w-2.5 rounded-xs shrink-0"
                             style={{ backgroundColor: col }}
                           />
                           <KatexInline tex={`\\alpha_{${idx}}`} />
-                          <span className="text-slate-400">·</span>
+                          <span className="text-slate-400 dark:text-slate-500">·</span>
                           <KatexInline tex={tex} />
                         </span>
-                        <span className="font-mono text-slate-700 tabular-nums">
+                        <span className="font-mono text-slate-700 tabular-nums dark:text-slate-300">
                           {pct.toFixed(1)}% ({concMm.toFixed(1)} mM)
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-xs bg-slate-100">
+                      <div className="h-1.5 w-full overflow-hidden rounded-xs bg-slate-100 dark:bg-slate-800">
                         <div
                           className="h-full transition-all"
                           style={{ width: `${Math.max(1, pct)}%`, backgroundColor: col }}
@@ -621,7 +629,7 @@ export function SpeciationSection() {
                   );
                 })}
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                 <KatexProse text={activeSystem.note} />
               </p>
             </div>
@@ -630,10 +638,10 @@ export function SpeciationSection() {
           {/* Right Stage: Main Bjerrum/Alpha Plot + Titration & Buffer Capacity Row */}
           <div className="flex flex-col gap-5 lg:col-span-8">
             {/* Main Interactive Speciation / Bjerrum Diagram */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {plotMode === 'alpha' ? (
                       <>
                         Fractional Speciation Diagram (<KatexInline tex="\alpha_k\text{ vs. }\mathrm{pH}" />)
@@ -644,7 +652,7 @@ export function SpeciationSection() {
                       </>
                     )}
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Click or drag across the plot to sweep <KatexInline tex="\mathrm{pH}" /> · Open
                     dots mark <KatexInline tex="\mathrm{p}K_a" /> system intersections
                   </p>
@@ -659,7 +667,7 @@ export function SpeciationSection() {
                     aria-label="Speciation diagram mode"
                     value={plotMode}
                     onChange={(e) => setPlotMode(e.target.value as 'alpha' | 'log')}
-                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   >
                     <option value="alpha">Fraction αk vs. pH</option>
                     <option value="log">Sillén–Bjerrum (log₁₀ C)</option>
@@ -668,9 +676,9 @@ export function SpeciationSection() {
               </div>
 
               {/* KaTeX Species Color Legend Strip */}
-              <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-slate-100 py-2 text-xs">
+              <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-slate-100 py-2 text-xs dark:border-slate-800">
                 {activeSystem.speciesTex.map((tex, idx) => (
-                  <span key={tex} className="inline-flex items-center gap-1.5 text-slate-800">
+                  <span key={tex} className="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
                     <span
                       className="inline-block h-2.5 w-2.5 rounded-xs shrink-0"
                       style={{ backgroundColor: SPECIES_COLORS[idx % SPECIES_COLORS.length] }}
@@ -683,7 +691,7 @@ export function SpeciationSection() {
               {/* SVG with exact pixel-aligned KaTeX HTML overlay for curve annotations */}
               <div className="relative pl-6 pb-6">
                 {/* Y-axis KaTeX Title */}
-                <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap">
+                <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap dark:text-slate-300">
                   {plotMode === 'alpha' ? (
                     <>
                       Ionization Fraction <KatexInline tex="\alpha_k" />
@@ -694,7 +702,7 @@ export function SpeciationSection() {
                 </div>
 
                 {/* X-axis KaTeX Title */}
-                <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-700 whitespace-nowrap">
+                <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-700 whitespace-nowrap dark:text-slate-300">
                   Solution <KatexInline tex="\mathrm{pH}" />
                 </div>
 
@@ -728,7 +736,7 @@ export function SpeciationSection() {
                             y1={yPos}
                             x2={specChart.W - specChart.padR}
                             y2={yPos}
-                            stroke="#e2e8f0"
+                            stroke="var(--diagram-grid)"
                             strokeWidth={1}
                           />
                           <text
@@ -736,7 +744,7 @@ export function SpeciationSection() {
                             y={yPos + 4}
                             textAnchor="end"
                             fontSize={11.5}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 font-mono dark:fill-slate-400"
                           >
                             {plotMode === 'alpha' ? tick.toFixed(2) : tick}
                           </text>
@@ -754,7 +762,7 @@ export function SpeciationSection() {
                             y1={specChart.padT}
                             x2={xPos}
                             y2={specChart.H - specChart.padB}
-                            stroke="#f1f5f9"
+                            stroke="var(--diagram-grid)"
                             strokeWidth={1}
                           />
                           <text
@@ -762,7 +770,7 @@ export function SpeciationSection() {
                             y={specChart.H - specChart.padB + 16}
                             textAnchor="middle"
                             fontSize={11.5}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 font-mono dark:fill-slate-400"
                           >
                             {pTick}
                           </text>
@@ -783,11 +791,18 @@ export function SpeciationSection() {
                             y1={specChart.padT}
                             x2={x}
                             y2={specChart.H - specChart.padB}
-                            stroke="#cbd5e1"
+                            stroke="var(--diagram-border)"
                             strokeDasharray="3 3"
                             strokeWidth={1.1}
                           />
-                          <circle cx={x} cy={sysY} r={3.8} fill="#ffffff" stroke="#475569" strokeWidth={1.5} />
+                          <circle
+                            cx={x}
+                            cy={sysY}
+                            r={3.8}
+                            fill="var(--diagram-surface)"
+                            stroke="var(--diagram-muted)"
+                            strokeWidth={1.5}
+                          />
                         </g>
                       );
                     })}
@@ -798,7 +813,7 @@ export function SpeciationSection() {
                       y1={specChart.padT}
                       x2={specChart.padL}
                       y2={specChart.H - specChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.3}
                     />
                     <line
@@ -806,7 +821,7 @@ export function SpeciationSection() {
                       y1={specChart.H - specChart.padB}
                       x2={specChart.W - specChart.padR}
                       y2={specChart.H - specChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.3}
                     />
 
@@ -816,14 +831,14 @@ export function SpeciationSection() {
                         <path
                           d={specChart.hPlusPath}
                           fill="none"
-                          stroke="#64748b"
+                          stroke="var(--diagram-muted)"
                           strokeDasharray="4 3"
                           strokeWidth={1.5}
                         />
                         <path
                           d={specChart.ohMinusPath}
                           fill="none"
-                          stroke="#64748b"
+                          stroke="var(--diagram-muted)"
                           strokeDasharray="4 3"
                           strokeWidth={1.5}
                         />
@@ -847,7 +862,7 @@ export function SpeciationSection() {
                       y1={specChart.padT}
                       x2={specChart.toX(ph)}
                       y2={specChart.H - specChart.padB}
-                      stroke="#0f172a"
+                      stroke="var(--diagram-ink)"
                       strokeWidth={1.6}
                     />
                     {state.alphas.map((a, idx) => {
@@ -862,7 +877,7 @@ export function SpeciationSection() {
                           cy={yPt}
                           r={4.2}
                           fill={SPECIES_COLORS[idx % SPECIES_COLORS.length]}
-                          stroke="#ffffff"
+                          stroke="var(--diagram-surface)"
                           strokeWidth={1.4}
                         />
                       );
@@ -879,7 +894,7 @@ export function SpeciationSection() {
                           top: `${yPct}%`,
                           transform: 'translate(-50%, -50%)',
                         }}
-                        className="absolute text-[10px] font-medium text-slate-600 sm:text-[11px]"
+                        className="absolute text-[10px] font-medium text-slate-600 sm:text-[11px] dark:text-slate-400"
                       >
                         <KatexInline tex={`\\mathrm{p}K_{a${idx + 1}}`} />
                       </span>
@@ -894,7 +909,7 @@ export function SpeciationSection() {
                           transform: 'translate(-50%, -50%)',
                           color: lbl.color,
                         }}
-                        className="absolute rounded bg-white/85 px-1 py-0.5 text-[10px] font-semibold leading-none sm:text-[11px]"
+                        className="absolute rounded bg-white/85 px-1 py-0.5 text-[10px] font-semibold leading-none sm:text-[11px] dark:bg-slate-900/90"
                       >
                         <KatexInline tex={lbl.tex} />
                       </span>
@@ -908,7 +923,7 @@ export function SpeciationSection() {
                             top: `${(specChart.toYLog(-1.1) / specChart.H) * 100}%`,
                             transform: 'translate(-50%, -50%)',
                           }}
-                          className="absolute rounded bg-white/80 px-1 text-[10px] font-semibold text-slate-600"
+                          className="absolute rounded bg-white/80 px-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-900/85 dark:text-slate-300"
                         >
                           <KatexInline tex="[\mathrm{H^+}]" />
                         </span>
@@ -918,7 +933,7 @@ export function SpeciationSection() {
                             top: `${(specChart.toYLog(-1.1) / specChart.H) * 100}%`,
                             transform: 'translate(-50%, -50%)',
                           }}
-                          className="absolute rounded bg-white/80 px-1 text-[10px] font-semibold text-slate-600"
+                          className="absolute rounded bg-white/80 px-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-900/85 dark:text-slate-300"
                         >
                           <KatexInline tex="[\mathrm{OH^-}]" />
                         </span>
@@ -932,20 +947,20 @@ export function SpeciationSection() {
             {/* Companion Row: Charge-Balance Titration Curve & Van Slyke Buffer Capacity */}
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
               {/* Charge-Balance Titration Curve */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Charge-Balance Titration Curve
                   </h3>
-                  <span className="font-mono text-xs text-blue-700 tabular-nums">
+                  <span className="font-mono text-xs text-blue-700 tabular-nums dark:text-blue-400">
                     <KatexInline tex={`f = ${Math.max(0, state.equivF).toFixed(2)}\\;\\mathrm{eq}`} />
                   </span>
                 </div>
                 <div className="relative pl-6 pb-5">
-                  <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+                  <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                     <KatexInline tex="\mathrm{pH}" />
                   </div>
-                  <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+                  <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                     Base Equivalents <KatexInline tex="f = C_B / C_T" />
                   </div>
                   <svg
@@ -961,7 +976,7 @@ export function SpeciationSection() {
                           y1={titrationChart.toY(pTick)}
                           x2={titrationChart.W - titrationChart.padR}
                           y2={titrationChart.toY(pTick)}
-                          stroke="#f1f5f9"
+                          stroke="var(--diagram-grid)"
                           strokeWidth={1}
                         />
                         <text
@@ -969,7 +984,7 @@ export function SpeciationSection() {
                           y={titrationChart.toY(pTick) + 3.5}
                           textAnchor="end"
                           fontSize={11}
-                          className="fill-slate-500 font-mono"
+                          className="fill-slate-500 font-mono dark:fill-slate-400"
                         >
                           {pTick}
                         </text>
@@ -982,7 +997,7 @@ export function SpeciationSection() {
                           y1={titrationChart.padT}
                           x2={titrationChart.toX(eq)}
                           y2={titrationChart.H - titrationChart.padB}
-                          stroke={eq > 0 ? '#cbd5e1' : '#94a3b8'}
+                          stroke={eq > 0 ? 'var(--diagram-border)' : 'var(--diagram-faint)'}
                           strokeDasharray={eq > 0 ? '3 3' : undefined}
                           strokeWidth={1}
                         />
@@ -991,7 +1006,7 @@ export function SpeciationSection() {
                           y={titrationChart.H - titrationChart.padB + 15}
                           textAnchor="middle"
                           fontSize={11}
-                          className="fill-slate-500 font-mono"
+                          className="fill-slate-500 font-mono dark:fill-slate-400"
                         >
                           {eq}
                         </text>
@@ -1002,7 +1017,7 @@ export function SpeciationSection() {
                       y1={titrationChart.padT}
                       x2={titrationChart.padL}
                       y2={titrationChart.H - titrationChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.2}
                     />
                     <line
@@ -1010,19 +1025,19 @@ export function SpeciationSection() {
                       y1={titrationChart.H - titrationChart.padB}
                       x2={titrationChart.W - titrationChart.padR}
                       y2={titrationChart.H - titrationChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.2}
                     />
                     {titrationChart.pathD && (
-                      <path d={titrationChart.pathD} fill="none" stroke="#1d4ed8" strokeWidth={2.2} />
+                      <path d={titrationChart.pathD} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.2} />
                     )}
                     {state.equivF >= 0 && state.equivF <= titrationChart.fMax && (
                       <circle
                         cx={titrationChart.toX(state.equivF)}
                         cy={titrationChart.toY(ph)}
                         r={4.5}
-                        fill="#1d4ed8"
-                        stroke="#ffffff"
+                        fill="var(--diagram-blue)"
+                        stroke="var(--diagram-surface)"
                         strokeWidth={1.5}
                       />
                     )}
@@ -1031,20 +1046,20 @@ export function SpeciationSection() {
               </div>
 
               {/* Van Slyke Buffer Capacity */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Van Slyke Buffer Capacity (<KatexInline tex="\beta" />)
                   </h3>
-                  <span className="font-mono text-xs text-teal-700 tabular-nums">
+                  <span className="font-mono text-xs text-teal-700 tabular-nums dark:text-teal-400">
                     <KatexInline tex={`\\beta = ${state.beta.toFixed(4)}\\;\\mathrm{M}`} />
                   </span>
                 </div>
                 <div className="relative pl-6 pb-5">
-                  <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+                  <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                     <KatexInline tex="\beta\;(\mathrm{M / pH})" />
                   </div>
-                  <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+                  <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                     Solution <KatexInline tex="\mathrm{pH}" /> (Drag to scrub)
                   </div>
                   <svg
@@ -1072,7 +1087,7 @@ export function SpeciationSection() {
                           y1={bufferChart.toY(tick)}
                           x2={bufferChart.W - bufferChart.padR}
                           y2={bufferChart.toY(tick)}
-                          stroke="#f1f5f9"
+                          stroke="var(--diagram-grid)"
                           strokeWidth={1}
                         />
                         <text
@@ -1080,7 +1095,7 @@ export function SpeciationSection() {
                           y={bufferChart.toY(tick) + 3.5}
                           textAnchor="end"
                           fontSize={11}
-                          className="fill-slate-500 font-mono"
+                          className="fill-slate-500 font-mono dark:fill-slate-400"
                         >
                           {tick.toFixed(2)}
                         </text>
@@ -1093,7 +1108,7 @@ export function SpeciationSection() {
                         y={bufferChart.H - bufferChart.padB + 15}
                         textAnchor="middle"
                         fontSize={11}
-                        className="fill-slate-500 font-mono"
+                        className="fill-slate-500 font-mono dark:fill-slate-400"
                       >
                         {pTick}
                       </text>
@@ -1103,7 +1118,7 @@ export function SpeciationSection() {
                       y1={bufferChart.padT}
                       x2={bufferChart.padL}
                       y2={bufferChart.H - bufferChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.2}
                     />
                     <line
@@ -1111,17 +1126,17 @@ export function SpeciationSection() {
                       y1={bufferChart.H - bufferChart.padB}
                       x2={bufferChart.W - bufferChart.padR}
                       y2={bufferChart.H - bufferChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.2}
                     />
-                    <path d={bufferChart.areaD} fill="#0f766e" opacity={0.12} />
-                    <path d={bufferChart.pathD} fill="none" stroke="#0f766e" strokeWidth={2.2} />
+                    <path d={bufferChart.areaD} fill="#14b8a6" opacity={0.14} />
+                    <path d={bufferChart.pathD} fill="none" stroke="#14b8a6" strokeWidth={2.2} />
                     <line
                       x1={bufferChart.toX(ph)}
                       y1={bufferChart.padT}
                       x2={bufferChart.toX(ph)}
                       y2={bufferChart.H - bufferChart.padB}
-                      stroke="#0f172a"
+                      stroke="var(--diagram-ink)"
                       strokeDasharray="3 3"
                       strokeWidth={1.2}
                     />
@@ -1129,8 +1144,8 @@ export function SpeciationSection() {
                       cx={bufferChart.toX(ph)}
                       cy={bufferChart.toY(state.beta)}
                       r={4.5}
-                      fill="#0f766e"
-                      stroke="#ffffff"
+                      fill="#14b8a6"
+                      stroke="var(--diagram-surface)"
                       strokeWidth={1.5}
                     />
                   </svg>
@@ -1140,34 +1155,36 @@ export function SpeciationSection() {
 
             {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">Dominant Species</p>
-                <p className="mt-1 font-serif text-lg font-semibold text-slate-900">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Dominant Species
+                </p>
+                <p className="mt-1 font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={activeSystem.speciesTex[state.domIdx]} />
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Bound Protons (<KatexInline tex="\bar{n}_{\mathrm{H}}" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {state.avgProtons.toFixed(3)}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Buffer Index (<KatexInline tex="\beta" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-teal-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-teal-700 tabular-nums dark:text-teal-400">
                   {state.beta.toFixed(4)}
-                  <span className="ml-1 text-xs font-normal text-slate-500">M</span>
+                  <span className="ml-1 text-xs font-normal text-slate-500 dark:text-slate-400">M</span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {activeSystem.pkas.length >= 2 ? (
                     <>
                       First Amphiprotic <KatexInline tex="\mathrm{pH}" />
@@ -1176,7 +1193,7 @@ export function SpeciationSection() {
                     'Half-Equivalence'
                   )}
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   <KatexInline tex={`\\mathrm{pH}\\;${state.amphiproticPh.toFixed(2)}`} />
                 </p>
               </div>

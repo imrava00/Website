@@ -122,18 +122,18 @@ export function ProblemSetsSection() {
   };
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-slate-50 dark:bg-slate-950">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white">
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-blue-700">
+            <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
               Olympiad &amp; Research Preparation
             </p>
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
               Problem Sets
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400 sm:text-[17px]">
               Curated problem sets in Olympiad chemistry, physical chemistry, physics, and
               mathematics, complete with step-by-step solutions.
             </p>
@@ -143,13 +143,13 @@ export function ProblemSetsSection() {
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Filter & Search Toolbar */}
-        <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 md:flex-row md:items-center print:hidden">
+        <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
           <select
             id="problem-sets-discipline"
             aria-label="Filter by discipline"
             value={disciplineFilter}
             onChange={(e) => setDisciplineFilter(e.target.value as DisciplineFilter)}
-            className="h-9 w-full shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 md:w-52"
+            className="h-9 w-full shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:w-52"
           >
             {DISCIPLINE_OPTIONS.map((option) => (
               <option key={option.id} value={option.id}>
@@ -160,7 +160,7 @@ export function ProblemSetsSection() {
 
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
               aria-hidden="true"
             />
             <input
@@ -169,7 +169,7 @@ export function ProblemSetsSection() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search problem sets..."
               aria-label="Search problem sets"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
 
@@ -177,25 +177,25 @@ export function ProblemSetsSection() {
             <button
               type="button"
               onClick={() => setSortOrder((s) => (s === 'newest' ? 'oldest' : 'newest'))}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <ArrowDownUp className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <ArrowDownUp className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
               {sortOrder === 'newest' ? 'Newest First' : 'Oldest First'}
             </button>
 
             <button
               type="button"
               onClick={() => setExpandAllSolutions((v) => !v)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {expandAllSolutions ? (
                 <>
-                  <EyeOff className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                  <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                   Collapse Solutions
                 </>
               ) : (
                 <>
-                  <Eye className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+                  <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                   Expand Solutions
                 </>
               )}
@@ -206,29 +206,29 @@ export function ProblemSetsSection() {
         {loading ? (
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
-              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white" />
-              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white" />
+              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+              <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
             </div>
-            <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white lg:col-span-8" />
+            <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:col-span-8" />
           </div>
         ) : errorMsg ? (
-          <div className="mt-8 rounded-xl border border-rose-200 bg-white p-8 text-center">
-            <p className="text-sm font-semibold text-slate-900">{errorMsg}</p>
+          <div className="mt-8 rounded-xl border border-rose-200 bg-white p-8 text-center dark:border-rose-800 dark:bg-slate-900">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{errorMsg}</p>
             <button
               type="button"
               onClick={() => void fetchProblemSets()}
-              className="mt-4 inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 cursor-pointer"
+              className="mt-4 inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer"
             >
               Retry Loading
             </button>
           </div>
         ) : filteredSets.length === 0 ? (
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
-            <BookOpen className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-            <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900">
+          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
+            <BookOpen className="mx-auto h-7 w-7 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+            <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
               No matching problem sets
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Adjust your discipline filter or search query, or publish a new entry from the Admin
               Studio.
             </p>
@@ -237,14 +237,14 @@ export function ProblemSetsSection() {
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             {/* Left Archive Index */}
             <aside className="space-y-2.5 lg:sticky lg:top-20 lg:col-span-4 print:hidden">
-              <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 tabular-nums">
+              <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                 <span>Published Archive</span>
                 <span>
                   {filteredSets.length} {filteredSets.length === 1 ? 'set' : 'sets'}
                 </span>
               </div>
 
-              <div className="max-h-[540px] divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 bg-white">
+              <div className="max-h-[540px] divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
                 {filteredSets.map((item) => {
                   const isSelected = activeSet?.id === item.id;
                   return (
@@ -253,19 +253,21 @@ export function ProblemSetsSection() {
                       type="button"
                       onClick={() => setActiveId(item.id)}
                       className={`block w-full px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
-                        isSelected ? 'bg-blue-50/75' : 'bg-white hover:bg-slate-50'
+                        isSelected
+                          ? 'bg-blue-50/75 dark:bg-blue-950/50'
+                          : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/70'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
-                        <span className={isSelected ? 'font-semibold text-blue-700' : 'font-medium'}>
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                        <span className={isSelected ? 'font-semibold text-blue-700 dark:text-blue-400' : 'font-medium'}>
                           {item.setCode} · {item.date}
                         </span>
                         <span>{item.difficulty}</span>
                       </div>
-                      <h2 className="mt-1 line-clamp-2 font-serif text-[13px] font-semibold leading-snug text-slate-900">
+                      <h2 className="mt-1 line-clamp-2 font-latex text-[14.5px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
                         <LatexInlineText text={item.title} />
                       </h2>
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                      <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
                         {item.discipline}
                       </p>
                     </button>
@@ -276,11 +278,11 @@ export function ProblemSetsSection() {
 
             {/* Right Manuscript Canvas */}
             {activeSet && (
-              <article className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8">
-                <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-start">
+              <article className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 print:border-slate-200 print:bg-white print:text-slate-900">
+                <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-start">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 tabular-nums">
-                      <span className="font-semibold text-blue-700">{activeSet.setCode}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="font-semibold text-blue-700 dark:text-blue-400">{activeSet.setCode}</span>
                       <span aria-hidden="true">·</span>
                       <span>{activeSet.date}</span>
                       <span aria-hidden="true">·</span>
@@ -288,11 +290,11 @@ export function ProblemSetsSection() {
                       <span aria-hidden="true">·</span>
                       <span>{activeSet.difficulty}</span>
                     </div>
-                    <h2 className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+                    <h2 className="mt-1.5 font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-[1.65rem]">
                       <LatexInlineText text={activeSet.title} />
                     </h2>
                     {(activeSet.sourceNote || activeSet.tags.length > 0) && (
-                      <p className="mt-1.5 text-xs text-slate-500">
+                      <p className="mt-1.5 text-[13px] text-slate-500 dark:text-slate-400">
                         {activeSet.sourceNote && <LatexInlineText text={activeSet.sourceNote} />}
                         {activeSet.sourceNote && activeSet.tags.length > 0 && ' · '}
                         {activeSet.tags.length > 0 && activeSet.tags.join(', ')}
@@ -304,16 +306,16 @@ export function ProblemSetsSection() {
                     <button
                       type="button"
                       onClick={() => void handleCopyLatex(activeSet)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {copiedId === activeSet.id ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                           Copied TeX
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                          <Copy className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                           Copy LaTeX
                         </>
                       )}
@@ -321,23 +323,23 @@ export function ProblemSetsSection() {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      <Printer className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                      <Printer className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                       Print
                     </button>
                   </div>
                 </div>
 
                 {problemCount > 1 && (
-                  <div className="mt-4 flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 w-fit print:hidden">
+                  <div className="mt-4 flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 w-fit dark:bg-slate-800 print:hidden">
                     <button
                       type="button"
                       onClick={() => setActiveProblemNumber(null)}
                       className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         activeProblemNumber === null
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
                       All ({problemCount})
@@ -349,8 +351,8 @@ export function ProblemSetsSection() {
                         onClick={() => setActiveProblemNumber(num)}
                         className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           activeProblemNumber === num
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                            : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                         }`}
                       >
                         Problem {num}

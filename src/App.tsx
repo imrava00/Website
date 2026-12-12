@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { AboutCvSection } from './components/AboutCvSection';
 import { Navbar } from './components/Navbar';
+import { useTheme } from './utils/theme';
 
 const CompetitionsSection = lazy(() =>
   import('./components/CompetitionsSection').then((m) => ({
@@ -36,7 +37,7 @@ const AdminSection = lazy(() =>
 
 export type PageId =
   | 'about'
-  | 'competitions'
+  | 'mentorship'
   | 'problem-sets'
   | 'admin'
   | 'chemistry-tools'
@@ -73,7 +74,7 @@ export type PageId =
 
 const VALID_PAGES = new Set<PageId>([
   'about',
-  'competitions',
+  'mentorship',
   'problem-sets',
   'admin',
   'chemistry-tools',
@@ -111,14 +112,15 @@ const VALID_PAGES = new Set<PageId>([
 
 function getPageFromHash(): PageId {
   if (typeof window === 'undefined') return 'about';
-  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as PageId;
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  const hash = (raw === 'competitions' ? 'mentorship' : raw) as PageId;
   return VALID_PAGES.has(hash) ? hash : 'about';
 }
 
 function SectionFallback() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white/70" />
+      <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white/70 dark:border-slate-800 dark:bg-slate-900/70" />
     </div>
   );
 }
@@ -126,9 +128,16 @@ function SectionFallback() {
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
   const [adminToken, setAdminToken] = useState<string | null>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
+    if (window.location.hash.replace(/^#\/?/, '').toLowerCase() === 'competitions') {
+      window.history.replaceState(null, '', '#mentorship');
+    }
     const syncFromLocation = () => {
+      if (window.location.hash.replace(/^#\/?/, '').toLowerCase() === 'competitions') {
+        window.history.replaceState(null, '', '#mentorship');
+      }
       setActivePage(getPageFromHash());
       window.scrollTo({ top: 0 });
     };
@@ -151,8 +160,13 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-        <Navbar activePage={activePage} onNavigate={handleNavigate} />
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <Navbar
+          activePage={activePage}
+          onNavigate={handleNavigate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
         <main className="flex-1">
           {activePage === 'about' ? (
             <>
@@ -161,7 +175,7 @@ export default function App() {
             </>
           ) : (
             <Suspense fallback={<SectionFallback />}>
-              {activePage === 'competitions' ? (
+              {activePage === 'mentorship' ? (
                 <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />

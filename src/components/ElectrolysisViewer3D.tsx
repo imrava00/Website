@@ -71,7 +71,7 @@ function createGraduationTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.clearRect(0, 0, 256, 512);
     ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
     ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
-    ctx.font = 'bold 18px ui-monospace, monospace';
+    ctx.font = 'bold 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     for (let i = 0; i <= 20; i += 1) {
@@ -131,24 +131,24 @@ function createPowerSupplyScreen(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 44);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 19px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 19px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('DC CONSTANT-CURRENT SUPPLY', 24, 34);
 
     ctx.fillStyle = isRunning ? '#34d399' : '#94a3b8';
-    ctx.font = 'bold 15px ui-monospace, monospace';
+    ctx.font = 'bold 15px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'right';
     ctx.fillText(isRunning ? 'OUTPUT ON' : 'STANDBY', 486, 34);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 17px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 17px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('CURRENT (I)', 26, 86);
     ctx.fillText('TERMINAL (V)', 282, 86);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 62px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 62px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${currentA.toFixed(2)} A`, 24, 146);
 
     ctx.fillStyle = '#fbbf24';
@@ -162,12 +162,12 @@ function createPowerSupplyScreen(maxAniso: number): {
     ctx.stroke();
 
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = 'bold 23px ui-monospace, monospace';
+    ctx.font = 'bold 23px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`Q = ${chargeC.toFixed(0)} C`, 26, 238);
     ctx.fillText(`t = ${elapsedTimeS.toFixed(0)} s`, 282, 238);
 
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 17px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '500 17px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(electrolyteLabel.slice(0, 38), 26, 282);
 
     texture.needsUpdate = true;
@@ -900,7 +900,7 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

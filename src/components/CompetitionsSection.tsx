@@ -171,18 +171,18 @@ export function CompetitionsSection() {
   }, [selectedTrack]);
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-slate-50 dark:bg-slate-950">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white">
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-blue-700">
+            <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
               Teaching &amp; Olympiad Tutoring
             </p>
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
               Mentorship
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 sm:text-[17px] dark:text-slate-300">
               A simple overview of national and international mathematics and chemistry olympiad
               mentorship, alongside ongoing IB Chemistry tutoring.
             </p>
@@ -195,18 +195,18 @@ export function CompetitionsSection() {
         {/* Olympiad Record Table */}
         <div>
           <div>
-            <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+            <h2 className="font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Student Olympiad Record
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-[15px] text-slate-600 dark:text-slate-300">
               Student award counts across national and international olympiads.
             </p>
           </div>
 
-          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
                   <th className="px-5 py-3">Year</th>
                   <th className="px-5 py-3">Olympiad</th>
                   <th className="px-5 py-3">Subject</th>
@@ -216,7 +216,7 @@ export function CompetitionsSection() {
                   <th className="px-4 py-3 text-center">Bronze</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {MEDAL_RECORDS.map((row) => {
                   const cells: Array<number | undefined> = [
                     row.medals.absolute,
@@ -227,23 +227,23 @@ export function CompetitionsSection() {
                   return (
                     <tr
                       key={`${row.year}-${row.competition}`}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      className="hover:bg-slate-50/70 transition-colors dark:hover:bg-slate-800/50"
                     >
-                      <td className="px-5 py-3.5 font-mono text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">
+                      <td className="px-5 py-3.5 font-mono text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap dark:text-slate-300">
                         {row.year}
                       </td>
                       <td className="px-5 py-3.5">
-                        <p className="font-medium text-slate-900">{row.competition}</p>
-                        <p className="text-xs text-slate-500">{row.fullName}</p>
+                        <p className="font-medium text-slate-900 dark:text-slate-100">{row.competition}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{row.fullName}</p>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-600 whitespace-nowrap">
+                      <td className="px-5 py-3.5 text-xs text-slate-600 whitespace-nowrap dark:text-slate-300">
                         {row.tier} · {row.discipline}
                       </td>
                       {cells.map((count, idx) => (
                         <td
                           key={idx}
                           className={`px-4 py-3.5 text-center font-mono text-sm tabular-nums ${
-                            count ? 'font-semibold text-slate-900' : 'text-slate-300'
+                            count ? 'font-semibold text-slate-900 dark:text-slate-100' : 'text-slate-300 dark:text-slate-600'
                           }`}
                         >
                           {count ?? '-'}
@@ -258,13 +258,13 @@ export function CompetitionsSection() {
         </div>
 
         {/* Coaching Tracks */}
-        <div className="mt-10 border-t border-slate-200 pt-10">
+        <div className="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+              <h2 className="font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Mentorship Tracks
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-[15px] text-slate-600 dark:text-slate-300">
                 Areas of olympiad coaching and school curriculum support.
               </p>
             </div>
@@ -272,7 +272,7 @@ export function CompetitionsSection() {
             <div className="flex flex-col gap-1 sm:min-w-[220px]">
               <label
                 htmlFor="comp-track-filter"
-                className="text-[11px] font-medium text-slate-500"
+                className="text-[11px] font-medium text-slate-500 dark:text-slate-400"
               >
                 Track Filter
               </label>
@@ -280,7 +280,7 @@ export function CompetitionsSection() {
                 id="comp-track-filter"
                 value={selectedTrack}
                 onChange={(e) => setSelectedTrack(e.target.value as TrackFilterId)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
               >
                 {FILTER_TABS.map((tab) => (
                   <option key={tab.id} value={tab.id}>
@@ -295,18 +295,18 @@ export function CompetitionsSection() {
             {filteredPrograms.map((program) => (
               <article
                 key={program.id}
-                className="rounded-xl border border-slate-200 bg-white p-5"
+                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
               >
-                <p className="text-xs font-medium text-blue-700">
+                <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
                   {program.trackLabel}
                 </p>
-                <h3 className="mt-1 font-serif text-lg font-semibold text-slate-900">
+                <h3 className="mt-1 font-latex text-lg font-bold text-slate-900 dark:text-slate-100">
                   {program.title}
                 </h3>
-                <p className="mt-1.5 text-xs text-slate-500">
+                <p className="mt-1.5 text-[13px] text-slate-500 dark:text-slate-400">
                   {program.targetExams}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2.5 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300">
                   {program.focus}
                 </p>
               </article>
@@ -315,23 +315,23 @@ export function CompetitionsSection() {
         </div>
 
         {/* Approach */}
-        <div className="mt-10 border-t border-slate-200 pt-10">
-          <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+        <div className="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
+          <h2 className="font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Teaching Notes
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             {MENTORSHIP_PILLARS.map((pillar) => (
               <div
                 key={pillar.index}
-                className="rounded-xl border border-slate-200 bg-white p-5"
+                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
               >
-                <p className="font-mono text-xs font-medium text-blue-700 tabular-nums">
+                <p className="text-[13px] font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   {pillar.index}
                 </p>
-                <h3 className="mt-1.5 font-serif text-base font-semibold text-slate-900">
+                <h3 className="mt-1.5 font-latex text-lg font-bold text-slate-900 dark:text-slate-100">
                   {pillar.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300">
                   <KatexProse text={pillar.description} />
                 </p>
               </div>

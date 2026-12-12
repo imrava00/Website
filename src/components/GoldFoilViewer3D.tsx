@@ -90,9 +90,9 @@ function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
 
     ctx.fillStyle = '#241808';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 28px Georgia, serif';
+    ctx.font = 'bold 28px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('GEIGER, MARSDEN & RUTHERFORD (1909)', 384, 78);
-    ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('EVACUATED ALPHA SCATTERING CHAMBER · ZnS MICROSCOPE', 384, 122);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -143,7 +143,7 @@ function createVernierDialTexture(maxAniso: number): THREE.CanvasTexture {
         ctx.translate(tx, ty);
         ctx.rotate(-rad + Math.PI / 2);
         ctx.fillStyle = '#1c1205';
-        ctx.font = 'bold 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.font = 'bold 24px "CMU Serif", "KaTeX_Main", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(`${deg}°`, 0, 0);
@@ -1164,7 +1164,7 @@ export function GoldFoilViewer3D({
   };
 
   return (
-    <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[370px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"

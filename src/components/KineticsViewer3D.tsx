@@ -84,23 +84,23 @@ function createChronometerScreen(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 44);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 20px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('KINETIC CHRONOMETER', 24, 34);
 
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 19px ui-monospace, monospace';
+    ctx.font = 'bold 19px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'right';
     ctx.fillText(`${temperatureK.toFixed(1)} K`, 486, 34);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('ELAPSED TIME', 26, 86);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 76px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 76px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${elapsedSec.toFixed(2)} s`, 26, 152);
 
     ctx.strokeStyle = '#1e293b';
@@ -111,11 +111,11 @@ function createChronometerScreen(maxAniso: number): {
     ctx.stroke();
 
     ctx.fillStyle = '#34d399';
-    ctx.font = 'bold 24px ui-monospace, monospace';
+    ctx.font = 'bold 24px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(rateConstantLabel, 26, 250);
 
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = '500 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '500 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(reactionTitle.slice(0, 34), 26, 286);
 
     texture.needsUpdate = true;
@@ -671,7 +671,7 @@ export function KineticsViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

@@ -1,22 +1,184 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-500-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-500-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-500-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-500-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-700-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-700-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-700-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-serif-700-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-typewriter-text-500-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-typewriter-text-500-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-typewriter-text-700-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-typewriter-text-700-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("computer-modern/fonts/cmu-typewriter-text-500-italic.woff2") format("woff2");
+}
 
 @theme {
-  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
-  --font-latex: "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
-  --font-latex-math: "KaTeX_Math", "KaTeX_Main", Georgia, serif;
+  --font-serif: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-latex: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-latex-math: "KaTeX_Math", "CMU Serif", "KaTeX_Main", Georgia, serif;
+  --font-latex-tt: "CMU Typewriter Text", "KaTeX_Typewriter", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: var(--font-sans);
+  :root {
+    color-scheme: light;
+    --diagram-ink: #0f172a;
+    --diagram-ink-soft: #334155;
+    --diagram-muted: #64748b;
+    --diagram-faint: #94a3b8;
+    --diagram-border: #cbd5e1;
+    --diagram-grid: rgba(148, 163, 184, 0.25);
+    --diagram-surface: #ffffff;
+    --diagram-surface-alt: #f8fafc;
+    --diagram-blue: #1d4ed8;
+    --diagram-rose: #be123c;
+    --diagram-emerald: #047857;
+    --diagram-amber: #b45309;
+    --diagram-violet: #6d28d9;
   }
 
-  h1, h2 {
-    font-family: var(--font-serif);
+  .dark {
+    color-scheme: dark;
+    --diagram-ink: #e2e8f0;
+    --diagram-ink-soft: #cbd5e1;
+    --diagram-muted: #94a3b8;
+    --diagram-faint: #64748b;
+    --diagram-border: #334155;
+    --diagram-grid: rgba(148, 163, 184, 0.16);
+    --diagram-surface: #0f172a;
+    --diagram-surface-alt: #1e293b;
+    --diagram-blue: #60a5fa;
+    --diagram-rose: #fb7185;
+    --diagram-emerald: #34d399;
+    --diagram-amber: #fbbf24;
+    --diagram-violet: #a78bfa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-latex);
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body,
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-latex);
     text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-latex-tt);
   }
 
   .tabular-nums {
@@ -32,13 +194,29 @@
     font-family: var(--font-latex-math);
     font-style: italic;
   }
+
+  .font-latex-tt {
+    font-family: var(--font-latex-tt);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Match inline KaTeX math optical scale directly to CMU Serif body text */
+  .katex {
+    font-size: 1.03em;
+  }
+
+  .katex-display .katex {
+    font-size: 1.12em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

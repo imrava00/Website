@@ -117,7 +117,7 @@ const SlaterShieldingSection = lazy(() =>
 );
 
 interface ChemistryToolsSectionProps {
-  activePage: Exclude<PageId, 'about' | 'competitions' | 'problem-sets' | 'admin'>;
+  activePage: Exclude<PageId, 'about' | 'mentorship' | 'problem-sets' | 'admin'>;
   onNavigate: (page: PageId) => void;
 }
 
@@ -132,15 +132,15 @@ function ToolCard({
 }) {
   const isLab = tool.category === 'lab';
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
+    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
       <div>
         <p
           className={`text-xs font-medium ${
-            isLab ? 'text-emerald-700' : 'text-blue-700'
+            isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
           }`}
         >
           <span>{tool.moduleCode}</span>
-          <span aria-hidden="true" className="mx-1.5 text-slate-300">
+          <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-slate-600">
             ·
           </span>
           {showChapterInKicker ? (
@@ -151,34 +151,34 @@ function ToolCard({
             <KatexProse text={tool.sublabel} />
           )}
         </p>
-        <h3 className="mt-1.5 font-serif text-xl font-semibold text-slate-900">
+        <h3 className="mt-1.5 font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
           <a
             href={`#${tool.id}`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(tool.id);
             }}
-            className="hover:text-blue-700 transition-colors"
+            className="hover:text-blue-700 transition-colors dark:hover:text-blue-400"
           >
             <KatexProse text={tool.title} />
           </a>
         </h3>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           <KatexProse text={tool.scopeMeta} />
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           <KatexProse text={tool.description} />
         </p>
       </div>
 
-      <div className="mt-6 border-t border-slate-100 pt-4">
+      <div className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
         <a
           href={`#${tool.id}`}
           onClick={(e) => {
             e.preventDefault();
             onNavigate(tool.id);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
         >
           {tool.ctaLabel}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -224,13 +224,13 @@ function CategoryOverviewSection({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
           <span
             className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
               isLab
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                : 'border-blue-200 bg-blue-50 text-blue-700'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-400'
+                : 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-400'
             }`}
           >
             {isLab ? (
@@ -240,15 +240,15 @@ function CategoryOverviewSection({
             )}
           </span>
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-slate-900">{title}</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               <KatexProse text={subtitle} />
             </p>
           </div>
         </div>
         <span
           className={`font-mono text-xs font-medium tabular-nums ${
-            isLab ? 'text-emerald-700' : 'text-blue-700'
+            isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
           }`}
         >
           {filteredTools.length} {filteredTools.length === 1 ? 'Module' : 'Modules'}
@@ -262,26 +262,26 @@ function CategoryOverviewSection({
             if (chapterTools.length === 0) return null;
             return (
               <div key={chapter.id}>
-                <div className="flex flex-col gap-1 border-b border-slate-200/80 pb-2.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="flex flex-col gap-1 border-b border-slate-200/80 pb-2.5 sm:flex-row sm:items-baseline sm:justify-between dark:border-slate-800">
                   <div>
-                    <h3 className="font-serif text-lg font-semibold text-slate-900">
+                    <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
                       <span
                         className={`mr-2 font-sans text-xs font-semibold ${
-                          isLab ? 'text-emerald-700' : 'text-blue-700'
+                          isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
                         }`}
                       >
                         Chapter {chapter.chapterNumber}
                       </span>
-                      <span aria-hidden="true" className="mr-2 text-slate-300">
+                      <span aria-hidden="true" className="mr-2 text-slate-300 dark:text-slate-600">
                         ·
                       </span>
                       {chapter.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                       <KatexProse text={chapter.learningFocus} />
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-slate-500 tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] font-medium text-slate-500 tabular-nums shrink-0 dark:text-slate-400">
                     {chapterTools.length} {chapterTools.length === 1 ? 'Module' : 'Modules'}
                   </span>
                 </div>
@@ -407,43 +407,43 @@ export function ChemistryToolsSection({
     (chapterFilter === 'all' || chapterFilter.startsWith('theory-'));
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-slate-50 dark:bg-slate-950">
       {/* Dedicated Tool Sub-Navigation Bar */}
       {!isOverview && activeTool && (
-        <div className="border-b border-slate-200 bg-white">
+        <div className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600">
+            <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
               <a
                 href="#chemistry-tools"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('chemistry-tools');
                 }}
-                className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Chemistry Tools
               </a>
-              <span aria-hidden="true" className="hidden lg:inline shrink-0 text-slate-300">
+              <span aria-hidden="true" className="hidden lg:inline shrink-0 text-slate-300 dark:text-slate-600">
                 /
               </span>
               <span
                 className={`hidden lg:inline shrink-0 font-medium ${
-                  activeTool.category === 'lab' ? 'text-emerald-700' : 'text-blue-700'
+                  activeTool.category === 'lab' ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
                 }`}
               >
                 {activeTool.category === 'lab' ? 'Lab Simulation' : 'Theoretical Simulation'}
               </span>
-              <span aria-hidden="true" className="hidden md:inline shrink-0 text-slate-300">
+              <span aria-hidden="true" className="hidden md:inline shrink-0 text-slate-300 dark:text-slate-600">
                 /
               </span>
-              <span className="hidden md:inline truncate max-w-[240px] text-slate-500">
+              <span className="hidden md:inline truncate max-w-[240px] text-slate-500 dark:text-slate-400">
                 Chapter {activeTool.chapterNumber}: {activeTool.chapterTitle}
               </span>
-              <span aria-hidden="true" className="shrink-0 text-slate-300">
+              <span aria-hidden="true" className="shrink-0 text-slate-300 dark:text-slate-600">
                 /
               </span>
-              <span className="truncate text-slate-800 font-medium">
+              <span className="truncate text-slate-800 font-medium dark:text-slate-100">
                 <KatexProse text={activeTool.title} />
               </span>
             </div>
@@ -458,7 +458,7 @@ export function ChemistryToolsSection({
                   onClick={() => onNavigate(prevTool.id)}
                   aria-label={`Previous tool: ${prevTool.title}`}
                   title={`Previous: ${prevTool.title}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -478,17 +478,17 @@ export function ChemistryToolsSection({
                       return next;
                     });
                   }}
-                  className="inline-flex h-8 max-w-[240px] items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-800 hover:border-slate-300 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer sm:max-w-[300px]"
+                  className="inline-flex h-8 max-w-[240px] items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-800 hover:border-slate-300 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer sm:max-w-[300px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-700"
                 >
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span
                       className={`font-mono text-[11px] font-semibold shrink-0 ${
-                        activeTool.category === 'lab' ? 'text-emerald-700' : 'text-blue-700'
+                        activeTool.category === 'lab' ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
                       }`}
                     >
                       {activeTool.moduleCode}
                     </span>
-                    <span className="text-slate-300 shrink-0" aria-hidden="true">
+                    <span className="text-slate-300 shrink-0 dark:text-slate-600" aria-hidden="true">
                       ·
                     </span>
                     <span className="truncate">
@@ -496,7 +496,7 @@ export function ChemistryToolsSection({
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform ${
+                    className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform dark:text-slate-400 ${
                       switcherOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -507,13 +507,13 @@ export function ChemistryToolsSection({
                   <div
                     role="dialog"
                     aria-label="Quick experiment and tool switcher"
-                    className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,720px)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg sm:left-auto sm:right-0"
+                    className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,720px)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg sm:left-auto sm:right-0 dark:border-slate-700 dark:bg-slate-900"
                   >
                     {/* Top Search + Mobile Category Switch */}
-                    <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+                    <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                       <div className="relative flex-1 min-w-[180px]">
                         <Search
-                          className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                          className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                           aria-hidden="true"
                         />
                         <input
@@ -522,14 +522,14 @@ export function ChemistryToolsSection({
                           value={switcherQuery}
                           onChange={(e) => setSwitcherQuery(e.target.value)}
                           placeholder="Filter experiments, chapters, or topics..."
-                          className="h-8 w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-7 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+                          className="h-8 w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-7 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-950"
                         />
                         {switcherQuery && (
                           <button
                             type="button"
                             onClick={() => setSwitcherQuery('')}
                             aria-label="Clear filter"
-                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
                           >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -540,7 +540,7 @@ export function ChemistryToolsSection({
                         aria-label="Filter mobile tool directory group"
                         value={mobileGroupTab}
                         onChange={(e) => setMobileGroupTab(e.target.value as ToolCategory)}
-                        className="h-8 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:bg-white focus:outline-none cursor-pointer sm:hidden"
+                        className="h-8 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:bg-white focus:outline-none cursor-pointer sm:hidden dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       >
                         <option value="lab">Labs ({LAB_TOOLS.length})</option>
                         <option value="theoretical">Theory ({THEORETICAL_TOOLS.length})</option>
@@ -555,7 +555,7 @@ export function ChemistryToolsSection({
                           mobileGroupTab === 'lab' || normalizedQuery ? 'block' : 'hidden sm:block'
                         }`}
                       >
-                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-emerald-700">
+                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                           <span className="inline-flex items-center gap-1.5">
                             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                             Lab Simulation
@@ -570,7 +570,7 @@ export function ChemistryToolsSection({
                             if (chapterTools.length === 0) return null;
                             return (
                               <div key={chapter.id}>
-                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400">
+                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
                                   Ch. {chapter.chapterNumber} · {chapter.title}
                                 </p>
                                 <div className="space-y-0.5">
@@ -586,14 +586,14 @@ export function ChemistryToolsSection({
                                         }}
                                         className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
                                           isSelected
-                                            ? 'bg-emerald-50 font-semibold text-emerald-900'
-                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                                            ? 'bg-emerald-50 font-semibold text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200'
+                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                                         }`}
                                       >
                                         <span className="flex min-w-0 items-center gap-2">
                                           <span
                                             className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                                              isSelected ? 'text-emerald-700' : 'text-slate-400'
+                                              isSelected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'
                                             }`}
                                           >
                                             {String(tool.moduleNumber).padStart(2, '0')}
@@ -604,7 +604,7 @@ export function ChemistryToolsSection({
                                         </span>
                                         {isSelected && (
                                           <Check
-                                            className="h-3.5 w-3.5 shrink-0 text-emerald-700"
+                                            className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400"
                                             aria-hidden="true"
                                           />
                                         )}
@@ -624,9 +624,9 @@ export function ChemistryToolsSection({
                           mobileGroupTab === 'theoretical' || normalizedQuery
                             ? 'block'
                             : 'hidden sm:block'
-                        } sm:border-l sm:border-slate-100 sm:pl-4`}
+                        } sm:border-l sm:border-slate-100 sm:pl-4 dark:sm:border-slate-800`}
                       >
-                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-blue-700">
+                        <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-blue-700 dark:text-blue-400">
                           <span className="inline-flex items-center gap-1.5">
                             <Atom className="h-3.5 w-3.5" aria-hidden="true" />
                             Theoretical Simulation
@@ -643,7 +643,7 @@ export function ChemistryToolsSection({
                             if (chapterTools.length === 0) return null;
                             return (
                               <div key={chapter.id}>
-                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400">
+                                <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
                                   Ch. {chapter.chapterNumber} · {chapter.title}
                                 </p>
                                 <div className="space-y-0.5">
@@ -659,14 +659,14 @@ export function ChemistryToolsSection({
                                         }}
                                         className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
                                           isSelected
-                                            ? 'bg-blue-50 font-semibold text-blue-900'
-                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                                            ? 'bg-blue-50 font-semibold text-blue-900 dark:bg-blue-950/70 dark:text-blue-200'
+                                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                                         }`}
                                       >
                                         <span className="flex min-w-0 items-center gap-2">
                                           <span
                                             className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                                              isSelected ? 'text-blue-700' : 'text-slate-400'
+                                              isSelected ? 'text-blue-700 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'
                                             }`}
                                           >
                                             {String(tool.moduleNumber).padStart(2, '0')}
@@ -677,7 +677,7 @@ export function ChemistryToolsSection({
                                         </span>
                                         {isSelected && (
                                           <Check
-                                            className="h-3.5 w-3.5 shrink-0 text-blue-700"
+                                            className="h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400"
                                             aria-hidden="true"
                                           />
                                         )}
@@ -695,7 +695,7 @@ export function ChemistryToolsSection({
                     {normalizedQuery &&
                       !LAB_TOOLS.some(matchesQuery) &&
                       !THEORETICAL_TOOLS.some(matchesQuery) && (
-                        <p className="py-4 text-center text-xs text-slate-500">
+                        <p className="py-4 text-center text-xs text-slate-500 dark:text-slate-400">
                           No experiments match &ldquo;{switcherQuery}&rdquo;.
                         </p>
                       )}
@@ -709,7 +709,7 @@ export function ChemistryToolsSection({
                   onClick={() => onNavigate(nextTool.id)}
                   aria-label={`Next tool: ${nextTool.title}`}
                   title={`Next: ${nextTool.title}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -722,14 +722,14 @@ export function ChemistryToolsSection({
       {/* Tools Hub Overview vs. Dedicated Tool View */}
       {isOverview ? (
         <>
-          <section className="border-b border-slate-200 bg-white">
+          <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
-                <p className="text-xs font-medium text-blue-700">Interactive Reference Suite</p>
-                <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+                <p className="text-xs font-medium text-blue-700 dark:text-blue-400">Interactive Reference Suite</p>
+                <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
                   Chemistry Tools
                 </h1>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                   Interactive 3D laboratory simulations and theoretical chemistry models organized by
                   chapter.
                 </p>
@@ -737,14 +737,14 @@ export function ChemistryToolsSection({
             </div>
           </section>
 
-          <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12">
+          <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 dark:border-slate-800 dark:bg-slate-950">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               {/* Category, Chapter, and Sort Dropdowns */}
               <div className="flex flex-wrap items-end gap-3">
                 <div className="flex w-full flex-col gap-1 sm:w-56">
                   <label
                     htmlFor="chemistry-tools-category"
-                    className="text-[11px] font-semibold text-slate-500"
+                    className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Category View
                   </label>
@@ -754,7 +754,7 @@ export function ChemistryToolsSection({
                     onChange={(e) =>
                       handleCategoryChange(e.target.value as 'all' | ToolCategory)
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
                     <option value="all">All Tools ({CHEMISTRY_TOOLS.length})</option>
                     <option value="lab">Lab Simulation ({LAB_TOOLS.length})</option>
@@ -767,7 +767,7 @@ export function ChemistryToolsSection({
                 <div className="flex w-full flex-col gap-1 sm:w-80">
                   <label
                     htmlFor="chemistry-tools-chapter"
-                    className="text-[11px] font-semibold text-slate-500"
+                    className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Chapter
                   </label>
@@ -775,7 +775,7 @@ export function ChemistryToolsSection({
                     id="chemistry-tools-chapter"
                     value={chapterFilter}
                     onChange={(e) => setChapterFilter(e.target.value)}
-                    className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                    className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
                     <option value="all">All Chapters</option>
                     {categoryFilter === 'all' ? (
@@ -808,7 +808,7 @@ export function ChemistryToolsSection({
                 <div className="flex w-full flex-col gap-1 sm:w-48">
                   <label
                     htmlFor="chemistry-tools-sort"
-                    className="text-[11px] font-semibold text-slate-500"
+                    className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Sort Order
                   </label>
@@ -818,7 +818,7 @@ export function ChemistryToolsSection({
                     onChange={(e) =>
                       setSortOrder(e.target.value as 'curriculum' | 'alphabetical')
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
                     <option value="curriculum">By Chapter &amp; Topic</option>
                     <option value="alphabetical">Alphabetical (A–Z)</option>
@@ -860,7 +860,7 @@ export function ChemistryToolsSection({
         <Suspense
           fallback={
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-              <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white" />
+              <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
             </div>
           }
         >

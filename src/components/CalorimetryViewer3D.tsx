@@ -73,20 +73,20 @@ function createThermometerScreen(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 44);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 20px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('CALORIMETER THERMISTOR', 24, 34);
 
     // Main Temperature readout
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('SOLUTION TEMP', 26, 86);
 
     const isHot = deltaT > 0.15;
     const isCold = deltaT < -0.15;
     ctx.fillStyle = isHot ? '#fb923c' : isCold ? '#38bdf8' : '#e2e8f0';
-    ctx.font = 'bold 74px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 74px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${tempC.toFixed(2)} °C`, 26, 152);
 
     ctx.strokeStyle = '#1e293b';
@@ -98,11 +98,11 @@ function createThermometerScreen(maxAniso: number): {
 
     const sign = deltaT >= 0 ? '+' : '';
     ctx.fillStyle = isHot ? '#fdba74' : isCold ? '#7dd3fc' : '#94a3b8';
-    ctx.font = 'bold 26px ui-monospace, monospace';
+    ctx.font = 'bold 26px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`ΔT = ${sign}${deltaT.toFixed(2)} °C`, 26, 250);
 
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = '500 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '500 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(experimentLabel.slice(0, 34), 26, 286);
 
     texture.needsUpdate = true;
@@ -708,7 +708,7 @@ export function CalorimetryViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

@@ -128,12 +128,12 @@ export function GasLawsSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="gas-laws" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Gas Laws &amp; Piston Compression Apparatus
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Compress real and ideal gases inside a 3D glass cylinder, monitor molecular velocity and
           wall collision pressure on the Bourdon gauge, and compare{' '}
           <KatexInline tex="PV = nRT" /> against the Van der Waals equation{' '}
@@ -144,16 +144,16 @@ export function GasLawsSection() {
       {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
-            <label htmlFor="gas-species-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="gas-species-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Gas Species
             </label>
             <select
               id="gas-species-select"
               value={gasId}
               onChange={(e) => setGasId(e.target.value as GasId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-xs focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
             >
               {GASES.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -161,43 +161,43 @@ export function GasLawsSection() {
                 </option>
               ))}
             </select>
-            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+            <div className="mt-2 flex items-center gap-2 rounded-md border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300">
               <span
-                className="h-2.5 w-2.5 rounded-full border border-black/15 shrink-0"
+                className="h-2.5 w-2.5 rounded-full border border-black/15 dark:border-white/20 shrink-0"
                 style={{ backgroundColor: gas.hex }}
               />
               <KatexInline tex={gas.tex} />
-              <span className="ml-auto font-mono text-[11px] text-slate-500">
+              <span className="ml-auto font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 <KatexInline tex={`M = ${gas.molarMassG.toFixed(2)}\\;\\mathrm{g/mol}`} />
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={gas.note} />
             </p>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <label htmlFor="gas-eos-select" className="block text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <label htmlFor="gas-eos-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               2. Equation of State
             </label>
             <select
               id="gas-eos-select"
               value={modelMode}
               onChange={(e) => setModelMode(e.target.value as 'vdw' | 'ideal')}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-xs focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
             >
               <option value="vdw">Van der Waals (Real)</option>
               <option value="ideal">Ideal Gas Law</option>
             </select>
           </div>
 
-          <div className="border-t border-slate-100 pt-4 space-y-3">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   Chamber Volume (<KatexInline tex="V" />)
                 </span>
-                <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {volumeL.toFixed(2)} L
                 </span>
               </div>
@@ -209,16 +209,16 @@ export function GasLawsSection() {
                 value={volumeL}
                 onChange={(e) => setVolumeL(Number(e.target.value))}
                 aria-label="Chamber volume in liters"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   Temperature (<KatexInline tex="T" />)
                 </span>
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {temperatureK} K ({(temperatureK - 273.15).toFixed(0)} °C)
                 </span>
               </div>
@@ -230,16 +230,16 @@ export function GasLawsSection() {
                 value={temperatureK}
                 onChange={(e) => setTemperatureK(Number(e.target.value))}
                 aria-label="Gas temperature in Kelvin"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   Amount of Gas (<KatexInline tex="n" />)
                 </span>
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {moles.toFixed(2)} mol
                 </span>
               </div>
@@ -251,7 +251,7 @@ export function GasLawsSection() {
                 value={moles}
                 onChange={(e) => setMoles(Number(e.target.value))}
                 aria-label="Gas amount in moles"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
           </div>
@@ -259,7 +259,7 @@ export function GasLawsSection() {
 
         {/* Right 3D Viewer & P-V Isotherm Plot */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <GasLawsViewer3D
               volumeL={volumeL}
               temperatureK={temperatureK}
@@ -271,20 +271,20 @@ export function GasLawsSection() {
           </div>
 
           {/* P-V Isotherm Comparison Plot */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <Gauge className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <Gauge className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 Isotherm Comparison (<KatexInline tex="P" /> vs. <KatexInline tex="V" /> at{' '}
                 <KatexInline tex={`${temperatureK}\\;\\text{K}`} />)
               </span>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 Solid: Van der Waals · Dashed: Ideal Gas
               </span>
             </div>
 
             <div className="relative mt-2 pl-7 pb-6">
-              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                 <KatexInline tex="P\;(\mathrm{atm})" />
               </div>
               <svg
@@ -303,7 +303,7 @@ export function GasLawsSection() {
                       x2={svgW - padR}
                       y1={y}
                       y2={y}
-                      stroke="#e2e8f0"
+                      stroke="var(--diagram-grid)"
                       strokeWidth="1"
                     />
                     <text
@@ -311,7 +311,7 @@ export function GasLawsSection() {
                       y={y + 3}
                       textAnchor="end"
                       fontSize="10"
-                      fill="#64748b"
+                      fill="var(--diagram-muted)"
                     >
                       {pVal.toFixed(0)}
                     </text>
@@ -326,7 +326,7 @@ export function GasLawsSection() {
                   y={svgH - 8}
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#64748b"
+                  fill="var(--diagram-muted)"
                 >
                   {v.toFixed(1)} L
                 </text>
@@ -336,7 +336,7 @@ export function GasLawsSection() {
               <path
                 d={toPath(isothermData.idealPts)}
                 fill="none"
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1.75"
                 strokeDasharray="5 4"
               />
@@ -345,7 +345,7 @@ export function GasLawsSection() {
               <path
                 d={toPath(isothermData.vdwPts)}
                 fill="none"
-                stroke="#0284c7"
+                stroke="var(--diagram-blue)"
                 strokeWidth="2.5"
               />
 
@@ -355,11 +355,11 @@ export function GasLawsSection() {
                 cy={mapY(activeP)}
                 r="4.5"
                 fill={gas.hex}
-                stroke="#0f172a"
+                stroke="var(--diagram-ink)"
                 strokeWidth="1.5"
               />
             </svg>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="V\;(\mathrm{L})" />
               </div>
             </div>
@@ -368,44 +368,44 @@ export function GasLawsSection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Chamber Pressure</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Chamber Pressure</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {activeP.toFixed(2)} atm
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Ideal ref: {idealP.toFixed(2)} atm
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Compressibility Factor</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Compressibility Factor</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {compressibilityZ.toFixed(3)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="Z = PV / (nRT)" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">RMS Molecular Speed</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">RMS Molecular Speed</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {vRmsMs.toFixed(0)} <KatexInline tex="\mathrm{m/s}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="v_{\text{rms}} = \sqrt{3RT / M}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Molar Kinetic Energy</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Molar Kinetic Energy</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {avgKeKjMol.toFixed(2)} <KatexInline tex="\mathrm{kJ/mol}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\bar{E}_k = \dfrac{3}{2}RT" />
             </p>
           </div>

@@ -156,9 +156,9 @@ function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
 
     ctx.fillStyle = '#241808';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 30px Georgia, serif';
+    ctx.font = 'bold 30px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('J.J. THOMSON  ·  e/m CATHODE RAY TUBE', 384, 84);
-    ctx.font = '600 21px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 21px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('L = 8.0 cm   d = 2.0 cm   D = 14.0 cm   ZnS SCREEN', 384, 130);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -203,7 +203,7 @@ function createPhosphorReticleTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.stroke();
 
     // Millimeter tick graduations along Y axis
-    ctx.font = 'bold 17px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 17px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillStyle = 'rgba(209, 250, 229, 0.85)';
     ctx.textBaseline = 'middle';
 
@@ -1290,7 +1290,7 @@ export function CathodeRayViewer3D({
   };
 
   return (
-    <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[370px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"

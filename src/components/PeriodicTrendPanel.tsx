@@ -245,13 +245,13 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
         : meta.periodMechanism;
 
   return (
-    <div className="mt-6 border-t border-slate-200 pt-6">
+    <div className="mt-6 border-t border-slate-200 pt-6 dark:border-slate-800">
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
         <div>
-          <h4 className="text-sm font-semibold text-slate-900">
+          <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Periodic Trend Explorer ({scopeLabel})
           </h4>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Compare {meta.label.toLowerCase()} (<KatexInline tex={`${meta.symbolTex}`} /> in{' '}
             <KatexInline tex={meta.unitTex} />) across {scopeLabel.toLowerCase()}. Click any node to
             inspect that element.
@@ -261,14 +261,14 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Metric Switcher */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="trend-metric-select" className="text-[11px] font-medium text-slate-500">
+            <label htmlFor="trend-metric-select" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Property
             </label>
             <select
               id="trend-metric-select"
               value={metric}
               onChange={(e) => setMetric(e.target.value as TrendMetric)}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
             >
               {(Object.keys(METRIC_META) as TrendMetric[]).map((key) => (
                 <option key={key} value={key}>
@@ -280,14 +280,14 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
 
           {/* Period vs Group Dropdown */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="trend-axis-select" className="text-[11px] font-medium text-slate-500">
+            <label htmlFor="trend-axis-select" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Slice
             </label>
             <select
               id="trend-axis-select"
               value={effectiveAxis}
               onChange={(e) => setAxis(e.target.value as TrendAxis)}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
             >
               <option value="period">Period</option>
               <option value="group" disabled={element.group === null}>
@@ -300,8 +300,8 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
 
       {/* Interactive Trend SVG + Side Explanation */}
       <div className="mt-4 grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-stretch">
-        <div className="xl:col-span-8 relative flex flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-4 pl-8">
-          <div className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-500 whitespace-nowrap">
+        <div className="xl:col-span-8 relative flex flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-4 pl-8 dark:border-slate-800 dark:bg-slate-950/70">
+          <div className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-500 whitespace-nowrap dark:text-slate-400">
             <KatexInline tex={meta.unitTex} />
           </div>
           <svg
@@ -321,7 +321,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                     y1={y}
                     x2={W - padR}
                     y2={y}
-                    stroke={isZero ? '#cbd5e1' : '#e2e8f0'}
+                    stroke={isZero ? 'var(--diagram-border)' : 'var(--diagram-grid)'}
                     strokeWidth={isZero ? 1.3 : 1}
                     strokeDasharray={isZero ? undefined : '3 3'}
                   />
@@ -329,7 +329,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                     x={padL - 8}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="fill-slate-400 text-[10px] tabular-nums"
+                    className="fill-slate-400 text-[10px] tabular-nums dark:fill-slate-500"
                   >
                     {metric === 'electronegativity'
                       ? tickVal.toFixed(1)
@@ -341,7 +341,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
 
             {/* Subtle Area Under Curve */}
             {areaPaths.map((d, i) => (
-              <path key={`area-${i}`} d={d} fill={meta.fill} fillOpacity="0.45" />
+              <path key={`area-${i}`} d={d} fill={meta.fill} className="opacity-45 dark:opacity-20" />
             ))}
 
             {/* Trend Curve */}
@@ -407,6 +407,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                           cy={cy}
                           r={9.5}
                           fill={meta.fill}
+                          className="dark:fill-slate-800"
                           stroke={meta.stroke}
                           strokeWidth="1.2"
                         />
@@ -415,7 +416,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                         cx={cx}
                         cy={cy}
                         r={isSelected ? 5.2 : 4}
-                        fill={isSelected ? meta.stroke : '#ffffff'}
+                        fill={isSelected ? meta.stroke : 'var(--diagram-surface)'}
                         stroke={meta.stroke}
                         strokeWidth="2"
                       />
@@ -425,7 +426,9 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                           y={cy - 12}
                           textAnchor="middle"
                           className={`text-[10px] font-semibold tabular-nums ${
-                            isSelected ? 'fill-slate-900' : 'fill-slate-500'
+                            isSelected
+                              ? 'fill-slate-900 dark:fill-slate-100'
+                              : 'fill-slate-500 dark:fill-slate-400'
                           }`}
                         >
                           {pt.unbound
@@ -437,7 +440,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                       )}
                     </>
                   ) : (
-                    <circle cx={cx} cy={toY(0)} r={2.8} fill="#cbd5e1" />
+                    <circle cx={cx} cy={toY(0)} r={2.8} fill="var(--diagram-border)" />
                   )}
 
                   <text
@@ -445,7 +448,9 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                     y={H - 22}
                     textAnchor="middle"
                     className={`text-[10.5px] font-semibold ${
-                      isSelected ? 'fill-blue-700' : 'fill-slate-700'
+                      isSelected
+                        ? 'fill-blue-700 dark:fill-blue-400'
+                        : 'fill-slate-700 dark:fill-slate-300'
                     }`}
                   >
                     {pt.el.symbol}
@@ -454,7 +459,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
                     x={cx}
                     y={H - 9}
                     textAnchor="middle"
-                    className="fill-slate-400 text-[8.5px] tabular-nums"
+                    className="fill-slate-400 text-[8.5px] tabular-nums dark:fill-slate-500"
                   >
                     {pt.el.number}
                   </text>
@@ -465,36 +470,36 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
         </div>
 
         {/* Physical & Periodic Explanation Deck */}
-        <div className="xl:col-span-4 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="xl:col-span-4 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/70">
           <div className="space-y-3">
-            <div className="border-b border-slate-200 pb-2.5">
-              <p className="text-[11px] font-semibold text-slate-500">
+            <div className="border-b border-slate-200 pb-2.5 dark:border-slate-800">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 Physical Basis · {scopeLabel}
               </p>
-              <h5 className="mt-0.5 text-sm font-semibold text-slate-900">
+              <h5 className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Why {meta.label} Varies Here
               </h5>
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-700">
+            <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
               <KatexProse text={primaryMechanism} />
             </p>
 
-            <div className="border-t border-slate-200/80 pt-2.5">
-              <p className="text-[11px] font-semibold text-slate-500">Subshell &amp; Pairing Exceptions</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <div className="border-t border-slate-200/80 pt-2.5 dark:border-slate-800">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Subshell &amp; Pairing Exceptions</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 <KatexProse text={meta.anomalyNote} />
               </p>
             </div>
           </div>
 
           {/* Selected Element Readout & Range Summary */}
-          <div className="border-t border-slate-200 pt-3 text-xs text-slate-700 space-y-1.5 tabular-nums">
+          <div className="border-t border-slate-200 pt-3 text-xs text-slate-700 space-y-1.5 tabular-nums dark:border-slate-800 dark:text-slate-300">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-medium text-slate-500">
+              <span className="font-medium text-slate-500 dark:text-slate-400">
                 Selected ({element.symbol}, <KatexInline tex={`Z=${element.number}`} />)
               </span>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
                 {selectedPoint && selectedPoint.val !== null ? (
                   <>
                     {formatMetricNumber(selectedPoint.val, metric, selectedPoint.unbound)}{' '}
@@ -506,7 +511,7 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
               </span>
             </div>
             {seriesStats && (
-              <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-500">
+              <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <span>{scopeLabel} Range</span>
                 <span>
                   {seriesStats.minPt.el.symbol} (

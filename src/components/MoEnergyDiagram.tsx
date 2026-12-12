@@ -38,14 +38,14 @@ function renderElectronArrows(xCenter: number, y: number, count: number) {
   if (count === 0) return null;
   if (count === 1) {
     return (
-      <g stroke="#1d4ed8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <g stroke="var(--diagram-blue)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <line x1={xCenter} y1={y + 8} x2={xCenter} y2={y - 9} />
         <polyline points={`${xCenter - 3.5},${y - 4.5} ${xCenter},${y - 9} ${xCenter + 3.5},${y - 4.5}`} fill="none" />
       </g>
     );
   }
   return (
-    <g stroke="#1d4ed8" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <g stroke="var(--diagram-blue)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       {/* Spin up */}
       <line x1={xCenter - 4.5} y1={y + 8} x2={xCenter - 4.5} y2={y - 9} />
       <polyline points={`${xCenter - 7.5},${y - 4.5} ${xCenter - 4.5},${y - 9} ${xCenter - 1.5},${y - 4.5}`} fill="none" />
@@ -75,25 +75,25 @@ export function MoEnergyDiagram({
   const ao2sBY = ao2sAY + bShift;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="text-xs font-semibold text-slate-900">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
             Molecular Orbital Energy Diagram
           </h4>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             Click any MO level to inspect its LCAO equation and 3D orbital lobes.
           </p>
         </div>
         <div className="flex flex-col items-end gap-1.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-medium text-slate-600">
+            <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
               <KatexInline tex="2s\text{–}2p" /> Mixing:
             </span>
             <div
               role="group"
               aria-label="2s-2p orbital mixing mode"
-              className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+              className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-0.5"
             >
               <button
                 type="button"
@@ -101,8 +101,8 @@ export function MoEnergyDiagram({
                 aria-pressed={spMixingMode === 'auto'}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   spMixingMode === 'auto'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-white'
+                    ? 'bg-slate-900 dark:bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
                 }`}
               >
                 Auto
@@ -114,7 +114,7 @@ export function MoEnergyDiagram({
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   spMixingMode === 'on'
                     ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-emerald-700 hover:bg-emerald-50'
+                    : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50'
                 }`}
               >
                 Mixing On
@@ -126,14 +126,14 @@ export function MoEnergyDiagram({
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   spMixingMode === 'off'
                     ? 'bg-rose-600 text-white shadow-xs'
-                    : 'text-rose-700 hover:bg-rose-50'
+                    : 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50'
                 }`}
               >
                 Mixing Off
               </button>
             </div>
           </div>
-          <span className="text-[10px] font-medium text-slate-500">
+          <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
             {filling.effectiveSpMixing ? (
               <>
                 <KatexInline tex="2s\text{–}2p" /> mixing active
@@ -155,26 +155,26 @@ export function MoEnergyDiagram({
           aria-label={`Molecular orbital energy diagram for ${diatomic.name}`}
         >
           {/* Energy Axis */}
-          <line x1="22" y1="348" x2="22" y2="24" stroke="#94a3b8" strokeWidth="1.2" />
-          <polyline points="18,30 22,22 26,30" fill="none" stroke="#94a3b8" strokeWidth="1.2" />
+          <line x1="22" y1="348" x2="22" y2="24" stroke="var(--diagram-muted)" strokeWidth="1.2" />
+          <polyline points="18,30 22,22 26,30" fill="none" stroke="var(--diagram-muted)" strokeWidth="1.2" />
           <text
             x="14"
             y="188"
             textAnchor="middle"
             transform="rotate(-90 14 188)"
-            className="fill-slate-500 text-[10px] font-medium"
+            className="fill-slate-500 dark:fill-slate-400 text-[10px] font-medium"
           >
             Potential Energy
           </text>
 
           {/* Column Headers */}
-          <text x="72" y="20" textAnchor="middle" className="fill-slate-700 text-[11px] font-semibold">
+          <text x="72" y="20" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px] font-semibold">
             {diatomic.atomASymbol} AOs
           </text>
-          <text x="224" y="20" textAnchor="middle" className="fill-slate-900 text-[11px] font-semibold">
+          <text x="224" y="20" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[11px] font-semibold">
             MO Levels
           </text>
-          <text x="376" y="20" textAnchor="middle" className="fill-slate-700 text-[11px] font-semibold">
+          <text x="376" y="20" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px] font-semibold">
             {diatomic.atomBSymbol} AOs
           </text>
 
@@ -186,16 +186,16 @@ export function MoEnergyDiagram({
               y1={ao2pAY}
               x2={72 + dx + 7}
               y2={ao2pAY}
-              stroke="#64748b"
+              stroke="var(--diagram-muted)"
               strokeWidth="2"
             />
           ))}
-          <text x="72" y={ao2pAY + 16} textAnchor="middle" className="fill-slate-500 text-[10px]">
+          <text x="72" y={ao2pAY + 16} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">
             2p
           </text>
 
-          <line x1="56" y1={ao2sAY} x2="88" y2={ao2sAY} stroke="#64748b" strokeWidth="2" />
-          <text x="72" y={ao2sAY + 16} textAnchor="middle" className="fill-slate-500 text-[10px]">
+          <line x1="56" y1={ao2sAY} x2="88" y2={ao2sAY} stroke="var(--diagram-muted)" strokeWidth="2" />
+          <text x="72" y={ao2sAY + 16} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">
             2s
           </text>
 
@@ -207,16 +207,16 @@ export function MoEnergyDiagram({
               y1={ao2pBY}
               x2={376 + dx + 7}
               y2={ao2pBY}
-              stroke="#64748b"
+              stroke="var(--diagram-muted)"
               strokeWidth="2"
             />
           ))}
-          <text x="376" y={ao2pBY + 16} textAnchor="middle" className="fill-slate-500 text-[10px]">
+          <text x="376" y={ao2pBY + 16} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">
             2p
           </text>
 
-          <line x1="360" y1={ao2sBY} x2="392" y2={ao2sBY} stroke="#64748b" strokeWidth="2" />
-          <text x="376" y={ao2sBY + 16} textAnchor="middle" className="fill-slate-500 text-[10px]">
+          <line x1="360" y1={ao2sBY} x2="392" y2={ao2sBY} stroke="var(--diagram-muted)" strokeWidth="2" />
+          <text x="376" y={ao2sBY + 16} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">
             2s
           </text>
 
@@ -238,7 +238,7 @@ export function MoEnergyDiagram({
                   y1={leftAoY}
                   x2={leftBarEdge}
                   y2={y}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeWidth="1"
                   strokeDasharray="3 3"
                 />
@@ -247,7 +247,7 @@ export function MoEnergyDiagram({
                   y1={rightAoY}
                   x2={rightBarEdge}
                   y2={y}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeWidth="1"
                   strokeDasharray="3 3"
                 />
@@ -281,8 +281,11 @@ export function MoEnergyDiagram({
                         width={barW + 8}
                         height={32}
                         rx={6}
-                        fill={isSelected ? '#eff6ff' : 'transparent'}
-                        stroke={isSelected ? '#2563eb' : 'transparent'}
+                        className={
+                          isSelected
+                            ? 'fill-blue-50 stroke-blue-600 dark:fill-blue-950/60 dark:stroke-blue-400'
+                            : 'fill-transparent stroke-transparent'
+                        }
                         strokeWidth={isSelected ? 1.4 : 0}
                       />
                       <line
@@ -290,7 +293,7 @@ export function MoEnergyDiagram({
                         y1={y}
                         x2={cx + barW / 2}
                         y2={y}
-                        stroke={isSelected ? '#1d4ed8' : '#0f172a'}
+                        stroke={isSelected ? 'var(--diagram-blue)' : 'var(--diagram-ink)'}
                         strokeWidth={isSelected ? 2.6 : 2}
                       />
                       {renderElectronArrows(cx, y, count)}
@@ -305,7 +308,9 @@ export function MoEnergyDiagram({
                     y={y + 20}
                     textAnchor="middle"
                     className={`text-[9px] font-bold tracking-wide ${
-                      tier.isHomo ? 'fill-blue-700' : 'fill-amber-700'
+                      tier.isHomo
+                        ? 'fill-blue-700 dark:fill-blue-400'
+                        : 'fill-amber-700 dark:fill-amber-400'
                     }`}
                   >
                     {tier.isHomo && tier.isLumo
@@ -321,8 +326,8 @@ export function MoEnergyDiagram({
         </svg>
 
         {/* MO Level Dropdown underneath for accessible selection */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-          <label htmlFor="mo-level-select" className="text-xs font-semibold text-slate-700">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-2.5">
+          <label htmlFor="mo-level-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             Inspect Molecular Orbital
           </label>
           <LatexSelect
@@ -347,11 +352,11 @@ export function MoEnergyDiagram({
                   label: (
                     <span className="flex items-center gap-1.5">
                       <KatexInline tex={`\\psi(${lvl.labelTex})`} />
-                      <span className="text-slate-500">
+                      <span className="text-slate-500 dark:text-slate-400">
                         ({lvl.kind === 'bonding' ? 'Bonding' : 'Antibonding'})
                       </span>
                       {roleTag && (
-                        <span className="font-semibold text-blue-700">[{roleTag}]</span>
+                        <span className="font-semibold text-blue-700 dark:text-blue-400">[{roleTag}]</span>
                       )}
                     </span>
                   ),

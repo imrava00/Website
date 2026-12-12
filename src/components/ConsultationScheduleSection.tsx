@@ -476,16 +476,16 @@ export function ConsultationScheduleSection({
     <div
       id="consultation-schedule"
       className={
-        embeddedInAdmin ? '' : 'mt-10 scroll-mt-20 border-t border-slate-200 pt-10'
+        embeddedInAdmin ? '' : 'mt-10 scroll-mt-20 border-t border-slate-200 pt-10 dark:border-slate-800'
       }
     >
       {/* Header + Toolbar */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+          <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
             {embeddedInAdmin ? 'Schedule Calendar' : 'Consultation Calendar'}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             {isEditingActive
               ? 'Click any time slot on the calendar to add Availability or Busy blocks, or click an existing block to edit.'
               : 'Browse weekly available and busy blocks, switch timezones, and click any green slot to request a consultation.'}
@@ -498,7 +498,7 @@ export function ConsultationScheduleSection({
             aria-label="Display timezone"
             value={timezoneId}
             onChange={(e) => setTimezoneId(e.target.value)}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
           >
             {TIMEZONE_OPTIONS.map((tz) => (
               <option key={tz.id} value={tz.id}>
@@ -511,7 +511,7 @@ export function ConsultationScheduleSection({
             <button
               type="button"
               onClick={() => openNewEventModal(todayInTz, 19)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-700 px-3 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-700 px-3 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Add Block
@@ -524,8 +524,8 @@ export function ConsultationScheduleSection({
               onClick={handleToggleEdit}
               className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 isEditingActive
-                  ? 'border-blue-600 bg-blue-50 text-blue-800'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
               }`}
             >
               {adminToken ? (
@@ -535,7 +535,7 @@ export function ConsultationScheduleSection({
                 </>
               ) : (
                 <>
-                  <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                  <Lock className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                   Manage Calendar
                 </>
               )}
@@ -545,8 +545,8 @@ export function ConsultationScheduleSection({
       </div>
 
       {isEditingActive && !embeddedInAdmin && detectedPersistentStorage === false && (
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
           <p className="leading-relaxed">
             <span className="font-semibold">Temporary server storage active:</span> edits on this
             deployment currently write to ephemeral <code className="font-mono">/tmp</code> storage
@@ -559,12 +559,12 @@ export function ConsultationScheduleSection({
       )}
 
       {loadError && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200">
           <span>{loadError}</span>
           <button
             type="button"
             onClick={() => void fetchSchedule()}
-            className="rounded-md border border-rose-300 bg-white px-2.5 py-1 font-medium text-rose-800 hover:bg-rose-100 cursor-pointer"
+            className="rounded-md border border-rose-300 bg-white px-2.5 py-1 font-medium text-rose-800 hover:bg-rose-100 cursor-pointer dark:border-rose-700 dark:bg-slate-900 dark:text-rose-200 dark:hover:bg-rose-900/50"
           >
             Retry
           </button>
@@ -579,17 +579,17 @@ export function ConsultationScheduleSection({
       >
         {/* Google Calendar Weekly Time-Grid */}
         <div
-          className={`overflow-hidden rounded-xl border border-slate-200 bg-white ${
+          className={`overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${
             embeddedInAdmin ? '' : 'lg:col-span-8'
           }`}
         >
           {/* Calendar Top Control Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setWeekOffset(0)}
-                className="h-8 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="h-8 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Today
               </button>
@@ -598,7 +598,7 @@ export function ConsultationScheduleSection({
                   type="button"
                   onClick={() => setWeekOffset((w) => w - 1)}
                   aria-label="Previous week"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -606,23 +606,23 @@ export function ConsultationScheduleSection({
                   type="button"
                   onClick={() => setWeekOffset((w) => w + 1)}
                   aria-label="Next week"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <h3 className="font-serif text-sm font-semibold text-slate-900 sm:text-base tabular-nums">
+              <h3 className="font-serif text-sm font-semibold text-slate-900 sm:text-base tabular-nums dark:text-slate-100">
                 {formatMonthHeader(weekDates)}
               </h3>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-slate-600">
+            <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs border border-emerald-400 bg-emerald-100" />
+                <span className="h-2.5 w-2.5 rounded-xs border border-emerald-400 bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-900/70" />
                 Available
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs border border-rose-300 bg-rose-100" />
+                <span className="h-2.5 w-2.5 rounded-xs border border-rose-300 bg-rose-100 dark:border-rose-700 dark:bg-rose-900/70" />
                 Busy
               </span>
             </div>
@@ -632,8 +632,8 @@ export function ConsultationScheduleSection({
           <div className="overflow-x-auto">
             <div className="min-w-[640px]">
               {/* Day Column Header */}
-              <div className="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-slate-200 bg-white">
-                <div className="flex items-center justify-center border-r border-slate-200 py-2 font-mono text-[10px] font-medium text-slate-400">
+              <div className="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center justify-center border-r border-slate-200 py-2 font-mono text-[10px] font-medium text-slate-400 dark:border-slate-800 dark:text-slate-500">
                   {activeTimezone.abbr}
                 </div>
                 {weekDates.map((ymd) => {
@@ -643,18 +643,18 @@ export function ConsultationScheduleSection({
                   return (
                     <div
                       key={ymd}
-                      className="flex flex-col items-center justify-center border-r border-slate-100 py-2 last:border-r-0"
+                      className="flex flex-col items-center justify-center border-r border-slate-100 py-2 last:border-r-0 dark:border-slate-800"
                     >
                       <span
                         className={`text-[11px] font-medium ${
-                          isToday ? 'text-blue-700' : 'text-slate-500'
+                          isToday ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {DAY_NAMES_SHORT[dow]}
                       </span>
                       <span
                         className={`mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-semibold tabular-nums ${
-                          isToday ? 'bg-blue-700 text-white' : 'text-slate-900'
+                          isToday ? 'bg-blue-700 text-white dark:bg-blue-600' : 'text-slate-900 dark:text-slate-100'
                         }`}
                       >
                         {dayNum}
@@ -667,10 +667,10 @@ export function ConsultationScheduleSection({
               {/* Scrollable 24-Hour Grid */}
               <div
                 ref={scrollContainerRef}
-                className="relative h-[500px] overflow-y-auto bg-white"
+                className="relative h-[500px] overflow-y-auto bg-white dark:bg-slate-950"
               >
                 {loadingEvents && (
-                  <div className="pointer-events-none absolute inset-x-0 top-2 z-20 text-center text-xs text-slate-400">
+                  <div className="pointer-events-none absolute inset-x-0 top-2 z-20 text-center text-xs text-slate-400 dark:text-slate-500">
                     Loading schedule...
                   </div>
                 )}
@@ -680,14 +680,14 @@ export function ConsultationScheduleSection({
                   style={{ height: `${HOURS.length * HOUR_HEIGHT_PX}px` }}
                 >
                   {/* Time Gutter */}
-                  <div className="border-r border-slate-200 bg-slate-50/40">
+                  <div className="border-r border-slate-200 bg-slate-50/40 dark:border-slate-800 dark:bg-slate-900/70">
                     {HOURS.map((hr) => (
                       <div
                         key={hr}
                         style={{ height: `${HOUR_HEIGHT_PX}px` }}
-                        className="relative border-b border-slate-100 pr-2 text-right"
+                        className="relative border-b border-slate-100 pr-2 text-right dark:border-slate-800/80"
                       >
-                        <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                        <span className="font-mono text-[10px] text-slate-400 tabular-nums dark:text-slate-500">
                           {String(hr).padStart(2, '0')}:00
                         </span>
                       </div>
@@ -701,8 +701,8 @@ export function ConsultationScheduleSection({
                     return (
                       <div
                         key={ymd}
-                        className={`relative border-r border-slate-200/80 last:border-r-0 ${
-                          isToday ? 'bg-blue-50/15' : ''
+                        className={`relative border-r border-slate-200/80 last:border-r-0 dark:border-slate-800 ${
+                          isToday ? 'bg-blue-50/15 dark:bg-blue-950/20' : ''
                         }`}
                       >
                         {/* Hour Grid Cells */}
@@ -716,9 +716,9 @@ export function ConsultationScheduleSection({
                                 ? `Add block on ${ymd} at ${String(hr).padStart(2, '0')}:00`
                                 : undefined
                             }
-                            className={`border-b border-slate-100 ${
+                            className={`border-b border-slate-100 dark:border-slate-800/70 ${
                               isEditingActive
-                                ? 'cursor-pointer hover:bg-blue-50/50 transition-colors'
+                                ? 'cursor-pointer hover:bg-blue-50/50 transition-colors dark:hover:bg-blue-950/40'
                                 : ''
                             }`}
                           />
@@ -755,11 +755,11 @@ export function ConsultationScheduleSection({
                               className={`absolute z-10 overflow-hidden rounded-md border px-1.5 py-1 text-left transition-all ${
                                 isAvailable
                                   ? isSelected
-                                    ? 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/30 cursor-pointer'
-                                    : 'border-emerald-300 bg-emerald-50/95 text-emerald-950 hover:bg-emerald-100 cursor-pointer'
+                                    ? 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-600/30 cursor-pointer dark:border-blue-500 dark:bg-blue-950/80 dark:text-blue-100 dark:ring-blue-500/40'
+                                    : 'border-emerald-300 bg-emerald-50/95 text-emerald-950 hover:bg-emerald-100 cursor-pointer dark:border-emerald-700/80 dark:bg-emerald-950/75 dark:text-emerald-100 dark:hover:bg-emerald-900/80'
                                   : isEditingActive
-                                  ? 'border-rose-300 bg-rose-50/90 text-rose-950 hover:bg-rose-100 cursor-pointer'
-                                  : 'border-rose-200 bg-rose-50/80 text-rose-900 cursor-default'
+                                  ? 'border-rose-300 bg-rose-50/90 text-rose-950 hover:bg-rose-100 cursor-pointer dark:border-rose-700/80 dark:bg-rose-950/75 dark:text-rose-100 dark:hover:bg-rose-900/80'
+                                  : 'border-rose-200 bg-rose-50/80 text-rose-900 cursor-default dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200'
                               }`}
                             >
                               <p className="truncate font-mono text-[10px] font-semibold leading-tight tabular-nums">
@@ -787,15 +787,15 @@ export function ConsultationScheduleSection({
 
         {/* Visitor Direct Booking Request Sidebar (hidden inside Admin tab) */}
         {!embeddedInAdmin && (
-          <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
-            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-slate-800">
               <div className="flex items-start gap-2.5 min-w-0">
-                <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 <div className="min-w-0">
-                  <h3 className="font-serif text-base font-semibold text-slate-900">
+                  <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-slate-100">
                     Book a Consultation
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
+                  <p className="mt-0.5 text-xs text-slate-600 tabular-nums dark:text-slate-300">
                     {activeSlotSummary}
                   </p>
                 </div>
@@ -804,7 +804,7 @@ export function ConsultationScheduleSection({
                 <button
                   type="button"
                   onClick={() => setUseFlexibleTime((v) => !v)}
-                  className="shrink-0 text-[11px] font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer"
+                  className="shrink-0 text-[11px] font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                 >
                   {useFlexibleTime ? 'Use slot' : 'Flexible'}
                 </button>
@@ -813,18 +813,18 @@ export function ConsultationScheduleSection({
 
             {submittedRequest ? (
               <div className="mt-4 space-y-4">
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                  <div className="flex items-center gap-2 text-emerald-800">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-800/70 dark:bg-emerald-950/50">
+                  <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-semibold">Request Received</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                  <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     Thank you, <span className="font-semibold">{submittedRequest.studentName}</span>.
                     Your request for <span className="font-semibold">{submittedRequest.topic}</span>{' '}
                     ({submittedRequest.displaySummary}) has been saved. Imanuel will follow up at{' '}
-                    <span className="font-medium text-slate-900">{submittedRequest.contactEmail}</span>.
+                    <span className="font-medium text-slate-900 dark:text-slate-100">{submittedRequest.contactEmail}</span>.
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-slate-500">
+                  <p className="mt-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     Ref: {submittedRequest.id}
                   </p>
                 </div>
@@ -832,7 +832,7 @@ export function ConsultationScheduleSection({
                 <button
                   type="button"
                   onClick={() => setSubmittedRequest(null)}
-                  className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   Submit Another Request
                 </button>
@@ -842,7 +842,7 @@ export function ConsultationScheduleSection({
                 <div>
                   <label
                     htmlFor="consultation-topic"
-                    className="block text-xs font-medium text-slate-700"
+                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
                     Consultation Focus
                   </label>
@@ -850,7 +850,7 @@ export function ConsultationScheduleSection({
                     id="consultation-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
                   >
                     {CONSULTATION_TOPICS.map((item) => (
                       <option key={item} value={item}>
@@ -863,9 +863,9 @@ export function ConsultationScheduleSection({
                 <div>
                   <label
                     htmlFor="consultation-name"
-                    className="block text-xs font-medium text-slate-700"
+                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    Student or Parent Name <span className="text-rose-600">*</span>
+                    Student or Parent Name <span className="text-rose-600 dark:text-rose-400">*</span>
                   </label>
                   <input
                     id="consultation-name"
@@ -874,7 +874,7 @@ export function ConsultationScheduleSection({
                     value={studentName}
                     onChange={(e) => setStudentName(e.target.value)}
                     placeholder="Your full name"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                   />
                 </div>
 
@@ -882,9 +882,9 @@ export function ConsultationScheduleSection({
                   <div>
                     <label
                       htmlFor="consultation-email"
-                      className="block text-xs font-medium text-slate-700"
+                      className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                     >
-                      Email Address <span className="text-rose-600">*</span>
+                      Email Address <span className="text-rose-600 dark:text-rose-400">*</span>
                     </label>
                     <input
                       id="consultation-email"
@@ -893,13 +893,13 @@ export function ConsultationScheduleSection({
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="consultation-phone"
-                      className="block text-xs font-medium text-slate-700"
+                      className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                     >
                       WhatsApp / Phone
                     </label>
@@ -909,7 +909,7 @@ export function ConsultationScheduleSection({
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="Optional"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -917,7 +917,7 @@ export function ConsultationScheduleSection({
                 <div>
                   <label
                     htmlFor="consultation-notes"
-                    className="block text-xs font-medium text-slate-700"
+                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
                     Grade / Exam Goal (optional)
                   </label>
@@ -927,12 +927,12 @@ export function ConsultationScheduleSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g., Grade 11 IB HL Chemistry, or OSN Kimia prep"
-                    className="mt-1 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                    className="mt-1 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500"
                   />
                 </div>
 
                 {bookingError && (
-                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200">
                     {bookingError}
                   </p>
                 )}
@@ -940,21 +940,21 @@ export function ConsultationScheduleSection({
                 <button
                   type="submit"
                   disabled={submittingBooking}
-                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   {submittingBooking ? 'Sending Request...' : 'Submit Booking Request'}
                 </button>
 
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
                   <button
                     type="button"
                     onClick={() => void handleCopyRequest()}
-                    className="inline-flex items-center gap-1 hover:text-slate-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 hover:text-slate-800 cursor-pointer dark:hover:text-slate-200"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                        <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                         Copied details
                       </>
                     ) : (
@@ -966,7 +966,7 @@ export function ConsultationScheduleSection({
                   </button>
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-1 hover:text-blue-700 hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1 hover:text-blue-700 hover:underline underline-offset-4 dark:hover:text-blue-400"
                   >
                     <Mail className="h-3 w-3" aria-hidden="true" />
                     Send via email app

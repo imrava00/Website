@@ -118,7 +118,7 @@ function createScreenScaleTexture(): THREE.CanvasTexture {
 
     // Angle scale strip along top edge (32 deg to 84 deg)
     ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 20px ui-monospace, monospace';
+    ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
     for (let deg = 35; deg <= 80; deg += 5) {
       const x = ((deg - 32) / (84 - 32)) * 1024;
@@ -896,7 +896,7 @@ export function RydbergPrismViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

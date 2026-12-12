@@ -468,12 +468,12 @@ export function CyclicVoltammetrySection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Editorial Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="cyclic-voltammetry" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           3-Electrode Potentiostat &amp; Cyclic Voltammetry Lab
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Sweep potential across a glassy carbon Working Electrode (<KatexInline tex="\mathrm{WE}" />)
           against an <KatexInline tex="\mathrm{Ag/AgCl}" /> Reference (<KatexInline tex="\mathrm{RE}" />)
           and helical <KatexInline tex="\mathrm{Pt}" /> Counter (<KatexInline tex="\mathrm{CE}" />),
@@ -486,11 +486,11 @@ export function CyclicVoltammetrySection() {
       {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Control Panel */}
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <label
               htmlFor="cv-analyte-select"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
               1. Redox Analyte Couple
             </label>
@@ -498,7 +498,7 @@ export function CyclicVoltammetrySection() {
               id="cv-analyte-select"
               value={analyteId}
               onChange={(e) => handleSelectAnalyte(e.target.value as AnalyteId)}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 cursor-pointer"
             >
               {ANALYTES.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -508,9 +508,9 @@ export function CyclicVoltammetrySection() {
               ))}
             </select>
 
-            <div className="mt-2 flex items-center justify-between border-b border-slate-100 pb-2 text-xs text-slate-700">
+            <div className="mt-2 flex items-center justify-between border-b border-slate-100 pb-2 text-xs text-slate-700 dark:border-slate-800 dark:text-slate-300">
               <KatexInline tex={analyte.coupleTex} />
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 <KatexInline tex={`n = ${analyte.nElectrons}`} /> ·{' '}
                 <KatexInline
                   tex={`E^{\\circ\\prime} = ${analyte.e0PrimeV >= 0 ? '+' : ''}${analyte.e0PrimeV.toFixed(
@@ -519,18 +519,18 @@ export function CyclicVoltammetrySection() {
                 />
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={analyte.note} />
             </p>
           </div>
 
-          <div className="space-y-3 border-t border-slate-100 pt-3.5">
+          <div className="space-y-3 border-t border-slate-100 pt-3.5 dark:border-slate-800">
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="cv-scan-slider">
                   2. Scan Rate <KatexInline tex="\nu" />
                 </label>
-                <span className="font-mono text-blue-700 tabular-nums">
+                <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                   <KatexInline tex={`${scanRateMvs.toFixed(0)}\\;\\mathrm{mV\\,s^{-1}}`} />
                 </span>
               </div>
@@ -542,16 +542,16 @@ export function CyclicVoltammetrySection() {
                 step={5}
                 value={scanRateMvs}
                 onChange={(e) => setScanRateMvs(Number(e.target.value))}
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="cv-conc-slider">
                   3. Bulk Concentration <KatexInline tex="C^*" />
                 </label>
-                <span className="font-mono text-slate-800 tabular-nums">
+                <span className="font-mono text-slate-800 dark:text-slate-200 tabular-nums">
                   <KatexInline tex={`${concMm.toFixed(1)}\\;\\mathrm{mM}`} />
                 </span>
               </div>
@@ -563,16 +563,16 @@ export function CyclicVoltammetrySection() {
                 step={0.1}
                 value={concMm}
                 onChange={(e) => setConcMm(Number(e.target.value))}
-                className="mt-1 w-full accent-slate-800 cursor-pointer"
+                className="mt-1 w-full accent-slate-800 dark:accent-slate-400 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="cv-k0-slider">
                   4. Heterogeneous Rate <KatexInline tex="k^0" />
                 </label>
-                <span className="font-mono text-emerald-700 tabular-nums">
+                <span className="font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
                   <KatexInline tex={`${formatSciTex(k0Cms)}\\;\\mathrm{cm\\,s^{-1}}`} />
                 </span>
               </div>
@@ -584,16 +584,16 @@ export function CyclicVoltammetrySection() {
                 step={0.05}
                 value={logK0}
                 onChange={(e) => setLogK0(Number(e.target.value))}
-                className="mt-1 w-full accent-emerald-700 cursor-pointer"
+                className="mt-1 w-full accent-emerald-700 dark:accent-emerald-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="cv-ru-slider">
                   5. Solution Resistance <KatexInline tex="R_u" />
                 </label>
-                <span className="font-mono text-amber-700 tabular-nums">
+                <span className="font-mono text-amber-700 dark:text-amber-400 tabular-nums">
                   <KatexInline tex={`${ruOhm.toFixed(0)}\\;\\Omega`} />
                 </span>
               </div>
@@ -605,15 +605,15 @@ export function CyclicVoltammetrySection() {
                 step={5}
                 value={ruOhm}
                 onChange={(e) => setRuOhm(Number(e.target.value))}
-                className="mt-1 w-full accent-amber-600 cursor-pointer"
+                className="mt-1 w-full accent-amber-600 dark:accent-amber-500 cursor-pointer"
               />
             </div>
           </div>
 
-          <div className="space-y-2.5 border-t border-slate-100 pt-3.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="space-y-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
               <span>6. Triangular Sweep Cycle</span>
-              <span className="font-mono text-slate-600 tabular-nums">
+              <span className="font-mono text-slate-600 dark:text-slate-400 tabular-nums">
                 <KatexInline
                   tex={`E = ${cursorPt.potentialV >= 0 ? '+' : ''}${cursorPt.potentialV.toFixed(
                     3
@@ -632,7 +632,7 @@ export function CyclicVoltammetrySection() {
                 setIsPlaying(false);
                 setSweepProgress(Number(e.target.value));
               }}
-              className="w-full accent-blue-700 cursor-pointer"
+              className="w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
             />
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -640,8 +640,8 @@ export function CyclicVoltammetrySection() {
                 onClick={() => setIsPlaying((v) => !v)}
                 className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isPlaying
-                    ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800'
-                    : 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800'
+                    ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200'
+                    : 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500'
                 }`}
               >
                 {isPlaying ? (
@@ -662,7 +662,7 @@ export function CyclicVoltammetrySection() {
                   setSweepProgress(0);
                   setIsPlaying(true);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Restart Cycle
@@ -674,8 +674,8 @@ export function CyclicVoltammetrySection() {
               onClick={() => setDegassing((v) => !v)}
               className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 degassing
-                  ? 'border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100'
-                  : 'border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                  ? 'border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200 dark:hover:bg-sky-900/60'
+                  : 'border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200 dark:hover:bg-amber-900/60'
               }`}
             >
               <Wind className="h-3.5 w-3.5" aria-hidden="true" />
@@ -718,7 +718,7 @@ export function CyclicVoltammetrySection() {
             eMaxV={analyte.eMaxV}
             peakAbsUa={peakAbsUa}
           />
-          <p className="px-1 text-xs leading-relaxed text-slate-500">
+          <p className="px-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             <KatexProse
               text={`Electron pulses flow along the $\\mathrm{WE}$ (green) and $\\mathrm{CE}$ (red) leads at rates proportional to $|I|$, while the 3-layer plume below the glassy carbon disk tracks the shifting surface $[\\mathrm{Ox}]/[\\mathrm{Red}]$ ratio across $\\delta_D \\approx ${sim.diffusionLayerUm.toFixed(
                 0
@@ -729,16 +729,16 @@ export function CyclicVoltammetrySection() {
       </div>
 
       {/* Full-Width 4-Column Quantitative KPI Strip */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100 dark:lg:divide-slate-800">
           <div className="lg:pr-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Peak Splitting <KatexInline tex="\Delta E_p" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               <KatexInline tex={`${sim.deltaEpMv.toFixed(1)}\\;\\mathrm{mV}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Nernst limit:{' '}
               <KatexInline tex={`${idealNernstDeltaEpMv.toFixed(1)}\\;\\mathrm{mV}`} /> (
               <KatexInline tex={`n=${analyte.nElectrons}`} />)
@@ -746,15 +746,15 @@ export function CyclicVoltammetrySection() {
           </div>
 
           <div className="lg:px-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Half-Wave Potential <KatexInline tex="E_{1/2}" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-blue-700 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               <KatexInline
                 tex={`${sim.eHalfV >= 0 ? '+' : ''}${sim.eHalfV.toFixed(3)}\\;\\mathrm{V}`}
               />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline
                 tex={`E_{p,a}=${sim.epaV.toFixed(3)}\\;\\mathrm{V},\\;E_{p,c}=${sim.epcV.toFixed(
                   3
@@ -764,22 +764,22 @@ export function CyclicVoltammetrySection() {
           </div>
 
           <div className="lg:px-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Anodic Peak Current <KatexInline tex="I_{p,a}" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               <KatexInline tex={`+${sim.ipaUa.toFixed(1)}\\;\\mu\\mathrm{A}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex={`|I_{p,a}/I_{p,c}| = ${peakRatio.toFixed(2)}`} />
             </p>
           </div>
 
           <div className="lg:pl-6">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Matsuda–Ayabe <KatexInline tex="\Lambda" />
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               <KatexInline
                 tex={`\\Lambda = ${
                   sim.lambdaParam >= 10
@@ -788,7 +788,7 @@ export function CyclicVoltammetrySection() {
                 }`}
               />
             </p>
-            <p className="mt-1 text-xs text-slate-500">{reversibilityLabel}</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{reversibilityLabel}</p>
           </div>
         </div>
       </div>
@@ -796,14 +796,14 @@ export function CyclicVoltammetrySection() {
       {/* Synchronized Dual-Plot Diagnostic Row */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Cyclic Voltammogram (IUPAC Convention) */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <Activity className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <Activity className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
               Cyclic Voltammogram (IUPAC: <KatexInline tex="+E" /> right, Anodic{' '}
               <KatexInline tex="+I" /> up)
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400">
               <KatexInline
                 tex={`E^{\\circ\\prime} = ${analyte.e0PrimeV >= 0 ? '+' : ''}${analyte.e0PrimeV.toFixed(
                   3
@@ -816,7 +816,7 @@ export function CyclicVoltammetrySection() {
           <div className="relative mt-3 pb-5 pl-6">
             <svg
               viewBox={`0 0 ${cvW} ${cvH}`}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50/70"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60"
               role="img"
               aria-label="Cyclic voltammogram current versus applied potential curve"
             >
@@ -825,7 +825,7 @@ export function CyclicVoltammetrySection() {
                 x2={cvW - padR}
                 y1={mapY(0)}
                 y2={mapY(0)}
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1"
                 strokeDasharray="4 3"
               />
@@ -851,7 +851,7 @@ export function CyclicVoltammetrySection() {
                       x2={cvW - padR}
                       y1={y}
                       y2={y}
-                      stroke="rgba(148,163,184,0.22)"
+                      stroke="var(--diagram-grid)"
                       strokeWidth="1"
                     />
                     <text
@@ -859,8 +859,8 @@ export function CyclicVoltammetrySection() {
                       y={y + 3}
                       textAnchor="end"
                       fontSize="9.5"
-                      fill="#64748b"
-                      fontFamily="ui-monospace, monospace"
+                      fill="var(--diagram-muted)"
+                      fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                     >
                       {yVal.toFixed(0)}
                     </text>
@@ -878,7 +878,7 @@ export function CyclicVoltammetrySection() {
                       x2={x}
                       y1={padT}
                       y2={cvH - padB}
-                      stroke="rgba(148,163,184,0.18)"
+                      stroke="var(--diagram-grid)"
                       strokeWidth="1"
                     />
                     <text
@@ -886,8 +886,8 @@ export function CyclicVoltammetrySection() {
                       y={cvH - padB + 14}
                       textAnchor="middle"
                       fontSize="9.5"
-                      fill="#64748b"
-                      fontFamily="ui-monospace, monospace"
+                      fill="var(--diagram-muted)"
+                      fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                     >
                       {eVal.toFixed(2)}
                     </text>
@@ -898,46 +898,46 @@ export function CyclicVoltammetrySection() {
               <path
                 d={fullPathD}
                 fill="none"
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1.4"
                 strokeOpacity="0.45"
               />
               <path
                 d={tracedPathD}
                 fill="none"
-                stroke="#1d4ed8"
+                stroke="var(--diagram-blue)"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
 
-              <circle cx={mapX(sim.epaV)} cy={mapY(sim.ipaUa)} r={3.8} fill="#059669" />
-              <circle cx={mapX(sim.epcV)} cy={mapY(sim.ipcUa)} r={3.8} fill="#dc2626" />
+              <circle cx={mapX(sim.epaV)} cy={mapY(sim.ipaUa)} r={3.8} fill="#10b981" />
+              <circle cx={mapX(sim.epcV)} cy={mapY(sim.ipcUa)} r={3.8} fill="#f43f5e" />
 
               <circle
                 cx={mapX(cursorPt.potentialV)}
                 cy={mapY(cursorPt.currentUa)}
                 r={5.5}
                 fill="#f59e0b"
-                stroke="#0f172a"
+                stroke="var(--diagram-ink)"
                 strokeWidth="1.5"
               />
             </svg>
 
-            <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600">
+            <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400">
               <KatexInline tex="I\;(\mu\mathrm{A})" />
             </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
               <KatexInline tex="E\;(\mathrm{V\;\text{vs.}\;Ag/AgCl})" />
             </div>
           </div>
         </div>
 
         {/* Right: Tabbed Live Concentration Profile C(x,t) & Randles-Sevcik Check */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <Layers className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <Layers className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               {secondaryTab === 'profile' ? (
                 <span>
                   Diffusion Profile <KatexInline tex="C(x,t)/C^*" />
@@ -950,14 +950,14 @@ export function CyclicVoltammetrySection() {
               )}
             </span>
 
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setSecondaryTab('profile')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   secondaryTab === 'profile'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 <KatexInline tex="C(x,t)" /> Layer
@@ -967,8 +967,8 @@ export function CyclicVoltammetrySection() {
                 onClick={() => setSecondaryTab('randles')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   secondaryTab === 'randles'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 <KatexInline tex="I_p \propto \nu^{1/2}" />
@@ -980,7 +980,7 @@ export function CyclicVoltammetrySection() {
             <div className="relative mt-3 pb-5 pl-6">
               <svg
                 viewBox={`0 0 ${cpW} ${cpH}`}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/70"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60"
                 role="img"
                 aria-label="Live oxidized and reduced concentration gradient from electrode surface into bulk solution"
               >
@@ -991,15 +991,15 @@ export function CyclicVoltammetrySection() {
                       x2={cpW - cpPadR}
                       y1={mapCpY(f)}
                       y2={mapCpY(f)}
-                      stroke="rgba(148,163,184,0.22)"
+                      stroke="var(--diagram-grid)"
                     />
                     <text
                       x={cpPadL - 6}
                       y={mapCpY(f) + 3}
                       textAnchor="end"
                       fontSize="9.5"
-                      fill="#64748b"
-                      fontFamily="ui-monospace, monospace"
+                      fill="var(--diagram-muted)"
+                      fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                     >
                       {f.toFixed(2)}
                     </text>
@@ -1015,8 +1015,8 @@ export function CyclicVoltammetrySection() {
                       y={cpH - cpPadB + 14}
                       textAnchor="middle"
                       fontSize="9.5"
-                      fill="#64748b"
-                      fontFamily="ui-monospace, monospace"
+                      fill="var(--diagram-muted)"
+                      fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                     >
                       {xVal.toFixed(0)}
                     </text>
@@ -1029,33 +1029,33 @@ export function CyclicVoltammetrySection() {
                     x2={mapCpX(sim.diffusionLayerUm)}
                     y1={cpPadT}
                     y2={cpH - cpPadB}
-                    stroke="#0284c7"
+                    stroke="#0ea5e9"
                     strokeDasharray="3 3"
-                    strokeOpacity="0.6"
+                    strokeOpacity="0.65"
                   />
                 )}
 
-                <path d={redPathD} fill="none" stroke="#d97706" strokeWidth="2.3" />
-                <path d={oxPathD} fill="none" stroke="#1d4ed8" strokeWidth="2.3" />
+                <path d={redPathD} fill="none" stroke="var(--diagram-amber)" strokeWidth="2.3" />
+                <path d={oxPathD} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.3" />
 
-                <circle cx={mapCpX(0)} cy={mapCpY(1 - cursorPt.surfaceOxFrac)} r={4} fill="#d97706" />
-                <circle cx={mapCpX(0)} cy={mapCpY(cursorPt.surfaceOxFrac)} r={4} fill="#1d4ed8" />
+                <circle cx={mapCpX(0)} cy={mapCpY(1 - cursorPt.surfaceOxFrac)} r={4} fill="var(--diagram-amber)" />
+                <circle cx={mapCpX(0)} cy={mapCpY(cursorPt.surfaceOxFrac)} r={4} fill="var(--diagram-blue)" />
               </svg>
 
-              <div className="pointer-events-none absolute right-5 top-2 flex items-center gap-3 rounded bg-white/90 px-2 py-0.5 text-[10px] text-slate-700">
+              <div className="pointer-events-none absolute right-5 top-2 flex items-center gap-3 rounded bg-white/90 px-2 py-0.5 text-[10px] text-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2 w-2.5 rounded-xs bg-amber-600" />
+                  <span className="h-2 w-2.5 rounded-xs bg-amber-600 dark:bg-amber-400" />
                   <KatexInline tex="[\mathrm{Red}]" />
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2 w-2.5 rounded-xs bg-blue-700" />
+                  <span className="h-2 w-2.5 rounded-xs bg-blue-700 dark:bg-blue-400" />
                   <KatexInline tex="[\mathrm{Ox}]" />
                 </span>
               </div>
-              <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="C(x)/C^*" />
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="x\;(\mu\mathrm{m}\;\text{from WE surface})" />
               </div>
             </div>
@@ -1063,7 +1063,7 @@ export function CyclicVoltammetrySection() {
             <div className="relative mt-3 pb-5 pl-6">
               <svg
                 viewBox={`0 0 ${rsW} ${rsH}`}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/70"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60"
                 role="img"
                 aria-label="Randles-Sevcik peak current versus square root of scan rate"
               >
@@ -1072,7 +1072,7 @@ export function CyclicVoltammetrySection() {
                   x2={rsW - rsPadR}
                   y1={rsH - rsPadB}
                   y2={rsH - rsPadB}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeWidth="1"
                 />
                 <line
@@ -1080,7 +1080,7 @@ export function CyclicVoltammetrySection() {
                   x2={rsPadL}
                   y1={rsPadT}
                   y2={rsH - rsPadB}
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeWidth="1"
                 />
 
@@ -1093,8 +1093,8 @@ export function CyclicVoltammetrySection() {
                       y={mapRsY(iVal) + 3}
                       textAnchor="end"
                       fontSize="9.5"
-                      fill="#64748b"
-                      fontFamily="ui-monospace, monospace"
+                      fill="var(--diagram-muted)"
+                      fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                     >
                       {iVal.toFixed(0)}
                     </text>
@@ -1108,8 +1108,8 @@ export function CyclicVoltammetrySection() {
                     y={rsH - rsPadB + 14}
                     textAnchor="middle"
                     fontSize="9.5"
-                    fill="#64748b"
-                    fontFamily="ui-monospace, monospace"
+                    fill="var(--diagram-muted)"
+                    fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
                   >
                     {Math.sqrt(rate).toFixed(1)}
                   </text>
@@ -1120,7 +1120,7 @@ export function CyclicVoltammetrySection() {
                   y1={mapRsY(0)}
                   x2={mapRsX(Math.sqrt(500))}
                   y2={mapRsY(randlesSeries[randlesSeries.length - 1].idealUa)}
-                  stroke="#94a3b8"
+                  stroke="var(--diagram-faint)"
                   strokeWidth="1.6"
                   strokeDasharray="4 4"
                 />
@@ -1135,7 +1135,7 @@ export function CyclicVoltammetrySection() {
                     )
                     .join(' ')}
                   fill="none"
-                  stroke="#059669"
+                  stroke="var(--diagram-emerald)"
                   strokeWidth="2.2"
                 />
 
@@ -1145,7 +1145,7 @@ export function CyclicVoltammetrySection() {
                     cx={mapRsX(pt.sqrtRate)}
                     cy={mapRsY(pt.ipaUa)}
                     r={3.2}
-                    fill="#059669"
+                    fill="var(--diagram-emerald)"
                   />
                 ))}
 
@@ -1153,16 +1153,16 @@ export function CyclicVoltammetrySection() {
                   cx={mapRsX(Math.sqrt(scanRateMvs))}
                   cy={mapRsY(sim.ipaUa)}
                   r={5.2}
-                  fill="#1d4ed8"
-                  stroke="#ffffff"
+                  fill="var(--diagram-blue)"
+                  stroke="var(--diagram-surface)"
                   strokeWidth="1.5"
                 />
               </svg>
 
-              <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="I_{p,a}\;(\mu\mathrm{A})" />
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="\nu^{1/2}\;(\mathrm{mV^{1/2}\,s^{-1/2}})" />
               </div>
             </div>

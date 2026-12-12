@@ -760,36 +760,36 @@ export function PiOrbitalViewer3D({
   }, [autoRotate]);
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
       {/* Top-Left Minimal Spec Header */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-sm rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-          <span className="font-semibold text-slate-800">{moleculeName}</span>
+      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-sm rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <span className="font-semibold text-slate-800 dark:text-slate-100">{moleculeName}</span>
           <span aria-hidden="true">·</span>
-          <KatexInline tex={formulaTex} className="font-semibold text-slate-700" />
+          <KatexInline tex={formulaTex} className="font-semibold text-slate-700 dark:text-slate-200" />
           {badgeText && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="font-semibold text-blue-700">{badgeText}</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{badgeText}</span>
             </>
           )}
         </div>
-        <h3 className="mt-0.5 text-base font-semibold text-slate-900">
+        <h3 className="mt-0.5 text-base font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={levelLabelTex} />{' '}
-          <span className="ml-1.5 text-xs font-mono font-medium text-slate-600">
+          <span className="ml-1.5 text-xs font-mono font-medium text-slate-600 dark:text-slate-400">
             (<KatexInline tex={energyTex} />)
           </span>
         </h3>
-        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600">
+        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-300">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600 dark:bg-blue-500" aria-hidden="true" />
             <KatexInline tex="\psi > 0" />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600 dark:bg-rose-500" aria-hidden="true" />
             <KatexInline tex="\psi < 0" />
           </span>
-          <span className="text-slate-500 font-mono">
+          <span className="text-slate-500 font-mono dark:text-slate-400">
             {nodalCount} {nodalCount === 1 ? 'node' : 'nodes'}
           </span>
         </div>
@@ -803,8 +803,8 @@ export function PiOrbitalViewer3D({
       >
         {webglUnavailable && (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <p className="text-sm font-semibold text-slate-800">3D WebGL Viewer Unavailable</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-600">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">3D WebGL Viewer Unavailable</p>
+            <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">
               {moleculeName} (<KatexInline tex={formulaTex} />) · <KatexInline tex={levelLabelTex} />.
             </p>
           </div>
@@ -816,7 +816,7 @@ export function PiOrbitalViewer3D({
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-slate-100 cursor-pointer"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-slate-100 cursor-pointer dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           {dockCollapsed ? (
             <>
@@ -832,7 +832,7 @@ export function PiOrbitalViewer3D({
         </button>
 
         {!dockCollapsed && (
-          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-sm">
+          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900/95">
             <div className="flex flex-wrap items-center gap-1.5">
               <LatexSelect
                 id="pi-surface-mode"
@@ -867,8 +867,8 @@ export function PiOrbitalViewer3D({
                 aria-pressed={showNodes}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showNodes
-                    ? 'border-blue-700 bg-blue-50 text-blue-800'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-blue-700 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 Nodal Planes ({nodalCount})
@@ -879,8 +879,8 @@ export function PiOrbitalViewer3D({
                 aria-pressed={showHydrogens}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showHydrogens
-                    ? 'border-slate-900 bg-slate-100 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 bg-slate-100 text-slate-900 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 Hydrogens
@@ -894,8 +894,8 @@ export function PiOrbitalViewer3D({
                 aria-pressed={autoRotate}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   autoRotate
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-500 dark:bg-blue-600'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 Orbit
@@ -904,7 +904,7 @@ export function PiOrbitalViewer3D({
                 type="button"
                 onClick={() => sceneControlRef.current?.resetCamera()}
                 aria-label="Reset camera view"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset

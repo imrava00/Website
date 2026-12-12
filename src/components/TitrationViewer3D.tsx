@@ -64,7 +64,7 @@ function createBuretteScaleTexture(maxAniso: number): THREE.CanvasTexture {
     // Volumetric 0 to 50 mL graduation marks printed on front of glass cylinder
     ctx.strokeStyle = 'rgba(241, 245, 249, 0.9)';
     ctx.fillStyle = 'rgba(248, 250, 252, 0.95)';
-    ctx.font = 'bold 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
 
@@ -85,7 +85,7 @@ function createBuretteScaleTexture(maxAniso: number): THREE.CanvasTexture {
         ctx.fillText(`${ml}`, 162, y);
       }
     }
-    ctx.font = 'bold 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 16px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('mL', 162, 22);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -105,22 +105,22 @@ function drawPhMeterScreen(canvas: HTMLCanvasElement, ph: number, volMl: number)
   ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
 
   ctx.fillStyle = '#5eead4';
-  ctx.font = 'bold 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = 'bold 22px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText('DIGITAL pH METER', 22, 38);
 
   ctx.fillStyle = '#ccfbf1';
-  ctx.font = 'bold 64px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = 'bold 64px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'right';
   ctx.fillText(ph.toFixed(2), canvas.width - 26, 108);
 
   ctx.fillStyle = '#99f6e4';
-  ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = '600 22px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText('pH', 24, 104);
 
   ctx.fillStyle = '#5eead4';
-  ctx.font = '500 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.font = '500 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.fillText(`25.0 °C · V = ${volMl.toFixed(2)} mL`, 24, 150);
 }
 
@@ -896,7 +896,7 @@ export function TitrationViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

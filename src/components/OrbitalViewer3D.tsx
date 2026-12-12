@@ -26,14 +26,16 @@ function chemToWorld(cx: number, cy: number, cz: number): [number, number, numbe
 }
 
 function createAxisLabelSprite(text: string): THREE.Sprite {
+  const isDark =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
   const canvas = document.createElement('canvas');
   canvas.width = 96;
   canvas.height = 96;
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.clearRect(0, 0, 96, 96);
-    ctx.fillStyle = '#334155';
-    ctx.font = 'italic 600 54px Georgia, serif';
+    ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+    ctx.font = 'italic 600 54px "CMU Serif", "KaTeX_Math", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, 48, 48);
@@ -654,9 +656,21 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
     });
     resizeObserver.observe(container);
 
+    const themeObserver = new MutationObserver(() => {
+      rebuildOrbital();
+      requestRender();
+    });
+    if (typeof document !== 'undefined') {
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    }
+
     requestRender();
 
     return () => {
+      themeObserver.disconnect();
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();
@@ -679,24 +693,24 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
   }, [autoRotate]);
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
       {/* Top-Left Minimal Wavefunction Overlay */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs">
-        <div className="flex items-center gap-2 text-xs text-slate-600">
+      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
           <KatexInline tex={`n=${orbital.n},\\; l=${orbital.l}`} />
           <span aria-hidden="true">·</span>
           <KatexInline tex={orbital.mlTex} />
         </div>
-        <h3 className="mt-0.5 text-lg font-semibold text-slate-900">
+        <h3 className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={`\\psi_{${orbital.labelTex}}`} />
         </h3>
-        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600">
+        <div className="mt-1 flex items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
             <KatexInline tex="\psi > 0" />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-rose-600 dark:bg-rose-400" aria-hidden="true" />
             <KatexInline tex="\psi < 0" />
           </span>
         </div>
@@ -710,8 +724,8 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
       >
         {webglUnavailable && (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <p className="text-sm font-semibold text-slate-800">3D WebGL Viewer Unavailable</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-600">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">3D WebGL Viewer Unavailable</p>
+            <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">
               Atomic orbital <KatexInline tex={orbital.labelTex} /> (<KatexInline tex={`n=${orbital.n}, l=${orbital.l}`} />).
             </p>
           </div>
@@ -723,7 +737,7 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-slate-100 cursor-pointer"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
           {dockCollapsed ? (
             <>
@@ -739,7 +753,7 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
         </button>
 
         {!dockCollapsed && (
-          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-sm">
+          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-2 shadow-sm">
             <div className="flex flex-wrap items-center gap-1.5">
               {orbital.l > 0 && (
                 <LatexSelect
@@ -762,8 +776,8 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
                 aria-pressed={showNodes}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showNodes
-                    ? 'border-blue-700 bg-blue-50 text-blue-800'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-blue-700 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Nodes ({orbital.totalNodes})
@@ -774,8 +788,8 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
                 aria-pressed={showAxes}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showAxes
-                    ? 'border-slate-900 bg-slate-100 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 dark:border-slate-500 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-slate-100'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Axes
@@ -789,8 +803,8 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
                 aria-pressed={autoRotate}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   autoRotate
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 dark:border-blue-600 bg-slate-900 dark:bg-blue-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Orbit
@@ -799,7 +813,7 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
                 type="button"
                 onClick={() => sceneControlRef.current?.resetCamera()}
                 aria-label="Reset camera view"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset

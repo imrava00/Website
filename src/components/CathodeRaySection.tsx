@@ -79,12 +79,12 @@ export function CathodeRaySection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="cathode-ray" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Cathode Ray Tube Experiment
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Investigate how electrons emitted from a heated cathode accelerate through anode slits
           and deflect under crossed electric and magnetic fields, confirming a universal
           charge-to-mass ratio independent of cathode material.
@@ -94,13 +94,13 @@ export function CathodeRaySection() {
       {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Control Column */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
               <label htmlFor="crt-vacc">
                 Accelerating Voltage (<KatexInline tex="V_{\mathrm{acc}}" />)
               </label>
-              <span className="font-mono text-blue-700 tabular-nums">
+              <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                 {acceleratingVoltage} V
               </span>
             </div>
@@ -114,18 +114,18 @@ export function CathodeRaySection() {
               onChange={(e) => setAcceleratingVoltage(Number(e.target.value))}
               className="mt-2 w-full accent-blue-700"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-400 tabular-nums">
+            <div className="mt-1 flex justify-between text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
               <span>500 V</span>
               <span>3000 V</span>
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
               <label htmlFor="crt-vplate">
                 Deflection Plate Voltage (<KatexInline tex="V_p" />)
               </label>
-              <span className="font-mono text-blue-700 tabular-nums">
+              <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                 {plateVoltage > 0 ? `+${plateVoltage}` : plateVoltage} V
               </span>
             </div>
@@ -137,21 +137,21 @@ export function CathodeRaySection() {
               step={5}
               value={plateVoltage}
               onChange={(e) => setPlateVoltage(Number(e.target.value))}
-              className="mt-2 w-full accent-blue-700"
+              className="mt-2 w-full accent-blue-700 dark:accent-blue-500"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-400 tabular-nums">
+            <div className="mt-1 flex justify-between text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
               <span>-140 V (Top -)</span>
               <span>0 V</span>
               <span>+140 V (Top +)</span>
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
               <label htmlFor="crt-bfield">
                 Magnetic Field (<KatexInline tex="B" />)
               </label>
-              <span className="font-mono text-blue-700 tabular-nums">
+              <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                 {magneticFieldMt.toFixed(2)} mT
               </span>
             </div>
@@ -163,24 +163,24 @@ export function CathodeRaySection() {
               step={0.05}
               value={magneticFieldMt}
               onChange={(e) => setMagneticFieldMt(Number(e.target.value))}
-              className="mt-2 w-full accent-blue-700"
+              className="mt-2 w-full accent-blue-700 dark:accent-blue-500"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-slate-400 tabular-nums">
+            <div className="mt-1 flex justify-between text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
               <span>-2.50 mT</span>
               <span>0 mT</span>
               <span>+2.50 mT</span>
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <label htmlFor="crt-cathode-select" className="block text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <label htmlFor="crt-cathode-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               Cathode Metal
             </label>
             <select
               id="crt-cathode-select"
               value={cathodeMaterial}
               onChange={(e) => setCathodeMaterial(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
             >
               {CATHODE_MATERIALS.map((mat) => (
                 <option key={mat.id} value={mat.id}>
@@ -188,18 +188,18 @@ export function CathodeRaySection() {
                 </option>
               ))}
             </select>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               {activeCathode.name} (<KatexInline tex={activeCathode.symbolTex} />, work function{' '}
               <KatexInline tex={activeCathode.workFnTex} />) yields identical{' '}
               <KatexInline tex="e/m_e" />.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={handleBalanceFields}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 dark:bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
             >
               <Scale className="h-3.5 w-3.5" aria-hidden="true" />
               Balance Fields (<KatexInline tex="E = vB" />)
@@ -207,19 +207,19 @@ export function CathodeRaySection() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset
             </button>
           </div>
 
-          <label className="flex items-center gap-2 pt-1 text-xs text-slate-600 cursor-pointer">
+          <label className="flex items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
             <input
               type="checkbox"
               checked={showFieldVectors}
               onChange={(e) => setShowFieldVectors(e.target.checked)}
-              className="rounded border-slate-300 accent-blue-700"
+              className="rounded border-slate-300 dark:border-slate-700 accent-blue-700 dark:accent-blue-500"
             />
             <span>
               Show <KatexInline tex="E" /> and <KatexInline tex="B" /> field overlays
@@ -228,12 +228,12 @@ export function CathodeRaySection() {
         </div>
 
         {/* Right 3D Apparatus Viewport */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span className="text-xs font-semibold text-slate-700">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               3D Evacuated Glass Discharge Tube &amp; Helmholtz Apparatus
             </span>
-            <span className="font-mono text-xs text-slate-500 tabular-nums">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               {physics.isBalanced
                 ? 'Fields Balanced (Zero Deflection)'
                 : physics.hitPlate
@@ -254,46 +254,46 @@ export function CathodeRaySection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Electron Velocity</p>
-            <p className="mt-1 text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Electron Velocity</p>
+            <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               <KatexInline tex={`${(physics.vx / 1e7).toFixed(3)} \\times 10^7\\;\\mathrm{m/s}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="v_x = \sqrt{2(e/m_e)V_{\mathrm{acc}}}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Electric Field Strength</p>
-            <p className="mt-1 text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Electric Field Strength</p>
+            <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               <KatexInline tex={`${(physics.eField / 1000).toFixed(2)}\\;\\mathrm{kV/m}`} />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="E = V_p / d \;(d = 2.0\;\mathrm{cm})" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Screen Deflection</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Screen Deflection</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {physics.hitPlate
                 ? 'Plate Hit'
                 : `${physics.yScreenMm >= 0 ? '+' : ''}${physics.yScreenMm.toFixed(2)} mm`}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\Delta y \propto \dfrac{e}{m_e}(E - v_x B)" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Measured Charge-to-Mass</p>
-            <p className="mt-1 text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Measured Charge-to-Mass</p>
+            <p className="mt-1 text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               <KatexInline tex="1.759 \times 10^{11}\;\mathrm{C/kg}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\dfrac{e}{m_e} = \dfrac{E^2}{2 V_{\mathrm{acc}} B^2}" />
             </p>
           </div>

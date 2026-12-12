@@ -28,19 +28,19 @@ const REGIME_META: Record<
 > = {
   immunity: {
     title: 'Cathodic Immunity',
-    badgeClass: 'border-slate-300 bg-slate-100 text-slate-800',
+    badgeClass: 'border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200',
     summary:
       'Metallic phase $\\mathrm{M(s)}$ is thermodynamically favored; oxidation is suppressed.',
   },
   passivation: {
     title: 'Anodic Passivation',
-    badgeClass: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+    badgeClass: 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200',
     summary:
       'An insoluble oxide or hydroxide film coats the metal surface, retarding further dissolution.',
   },
   corrosion: {
     title: 'Active Corrosion',
-    badgeClass: 'border-rose-300 bg-rose-50 text-rose-900',
+    badgeClass: 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200',
     summary:
       'Soluble aqueous ions have lower grand potential $\\Phi$, driving spontaneous metal dissolution.',
   },
@@ -205,16 +205,16 @@ export function PourbaixSection() {
   const regimeMeta = REGIME_META[pointEval.dominant.regime];
 
   return (
-    <section id="pourbaix-diagram" className="border-b border-slate-200 bg-white py-10">
+    <section id="pourbaix-diagram" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="pourbaix-diagram" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
             Pourbaix Diagrams (<KatexInline tex="E_{\mathrm{SHE}}\text{–}\mathrm{pH}" />) &amp; 3D
             Stability Landscape
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Construct thermodynamic predominance domains by minimizing grand electrochemical
             potential{' '}
             <KatexInline tex="\Phi_i(\mathrm{pH}, E) = \Delta G_{f,i}^{\circ\,\prime} - h_i (RT\ln 10)\,\mathrm{pH} - n_i F E_{\mathrm{SHE}}" />{' '}
@@ -223,11 +223,11 @@ export function PourbaixSection() {
         </div>
 
         {/* Preset & Overview Bar */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
               htmlFor="pourbaix-metal-select"
-              className="text-xs font-semibold text-slate-700 whitespace-nowrap"
+              className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap"
             >
               Aqueous Metal System
             </label>
@@ -238,7 +238,7 @@ export function PourbaixSection() {
                 const found = POURBAIX_PRESETS.find((p) => p.id === e.target.value);
                 if (found) selectPreset(found);
               }}
-              className="min-w-[200px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="min-w-[200px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 cursor-pointer"
             >
               {POURBAIX_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -247,7 +247,7 @@ export function PourbaixSection() {
               ))}
             </select>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
               <KatexProse text={preset.standardPotentialNote} />
             </div>
           </div>
@@ -255,7 +255,7 @@ export function PourbaixSection() {
           <button
             type="button"
             onClick={() => selectPreset(preset)}
-            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Coordinates
@@ -265,14 +265,14 @@ export function PourbaixSection() {
         {/* Main Workspace Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Controls & Diagnostics */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="pourbaix-ph" className="font-medium text-slate-700">
+                  <label htmlFor="pourbaix-ph" className="font-medium text-slate-700 dark:text-slate-300">
                     Solution <KatexInline tex="\mathrm{pH}" />
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                     <KatexInline tex={`\\mathrm{pH} = ${ph.toFixed(1)}`} />
                   </span>
                 </div>
@@ -284,16 +284,16 @@ export function PourbaixSection() {
                   step={0.1}
                   value={ph}
                   onChange={(e) => setPh(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="pourbaix-e" className="font-medium text-slate-700">
+                  <label htmlFor="pourbaix-e" className="font-medium text-slate-700 dark:text-slate-300">
                     Electrode Potential (<KatexInline tex="E_{\mathrm{SHE}}" />)
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                     <KatexInline
                       tex={`${eSheV >= 0 ? '+' : ''}${eSheV.toFixed(2)}\\;\\mathrm{V}`}
                     />
@@ -307,16 +307,16 @@ export function PourbaixSection() {
                   step={0.02}
                   value={eSheV}
                   onChange={(e) => setESheV(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="pourbaix-activity" className="font-medium text-slate-700">
+                  <label htmlFor="pourbaix-activity" className="font-medium text-slate-700 dark:text-slate-300">
                     Dissolved Ion Activity (<KatexInline tex="\log_{10} a_{\mathrm{M}}" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     <KatexInline tex={`10^{${log10Activity.toFixed(1)}}\\;\\mathrm{M}`} />
                   </span>
                 </div>
@@ -328,16 +328,16 @@ export function PourbaixSection() {
                   step={0.5}
                   value={log10Activity}
                   onChange={(e) => setLog10Activity(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-slate-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-slate-700 dark:accent-slate-400 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="pourbaix-temp" className="font-medium text-slate-700">
+                  <label htmlFor="pourbaix-temp" className="font-medium text-slate-700 dark:text-slate-300">
                     Temperature (<KatexInline tex="T" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     <KatexInline
                       tex={`${tempK.toFixed(0)}\\;\\mathrm{K}\\;(${(tempK - 273.15).toFixed(0)}^\\circ\\mathrm{C})`}
                     />
@@ -351,7 +351,7 @@ export function PourbaixSection() {
                   step={5}
                   value={tempK}
                   onChange={(e) => setTempK(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-slate-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-slate-700 dark:accent-slate-400 cursor-pointer"
                 />
               </div>
             </div>
@@ -370,13 +370,13 @@ export function PourbaixSection() {
             </div>
 
             {/* Water Window Diagnostic */}
-            <div className="rounded-lg border border-slate-200 bg-white p-4">
-              <p className="text-xs font-semibold text-slate-900">
+            <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950/60">
+              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Water Stability Window (<KatexInline tex={`T = ${tempK.toFixed(0)}\\;\\mathrm{K}`} />)
               </p>
-              <div className="mt-2 space-y-1.5 text-xs text-slate-700">
+              <div className="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                 <div className="flex items-center justify-between">
-                  <span className="text-amber-700 font-medium">
+                  <span className="text-amber-700 dark:text-amber-400 font-medium">
                     <KatexInline tex="\mathrm{O_2 / H_2O}" /> line (b)
                   </span>
                   <span className="font-mono tabular-nums">
@@ -386,7 +386,7 @@ export function PourbaixSection() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sky-700 font-medium">
+                  <span className="text-sky-700 dark:text-sky-400 font-medium">
                     <KatexInline tex="\mathrm{H^+ / H_2}" /> line (a)
                   </span>
                   <span className="font-mono tabular-nums">
@@ -395,7 +395,7 @@ export function PourbaixSection() {
                     />
                   </span>
                 </div>
-                <p className="pt-1.5 border-t border-slate-100 text-xs text-slate-600">
+                <p className="pt-1.5 border-t border-slate-100 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
                   {pointEval.waterRegion === 'water-stable' ? (
                     <KatexProse
                       text={
@@ -419,7 +419,7 @@ export function PourbaixSection() {
               </div>
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={preset.overviewNote} />
             </p>
           </div>
@@ -427,20 +427,20 @@ export function PourbaixSection() {
           {/* Right Stage: 3D Landscape + 2D Diagram + Stability Table */}
           <div className="flex flex-col gap-5 lg:col-span-8">
             {/* 3D Viewer */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     3D Thermodynamic Stability Hull (<KatexInline tex="-\Phi_{\min}" />) &amp;
                     Working Electrode Cell
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Height encodes thermodynamic driving force{' '}
                     <KatexInline tex="-\Phi_{\min}(\mathrm{pH}, E)" />; right cell visualizes
                     immunity sheen, oxide patina, or corrosion dissolution.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="inline-block h-2.5 w-2.5 rounded-xs bg-slate-500" />
                     Immunity
@@ -468,21 +468,21 @@ export function PourbaixSection() {
 
             {/* Nearest Phase Boundary Chemical Reaction above 2D Diagram */}
             {nearestBoundary && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs font-semibold text-slate-900">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                       Nearest Phase Boundary Equilibrium
                     </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-800">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-800 dark:text-slate-200">
                       <KatexInline tex={nearestBoundary.equationTex} />
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-baseline gap-2 text-xs text-slate-600 sm:text-right shrink-0">
+                  <div className="flex flex-wrap items-baseline gap-2 text-xs text-slate-600 dark:text-slate-400 sm:text-right shrink-0">
                     <span>
                       {nearestBoundary.isElectrochemical ? 'Nernst Line:' : 'Acid–Base Line:'}
                     </span>
-                    <span className="font-mono text-sm font-semibold text-blue-700">
+                    <span className="font-mono text-sm font-semibold text-blue-700 dark:text-blue-400">
                       <KatexInline tex={nearestBoundary.equilibriumValue} />
                     </span>
                   </div>
@@ -491,32 +491,32 @@ export function PourbaixSection() {
             )}
 
             {/* Synchronized 2D Interactive Pourbaix Map */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Interactive 2D <KatexInline tex="E_{\mathrm{SHE}}\text{–}\mathrm{pH}" />{' '}
                     Pourbaix Diagram
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Click or drag anywhere on the diagram to move the probe across phase boundaries
                     and water-splitting lines.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-sky-600" />
+                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-sky-600 dark:border-sky-400" />
                     Line (a) <KatexInline tex="\mathrm{H^+/H_2}" />
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
+                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600 dark:border-amber-400" />
                     Line (b) <KatexInline tex="\mathrm{O_2/H_2O}" />
                   </span>
                 </div>
               </div>
 
               <div className="relative pl-6 pb-5">
-                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap ml-2.5">
+                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap ml-2.5">
                   <KatexInline tex="E_{\mathrm{SHE}}\;(\mathrm{V})" />
                 </span>
 
@@ -556,7 +556,7 @@ export function PourbaixSection() {
                             x2={x}
                             y2={PAD_T + PLOT_H}
                             stroke="#0f172a"
-                            strokeOpacity={0.12}
+                            strokeOpacity={0.14}
                             strokeWidth={1}
                           />
                           <text
@@ -564,7 +564,7 @@ export function PourbaixSection() {
                             y={PAD_T + PLOT_H + 17}
                             textAnchor="middle"
                             fontSize={11}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 dark:fill-slate-400 font-mono"
                           >
                             {pTick}
                           </text>
@@ -582,7 +582,7 @@ export function PourbaixSection() {
                             x2={PAD_L + PLOT_W}
                             y2={y}
                             stroke={eTick === 0 ? '#334155' : '#0f172a'}
-                            strokeOpacity={eTick === 0 ? 0.35 : 0.12}
+                            strokeOpacity={eTick === 0 ? 0.35 : 0.14}
                             strokeWidth={1}
                           />
                           <text
@@ -590,7 +590,7 @@ export function PourbaixSection() {
                             y={y + 4}
                             textAnchor="end"
                             fontSize={11}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 dark:fill-slate-400 font-mono"
                           >
                             {eTick > 0 ? `+${eTick.toFixed(1)}` : eTick.toFixed(1)}
                           </text>
@@ -614,7 +614,7 @@ export function PourbaixSection() {
                       strokeDasharray="6 4"
                     />
 
-                    {/* Species Domain Centroid Labels */}
+                    {/* Species Domain Centroid Labels (over pastel canvas fill, keep crisp light halo) */}
                     {diagram2D.centroids.map((c) => (
                       <text
                         key={c.species.id}
@@ -640,11 +640,11 @@ export function PourbaixSection() {
                       width={PLOT_W}
                       height={PLOT_H}
                       fill="none"
-                      stroke="#64748b"
+                      stroke="var(--diagram-muted)"
                       strokeWidth={1.2}
                     />
 
-                    {/* Active Crosshair */}
+                    {/* Active Crosshair (always drawn on pastel canvas, keep dark ink hairline) */}
                     <line
                       x1={toX(ph)}
                       y1={PAD_T}
@@ -676,19 +676,19 @@ export function PourbaixSection() {
                   </svg>
                 </div>
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-xs font-medium text-slate-700">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                   Solution <KatexInline tex="\mathrm{pH}" />
                 </div>
               </div>
             </div>
 
             {/* Thermodynamic Grand Potential Ranking Strip */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-xs font-semibold text-slate-900">
+                <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                   Species Grand Chemical Potential Ranking at (<KatexInline tex={`\\mathrm{pH} = ${ph.toFixed(1)},\\; E = ${eSheV.toFixed(2)}\\;\\mathrm{V}`} />)
                 </h3>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   Lowest <KatexInline tex="\Phi_i" /> governs equilibrium
                 </span>
               </div>
@@ -701,12 +701,12 @@ export function PourbaixSection() {
                       key={ev.species.id}
                       className={`rounded-lg border p-2.5 text-xs ${
                         isWin
-                          ? 'border-blue-600 bg-white shadow-xs'
-                          : 'border-slate-200 bg-white/70 text-slate-600'
+                          ? 'border-blue-600 bg-white shadow-xs dark:border-blue-500 dark:bg-slate-950'
+                          : 'border-slate-200 bg-white/70 text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-slate-900 dark:text-slate-100">
                           <KatexInline tex={ev.species.formulaTex} />
                         </span>
                         <span className="font-mono text-[11px] font-medium tabular-nums">
@@ -714,7 +714,7 @@ export function PourbaixSection() {
                           <KatexInline tex="\mathrm{kJ/mol}" />
                         </span>
                       </div>
-                      <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                         <span className="capitalize">{ev.species.regime}</span>
                         <span>
                           <KatexInline

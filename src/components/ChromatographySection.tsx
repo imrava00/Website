@@ -296,15 +296,15 @@ export function ChromatographySection() {
   }, [physics.computedBands]);
 
   return (
-    <section id="chromatography-lab" className="border-b border-slate-200 bg-white py-10">
+    <section id="chromatography-lab" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="chromatography-lab" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
             Column Chromatography &amp; <KatexInline tex="R_f" /> Separation
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Separate polar and non-polar analytes across a 3D packed silica gel column with
             synchronized TLC <KatexInline tex="R_f" /> spots, fraction collector tubes, and live UV
             chromatogram governed by <KatexInline tex="V_R = V_0(1 + k')" /> and Van Deemter plate
@@ -313,11 +313,11 @@ export function ChromatographySection() {
         </div>
 
         {/* Preset Toolbar */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
               htmlFor="chrom-preset-select"
-              className="text-xs font-semibold text-slate-700 whitespace-nowrap"
+              className="text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap"
             >
               Analyte Mixture
             </label>
@@ -328,7 +328,7 @@ export function ChromatographySection() {
                 const found = MIXTURE_PRESETS.find((p) => p.id === e.target.value);
                 if (found) handleReset(found);
               }}
-              className="min-w-[230px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="min-w-[230px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
             >
               {MIXTURE_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -345,7 +345,7 @@ export function ChromatographySection() {
                 if (elutedMl >= MAX_VE_ML) setElutedMl(0);
                 setIsRunning((r) => !r);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer whitespace-nowrap shrink-0"
             >
               {isRunning ? (
                 <>
@@ -362,7 +362,7 @@ export function ChromatographySection() {
             <button
               type="button"
               onClick={() => handleReset(preset)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Column
@@ -373,14 +373,14 @@ export function ChromatographySection() {
         {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Controls */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="chrom-polarity" className="font-medium text-slate-700">
+                  <label htmlFor="chrom-polarity" className="font-medium text-slate-700 dark:text-slate-300">
                     Polar Eluent (<KatexInline tex="\%\;\mathrm{EtOAc}" /> in Hexanes)
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                     {modifierPct}%
                   </span>
                 </div>
@@ -392,16 +392,16 @@ export function ChromatographySection() {
                   step={1}
                   value={modifierPct}
                   onChange={(e) => setModifierPct(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="chrom-flow" className="font-medium text-slate-700">
+                  <label htmlFor="chrom-flow" className="font-medium text-slate-700 dark:text-slate-300">
                     Eluent Flow Rate (<KatexInline tex="u" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     <KatexInline tex={`${flowMlMin.toFixed(1)}\\;\\mathrm{mL/min}`} />
                   </span>
                 </div>
@@ -413,16 +413,16 @@ export function ChromatographySection() {
                   step={0.1}
                   value={flowMlMin}
                   onChange={(e) => setFlowMlMin(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-slate-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-slate-700 dark:accent-slate-400 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="chrom-length" className="font-medium text-slate-700">
+                  <label htmlFor="chrom-length" className="font-medium text-slate-700 dark:text-slate-300">
                     Silica Bed Length (<KatexInline tex="L" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     <KatexInline tex={`${columnLenCm}\\;\\mathrm{cm}`} />
                   </span>
                 </div>
@@ -434,16 +434,16 @@ export function ChromatographySection() {
                   step={1}
                   value={columnLenCm}
                   onChange={(e) => setColumnLenCm(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-slate-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-slate-700 dark:accent-slate-400 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="chrom-volume" className="font-medium text-slate-700">
+                  <label htmlFor="chrom-volume" className="font-medium text-slate-700 dark:text-slate-300">
                     Eluted Volume (<KatexInline tex="V_e" />)
                   </label>
-                  <span className="font-mono font-semibold text-emerald-700 tabular-nums">
+                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                     <KatexInline tex={`${elutedMl.toFixed(1)}\\;\\mathrm{mL}`} />
                   </span>
                 </div>
@@ -458,63 +458,63 @@ export function ChromatographySection() {
                     setIsRunning(false);
                     setElutedMl(Number(e.target.value));
                   }}
-                  className="mt-1.5 w-full accent-emerald-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                 />
               </div>
             </div>
 
             {/* Van Deemter Metrics */}
-            <div className="grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs">
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] text-slate-500">
+            <div className="grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs dark:border-slate-800">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Theoretical Plates (<KatexInline tex="N" />)
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                   {physics.plateCountN.toLocaleString()}
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] text-slate-500">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Plate Height (<KatexInline tex="H" />)
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                   <KatexInline tex={`${physics.hetpMm.toFixed(2)}\\;\\mathrm{mm}`} />
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] text-slate-500">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Resolution <KatexInline tex="R_{s,12}" />
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-sm font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {physics.rs12.toFixed(2)}
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-[11px] text-slate-500">
+              <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Resolution <KatexInline tex="R_{s,23}" />
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-sm font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {physics.rs23.toFixed(2)}
                 </p>
               </div>
             </div>
 
             {/* Analyte Retention List */}
-            <div className="space-y-2 border-t border-slate-200 pt-4 text-xs">
-              <p className="font-semibold text-slate-900">Analyte Retention &amp; TLC Readouts</p>
+            <div className="space-y-2 border-t border-slate-200 pt-4 text-xs dark:border-slate-800">
+              <p className="font-semibold text-slate-900 dark:text-slate-100">Analyte Retention &amp; TLC Readouts</p>
               {physics.computedBands.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2"
+                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-800/60"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span
                       className="h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: b.colorHex }}
                     />
-                    <span className="truncate font-medium text-slate-800">{b.name}</span>
+                    <span className="truncate font-medium text-slate-800 dark:text-slate-200">{b.name}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-600 tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400 tabular-nums shrink-0">
                     <KatexInline
                       tex={`R_f=${b.rf.toFixed(2)},\\;V_R=${b.vrMl.toFixed(1)}`}
                     />
@@ -523,20 +523,20 @@ export function ChromatographySection() {
               ))}
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={preset.note} />
             </p>
           </div>
 
           {/* Right Stage: 3D Apparatus + Chromatogram */}
           <div className="flex flex-col gap-5 lg:col-span-8">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     3D Packed Silica Column, Fraction Collector &amp; TLC Chamber
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Active Tube #{physics.activeTubeIndex + 1} · Total Eluent:{' '}
                     <KatexInline tex={`${elutedMl.toFixed(1)}\\;\\mathrm{mL}`} />
                   </p>
@@ -554,14 +554,14 @@ export function ChromatographySection() {
             </div>
 
             {/* UV Chromatogram */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     UV Elution Chromatogram (<KatexInline tex="A_{254}" /> vs.{' '}
                     <KatexInline tex="V_e" />)
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Vertical cursor tracks the active mobile phase volume collected across the 8
                     test tubes.
                   </p>
@@ -569,7 +569,7 @@ export function ChromatographySection() {
               </div>
 
               <div className="relative pl-6 pb-5">
-                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap ml-2.5">
+                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap ml-2.5">
                   UV Absorbance (<KatexInline tex="A_{254}" />)
                 </span>
                 <svg
@@ -585,7 +585,7 @@ export function ChromatographySection() {
                         y1={toY(yt)}
                         x2={W - padR}
                         y2={toY(yt)}
-                        stroke="#e2e8f0"
+                        stroke="var(--diagram-grid)"
                         strokeWidth={1}
                       />
                       <text
@@ -593,7 +593,7 @@ export function ChromatographySection() {
                         y={toY(yt) + 4}
                         textAnchor="end"
                         fontSize={11}
-                        className="fill-slate-600 font-mono"
+                        className="fill-slate-600 dark:fill-slate-400 font-mono"
                       >
                         {yt.toFixed(2)}
                       </text>
@@ -606,7 +606,7 @@ export function ChromatographySection() {
                         y1={padT}
                         x2={toX(vt)}
                         y2={H - padB}
-                        stroke="#f1f5f9"
+                        stroke="var(--diagram-grid)"
                         strokeWidth={1}
                       />
                       <text
@@ -614,7 +614,7 @@ export function ChromatographySection() {
                         y={H - padB + 17}
                         textAnchor="middle"
                         fontSize={11}
-                        className="fill-slate-600 font-mono"
+                        className="fill-slate-600 dark:fill-slate-400 font-mono"
                       >
                         {vt}
                       </text>
@@ -626,7 +626,7 @@ export function ChromatographySection() {
                     y1={padT}
                     x2={toX(VOID_VOL_ML)}
                     y2={H - padB}
-                    stroke="#94a3b8"
+                    stroke="var(--diagram-faint)"
                     strokeDasharray="4 4"
                     strokeWidth={1.2}
                   />
@@ -640,15 +640,15 @@ export function ChromatographySection() {
                     y1={padT}
                     x2={toX(elutedMl)}
                     y2={H - padB}
-                    stroke="#0284c7"
+                    stroke="var(--diagram-blue)"
                     strokeWidth={1.8}
                     strokeDasharray="3 3"
                   />
 
-                  <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#94a3b8" strokeWidth={1.2} />
-                  <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#94a3b8" strokeWidth={1.2} />
+                  <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--diagram-border)" strokeWidth={1.2} />
+                  <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--diagram-border)" strokeWidth={1.2} />
                 </svg>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-xs font-medium text-slate-700">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-6 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                   Eluent Volume <KatexInline tex="V_e\;(\mathrm{mL})" />
                 </div>
               </div>

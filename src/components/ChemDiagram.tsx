@@ -2,10 +2,10 @@ import React, { memo } from 'react';
 import { Molecule } from 'openchemlib';
 import { KatexInline } from './KatexInline';
 
-const INK = '#0f172a';
-const BLUE = '#1d4ed8';
-const ROSE = '#be123c';
-const EMERALD = '#047857';
+const INK = 'var(--diagram-ink)';
+const BLUE = 'var(--diagram-blue)';
+const ROSE = 'var(--diagram-rose)';
+const EMERALD = 'var(--diagram-emerald)';
 
 interface OclLine {
   x1: number;
@@ -49,10 +49,10 @@ function normalizeOclColor(raw: string): string {
   if (c === 'rgb(255,13,13)') return ROSE;
   if (c === 'rgb(48,80,248)') return BLUE;
   if (c === 'rgb(160,0,0)') return INK;
-  if (c === 'rgb(128,40,40)' || c === 'rgb(166,41,41)') return '#991b1b';
-  if (c === 'rgb(223,186,149)') return '#334155';
+  if (c === 'rgb(128,40,40)' || c === 'rgb(166,41,41)') return 'var(--diagram-rose)';
+  if (c === 'rgb(223,186,149)') return 'var(--diagram-ink-soft)';
   if (c === 'rgb(179,182,187)') return EMERALD;
-  if (c === 'rgb(31,240,31)') return '#15803d';
+  if (c === 'rgb(31,240,31)') return 'var(--diagram-emerald)';
   return c || INK;
 }
 
@@ -241,7 +241,7 @@ const OclMolecule = memo(function OclMolecule({
             fill={t.fill}
             fontSize={t.fontSize}
             fontWeight={t.fontWeight}
-            fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
+            fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
           >
             {t.content}
           </text>
@@ -250,12 +250,12 @@ const OclMolecule = memo(function OclMolecule({
       {(label || sub) && (
         <div className="mt-1 text-center leading-tight">
           {label && (
-            <div className="text-[11.5px] font-semibold text-slate-900">
+            <div className="text-[11.5px] font-semibold text-slate-900 dark:text-slate-100">
               <KatexInline tex={label} />
             </div>
           )}
           {sub && (
-            <div className="mt-0.5 text-[10.5px] text-slate-500">
+            <div className="mt-0.5 text-[10.5px] text-slate-500 dark:text-slate-400">
               <KatexInline tex={sub} />
             </div>
           )}
@@ -274,11 +274,11 @@ function UnknownProduct({
 }) {
   return (
     <div className="inline-flex flex-col items-center justify-center shrink-0">
-      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-dashed border-blue-400 bg-blue-50/50 text-sm font-bold text-blue-700">
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-dashed border-blue-400 dark:border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 text-sm font-bold text-blue-700 dark:text-blue-400">
         {label}
       </div>
       {sub && (
-        <span className="mt-1 text-[10.5px] text-slate-500">
+        <span className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
           <KatexInline tex={sub} />
         </span>
       )}
@@ -298,7 +298,7 @@ function ReactionArrowBlock({
   return (
     <div className={`inline-flex flex-col items-center justify-center px-1.5 shrink-0 ${minWidthClass}`}>
       {above.length > 0 && (
-        <div className="mb-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-700">
+        <div className="mb-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-700 dark:text-slate-300">
           {above.map((tex, idx) => (
             <span key={idx} className="whitespace-nowrap">
               <KatexInline tex={tex} />
@@ -316,7 +316,7 @@ function ReactionArrowBlock({
         <polygon points="86,6 77,2.2 79,6 77,9.8" fill={INK} />
       </svg>
       {below.length > 0 && (
-        <div className="mt-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-600">
+        <div className="mt-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-600 dark:text-slate-400">
           {below.map((tex, idx) => (
             <span key={idx} className="whitespace-nowrap">
               <KatexInline tex={tex} />
@@ -330,7 +330,7 @@ function ReactionArrowBlock({
 
 function PlusOperator() {
   return (
-    <span className="px-1 text-base font-medium text-slate-500 select-none" aria-hidden="true">
+    <span className="px-1 text-base font-medium text-slate-500 dark:text-slate-400 select-none" aria-hidden="true">
       +
     </span>
   );
@@ -473,7 +473,7 @@ function Ps009CascadeScheme() {
       </div>
 
       {/* Row 2 */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-3">
+      <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <UnknownProduct label="3" />
         <ReactionArrowBlock
           above={[
@@ -544,18 +544,18 @@ function Ps009LactoneDiagram() {
           ]}
           scale={0.86}
           label={String.raw`\mathrm{syn}\text{-}(3\mathrm{S},4\mathrm{R})\text{-}\delta\text{-Lactone}`}
-          sub={String.raw`\textcolor{#1d4ed8}{\mathrm{H2}}\;\text{(blue)},\;\;\textcolor{#047857}{\mathrm{H3}}\;\text{(green)}`}
+          sub={String.raw`\textcolor{#3b82f6}{\mathrm{H2}}\;\text{(blue)},\;\;\textcolor{#10b981}{\mathrm{H3}}\;\text{(green)}`}
         />
       </MoleculeCard>
 
-      <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-        <div className="font-semibold text-blue-700">
+      <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-700 dark:text-slate-300">
+        <div className="font-semibold text-blue-700 dark:text-blue-400">
           <KatexInline tex={String.raw`\mathrm{syn}\;(\text{eq–ax})`} />
         </div>
         <div className="mt-1">
           <KatexInline tex={String.raw`\phi_{\mathrm{H2-H3}} \approx 58^\circ`} />
         </div>
-        <div className="mt-0.5 text-[11px] text-slate-500">
+        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
           <KatexInline tex={String.raw`^3J_{\mathrm{calc}} = 2.83\;\mathrm{Hz}`} />
         </div>
       </div>
@@ -691,7 +691,7 @@ function Ps022FelkinSolution() {
       </div>
 
       {/* Row 2: Cram-Chelate pathway */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 dark:border-slate-800 px-2 pt-3 pb-1.5">
         <OclMolecule
           smiles="C[C@@H](OCc1ccccc1)C=O"
           scale={0.82}
@@ -785,13 +785,13 @@ function DelocalizedAromaticRing({
           fontSize="12"
           fontWeight="700"
           fill={BLUE}
-          fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
+          fontFamily='"CMU Serif", "KaTeX_Main", Georgia, serif'
         >
           {charge}
         </text>
       </svg>
       <div className="mt-1 text-center leading-tight">
-        <div className="text-[11.5px] font-semibold text-slate-900">
+        <div className="text-[11.5px] font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={label} />
         </div>
       </div>
@@ -861,7 +861,7 @@ function Ps027EsterCleavageScheme() {
             above={[String.raw`\ce{Ni(0)(dcype)}`]}
             below={[String.raw`\eta^2\text{-arene pathway}`]}
           />
-          <div className="rounded-md border border-blue-200 bg-blue-50/50 px-2.5 py-1.5 text-xs font-medium text-blue-800">
+          <div className="rounded-md border border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/40 px-2.5 py-1.5 text-xs font-medium text-blue-800 dark:text-blue-300">
             <KatexInline tex={String.raw`\ce{C_{aryl}-O}\;\text{cleavage}\;(61.9 : 1)`} />
           </div>
         </div>
@@ -870,7 +870,7 @@ function Ps027EsterCleavageScheme() {
             above={[String.raw`\ce{Ni(0)(SIPr)}`]}
             below={[String.raw`\text{acyl attack}`]}
           />
-          <div className="rounded-md border border-rose-200 bg-rose-50/50 px-2.5 py-1.5 text-xs font-medium text-rose-800">
+          <div className="rounded-md border border-rose-200 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/40 px-2.5 py-1.5 text-xs font-medium text-rose-800 dark:text-rose-300">
             <KatexInline tex={String.raw`\ce{C_{acyl}-O}\;\text{cleavage}\;(25{,}700 : 1)`} />
           </div>
         </div>
@@ -890,7 +890,7 @@ function Ps027NaphthylEta2Diagram() {
           sub={String.raw`\eta^2\text{-}\ce{Ni(dcype)}\;\text{retains Clar sextet}`}
         />
       </MoleculeCard>
-      <span className="text-xs font-semibold text-slate-500">vs.</span>
+      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">vs.</span>
       <MoleculeCard>
         <OclMolecule
           smiles="CC(C)(C)C(=O)Oc1ccccc1"
@@ -933,7 +933,7 @@ function Ps028HammettScheme() {
             below={[String.raw`\text{fast trapping}`]}
             minWidthClass="min-w-[78px]"
           />
-          <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700">
+          <span className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-700 dark:text-slate-300">
             <KatexInline tex={String.raw`\text{ether / alcohol}`} />
           </span>
         </div>
@@ -942,7 +942,7 @@ function Ps028HammettScheme() {
             above={[String.raw`\mathrm{S_N2}\;(k_2),\;\mathrm{EtOH}`]}
             below={[String.raw`\rho_2 = +0.65`]}
           />
-          <span className="rounded-md border border-emerald-200 bg-emerald-50/50 px-2.5 py-1 text-xs text-emerald-800">
+          <span className="rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 px-2.5 py-1 text-xs text-emerald-800 dark:text-emerald-300">
             <KatexInline tex={String.raw`\text{Concerted }\mathrm{S_N2}\;\text{displacement}`} />
           </span>
         </div>
@@ -971,8 +971,8 @@ function Ps031MobiusTopologyDiagram() {
   return (
     <div className="grid grid-cols-1 gap-3 py-1.5 sm:grid-cols-2">
       {/* Hückel Cylinder */}
-      <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-white px-3 py-2.5">
-        <span className="text-[11px] font-semibold text-slate-900">
+      <div className="flex flex-col items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2.5">
+        <span className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={String.raw`\text{Hückel Ring }(0\text{ half-twists, }4n+2)`} />
         </span>
         <div className="mt-2 flex items-center gap-3">
@@ -984,7 +984,7 @@ function Ps031MobiusTopologyDiagram() {
             role="img"
             aria-label="Hückel ring in-phase p-orbital topology"
           >
-            <circle cx="72" cy="62" r="34" fill="none" stroke="#94a3b8" strokeWidth="1.4" />
+            <circle cx="72" cy="62" r="34" fill="none" stroke="var(--diagram-muted)" strokeWidth="1.4" />
             {huckelNodes.map((n) => (
               <g key={n.k}>
                 <circle
@@ -1023,7 +1023,7 @@ function Ps031MobiusTopologyDiagram() {
                 cy="48"
                 r="32"
                 fill="none"
-                stroke="#cbd5e1"
+                stroke="var(--diagram-border)"
                 strokeWidth="1.2"
                 strokeDasharray="3 2.5"
               />
@@ -1032,7 +1032,7 @@ function Ps031MobiusTopologyDiagram() {
                 y1="48"
                 x2="80"
                 y2="48"
-                stroke="#94a3b8"
+                stroke="var(--diagram-muted)"
                 strokeWidth="1"
                 strokeDasharray="2.5 2.5"
               />
@@ -1046,19 +1046,19 @@ function Ps031MobiusTopologyDiagram() {
               <circle cx="72" cy="64" r="2.6" fill={BLUE} />
               <circle cx="16" cy="64" r="2.6" fill={BLUE} />
             </svg>
-            <span className="-mt-0.5 text-[10px] text-slate-600">
+            <span className="-mt-0.5 text-[10px] text-slate-600 dark:text-slate-400">
               <KatexInline tex={String.raw`4n + 2\;e^-\;\text{closed shell}`} />
             </span>
           </div>
         </div>
-        <span className="mt-1.5 text-[10.5px] text-slate-600">
+        <span className="mt-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
           <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{2\pi j}{N}\right)\;\;(\text{vertex down})`} />
         </span>
       </div>
 
       {/* Möbius Strip */}
-      <div className="flex flex-col items-center rounded-lg border border-emerald-200 bg-emerald-50/25 px-3 py-2.5">
-        <span className="text-[11px] font-semibold text-emerald-950">
+      <div className="flex flex-col items-center rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/25 dark:bg-emerald-950/25 px-3 py-2.5">
+        <span className="text-[11px] font-semibold text-emerald-950 dark:text-emerald-200">
           <KatexInline tex={String.raw`\text{Möbius Ring }(1\text{ half-twist, }4n)`} />
         </span>
         <div className="mt-2 flex items-center gap-3">
@@ -1070,7 +1070,7 @@ function Ps031MobiusTopologyDiagram() {
             role="img"
             aria-label="Möbius ring antiperiodic p-orbital phase inversion"
           >
-            <circle cx="72" cy="62" r="36" fill="none" stroke="#94a3b8" strokeWidth="1.4" />
+            <circle cx="72" cy="62" r="36" fill="none" stroke="var(--diagram-muted)" strokeWidth="1.4" />
             <line
               x1="72"
               y1="18"
@@ -1118,7 +1118,7 @@ function Ps031MobiusTopologyDiagram() {
                 cy="48"
                 r="32"
                 fill="none"
-                stroke="#cbd5e1"
+                stroke="var(--diagram-border)"
                 strokeWidth="1.2"
                 strokeDasharray="3 2.5"
               />
@@ -1127,7 +1127,7 @@ function Ps031MobiusTopologyDiagram() {
                 y1="48"
                 x2="80"
                 y2="48"
-                stroke="#94a3b8"
+                stroke="var(--diagram-muted)"
                 strokeWidth="1"
                 strokeDasharray="2.5 2.5"
               />
@@ -1142,12 +1142,12 @@ function Ps031MobiusTopologyDiagram() {
               <circle cx="14.5" cy="60" r="2.6" fill={EMERALD} />
               <circle cx="73.5" cy="60" r="2.6" fill={EMERALD} />
             </svg>
-            <span className="-mt-0.5 text-[10px] text-emerald-700">
+            <span className="-mt-0.5 text-[10px] text-emerald-700 dark:text-emerald-400">
               <KatexInline tex={String.raw`4n\;e^-\;\text{closed shell}`} />
             </span>
           </div>
         </div>
-        <span className="mt-1.5 text-[10.5px] text-slate-600">
+        <span className="mt-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
           <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{(2j+1)\pi}{N}\right)\;\;(\text{edge down})`} />
         </span>
       </div>
@@ -1175,7 +1175,7 @@ function Ps054FavorskiiScheme() {
           label={String.raw`\mathbf{A}\;\;(\text{locate }\ce{^{14}C}\text{ distribution})`}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 dark:border-slate-800 px-2 pt-3 pb-1">
         <OclMolecule
           smiles="O=C1CCC2CCCCC2=C1"
           scale={0.84}
@@ -1212,7 +1212,7 @@ function Ps054BvBeckmannScheme() {
           label={String.raw`\mathbf{C}\;\;(4R,7S)\text{-Lactone}`}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 dark:border-slate-800 px-2 pt-3 pb-1">
         <OclMolecule
           smiles="C/C(=N/O)c1ccccc1"
           scale={0.86}
@@ -1380,7 +1380,7 @@ export const ChemDiagram = memo(function ChemDiagram({
   const entry = DIAGRAM_REGISTRY[diagramId];
   if (!entry) {
     return (
-      <div className="my-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-500">
+      <div className="my-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-500 dark:text-slate-400">
         Chemical diagram <code className="font-mono">{diagramId}</code> not found.
       </div>
     );
@@ -1389,10 +1389,10 @@ export const ChemDiagram = memo(function ChemDiagram({
   const displayCaption = caption ?? entry.defaultCaption;
 
   return (
-    <figure className="my-3 overflow-hidden rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 print:break-inside-avoid">
+    <figure className="my-3 overflow-hidden rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 print:break-inside-avoid">
       <div className="overflow-x-auto">{entry.render()}</div>
       {displayCaption && (
-        <figcaption className="mt-2 border-t border-slate-100 pt-1.5 text-center text-[11px] leading-snug text-slate-500">
+        <figcaption className="mt-2 border-t border-slate-100 dark:border-slate-800 pt-1.5 text-center text-[11px] leading-snug text-slate-500 dark:text-slate-400">
           {renderCaptionWithLatex(displayCaption)}
         </figcaption>
       )}

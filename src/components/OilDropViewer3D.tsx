@@ -81,9 +81,9 @@ function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
 
     ctx.fillStyle = '#241808';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 28px Georgia, serif';
+    ctx.font = 'bold 28px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('ROBERT A. MILLIKAN (1909)', 384, 78);
-    ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('OIL DROP CONDENSER · d = 1.60 cm · STOKES LAW', 384, 122);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -125,7 +125,7 @@ function createReticleTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.lineTo(256, 476);
     ctx.stroke();
 
-    ctx.font = 'bold 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 16px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
     ctx.textBaseline = 'middle';
 
@@ -983,7 +983,7 @@ export function OilDropViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 md:col-span-7">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950 md:col-span-7">
       <div
         ref={mountRef}
         className="relative h-[340px] w-full cursor-grab active:cursor-grabbing sm:h-[380px]"

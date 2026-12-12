@@ -85,22 +85,22 @@ function createVoltmeterScreen(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 42);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 19px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 19px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('POTENTIOMETER (E_right - E_left)', 22, 33);
 
     if (!saltConnected) {
       ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 46px ui-monospace, monospace';
+      ctx.font = 'bold 46px "CMU Serif", "KaTeX_Main", Georgia, serif';
       ctx.fillText('OPEN CIRCUIT', 26, 128);
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 20px ui-sans-serif, sans-serif';
+      ctx.font = '600 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
       ctx.fillText('Insert KNO3 salt bridge to close circuit', 26, 206);
     } else {
       const sign = voltage >= 0 ? '+' : '';
       ctx.fillStyle = Math.abs(voltage) < 0.005 ? '#94a3b8' : voltage >= 0 ? '#34d399' : '#fb7185';
-      ctx.font = 'bold 70px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.font = 'bold 70px "CMU Serif", "KaTeX_Main", Georgia, serif';
       ctx.fillText(`${sign}${voltage.toFixed(3)} V`, 26, 126);
 
       ctx.strokeStyle = '#1e293b';
@@ -113,7 +113,7 @@ function createVoltmeterScreen(maxAniso: number): {
       const anodeLabel = voltage >= 0 ? `${leftSymbol} (Anode)` : `${rightSymbol} (Anode)`;
       const cathodeLabel = voltage >= 0 ? `${rightSymbol} (Cathode)` : `${leftSymbol} (Cathode)`;
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 19px ui-monospace, monospace';
+      ctx.font = '600 19px "CMU Serif", "KaTeX_Main", Georgia, serif';
       ctx.fillText(
         Math.abs(voltage) < 0.005
           ? 'At Equilibrium (ΔG = 0)'
@@ -689,7 +689,7 @@ export function GalvanicCellViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

@@ -73,13 +73,13 @@ export function LatexSelect<T extends string = string>({
         aria-controls={listboxId}
         aria-label={ariaLabel}
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center justify-between gap-2 border border-slate-300 bg-white font-medium text-slate-900 shadow-xs transition-colors hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer ${triggerSizing}`}
+        className={`flex w-full items-center justify-between gap-2 border border-slate-300 bg-white font-medium text-slate-900 shadow-xs transition-colors hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-600 cursor-pointer ${triggerSizing}`}
       >
         <span className="flex min-w-0 items-center gap-1.5 truncate text-left">
           {selectedOption?.label}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform ${
+          className={`h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400 transition-transform ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
@@ -91,7 +91,7 @@ export function LatexSelect<T extends string = string>({
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute left-0 right-0 z-30 max-h-64 min-w-full overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg ${
+          className={`absolute left-0 right-0 z-30 max-h-64 min-w-full overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900 ${
             menuPosition === 'top' ? 'bottom-full mb-1' : 'mt-1'
           } ${menuClassName}`}
         >
@@ -113,10 +113,10 @@ export function LatexSelect<T extends string = string>({
                   }}
                   className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs sm:text-sm transition-colors ${
                     opt.disabled
-                      ? 'cursor-not-allowed text-slate-400'
+                      ? 'cursor-not-allowed text-slate-400 dark:text-slate-500'
                       : isSelected
-                        ? 'bg-blue-50 font-semibold text-blue-800 cursor-pointer'
-                        : 'text-slate-800 hover:bg-slate-50 cursor-pointer'
+                        ? 'bg-blue-50 font-semibold text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 cursor-pointer'
+                        : 'text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer'
                   }`}
                 >
                   {opt.label}

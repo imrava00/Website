@@ -382,12 +382,12 @@ export function TitrationSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="titration" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           3D Acid-Base Titration Workbench
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Dispense titrant from a graduated 50 mL burette into a stirred analyte flask with live
           digital <KatexInline tex="\mathrm{pH}" /> monitoring, exact charge-balance equilibrium curves, and authentic indicator
           color transitions.
@@ -397,9 +397,9 @@ export function TitrationSection() {
       {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
-            <label htmlFor="tit-system-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="tit-system-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               Titration System (25.0 mL Analyte)
             </label>
             <select
@@ -409,7 +409,7 @@ export function TitrationSection() {
                 setSystemId(e.target.value as TitrationSystemId);
                 handleReset();
               }}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
             >
               {TITRATION_SYSTEMS.map((sys) => (
                 <option key={sys.id} value={sys.id}>
@@ -417,20 +417,20 @@ export function TitrationSection() {
                 </option>
               ))}
             </select>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex={system.equationTex} />
             </p>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <label htmlFor="tit-indicator-select" className="block text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <label htmlFor="tit-indicator-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               Colorimetric Indicator
             </label>
             <select
               id="tit-indicator-select"
               value={indicatorId}
               onChange={(e) => setIndicatorId(e.target.value as IndicatorId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 cursor-pointer"
             >
               {INDICATORS.map((ind) => (
                 <option key={ind.id} value={ind.id}>
@@ -438,18 +438,18 @@ export function TitrationSection() {
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-[11px] text-slate-500">
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               Transition <KatexInline tex="\mathrm{pH}" /> <KatexInline tex={indicator.rangeTex} />
             </p>
           </div>
 
-          <div className="space-y-3 border-t border-slate-100 pt-4">
+          <div className="space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="tit-ca">
                   Analyte Molarity (<KatexInline tex={system.analyteTex} />)
                 </label>
-                <span className="font-mono text-blue-700 tabular-nums">
+                <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                   {analyteConc.toFixed(2)} M
                 </span>
               </div>
@@ -461,16 +461,16 @@ export function TitrationSection() {
                 step={0.01}
                 value={analyteConc}
                 onChange={(e) => setAnalyteConc(Number(e.target.value))}
-                className="mt-1.5 w-full accent-blue-700"
+                className="mt-1.5 w-full accent-blue-700 dark:accent-blue-400"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <label htmlFor="tit-cb">
                   Titrant Molarity (<KatexInline tex={system.titrantTex} />)
                 </label>
-                <span className="font-mono text-blue-700 tabular-nums">
+                <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                   {titrantConc.toFixed(2)} M
                 </span>
               </div>
@@ -482,15 +482,15 @@ export function TitrationSection() {
                 step={0.01}
                 value={titrantConc}
                 onChange={(e) => setTitrantConc(Number(e.target.value))}
-                className="mt-1.5 w-full accent-blue-700"
+                className="mt-1.5 w-full accent-blue-700 dark:accent-blue-400"
               />
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
               <label htmlFor="tit-vol">Burette Volume Added</label>
-              <span className="font-mono text-blue-700 tabular-nums">
+              <span className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
                 {addedVolumeMl.toFixed(2)} / 50.00 mL
               </span>
             </div>
@@ -505,23 +505,23 @@ export function TitrationSection() {
                 setAutoTitrate(false);
                 setAddedVolumeMl(Number(e.target.value));
               }}
-              className="mt-2 w-full accent-blue-700"
+              className="mt-2 w-full accent-blue-700 dark:accent-blue-400"
             />
             <div className="mt-2.5 grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 disabled={addedVolumeMl >= 50}
                 onClick={() => dispenseVolume(0.05)}
-                className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Droplets className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+                <Droplets className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 +0.05 mL
               </button>
               <button
                 type="button"
                 disabled={addedVolumeMl >= 50}
                 onClick={() => dispenseVolume(0.5)}
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 +0.50 mL
               </button>
@@ -529,21 +529,21 @@ export function TitrationSection() {
                 type="button"
                 disabled={addedVolumeMl >= 50}
                 onClick={() => dispenseVolume(1.0)}
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 +1.00 mL
               </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
             <button
               type="button"
               onClick={() => {
                 if (addedVolumeMl >= 50) setAddedVolumeMl(0);
                 setAutoTitrate((v) => !v);
               }}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {autoTitrate ? (
                 <>
@@ -560,7 +560,7 @@ export function TitrationSection() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Flask
@@ -570,13 +570,13 @@ export function TitrationSection() {
 
         {/* Right 3D Apparatus + Live Titration Curve */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <span className="text-xs font-semibold text-slate-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 3D Burette Stand, Magnetic Stirrer &amp; Digital <KatexInline tex="\mathrm{pH}" />{' '}
                 Meter
               </span>
-              <span className="font-mono text-xs text-slate-600 tabular-nums">
+              <span className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                 {appearance.colorName} · <KatexInline tex={`\\mathrm{pH}\\;${currentPh.toFixed(2)}`} />
               </span>
             </div>
@@ -593,19 +593,19 @@ export function TitrationSection() {
           </div>
 
           {/* Live pH vs. Volume Titration Curve */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="text-xs font-semibold text-slate-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Real-Time Titration Curve (<KatexInline tex="\mathrm{pH}" /> vs.{' '}
                 <KatexInline tex={system.titrantTex} /> Added)
               </span>
-              <span className="text-xs text-slate-500 tabular-nums">
+              <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 <KatexProse text={regimeLabel} />
               </span>
             </div>
 
             <div className="relative mt-3 pl-7 pb-6">
-              <div className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+              <div className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                 <KatexInline tex="\mathrm{pH}" />
               </div>
               <svg
@@ -624,7 +624,7 @@ export function TitrationSection() {
                       curveData.toY(indicator.rangeMin) - curveData.toY(indicator.rangeMax)
                     }
                     fill={indicator.bandColor}
-                    fillOpacity={0.12}
+                    fillOpacity={0.14}
                   />
                 )}
 
@@ -638,7 +638,7 @@ export function TitrationSection() {
                         y1={y}
                         x2={curveData.plotRight}
                         y2={y}
-                        stroke={phTick === 7 ? '#94a3b8' : '#e2e8f0'}
+                        stroke={phTick === 7 ? 'var(--diagram-faint)' : 'var(--diagram-grid)'}
                         strokeDasharray={phTick === 7 ? '4 4' : undefined}
                         strokeWidth={1}
                       />
@@ -646,7 +646,7 @@ export function TitrationSection() {
                         x={curveData.plotLeft - 8}
                         y={y + 3.5}
                         textAnchor="end"
-                        fill="#64748b"
+                        fill="var(--diagram-muted)"
                         fontSize="10"
                       >
                         {phTick}
@@ -665,14 +665,14 @@ export function TitrationSection() {
                         y1={curveData.plotTop}
                         x2={x}
                         y2={curveData.plotBottom}
-                        stroke="#f1f5f9"
+                        stroke="var(--diagram-grid)"
                         strokeWidth={1}
                       />
                       <text
                         x={x}
                         y={curveData.plotBottom + 16}
                         textAnchor="middle"
-                        fill="#64748b"
+                        fill="var(--diagram-muted)"
                         fontSize="10"
                       >
                         {vTick} mL
@@ -687,7 +687,7 @@ export function TitrationSection() {
                   y1={curveData.plotTop}
                   x2={curveData.plotLeft}
                   y2={curveData.plotBottom}
-                  stroke="#94a3b8"
+                  stroke="var(--diagram-faint)"
                   strokeWidth={1.2}
                 />
                 <line
@@ -695,7 +695,7 @@ export function TitrationSection() {
                   y1={curveData.plotBottom}
                   x2={curveData.plotRight}
                   y2={curveData.plotBottom}
-                  stroke="#94a3b8"
+                  stroke="var(--diagram-faint)"
                   strokeWidth={1.2}
                 />
 
@@ -703,7 +703,7 @@ export function TitrationSection() {
                 <polyline
                   points={curveData.fullPolyline}
                   fill="none"
-                  stroke="#cbd5e1"
+                  stroke="var(--diagram-border)"
                   strokeDasharray="4 3"
                   strokeWidth={1.6}
                 />
@@ -713,7 +713,7 @@ export function TitrationSection() {
                   <polyline
                     points={curveData.activePolyline}
                     fill="none"
-                    stroke="#1d4ed8"
+                    stroke="var(--diagram-blue)"
                     strokeWidth={2.5}
                     strokeLinecap="round"
                   />
@@ -726,7 +726,7 @@ export function TitrationSection() {
                     y1={curveData.plotTop}
                     x2={curveData.toX(eqVol1)}
                     y2={curveData.plotBottom}
-                    stroke="#0f766e"
+                    stroke="var(--diagram-emerald)"
                     strokeDasharray="3 3"
                     strokeWidth={1.2}
                   />
@@ -737,7 +737,7 @@ export function TitrationSection() {
                     y1={curveData.plotTop}
                     x2={curveData.toX(eqVol2)}
                     y2={curveData.plotBottom}
-                    stroke="#0f766e"
+                    stroke="var(--diagram-emerald)"
                     strokeDasharray="3 3"
                     strokeWidth={1.2}
                   />
@@ -748,12 +748,12 @@ export function TitrationSection() {
                   cx={curveData.toX(addedVolumeMl)}
                   cy={curveData.toY(currentPh)}
                   r={5.5}
-                  fill="#1d4ed8"
-                  stroke="#ffffff"
+                  fill="var(--diagram-blue)"
+                  stroke="var(--diagram-surface)"
                   strokeWidth={2}
                 />
               </svg>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[11px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[11px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="V_b\;(\mathrm{mL})" />
               </div>
             </div>
@@ -762,40 +762,40 @@ export function TitrationSection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Live Flask <KatexInline tex="\mathrm{pH}" />
             </p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {currentPh.toFixed(2)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\mathrm{pH} = -\log_{10}[\mathrm{H_3O^+}]" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Equivalence Volume</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Equivalence Volume</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {eqVol2 !== null
                 ? `${eqVol1.toFixed(1)} / ${eqVol2.toFixed(1)} mL`
                 : `${eqVol1.toFixed(2)} mL`}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="V_{\mathrm{eq}} = \dfrac{C_a V_a}{C_b}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Equivalence <KatexInline tex="\mathrm{pH}" />
             </p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {eqPh1.toFixed(2)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {system.pKa1 !== undefined ? (
                 <KatexInline
                   tex={
@@ -811,11 +811,11 @@ export function TitrationSection() {
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Total Flask Volume</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Flask Volume</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {(analyteVolMl + addedVolumeMl).toFixed(2)} mL
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="V_{\mathrm{tot}} = V_a + V_b" />
             </p>
           </div>

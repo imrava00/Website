@@ -113,22 +113,22 @@ function drawPotentiostatLcd(
   const signE = props.potentialV >= 0 ? '+' : '';
   const signEff = props.effectivePotentialV >= 0 ? '+' : '';
   ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 34px ui-monospace, monospace';
+  ctx.font = 'bold 34px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText(`E_appl ${signE}${props.potentialV.toFixed(3)} V`, 32, 52);
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '22px ui-monospace, monospace';
+  ctx.font = '22px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.fillText(`E_eff  ${signEff}${props.effectivePotentialV.toFixed(3)} V`, 32, 84);
 
   const isOx = props.currentUa >= 0;
   ctx.fillStyle = isOx ? '#34d399' : '#fb7185';
-  ctx.font = 'bold 36px ui-monospace, monospace';
+  ctx.font = 'bold 36px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'right';
   const signI = isOx ? '+' : '';
   ctx.fillText(`I ${signI}${props.currentUa.toFixed(1)} uA`, w - 32, 52);
 
-  ctx.font = '600 21px ui-monospace, monospace';
+  ctx.font = '600 21px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.fillText(
     Math.abs(props.currentUa) < 0.8
       ? 'OPEN / CAPACITIVE'
@@ -243,7 +243,7 @@ function drawPotentiostatLcd(
   ctx.fillStyle = '#0a1930';
   ctx.fillRect(14, h - 58, w - 28, 44);
   ctx.fillStyle = '#cbd5e1';
-  ctx.font = '600 22px ui-monospace, monospace';
+  ctx.font = '600 22px "CMU Serif", "KaTeX_Main", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText(
     `${props.analyteLabel} · v = ${props.scanRateMvs.toFixed(0)} mV/s`,
@@ -273,11 +273,11 @@ function createFrontPanelTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.strokeRect(10, 10, 492, 340);
 
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.font = '600 15px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.fillText('POTENTIOSTAT / GALVANOSTAT', 28, 36);
 
-    ctx.font = 'bold 20px ui-monospace, monospace';
+    ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#4ade80';
     ctx.fillText('WE', 102, 330);
@@ -1084,7 +1084,7 @@ export function CyclicVoltammetryViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950">
       <div
         ref={mountRef}
         className="relative h-[400px] w-full cursor-grab active:cursor-grabbing sm:h-[450px]"

@@ -89,12 +89,12 @@ function createAxisBadgeSprite(
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 25px ui-monospace, monospace';
+    ctx.font = 'bold 25px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, 160, 41);
 
     ctx.fillStyle = accentHex;
-    ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(subtitle, 160, 72);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -875,32 +875,32 @@ export function SlaterShieldingViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
       <div
         ref={mountRef}
         className="relative h-[400px] w-full cursor-grab active:cursor-grabbing sm:h-[450px]"
         aria-label="Interactive 3D Slater radial density and Coulomb potential topography cutaway"
       >
         {/* Minimal Top-Left Key */}
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200/90 bg-white/92 px-3 py-1.5 text-[11px] text-slate-700 shadow-xs">
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200/90 bg-white/92 px-3 py-1.5 text-[11px] text-slate-700 shadow-xs dark:border-slate-700/90 dark:bg-slate-900/92 dark:text-slate-200">
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-blue-700" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-blue-700 dark:bg-blue-500" />
             Probed <KatexInline tex={`(${targetLabel})`} />
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-amber-600" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-amber-600 dark:bg-amber-500" />
             Core <KatexInline tex="\sigma" /> &amp; Bare <KatexInline tex="Z" />
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-emerald-600" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-emerald-600 dark:bg-emerald-500" />
             Potential <KatexInline tex="V_{\mathrm{eff}}" />
           </span>
         </div>
 
         {webglUnavailable && (
-          <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-slate-700">
-            <p className="text-sm font-semibold text-slate-900">3D WebGL Viewer Unavailable</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-500">
+          <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-slate-700 dark:text-slate-300">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">3D WebGL Viewer Unavailable</p>
+            <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">
               <KatexInline
                 tex={`\\mathrm{${symbol}} \\cdot Z_{\\mathrm{eff}} = ${zEff.toFixed(
                   2
@@ -912,17 +912,17 @@ export function SlaterShieldingViewer3D({
       </div>
 
       {/* Unified Bottom Viewport Dock */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200 bg-white px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200 bg-white px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5">
-            <label htmlFor="sl-cam-preset" className="text-[11px] font-medium text-slate-500">
+            <label htmlFor="sl-cam-preset" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               View
             </label>
             <select
               id="sl-cam-preset"
               value={activePreset}
               onChange={(e) => handlePresetClick(e.target.value as CameraPresetId)}
-              className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               {(Object.values(CAMERA_PRESETS) as CameraPreset[]).map((cp) => (
                 <option key={cp.id} value={cp.id}>
@@ -933,14 +933,14 @@ export function SlaterShieldingViewer3D({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <label htmlFor="sl-vis-mode" className="text-[11px] font-medium text-slate-500">
+            <label htmlFor="sl-vis-mode" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Layer
             </label>
             <select
               id="sl-vis-mode"
               value={layerMode}
               onChange={(e) => setLayerMode(e.target.value as LayerModeId)}
-              className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               <option value="both">Density &amp; Potential</option>
               <option value="density">Radial Density Only</option>
@@ -956,8 +956,8 @@ export function SlaterShieldingViewer3D({
             aria-pressed={showBareRef}
             className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               showBareRef
-                ? 'border-amber-600 bg-amber-50 text-amber-900'
-                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-amber-600 bg-amber-50 text-amber-900 dark:border-amber-600 dark:bg-amber-950/60 dark:text-amber-200'
+                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             Bare <KatexInline tex="Z" />
@@ -968,8 +968,8 @@ export function SlaterShieldingViewer3D({
             aria-pressed={showLabels}
             className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               showLabels
-                ? 'border-blue-700 bg-blue-50 text-blue-900'
-                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-blue-700 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200'
+                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             Labels
@@ -980,8 +980,8 @@ export function SlaterShieldingViewer3D({
             aria-pressed={autoRotate}
             className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               autoRotate
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-900'
-                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             Rotate
@@ -993,7 +993,7 @@ export function SlaterShieldingViewer3D({
               setShowBareRef(true);
               handlePresetClick('cutaway');
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Reset View

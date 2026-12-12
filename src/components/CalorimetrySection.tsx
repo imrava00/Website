@@ -230,12 +230,12 @@ export function CalorimetrySection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
+      <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="calorimetry" />
-        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
           Calorimetry &amp; Enthalpy of Reaction
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Initiate exothermic and endothermic reactions inside an insulated 3D calorimeter, record
           the live thermistor thermogram <KatexInline tex="T(t)" />, and determine{' '}
           <KatexInline tex="q_{\text{rxn}} = -(m_{\text{soln}} c_p + C_{\text{cal}})\,\Delta T" />{' '}
@@ -246,17 +246,17 @@ export function CalorimetrySection() {
       {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           {/* Experiment Selection */}
           <div>
-            <label htmlFor="cal-exp-select" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="cal-exp-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Reaction System
             </label>
             <select
               id="cal-exp-select"
               value={expId}
               onChange={(e) => handleSelectExperiment(e.target.value as ExperimentId)}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 cursor-pointer"
             >
               {EXPERIMENTS.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -264,26 +264,26 @@ export function CalorimetrySection() {
                 </option>
               ))}
             </select>
-            <div className="mt-2.5 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-2 text-[11px] leading-snug text-slate-800">
+            <div className="mt-2.5 flex items-center gap-2 rounded-md border border-slate-100 bg-slate-50 px-2.5 py-2 text-[11px] leading-snug text-slate-800 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
               {experiment.deltaHStdKjPerMol < 0 ? (
-                <Flame className="h-3.5 w-3.5 shrink-0 text-orange-600" aria-hidden="true" />
+                <Flame className="h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
               ) : (
-                <Snowflake className="h-3.5 w-3.5 shrink-0 text-sky-600" aria-hidden="true" />
+                <Snowflake className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
               )}
               <div className="min-w-0 flex-1 [&_.katex]:whitespace-normal">
                 <KatexInline tex={experiment.equationTex} />
               </div>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <KatexProse text={experiment.note} />
             </p>
           </div>
 
           {/* Trial Controls */}
-          <div className="border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-xs text-slate-700">
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
               <span className="font-semibold">2. Run Trial</span>
-              <span className="font-mono font-semibold text-blue-700 tabular-nums">
+              <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                 <KatexInline tex={`t = ${currentTimeS.toFixed(1)}\\;\\mathrm{s}`} />
               </span>
             </div>
@@ -297,7 +297,7 @@ export function CalorimetrySection() {
                     handleStartTrial();
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {isRunning ? (
                   <>
@@ -321,7 +321,7 @@ export function CalorimetrySection() {
                   setIsRunning(false);
                   setCurrentTimeS(0);
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset
@@ -338,16 +338,16 @@ export function CalorimetrySection() {
                 setCurrentTimeS(Number(e.target.value));
               }}
               aria-label="Calorimetry elapsed time in seconds"
-              className="mt-2.5 w-full accent-blue-700 cursor-pointer"
+              className="mt-2.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
             />
           </div>
 
           {/* Reactant & Calorimeter Parameters */}
-          <div className="border-t border-slate-100 pt-4 space-y-3">
+          <div className="border-t border-slate-100 pt-4 space-y-3 dark:border-slate-800">
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">Limiting Reagent Moles</span>
-                <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {moles.toFixed(3)} mol ({massG.toFixed(2)} g)
                 </span>
               </div>
@@ -359,14 +359,14 @@ export function CalorimetrySection() {
                 value={moles}
                 onChange={(e) => setMoles(Number(e.target.value))}
                 aria-label="Limiting reagent moles"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">Aqueous Volume</span>
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {waterVolumeMl} mL
                 </span>
               </div>
@@ -378,16 +378,16 @@ export function CalorimetrySection() {
                 value={waterVolumeMl}
                 onChange={(e) => setWaterVolumeMl(Number(e.target.value))}
                 aria-label="Aqueous solution volume in milliliters"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   Calorimeter Constant (<KatexInline tex="C_{\text{cal}}" />)
                 </span>
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {calorimeterC} J/K
                 </span>
               </div>
@@ -399,16 +399,16 @@ export function CalorimetrySection() {
                 value={calorimeterC}
                 onChange={(e) => setCalorimeterC(Number(e.target.value))}
                 aria-label="Calorimeter heat capacity in Joules per Kelvin"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-700">
+              <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
                 <span className="font-semibold">
                   Initial Temp (<KatexInline tex="T_0" />)
                 </span>
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {initialTempC.toFixed(1)} °C
                 </span>
               </div>
@@ -420,7 +420,7 @@ export function CalorimetrySection() {
                 value={initialTempC}
                 onChange={(e) => setInitialTempC(Number(e.target.value))}
                 aria-label="Initial baseline temperature in Celsius"
-                className="mt-1 w-full accent-blue-700 cursor-pointer"
+                className="mt-1 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
               />
             </div>
           </div>
@@ -428,7 +428,7 @@ export function CalorimetrySection() {
 
         {/* Right 3D Viewer & Live Thermogram */}
         <div className="space-y-5 lg:col-span-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <CalorimetryViewer3D
               currentTempC={currentTempC}
               deltaTC={currentDeltaT}
@@ -442,19 +442,19 @@ export function CalorimetrySection() {
           </div>
 
           {/* Live Thermogram Plot */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="text-xs font-semibold text-slate-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Calorimeter Thermogram (<KatexInline tex="T" /> vs. Time <KatexInline tex="t" />)
               </span>
-              <span className="text-[11px] text-slate-500 tabular-nums">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                 Mixing initiated at <KatexInline tex={`t = ${MIX_TIME_S}\\;\\mathrm{s}`} /> ·{' '}
                 <KatexInline tex={`C_{\\text{total}} = ${totalHeatCapJPerK.toFixed(1)}\\;\\mathrm{J/K}`} />
               </span>
             </div>
 
             <div className="relative mt-2 pl-7 pb-6">
-              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+              <div className="pointer-events-none absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
                 <KatexInline tex="T\;(^\circ\mathrm{C})" />
               </div>
               <svg
@@ -474,7 +474,7 @@ export function CalorimetrySection() {
                       x2={svgW - padR}
                       y1={y}
                       y2={y}
-                      stroke="#e2e8f0"
+                      stroke="var(--diagram-grid)"
                       strokeWidth="1"
                     />
                     <text
@@ -482,7 +482,7 @@ export function CalorimetrySection() {
                       y={y + 3}
                       textAnchor="end"
                       fontSize="10"
-                      fill="#64748b"
+                      fill="var(--diagram-muted)"
                     >
                       {tempVal.toFixed(1)}°
                     </text>
@@ -496,7 +496,7 @@ export function CalorimetrySection() {
                   y={svgH - 8}
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#64748b"
+                  fill="var(--diagram-muted)"
                 >
                   {tVal}s
                 </text>
@@ -508,7 +508,7 @@ export function CalorimetrySection() {
                 x2={mapX(MIX_TIME_S)}
                 y1={padT}
                 y2={svgH - padB}
-                stroke="#94a3b8"
+                stroke="var(--diagram-faint)"
                 strokeWidth="1.25"
                 strokeDasharray="4 3"
               />
@@ -517,7 +517,7 @@ export function CalorimetrySection() {
               <path
                 d={fullGuidePath}
                 fill="none"
-                stroke="#cbd5e1"
+                stroke="var(--diagram-border)"
                 strokeWidth="1.5"
                 strokeDasharray="3 3"
               />
@@ -528,7 +528,8 @@ export function CalorimetrySection() {
                 x2={svgW - padR}
                 y1={mapY(initialTempC + idealDeltaT)}
                 y2={mapY(initialTempC + idealDeltaT)}
-                stroke={isExothermic ? '#fdba74' : '#7dd3fc'}
+                stroke={isExothermic ? '#fb923c' : '#38bdf8'}
+                strokeOpacity="0.6"
                 strokeWidth="1.25"
                 strokeDasharray="5 4"
               />
@@ -549,11 +550,11 @@ export function CalorimetrySection() {
                 cy={mapY(currentTempC)}
                 r="4.5"
                 fill={isExothermic ? '#ea580c' : '#0284c7'}
-                stroke="#0f172a"
+                stroke="var(--diagram-surface)"
                 strokeWidth="1.5"
               />
             </svg>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-[10px] font-medium text-slate-600 dark:text-slate-400">
                 <KatexInline tex="\text{Time } t\;(\mathrm{s})" />
               </div>
             </div>
@@ -562,31 +563,31 @@ export function CalorimetrySection() {
       </div>
 
       {/* Fixed-Height Quantitative Readout Box */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-slate-500">Current Solution Temp</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Current Solution Temp</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {currentTempC.toFixed(2)} °C
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Baseline <KatexInline tex={`T_0 = ${initialTempC.toFixed(1)}^\\circ\\text{C}`} />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Observed / Ideal <KatexInline tex="\Delta T" />
             </p>
             <p
               className={`mt-1 font-mono text-xl font-semibold tabular-nums ${
-                isExothermic ? 'text-orange-600' : 'text-sky-700'
+                isExothermic ? 'text-orange-600 dark:text-orange-400' : 'text-sky-700 dark:text-sky-400'
               }`}
             >
               {observedDeltaT >= 0 ? '+' : ''}
               {observedDeltaT.toFixed(2)} °C
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Adiabatic{' '}
               <KatexInline
                 tex={`\\Delta T_{\\text{corr}} = ${idealDeltaT >= 0 ? '+' : ''}${idealDeltaT.toFixed(2)}^\\circ\\text{C}`}
@@ -595,21 +596,21 @@ export function CalorimetrySection() {
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Heat Exchange</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Heat Exchange</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
               {(-qRxnJ / 1000).toFixed(2)} <KatexInline tex="\mathrm{kJ}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="q_{\text{rxn}} = -C_{\text{total}}\,\Delta T_{\text{corr}}" />
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-slate-500">Molar Enthalpy</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Molar Enthalpy</p>
+            <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {experiment.deltaHStdKjPerMol.toFixed(2)} <KatexInline tex="\mathrm{kJ/mol}" />
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               <KatexInline tex="\Delta H^\circ_{\text{rxn}} = q_{\text{rxn}} / n" />
             </p>
           </div>

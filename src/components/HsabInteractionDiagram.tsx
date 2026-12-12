@@ -13,12 +13,12 @@ function classColor(hsabClass: HsabSpecies['hsabClass']): {
   label: string;
 } {
   if (hsabClass === 'hard') {
-    return { stroke: '#1d4ed8', text: '#1e40af', label: 'Hard' };
+    return { stroke: 'var(--diagram-blue)', text: 'var(--diagram-blue)', label: 'Hard' };
   }
   if (hsabClass === 'soft') {
-    return { stroke: '#be123c', text: '#9f1239', label: 'Soft' };
+    return { stroke: 'var(--diagram-rose)', text: 'var(--diagram-rose)', label: 'Soft' };
   }
-  return { stroke: '#b45309', text: '#92400e', label: 'Borderline' };
+  return { stroke: 'var(--diagram-amber)', text: 'var(--diagram-amber)', label: 'Borderline' };
 }
 
 export function HsabInteractionDiagram({
@@ -49,12 +49,12 @@ export function HsabInteractionDiagram({
   const gaugeX = 186;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-        <p className="text-xs font-semibold text-slate-800">
+        <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
           Frontier Orbital &amp; Perturbation Schematic
         </p>
-        <p className="text-[11px] font-medium text-slate-500 tabular-nums">
+        <p className="text-[11px] font-medium text-slate-500 tabular-nums dark:text-slate-400">
           <KatexInline
             tex={`\\Delta E_{\\mathrm{FMO}} \\approx ${analysis.fmoGapEv.toFixed(1)}\\;\\mathrm{eV} \\cdot \\Delta N = ${analysis.deltaN >= 0 ? '+' : ''}${analysis.deltaN.toFixed(2)}\\;e^-`}
           />
@@ -62,18 +62,18 @@ export function HsabInteractionDiagram({
       </div>
 
       {/* Column Headers */}
-      <div className="mb-1 grid grid-cols-3 pl-6 text-center text-xs font-semibold text-slate-700">
+      <div className="mb-1 grid grid-cols-3 pl-6 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">
         <div>
           Base Donor (<KatexInline tex={base.formulaTex} />)
         </div>
-        <div className="text-slate-900">Adduct Mixing</div>
+        <div className="text-slate-900 dark:text-slate-100">Adduct Mixing</div>
         <div>
           Acid Acceptor (<KatexInline tex={acid.formulaTex} />)
         </div>
       </div>
 
       <div className="relative pl-6">
-        <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-500 whitespace-nowrap ml-2.5">
+        <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[11px] font-medium text-slate-500 whitespace-nowrap ml-2.5 dark:text-slate-400">
           Orbital Energy (<KatexInline tex="E" />)
         </span>
         <svg
@@ -83,8 +83,8 @@ export function HsabInteractionDiagram({
           aria-label={`Klopman-Salem frontier orbital interaction diagram for ${acid.name} and ${base.name}`}
         >
           {/* Energy axis */}
-          <line x1="20" y1="250" x2="20" y2="18" stroke="#cbd5e1" strokeWidth="1.5" />
-          <polygon points="20,12 16,20 24,20" fill="#94a3b8" />
+          <line x1="20" y1="250" x2="20" y2="18" stroke="var(--diagram-border)" strokeWidth="1.5" />
+          <polygon points="20,12 16,20 24,20" fill="var(--diagram-faint)" />
 
         {/* Correlation dashed lines */}
         <line
@@ -92,7 +92,7 @@ export function HsabInteractionDiagram({
           y1={baseY}
           x2="252"
           y2={bondingY}
-          stroke="#94a3b8"
+          stroke="var(--diagram-faint)"
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
@@ -101,7 +101,7 @@ export function HsabInteractionDiagram({
           y1={baseY}
           x2="252"
           y2={antibondingY}
-          stroke="#cbd5e1"
+          stroke="var(--diagram-border)"
           strokeWidth="1.1"
           strokeDasharray="3 4"
         />
@@ -110,7 +110,7 @@ export function HsabInteractionDiagram({
           y1={acidY}
           x2="332"
           y2={bondingY}
-          stroke="#94a3b8"
+          stroke="var(--diagram-faint)"
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
@@ -119,7 +119,7 @@ export function HsabInteractionDiagram({
           y1={acidY}
           x2="332"
           y2={antibondingY}
-          stroke="#cbd5e1"
+          stroke="var(--diagram-border)"
           strokeWidth="1.1"
           strokeDasharray="3 4"
         />
@@ -130,7 +130,7 @@ export function HsabInteractionDiagram({
           y1={baseY}
           x2={gaugeX + 8}
           y2={baseY}
-          stroke="#334155"
+          stroke="var(--diagram-ink-soft)"
           strokeWidth="1.25"
           strokeDasharray="3 3"
         />
@@ -139,7 +139,7 @@ export function HsabInteractionDiagram({
           y1={acidY}
           x2={gaugeX - 8}
           y2={acidY}
-          stroke="#334155"
+          stroke="var(--diagram-ink-soft)"
           strokeWidth="1.25"
           strokeDasharray="3 3"
         />
@@ -155,20 +155,20 @@ export function HsabInteractionDiagram({
           strokeLinecap="round"
         />
         {/* Electron pair on Base HOMO */}
-        <line x1="110" y1={baseY + 8} x2="110" y2={baseY - 9} stroke="#0f172a" strokeWidth="1.6" />
+        <line x1="110" y1={baseY + 8} x2="110" y2={baseY - 9} stroke="var(--diagram-ink)" strokeWidth="1.6" />
         <polyline
           points="107,-4 110,-9 113,-4"
           transform={`translate(0 ${baseY})`}
           fill="none"
-          stroke="#0f172a"
+          stroke="var(--diagram-ink)"
           strokeWidth="1.4"
         />
-        <line x1="122" y1={baseY - 8} x2="122" y2={baseY + 9} stroke="#0f172a" strokeWidth="1.6" />
+        <line x1="122" y1={baseY - 8} x2="122" y2={baseY + 9} stroke="var(--diagram-ink)" strokeWidth="1.6" />
         <polyline
           points="119,4 122,9 125,4"
           transform={`translate(0 ${baseY})`}
           fill="none"
-          stroke="#0f172a"
+          stroke="var(--diagram-ink)"
           strokeWidth="1.4"
         />
 
@@ -209,7 +209,7 @@ export function HsabInteractionDiagram({
           y1={antibondingY}
           x2="332"
           y2={antibondingY}
-          stroke="#94a3b8"
+          stroke="var(--diagram-faint)"
           strokeWidth="2.2"
           strokeDasharray="6 4"
         />
@@ -220,24 +220,24 @@ export function HsabInteractionDiagram({
           y1={bondingY}
           x2="332"
           y2={bondingY}
-          stroke="#0f172a"
+          stroke="var(--diagram-ink)"
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <line x1="286" y1={bondingY + 8} x2="286" y2={bondingY - 9} stroke="#1d4ed8" strokeWidth="1.7" />
+        <line x1="286" y1={bondingY + 8} x2="286" y2={bondingY - 9} stroke="var(--diagram-blue)" strokeWidth="1.7" />
         <polyline
           points="283,-4 286,-9 289,-4"
           transform={`translate(0 ${bondingY})`}
           fill="none"
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.5"
         />
-        <line x1="298" y1={bondingY - 8} x2="298" y2={bondingY + 9} stroke="#1d4ed8" strokeWidth="1.7" />
+        <line x1="298" y1={bondingY - 8} x2="298" y2={bondingY + 9} stroke="var(--diagram-blue)" strokeWidth="1.7" />
         <polyline
           points="295,4 298,9 301,4"
           transform={`translate(0 ${bondingY})`}
           fill="none"
-          stroke="#1d4ed8"
+          stroke="var(--diagram-blue)"
           strokeWidth="1.5"
         />
 
@@ -245,7 +245,7 @@ export function HsabInteractionDiagram({
           x="292"
           y={bondingY + 23}
           textAnchor="middle"
-          className="fill-slate-900 text-[11.5px] font-semibold"
+          className="fill-slate-900 text-[11.5px] font-semibold dark:fill-slate-100"
         >
           Adduct Bonding MO
         </text>
@@ -256,13 +256,13 @@ export function HsabInteractionDiagram({
           y1={acidY + 1.5}
           x2={gaugeX}
           y2={baseY - 1.5}
-          stroke="#0f172a"
+          stroke="var(--diagram-ink)"
           strokeWidth="1.5"
         />
         <polyline
           points={`${gaugeX - 3.5},${acidY + 6.5} ${gaugeX},${acidY + 1.5} ${gaugeX + 3.5},${acidY + 6.5}`}
           fill="none"
-          stroke="#0f172a"
+          stroke="var(--diagram-ink)"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -270,7 +270,7 @@ export function HsabInteractionDiagram({
           <polyline
             points={`${gaugeX - 3.5},${baseY - 6.5} ${gaugeX},${baseY - 1.5} ${gaugeX + 3.5},${baseY - 6.5}`}
             fill="none"
-            stroke="#0f172a"
+            stroke="var(--diagram-ink)"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -279,25 +279,25 @@ export function HsabInteractionDiagram({
 
         {/* KaTeX overlays inside schematic */}
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full text-[11px] font-medium text-slate-600 whitespace-nowrap"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400"
           style={{ left: `${(292 / width) * 100}%`, top: `${((antibondingY - 4) / height) * 100}%` }}
         >
           <KatexInline tex="\sigma^* / \pi^*" /> (vacant)
         </div>
         <div
-          className="pointer-events-none absolute -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap"
+          className="pointer-events-none absolute -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400"
           style={{ left: `${(116 / width) * 100}%`, top: `${((baseY + 28) / height) * 100}%` }}
         >
           <KatexInline tex={`\\eta = ${base.etaEv.toFixed(1)}\\;\\mathrm{eV}`} />
         </div>
         <div
-          className="pointer-events-none absolute -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap"
+          className="pointer-events-none absolute -translate-x-1/2 text-[11px] font-medium text-slate-600 whitespace-nowrap dark:text-slate-400"
           style={{ left: `${(448 / width) * 100}%`, top: `${((acidY + 8) / height) * 100}%` }}
         >
           <KatexInline tex={`\\eta = ${acid.etaEv.toFixed(1)}\\;\\mathrm{eV}`} />
         </div>
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] font-semibold text-slate-900 whitespace-nowrap"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] font-semibold text-slate-900 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           style={{ left: `${(gaugeX / width) * 100}%`, top: `${(midY / height) * 100}%` }}
         >
           <KatexInline tex="\Delta E_{\mathrm{FMO}}" />
@@ -305,7 +305,7 @@ export function HsabInteractionDiagram({
       </div>
 
       {/* Bottom legend note */}
-      <p className="mt-1 text-center text-[11px] text-slate-600">
+      <p className="mt-1 text-center text-[11px] text-slate-600 dark:text-slate-400">
         {analysis.verdict === 'soft-soft'
           ? 'Strong covalent FMO mixing lowers adduct bonding energy (Term 2 dominant)'
           : analysis.verdict === 'hard-hard'
@@ -316,17 +316,17 @@ export function HsabInteractionDiagram({
       </p>
 
       {/* Klopman-Salem Term 1 vs Term 2 Balance Bars */}
-      <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 dark:border-slate-800 sm:grid-cols-2">
         <div>
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-medium text-slate-700">Term 1 · Electrostatic (Charge)</span>
-            <span className="font-semibold text-blue-700 tabular-nums">
+            <span className="font-medium text-slate-700 dark:text-slate-300">Term 1 · Electrostatic (Charge)</span>
+            <span className="font-semibold text-blue-700 tabular-nums dark:text-blue-400">
               {analysis.electrostaticScore}%
             </span>
           </div>
-          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-sm bg-slate-100">
+          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
             <div
-              className="h-full rounded-sm bg-blue-600 transition-all duration-200"
+              className="h-full rounded-sm bg-blue-600 dark:bg-blue-500 transition-all duration-200"
               style={{ width: `${analysis.electrostaticScore}%` }}
             />
           </div>
@@ -334,14 +334,14 @@ export function HsabInteractionDiagram({
 
         <div>
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-medium text-slate-700">Term 2 · Covalent (Orbital)</span>
-            <span className="font-semibold text-rose-700 tabular-nums">
+            <span className="font-medium text-slate-700 dark:text-slate-300">Term 2 · Covalent (Orbital)</span>
+            <span className="font-semibold text-rose-700 tabular-nums dark:text-rose-400">
               {analysis.covalentScore}%
             </span>
           </div>
-          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-sm bg-slate-100">
+          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
             <div
-              className="h-full rounded-sm bg-rose-600 transition-all duration-200"
+              className="h-full rounded-sm bg-rose-600 dark:bg-rose-500 transition-all duration-200"
               style={{ width: `${analysis.covalentScore}%` }}
             />
           </div>

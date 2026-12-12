@@ -75,30 +75,30 @@ export function MoRedoxPanel({
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Redox Ionization Series & Experimental Bond Data */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Redox Ionization Trend &amp; Experimental Bond Metrics
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Click any charge state (<KatexInline tex="-2 \to +2" />) to compare bond order, unpaired spins, and measured constants.
             </p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] font-medium text-slate-600">
+          <div className="flex items-center gap-3 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-blue-700" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-blue-700 dark:bg-blue-400" aria-hidden="true" />
               Bond Order
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rotate-45 border border-amber-600 bg-amber-100" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rotate-45 border border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-amber-950" aria-hidden="true" />
               Unpaired <KatexInline tex="e^-" />
             </span>
           </div>
         </div>
 
         {/* SVG Trend Chart */}
-        <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2.5">
+        <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"
@@ -107,8 +107,8 @@ export function MoRedoxPanel({
           >
             <defs>
               <linearGradient id="mo-bo-area-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2563eb" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.01" />
+                <stop offset="0%" stopColor="var(--diagram-blue)" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="var(--diagram-blue)" stopOpacity="0.01" />
               </linearGradient>
             </defs>
 
@@ -122,14 +122,14 @@ export function MoRedoxPanel({
                     y1={y}
                     x2={W - padR}
                     y2={y}
-                    stroke={bo === 0 ? '#cbd5e1' : '#f1f5f9'}
+                    stroke={bo === 0 ? 'var(--diagram-border)' : 'var(--diagram-grid)'}
                     strokeWidth="1"
                   />
                   <text
                     x={padL - 10}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="fill-slate-400 text-[10px] tabular-nums"
+                    className="fill-slate-400 text-[10px] tabular-nums dark:fill-slate-500"
                   >
                     {bo}
                   </text>
@@ -154,7 +154,7 @@ export function MoRedoxPanel({
                   y1={padT - 4}
                   x2={cx}
                   y2={toBoY(0)}
-                  stroke="#3b82f6"
+                  stroke="var(--diagram-blue)"
                   strokeWidth="1.2"
                   strokeDasharray="3 3"
                   strokeOpacity="0.55"
@@ -166,7 +166,7 @@ export function MoRedoxPanel({
             <polyline
               points={boPolyline}
               fill="none"
-              stroke="#1d4ed8"
+              stroke="var(--diagram-blue)"
               strokeWidth="2.2"
               strokeLinejoin="round"
             />
@@ -207,9 +207,9 @@ export function MoRedoxPanel({
                   {/* Unpaired Electron Diamond */}
                   <polygon
                     points={`${diamondCx},${cyUnpaired - 4.5} ${diamondCx + 4.5},${cyUnpaired} ${diamondCx},${cyUnpaired + 4.5} ${diamondCx - 4.5},${cyUnpaired}`}
-                    fill="#fef3c7"
-                    stroke="#d97706"
-                    strokeWidth="1.4"
+                    fill="var(--diagram-surface)"
+                    stroke="var(--diagram-amber)"
+                    strokeWidth="1.5"
                   />
 
                   {/* Active Halo Ring */}
@@ -218,9 +218,10 @@ export function MoRedoxPanel({
                       cx={cx}
                       cy={cyBo}
                       r={9}
-                      fill="#dbeafe"
-                      fillOpacity="0.7"
-                      stroke="#93c5fd"
+                      fill="var(--diagram-blue)"
+                      fillOpacity="0.16"
+                      stroke="var(--diagram-blue)"
+                      strokeOpacity="0.5"
                       strokeWidth="1"
                     />
                   )}
@@ -230,8 +231,8 @@ export function MoRedoxPanel({
                     cx={cx}
                     cy={cyBo}
                     r={isSelected ? 5 : 4}
-                    fill={isSelected ? '#1d4ed8' : '#ffffff'}
-                    stroke="#1d4ed8"
+                    fill={isSelected ? 'var(--diagram-blue)' : 'var(--diagram-surface)'}
+                    stroke="var(--diagram-blue)"
                     strokeWidth="2"
                   />
 
@@ -241,7 +242,7 @@ export function MoRedoxPanel({
                     y={cyBo - 11}
                     textAnchor="middle"
                     className={`text-[10px] font-semibold tabular-nums ${
-                      isSelected ? 'fill-blue-800' : 'fill-slate-600'
+                      isSelected ? 'fill-blue-800 dark:fill-blue-300' : 'fill-slate-600 dark:fill-slate-400'
                     }`}
                   >
                     {Number.isInteger(pt.summary.bondOrder)
@@ -256,7 +257,7 @@ export function MoRedoxPanel({
                       y1={toBoY(0)}
                       x2={cx + 12}
                       y2={toBoY(0)}
-                      stroke="#1d4ed8"
+                      stroke="var(--diagram-blue)"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
@@ -268,7 +269,7 @@ export function MoRedoxPanel({
                     y={H - 8}
                     textAnchor="middle"
                     className={`text-[11px] font-semibold tabular-nums ${
-                      isSelected ? 'fill-blue-700' : 'fill-slate-500'
+                      isSelected ? 'fill-blue-700 dark:fill-blue-400' : 'fill-slate-500 dark:fill-slate-400'
                     }`}
                   >
                     {pt.charge > 0 ? `+${pt.charge}` : pt.charge}
@@ -280,10 +281,10 @@ export function MoRedoxPanel({
         </div>
 
         {/* Redox Reference Table */}
-        <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                 <th className="px-3 py-2">Species</th>
                 <th className="px-2.5 py-2 text-right">
                   <KatexInline tex="\mathrm{BO}" />
@@ -307,8 +308,10 @@ export function MoRedoxPanel({
                   <tr
                     key={pt.charge}
                     onClick={() => onSelectCharge(pt.charge)}
-                    className={`cursor-pointer border-b border-slate-100 last:border-b-0 transition-colors ${
-                      isSelected ? 'bg-blue-50/80 font-medium text-slate-900' : 'hover:bg-slate-50 text-slate-700'
+                    className={`cursor-pointer border-b border-slate-100 last:border-b-0 transition-colors dark:border-slate-800 ${
+                      isSelected
+                        ? 'bg-blue-50/80 font-medium text-slate-900 dark:bg-blue-950/60 dark:text-blue-200'
+                        : 'hover:bg-slate-50 text-slate-700 dark:text-slate-300 dark:hover:bg-slate-900'
                     }`}
                   >
                     <td className="px-3 py-2">
@@ -324,13 +327,13 @@ export function MoRedoxPanel({
                         ? `Paramagnetic (${pt.summary.unpairedElectrons})`
                         : 'Diamagnetic'}
                     </td>
-                    <td className="px-2.5 py-2 text-right font-latex tabular-nums text-slate-600">
+                    <td className="px-2.5 py-2 text-right font-latex tabular-nums text-slate-600 dark:text-slate-400">
                       {pt.exp?.bondLengthPm ?? '-'}
                     </td>
-                    <td className="px-2.5 py-2 text-right font-latex tabular-nums text-slate-600">
+                    <td className="px-2.5 py-2 text-right font-latex tabular-nums text-slate-600 dark:text-slate-400">
                       {pt.exp?.bdeKjMol ?? '-'}
                     </td>
-                    <td className="px-3 py-2 text-right font-latex tabular-nums text-slate-600">
+                    <td className="px-3 py-2 text-right font-latex tabular-nums text-slate-600 dark:text-slate-400">
                       {pt.exp?.freqCm1 ?? '-'}
                     </td>
                   </tr>
@@ -342,58 +345,58 @@ export function MoRedoxPanel({
       </div>
 
       {/* Right: Symmetry, Polarization & Frontier Reactivity Inspector */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5">
+      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="space-y-4">
-          <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Symmetry &amp; Frontier Localization
               </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 Point-group designations and AO amplitude partitioning
               </p>
             </div>
-            <div className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800">
+            <div className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
               <KatexInline tex={pointGroupTex} />
             </div>
           </div>
 
           {/* Symmetry Cards */}
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-              <p className="text-[10px] font-medium text-slate-500">HOMO</p>
-              <p className="mt-1 text-sm font-semibold text-blue-700">
+            <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">HOMO</p>
+              <p className="mt-1 text-sm font-semibold text-blue-700 dark:text-blue-400">
                 <KatexInline tex={getSymLabel(homoSpec)} />
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-              <p className="text-[10px] font-medium text-slate-500">
+            <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
                 {activeFilling.homoLevelId === activeFilling.lumoLevelId ? 'SOMO / Acc.' : 'LUMO'}
               </p>
-              <p className="mt-1 text-sm font-semibold text-amber-700">
+              <p className="mt-1 text-sm font-semibold text-amber-700 dark:text-amber-400">
                 {lumoSpec ? <KatexInline tex={getSymLabel(lumoSpec)} /> : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-              <p className="text-[10px] font-medium text-slate-500">Selected MO</p>
-              <p className="mt-1 text-sm font-semibold text-slate-900">
+            <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Selected MO</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
                 <KatexInline tex={getSymLabel(selectedMo)} />
               </p>
             </div>
           </div>
 
           {/* LCAO Atomic Partitioning Bar */}
-          <div className="rounded-lg border border-slate-200 bg-white p-3.5">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
+            <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
               <span>
                 AO Weight in <KatexInline tex={`\\psi(${selectedMo.labelTex})`} />
               </span>
-              <span className="font-latex text-[11px] text-slate-500 tabular-nums">
+              <span className="font-latex text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
                 {diatomic.atomASymbol}: {pctA}% · {diatomic.atomBSymbol}: {pctB}%
               </span>
             </div>
 
-            <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-sm border border-slate-200 bg-slate-100">
+            <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-sm border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
               <div
                 style={{ width: `${pctA}%`, backgroundColor: diatomic.atomAColor }}
                 className="h-full transition-all duration-200"
@@ -401,12 +404,12 @@ export function MoRedoxPanel({
               />
               <div
                 style={{ width: `${pctB}%`, backgroundColor: diatomic.atomBColor, opacity: diatomic.heteronuclear ? 0.9 : 0.65 }}
-                className="h-full border-l border-white/60 transition-all duration-200"
+                className="h-full border-l border-white/60 transition-all duration-200 dark:border-slate-900/60"
                 title={`${diatomic.atomBSymbol} contribution ${pctB}%`}
               />
             </div>
 
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
               {diatomic.heteronuclear ? (
                 selectedMo.kind === 'bonding' ? (
                   <>
@@ -427,8 +430,8 @@ export function MoRedoxPanel({
         </div>
 
         {/* Frontier Chemistry Note */}
-        <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-700">
-          <p className="text-[11px] font-semibold text-slate-900">Frontier Reactivity &amp; Spectroscopy</p>
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+          <p className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Frontier Reactivity &amp; Spectroscopy</p>
           <p className="mt-1">
             <KatexProse text={diatomic.frontierNote} />
           </p>

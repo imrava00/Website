@@ -110,15 +110,15 @@ export function CrystalFieldSection() {
   const ratioDeltaP = result.effectiveSplitCmInv / result.pairingEnergyCmInv;
 
   return (
-    <section id="crystal-field" className="border-b border-slate-200 bg-white py-10">
+    <section id="crystal-field" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="crystal-field" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
             Crystal Field Splitting &amp; Spin-State Explorer
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Examine how coordination geometry, metal oxidation state, and the spectrochemical
             series govern <KatexInline tex="d" />-orbital splitting, spin-pairing competition,
             magnetic moments, and <KatexInline tex="d\text{–}d" /> optical transitions.
@@ -126,8 +126,8 @@ export function CrystalFieldSection() {
         </div>
 
         {/* Benchmark Complexes Strip with LaTeX Chemical Formulas */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-          <p className="text-xs font-semibold text-slate-700">Benchmark Complex Presets</p>
+        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Benchmark Complex Presets</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {CFT_BENCHMARKS.map((bench) => {
               const active =
@@ -148,12 +148,12 @@ export function CrystalFieldSection() {
                   aria-pressed={active}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-blue-700 bg-blue-50 text-blue-900 ring-1 ring-blue-700/20'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                      ? 'border-blue-700 bg-blue-50 text-blue-900 ring-1 ring-blue-700/20 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200 dark:ring-blue-500/30'
+                      : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600'
                   }`}
                 >
                   <KatexInline tex={bench.formulaTex} className="font-semibold" />
-                  {tag && <span className="text-[11px] text-slate-500">({tag})</span>}
+                  {tag && <span className="text-[11px] text-slate-500 dark:text-slate-400">({tag})</span>}
                 </button>
               );
             })}
@@ -163,19 +163,19 @@ export function CrystalFieldSection() {
         {/* Main Split Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Complex Controls */}
-          <div className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
+          <div className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
             {/* Active Complex Summary Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="font-serif text-lg font-semibold text-slate-900">
+                <p className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={complexFormulaTex} />
                 </p>
-                <span className="text-xs font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-xs font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0 dark:text-slate-400">
                   <KatexInline tex={`\\mathrm{CN} = ${activeGeometry.cn}`} /> ·{' '}
                   <KatexInline tex={activeGeometry.pointGroupTex} />
                 </span>
               </div>
-              <p className="mt-2 min-h-[3.75rem] text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 min-h-[3.75rem] text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse text={activeMetal.note} />
               </p>
             </div>
@@ -183,10 +183,10 @@ export function CrystalFieldSection() {
             {/* 1. Coordination Geometry */}
             <div>
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   1. Coordination Geometry
                 </h2>
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
                   <KatexInline tex={`\\mathrm{CN} = ${activeGeometry.cn}`} /> ·{' '}
                   <KatexInline tex={activeGeometry.pointGroupTex} />
                 </span>
@@ -202,30 +202,30 @@ export function CrystalFieldSection() {
                       aria-pressed={active}
                       className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200 dark:ring-blue-500/30'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600'
                       }`}
                     >
                       <span className="text-xs font-semibold">{geom.name}</span>
-                      <span className="mt-0.5 text-[11px] text-slate-500">
+                      <span className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                         <KatexInline tex={`\\mathrm{CN} = ${geom.cn},\\;${geom.pointGroupTex}`} />
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2.5 min-h-[3.5rem] text-[11px] leading-relaxed text-slate-600">
+              <p className="mt-2.5 min-h-[3.5rem] text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse text={activeGeometry.description} />
               </p>
             </div>
 
             {/* 2. Metal Ion (d1 - d9) */}
-            <div className="border-t border-slate-200 pt-5">
+            <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   2. Transition Metal Ion (<KatexInline tex="d^1\text{–}d^9" />)
                 </h2>
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
                   <KatexInline tex={`P = ${activeMetal.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}}`} />
                 </span>
               </div>
@@ -240,14 +240,14 @@ export function CrystalFieldSection() {
                       aria-pressed={active}
                       className={`flex flex-col items-center justify-center rounded-lg border px-2 py-2 text-center transition-colors cursor-pointer ${
                         active
-                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200 dark:ring-blue-500/30'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600'
                       }`}
                     >
                       <span className="text-xs font-semibold">
                         <KatexInline tex={m.formulaTex} />
                       </span>
-                      <span className="mt-0.5 text-[10px] text-slate-500">
+                      <span className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
                         <KatexInline tex={`d^{${m.dCount}}`} />
                       </span>
                     </button>
@@ -257,16 +257,16 @@ export function CrystalFieldSection() {
             </div>
 
             {/* 3. Spectrochemical Series Ligand */}
-            <div className="border-t border-slate-200 pt-5">
+            <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-slate-900 whitespace-nowrap">
+                <h2 className="text-sm font-semibold text-slate-900 whitespace-nowrap dark:text-slate-100">
                   3. Spectrochemical Series Ligand
                 </h2>
-                <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0 dark:text-slate-400">
                   {activeLigand.fieldClass}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 Ordered from weak-field <KatexInline tex="\pi" />-donors to strong-field{' '}
                 <KatexInline tex="\pi" />-acceptors (Jørgensen <KatexInline tex="f" />-factor).
               </p>
@@ -281,14 +281,14 @@ export function CrystalFieldSection() {
                       aria-pressed={active}
                       className={`inline-flex flex-col items-center rounded-lg border px-2.5 py-1.5 transition-colors cursor-pointer ${
                         active
-                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                          ? 'border-blue-700 bg-blue-50/70 text-blue-950 ring-1 ring-blue-700/20 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200 dark:ring-blue-500/30'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-slate-600'
                       }`}
                     >
                       <span className="text-xs font-semibold">
                         <KatexInline tex={lig.formulaTex} />
                       </span>
-                      <span className="text-[10px] text-slate-500 tabular-nums">
+                      <span className="text-[10px] text-slate-500 tabular-nums dark:text-slate-400">
                         <KatexInline tex={`f=${lig.fFactor.toFixed(2)}`} />
                       </span>
                     </button>
@@ -298,19 +298,19 @@ export function CrystalFieldSection() {
             </div>
 
             {/* 4. Spin-State Rule */}
-            <div className="border-t border-slate-200 pt-5">
+            <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   4. Spin-State Assignment
                 </h2>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {canToggleSpin ? 'Spin-crossover active' : 'Geometry-determined'}
                 </span>
               </div>
               <div
                 role="group"
                 aria-label="Spin-state override"
-                className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-lg border border-slate-200 bg-white p-1"
+                className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-950"
               >
                 {([
                   { id: 'auto', label: 'Auto' },
@@ -327,10 +327,10 @@ export function CrystalFieldSection() {
                       aria-pressed={active}
                       className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                         !canToggleSpin
-                          ? 'cursor-not-allowed text-slate-400'
+                          ? 'cursor-not-allowed text-slate-400 dark:text-slate-600'
                           : active
-                            ? 'bg-slate-900 text-white shadow-xs cursor-pointer'
-                            : 'text-slate-700 hover:bg-slate-100 cursor-pointer'
+                            ? 'bg-slate-900 text-white shadow-xs cursor-pointer dark:bg-blue-600'
+                            : 'text-slate-700 hover:bg-slate-100 cursor-pointer dark:text-slate-300 dark:hover:bg-slate-800'
                       }`}
                     >
                       {opt.id === 'auto' ? (
@@ -360,26 +360,28 @@ export function CrystalFieldSection() {
             <div
               className={`min-h-[6.75rem] rounded-xl border p-4 ${
                 result.jahnTellerStatus === 'strong'
-                  ? 'border-amber-200 bg-amber-50 text-amber-950'
+                  ? 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/45 dark:text-amber-100'
                   : result.jahnTellerStatus === 'weak'
-                    ? 'border-slate-200 bg-slate-50 text-slate-900'
+                    ? 'border-slate-200 bg-slate-50 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100'
                     : result.jahnTellerStatus === 'distorted'
-                      ? 'border-blue-200 bg-blue-50 text-blue-950'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-950'
+                      ? 'border-blue-200 bg-blue-50 text-blue-950 dark:border-blue-800 dark:bg-blue-950/45 dark:text-blue-100'
+                      : 'border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/45 dark:text-emerald-100'
               }`}
             >
               <div className="flex items-start gap-3">
                 {result.jahnTellerStatus === 'strong' ? (
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
                 ) : result.jahnTellerStatus === 'weak' || result.jahnTellerStatus === 'distorted' ? (
                   <GitCompareArrows
                     className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      result.jahnTellerStatus === 'distorted' ? 'text-blue-700' : 'text-slate-600'
+                      result.jahnTellerStatus === 'distorted'
+                        ? 'text-blue-700 dark:text-blue-400'
+                        : 'text-slate-600 dark:text-slate-400'
                     }`}
                     aria-hidden="true"
                   />
                 ) : (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                 )}
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium opacity-80">
@@ -396,12 +398,12 @@ export function CrystalFieldSection() {
             </div>
 
             {/* Δ vs Pairing Energy Comparison Bar */}
-            <div className="min-h-[6.75rem] rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="min-h-[6.75rem] rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-xs font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                   Splitting vs. Pairing Energy (<KatexInline tex={`${result.splitTex} / P`} />)
                 </p>
-                <p className="text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">
+                <p className="text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap dark:text-slate-300">
                   <KatexInline
                     tex={`${result.splitTex} = ${result.effectiveSplitCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}} \\cdot P = ${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}}`}
                   />{' '}
@@ -409,23 +411,23 @@ export function CrystalFieldSection() {
                 </p>
               </div>
 
-              <div className="relative mt-3 h-3 w-full overflow-hidden rounded-md bg-slate-200">
+              <div className="relative mt-3 h-3 w-full overflow-hidden rounded-md bg-slate-200 dark:bg-slate-800">
                 <div
                   className={`h-full transition-all duration-200 ${
                     result.effectiveSplitCmInv > result.pairingEnergyCmInv
-                      ? 'bg-blue-700'
-                      : 'bg-slate-700'
+                      ? 'bg-blue-700 dark:bg-blue-500'
+                      : 'bg-slate-700 dark:bg-slate-500'
                   }`}
                   style={{ width: `${deltaPct}%` }}
                 />
                 <div
                   title={`Pairing energy P = ${result.pairingEnergyCmInv.toLocaleString()} cm⁻¹`}
-                  className="absolute top-0 bottom-0 w-0.5 bg-rose-600"
+                  className="absolute top-0 bottom-0 w-0.5 bg-rose-600 dark:bg-rose-400"
                   style={{ left: `${pairingPct}%` }}
                 />
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <span className="whitespace-nowrap">
                   Red marker: mean pairing energy{' '}
                   <KatexInline tex={`P\\;(${result.pairingEnergyCmInv.toLocaleString()}\\;\\mathrm{cm^{-1}})`} />
@@ -437,15 +439,15 @@ export function CrystalFieldSection() {
             </div>
 
             {/* Optical d-d Absorption Spectrum & Complementary Solution Color */}
-            <div className="min-h-[9.5rem] rounded-xl border border-slate-200 bg-white p-4">
+            <div className="min-h-[9.5rem] rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                   Optical <KatexInline tex="d\text{–}d" /> Absorption &amp; Complementary Color
                 </p>
-                <div className="flex items-center gap-2 text-xs font-medium text-slate-700 whitespace-nowrap">
+                <div className="flex items-center gap-2 text-xs font-medium text-slate-700 whitespace-nowrap dark:text-slate-300">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3.5 w-3.5 rounded-sm border border-slate-300 shrink-0"
+                    className="inline-block h-3.5 w-3.5 rounded-sm border border-slate-300 shrink-0 dark:border-slate-600"
                     style={{ backgroundColor: result.swatchHex }}
                   />
                   <span>{result.solutionColorNote}</span>
@@ -497,7 +499,7 @@ export function CrystalFieldSection() {
                       </defs>
 
                       {/* UV / Visible / Near-IR backdrop */}
-                      <rect x="0" y="54" width={visStart} height="6" fill="#e2e8f0" rx="1" />
+                      <rect x="0" y="54" width={visStart} height="6" fill="var(--diagram-border)" rx="1" />
                       <rect
                         x={visStart}
                         y="54"
@@ -511,18 +513,18 @@ export function CrystalFieldSection() {
                         y="54"
                         width={520 - visEnd}
                         height="6"
-                        fill="#e2e8f0"
+                        fill="var(--diagram-border)"
                         rx="1"
                       />
 
                       {/* Baseline */}
-                      <line x1="0" y1="52" x2="520" y2="52" stroke="#cbd5e1" strokeWidth="1" />
+                      <line x1="0" y1="52" x2="520" y2="52" stroke="var(--diagram-border)" strokeWidth="1" />
 
                       {/* Absorption Gaussian */}
                       <path
                         d={pts.join(' ')}
                         fill="none"
-                        stroke="#1d4ed8"
+                        stroke="var(--diagram-blue)"
                         strokeWidth="2"
                         strokeLinecap="round"
                       />
@@ -533,13 +535,13 @@ export function CrystalFieldSection() {
                         y1="52"
                         x2={peakX}
                         y2={52 - amp}
-                        stroke="#1d4ed8"
+                        stroke="var(--diagram-blue)"
                         strokeWidth="1"
                         strokeDasharray="2 2"
                       />
-                      <circle cx={peakX} cy={52 - amp} r="3" fill="#1d4ed8" />
+                      <circle cx={peakX} cy={52 - amp} r="3" fill="var(--diagram-blue)" />
                     </svg>
-                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500">
+                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
                       <span>
                         UV (&lt;<KatexInline tex="380\;\mathrm{nm}" />)
                       </span>
@@ -554,7 +556,7 @@ export function CrystalFieldSection() {
                 );
               })()}
 
-              <p className="mt-1.5 min-h-[2.25rem] text-[11px] leading-relaxed text-slate-600">
+              <p className="mt-1.5 min-h-[2.25rem] text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse text={result.selectionRuleNote} />
               </p>
             </div>
@@ -562,45 +564,45 @@ export function CrystalFieldSection() {
         </div>
 
         {/* Dedicated Separate Quantitative Readouts Box (Fixed Card Dimensions) */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-medium text-slate-500">CFSE</p>
-              <p className="text-lg font-semibold text-slate-900 whitespace-nowrap">
+            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">CFSE</p>
+              <p className="text-lg font-semibold text-slate-900 whitespace-nowrap dark:text-slate-100">
                 <KatexInline
                   tex={`${result.cfseDeltaO.toFixed(2)}\\,\\Delta_o${
                     result.extraPairedCount > 0 ? ` + ${result.extraPairedCount}P` : ''
                   }`}
                 />
               </p>
-              <p className="text-xs text-slate-500 whitespace-nowrap">
+              <p className="text-xs text-slate-500 whitespace-nowrap dark:text-slate-400">
                 <KatexInline tex={`${result.cfseKjMol.toFixed(0)}\\,\\mathrm{kJ\\cdot mol^{-1}}`} />
               </p>
             </div>
 
-            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-medium text-slate-500">
+            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Spin-Only Moment (<KatexInline tex="\mu_{\mathrm{so}}" />)
               </p>
-              <p className="font-latex text-lg font-semibold text-blue-700 tabular-nums whitespace-nowrap">
+              <p className="font-latex text-lg font-semibold text-blue-700 tabular-nums whitespace-nowrap dark:text-blue-400">
                 {result.muEffBohr.toFixed(2)}{' '}
-                <span className="font-sans text-xs font-normal text-slate-500">
+                <span className="font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                   <KatexInline tex="\mu_B" />
                 </span>
               </p>
-              <p className="text-xs text-slate-500 whitespace-nowrap">
+              <p className="text-xs text-slate-500 whitespace-nowrap dark:text-slate-400">
                 {result.unpairedCount === 0 ? 'Diamagnetic' : 'Paramagnetic'}
               </p>
             </div>
 
-            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-medium text-slate-500">
+            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 <KatexInline tex="d" />-Configuration
               </p>
-              <p className="text-base font-semibold text-slate-900 whitespace-nowrap">
+              <p className="text-base font-semibold text-slate-900 whitespace-nowrap dark:text-slate-100">
                 <KatexInline tex={result.configTex} />
               </p>
-              <p className="text-xs text-slate-500 whitespace-nowrap">
+              <p className="text-xs text-slate-500 whitespace-nowrap dark:text-slate-400">
                 {result.effectiveSpinState === 'high-spin'
                   ? 'High-Spin'
                   : result.effectiveSpinState === 'low-spin'
@@ -610,17 +612,17 @@ export function CrystalFieldSection() {
               </p>
             </div>
 
-            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-medium text-slate-500">
+            <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Splitting (<KatexInline tex={result.splitTex} />) &amp; Color
               </p>
-              <p className="font-latex text-lg font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+              <p className="font-latex text-lg font-semibold text-slate-900 tabular-nums whitespace-nowrap dark:text-slate-100">
                 {result.effectiveSplitCmInv.toLocaleString()}{' '}
-                <span className="font-sans text-xs font-normal text-slate-500">
+                <span className="font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                   <KatexInline tex="\mathrm{cm^{-1}}" />
                 </span>
               </p>
-              <p className="truncate text-xs text-slate-500 tabular-nums">
+              <p className="truncate text-xs text-slate-500 tabular-nums dark:text-slate-400">
                 <KatexInline tex={`${result.lambdaNm}\\;\\mathrm{nm}`} /> · {result.solutionColorNote}
               </p>
             </div>

@@ -476,7 +476,7 @@ export function AdminSection({
   if (statusLoading) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white" />
+        <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
       </section>
     );
   }
@@ -486,21 +486,21 @@ export function AdminSection({
     const isConfigured = Boolean(status?.configured);
     return (
       <section className="mx-auto max-w-lg px-4 py-14 sm:px-6">
-        <div className="rounded-xl border border-slate-200 bg-white p-7 sm:p-8">
-          <div className="flex items-center gap-2.5 text-xs font-medium text-blue-700">
+        <div className="rounded-xl border border-slate-200 bg-white p-7 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2.5 text-xs font-medium text-blue-700 dark:text-blue-400">
             <Lock className="h-4 w-4" aria-hidden="true" />
             <span>Private Admin Access</span>
           </div>
 
           {apiUnavailable ? (
             <>
-              <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-2 font-latex text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
                 Admin API Unavailable
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                The <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">/api/admin/status</code>{' '}
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+                The <code className="rounded bg-slate-100 px-1.5 py-0.5 font-latex-tt text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">/api/admin/status</code>{' '}
                 endpoint did not respond. Redeploy with serverless API routes enabled and set{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-latex-tt text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                   ADMIN_PASSCODE
                 </code>{' '}
                 in your host environment variables.
@@ -508,12 +508,12 @@ export function AdminSection({
             </>
           ) : !isConfigured ? (
             <>
-              <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-2 font-latex text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
                 Admin Access Locked
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                 No server passcode is configured on this deployment. Add{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-latex-tt text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                   ADMIN_PASSCODE
                 </code>{' '}
                 in Vercel Project Settings → Environment Variables (or AI Studio Settings → Secrets)
@@ -522,10 +522,10 @@ export function AdminSection({
             </>
           ) : (
             <>
-              <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-2 font-latex text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
                 Sign In to Admin Studio
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                 Enter your private admin passcode to write, edit, preview, and publish daily
                 LaTeX/KaTeX problem sets.
               </p>
@@ -534,7 +534,7 @@ export function AdminSection({
                 <div>
                   <label
                     htmlFor="admin-password"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Admin Passcode
                   </label>
@@ -545,12 +545,12 @@ export function AdminSection({
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     required
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
                   />
                 </div>
 
                 {authError && (
-                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200">
                     {authError}
                   </p>
                 )}
@@ -558,7 +558,7 @@ export function AdminSection({
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   {authBusy ? 'Verifying...' : 'Sign In'}
@@ -567,14 +567,14 @@ export function AdminSection({
             </>
           )}
 
-          <div className="mt-6 border-t border-slate-100 pt-4 text-center">
+          <div className="mt-6 border-t border-slate-100 pt-4 text-center dark:border-slate-800">
             <a
               href="#problem-sets"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('problem-sets');
               }}
-              className="text-xs font-medium text-slate-600 hover:text-blue-700 hover:underline underline-offset-4"
+              className="text-xs font-medium text-slate-600 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
             >
               Return to Public Problem Sets
             </a>
@@ -587,12 +587,12 @@ export function AdminSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Studio Top Bar */}
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-blue-700 tabular-nums">
+          <p className="text-[13px] font-medium text-blue-700 tabular-nums dark:text-blue-400">
             Admin Studio · {publishedCount} Published · {draftCount} Drafts
           </p>
-          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl sm:leading-tight">
+          <h1 className="mt-1 font-latex text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl sm:leading-tight dark:text-slate-100">
             Problem Set Manager
           </h1>
         </div>
@@ -601,7 +601,7 @@ export function AdminSection({
           <button
             type="button"
             onClick={handleNewEntry}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 text-xs font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             New Problem Set
@@ -612,30 +612,30 @@ export function AdminSection({
               e.preventDefault();
               onNavigate('problem-sets');
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <BookOpen className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
             View Public Page
           </a>
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <LogOut className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <LogOut className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
             Sign Out
           </button>
         </div>
       </div>
 
       {status?.persistentStorage === false && (
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
           <p className="leading-relaxed">
             <span className="font-semibold">Temporary Vercel storage active:</span> edits are
-            currently stored only in ephemeral <code className="font-mono">/tmp</code> storage, so
+            currently stored only in ephemeral <code className="font-latex-tt">/tmp</code> storage, so
             other browsers or serverless cold starts may revert to defaults. Set{' '}
-            <code className="font-mono">DATABASE_URL</code> to your{' '}
+            <code className="font-latex-tt">DATABASE_URL</code> to your{' '}
             <span className="font-semibold">Neon PostgreSQL</span> connection string in Vercel
             Project Settings → Environment Variables and redeploy so all changes persist globally.
           </p>
@@ -644,8 +644,8 @@ export function AdminSection({
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Entry Manager */}
-        <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-4">
-          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+        <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
             {(['all', 'published', 'draft'] as const).map((tab) => (
               <button
                 key={tab}
@@ -653,8 +653,8 @@ export function AdminSection({
                 onClick={() => setStatusFilter(tab)}
                 className={`flex-1 rounded-md px-2.5 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer whitespace-nowrap ${
                   statusFilter === tab
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 {tab}
@@ -668,25 +668,25 @@ export function AdminSection({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter entries..."
             aria-label="Filter problem sets"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500"
           />
 
           {entriesLoading ? (
             <div className="space-y-2 py-4">
-              <div className="h-16 animate-pulse rounded-lg bg-slate-100" />
-              <div className="h-16 animate-pulse rounded-lg bg-slate-100" />
+              <div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+              <div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
             </div>
           ) : filteredEntries.length === 0 ? (
-            <p className="py-6 text-center text-xs text-slate-500">No entries match this filter.</p>
+            <p className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">No entries match this filter.</p>
           ) : (
-            <div className="max-h-[620px] divide-y divide-slate-100 overflow-y-auto">
+            <div className="max-h-[620px] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
               {filteredEntries.map((item) => {
                 const isSelected = editingId === item.id;
                 return (
                   <div
                     key={item.id}
                     className={`py-3 px-2 rounded-lg transition-colors ${
-                      isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50'
+                      isSelected ? 'bg-blue-50/70 dark:bg-blue-950/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <button
@@ -695,29 +695,29 @@ export function AdminSection({
                       className="block w-full text-left cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
-                        <span className="font-semibold text-blue-700">
+                        <span className="font-semibold text-blue-700 dark:text-blue-400">
                           {item.setCode} · {item.date}
                         </span>
                         <span
                           className={
                             item.status === 'published'
-                              ? 'font-medium text-emerald-700'
-                              : 'font-medium text-amber-700'
+                              ? 'font-medium text-emerald-700 dark:text-emerald-400'
+                              : 'font-medium text-amber-700 dark:text-amber-400'
                           }
                         >
                           {item.status === 'published' ? 'Published' : 'Draft'}
                         </span>
                       </div>
-                      <p className="mt-1 font-serif text-sm font-semibold text-slate-900">
+                      <p className="mt-1 font-latex text-sm font-semibold text-slate-900 dark:text-slate-100">
                         <LatexInlineText text={item.title} />
                       </p>
                     </button>
 
-                    <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-500">
+                    <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
                       <button
                         type="button"
                         onClick={() => handleDuplicateEntry(item)}
-                        className="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer dark:hover:text-slate-100"
                       >
                         <Copy className="h-3 w-3" aria-hidden="true" />
                         Duplicate
@@ -728,14 +728,14 @@ export function AdminSection({
                           <button
                             type="button"
                             onClick={() => void handleDelete(item.id)}
-                            className="font-semibold text-rose-700 hover:underline cursor-pointer"
+                            className="font-semibold text-rose-700 hover:underline cursor-pointer dark:text-rose-400"
                           >
                             Confirm Delete
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="text-slate-500 hover:text-slate-800 cursor-pointer"
+                            className="text-slate-500 hover:text-slate-800 cursor-pointer dark:text-slate-400 dark:hover:text-slate-200"
                           >
                             Cancel
                           </button>
@@ -744,7 +744,7 @@ export function AdminSection({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
-                          className="inline-flex items-center gap-1 text-rose-700 hover:text-rose-800 cursor-pointer"
+                          className="inline-flex items-center gap-1 text-rose-700 hover:text-rose-800 cursor-pointer dark:text-rose-400 dark:hover:text-rose-300"
                         >
                           <Trash2 className="h-3 w-3" aria-hidden="true" />
                           Delete
@@ -759,11 +759,11 @@ export function AdminSection({
         </aside>
 
         {/* Right LaTeX Manuscript Studio */}
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
           {/* Metadata Grid */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
             <div className="sm:col-span-3">
-              <label htmlFor="ps-code" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-code" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Set Code
               </label>
               <input
@@ -772,12 +772,12 @@ export function AdminSection({
                 value={draft.setCode}
                 onChange={(e) => setDraft((p) => ({ ...p, setCode: e.target.value }))}
                 placeholder="PS-015"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-latex-tt text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label htmlFor="ps-title" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-title" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Title
               </label>
               <input
@@ -786,12 +786,12 @@ export function AdminSection({
                 value={draft.title}
                 onChange={(e) => setDraft((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g., Partition Functions & Statistical Entropy"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-3">
-              <label htmlFor="ps-date" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-date" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Date
               </label>
               <input
@@ -799,12 +799,12 @@ export function AdminSection({
                 type="date"
                 value={draft.date}
                 onChange={(e) => setDraft((p) => ({ ...p, date: e.target.value }))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label htmlFor="ps-discipline" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-discipline" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Discipline
               </label>
               <select
@@ -813,7 +813,7 @@ export function AdminSection({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, discipline: e.target.value as ProblemSetDiscipline }))
                 }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d} value={d}>
@@ -824,7 +824,7 @@ export function AdminSection({
             </div>
 
             <div className="sm:col-span-4">
-              <label htmlFor="ps-difficulty" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-difficulty" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Difficulty
               </label>
               <select
@@ -833,7 +833,7 @@ export function AdminSection({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, difficulty: e.target.value as ProblemSetDifficulty }))
                 }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               >
                 {DIFFICULTIES.map((lvl) => (
                   <option key={lvl} value={lvl}>
@@ -844,7 +844,7 @@ export function AdminSection({
             </div>
 
             <div className="sm:col-span-4">
-              <label htmlFor="ps-status" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-status" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Visibility
               </label>
               <select
@@ -853,7 +853,7 @@ export function AdminSection({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, status: e.target.value as ProblemSetStatus }))
                 }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               >
                 <option value="draft">Draft (Admin Only)</option>
                 <option value="published">Published (Public)</option>
@@ -861,7 +861,7 @@ export function AdminSection({
             </div>
 
             <div className="sm:col-span-6">
-              <label htmlFor="ps-source" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-source" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Course / Competition Note
               </label>
               <input
@@ -870,12 +870,12 @@ export function AdminSection({
                 value={draft.sourceNote}
                 onChange={(e) => setDraft((p) => ({ ...p, sourceNote: e.target.value }))}
                 placeholder="e.g., IChO Preparatory Set · Physical Chemistry"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label htmlFor="ps-tags" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="ps-tags" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Tags (comma-separated)
               </label>
               <input
@@ -884,13 +884,13 @@ export function AdminSection({
                 value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)}
                 placeholder="Thermodynamics, Kinetics, IChO"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
 
             <div className="sm:col-span-12">
-              <label htmlFor="ps-summary" className="block text-xs font-semibold text-slate-700">
-                Summary (supports inline <code className="font-mono">$...$</code> LaTeX)
+              <label htmlFor="ps-summary" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Summary (supports inline <code className="font-latex-tt">$...$</code> LaTeX)
               </label>
               <input
                 id="ps-summary"
@@ -898,26 +898,26 @@ export function AdminSection({
                 value={draft.summary}
                 onChange={(e) => setDraft((p) => ({ ...p, summary: e.target.value }))}
                 placeholder="Short synopsis shown in the archive list..."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
           </div>
 
           {/* LaTeX Environment Insertion & Mode Toolbar */}
-          <div className="space-y-2.5 border-t border-slate-200 pt-4">
+          <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-slate-700">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 LaTeX / KaTeX Manuscript
               </span>
 
-              <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+              <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
                 <button
                   type="button"
                   onClick={() => setEditorMode('split')}
                   className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium cursor-pointer whitespace-nowrap ${
                     editorMode === 'split'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`}
                 >
                   <Columns2 className="h-3 w-3" aria-hidden="true" />
@@ -928,8 +928,8 @@ export function AdminSection({
                   onClick={() => setEditorMode('write')}
                   className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium cursor-pointer whitespace-nowrap ${
                     editorMode === 'write'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`}
                 >
                   <FileCode2 className="h-3 w-3" aria-hidden="true" />
@@ -940,8 +940,8 @@ export function AdminSection({
                   onClick={() => setEditorMode('preview')}
                   className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium cursor-pointer whitespace-nowrap ${
                     editorMode === 'preview'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`}
                 >
                   <Eye className="h-3 w-3" aria-hidden="true" />
@@ -956,7 +956,7 @@ export function AdminSection({
                   key={item.label}
                   type="button"
                   onClick={() => insertLatexSnippet(item.snippet)}
-                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-600 dark:hover:bg-blue-950/60 dark:hover:text-blue-300"
                 >
                   {item.label}
                 </button>
@@ -979,25 +979,25 @@ export function AdminSection({
                   aria-label="LaTeX problem set source"
                   rows={20}
                   spellCheck={false}
-                  className="min-h-[460px] w-full flex-1 rounded-xl border border-slate-300 bg-slate-50/50 p-4 font-mono text-xs leading-relaxed text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                  className="min-h-[460px] w-full flex-1 rounded-xl border border-slate-300 bg-slate-50/50 p-4 font-latex-tt text-[13px] leading-relaxed text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:bg-slate-950"
                 />
               </div>
             )}
 
             {editorMode !== 'write' && (
-              <div className="min-h-[460px] max-h-[620px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5">
-                <p className="mb-3 border-b border-slate-100 pb-2 text-[11px] font-medium text-slate-400">
+              <div className="min-h-[460px] max-h-[620px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950/60">
+                <p className="mb-3 border-b border-slate-100 pb-2 text-xs font-medium text-slate-400 dark:border-slate-800 dark:text-slate-500">
                   Live KaTeX Preview
                 </p>
                 {(draft.title.trim() || draft.summary.trim()) && (
-                  <div className="mb-4 border-b border-slate-100 pb-3">
+                  <div className="mb-4 border-b border-slate-100 pb-3 dark:border-slate-800">
                     {draft.title.trim() && (
-                      <h2 className="font-serif text-lg font-semibold text-slate-900">
+                      <h2 className="font-latex text-lg font-bold text-slate-900 dark:text-slate-100">
                         <LatexInlineText text={draft.title} />
                       </h2>
                     )}
                     {draft.summary.trim() && (
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         <LatexInlineText text={draft.summary} />
                       </p>
                     )}
@@ -1009,11 +1009,11 @@ export function AdminSection({
           </div>
 
           {/* Save & Publish Footer */}
-          <div className="flex flex-col justify-between gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center dark:border-slate-800">
             <div className="text-xs">
-              {editorError && <span className="font-medium text-rose-700">{editorError}</span>}
+              {editorError && <span className="font-medium text-rose-700 dark:text-rose-400">{editorError}</span>}
               {!editorError && saveMessage && (
-                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {saveMessage}
                 </span>
@@ -1025,7 +1025,7 @@ export function AdminSection({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave('draft')}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 Save Draft
@@ -1034,7 +1034,7 @@ export function AdminSection({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave('published')}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {saving ? 'Saving...' : 'Save & Publish'}

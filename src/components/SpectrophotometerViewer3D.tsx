@@ -89,7 +89,7 @@ function createScreenTexture(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 42);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 19px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 19px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('UV-VIS SPECTROPHOTOMETER', 24, 33);
@@ -97,19 +97,19 @@ function createScreenTexture(maxAniso: number): {
     ctx.fillStyle = beamHex;
     ctx.fillRect(410, 20, 76, 26);
     ctx.fillStyle = '#020617';
-    ctx.font = 'bold 16px ui-monospace, monospace';
+    ctx.font = 'bold 16px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(`${Math.round(wavelengthNm)} nm`, 448, 33);
 
     // Main readouts
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('ABSORBANCE (A)', 26, 86);
     ctx.fillText('TRANSMITTANCE', 274, 86);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 54px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 54px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(absorbance.toFixed(3), 26, 140);
 
     ctx.fillStyle = '#34d399';
@@ -124,7 +124,7 @@ function createScreenTexture(maxAniso: number): {
     ctx.stroke();
 
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '600 20px ui-monospace, monospace';
+    ctx.font = '600 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${sampleFormula}  |  ${concentrationLabel}`, 26, 218);
 
     texture.needsUpdate = true;
@@ -754,7 +754,7 @@ export function SpectrophotometerViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

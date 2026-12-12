@@ -223,18 +223,18 @@ export function CalendarEventModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="cal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px] dark:bg-slate-950/70"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-          <h3 id="cal-modal-title" className="font-serif text-base font-semibold text-slate-900">
+      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+          <h3 id="cal-modal-title" className="font-serif text-base font-semibold text-slate-900 dark:text-slate-100">
             {isEditing ? 'Edit Calendar Block' : 'Add Calendar Block'}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -243,11 +243,11 @@ export function CalendarEventModal({
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-5">
           {/* Scope Switcher (only when editing a weekly recurring event) */}
           {isWeeklySeries && (
-            <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3">
-              <span className="block text-xs font-semibold text-blue-950">
+            <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 dark:border-blue-800/60 dark:bg-blue-950/40">
+              <span className="block text-xs font-semibold text-blue-950 dark:text-blue-200">
                 Apply changes to
               </span>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-md bg-white p-1 border border-blue-100">
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-md border border-blue-100 bg-white p-1 dark:border-blue-900/70 dark:bg-slate-900">
                 <button
                   type="button"
                   onClick={() => {
@@ -256,8 +256,8 @@ export function CalendarEventModal({
                   }}
                   className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     editScope === 'single'
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+                      : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   This date ({occurrenceDate})
@@ -270,8 +270,8 @@ export function CalendarEventModal({
                   }}
                   className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     editScope === 'series'
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+                      : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   All weekly occurrences
@@ -282,15 +282,15 @@ export function CalendarEventModal({
 
           {/* Type Switcher */}
           <div>
-            <span className="block text-xs font-medium text-slate-700">Block Type</span>
-            <div className="mt-1.5 grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1">
+            <span className="block text-xs font-medium text-slate-700 dark:text-slate-300">Block Type</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => handleTypeChange('available')}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   type === 'available'
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-emerald-700 text-white shadow-xs dark:bg-emerald-600'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 Available
@@ -300,8 +300,8 @@ export function CalendarEventModal({
                 onClick={() => handleTypeChange('busy')}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   type === 'busy'
-                    ? 'bg-rose-700 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-rose-700 text-white shadow-xs dark:bg-rose-600'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 Busy / Unavailable
@@ -311,7 +311,7 @@ export function CalendarEventModal({
 
           {/* Title */}
           <div>
-            <label htmlFor="cal-ev-title" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="cal-ev-title" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Title
             </label>
             <input
@@ -323,14 +323,14 @@ export function CalendarEventModal({
               placeholder={
                 type === 'available' ? 'e.g., Consultation & Tutoring' : 'e.g., Star Generation Class'
               }
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
             />
           </div>
 
           {/* Recurrence & Day/Date */}
           {isSingleOccurrenceOverride ? (
             <div>
-              <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Date (WIB · overrides {occurrenceDate})
               </label>
               <input
@@ -339,20 +339,20 @@ export function CalendarEventModal({
                 required
                 value={date}
                 onChange={(e) => handleDateChange(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="cal-ev-recurrence" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="cal-ev-recurrence" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Schedule
                 </label>
                 <select
                   id="cal-ev-recurrence"
                   value={recurrence}
                   onChange={(e) => setRecurrence(e.target.value as CalendarRecurrence)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
                 >
                   <option value="once">Specific Date</option>
                   <option value="weekly">Every Week</option>
@@ -361,14 +361,14 @@ export function CalendarEventModal({
 
               {recurrence === 'weekly' ? (
                 <div>
-                  <label htmlFor="cal-ev-dow" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="cal-ev-dow" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     Day of Week (WIB)
                   </label>
                   <select
                     id="cal-ev-dow"
                     value={dayOfWeek}
                     onChange={(e) => setDayOfWeek(Number(e.target.value))}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
                   >
                     {DAY_NAMES_FULL.map((name, idx) => (
                       <option key={name} value={idx}>
@@ -379,7 +379,7 @@ export function CalendarEventModal({
                 </div>
               ) : (
                 <div>
-                  <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="cal-ev-date" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     Date (WIB)
                   </label>
                   <input
@@ -388,7 +388,7 @@ export function CalendarEventModal({
                     required
                     value={date}
                     onChange={(e) => handleDateChange(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
                   />
                 </div>
               )}
@@ -398,7 +398,7 @@ export function CalendarEventModal({
           {/* Start & End Time (WIB) */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="cal-ev-start" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="cal-ev-start" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Start (WIB · UTC+7)
               </label>
               <input
@@ -407,11 +407,11 @@ export function CalendarEventModal({
                 required
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
             <div>
-              <label htmlFor="cal-ev-end" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="cal-ev-end" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 End (WIB · UTC+7)
               </label>
               <input
@@ -420,14 +420,14 @@ export function CalendarEventModal({
                 required
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>
           </div>
 
           {/* Format / Location */}
           <div>
-            <label htmlFor="cal-ev-format" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="cal-ev-format" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Location / Label (optional)
             </label>
             <input
@@ -436,17 +436,17 @@ export function CalendarEventModal({
               value={format}
               onChange={(e) => setFormat(e.target.value)}
               placeholder={type === 'available' ? 'Online / Jakarta' : 'Optional note'}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200">
               {error}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
             {isEditing ? (
               confirmDelete ? (
                 <div className="flex items-center gap-2">
@@ -467,7 +467,7 @@ export function CalendarEventModal({
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     Cancel
                   </button>
@@ -476,7 +476,7 @@ export function CalendarEventModal({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {isSingleOccurrenceOverride ? 'Remove This Date' : 'Delete'}
@@ -490,14 +490,14 @@ export function CalendarEventModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Add to Calendar'}
               </button>
@@ -559,11 +559,11 @@ export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalP
       role="dialog"
       aria-modal="true"
       aria-labelledby="cal-unlock-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px] dark:bg-slate-950/70"
     >
-      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+          <div className="flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Owner Calendar Access</span>
           </div>
@@ -571,7 +571,7 @@ export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalP
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -579,16 +579,16 @@ export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalP
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-5">
           <div>
-            <h3 id="cal-unlock-title" className="font-serif text-lg font-semibold text-slate-900">
+            <h3 id="cal-unlock-title" className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
               Sign in to Edit Calendar
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               Enter your admin passcode to add, edit, or remove availability and busy schedule blocks.
             </p>
           </div>
 
           <div>
-            <label htmlFor="cal-admin-pass" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="cal-admin-pass" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Admin Passcode
             </label>
             <input
@@ -597,15 +597,15 @@ export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalP
               autoComplete="current-password"
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
             />
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-200">
               <p className="font-medium">{error}</p>
               {notConfigured && (
-                <p className="mt-1 text-[11px] text-rose-700">
+                <p className="mt-1 text-[11px] text-rose-700 dark:text-rose-300">
                   Set <code className="font-mono">ADMIN_PASSCODE</code> in AI Studio Secrets or your
                   environment variables to enable calendar editing.
                 </p>
@@ -617,14 +617,14 @@ export function AdminUnlockModal({ onClose, onAuthenticated }: AdminUnlockModalP
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               {busy ? 'Signing in...' : 'Unlock'}

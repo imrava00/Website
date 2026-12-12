@@ -33,9 +33,9 @@ const PRESETS: Record<
     labelTex: 'n = 3\\text{ Penetration}',
     maxR: 24,
     curves: [
-      { subshell: '3s', n: 3, l: 0, labelTex: '3s', color: '#1d4ed8' },
-      { subshell: '3p', n: 3, l: 1, labelTex: '3p', color: '#e11d48', dash: '5 3' },
-      { subshell: '3d', n: 3, l: 2, labelTex: '3d', color: '#0f766e', dash: '2 2' },
+      { subshell: '3s', n: 3, l: 0, labelTex: '3s', color: 'var(--diagram-blue)' },
+      { subshell: '3p', n: 3, l: 1, labelTex: '3p', color: 'var(--diagram-rose)', dash: '5 3' },
+      { subshell: '3d', n: 3, l: 2, labelTex: '3d', color: 'var(--diagram-emerald)', dash: '2 2' },
     ],
     note: 'Although $3d$ has a smaller mean radius ($10.5\\;a_0$) than $3s$ ($13.5\\;a_0$), $3s$ exhibits two inner penetration maxima inside $5\\;a_0$, experiencing a higher effective nuclear charge and lower multi-electron energy ($E_{3s} < E_{3p} < E_{3d}$).',
   },
@@ -44,8 +44,8 @@ const PRESETS: Record<
     labelTex: 'n = 2\\text{ Penetration}',
     maxR: 15,
     curves: [
-      { subshell: '2s', n: 2, l: 0, labelTex: '2s', color: '#1d4ed8' },
-      { subshell: '2p', n: 2, l: 1, labelTex: '2p', color: '#e11d48', dash: '5 3' },
+      { subshell: '2s', n: 2, l: 0, labelTex: '2s', color: 'var(--diagram-blue)' },
+      { subshell: '2p', n: 2, l: 1, labelTex: '2p', color: 'var(--diagram-rose)', dash: '5 3' },
     ],
     note: 'The $2s$ inner peak near $0.8\\;a_0$ penetrates inside the $1s$ core more effectively than $2p$, breaking the $n = 2$ degeneracy in all multi-electron atoms.',
   },
@@ -54,9 +54,9 @@ const PRESETS: Record<
     labelTex: '1s / 2s / 3s\\text{ Shells}',
     maxR: 24,
     curves: [
-      { subshell: '1s', n: 1, l: 0, labelTex: '1s', color: '#0f172a' },
-      { subshell: '2s', n: 2, l: 0, labelTex: '2s', color: '#1d4ed8', dash: '5 3' },
-      { subshell: '3s', n: 3, l: 0, labelTex: '3s', color: '#e11d48', dash: '2 2' },
+      { subshell: '1s', n: 1, l: 0, labelTex: '1s', color: 'var(--diagram-ink)' },
+      { subshell: '2s', n: 2, l: 0, labelTex: '2s', color: 'var(--diagram-blue)', dash: '5 3' },
+      { subshell: '3s', n: 3, l: 0, labelTex: '3s', color: 'var(--diagram-rose)', dash: '2 2' },
     ],
     note: 'Each increase in principal quantum number $n$ adds one spherical radial node ($0 \\to 1 \\to 2$) while pushing the outermost probability maximum outward.',
   },
@@ -65,10 +65,10 @@ const PRESETS: Record<
     labelTex: '\\text{Max-}l\\;(1s\\text{–}4f)',
     maxR: 30,
     curves: [
-      { subshell: '1s', n: 1, l: 0, labelTex: '1s', color: '#0f172a' },
-      { subshell: '2p', n: 2, l: 1, labelTex: '2p', color: '#1d4ed8', dash: '5 3' },
-      { subshell: '3d', n: 3, l: 2, labelTex: '3d', color: '#0f766e', dash: '2 2' },
-      { subshell: '4f', n: 4, l: 3, labelTex: '4f', color: '#b45309', dash: '6 2 2 2' },
+      { subshell: '1s', n: 1, l: 0, labelTex: '1s', color: 'var(--diagram-ink)' },
+      { subshell: '2p', n: 2, l: 1, labelTex: '2p', color: 'var(--diagram-blue)', dash: '5 3' },
+      { subshell: '3d', n: 3, l: 2, labelTex: '3d', color: 'var(--diagram-emerald)', dash: '2 2' },
+      { subshell: '4f', n: 4, l: 3, labelTex: '4f', color: 'var(--diagram-amber)', dash: '6 2 2 2' },
     ],
     note: 'Circular Bohr-like orbitals with $l = n - 1$ have zero radial nodes and peak cleanly at $r = n^2 a_0$ ($1, 4, 9,$ and $16\\;a_0$).',
   },
@@ -144,14 +144,14 @@ export function OrbitalSubshellPanel({
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Multi-Orbital Radial Penetration Overlay */}
-      <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7">
+      <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="flex flex-col gap-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Shell Penetration &amp; Radial Comparison
               </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 Overlaid <KatexInline tex="P_{n,l}(r) = r^2 R_{n,l}^2(r)" /> showing inner-core penetration vs. nodal structure
               </p>
             </div>
@@ -159,7 +159,7 @@ export function OrbitalSubshellPanel({
             <div className="flex flex-wrap items-center gap-2">
               <label
                 htmlFor="subshell-preset-select"
-                className="text-[11px] font-medium text-slate-500"
+                className="text-[11px] font-medium text-slate-500 dark:text-slate-400"
               >
                 Comparison Series
               </label>
@@ -178,7 +178,7 @@ export function OrbitalSubshellPanel({
             </div>
           </div>
 
-          <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2.5">
+          <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
             <svg
               viewBox={`0 0 ${chart.W} ${chart.H}`}
               className="h-auto w-full select-none"
@@ -190,7 +190,7 @@ export function OrbitalSubshellPanel({
                 y1={chart.zeroY}
                 x2={chart.W - chart.padR}
                 y2={chart.zeroY}
-                stroke="#cbd5e1"
+                stroke="var(--diagram-border)"
                 strokeWidth="1.2"
               />
               <line
@@ -198,7 +198,7 @@ export function OrbitalSubshellPanel({
                 y1={chart.padT}
                 x2={chart.padL}
                 y2={chart.H - chart.padB}
-                stroke="#cbd5e1"
+                stroke="var(--diagram-border)"
                 strokeWidth="1.2"
               />
               <text
@@ -243,15 +243,15 @@ export function OrbitalSubshellPanel({
                       y1={chart.H - chart.padB}
                       x2={x}
                       y2={chart.H - chart.padB + 4}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth="1"
                     />
                     <text
                       x={x}
                       y={chart.H - chart.padB + 15}
                       textAnchor="middle"
-                      className="fill-slate-500 text-[10px]"
-                      style={{ fontFamily: 'KaTeX_Main, Georgia, serif' }}
+                      className="fill-slate-500 text-[10px] dark:fill-slate-400"
+                      style={{ fontFamily: '"CMU Serif", "KaTeX_Main", Georgia, serif' }}
                     >
                       {t}
                     </text>
@@ -260,12 +260,12 @@ export function OrbitalSubshellPanel({
               })}
 
             </svg>
-            <div className="flex justify-end pr-2 text-[11px] font-medium text-slate-600">
+            <div className="flex justify-end pr-2 text-[11px] font-medium text-slate-600 dark:text-slate-400">
               <KatexInline tex="r / a_0" />
             </div>
 
             {/* Curve Legend */}
-            <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-slate-100 px-1 pt-2 text-[11px]">
+            <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-slate-100 px-1 pt-2 text-[11px] dark:border-slate-800">
               {chart.paths.map((curve) => {
                 const active = curve.subshell === activeOrbital.subshell;
                 return (
@@ -273,8 +273,8 @@ export function OrbitalSubshellPanel({
                     key={curve.subshell}
                     className={`inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 ${
                       active
-                        ? 'bg-slate-100 font-semibold text-slate-900'
-                        : 'text-slate-600'
+                        ? 'bg-slate-100 font-semibold text-slate-900 dark:bg-slate-800 dark:text-slate-100'
+                        : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
                     <svg width="20" height="6" aria-hidden="true">
@@ -296,25 +296,25 @@ export function OrbitalSubshellPanel({
           </div>
         </div>
 
-        <p className="mt-3 min-h-[3.75rem] text-xs leading-relaxed text-slate-600">
+        <p className="mt-3 min-h-[3.75rem] text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           <KatexProse text={preset.note} />
         </p>
       </div>
 
       {/* Right: Subshell Properties & Expectation Values Table */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5">
+      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Subshell Expectations &amp; Nodal Rules
           </h3>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Click any subshell row to jump directly to its wavefunctions and 3D phase lobes.
           </p>
 
-          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                   <th className="px-3 py-2">Subshell</th>
                   <th className="px-2 py-2 text-center">Orbitals</th>
                   <th className="px-2 py-2 text-center">Rad / Ang</th>
@@ -335,10 +335,10 @@ export function OrbitalSubshellPanel({
                     <tr
                       key={row.subshell}
                       onClick={() => onSelectSubshell(row.subshell)}
-                      className={`cursor-pointer border-b border-slate-100 last:border-b-0 transition-colors ${
+                      className={`cursor-pointer border-b border-slate-100 last:border-b-0 transition-colors dark:border-slate-800 ${
                         isSelected
-                          ? 'bg-blue-50/85 font-semibold text-slate-900'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-blue-50/85 font-semibold text-slate-900 dark:bg-blue-950/60 dark:text-blue-200'
+                          : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-900'
                       }`}
                     >
                       <td className="px-3 py-2">
@@ -353,7 +353,7 @@ export function OrbitalSubshellPanel({
                       <td className="px-2.5 py-2 text-right font-latex tabular-nums">
                         {meanR.toFixed(1)}
                       </td>
-                      <td className="px-3 py-2 text-right font-latex tabular-nums text-slate-600">
+                      <td className="px-3 py-2 text-right font-latex tabular-nums text-slate-600 dark:text-slate-400">
                         {ev.toFixed(2)}
                       </td>
                     </tr>
@@ -364,9 +364,9 @@ export function OrbitalSubshellPanel({
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-700">
-          <p className="text-[11px] font-semibold text-slate-900">Expectation Radius Formula</p>
-          <div className="mt-1.5 text-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+          <p className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Expectation Radius Formula</p>
+          <div className="mt-1.5 text-slate-900 dark:text-slate-100">
             <KatexInline tex="\langle r \rangle_{n,l} = \dfrac{a_0}{2}\left[3n^2 - l(l + 1)\right]" />
           </div>
         </div>

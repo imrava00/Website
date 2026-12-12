@@ -2,7 +2,7 @@ import type { PageId } from '../App';
 
 export type ChemistryToolId = Exclude<
   PageId,
-  'about' | 'competitions' | 'problem-sets' | 'admin' | 'chemistry-tools'
+  'about' | 'mentorship' | 'problem-sets' | 'admin' | 'chemistry-tools'
 >;
 export type ToolCategory = 'lab' | 'theoretical';
 

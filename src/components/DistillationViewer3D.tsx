@@ -96,29 +96,29 @@ function createControllerScreen(maxAniso: number): {
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 44);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 18px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = 'bold 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('STILL HEAD & VACUUM MONITOR', 24, 34);
 
     ctx.fillStyle = pressureMmHg < 740 ? '#38bdf8' : '#34d399';
-    ctx.font = 'bold 14px ui-monospace, monospace';
+    ctx.font = 'bold 14px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'right';
     ctx.fillText(pressureMmHg < 740 ? 'VACUUM' : '1 ATM', 486, 34);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 16px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '600 16px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('HEAD TEMP (T_head)', 24, 84);
     ctx.fillText('PRESSURE (P)', 290, 84);
 
     ctx.fillStyle = '#fb923c';
-    ctx.font = 'bold 54px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = 'bold 54px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${headTempC.toFixed(1)} °C`, 22, 140);
 
     ctx.fillStyle = '#38bdf8';
     ctx.fillText(`${pressureMmHg}`, 290, 140);
-    ctx.font = 'bold 22px ui-monospace, monospace';
+    ctx.font = 'bold 22px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('mmHg', 415, 148);
 
     ctx.strokeStyle = '#1e293b';
@@ -129,13 +129,13 @@ function createControllerScreen(maxAniso: number): {
     ctx.stroke();
 
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 22px ui-monospace, monospace';
+    ctx.font = 'bold 22px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`T_pot: ${potTempC.toFixed(1)} °C`, 24, 232);
     ctx.fillStyle = '#34d399';
     ctx.fillText(`y_A: ${(distillatePurity * 100).toFixed(1)}%`, 290, 232);
 
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 17px ui-sans-serif, system-ui, sans-serif';
+    ctx.font = '500 17px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText(`${mixtureLabel.slice(0, 26)} · N = ${plates} plates`, 24, 280);
 
     texture.needsUpdate = true;
@@ -804,7 +804,7 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[400px]"

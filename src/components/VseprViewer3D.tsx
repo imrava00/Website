@@ -1032,32 +1032,33 @@ export function VseprViewer3D({
   const spec = VSEPR_SPECS[vseprId];
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
       {/* Top-Left Minimal Spec Header */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-          <KatexInline tex={formulaTex} className="font-semibold text-slate-800" />
+      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <KatexInline tex={formulaTex} className="font-semibold text-slate-800 dark:text-slate-200" />
           <span aria-hidden="true">·</span>
-          <KatexInline tex={spec.pointGroupTex} className="text-slate-600" />
+          <KatexInline tex={spec.pointGroupTex} className="text-slate-600 dark:text-slate-400" />
           <span aria-hidden="true">·</span>
-          <KatexInline tex={spec.hybridizationTex} className="text-slate-700" />
+          <KatexInline tex={spec.hybridizationTex} className="text-slate-700 dark:text-slate-300" />
         </div>
-        <h3 className="mt-0.5 font-serif text-lg font-semibold text-slate-900">
+        <h3 className="mt-0.5 font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
           {spec.molecularGeometry}
         </h3>
-        <p className="mt-0.5 text-xs text-slate-600">
-          Electron geometry: <span className="font-medium text-slate-800">{spec.electronGeometry}</span>
+        <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+          Electron geometry:{' '}
+          <span className="font-medium text-slate-800 dark:text-slate-200">{spec.electronGeometry}</span>
         </p>
         {(showDipoles || showSymmetry) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 pt-1.5 text-[11px] font-medium text-slate-600">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 dark:border-slate-800 pt-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             {showDipoles && (
               <>
-                <span className="text-sky-700">Bond dipole</span>
-                <span className="text-emerald-700">Net dipole</span>
+                <span className="text-sky-700 dark:text-sky-400">Bond dipole</span>
+                <span className="text-emerald-700 dark:text-emerald-400">Net dipole</span>
               </>
             )}
             {showSymmetry && (
-              <span className="text-violet-700">
+              <span className="text-violet-700 dark:text-violet-400">
                 Principal axis &amp; <KatexInline tex="\sigma" /> plane
               </span>
             )}
@@ -1073,8 +1074,8 @@ export function VseprViewer3D({
       >
         {webglUnavailable && (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <p className="text-sm font-semibold text-slate-800">3D WebGL Viewer Unavailable</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-600">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">3D WebGL Viewer Unavailable</p>
+            <p className="mt-1 max-w-sm text-xs text-slate-600 dark:text-slate-400">
               {formulaAriaLabel} ({spec.notation}): {spec.molecularGeometry}
             </p>
           </div>
@@ -1086,7 +1087,7 @@ export function VseprViewer3D({
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-slate-100 cursor-pointer"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
           {dockCollapsed ? (
             <>
@@ -1102,7 +1103,7 @@ export function VseprViewer3D({
         </button>
 
         {!dockCollapsed && (
-          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-sm">
+          <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-2 shadow-sm">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
@@ -1110,8 +1111,8 @@ export function VseprViewer3D({
                 aria-pressed={showLonePairs}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showLonePairs
-                    ? 'border-amber-600 bg-amber-50 text-amber-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-amber-600 dark:border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Lone Pairs ({spec.lonePairs})
@@ -1122,8 +1123,8 @@ export function VseprViewer3D({
                 aria-pressed={showDomainCage}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showDomainCage
-                    ? 'border-blue-700 bg-blue-50 text-blue-800'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-blue-700 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Frame
@@ -1134,8 +1135,8 @@ export function VseprViewer3D({
                 aria-pressed={showDipoles}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showDipoles
-                    ? 'border-emerald-700 bg-emerald-50 text-emerald-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-emerald-700 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Dipoles
@@ -1146,8 +1147,8 @@ export function VseprViewer3D({
                 aria-pressed={showSymmetry}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showSymmetry
-                    ? 'border-violet-700 bg-violet-50 text-violet-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-violet-700 dark:border-violet-500 bg-violet-50 dark:bg-violet-950/60 text-violet-900 dark:text-violet-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Symmetry
@@ -1161,8 +1162,8 @@ export function VseprViewer3D({
                 aria-pressed={autoRotate}
                 className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   autoRotate
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    ? 'border-slate-900 dark:border-blue-600 bg-slate-900 dark:bg-blue-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 Orbit
@@ -1171,7 +1172,7 @@ export function VseprViewer3D({
                 type="button"
                 onClick={() => sceneControlRef.current?.resetCamera()}
                 aria-label="Reset camera view"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset

@@ -1306,7 +1306,7 @@ export function DewarChattViewer3D({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 dark:border-slate-800">
       <div
         ref={mountRef}
         className="relative h-[390px] w-full cursor-grab active:cursor-grabbing sm:h-[430px]"

@@ -596,22 +596,22 @@ export function HuckelMoSection() {
         : undefined;
 
   return (
-    <section id="huckel-mo" className="border-b border-slate-200 bg-white py-10">
+    <section id="huckel-mo" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="huckel-mo" />
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
               H&uuml;ckel Molecular Orbital (<KatexInline tex="\pi\text{-HMO}" />) Explorer
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={'Diagonalize exact topological $H_{\\pi}$ matrices ($H_{rr} = \\alpha + h_r\\beta$, $H_{rs} = k_{rs}\\beta$) to visualize Frost–Musulin circles, delocalization energy $\\mathrm{DE}_\\pi$, LCAO $p_z$ phase lobes, and Coulson $\\pi$-bond orders.'} />
             </p>
           </div>
           <button
             type="button"
             onClick={resetCurrent}
-            className="inline-flex items-center gap-1.5 self-start rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 self-start rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Preset
@@ -619,12 +619,12 @@ export function HuckelMoSection() {
         </div>
 
         {/* Conjugated System Dropdown */}
-        <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="huckel-molecule-select"
-                className="text-xs font-semibold uppercase tracking-wider text-slate-600 whitespace-nowrap"
+                className="text-xs font-semibold uppercase tracking-wider text-slate-600 whitespace-nowrap dark:text-slate-400"
               >
                 Conjugated System
               </label>
@@ -642,7 +642,7 @@ export function HuckelMoSection() {
                   label: (
                     <span className="inline-flex flex-wrap items-center gap-1.5">
                       <span>{p.label}</span>
-                      <span className="text-slate-500 font-normal">
+                      <span className="text-slate-500 font-normal dark:text-slate-400">
                         ({p.atoms.length} sites, <KatexInline tex={`${p.defaultElectrons}\\pi`} />)
                       </span>
                     </span>
@@ -650,19 +650,19 @@ export function HuckelMoSection() {
                 }))}
               />
             </div>
-            <div className="text-xs font-medium text-slate-600">
-              <KatexInline tex={preset.formulaTex} className="font-semibold text-slate-800" />
-              <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+            <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <KatexInline tex={preset.formulaTex} className="font-semibold text-slate-800 dark:text-slate-100" />
+              <span className="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
               <span>
                 {preset.atoms.length} <KatexInline tex="\pi" /> centers
               </span>
-              <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+              <span className="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
               <span>
                 <KatexProse text={solution.classification} />
               </span>
             </div>
           </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             <KatexProse text={preset.note} />
           </p>
         </div>
@@ -671,14 +671,14 @@ export function HuckelMoSection() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Controls */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5 dark:border-slate-800 dark:bg-slate-900">
               {/* Electron Count / Redox State */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
                     <KatexInline tex="\pi" />-Electron Count (<KatexInline tex="N_\pi" />)
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     <KatexInline tex={`N_\\pi = ${nElectrons}\\;\\mathrm{e^-}`} /> (
                     {chargeShift === 0
                       ? 'neutral'
@@ -694,9 +694,9 @@ export function HuckelMoSection() {
                   value={nElectrons}
                   onChange={(e) => setNElectrons(parseInt(e.target.value, 10))}
                   aria-label="Number of pi electrons"
-                  className="mt-2 w-full accent-blue-700 cursor-pointer"
+                  className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                   <span>
                     1 <KatexInline tex="\mathrm{e^-}" />
                   </span>
@@ -711,11 +711,11 @@ export function HuckelMoSection() {
 
               {/* Coulomb Heteroatom Shift h_X */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
                     Heteroatom Shift <KatexInline tex={`h_{${heteroLabelTex}}`} />
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {hParam.toFixed(2)} <KatexInline tex="\beta" />
                   </span>
                 </div>
@@ -727,9 +727,9 @@ export function HuckelMoSection() {
                   value={hParam}
                   onChange={(e) => setHParam(parseFloat(e.target.value))}
                   aria-label="Heteroatom Coulomb parameter h"
-                  className="mt-2 w-full accent-blue-700 cursor-pointer"
+                  className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                   <span>
                     0.00 (Pure <KatexInline tex="\mathrm{C}" />)
                   </span>
@@ -742,11 +742,11 @@ export function HuckelMoSection() {
 
               {/* Single-Bond Alternation / Resonance Scaling k */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
                     Resonance Alternation <KatexInline tex="k_{\mathrm{single}}" />
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {kAlt.toFixed(2)} <KatexInline tex="\beta" />
                   </span>
                 </div>
@@ -758,9 +758,9 @@ export function HuckelMoSection() {
                   value={kAlt}
                   onChange={(e) => setKAlt(parseFloat(e.target.value))}
                   aria-label="Bond resonance alternation factor k"
-                  className="mt-2 w-full accent-blue-700 cursor-pointer"
+                  className="mt-2 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400 dark:text-slate-500">
                   <span>0.40 (Localized)</span>
                   <span>1.00 (Ideal H&uuml;ckel)</span>
                   <span>1.20</span>
@@ -769,11 +769,11 @@ export function HuckelMoSection() {
 
               {/* Inspected Molecular Orbital Selector */}
               <div>
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <label htmlFor="huckel-mo-select">
                     Inspected MO <KatexInline tex="\psi_k" />
                   </label>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                     <KatexInline
                       tex={`E_{${safeMoIdx + 1}} = \\alpha ${
                         selectedMo.xVal >= 0 ? '+' : '-'
@@ -804,7 +804,7 @@ export function HuckelMoSection() {
                             } ${Math.abs(m.xVal).toFixed(3)}\\beta`}
                           />
                           {roleTag && (
-                            <span className="font-mono text-xs font-semibold text-blue-700">
+                            <span className="font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">
                               {roleTag}
                             </span>
                           )}
@@ -817,36 +817,36 @@ export function HuckelMoSection() {
             </div>
 
             {/* Secular Equations & Quantum Observables Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5">
-              <p className="font-semibold text-slate-800">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+              <p className="font-semibold text-slate-800 dark:text-slate-100">
                 H&uuml;ckel Secular Equations (<KatexInline tex={`\\psi_{${safeMoIdx + 1}}`} />)
               </p>
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
-                  <p className="text-[11px] text-slate-500">
+                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Occupancy <KatexInline tex={`n_{${safeMoIdx + 1}}`} />
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {selectedMo.occupancy} <KatexInline tex="\mathrm{e^-}" /> ({nodalFlipCount}{' '}
                     {nodalFlipCount === 1 ? 'flip' : 'flips'})
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
-                  <p className="text-[11px] text-slate-500">
+                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Unpaired Spins
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                     {solution.unpairedCount} <KatexInline tex="\mathrm{e^-}" /> (
                     {solution.unpairedCount === 0 ? 'Closed' : 'Open'})
                   </p>
                 </div>
               </div>
-              <div className="rounded-lg bg-slate-50 px-3.5 py-3 text-slate-900 space-y-2.5">
+              <div className="rounded-lg bg-slate-50 px-3.5 py-3 text-slate-900 space-y-2.5 dark:bg-slate-900 dark:text-slate-100">
                 <div className="flex flex-col items-center gap-2.5 py-1 text-base">
                   <KatexInline tex="\displaystyle \det\!\left(\mathbf{H}_\pi - E\mathbf{I}\right) = 0" />
                   <KatexInline tex="\displaystyle E_k = \alpha + x_k\beta" />
                 </div>
-                <div className="border-t border-slate-200/80 pt-2.5 flex flex-wrap items-center justify-around gap-3 text-sm sm:text-base text-slate-800">
+                <div className="border-t border-slate-200/80 pt-2.5 flex flex-wrap items-center justify-around gap-3 text-sm sm:text-base text-slate-800 dark:border-slate-800 dark:text-slate-200">
                   <KatexInline tex="\displaystyle q_r = \sum_k n_k c_{rk}^2" />
                   <KatexInline tex="\displaystyle p_{rs} = \sum_k n_k c_{rk} c_{sk}" />
                 </div>
@@ -878,23 +878,23 @@ export function HuckelMoSection() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {/* Left Chart: Energy Diagram + Frost-Musulin Circle */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       MO Energy Ladder {showFrost ? '& Frost Circle' : ''}
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Click any orbital bar to plot its <KatexInline tex="p_z" /> phases.
                     </p>
                   </div>
-                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                  <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                     <KatexProse text={solution.classification} />
                   </span>
                 </div>
 
                 <div className="relative mt-3 pl-8 pb-4">
-                  <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap">
+                  <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-600 whitespace-nowrap dark:text-slate-400">
                     <KatexInline tex="(E - \alpha)/\beta" />
                   </div>
 
@@ -915,7 +915,7 @@ export function HuckelMoSection() {
                             x2={diagW - padR}
                             y1={y}
                             y2={y}
-                            stroke={isZero ? '#94a3b8' : '#e2e8f0'}
+                            stroke={isZero ? 'var(--diagram-faint)' : 'var(--diagram-grid)'}
                             strokeWidth={isZero ? 1.4 : 1}
                             strokeDasharray={isZero ? '4 4' : undefined}
                           />
@@ -923,7 +923,7 @@ export function HuckelMoSection() {
                             x={padL - 8}
                             y={y + 4}
                             textAnchor="end"
-                            className="fill-slate-500 font-mono text-[10px]"
+                            className="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
                           >
                             {val > 0 ? `+${val}` : `${val}`}
                           </text>
@@ -936,20 +936,20 @@ export function HuckelMoSection() {
                       x={diagW - padR}
                       y={xToY(0) - 5}
                       textAnchor="end"
-                      className="fill-slate-500 font-mono text-[10px]"
+                      className="fill-slate-500 font-mono text-[10px] dark:fill-slate-400"
                     >
                       E = {'\u03b1'} (NB)
                     </text>
 
                     {/* Frost-Musulin Circle overlay for monocyclic rings */}
                     {showFrost && (
-                      <g opacity={0.32}>
+                      <g opacity={0.38}>
                         <circle
                           cx={frostCx}
                           cy={frostCy}
                           r={frostR}
                           fill="none"
-                          stroke="#1d4ed8"
+                          stroke="var(--diagram-blue)"
                           strokeWidth={1.3}
                           strokeDasharray="3 3"
                         />
@@ -962,7 +962,7 @@ export function HuckelMoSection() {
                               return `${px.toFixed(1)},${py.toFixed(1)}`;
                             }).join(' ')}
                             fill="none"
-                            stroke="#1d4ed8"
+                            stroke="var(--diagram-blue)"
                             strokeWidth={1.2}
                           />
                         )}
@@ -1006,21 +1006,21 @@ export function HuckelMoSection() {
                                   x2={rx}
                                   y1={y}
                                   y2={y}
-                                  stroke={isSel ? '#1d4ed8' : mo.occupancy > 0 ? '#0f172a' : '#64748b'}
+                                  stroke={isSel ? 'var(--diagram-blue)' : mo.occupancy > 0 ? 'var(--diagram-ink)' : 'var(--diagram-muted)'}
                                   strokeWidth={isSel ? 3 : 2}
                                 />
 
                                 {/* Spin arrows */}
                                 {mo.occupancy >= 1 && (
                                   <g transform={`translate(${midX - (mo.occupancy === 2 ? 5 : 0)}, ${y})`}>
-                                    <line x1={0} y1={7} x2={0} y2={-7} stroke="#0f172a" strokeWidth={1.6} />
-                                    <polygon points="0,-9 -3,-4 3,-4" fill="#0f172a" />
+                                    <line x1={0} y1={7} x2={0} y2={-7} stroke="var(--diagram-ink)" strokeWidth={1.6} />
+                                    <polygon points="0,-9 -3,-4 3,-4" fill="var(--diagram-ink)" />
                                   </g>
                                 )}
                                 {mo.occupancy === 2 && (
                                   <g transform={`translate(${midX + 5}, ${y})`}>
-                                    <line x1={0} y1={-7} x2={0} y2={7} stroke="#0f172a" strokeWidth={1.6} />
-                                    <polygon points="0,9 -3,4 3,4" fill="#0f172a" />
+                                    <line x1={0} y1={-7} x2={0} y2={7} stroke="var(--diagram-ink)" strokeWidth={1.6} />
+                                    <polygon points="0,9 -3,4 3,4" fill="var(--diagram-ink)" />
                                   </g>
                                 )}
 
@@ -1030,7 +1030,7 @@ export function HuckelMoSection() {
                                     x={rx + 8}
                                     y={y + 3.5}
                                     className={`font-mono text-[10px] ${
-                                      isSel ? 'fill-blue-700 font-bold' : 'fill-slate-500'
+                                      isSel ? 'fill-blue-700 font-bold dark:fill-blue-400' : 'fill-slate-500 dark:fill-slate-400'
                                     }`}
                                   >
                                     {mo.xVal >= 0 ? `+${mo.xVal.toFixed(2)}` : mo.xVal.toFixed(2)}
@@ -1048,20 +1048,20 @@ export function HuckelMoSection() {
               </div>
 
               {/* Right Panel: Coulson Bond Orders & Atomic Populations */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between dark:border-slate-800 dark:bg-slate-950">
                 <div>
-                  <div className="border-b border-slate-100 pb-2.5">
-                    <h3 className="text-sm font-semibold text-slate-900">
+                  <div className="border-b border-slate-100 pb-2.5 dark:border-slate-800">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       LCAO Coefficients (<KatexInline tex={`c_{r,${safeMoIdx + 1}}`} />), Bond Orders (<KatexInline tex="p_{rs}" />) &amp; <KatexInline tex="\delta_r" />
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Numerical <KatexInline tex="\pi" />-density and Coulson bond orders across the conjugated frame.
                     </p>
                   </div>
 
                   <div className="mt-3 space-y-3">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5 dark:text-slate-400">
                         Atomic Sites (<KatexInline tex={`c_{r,${safeMoIdx + 1}},\\; q_r,\\; \\delta_r`} />)
                       </p>
                       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -1071,16 +1071,16 @@ export function HuckelMoSection() {
                           return (
                             <div
                               key={`site-stat-${rIdx}`}
-                              className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2 py-1.5 text-[11px] font-mono tabular-nums"
+                              className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2 py-1.5 text-[11px] font-mono tabular-nums dark:border-slate-800 dark:bg-slate-900"
                             >
-                              <span className="font-semibold text-slate-800">{atom.label}</span>
+                              <span className="font-semibold text-slate-800 dark:text-slate-200">{atom.label}</span>
                               <span
                                 className={
                                   Math.abs(coeff) < 1e-3
-                                    ? 'text-slate-400'
+                                    ? 'text-slate-400 dark:text-slate-500'
                                     : coeff >= 0
-                                      ? 'text-blue-700 font-semibold'
-                                      : 'text-rose-700 font-semibold'
+                                      ? 'text-blue-700 font-semibold dark:text-blue-400'
+                                      : 'text-rose-700 font-semibold dark:text-rose-400'
                                 }
                                 title={`Coefficient c_r = ${coeff.toFixed(3)}, formal charge delta_r = ${delta.toFixed(3)}`}
                               >
@@ -1093,7 +1093,7 @@ export function HuckelMoSection() {
                     </div>
 
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5 dark:text-slate-400">
                         Coulson <KatexInline tex="\pi" />-Bond Orders (<KatexInline tex="p_{rs}" />)
                       </p>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -1107,15 +1107,15 @@ export function HuckelMoSection() {
                           return (
                             <div
                               key={`bond-stat-${bIdx}`}
-                              className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-[11px] font-mono tabular-nums"
+                              className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-[11px] font-mono tabular-nums dark:border-slate-800 dark:bg-slate-900"
                             >
-                              <span className="text-slate-700">
+                              <span className="text-slate-700 dark:text-slate-300">
                                 {a1.label}–{a2.label}
                               </span>
-                              <span className="flex items-center gap-1.5 font-semibold text-slate-900">
+                              <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100">
                                 {pVal.toFixed(3)}
                                 {hasNode && (
-                                  <span className="text-[10px] font-medium text-rose-600">node</span>
+                                  <span className="text-[10px] font-medium text-rose-600 dark:text-rose-400">node</span>
                                 )}
                               </span>
                             </div>
@@ -1126,7 +1126,7 @@ export function HuckelMoSection() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
                   <span>
                     <KatexInline
                       tex={`q_r \\in [${Math.min(...solution.qAtoms).toFixed(2)},\\; ${Math.max(
@@ -1148,38 +1148,38 @@ export function HuckelMoSection() {
 
             {/* 4-Column Quantitative KPI Grid */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Total <KatexInline tex="E_\pi" />
                 </p>
-                <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   <KatexInline tex={`${nElectrons}\\alpha + ${solution.totalBetaCoeff.toFixed(3)}\\beta`} />
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Delocalization <KatexInline tex="\mathrm{DE}_\pi" />
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   <KatexInline tex={`${solution.delocBeta.toFixed(3)}|\\beta|`} />
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   <KatexInline tex="\mathrm{HOMO\text{–}LUMO}" /> Gap
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   <KatexInline tex={`${solution.gapBeta.toFixed(3)}|\\beta|`} />
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Electronic Character
                 </p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">
+                <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
                   <KatexProse text={solution.classification} />
                 </p>
               </div>

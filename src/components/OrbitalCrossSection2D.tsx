@@ -36,11 +36,24 @@ function getDefaultPlane(orbital: AtomicOrbitalSpec): SlicePlane {
 export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2DProps) {
   const [plane, setPlane] = useState<SlicePlane>(() => getDefaultPlane(orbital));
   const [fieldMode, setFieldMode] = useState<'psi' | 'density'>('psi');
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     setPlane(getDefaultPlane(orbital));
   }, [orbital]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const sync = () => setIsDark(root.classList.contains('dark'));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   const halfExtentA0 = useMemo(() => {
     if (orbital.n === 1) return 5;
@@ -86,15 +99,21 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
 
     if (maxAbs < 1e-8) {
       // Nodal plane identically zero everywhere in this slice
+      const [nr, ng, nb] = isDark ? [15, 23, 42] : [248, 250, 252];
       for (let i = 0; i < data.length; i += 4) {
-        data[i] = 248;
-        data[i + 1] = 250;
-        data[i + 2] = 252;
+        data[i] = nr;
+        data[i + 1] = ng;
+        data[i + 2] = nb;
         data[i + 3] = 255;
       }
       ctx.putImageData(img, 0, 0);
       return;
     }
+
+    const [bgR, bgG, bgB] = isDark ? [15, 23, 42] : [255, 255, 255];
+    const [posR, posG, posB] = isDark ? [96, 165, 250] : [29, 78, 216];
+    const [negR, negG, negB] = isDark ? [251, 113, 133] : [225, 29, 72];
+    const [densR, densG, densB] = isDark ? [96, 165, 250] : [37, 85, 217];
 
     for (let i = 0; i < size * size; i++) {
       const val = grid[i];
@@ -105,26 +124,23 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
 
       const offset = i * 4;
       if (fieldMode === 'density') {
-        // White -> Slate-Blue probability density ramp
-        data[offset] = Math.round(255 - intensity * 218);
-        data[offset + 1] = Math.round(255 - intensity * 170);
-        data[offset + 2] = Math.round(255 - intensity * 38);
+        data[offset] = Math.round(bgR + intensity * (densR - bgR));
+        data[offset + 1] = Math.round(bgG + intensity * (densG - bgG));
+        data[offset + 2] = Math.round(bgB + intensity * (densB - bgB));
       } else if (val >= 0) {
-        // White -> Blue-700 (#1d4ed8) for psi > 0
-        data[offset] = Math.round(255 - intensity * (255 - 29));
-        data[offset + 1] = Math.round(255 - intensity * (255 - 78));
-        data[offset + 2] = Math.round(255 - intensity * (255 - 216));
+        data[offset] = Math.round(bgR + intensity * (posR - bgR));
+        data[offset + 1] = Math.round(bgG + intensity * (posG - bgG));
+        data[offset + 2] = Math.round(bgB + intensity * (posB - bgB));
       } else {
-        // White -> Rose-600 (#e11d48) for psi < 0
-        data[offset] = Math.round(255 - intensity * (255 - 225));
-        data[offset + 1] = Math.round(255 - intensity * (255 - 29));
-        data[offset + 2] = Math.round(255 - intensity * (255 - 72));
+        data[offset] = Math.round(bgR + intensity * (negR - bgR));
+        data[offset + 1] = Math.round(bgG + intensity * (negG - bgG));
+        data[offset + 2] = Math.round(bgB + intensity * (negB - bgB));
       }
       data[offset + 3] = 255;
     }
 
     ctx.putImageData(img, 0, 0);
-  }, [orbital, plane, fieldMode, halfExtentA0]);
+  }, [orbital, plane, fieldMode, halfExtentA0, isDark]);
 
   const svgSize = 240;
   const center = svgSize / 2;
@@ -132,14 +148,14 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
   const probePx = rToPx(Math.min(halfExtentA0, Math.max(0, probeR)));
 
   return (
-    <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="text-xs font-semibold text-slate-900">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
             2D Planar Cross-Section (<KatexInline tex={axisLabels.zero} />)
           </h4>
-          <p className="mt-0.5 text-[11px] text-slate-500">
-            Extent <KatexInline tex={`\\pm ${halfExtentA0}\\,a_0`} /> · dashed black ring tracks shell probe{' '}
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+            Extent <KatexInline tex={`\\pm ${halfExtentA0}\\,a_0`} /> · dashed ring tracks shell probe{' '}
             <KatexInline tex={`r = ${probeR.toFixed(1)}\\,a_0`} />
           </p>
         </div>
@@ -178,7 +194,7 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
 
       {/* Canvas + Precision Coordinate Overlay */}
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
-        <div className="relative mx-auto aspect-square w-full max-w-[236px] overflow-hidden rounded-lg border border-slate-200 bg-white sm:col-span-6">
+        <div className="relative mx-auto aspect-square w-full max-w-[236px] overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 sm:col-span-6">
           <canvas
             ref={canvasRef}
             className="block h-full w-full"
@@ -189,8 +205,8 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
             className="pointer-events-none absolute inset-0 h-full w-full"
           >
             {/* Coordinate Axes */}
-            <line x1={0} y1={center} x2={svgSize} y2={center} stroke="#64748b" strokeWidth="0.7" strokeOpacity="0.45" />
-            <line x1={center} y1={0} x2={center} y2={svgSize} stroke="#64748b" strokeWidth="0.7" strokeOpacity="0.45" />
+            <line x1={0} y1={center} x2={svgSize} y2={center} stroke="var(--diagram-muted)" strokeWidth="0.7" strokeOpacity="0.45" />
+            <line x1={center} y1={0} x2={center} y2={svgSize} stroke="var(--diagram-muted)" strokeWidth="0.7" strokeOpacity="0.45" />
 
             {/* Radial Node Circles */}
             {orbital.radialNodePositionsA0.map((nr) => {
@@ -203,7 +219,7 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
                   cy={center}
                   r={rad}
                   fill="none"
-                  stroke="#334155"
+                  stroke="var(--diagram-ink-soft)"
                   strokeWidth="1"
                   strokeDasharray="3 2"
                   strokeOpacity="0.65"
@@ -218,7 +234,7 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
                 cy={center}
                 r={probePx}
                 fill="none"
-                stroke="#0f172a"
+                stroke="var(--diagram-ink)"
                 strokeWidth="1.2"
                 strokeDasharray="4 2"
                 strokeOpacity="0.8"
@@ -226,40 +242,40 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
             )}
 
             {/* Axis Labels */}
-            <text x={svgSize - 10} y={center - 5} textAnchor="end" className="fill-slate-700 text-[10px] font-semibold italic">
+            <text x={svgSize - 10} y={center - 5} textAnchor="end" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold italic">
               +{axisLabels.h}
             </text>
-            <text x={center + 6} y={13} className="fill-slate-700 text-[10px] font-semibold italic">
+            <text x={center + 6} y={13} className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold italic">
               +{axisLabels.v}
             </text>
           </svg>
         </div>
 
         {/* Cross-section Legend & Nodal Explanation */}
-        <div className="space-y-2.5 text-xs text-slate-600 sm:col-span-6">
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
-            <p className="text-[11px] font-semibold text-slate-900">Phase &amp; Density Key</p>
+        <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400 sm:col-span-6">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3">
+            <p className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Phase &amp; Density Key</p>
             {fieldMode === 'psi' ? (
-              <div className="mt-1.5 flex items-center gap-4 text-[11px] font-medium text-slate-700">
+              <div className="mt-1.5 flex items-center gap-4 text-[11px] font-medium text-slate-700 dark:text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-blue-700" aria-hidden="true" />
+                  <span className="h-2.5 w-2.5 rounded-xs bg-blue-700 dark:bg-blue-400" aria-hidden="true" />
                   <KatexInline tex="\psi > 0" />
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-rose-600" aria-hidden="true" />
+                  <span className="h-2.5 w-2.5 rounded-xs bg-rose-600 dark:bg-rose-400" aria-hidden="true" />
                   <KatexInline tex="\psi < 0" />
                 </span>
               </div>
             ) : (
-              <div className="mt-1.5 flex items-center gap-2 text-[11px] font-medium text-slate-700">
-                <span className="h-2.5 w-14 rounded-xs bg-gradient-to-r from-white via-blue-300 to-blue-700 border border-slate-200" aria-hidden="true" />
+              <div className="mt-1.5 flex items-center gap-2 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                <span className="h-2.5 w-14 rounded-xs bg-gradient-to-r from-white via-blue-300 to-blue-700 dark:from-slate-900 dark:via-blue-600 dark:to-blue-400 border border-slate-200 dark:border-slate-700" aria-hidden="true" />
                 <span>High <KatexInline tex="|\psi|^2" /></span>
               </div>
             )}
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-3 text-[11px] leading-relaxed text-slate-600">
-            <p className="font-semibold text-slate-900">Why Slice Planes Matter</p>
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">Why Slice Planes Matter</p>
             <p className="mt-1">
               Unlike pure angular plots, the 2D planar slice reveals concentric{' '}
               <KatexInline tex="n - l - 1" /> radial nodes (dashed circles) and inner phase-inverted shells in{' '}

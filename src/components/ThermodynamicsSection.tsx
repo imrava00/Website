@@ -430,15 +430,15 @@ export function ThermodynamicsSection() {
   };
 
   return (
-    <section id="thermodynamics-phase" className="border-b border-slate-200 bg-white py-10">
+    <section id="thermodynamics-phase" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="border-b border-slate-200 pb-6">
+        <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="thermodynamics-phase" />
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
             Gibbs Free Energy, Van&apos;t Hoff &amp; Reaction Extent
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Examine temperature-driven spontaneity{' '}
             <KatexInline tex="\Delta_r G^\circ(T) = \Delta_r H^\circ - T\Delta_r S^\circ" />,
             extract enthalpic slope via the Van&apos;t Hoff equation{' '}
@@ -450,11 +450,11 @@ export function ThermodynamicsSection() {
         </div>
 
         {/* Presets Dropdown & Reference Delta H Info Box */}
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
               htmlFor="thermo-preset-select"
-              className="text-xs font-semibold text-slate-700 whitespace-nowrap"
+              className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap"
             >
               Equilibrium System
             </label>
@@ -465,7 +465,7 @@ export function ThermodynamicsSection() {
                 const found = THERMO_PRESETS.find((p) => p.id === e.target.value);
                 if (found) selectPreset(found);
               }}
-              className="min-w-[220px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer"
+              className="min-w-[220px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 cursor-pointer"
             >
               {THERMO_PRESETS.map((preset) => (
                 <option key={preset.id} value={preset.id}>
@@ -474,11 +474,11 @@ export function ThermodynamicsSection() {
               ))}
             </select>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700">
-              <span className="font-medium text-slate-600">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
+              <span className="font-medium text-slate-600 dark:text-slate-400">
                 Reference Standard Enthalpy (<KatexInline tex="\Delta_r H^\circ_{298}" />):
               </span>
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">
+              <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                 {activePreset.deltaHKj > 0
                   ? `+${activePreset.deltaHKj.toFixed(1)}`
                   : activePreset.deltaHKj.toFixed(1)}{' '}
@@ -490,7 +490,7 @@ export function ThermodynamicsSection() {
           <button
             type="button"
             onClick={() => selectPreset(activePreset)}
-            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset System
@@ -500,19 +500,19 @@ export function ThermodynamicsSection() {
         {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Controls Column */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
-            <div className="border-b border-slate-200 pb-3.5">
-              <p className="text-xs font-medium text-slate-500">Active Reaction</p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm font-medium text-slate-900">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
+            <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Active Reaction</p>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm font-medium text-slate-900 dark:text-slate-100">
                 <KatexInline tex={activePreset.reactantsTex} />
                 <KatexInline tex="\rightleftharpoons" />
                 <KatexInline tex={activePreset.productsTex} />
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 tabular-nums">
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                 <span>
                   <KatexInline tex={`\\Delta n_{\\mathrm{gas}} = ${deltaNGas > 0 ? `+${deltaNGas}` : deltaNGas}`} />
                 </span>
-                <span aria-hidden="true" className="text-slate-300">
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                   ·
                 </span>
                 <span>
@@ -526,10 +526,10 @@ export function ThermodynamicsSection() {
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="thermo-temp" className="font-medium text-slate-700">
+                  <label htmlFor="thermo-temp" className="font-medium text-slate-700 dark:text-slate-300">
                     Temperature (<KatexInline tex="T" />)
                   </label>
-                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="font-mono font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                     {tempK} <KatexInline tex="\mathrm{K}" /> ({(tempK - 273.15).toFixed(0)}{' '}
                     <KatexInline tex="^\circ\mathrm{C}" />)
                   </span>
@@ -542,16 +542,16 @@ export function ThermodynamicsSection() {
                   step={5}
                   value={tempK}
                   onChange={(e) => setTempK(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="thermo-press" className="font-medium text-slate-700">
+                  <label htmlFor="thermo-press" className="font-medium text-slate-700 dark:text-slate-300">
                     Total Pressure (<KatexInline tex="P" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     {pressureBar.toFixed(1)} <KatexInline tex="\mathrm{bar}" />
                   </span>
                 </div>
@@ -563,16 +563,16 @@ export function ThermodynamicsSection() {
                   step={0.2}
                   value={pressureBar}
                   onChange={(e) => setPressureBar(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="thermo-dh" className="font-medium text-slate-700">
+                  <label htmlFor="thermo-dh" className="font-medium text-slate-700 dark:text-slate-300">
                     Standard Enthalpy (<KatexInline tex="\Delta_r H^\circ_{298}" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     {deltaHKj298 > 0 ? `+${deltaHKj298.toFixed(1)}` : deltaHKj298.toFixed(1)}{' '}
                     <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
                   </span>
@@ -585,16 +585,16 @@ export function ThermodynamicsSection() {
                   step={1}
                   value={deltaHKj298}
                   onChange={(e) => setDeltaHKj298(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="thermo-ds" className="font-medium text-slate-700">
+                  <label htmlFor="thermo-ds" className="font-medium text-slate-700 dark:text-slate-300">
                     Standard Entropy (<KatexInline tex="\Delta_r S^\circ_{298}" />)
                   </label>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     {deltaSJ298 > 0 ? `+${deltaSJ298.toFixed(1)}` : deltaSJ298.toFixed(1)}{' '}
                     <KatexInline tex="\mathrm{J\cdot mol^{-1}\cdot K^{-1}}" />
                   </span>
@@ -607,16 +607,16 @@ export function ThermodynamicsSection() {
                   step={1}
                   value={deltaSJ298}
                   onChange={(e) => setDeltaSJ298(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-700 cursor-pointer"
+                  className="mt-1.5 w-full accent-blue-700 dark:accent-blue-500 cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between text-xs">
-                  <label htmlFor="thermo-q" className="font-medium text-slate-700">
+                  <label htmlFor="thermo-q" className="font-medium text-slate-700 dark:text-slate-300">
                     Composition Quotient (<KatexInline tex="\log_{10} Q_{\mathrm{ref}}" />)
                   </label>
-                  <span className="font-mono font-semibold text-amber-700 tabular-nums">
+                  <span className="font-mono font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                     <KatexInline tex={`Q_p = ${formatSci(thermo.qVal)}`} />
                   </span>
                 </div>
@@ -628,7 +628,7 @@ export function ThermodynamicsSection() {
                   step={0.1}
                   value={logQRef}
                   onChange={(e) => setLogQRef(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-amber-600 cursor-pointer"
+                  className="mt-1.5 w-full accent-amber-600 dark:accent-amber-500 cursor-pointer"
                 />
               </div>
             </div>
@@ -640,8 +640,8 @@ export function ThermodynamicsSection() {
               aria-pressed={useKirchhoff}
               className={`rounded-md border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 useKirchhoff
-                  ? 'border-blue-700 bg-blue-50 text-blue-900'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  ? 'border-blue-700 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-200'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               Kirchhoff <KatexInline tex="\Delta_r C_p^\circ(T)" /> Correction:{' '}
@@ -649,14 +649,14 @@ export function ThermodynamicsSection() {
             </button>
 
             {/* 2x2 Sign Quadrant Matrix */}
-            <div className="rounded-lg border border-slate-200 bg-white p-3.5">
-              <p className="text-xs font-semibold text-slate-900">Thermodynamic Sign Quadrant</p>
+            <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
+              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Thermodynamic Sign Quadrant</p>
               <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-[11px]">
                 <div
                   className={`rounded border p-2 ${
                     thermo.quadrantId === 'always-spont'
-                      ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-500'
+                      ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200'
+                      : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
                   }`}
                 >
                   <div>
@@ -669,8 +669,8 @@ export function ThermodynamicsSection() {
                 <div
                   className={`rounded border p-2 ${
                     thermo.quadrantId === 'entropy'
-                      ? 'border-blue-600 bg-blue-50 font-semibold text-blue-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-500'
+                      ? 'border-blue-600 bg-blue-50 font-semibold text-blue-900 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-200'
+                      : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
                   }`}
                 >
                   <div>
@@ -683,8 +683,8 @@ export function ThermodynamicsSection() {
                 <div
                   className={`rounded border p-2 ${
                     thermo.quadrantId === 'enthalpy'
-                      ? 'border-blue-600 bg-blue-50 font-semibold text-blue-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-500'
+                      ? 'border-blue-600 bg-blue-50 font-semibold text-blue-900 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-200'
+                      : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
                   }`}
                 >
                   <div>
@@ -697,8 +697,8 @@ export function ThermodynamicsSection() {
                 <div
                   className={`rounded border p-2 ${
                     thermo.quadrantId === 'never-spont'
-                      ? 'border-rose-600 bg-rose-50 font-semibold text-rose-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-500'
+                      ? 'border-rose-600 bg-rose-50 font-semibold text-rose-900 dark:border-rose-500 dark:bg-rose-950/50 dark:text-rose-200'
+                      : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
                   }`}
                 >
                   <div>
@@ -709,7 +709,7 @@ export function ThermodynamicsSection() {
                   </div>
                 </div>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 <KatexProse text={activePreset.note} />
               </p>
             </div>
@@ -718,10 +718,10 @@ export function ThermodynamicsSection() {
           {/* Right Stage: Spacious Full-Width Charts + 4 KPI Strip */}
           <div className="flex flex-col gap-5 lg:col-span-8">
             {/* Top Primary Plot Card (Switchable between Spontaneity Map and Van't Hoff Plot for full readability) */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {topChartTab === 'dg' ? (
                       <>
                         <KatexInline tex="\Delta_r G(T)" /> Spontaneity &amp; Crossover Map
@@ -733,11 +733,11 @@ export function ThermodynamicsSection() {
                       </>
                     )}
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {topChartTab === 'dg' ? (
                       <>
                         Click or drag across the plot to sweep temperature · Active{' '}
-                        <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                        <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                           <KatexInline tex={`T = ${tempK}\\;\\mathrm{K}`} />
                         </span>
                       </>
@@ -792,22 +792,22 @@ export function ThermodynamicsSection() {
               {topChartTab === 'dg' ? (
                 <div>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-emerald-800">
+                    <span className="font-medium text-emerald-800 dark:text-emerald-400">
                       Spontaneous Region (<KatexInline tex="\Delta_r G < 0" />)
                     </span>
-                    <div className="flex items-center gap-4 text-slate-700">
+                    <div className="flex items-center gap-4 text-slate-700 dark:text-slate-300">
                       <span className="inline-flex items-center gap-1.5 font-medium">
-                        <span className="inline-block h-0.5 w-4 bg-blue-700" />
+                        <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
                         <KatexInline tex="\Delta_r G^\circ(T)" />
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-medium">
-                        <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
+                        <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600 dark:border-amber-400" />
                         <KatexInline tex="\Delta_r G(Q)" />
                       </span>
                     </div>
                   </div>
                   <div className="relative pl-7 pb-6">
-                    <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap ml-3">
+                    <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap ml-3">
                       <KatexInline tex="\Delta_r G\;(\mathrm{kJ\cdot mol^{-1}})" />
                     </span>
                     <svg
@@ -832,8 +832,8 @@ export function ThermodynamicsSection() {
                         y={Math.max(dgChart.padT, dgChart.zeroY)}
                         width={dgChart.plotW}
                         height={Math.max(0, dgChart.H - dgChart.padB - Math.max(dgChart.padT, dgChart.zeroY))}
-                        fill="#ecfdf5"
-                        opacity={0.75}
+                        fill="var(--diagram-emerald)"
+                        opacity={0.11}
                       />
 
                       {/* Y Grid & Large Numeric Ticks */}
@@ -847,7 +847,7 @@ export function ThermodynamicsSection() {
                               y1={yPos}
                               x2={dgChart.W - dgChart.padR}
                               y2={yPos}
-                              stroke={tick === 0 ? '#475569' : '#e2e8f0'}
+                              stroke={tick === 0 ? 'var(--diagram-muted)' : 'var(--diagram-grid)'}
                               strokeDasharray={tick === 0 ? '5 4' : undefined}
                               strokeWidth={tick === 0 ? 1.3 : 1}
                             />
@@ -856,7 +856,7 @@ export function ThermodynamicsSection() {
                               y={yPos + 4}
                               textAnchor="end"
                               fontSize={12}
-                              className="fill-slate-600 font-mono"
+                              className="fill-slate-600 dark:fill-slate-400 font-mono"
                             >
                               {tick.toFixed(0)}
                             </text>
@@ -874,7 +874,7 @@ export function ThermodynamicsSection() {
                               y1={dgChart.padT}
                               x2={xPos}
                               y2={dgChart.H - dgChart.padB}
-                              stroke="#f1f5f9"
+                              stroke="var(--diagram-grid)"
                               strokeWidth={1}
                             />
                             <text
@@ -882,7 +882,7 @@ export function ThermodynamicsSection() {
                               y={dgChart.H - dgChart.padB + 18}
                               textAnchor="middle"
                               fontSize={12}
-                              className="fill-slate-600 font-mono"
+                              className="fill-slate-600 dark:fill-slate-400 font-mono"
                             >
                               {tTick}
                             </text>
@@ -896,7 +896,7 @@ export function ThermodynamicsSection() {
                         y1={dgChart.padT}
                         x2={dgChart.padL}
                         y2={dgChart.H - dgChart.padB}
-                        stroke="#94a3b8"
+                        stroke="var(--diagram-faint)"
                         strokeWidth={1.3}
                       />
                       <line
@@ -904,26 +904,26 @@ export function ThermodynamicsSection() {
                         y1={dgChart.H - dgChart.padB}
                         x2={dgChart.W - dgChart.padR}
                         y2={dgChart.H - dgChart.padB}
-                        stroke="#94a3b8"
+                        stroke="var(--diagram-faint)"
                         strokeWidth={1.3}
                       />
 
-                      <path d={dgChart.actPath} fill="none" stroke="#d97706" strokeDasharray="6 4" strokeWidth={2} />
-                      <path d={dgChart.stdPath} fill="none" stroke="#1d4ed8" strokeWidth={2.6} />
+                      <path d={dgChart.actPath} fill="none" stroke="var(--diagram-amber)" strokeDasharray="6 4" strokeWidth={2} />
+                      <path d={dgChart.stdPath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
 
                       {/* Crossover T* Marker */}
                       {dgChart.crossInRange && thermo.tStarK !== null && (
                         <g>
-                          <circle cx={dgChart.toX(thermo.tStarK)} cy={dgChart.zeroY} r={5} fill="#0f172a" />
+                          <circle cx={dgChart.toX(thermo.tStarK)} cy={dgChart.zeroY} r={5} fill="var(--diagram-ink)" />
                           <text
                             x={dgChart.toX(thermo.tStarK)}
                             y={dgChart.zeroY - 11}
                             textAnchor="middle"
                             fontSize={12}
                             style={{ paintOrder: 'stroke' }}
-                            stroke="#ffffff"
+                            stroke="var(--diagram-surface)"
                             strokeWidth={4}
-                            className="fill-slate-900 font-mono font-semibold"
+                            className="fill-slate-900 dark:fill-slate-100 font-mono font-semibold"
                           >
                             <tspan fontStyle="italic">T</tspan>* = {thermo.tStarK.toFixed(0)} K
                           </text>
@@ -936,7 +936,7 @@ export function ThermodynamicsSection() {
                         y1={dgChart.padT}
                         x2={dgChart.toX(tempK)}
                         y2={dgChart.H - dgChart.padB}
-                        stroke="#0f172a"
+                        stroke="var(--diagram-ink)"
                         strokeDasharray="3 3"
                         strokeWidth={1.2}
                       />
@@ -944,27 +944,27 @@ export function ThermodynamicsSection() {
                         cx={dgChart.toX(tempK)}
                         cy={dgChart.toY(thermo.deltaGStdKj)}
                         r={5.5}
-                        fill="#1d4ed8"
-                        stroke="#ffffff"
+                        fill="var(--diagram-blue)"
+                        stroke="var(--diagram-surface)"
                         strokeWidth={1.8}
                       />
                       <circle
                         cx={dgChart.toX(tempK)}
                         cy={dgChart.toY(thermo.deltaGKj)}
                         r={5}
-                        fill="#d97706"
-                        stroke="#ffffff"
+                        fill="var(--diagram-amber)"
+                        stroke="var(--diagram-surface)"
                         strokeWidth={1.6}
                       />
                     </svg>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                       Temperature <KatexInline tex="T\;(\mathrm{K})" />
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="relative pl-7 pb-6">
-                  <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap ml-3">
+                  <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap ml-3">
                     <KatexInline tex="\ln K_{\mathrm{eq}}" />
                   </span>
                   <svg
@@ -993,7 +993,7 @@ export function ThermodynamicsSection() {
                             y1={yPos}
                             x2={vhChart.W - vhChart.padR}
                             y2={yPos}
-                            stroke={tick === 0 ? '#475569' : '#e2e8f0'}
+                            stroke={tick === 0 ? 'var(--diagram-muted)' : 'var(--diagram-grid)'}
                             strokeDasharray={tick === 0 ? '5 4' : undefined}
                             strokeWidth={tick === 0 ? 1.3 : 1}
                           />
@@ -1002,7 +1002,7 @@ export function ThermodynamicsSection() {
                             y={yPos + 4}
                             textAnchor="end"
                             fontSize={12}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 dark:fill-slate-400 font-mono"
                           >
                             {tick.toFixed(0)}
                           </text>
@@ -1018,7 +1018,7 @@ export function ThermodynamicsSection() {
                             y1={vhChart.padT}
                             x2={xPos}
                             y2={vhChart.H - vhChart.padB}
-                            stroke="#f1f5f9"
+                            stroke="var(--diagram-grid)"
                             strokeWidth={1}
                           />
                           <text
@@ -1026,7 +1026,7 @@ export function ThermodynamicsSection() {
                             y={vhChart.H - vhChart.padB + 18}
                             textAnchor="middle"
                             fontSize={12}
-                            className="fill-slate-600 font-mono"
+                            className="fill-slate-600 dark:fill-slate-400 font-mono"
                           >
                             {xTick.toFixed(1)}
                           </text>
@@ -1038,7 +1038,7 @@ export function ThermodynamicsSection() {
                       y1={vhChart.padT}
                       x2={vhChart.padL}
                       y2={vhChart.H - vhChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.3}
                     />
                     <line
@@ -1046,11 +1046,11 @@ export function ThermodynamicsSection() {
                       y1={vhChart.H - vhChart.padB}
                       x2={vhChart.W - vhChart.padR}
                       y2={vhChart.H - vhChart.padB}
-                      stroke="#94a3b8"
+                      stroke="var(--diagram-faint)"
                       strokeWidth={1.3}
                     />
 
-                    <path d={vhChart.pathD} fill="none" stroke="#1d4ed8" strokeWidth={2.6} />
+                    <path d={vhChart.pathD} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
 
                     {/* Gap between ln Q and ln K_eq */}
                     <line
@@ -1058,14 +1058,14 @@ export function ThermodynamicsSection() {
                       y1={vhChart.ptY}
                       x2={vhChart.ptX}
                       y2={vhChart.qY}
-                      stroke="#d97706"
+                      stroke="var(--diagram-amber)"
                       strokeDasharray="4 3"
                       strokeWidth={1.8}
                     />
-                    <circle cx={vhChart.ptX} cy={vhChart.ptY} r={5.5} fill="#1d4ed8" stroke="#ffffff" strokeWidth={1.8} />
-                    <circle cx={vhChart.ptX} cy={vhChart.qY} r={5} fill="#d97706" stroke="#ffffff" strokeWidth={1.6} />
+                    <circle cx={vhChart.ptX} cy={vhChart.ptY} r={5.5} fill="var(--diagram-blue)" stroke="var(--diagram-surface)" strokeWidth={1.8} />
+                    <circle cx={vhChart.ptX} cy={vhChart.qY} r={5} fill="var(--diagram-amber)" stroke="var(--diagram-surface)" strokeWidth={1.6} />
                   </svg>
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                     Inverse Temperature{' '}
                     <KatexInline
                       tex={`1000 / T\\;(\\mathrm{K^{-1}}) \\cdot \\text{Current} = ${vhChart.curInvT.toFixed(2)}\\;\\mathrm{K^{-1}}`}
@@ -1076,30 +1076,30 @@ export function ThermodynamicsSection() {
             </div>
 
             {/* Plot 3: Gibbs Energy Well G(xi) with Interactive Tangent Slope */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Gibbs Free Energy Well vs. Extent (<KatexInline tex="\xi" />)
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     Click or drag horizontally to vary <KatexInline tex="Q_p" />; tangent slope equals{' '}
                     <KatexInline tex="\Delta_r G = RT\ln(Q_p/K_{\mathrm{eq}})" />
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700 dark:text-slate-300">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-600" />
+                    <span className="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-600 dark:bg-emerald-400" />
                     <KatexInline tex={`\\xi_{\\mathrm{eq}} = ${thermo.xiEq.toFixed(3)}`} />
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 rounded-xs bg-amber-600" />
+                    <span className="inline-block h-2.5 w-2.5 rounded-xs bg-amber-600 dark:bg-amber-400" />
                     <KatexInline tex={`\\xi_Q = ${thermo.xiQ.toFixed(3)}`} />
                   </span>
                 </div>
               </div>
               <div className="relative pl-7 pb-6">
-                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap ml-3">
+                <span className="pointer-events-none absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap ml-3">
                   Relative <KatexInline tex="G(\xi)\;(\mathrm{kJ\cdot mol^{-1}})" />
                 </span>
                 <svg
@@ -1128,7 +1128,7 @@ export function ThermodynamicsSection() {
                           y1={yPos}
                           x2={xiChart.W - xiChart.padR}
                           y2={yPos}
-                          stroke={tick === 0 ? '#94a3b8' : '#e2e8f0'}
+                          stroke={tick === 0 ? 'var(--diagram-faint)' : 'var(--diagram-grid)'}
                           strokeDasharray={tick === 0 ? '4 4' : undefined}
                           strokeWidth={1}
                         />
@@ -1137,7 +1137,7 @@ export function ThermodynamicsSection() {
                           y={yPos + 4}
                           textAnchor="end"
                           fontSize={12}
-                          className="fill-slate-600 font-mono"
+                          className="fill-slate-600 dark:fill-slate-400 font-mono"
                         >
                           {tick.toFixed(0)}
                         </text>
@@ -1153,7 +1153,7 @@ export function ThermodynamicsSection() {
                           y1={xiChart.padT}
                           x2={xPos}
                           y2={xiChart.H - xiChart.padB}
-                          stroke="#f1f5f9"
+                          stroke="var(--diagram-grid)"
                           strokeWidth={1}
                         />
                         <text
@@ -1161,7 +1161,7 @@ export function ThermodynamicsSection() {
                           y={xiChart.H - xiChart.padB + 18}
                           textAnchor="middle"
                           fontSize={12}
-                          className="fill-slate-600 font-mono"
+                          className="fill-slate-600 dark:fill-slate-400 font-mono"
                         >
                           {xTick.toFixed(2)}
                         </text>
@@ -1173,7 +1173,7 @@ export function ThermodynamicsSection() {
                     y1={xiChart.padT}
                     x2={xiChart.padL}
                     y2={xiChart.H - xiChart.padB}
-                    stroke="#94a3b8"
+                    stroke="var(--diagram-faint)"
                     strokeWidth={1.3}
                   />
                   <line
@@ -1181,27 +1181,27 @@ export function ThermodynamicsSection() {
                     y1={xiChart.H - xiChart.padB}
                     x2={xiChart.W - xiChart.padR}
                     y2={xiChart.H - xiChart.padB}
-                    stroke="#94a3b8"
+                    stroke="var(--diagram-faint)"
                     strokeWidth={1.3}
                   />
 
-                  <path d={xiChart.refChordD} fill="none" stroke="#cbd5e1" strokeDasharray="5 4" strokeWidth={1.4} />
-                  <path d={xiChart.pathD} fill="none" stroke="#0f766e" strokeWidth={2.6} />
-                  <path d={xiChart.tangPath} fill="none" stroke="#d97706" strokeWidth={2.4} />
+                  <path d={xiChart.refChordD} fill="none" stroke="var(--diagram-border)" strokeDasharray="5 4" strokeWidth={1.4} />
+                  <path d={xiChart.pathD} fill="none" stroke="#14b8a6" strokeWidth={2.6} />
+                  <path d={xiChart.tangPath} fill="none" stroke="var(--diagram-amber)" strokeWidth={2.4} />
 
                   <line
                     x1={xiChart.eqX}
                     y1={xiChart.eqY}
                     x2={xiChart.eqX}
                     y2={xiChart.H - xiChart.padB}
-                    stroke="#059669"
+                    stroke="var(--diagram-emerald)"
                     strokeDasharray="3 3"
                     strokeWidth={1.4}
                   />
-                  <circle cx={xiChart.eqX} cy={xiChart.eqY} r={5.5} fill="#059669" stroke="#ffffff" strokeWidth={1.8} />
-                  <circle cx={xiChart.qX} cy={xiChart.qY} r={5.5} fill="#d97706" stroke="#ffffff" strokeWidth={1.8} />
+                  <circle cx={xiChart.eqX} cy={xiChart.eqY} r={5.5} fill="var(--diagram-emerald)" stroke="var(--diagram-surface)" strokeWidth={1.8} />
+                  <circle cx={xiChart.qX} cy={xiChart.qY} r={5.5} fill="var(--diagram-amber)" stroke="var(--diagram-surface)" strokeWidth={1.8} />
                 </svg>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 pl-7 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                   Normalized Reaction Extent <KatexInline tex="\xi" /> (0 = Pure Reactants · 1 = Pure Products)
                 </div>
               </div>
@@ -1209,48 +1209,48 @@ export function ThermodynamicsSection() {
 
             {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Standard (<KatexInline tex="\Delta_r G^\circ" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                   {thermo.deltaGStdKj.toFixed(2)}
-                  <span className="ml-1 font-sans text-xs font-normal text-slate-500">
+                  <span className="ml-1 font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Driving Force (<KatexInline tex="\Delta_r G" />)
                 </p>
                 <p
                   className={`mt-1 font-mono text-xl font-semibold tabular-nums ${
-                    thermo.deltaGKj < 0 ? 'text-emerald-700' : 'text-rose-700'
+                    thermo.deltaGKj < 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
                   }`}
                 >
                   {thermo.deltaGKj.toFixed(2)}
-                  <span className="ml-1 font-sans text-xs font-normal text-slate-500">
+                  <span className="ml-1 font-sans text-xs font-normal text-slate-500 dark:text-slate-400">
                     <KatexInline tex="\mathrm{kJ\cdot mol^{-1}}" />
                   </span>
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Equilibrium (<KatexInline tex="K_{\mathrm{eq}}" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
                   {formatSci(thermo.kEq)}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-medium text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Crossover (<KatexInline tex="T^*" />)
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+                <p className="mt-1 font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                   {thermo.tStarK !== null ? (
                     <KatexInline tex={`${thermo.tStarK.toFixed(0)}\\;\\mathrm{K}`} />
                   ) : (

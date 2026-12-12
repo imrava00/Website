@@ -53,16 +53,16 @@ export function AtomicOrbitalsSection() {
   const meanRadiusA0 = getMeanRadiusA0(activeOrbital.n, activeOrbital.l).toFixed(1);
 
   return (
-    <section id="atomic-orbitals" className="border-b border-slate-200 bg-white py-10">
+    <section id="atomic-orbitals" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="atomic-orbitals" />
-            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
               Hydrogenic Atomic Orbitals
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Inspect separable hydrogenic wavefunctions{' '}
               <KatexInline tex="\psi_{n,l,m_l}(r,\theta,\phi) = R_{n,l}(r)\,Y_l^{m_l}(\theta,\phi)" />,
               radial distribution &amp; shell penetration, 2D nodal slices, and 3D phase lobes.
@@ -71,7 +71,7 @@ export function AtomicOrbitalsSection() {
 
           {/* Subshell Selector */}
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[170px]">
-            <label htmlFor="orbital-subshell-select" className="text-[11px] font-semibold text-slate-500">
+            <label htmlFor="orbital-subshell-select" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Subshell
             </label>
             <LatexSelect
@@ -92,11 +92,11 @@ export function AtomicOrbitalsSection() {
         </div>
 
         {/* Orbital Orientation Selector */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor="orbital-orientation-select"
-              className="text-xs font-semibold text-slate-700"
+              className="text-xs font-semibold text-slate-700 dark:text-slate-200"
             >
               Real Orbital (<KatexInline tex={selectedSubshell} />):
             </label>
@@ -111,7 +111,7 @@ export function AtomicOrbitalsSection() {
                 label: (
                   <span className="flex items-center gap-1.5">
                     <KatexInline tex={orb.labelTex} />
-                    <span className="text-slate-500">
+                    <span className="text-slate-500 dark:text-slate-400">
                       (<KatexInline tex={orb.mlTex} />)
                     </span>
                   </span>
@@ -119,7 +119,7 @@ export function AtomicOrbitalsSection() {
               }))}
             />
           </div>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Selected: <KatexInline tex={`\\psi_{${activeOrbital.labelTex}}`} />
           </span>
         </div>
@@ -127,17 +127,17 @@ export function AtomicOrbitalsSection() {
         {/* Main Split: Wavefunction Breakdown + 3D/2D Orbital Viewers */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Quantum Numbers, Wavefunction Equations, Radial Plot */}
-          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+          <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
-                <p className="text-xs font-medium text-slate-500">Real Atomic Orbital</p>
-                <p className="mt-0.5 text-2xl font-semibold text-slate-900">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Real Atomic Orbital</p>
+                <p className="mt-0.5 text-2xl font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={`\\psi_{${activeOrbital.labelTex}}(r,\\theta,\\phi)`} />
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs font-medium text-slate-500">Hydrogen Energy &amp; Mean Radius</p>
-                <p className="mt-0.5 text-sm font-semibold text-blue-700 tabular-nums sm:text-base">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Hydrogen Energy &amp; Mean Radius</p>
+                <p className="mt-0.5 text-sm font-semibold text-blue-700 tabular-nums sm:text-base dark:text-blue-400">
                   <KatexInline
                     tex={`E_${activeOrbital.n} = ${hydrogenEnergyEv}\\text{ eV}\\;\\cdot\\;\\langle r \\rangle = ${meanRadiusA0}\\,a_0`}
                   />
@@ -147,84 +147,84 @@ export function AtomicOrbitalsSection() {
 
             {/* Quantum Numbers & Node Count Grid */}
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   <KatexInline tex="n" />
                 </p>
-                <p className="mt-1 font-latex text-base font-semibold text-slate-900">
+                <p className="mt-1 font-latex text-base font-semibold text-slate-900 dark:text-slate-100">
                   {activeOrbital.n}
                 </p>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   <KatexInline tex="l" />
                 </p>
-                <p className="mt-1 font-latex text-base font-semibold text-slate-900">
+                <p className="mt-1 font-latex text-base font-semibold text-slate-900 dark:text-slate-100">
                   {activeOrbital.l}
                 </p>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   <KatexInline tex="m_l" />
                 </p>
-                <p className="mt-1 text-base font-semibold text-slate-900">
+                <p className="mt-1 text-base font-semibold text-slate-900 dark:text-slate-100">
                   <KatexInline tex={activeOrbital.mlTex.replace('m_l = ', '').split('\\;')[0]} />
                 </p>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">Radial</p>
-                <p className="mt-1 font-latex text-base font-semibold text-slate-900">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Radial</p>
+                <p className="mt-1 font-latex text-base font-semibold text-slate-900 dark:text-slate-100">
                   {activeOrbital.radialNodes}
                 </p>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">Angular</p>
-                <p className="mt-1 font-latex text-base font-semibold text-slate-900">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Angular</p>
+                <p className="mt-1 font-latex text-base font-semibold text-slate-900 dark:text-slate-100">
                   {activeOrbital.angularNodes}
                 </p>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center">
-                <p className="text-[11px] font-medium text-slate-500">Nodes</p>
-                <p className="mt-1 font-latex text-base font-semibold text-blue-700">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Nodes</p>
+                <p className="mt-1 font-latex text-base font-semibold text-blue-700 dark:text-blue-400">
                   {activeOrbital.totalNodes}
                 </p>
               </div>
             </div>
 
             {/* Exact Wavefunction Formulas */}
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-950">
               <div>
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Radial Part <KatexInline tex="R_{n,l}(r)" />
                 </p>
-                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm">
+                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm dark:text-slate-100">
                   <KatexInline tex={activeOrbital.radialTex} />
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-2.5">
-                <p className="text-[11px] font-semibold text-slate-500">
+              <div className="border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Angular Harmonic <KatexInline tex="Y(\theta,\phi)" />
                 </p>
-                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm">
+                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm dark:text-slate-100">
                   <KatexInline tex={activeOrbital.angularTex} />
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-2.5">
-                <p className="text-[11px] font-semibold text-slate-500">
+              <div className="border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Full Cartesian Wavefunction
                 </p>
-                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm">
+                <div className="mt-1.5 text-[13px] leading-relaxed text-slate-900 sm:text-sm dark:text-slate-100">
                   <KatexInline tex={activeOrbital.cartesianTex} />
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-2.5">
-                <p className="text-[11px] font-semibold text-slate-500">
+              <div className="border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Nodal Surfaces (<KatexInline tex="\psi = 0" />)
                 </p>
-                <div className="mt-1 text-xs leading-relaxed text-slate-800">
+                <div className="mt-1 text-xs leading-relaxed text-slate-800 dark:text-slate-200">
                   <KatexInline tex={activeOrbital.nodalSurfacesTex} />
                 </div>
               </div>
@@ -237,7 +237,7 @@ export function AtomicOrbitalsSection() {
               onChangeProbeR={setProbeR}
             />
 
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={activeOrbital.summary} />
             </p>
           </div>
