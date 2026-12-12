@@ -43,7 +43,7 @@ The two factors on the left have difference $\sqrt{-7} = 2\omega - 1$, which is 
 \begin{equation}
 \pm 2^{m-1} = \sum_{k=0}^{\lfloor (m-1)/2 \rfloor} \binom{m}{2k+1}(-7)^k.
 \end{equation}
-Reducing modulo $7$ gives $\pm 2^{m-1} \equiv m \pmod{7}$. To bound $m$ rigorously, write $2^{m-1} b_m = \sum_{k \ge 0} \binom{m}{2k+1}(-7)^k$ with $b_m = \pm 1$. Because $2^3 \equiv 1 \pmod 7$ while $m$ varies mod $7$, matching $2^{m-1} \equiv \pm m \pmod 7$ partitions candidates into residue classes modulo $21$. Expanding $7$-adically: if two solutions $m, m'$ satisfy $m' = m + 7^l t$ ($l \ge 1, 7 \nmid t$), then $2^{m'-1} - 2^{m-1} \equiv \pm(m' - m) \pmod{7^{l+1}}$ cannot hold for $l \ge 2$ since $v_7(2^{6 \cdot 7^{l-1}} - 1) = l$ forces a unique root in each $7$-adic neighborhood. Checking the finite surviving candidates yields $m \in \{1, 2, 3, 5, 13\}$, corresponding to $(x, n) \in \{(1,3), (3,4), (5,5), (11,7), (181,15)\}$.
+Reducing modulo $7$ gives $\pm 2^{m-1} \equiv m \pmod{7}$. Because $2^3 \equiv 1 \pmod 7$, the congruence $2^{m-1} \equiv \pm m \pmod 7$ restricts candidates for each fixed sign $b_m = \pm 1$ into residue classes modulo $21$. Suppose two distinct solutions $m < m'$ share both their sign $b_m = b_{m'}$ and residue class modulo $21$; then $m' - m = 3 \cdot 7^l t$ with $l \ge 1$ and $7 \nmid t$. Since $v_7(2^3 - 1) = 1$, Lifting The Exponent gives $v_7(2^{m'-1} - 2^{m-1}) = v_7(2^{3\cdot 7^l t} - 1) = l + 1$. On the right-hand side of equation (3), every term with $k \ge 1$ satisfies $v_7\!\left(\bigl[\binom{m'}{2k+1} - \binom{m}{2k+1}\bigr](-7)^k\right) \ge l - v_7(2k+1) + k \ge l + 1$, whereas the $k = 0$ term is $m' - m = 3 \cdot 7^l t \not\equiv 0 \pmod{7^{l+1}}$, an immediate contradiction. Thus at most one solution exists per residue class modulo $21$ and sign choice; testing the finite candidates yields $m \in \{1, 2, 3, 5, 13\}$, corresponding to $(x, n) \in \{(1,3), (3,4), (5,5), (11,7), (181,15)\}$ (of which $(11,7)$ and $(181,15)$ have $n \ge 6$).
 \end{solution}
 
 \begin{problem}[Vieta Jumping on Asymmetric Quadratic Ratios]
@@ -221,6 +221,7 @@ p^m = a_1^p + b_1^p > 2\left(\dfrac{a_1 + b_1}{2}\right)^p = \dfrac{p^{(m-1)p}}{
 \end{equation}
 Since $p^{m-1} \ge p \ge 5$, we have $(p/2)^{p-1} \ge (5/2)^4 = 39.0625 > 5$, and $(p/2)^{p-1} > p$ for all $p \ge 5$ by induction, forcing $a_1^p + b_1^p > p \cdot p^{m-1} = p^m$, a contradiction!
 \end{itemize}
+\end{enumerate}
 \end{solution}
 
 \begin{problem}[Fundamental Prime Divisors of Cyclotomic Polynomials]
@@ -1070,10 +1071,11 @@ Let the four lines be $\ell_1, \ell_2, \ell_3, \ell_4$, intersecting at six vert
 
 \textbf{Part 1 (Existence of $M$):} Using directed angles modulo $180^\circ$:
 \begin{align}
-\measuredangle(M A_{14}, M A_{34}) &= \measuredangle(M A_{14}, M A_{12}) + \measuredangle(M A_{12}, M A_{23}) + \measuredangle(M A_{23}, M A_{34}) \\
-&= \measuredangle(A_{24} A_{14}, A_{24} A_{12}) + \measuredangle(A_{13} A_{12}, A_{13} A_{23}) + \measuredangle(M A_{23}, M A_{34}).
+\measuredangle(M A_{14}, M A_{13}) &= \measuredangle(M A_{14}, M A_{12}) + \measuredangle(M A_{12}, M A_{13}) \\
+&= \measuredangle(A_{24} A_{14}, A_{24} A_{12}) + \measuredangle(A_{23} A_{12}, A_{23} A_{13}) \\
+&= \measuredangle(\ell_4, \ell_2) + \measuredangle(\ell_2, \ell_3) = \measuredangle(\ell_4, \ell_3) = \measuredangle(A_{34} A_{14}, A_{34} A_{13}),
 \end{align}
-Equivalently, reflect $M$ across $\ell_1, \ell_2, \ell_3, \ell_4$ to obtain $M_1, M_2, M_3, M_4$. Since $M$ lies on the circumcircle of the triangle bounded by $(\ell_1, \ell_2, \ell_3)$, the projections of $M$ onto $\ell_1, \ell_2, \ell_3$ are collinear (Simson line), and scaling by $2$ from $M$ shows $M_1, M_2, M_3$ lie on the Steiner line of $\triangle_{123}$ passing through its orthocenter $H_4$. Similarly, $M$ lies on the circumcircle of $(\ell_1, \ell_2, \ell_4)$, so $M_1, M_2, M_4$ are collinear. Because $M_1 \neq M_2$, all four reflections $M_1, M_2, M_3, M_4$ lie on the same line $\mathcal{L}$.
+so $M$ lies on $(A_{14} A_{13} A_{34})$; symmetrically, $\measuredangle(M A_{24}, M A_{23}) = \measuredangle(\ell_4, \ell_1) + \measuredangle(\ell_1, \ell_3) = \measuredangle(A_{34} A_{24}, A_{34} A_{23})$, placing $M$ on $(A_{24} A_{23} A_{34})$ as well. Equivalently, reflect $M$ across $\ell_1, \ell_2, \ell_3, \ell_4$ to obtain $M_1, M_2, M_3, M_4$. Since $M$ lies on the circumcircle of the triangle bounded by $(\ell_1, \ell_2, \ell_3)$, the projections of $M$ onto $\ell_1, \ell_2, \ell_3$ are collinear (Simson line), and scaling by $2$ from $M$ shows $M_1, M_2, M_3$ lie on the Steiner line of $\triangle_{123}$ passing through its orthocenter $H_4$. Similarly, $M$ lies on the circumcircle of $(\ell_1, \ell_2, \ell_4)$, so $M_1, M_2, M_4$ are collinear. Because $M_1 \neq M_2$, all four reflections $M_1, M_2, M_3, M_4$ lie on the same line $\mathcal{L}$.
 
 \textbf{Part 2 (Steiner Line of Orthocenters):} Since $M_2, M_3, M_4$ are collinear on $\mathcal{L}$, the projections of $M$ onto $\ell_2, \ell_3, \ell_4$ are collinear, so by the converse Simson theorem $M$ lies on the circumcircle of $(\ell_2, \ell_3, \ell_4)$ (and symmetrically on $(\ell_1, \ell_3, \ell_4)$). For each triangle $\triangle_i$ formed by the three lines other than $\ell_i$, the Steiner line of $M$ with respect to $\triangle_i$ passes through $H_i$ and coincides with $\mathcal{L}$. Hence all four orthocenters $H_1, H_2, H_3, H_4$ are collinear on $\mathcal{L}$.
 \end{solution}
@@ -1430,6 +1432,7 @@ Predict the major diastereomer (anti vs. syn, and exact $(\mathrm{R})/(\mathrm{S
 \item \textbf{Felkin–Anh Model ($\mathrm{MeMgBr}$ in $\mathrm{THF}$, non-chelating):} The electronegative $\mathrm{OBn}$ substituent (lowest $\sigma^*_{\ce{C-O}}$) aligns perpendicular to the carbonyl ($\sim 90^\circ$ to $\ce{C=O}$) to maximize $\pi^* + \sigma^*_{\ce{C-O}}$ LUMO stabilization and minimize dipole repulsion. Placing the small $\ce{H}$ atom along the incoming Bürgi–Dunitz trajectory ($107^\circ$ to $\ce{C=O}$, with $\ce{Me}$ tucked away from the nucleophile), attack opposite $\mathrm{OBn}$ yields the **anti** Felkin–Anh product $\mathbf{6a}$, $(2\mathrm{S}, 3\mathrm{R})$ ($\mathrm{C3}$ retains $3\mathrm{R}$).
 \item \textbf{Cram-Chelation Model ($\mathrm{TiCl_4}$ / $\mathrm{Me_2Zn}$ in \ce{CH2Cl2}):} Strong bidentate Lewis acid $\mathrm{TiCl_4}$ locks the $\alpha$-$\mathrm{OBn}$ oxygen and carbonyl oxygen into a rigid $5$-membered chelate ring, forcing the $\mathrm{C3}$-$\ce{Me}$ group onto the top face and exposing the bottom face opposite $\ce{Me}$. Nucleophilic attack from the less-hindered bottom face yields the **syn** Cram-chelate diastereomer $\mathbf{6b}$, $(2\mathrm{R}, 3\mathrm{R})$.
 \end{itemize}
+\end{enumerate}
 \end{solution}`,
     tags: ['Sharpless', 'Felkin-Anh', 'Asymmetric Synthesis'],
     status: 'published',
@@ -1939,7 +1942,7 @@ Let $\Delta G_{\mathrm{ads}}$ denote the binding free energy of $\ce{A^*}$ (more
 \begin{problem}[Exact Volcano Curve & Optimal Sabatier Binding Energy]
 Assume Brønsted–Evans–Polanyi (BEP) linear scaling with symmetry factor $\alpha \in (0, 1)$ for both steps:
 \begin{align}
-G^\ddagger_1 &= \Delta G_{\mathrm{ads}, 0}^\ddagger + \alpha_1\,\Delta G_{\mathrm{ads}} \qquad (\text{adsorption barrier}), \\
+\Delta G^\ddagger_1 &= \Delta G_{\mathrm{ads}, 0}^\ddagger + \alpha_1\,\Delta G_{\mathrm{ads}} \qquad (\text{adsorption barrier}), \\
 \Delta G^\ddagger_2 &= \Delta G^\ddagger_{2,0} - \alpha_2\,\Delta G_{\mathrm{ads}} \qquad (\text{surface reaction/desorption barrier}).
 \end{align}
 Writing $\theta_* = \dfrac{1}{1 + K_1 P_{\mathrm{A}}}$ and quasi-equilibrium adsorption $K_1 = \exp(-\Delta G_{\mathrm{ads}} / RT)$ (or full steady-state $\theta_{\mathrm{A^*}}$):
@@ -2105,7 +2108,7 @@ Using the Hückel vs. Möbius phase-inversion criterion (count the number of out
     setCode: 'PS-032',
     title: r`Dirac, Weyl & Majorana Fermions: Clifford Algebra, Chirality & Charge Conjugation`,
     date: '2026-12-23',
-    discipline: 'Physics',
+    discipline: 'Theoretical Physics',
     difficulty: 'Research',
     sourceNote: 'Relativistic Quantum Field Theory & Topological Condensed Matter',
     summary: r`Decomposing the $(3+1)$D Dirac equation in the chiral Weyl representation into coupled left/right spinors, proving chirality–helicity locking for massless Weyl fermions, and deriving the Majorana reality condition $\psi = \psi^c$, $U(1)$ neutrality, and topological Majorana zero-mode algebra.`,
@@ -2204,5 +2207,2287 @@ which obeys $\{c, c^\dagger\} = 1$, $c^2 = 0$, and number operator $n = c^\dagge
     status: 'published',
     createdAt: '2026-12-23T03:00:00.000Z',
     updatedAt: '2026-12-23T03:00:00.000Z',
+  },
+  {
+    id: 'ps-033-noether-belinfante-canonical-quantization',
+    setCode: 'PS-033',
+    title: r`Noether's Theorem, Belinfante Tensor & Canonical Scalar Quantization`,
+    date: '2026-12-24',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Classical Field Symmetries & Canonical Quantization in QFT',
+    summary: r`Deriving conserved Noether currents and the symmetric Belinfante–Rosenfeld stress tensor for relativistic fields, quantizing the Klein–Gordon field in Fock space, and proving spacelike microcausality.`,
+    bodyTex: r`\section{Continuous Symmetries & Canonical Quantization}
+
+Consider a relativistic field theory on $(3+1)$-dimensional Minkowski spacetime ($\eta_{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$) governed by a local action $S[\phi] = \int d^4x\,\mathcal{L}(\phi_a, \partial_\mu\phi_a)$. Under an infinitesimal variation $x^\mu \to x'^\mu = x^\mu + \delta x^\mu$ and $\phi'_a(x') = \phi_a(x) + \Delta\phi_a(x)$ that changes the Lagrangian density at most by a total divergence $\delta\mathcal{L} = \partial_\mu K^\mu$, Noether's first theorem yields an on-shell conserved current $\partial_\mu j^\mu = 0$.
+
+\begin{problem}[Noether Currents, Internal $U(1)$ Charge & Belinfante Symmetrization]
+Let $\mathcal{L}_{\mathrm{KG}} = (\partial_\mu \phi^*)(\partial^\mu \phi) - m^2 |\phi|^2$ describe a complex scalar field $\phi(x)$.
+\begin{enumerate}
+\item Derive the Noether current $J^\mu$ associated with the global $U(1)$ phase symmetry $\phi(x) \to e^{-i\alpha}\phi(x)$, verify $\partial_\mu J^\mu = 0$ using the Euler–Lagrange equations, and write the conserved charge $Q = \int d^3x\, J^0$ in terms of $\phi, \pi_\phi = \dot{\phi}^*$, and $\pi_{\phi^*} = \dot{\phi}$.
+\item Compute the canonical energy-momentum tensor $\Theta^{\mu\nu} = \dfrac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\partial^\nu\phi_a - \eta^{\mu\nu}\mathcal{L}$ for a general multicomponent field. Show that adding an improvement term $\partial_\lambda B^{\lambda\mu\nu}$ with $B^{\lambda\mu\nu} = -B^{\mu\lambda\nu}$ leaves $\partial_\mu T^{\mu\nu} = 0$ and the Poincaré four-momentum $P^\nu = \int d^3x\,T^{0\nu}$ unchanged (for localized fields), and verify why Lorentz invariance requires the Belinfante–Rosenfeld tensor $T^{\mu\nu}$ to be symmetric.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item For an infinitesimal $U(1)$ shift $\alpha \ll 1$, $\delta\phi = -i\alpha\phi$ and $\delta\phi^* = +i\alpha\phi^*$ with $\delta x^\mu = 0$ and $K^\mu = 0$:
+\begin{equation}
+J^\mu = \dfrac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\dfrac{\delta\phi}{\alpha} + \dfrac{\partial\mathcal{L}}{\partial(\partial_\mu\phi^*)}\dfrac{\delta\phi^*}{\alpha} = i\bigl(\phi^*\partial^\mu\phi - \phi\,\partial^\mu\phi^*\bigr).
+\end{equation}
+Taking the four-divergence and applying $(\Box + m^2)\phi = 0 = (\Box + m^2)\phi^*$:
+\begin{equation}
+\partial_\mu J^\mu = i\bigl(\partial_\mu\phi^*\partial^\mu\phi + \phi^*\Box\phi - \partial_\mu\phi\,\partial^\mu\phi^* - \phi\Box\phi^*\bigr) = i\bigl(-m^2|\phi|^2 + m^2|\phi|^2\bigr) = 0.
+\end{equation}
+Since $\pi_\phi = \dot{\phi}^*$ and $\pi_{\phi^*} = \dot{\phi}$, the conserved $U(1)$ charge operator is
+\begin{equation}
+Q = \int d^3x\, J^0 = i\int d^3x\,\bigl(\phi^*\pi_{\phi^*} - \phi\,\pi_\phi\bigr),
+\end{equation}
+which generates $[Q, \phi] = -\phi$ and $[Q, \phi^*] = +\phi^*$ upon canonical quantization (particles carry charge $+1$, antiparticles $-1$).
+\item If $T^{\mu\nu} = \Theta^{\mu\nu} + \partial_\lambda B^{\lambda\mu\nu}$ with $B^{\lambda\mu\nu} = -B^{\mu\lambda\nu}$, then $\partial_\mu\partial_\lambda B^{\lambda\mu\nu} = 0$ identically by symmetry of $\partial_\mu\partial_\lambda$ contracted with an antisymmetric pair $[\lambda\mu]$, so $\partial_\mu T^{\mu\nu} = \partial_\mu\Theta^{\mu\nu} = 0$. Moreover, for $\mu = 0$, antisymmetry forces $B^{00\nu} = 0$, leaving only spatial divergences $\partial_k B^{k0\nu}$ in $T^{0\nu} - \Theta^{0\nu}$; integrating over $\mathbb{R}^3$ gives boundary terms vanishing at spatial infinity, so $P^\nu = \int d^3x\,T^{0\nu} = \int d^3x\,\Theta^{0\nu}$.
+
+Under Lorentz transformations $\Lambda^\mu{}_\nu = \delta^\mu{}_\nu + \omega^\mu{}_\nu$, the total angular momentum density is $M^{\mu\rho\sigma} = x^\rho T^{\mu\sigma} - x^\sigma T^{\mu\rho} + \mathcal{S}^{\mu\rho\sigma}$ (orbital plus intrinsic spin). Choosing $B^{\lambda\mu\nu} = \dfrac{1}{2}\bigl(\mathcal{S}^{\lambda\mu\nu} + \mathcal{S}^{\mu\nu\lambda} + \mathcal{S}^{\nu\mu\lambda}\bigr)$ absorbs the spin current into $T^{\mu\nu}$ so that $\mathcal{M}^{\mu\rho\sigma} = x^\rho T^{\mu\sigma} - x^\sigma T^{\mu\rho}$. Conservation $\partial_\mu\mathcal{M}^{\mu\rho\sigma} = 0$ then simplifies to
+\begin{equation}
+\partial_\mu\bigl(x^\rho T^{\mu\sigma} - x^\sigma T^{\mu\rho}\bigr) = T^{\rho\sigma} - T^{\sigma\rho} = 0 \implies T^{\rho\sigma} = T^{\sigma\rho}.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Mode Expansion, Normal-Ordered Hamiltonian & Microcausality]
+Consider a real Klein–Gordon field $\phi(x)$ with $\mathcal{L} = \dfrac{1}{2}(\partial_\mu\phi)^2 - \dfrac{1}{2}m^2\phi^2$ and mode expansion ($\omega_{\mathbf{p}} = \sqrt{|\mathbf{p}|^2 + m^2}$):
+\begin{equation}
+\phi(x) = \int \dfrac{d^3p}{(2\pi)^3}\dfrac{1}{\sqrt{2\omega_{\mathbf{p}}}}\left(a_{\mathbf{p}}e^{-ip\cdot x} + a_{\mathbf{p}}^\dagger e^{+ip\cdot x}\right), \qquad [a_{\mathbf{p}}, a_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}).
+\end{equation}
+\begin{enumerate}
+\item Verify the equal-time canonical commutation relations $[\phi(t,\mathbf{x}), \pi(t,\mathbf{y})] = i\delta^{(3)}(\mathbf{x}-\mathbf{y})$ and express the normal-ordered Hamiltonian $:H:$ in terms of $a_{\mathbf{p}}^\dagger a_{\mathbf{p}}$.
+\item Evaluate the unequal-time commutator $\Delta(x-y) := [\phi(x), \phi(y)]$ as a Lorentz-invariant momentum integral and prove **microcausality**: $[\phi(x), \phi(y)] = 0$ whenever $(x-y)^2 < 0$ (spacelike separation).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Using $\pi(t,\mathbf{y}) = \dot{\phi}(t,\mathbf{y}) = \int \dfrac{d^3q}{(2\pi)^3}(-i)\sqrt{\dfrac{\omega_{\mathbf{q}}}{2}}\bigl(a_{\mathbf{q}}e^{-iq\cdot y} - a_{\mathbf{q}}^\dagger e^{+iq\cdot y}\bigr)$ at $x^0 = y^0 = t$:
+\begin{align}
+[\phi(t,\mathbf{x}), \pi(t,\mathbf{y})] &= \int \dfrac{d^3p}{(2\pi)^3}\dfrac{d^3q}{(2\pi)^3}\dfrac{(-i)}{2}\sqrt{\dfrac{\omega_{\mathbf{q}}}{\omega_{\mathbf{p}}}}\Bigl(-[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]e^{i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})} + [a_{\mathbf{p}}^\dagger, a_{\mathbf{q}}]e^{-i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})}\Bigr) \nonumber \\
+&= \dfrac{i}{2}\int\dfrac{d^3p}{(2\pi)^3}\bigl(e^{i\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})} + e^{-i\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\bigr) = i\delta^{(3)}(\mathbf{x}-\mathbf{y}).
+\end{align}
+Substituting the mode expansions into $H = \int d^3x\,\frac{1}{2}\bigl(\pi^2 + (\nabla\phi)^2 + m^2\phi^2\bigr)$ cancels the $a_{\mathbf{p}}a_{-\mathbf{p}}e^{-2i\omega_{\mathbf{p}}t}$ and $a_{\mathbf{p}}^\dagger a_{-\mathbf{p}}^\dagger e^{+2i\omega_{\mathbf{p}}t}$ cross terms via $\omega_{\mathbf{p}}^2 = |\mathbf{p}|^2 + m^2$, leaving after normal ordering:
+\begin{equation}
+:H: = \int \dfrac{d^3p}{(2\pi)^3}\,\omega_{\mathbf{p}}\, a_{\mathbf{p}}^\dagger a_{\mathbf{p}}.
+\end{equation}
+\item Evaluating $[\phi(x), \phi(y)]$ directly from $[a_{\mathbf{p}}, a_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})$ yields the Pauli–Jordan function:
+\begin{equation}
+[\phi(x), \phi(y)] = \int \dfrac{d^3p}{(2\pi)^3 2\omega_{\mathbf{p}}}\left(e^{-ip\cdot(x-y)} - e^{+ip\cdot(x-y)}\right), \qquad p^0 = \omega_{\mathbf{p}}.
+\end{equation}
+Because $\dfrac{d^3p}{(2\pi)^3 2\omega_{\mathbf{p}}} = \int \dfrac{d^4p}{(2\pi)^3}\delta(p^2-m^2)\theta(p^0)$ is manifestly Lorentz invariant under proper orthochronous transformations $SO^+(1,3)$, the integral depends only on Lorentz-invariant quantities. For any **spacelike** separation $(x-y)^2 < 0$, there exists an inertial frame in which $x^0 - y^0 = 0$ and $\mathbf{r} := \mathbf{x}-\mathbf{y} \neq \mathbf{0}$. In that frame, changing $\mathbf{p} \to -\mathbf{p}$ in the second term gives
+\begin{equation}
+[\phi(0,\mathbf{r}), \phi(0,\mathbf{0})] = \int \dfrac{d^3p}{(2\pi)^3 2\omega_{\mathbf{p}}}\left(e^{i\mathbf{p}\cdot\mathbf{r}} - e^{-i\mathbf{p}\cdot\mathbf{r}}\right) = 0,
+\end{equation}
+proving that local field observables cannot signal faster than light.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Noether Theorem', 'Belinfante Tensor', 'Canonical Quantization'],
+    status: 'published',
+    createdAt: '2026-12-24T03:00:00.000Z',
+    updatedAt: '2026-12-24T03:00:00.000Z',
+  },
+  {
+    id: 'ps-034-feynman-propagator-wicks-theorem',
+    setCode: 'PS-034',
+    title: r`Green's Functions, Feynman Propagator & Wick's Theorem in $\lambda\phi^4$`,
+    date: '2026-12-25',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Perturbative Quantum Field Theory & Correlation Functions',
+    summary: r`Evaluating Klein–Gordon Green's functions via $\pm i\epsilon$ contour prescriptions, deriving the coordinate-space Feynman propagator $\Delta_F(x-y)$, and computing 2- and 4-point correlators via Wick's theorem.`,
+    bodyTex: r`\section{Causal Boundary Conditions & Perturbative Contractions}
+
+Free correlation functions in relativistic QFT correspond to Green's functions of the Klein–Gordon operator $(\Box_x + m^2)G(x-y) = -\delta^{(4)}(x-y)$ (or $-i\delta^{(4)}(x-y)$ in the Feynman convention). Because the momentum-space denominator $p^2 - m^2 = (p^0 - \omega_{\mathbf{p}})(p^0 + \omega_{\mathbf{p}})$ vanishes on the mass shell, different complex-$p^0$ contour prescriptions select causal retarded, advanced, or time-ordered propagation.
+
+\begin{problem}[Contour Prescriptions & The Feynman Propagator]
+Define the Feynman propagator for a real scalar field by $\Delta_F(x-y) := \langle 0 | T\{\phi(x)\phi(y)\} | 0 \rangle$.
+\begin{enumerate}
+\item Prove via contour integration in the complex $p^0$-plane that
+\begin{equation}
+\Delta_F(x-y) = \int \dfrac{d^4p}{(2\pi)^4}\dfrac{i}{p^2 - m^2 + i\epsilon}\, e^{-ip\cdot(x-y)} \qquad (\epsilon \to 0^+),
+\end{equation}
+equals $\langle 0 | \phi(x)\phi(y) | 0 \rangle$ for $x^0 > y^0$ and $\langle 0 | \phi(y)\phi(x) | 0 \rangle$ for $x^0 < y^0$.
+\item Verify directly that $(\Box_x + m^2)\Delta_F(x-y) = -i\delta^{(4)}(x-y)$, and show that shifting both poles into the lower half-plane ($p^0 \to p^0 + i\epsilon$) produces the retarded Green's function $D_R(x-y) = \theta(x^0 - y^0)\langle 0 | [\phi(x), \phi(y)] | 0 \rangle$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Factorizing the denominator with $\omega_{\mathbf{p}} = \sqrt{|\mathbf{p}|^2 + m^2}$ gives
+\begin{equation}
+p^2 - m^2 + i\epsilon = (p^0)^2 - \omega_{\mathbf{p}}^2 + i\epsilon = \bigl(p^0 - (\omega_{\mathbf{p}} - i\tilde{\epsilon})\bigr)\bigl(p^0 + (\omega_{\mathbf{p}} - i\tilde{\epsilon})\bigr),
+\end{equation}
+where $\tilde{\epsilon} = \epsilon/(2\omega_{\mathbf{p}}) > 0$. Thus the two simple poles lie at $p^0 = +\omega_{\mathbf{p}} - i\tilde{\epsilon}$ (lower half-plane) and $p^0 = -\omega_{\mathbf{p}} + i\tilde{\epsilon}$ (upper half-plane).
+\begin{itemize}
+\item For $x^0 > y^0$, the factor $e^{-ip^0(x^0 - y^0)}$ decays exponentially when $\operatorname{Im}p^0 < 0$, so we close the contour in the **lower half-plane** (clockwise, $-2\pi i \sum\mathrm{Res}$) enclosing only the pole $p^0 = +\omega_{\mathbf{p}}$:
+\begin{equation}
+\Delta_F(x-y) = (-2\pi i)\int \dfrac{d^3p}{(2\pi)^4}\dfrac{i}{2\omega_{\mathbf{p}}}e^{-i\omega_{\mathbf{p}}(x^0-y^0)+i\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})} = \int \dfrac{d^3p}{(2\pi)^3 2\omega_{\mathbf{p}}}e^{-ip\cdot(x-y)} = \langle 0 | \phi(x)\phi(y) | 0 \rangle.
+\end{equation}
+\item For $x^0 < y^0$, we close in the **upper half-plane** (counterclockwise, $+2\pi i\,\mathrm{Res}$) around $p^0 = -\omega_{\mathbf{p}}$; substituting $\mathbf{p} \to -\mathbf{p}$ yields $\int \frac{d^3p}{(2\pi)^3 2\omega_{\mathbf{p}}} e^{-ip\cdot(y-x)} = \langle 0 | \phi(y)\phi(x) | 0 \rangle$.
+\end{itemize}
+Combining both regions reproduces $\theta(x^0-y^0)\langle 0|\phi(x)\phi(y)|0\rangle + \theta(y^0-x^0)\langle 0|\phi(y)\phi(x)|0\rangle = \langle 0|T\{\phi(x)\phi(y)\}|0\rangle$.
+\item Acting with $\Box_x + m^2 = \partial_t^2 - \nabla^2 + m^2$ under the integral pulls down $(-p^2 + m^2)$:
+\begin{equation}
+(\Box_x + m^2)\Delta_F(x-y) = \lim_{\epsilon\to 0^+}\int\dfrac{d^4p}{(2\pi)^4}\dfrac{i(-p^2 + m^2)}{p^2 - m^2 + i\epsilon}e^{-ip\cdot(x-y)} = -i\int\dfrac{d^4p}{(2\pi)^4}e^{-ip\cdot(x-y)} = -i\delta^{(4)}(x-y).
+\end{equation}
+If instead we replace $p^0 \to p^0 + i\epsilon$ in the denominator, both poles $p^0 = \pm\omega_{\mathbf{p}} - i\epsilon$ sit in the lower half-plane. For $x^0 < y^0$, closing in the upper half-plane encloses zero poles, giving $D_R = 0$; for $x^0 > y^0$, closing in the lower half-plane picks up both residues, yielding $\theta(x^0 - y^0)\langle 0 | [\phi(x), \phi(y)] | 0 \rangle$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Wick's Theorem, Symmetry Factors & Vacuum Bubble Cancellation]
+In $\lambda\phi^4$ theory with interaction $\mathcal{L}_{\mathrm{int}} = -\dfrac{\lambda}{4!}\phi^4$, the interacting $n$-point function is given by the Gell-Mann–Low formula:
+\begin{equation}
+\langle\Omega|T\{\phi(x_1)\cdots\phi(x_n)\}|\Omega\rangle = \dfrac{\langle 0 | T\bigl\{\phi_I(x_1)\cdots\phi_I(x_n)\exp\!\bigl(-i\int d^4z\,\frac{\lambda}{4!}\phi_I^4(z)\bigr)\bigr\} | 0 \rangle}{\langle 0 | T\bigl\{\exp\!\bigl(-i\int d^4z\,\frac{\lambda}{4!}\phi_I^4(z)\bigr)\bigr\} | 0 \rangle}.
+\end{equation}
+\begin{enumerate}
+\item State Wick's theorem for a product of $2k$ interaction-picture scalar fields and verify it explicitly for $T\{\phi_I(x_1)\phi_I(x_2)\phi_I(x_3)\phi_I(x_4)\}$.
+\item Expand the numerator of the $4$-point function $\langle\Omega|T\{\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)\}|\Omega\rangle$ to order $\mathcal{O}(\lambda)$, carefully separating **disconnected**, **connected**, and **vacuum-bubble** contractions, and determine the exact symmetry factor of every contributing diagram.
+\item Explain how the denominator cancels all disconnected vacuum-bubble subdiagrams to all orders in perturbation theory.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Wick's theorem expresses any time-ordered product of free (interaction-picture) fields as a sum of normal-ordered products with all possible pairwise contractions $\overline{\phi(x)\phi(y)} := \Delta_F(x-y)$. Because $\langle 0 | :\cdots: | 0 \rangle = 0$ unless no uncontracted fields remain, the vacuum expectation value keeps only **fully contracted** pairings:
+\begin{equation}
+\langle 0 | T\{\phi_1\phi_2\phi_3\phi_4\} | 0 \rangle = \Delta_F(x_1-x_2)\Delta_F(x_3-x_4) + \Delta_F(x_1-x_3)\Delta_F(x_2-x_4) + \Delta_F(x_1-x_4)\Delta_F(x_2-x_3).
+\end{equation}
+\item At $\mathcal{O}(\lambda^0)$, the numerator gives the three disconnected propagator pairs above. At $\mathcal{O}(\lambda^1)$, we evaluate
+\begin{equation}
+-\dfrac{i\lambda}{4!}\int d^4z\, \langle 0 | T\bigl\{\phi_I(x_1)\phi_I(x_2)\phi_I(x_3)\phi_I(x_4)\,\phi_I(z)^4\bigr\} | 0 \rangle.
+\end{equation}
+Three distinct topological classes arise among the $7!! = 105$ full contractions of $8$ fields:
+\begin{itemize}
+\item **Connected $4$-point tree vertex** (each external $x_i$ contracts with one of the four $\phi_I(z)$ fields): there are $4! = 24$ permutations, canceling the $1/4!$ in the interaction vertex (symmetry factor $S = 1$), yielding
+\begin{equation}
+-i\lambda \int d^4z\, \Delta_F(x_1-z)\Delta_F(x_2-z)\Delta_F(x_3-z)\Delta_F(x_4-z).
+\end{equation}
+\item **Disconnected propagator $\times$ 1-loop tadpole** (say $x_1\text{–}x_2$, while $x_3, x_4$ contract with two $\phi_I(z)$'s and the remaining two $\phi_I(z)$'s self-contract into $\Delta_F(0)$): there are $4\times 3 = 12$ ways to attach $x_3, x_4$ to $z$, leaving $12/4! = 1/2$ (symmetry factor $S = 2$ from the tadpole loop), for each of the $\binom{4}{2} = 6$ ways of pairing two external legs.
+\item **Free $4$-point product $\times$ figure-eight vacuum bubble** (external legs pair among themselves in $3$ ways, while all four $\phi_I(z)$ fields pair internally in $3$ ways): symmetry factor $S = 4! / 3 = 8$, giving $\langle 0|T\{\phi_1\phi_2\phi_3\phi_4\}|0\rangle \times \left(-\frac{i\lambda}{8}\int d^4z\,\Delta_F(0)^2\right)$.
+\end{itemize}
+\item By the combinatorics of exponential generating series, any Feynman diagram in the numerator factors cleanly into a subdiagram connected to at least one external point $x_i$ multiplied by a product of vacuum bubbles $V_m$ disconnected from all external points. Summing over multiplicities $n_m$ of each bubble type with symmetry factor $n_m!$, the numerator factorizes as
+\begin{equation}
+\Bigl(\sum\text{diagrams with no vacuum bubbles}\Bigr) \times \exp\Bigl(\sum_{\text{connected }B} B\Bigr),
+\end{equation}
+while the denominator $\langle 0 | T e^{-i\int \mathcal{H}_{\mathrm{int}}} | 0 \rangle$ evaluates to the exact same exponential $\exp\bigl(\sum_{\text{connected }B} B\bigr)$, dividing out all vacuum-to-vacuum bubbles identically.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Feynman Propagator', 'Wick Theorem', 'Perturbation Theory'],
+    status: 'published',
+    createdAt: '2026-12-25T03:00:00.000Z',
+    updatedAt: '2026-12-25T03:00:00.000Z',
+  },
+  {
+    id: 'ps-035-lsz-reduction-scattering-cross-section',
+    setCode: 'PS-035',
+    title: r`LSZ Reduction Formula, Dyson's Formula & Two-Body Scattering Cross Sections`,
+    date: '2026-12-26',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'S-Matrix Theory & Relativistic Kinematics',
+    summary: r`Connecting asymptotic S-matrix scattering amplitudes to amputated on-shell poles of Green's functions via LSZ reduction, and computing tree-level Yukawa/scalar differential cross sections in Mandelstam invariants.`,
+    bodyTex: r`\section{From Green's Functions to Physical S-Matrix Elements}
+
+In an interacting QFT, physical scattering states $|\mathbf{p}_1,\mathbf{p}_2;\mathrm{in}\rangle$ and $|\mathbf{k}_1,\mathbf{k}_2;\mathrm{out}\rangle$ reside in asymptotic Fock spaces where wavepackets are widely separated. The Lehmann–Symanzik–Zimmermann (LSZ) theorem bridges these physical states to momentum-space correlation functions of renormalized local fields.
+
+\begin{problem}[LSZ Reduction & Field-Strength Renormalization]
+Suppose an interacting real scalar field $\phi(x)$ satisfies $\langle\Omega|\phi(x)|\Omega\rangle = 0$ and creates a single-particle state $|\mathbf{p}\rangle$ of physical mass $m$ with overlap $\langle\Omega|\phi(x)|\mathbf{p}\rangle = \sqrt{Z}\,e^{-ip\cdot x}$, where $0 < Z \le 1$ is the field-strength renormalization constant.
+\begin{enumerate}
+\item Using the asymptotic condition $\phi(x) \xrightarrow{x^0\to \mp\infty} \sqrt{Z}\,\phi_{\mathrm{in/out}}(x)$ (in the weak/wavepacket sense) and the Klein–Gordon inner product $a_{\mathrm{in/out}}(\mathbf{k}) = i\int d^3x\, e^{ik\cdot x}\overleftrightarrow{\partial_0}\phi_{\mathrm{in/out}}(x)$ (up to $(2\pi)$ normalization), derive the **LSZ reduction formula** for a $2 \to 2$ scattering amplitude $\langle\mathbf{k}_1,\mathbf{k}_2;\mathrm{out}|\mathbf{p}_1,\mathbf{p}_2;\mathrm{in}\rangle$:
+\begin{equation}
+\prod_{j=1}^2 \left[\dfrac{i}{\sqrt{Z}}\int d^4y_j\,e^{ik_j\cdot y_j}(\Box_{y_j}+m^2)\right]\prod_{i=1}^2 \left[\dfrac{i}{\sqrt{Z}}\int d^4x_i\,e^{-ip_i\cdot x_i}(\Box_{x_i}+m^2)\right] \langle\Omega|T\{\phi(y_1)\phi(y_2)\phi(x_1)\phi(x_2)\}|\Omega\rangle.
+\end{equation}
+\item Explain why the factors $(\Box + m^2)$ replace external propagators $\dfrac{iZ}{p_i^2 - m^2 + i\epsilon}$ by unity (**amputation**), and invoke the **Källén–Lehmann spectral representation** to justify why $0 < Z \le 1$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Writing $a_{\mathrm{out}}(\mathbf{k}) - a_{\mathrm{in}}(\mathbf{k}) = \lim_{t_f\to+\infty}\lim_{t_i\to-\infty}\bigl(a(\mathbf{k}, t_f) - a(\mathbf{k}, t_i)\bigr)$ and applying the fundamental theorem of calculus $\int_{t_i}^{t_f} dt\,\partial_t[\cdots]$:
+\begin{align}
+a_{\mathrm{out}}(\mathbf{k}) - a_{\mathrm{in}}(\mathbf{k}) &= \dfrac{i}{\sqrt{Z}}\int d^4y\,\partial_0\bigl(e^{ik\cdot y}\partial_0\phi(y) - (\partial_0 e^{ik\cdot y})\phi(y)\bigr) \nonumber \\
+&= \dfrac{i}{\sqrt{Z}}\int d^4y\, e^{ik\cdot y}\bigl(\partial_0^2\phi(y) + (k^0)^2\phi(y)\bigr).
+\end{align}
+Since $k^0 = \sqrt{|\mathbf{k}|^2 + m^2}$, $(k^0)^2 e^{ik\cdot y} = (-\nabla^2 + m^2)e^{ik\cdot y}$. Integrating the spatial Laplacian $\nabla^2$ twice by parts against localized wavepackets converts $(-\nabla^2 + m^2)$ into $(-\nabla_y^2 + m^2)\phi(y)$, combining with $\partial_0^2\phi$ into $(\Box_y + m^2)\phi(y)$:
+\begin{equation}
+a_{\mathrm{out}}(\mathbf{k}) - a_{\mathrm{in}}(\mathbf{k}) = \dfrac{i}{\sqrt{Z}}\int d^4y\, e^{ik\cdot y}(\Box_y + m^2)\phi(y).
+\end{equation}
+For incoming particles, taking the Hermitian conjugate gives $a_{\mathrm{out}}^\dagger(\mathbf{p}) - a_{\mathrm{in}}^\dagger(\mathbf{p}) = -\dfrac{i}{\sqrt{Z}}\int d^4x\, e^{-ip\cdot x}(\Box_x + m^2)\phi(x)$, so $a_{\mathrm{in}}^\dagger(\mathbf{p}) - a_{\mathrm{out}}^\dagger(\mathbf{p}) = +\dfrac{i}{\sqrt{Z}}\int d^4x\, e^{-ip\cdot x}(\Box_x + m^2)\phi(x)$ (time-ordering moves $a_{\mathrm{in}}^\dagger$ to $x^0 \to -\infty$ and $a_{\mathrm{out}}$ to $y^0 \to +\infty$, while disconnected forward pieces without poles vanish upon applying $(\Box + m^2)$). Repeating for all four external particles yields the quoted LSZ formula.
+\item In momentum space, each external leg of an interacting $4$-point function carries an exact two-point propagator $G^{(2)}(p) = \dfrac{iZ}{p^2 - m^2 + i\epsilon} + (\text{regular multiparticle continuum})$. Writing $G^{(4)}$ in terms of the amputated $4$-point vertex $i\mathcal{M}_{\mathrm{amp}}$ and four external propagators gives factors of $(iZ)^4$: applying $\dfrac{i}{\sqrt{Z}}(-p^2 + m^2)$ to each of the four legs cancels the poles $(p_i^2 - m^2)$ and leaves $\sqrt{Z}^4$ times $i\mathcal{M}_{\mathrm{amp}}$ (equivalently, renormalizing $\phi = \sqrt{Z}\phi_R$ removes $Z$ completely into the amputated renormalized 1PI amplitude $i\mathcal{M}$).
+
+By inserting a complete set of Poincaré eigenstates into $\langle\Omega|T\{\phi(x)\phi(0)\}|\Omega\rangle$, the Källén–Lehmann representation reads
+\begin{equation}
+G^{(2)}(p^2) = \dfrac{iZ}{p^2 - m^2 + i\epsilon} + \int_{4m^2}^\infty ds\,\dfrac{i\rho(s)}{p^2 - s + i\epsilon}, \qquad \rho(s) \ge 0.
+\end{equation}
+Evaluating the equal-time canonical commutator $[\phi(t,\mathbf{x}), \dot{\phi}(t,\mathbf{0})] = i\delta^{(3)}(\mathbf{x})$ enforces the sum rule $1 = Z + \int_{4m^2}^\infty ds\,\rho(s)$. Because $\rho(s) \ge 0$ in any unitary theory, $0 < Z \le 1$ ($Z$ measures the probability that $\phi|0\rangle$ overlaps the bare single-particle state rather than multiparticle states).
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Mandelstam Invariants & Tree-Level Scalar/Yukawa Scattering]
+Consider scalar Yukawa theory with a complex nucleon-like scalar $\psi$ of mass $M$ and real meson $\phi$ of mass $m$, coupled by $\mathcal{L}_{\mathrm{int}} = -g\,\psi^*\psi\,\phi$.
+\begin{enumerate}
+\item For the $2 \to 2$ process $\psi(p_1) + \psi(p_2) \to \psi(k_1) + \psi(k_2)$, define the Mandelstam variables $s = (p_1+p_2)^2$, $t = (p_1-k_1)^2$, and $u = (p_1-k_2)^2$, prove $s + t + u = 4M^2$, and express $t$ and $u$ in terms of the center-of-mass (CM) momentum $|\mathbf{p}|$ and scattering angle $\theta$.
+\item Compute the tree-level invariant amplitude $i\mathcal{M}$ (summing $t$- and $u$-channel meson exchanges) and derive the unpolarized CM differential cross section $\dfrac{d\sigma}{d\Omega_{\mathrm{CM}}}$, including the identical-particle phase-space factor if needed.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Using momentum conservation $p_1 + p_2 = k_1 + k_2$ and $p_1^2 = p_2^2 = k_1^2 = k_2^2 = M^2$:
+\begin{align}
+s + t + u &= (p_1+p_2)^2 + (p_1-k_1)^2 + (p_1-k_2)^2 \nonumber \\
+&= 3p_1^2 + p_2^2 + k_1^2 + k_2^2 + 2p_1\cdot(p_2 - k_1 - k_2) \nonumber \\
+&= 6M^2 + 2p_1\cdot(-p_1) = 4M^2.
+\end{align}
+In the CM frame, $p_1 = (E, \mathbf{p})$, $p_2 = (E, -\mathbf{p})$, $k_1 = (E, \mathbf{k})$, $k_2 = (E, -\mathbf{k})$ with $|\mathbf{k}| = |\mathbf{p}|$ and $E = \sqrt{|\mathbf{p}|^2 + M^2}$. Thus $s = 4E^2$, while
+\begin{equation}
+t = (0, \mathbf{p}-\mathbf{k})^2 = -|\mathbf{p}-\mathbf{k}|^2 = -2|\mathbf{p}|^2(1 - \cos\theta), \qquad u = -2|\mathbf{p}|^2(1 + \cos\theta).
+\end{equation}
+\item Because $\psi$ carries a conserved $U(1)$ charge, $\psi\psi \to \psi\psi$ has no $s$-channel annihilation into a neutral $\phi$ meson; only the **$t$-channel** and **$u$-channel** diagrams contribute (each vertex contributes $-ig$):
+\begin{equation}
+i\mathcal{M} = (-ig)^2\left(\dfrac{i}{t - m^2} + \dfrac{i}{u - m^2}\right) \implies \mathcal{M} = -g^2\left(\dfrac{1}{t - m^2} + \dfrac{1}{u - m^2}\right).
+\end{equation}
+For elastic scattering of two identical particles of equal mass $M$, the CM differential cross section is
+\begin{equation}
+\left(\dfrac{d\sigma}{d\Omega_{\mathrm{CM}}}\right) = \dfrac{|\mathcal{M}|^2}{64\pi^2 s} = \dfrac{g^4}{64\pi^2 s}\left[\dfrac{1}{2|\mathbf{p}|^2(1-\cos\theta) + m^2} + \dfrac{1}{2|\mathbf{p}|^2(1+\cos\theta) + m^2}\right]^2,
+\end{equation}
+and integrating over half the solid angle ($0 \le \theta \le \pi/2$, or $\int d\Omega$ with factor $1/2!$) avoids double counting identical final-state bosons in the total cross section $\sigma_{\mathrm{tot}}$.
+\end{enumerate}
+\end{solution}`,
+    tags: ['LSZ Reduction', 'Mandelstam Variables', 'Cross Section'],
+    status: 'published',
+    createdAt: '2026-12-26T03:00:00.000Z',
+    updatedAt: '2026-12-26T03:00:00.000Z',
+  },
+  {
+    id: 'ps-036-path-integrals-grassmann-schwinger-dyson',
+    setCode: 'PS-036',
+    title: r`Path Integrals, Grassmann Calculus & Schwinger–Dyson Equations`,
+    date: '2026-12-27',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Functional Methods in Quantum Field Theory',
+    summary: r`Constructing generating functionals $Z[J]$ and 1PI effective actions $\Gamma[\phi_c]$, deriving quantum Schwinger–Dyson equations, and evaluating Berezin Grassmann Gaussian integrals for Dirac fermions.`,
+    bodyTex: r`\section{Functional Quantization & Quantum Equations of Motion}
+
+In Feynman's functional integral formulation, all time-ordered correlation functions are encoded in the generating functional $Z[J] = \int \mathcal{D}\phi\,\exp\!\left(i S[\phi] + i\int d^4x\, J(x)\phi(x)\right)$, where a subtle $i\epsilon$ tilt in the action projects onto the interacting vacuum $|\Omega\rangle$.
+
+\begin{problem}[Generating Functionals, 1PI Effective Action & Schwinger–Dyson Identity]
+Let $W[J] := -i\ln Z[J]$ be the generator of connected Green's functions, and define the classical field expectation value $\phi_c(x) := \dfrac{\delta W[J]}{\delta J(x)} = \langle\Omega|\phi(x)|\Omega\rangle_J$.
+\begin{enumerate}
+\item Define the **quantum effective action** via the Legendre transform $\Gamma[\phi_c] := W[J] - \int d^4x\, J(x)\phi_c(x)$. Prove the dual identity $\dfrac{\delta\Gamma[\phi_c]}{\delta\phi_c(x)} = -J(x)$ and show that the second functional derivatives satisfy
+\begin{equation}
+\int d^4z\, \dfrac{\delta^2 \Gamma[\phi_c]}{\delta\phi_c(x)\delta\phi_c(z)} \dfrac{\delta^2 W[J]}{\delta J(z)\delta J(y)} = -\delta^{(4)}(x-y),
+\end{equation}
+demonstrating that $\Gamma$ generates the **one-particle irreducible (1PI)** vertex functions.
+\item Using the invariance of the path-integral measure under an arbitrary infinitesimal field shift $\phi(x) \to \phi(x) + \varepsilon(x)$ inside $Z[J]$, derive the **Schwinger–Dyson equation** for $\phi^4$ theory,
+\begin{equation}
+\left[(\Box_x + m^2)\dfrac{1}{i}\dfrac{\delta}{\delta J(x)} + \dfrac{\lambda}{3!}\left(\dfrac{1}{i}\dfrac{\delta}{\delta J(x)}\right)^3 - J(x)\right]Z[J] = 0,
+\end{equation}
+and extract the resulting relation between the $2$-point propagator and the $4$-point correlator at $J = 0$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Varying $\Gamma[\phi_c]$ with respect to $\phi_c(x)$ while viewing $J = J[\phi_c]$ as an implicit functional of $\phi_c$:
+\begin{equation}
+\dfrac{\delta\Gamma}{\delta\phi_c(x)} = \int d^4y\, \dfrac{\delta W}{\delta J(y)}\dfrac{\delta J(y)}{\delta\phi_c(x)} - J(x) - \int d^4y\, \dfrac{\delta J(y)}{\delta\phi_c(x)}\phi_c(y) = -J(x),
+\end{equation}
+because $\dfrac{\delta W}{\delta J(y)} = \phi_c(y)$ cancels the first and third terms identically. Differentiating $\dfrac{\delta\Gamma}{\delta\phi_c(x)} = -J(x)$ with respect to $J(y)$ via the chain rule yields
+\begin{equation}
+\int d^4z\, \dfrac{\delta^2 \Gamma[\phi_c]}{\delta\phi_c(x)\delta\phi_c(z)}\dfrac{\delta\phi_c(z)}{\delta J(y)} = -\delta^{(4)}(x-y) \implies \int d^4z\, \dfrac{\delta^2 \Gamma}{\delta\phi_c(x)\delta\phi_c(z)}\dfrac{\delta^2 W}{\delta J(z)\delta J(y)} = -\delta^{(4)}(x-y).
+\end{equation}
+Since $\dfrac{\delta^2 W}{\delta J(z)\delta J(y)} = -i\,\dfrac{\delta^2 \ln Z}{\delta J(z)\delta J(y)} = i\,G^{(2)}_c(z,y)$ (where $G^{(2)}_c(z,y) = \langle\Omega|T\{\phi(z)\phi(y)\}|\Omega\rangle_c$ is the full connected propagator), $\dfrac{\delta^2 \Gamma}{\delta\phi_c\delta\phi_c}$ is its exact inverse $i(G^{(2)}_c)^{-1} = p^2 - m^2 - \Sigma(p^2)$, proving that $\Gamma^{(2)}$ is the 1PI inverse propagator (and recursively all $\Gamma^{(n)}$ are 1PI vertices).
+\item Changing integration variables $\phi \to \phi + \varepsilon$ leaves the integral $Z[J]$ invariant to $\mathcal{O}(\varepsilon)$ (assuming translational invariance of $\mathcal{D}\phi$):
+\begin{equation}
+0 = \int\mathcal{D}\phi\,\left[i\int d^4x\,\varepsilon(x)\left(\dfrac{\delta S}{\delta\phi(x)} + J(x)\right)\right]e^{iS[\phi]+i\int J\phi}.
+\end{equation}
+Stripping $\varepsilon(x)$ and substituting $\dfrac{\delta S}{\delta\phi(x)} = -(\Box_x + m^2)\phi(x) - \dfrac{\lambda}{3!}\phi(x)^3$ while replacing every factor of $\phi(x)$ inside the integral by $\dfrac{1}{i}\dfrac{\delta}{\delta J(x)}$ acting on $Z[J]$ gives
+\begin{equation}
+\left[(\Box_x + m^2)\dfrac{1}{i}\dfrac{\delta}{\delta J(x)} + \dfrac{\lambda}{3!}\left(\dfrac{1}{i}\dfrac{\delta}{\delta J(x)}\right)^3 - J(x)\right]Z[J] = 0.
+\end{equation}
+Differentiating once more with respect to $i^{-1}\dfrac{\delta}{\delta J(y)}$ and setting $J = 0$ produces the exact quantum equation of motion with a contact delta term:
+\begin{equation}
+(\Box_x + m^2)\langle\Omega|T\{\phi(x)\phi(y)\}|\Omega\rangle + \dfrac{\lambda}{3!}\langle\Omega|T\{\phi(x)^3\phi(y)\}|\Omega\rangle = -i\delta^{(4)}(x-y).
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Berezin Calculus & Fermionic Path Integrals]
+Let $\{\theta_i, \bar{\theta}_i\}_{i=1}^N$ be independent Grassmann (anticommuting) generators satisfying $\{\theta_i, \theta_j\} = \{\bar{\theta}_i, \bar{\theta}_j\} = \{\theta_i, \bar{\theta}_j\} = 0$ and Berezin integration rules $\int d\theta_i\, 1 = 0$, $\int d\theta_i\,\theta_i = 1$.
+\begin{enumerate}
+\item Prove for any $N \times N$ invertible complex matrix $M$ that the Grassmann Gaussian integral evaluates to the **numerator** determinant:
+\begin{equation}
+\int \left(\prod_{k=1}^N d\bar{\theta}_k\, d\theta_k\right) \exp\!\left(-\sum_{i,j=1}^N \bar{\theta}_i M_{ij} \theta_j\right) = \det M,
+\end{equation}
+contrasting this with the commuting bosonic Gaussian integral $(\det M)^{-1}$ (and note why fermion loops carry a minus sign!).
+\item Generalize to Dirac spinors with action $S[\psi,\bar{\psi};\eta,\bar{\eta}] = \int d^4x\,\bigl[\bar{\psi}(i\not\!\partial - m)\psi + \bar{\eta}\psi + \bar{\psi}\eta\bigr]$, complete the square to evaluate $Z_0[\eta, \bar{\eta}]$, and derive the Dirac Feynman propagator $S_F(x-y) = \langle 0 | T\{\psi(x)\bar{\psi}(y)\} | 0 \rangle$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Expand the exponential $\exp(-\bar{\theta}^T M \theta) = \sum_{n=0}^\infty \dfrac{(-1)^n}{n!}(\bar{\theta}_i M_{ij}\theta_j)^n$. Because every $\theta_k^2 = \bar{\theta}_k^2 = 0$, only the $n = N$ term contains all $N$ distinct $\theta$'s and all $N$ distinct $\bar{\theta}$'s:
+\begin{equation}
+I_N = \dfrac{(-1)^N}{N!}\int \left(\prod_{k=1}^N d\bar{\theta}_k\, d\theta_k\right) \sum_{\sigma,\tau\in S_N} \bar{\theta}_{\sigma(1)}M_{\sigma(1)\tau(1)}\theta_{\tau(1)}\cdots \bar{\theta}_{\sigma(N)}M_{\sigma(N)\tau(N)}\theta_{\tau(N)}.
+\end{equation}
+Commuting $\theta$ and $\bar{\theta}$ pairs past each other (each pair $\bar{\theta}_{\sigma(r)}\theta_{\tau(r)}$ is Grassmann-even, while ordering $\bar{\theta}_1\theta_1\cdots\bar{\theta}_N\theta_N$ with $\int d\bar{\theta}_k d\theta_k\,\theta_k\bar{\theta}_k = +1$ or $\int d\bar{\theta}_k d\theta_k\,\bar{\theta}_k\theta_k = -1$ picks up $(-1)^N$ times $\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)$), the $(-1)^N$ signs cancel and the $N!$ identical sums over $\sigma$ give
+\begin{equation}
+I_N = \sum_{\pi\in S_N}\operatorname{sgn}(\pi)\prod_{i=1}^N M_{i,\pi(i)} = \det M.
+\end{equation}
+In contrast, commuting bosonic variables yield $(\det M)^{-1}$ (or $(\det M)^{-1/2}$ for real fields). Expanding $\ln Z = \pm \ln\det M = \pm \operatorname{Tr}\ln M$ shows that closed fermion loops carry the opposite sign ($-1$) relative to closed boson loops!
+\item Shifting the Grassmann integration variables by $\psi \to \psi - S_F\eta$ and $\bar{\psi} \to \bar{\psi} - \bar{\eta}S_F$, where $(i\not\!\partial - m)S_F(x-y) = i\delta^{(4)}(x-y)$ (so $(i\not\!\partial - m)^{-1} = -i S_F$), completes the square:
+\begin{equation}
+Z_0[\eta,\bar{\eta}] = Z_0[0,0]\exp\!\left(-\int d^4x\,d^4y\,\bar{\eta}(x)S_F(x-y)\eta(y)\right),
+\end{equation}
+with $Z_0[0,0] = \det(i\not\!\partial - m)$. Taking left/right Grassmann derivatives $\dfrac{\delta}{\delta\bar{\eta}(x)}$ and $-\dfrac{\delta}{\delta\eta(y)}$ at $\eta = \bar{\eta} = 0$ yields the momentum-space Dirac propagator:
+\begin{equation}
+S_F(x-y) = \int \dfrac{d^4p}{(2\pi)^4}\dfrac{i(\not\!p + m)}{p^2 - m^2 + i\epsilon}\, e^{-ip\cdot(x-y)}.
+\end{equation}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Path Integrals', 'Grassmann Variables', 'Schwinger-Dyson'],
+    status: 'published',
+    createdAt: '2026-12-27T03:00:00.000Z',
+    updatedAt: '2026-12-27T03:00:00.000Z',
+  },
+  {
+    id: 'ps-037-qed-traces-casimir-ward-identity',
+    setCode: 'PS-037',
+    title: r`QED Feynman Rules, Spinor Traces & the Ward–Takahashi Identity`,
+    date: '2026-12-28',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Quantum Electrodynamics & Gauge Invariance',
+    summary: r`Computing unpolarized QED scattering cross sections ($e^- e^+ \to \mu^- \mu^+$) using the Casimir spinor-trace trick, and proving the Ward–Takahashi identity $k_\mu \mathcal{M}^\mu = 0$ from $U(1)$ current conservation.`,
+    bodyTex: r`\section{Spinor Technology & Abelian Gauge Symmetry in S-Matrix Amplitudes}
+
+In Quantum Electrodynamics ($\mathcal{L}_{\mathrm{QED}} = -\dfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + \bar{\psi}(i\not\!\!D - m)\psi$ with $D_\mu = \partial_\mu + ieQ_f A_\mu$), tree-level unpolarized observables reduce to traces of Dirac $\gamma$-matrices via the Casimir completeness identities, while $U(1)$ gauge invariance constrains external photon amplitudes through the Ward–Takahashi identity.
+
+\begin{problem}[Dirac Trace Identities & Unpolarized $e^- e^+ \to \mu^- \mu^+$ Scattering]
+Using $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}\mathbf{I}_4$ in $d = 4$ dimensions and spin-sum completeness $\sum_s u(p,s)\bar{u}(p,s) = \not\!p + m$, $\sum_s v(p,s)\bar{v}(p,s) = \not\!p - m$:
+\begin{enumerate}
+\item Prove the basic trace identities $\operatorname{Tr}(\gamma^\mu\gamma^\nu) = 4\eta^{\mu\nu}$ and
+\begin{equation}
+\operatorname{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma) = 4\bigl(\eta^{\mu\nu}\eta^{\rho\sigma} - \eta^{\mu\rho}\eta^{\nu\sigma} + \eta^{\mu\sigma}\eta^{\nu\rho}\bigr),
+\end{equation}
+and show that the trace of any odd number of $\gamma$-matrices vanishes identically.
+\item Compute the spin-averaged squared matrix element $\dfrac{1}{4}\sum_{\mathrm{spins}}|\mathcal{M}|^2$ for $e^-(p_1) + e^+(p_2) \to \mu^-(k_1) + \mu^+(k_2)$ in the high-energy ultrarelativistic limit ($m_e, m_\mu \ll \sqrt{s}$), and integrate over $4\pi$ solid angle to obtain the total cross section $\sigma_{\mathrm{tot}} = \dfrac{4\pi\alpha^2}{3s}$ ($\alpha = \dfrac{e^2}{4\pi}$).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Because $(\gamma^5)^2 = \mathbf{I}_4$ and $\gamma^5 \gamma^\mu = -\gamma^\mu \gamma^5$, inserting $(\gamma^5)^2$ into the trace of an odd product $\gamma^{\mu_1}\cdots\gamma^{\mu_{2k+1}}$ gives
+\begin{equation}
+\operatorname{Tr}(\gamma^{\mu_1}\cdots\gamma^{\mu_{2k+1}}) = \operatorname{Tr}(\gamma^5 \gamma^{\mu_1}\cdots\gamma^{\mu_{2k+1}}\gamma^5) = (-1)^{2k+1}\operatorname{Tr}(\gamma^{\mu_1}\cdots\gamma^{\mu_{2k+1}}) = 0.
+\end{equation}
+For two matrices, $\operatorname{Tr}(\gamma^\mu\gamma^\nu) = \frac{1}{2}\operatorname{Tr}(\{\gamma^\mu,\gamma^\nu\}) = \eta^{\mu\nu}\operatorname{Tr}(\mathbf{I}_4) = 4\eta^{\mu\nu}$. For four matrices, commuting $\gamma^\mu$ rightward past $\gamma^\nu, \gamma^\rho, \gamma^\sigma$ using $\gamma^\mu\gamma^\alpha = 2\eta^{\mu\alpha} - \gamma^\alpha\gamma^\mu$ gives
+\begin{equation}
+\operatorname{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma) = 2\eta^{\mu\nu}\operatorname{Tr}(\gamma^\rho\gamma^\sigma) - 2\eta^{\mu\rho}\operatorname{Tr}(\gamma^\nu\gamma^\sigma) + 2\eta^{\mu\sigma}\operatorname{Tr}(\gamma^\nu\gamma^\rho) - \operatorname{Tr}(\gamma^\nu\gamma^\rho\gamma^\sigma\gamma^\mu).
+\end{equation}
+By cyclicity of the trace, the last term equals $-\operatorname{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)$; moving it to the left and dividing by $2$ yields $4(\eta^{\mu\nu}\eta^{\rho\sigma} - \eta^{\mu\rho}\eta^{\nu\sigma} + \eta^{\mu\sigma}\eta^{\nu\rho})$.
+\item The $s$-channel QED amplitude is $i\mathcal{M} = (-ie)^2\bigl[\bar{v}(p_2)\gamma^\mu u(p_1)\bigr]\dfrac{-i\eta_{\mu\nu}}{s}\bigl[\bar{u}(k_1)\gamma^\nu v(k_2)\bigr]$. Averaging over the $4$ initial spin states gives
+\begin{equation}
+\dfrac{1}{4}\sum_{\mathrm{spins}}|\mathcal{M}|^2 = \dfrac{e^4}{4s^2}\operatorname{Tr}(\not\!p_2 \gamma^\mu \not\!p_1 \gamma^\nu)\operatorname{Tr}(\not\!k_1 \gamma_\mu \not\!k_2 \gamma_\nu).
+\end{equation}
+Applying the four-gamma trace identity in the massless limit:
+\begin{align}
+L^{\mu\nu} := \operatorname{Tr}(\not\!p_2\gamma^\mu\not\!p_1\gamma^\nu) &= 4\bigl(p_2^\mu p_1^\nu + p_2^\nu p_1^\mu - (p_1\cdot p_2)\eta^{\mu\nu}\bigr), \\
+M_{\mu\nu} := \operatorname{Tr}(\not\!k_1\gamma_\mu\not\!k_2\gamma_\nu) &= 4\bigl(k_{1\mu} k_{2\nu} + k_{1\nu} k_{2\mu} - (k_1\cdot k_2)\eta_{\mu\nu}\bigr).
+\end{align}
+Contracting $L^{\mu\nu}M_{\mu\nu}$ (noting $\eta^{\mu\nu}\eta_{\mu\nu} = 4$ cancels $-2(p_1\cdot p_2)(k_1\cdot k_2)$ with the $4$):
+\begin{equation}
+L^{\mu\nu}M_{\mu\nu} = 32\bigl[(p_1\cdot k_1)(p_2\cdot k_2) + (p_1\cdot k_2)(p_2\cdot k_1)\bigr] = 8(t^2 + u^2).
+\end{equation}
+In the CM frame ($t = -\frac{s}{2}(1-\cos\theta)$, $u = -\frac{s}{2}(1+\cos\theta)$), $\frac{1}{4}\sum|\mathcal{M}|^2 = e^4(1 + \cos^2\theta)$, so
+\begin{equation}
+\dfrac{d\sigma}{d\Omega_{\mathrm{CM}}} = \dfrac{1}{64\pi^2 s}\cdot e^4(1 + \cos^2\theta) = \dfrac{\alpha^2}{4s}(1 + \cos^2\theta) \implies \sigma_{\mathrm{tot}} = 2\pi\int_{-1}^1 d(\cos\theta)\,\dfrac{\alpha^2}{4s}(1+\cos^2\theta) = \dfrac{4\pi\alpha^2}{3s}.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[The Ward–Takahashi Identity & Photon Polarization Sums]
+Let $\mathcal{M}^\mu(k)$ denote an amplitude with an external on-shell photon of momentum $k^\mu$ ($k^2 = 0$) stripped of its polarization vector $\epsilon_\mu(k)$, i.e., $\mathcal{M} = \epsilon_\mu^*(k)\mathcal{M}^\mu(k)$.
+\begin{enumerate}
+\item Using the Dirac propagator identity $\not\!k = (\not\!p + \not\!k - m) - (\not\!p - m)$ at a vertex insertion along an on-shell fermion line, prove explicitly at tree level (and explain in general via the Dyson–Schwinger path-integral identity for $\partial_\mu(\bar{\psi}\gamma^\mu\psi) = 0$) that **all external particles on-shell** implies the Ward identity $k_\mu \mathcal{M}^\mu(k) = 0$.
+\item Suppose $k^\mu = (k^0, 0, 0, k^0)$ propagates along the $+z$-axis with two transverse polarizations $\epsilon^{(1)} = (0,1,0,0)$ and $\epsilon^{(2)} = (0,0,1,0)$. Using $k_\mu \mathcal{M}^\mu = 0$, prove why summing over the two physical transverse polarizations can be replaced inside $|\mathcal{M}|^2$ by
+\begin{equation}
+\sum_{\lambda=1,2}\epsilon_\mu^{(\lambda)}(k)\epsilon_\nu^{(\lambda)*}(k)\,\mathcal{M}^\mu \mathcal{M}^{\nu*} = -\eta_{\mu\nu}\mathcal{M}^\mu \mathcal{M}^{\nu*}.
+\end{equation}
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Consider inserting an outgoing photon of momentum $k$ along an external fermion line carrying incoming momentum $p$ (so $(p+k)$ continues into the remainder of the diagram, or symmetrically from a fermion line exiting with $p'$):
+\begin{equation}
+\dfrac{i}{\not\!p + \not\!k - m}(-ie\not\!k)u(p) = e\,\dfrac{1}{\not\!p + \not\!k - m}\bigl[(\not\!p + \not\!k - m) - (\not\!p - m)\bigr]u(p) = e\,u(p),
+\end{equation}
+since $(\not\!p - m)u(p) = 0$ on shell! More generally, inserting $k_\mu (-ie\gamma^\mu) = e\bigl[S_F^{-1}(p+k) - S_F^{-1}(p)\bigr]$ into every internal fermion propagator segment of any Feynman graph creates a telescoping sum: adjacent $+e\,S_F^{-1}$ and $-e\,S_F^{-1}$ terms cancel pairwise across internal vertices, leaving only boundary terms proportional to $(\not\!p_{\mathrm{ext}} - m)u(p_{\mathrm{ext}}) = 0$ and $\bar{v}(p'_{\mathrm{ext}})(\not\!p'_{\mathrm{ext}} + m) = 0$ (or closed fermion loops whose shifted momentum integrals cancel in gauge-invariant regulators). Thus $k_\mu \mathcal{M}^\mu(k) = 0$ whenever all external fermions are on-shell. (In the path integral, varying $\psi \to e^{-ie\alpha(x)}\psi$ derives the exact off-shell **Ward–Takahashi identity** $k_\mu \Gamma^\mu(p+k, p) = S_F^{-1}(p+k) - S_F^{-1}(p)$.)
+\item For $k^\mu = (k^0, 0, 0, k^0)$, $k_\mu \mathcal{M}^\mu = k^0(\mathcal{M}^0 - \mathcal{M}^3) = 0$ forces $\mathcal{M}^0 = \mathcal{M}^3$. Expanding the covariant contraction $-\eta_{\mu\nu}\mathcal{M}^\mu\mathcal{M}^{\nu*}$ yields
+\begin{equation}
+-\eta_{\mu\nu}\mathcal{M}^\mu\mathcal{M}^{\nu*} = -|\mathcal{M}^0|^2 + |\mathcal{M}^1|^2 + |\mathcal{M}^2|^2 + |\mathcal{M}^3|^2 = |\mathcal{M}^1|^2 + |\mathcal{M}^2|^2 = \sum_{\lambda=1,2}|\epsilon_\mu^{(\lambda)*}\mathcal{M}^\mu|^2,
+\end{equation}
+because the timelike and longitudinal contributions $-|\mathcal{M}^0|^2 + |\mathcal{M}^3|^2 = 0$ cancel identically! This guarantees that unphysical timelike/longitudinal photon modes decouple from QED S-matrix unitarity.
+\end{enumerate}
+\end{solution}`,
+    tags: ['QED Traces', 'Ward Identity', 'Gauge Invariance'],
+    status: 'published',
+    createdAt: '2026-12-28T03:00:00.000Z',
+    updatedAt: '2026-12-28T03:00:00.000Z',
+  },
+  {
+    id: 'ps-038-dim-reg-msbar-renormalization-group',
+    setCode: 'PS-038',
+    title: r`Dimensional Regularization, $\overline{\text{MS}}$ Counterterms & Callan–Symanzik RG`,
+    date: '2026-12-29',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Loop Corrections & Renormalization Group Flow',
+    summary: r`Evaluating one-loop $\phi^4$ diagrams in $d = 4 - \epsilon$ dimensions via Wick rotation and Feynman parameters, extracting $\overline{\text{MS}}$ counterterms, and solving the Callan–Symanzik $\beta$-function flow.`,
+    bodyTex: r`\section{Ultraviolet Divergences & Scale Dependence in $d = 4 - \epsilon$ Dimensions}
+
+In $d = 4 - \epsilon$ spacetime dimensions, maintaining a dimensionless action $S = \int d^dx\,\bigl[\frac{1}{2}(\partial\phi_0)^2 - \frac{1}{2}m_0^2\phi_0^2 - \frac{\lambda_0}{4!}\phi_0^4\bigr]$ requires the bare scalar field dimension $[\phi_0] = \frac{d-2}{2} = 1 - \frac{\epsilon}{2}$ and bare coupling $\lambda_0 = \mu^\epsilon (\lambda + \delta_\lambda)$, introducing an arbitrary renormalization scale $\mu$.
+
+\begin{problem}[One-Loop $\phi^4$ Vertex Integral in Dimensional Regularization]
+Consider the $s$-channel one-loop "fish" diagram correcting the $4$-point function in $\lambda\phi^4$ theory, with external momenta $p_1 + p_2 = p_3 + p_4 =: P$ ($s = P^2$):
+\begin{equation}
+i\mathcal{M}_{1\text{-loop}}(s) = \dfrac{(-i\lambda_0)^2}{2}\int \dfrac{d^dk}{(2\pi)^d}\dfrac{i}{k^2 - m^2 + i\epsilon}\dfrac{i}{(k+P)^2 - m^2 + i\epsilon}.
+\end{equation}
+\begin{enumerate}
+\item Combine the two propagators using Feynman's identity $\dfrac{1}{AB} = \int_0^1 dx\,\dfrac{1}{[x A + (1-x)B]^2}$, shift the loop momentum $\ell := k + xP$, and Wick rotate $\ell^0 = i\ell_E^0$ to obtain a $d$-dimensional Euclidean integral.
+\item Using $\int \dfrac{d^d\ell_E}{(2\pi)^d}\dfrac{1}{(\ell_E^2 + \Delta)^2} = \dfrac{1}{(4\pi)^{d/2}}\Gamma\!\left(2 - \dfrac{d}{2}\right)\Delta^{d/2 - 2}$ and $\Gamma(\epsilon/2) = \dfrac{2}{\epsilon} - \gamma_E + \mathcal{O}(\epsilon)$, expand $i\mathcal{M}_{1\text{-loop}}(s)$ around $\epsilon = 4 - d \to 0$ and sum the $s$-, $t$-, and $u$-channel loops to determine the $\overline{\text{MS}}$ coupling counterterm $\delta_\lambda$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item With $A = (k+P)^2 - m^2 + i\epsilon$ and $B = k^2 - m^2 + i\epsilon$, the denominator becomes
+\begin{equation}
+x A + (1-x) B = k^2 + 2x\,k\cdot P + x P^2 - m^2 + i\epsilon = (k + xP)^2 - \bigl[m^2 - x(1-x)s\bigr] + i\epsilon.
+\end{equation}
+Defining $\ell := k + xP$ and $\Delta(s,x) := m^2 - x(1-x)s - i\epsilon$, Wick rotation $\ell^0 = i\ell_E^0$ gives $d^d\ell = i\,d^d\ell_E$ and $\ell^2 = -\ell_E^2$, so
+\begin{equation}
+i\mathcal{M}_{1\text{-loop}}(s) = \dfrac{\lambda_0^2}{2}\int_0^1 dx \int\dfrac{i\,d^d\ell_E}{(2\pi)^d}\dfrac{1}{(\ell_E^2 + \Delta)^2}.
+\end{equation}
+\item Substituting the master $d$-dimensional integral and setting $d = 4 - \epsilon$ with $\lambda_0 = \mu^\epsilon \lambda$:
+\begin{equation}
+i\mathcal{M}_{1\text{-loop}}(s) = \dfrac{i\lambda^2 \mu^\epsilon}{2(4\pi)^2}\int_0^1 dx\, \Gamma\!\left(\dfrac{\epsilon}{2}\right)\left(\dfrac{4\pi\mu^2}{\Delta(s,x)}\right)^{\epsilon/2}.
+\end{equation}
+Expanding $(4\pi\mu^2/\Delta)^{\epsilon/2} = 1 + \frac{\epsilon}{2}\ln\bigl(\frac{4\pi\mu^2}{\Delta}\bigr) + \mathcal{O}(\epsilon^2)$ and $\Gamma(\epsilon/2) = \frac{2}{\epsilon} - \gamma_E + \mathcal{O}(\epsilon)$ yields
+\begin{equation}
+i\mathcal{M}_{1\text{-loop}}(s) = \dfrac{i\lambda^2\mu^\epsilon}{32\pi^2}\left[\dfrac{2}{\epsilon} - \gamma_E + \ln(4\pi) - \int_0^1 dx\,\ln\!\left(\dfrac{m^2 - x(1-x)s - i\epsilon}{\mu^2}\right) + \mathcal{O}(\epsilon)\right].
+\end{equation}
+Summing the $s$-, $t$-, and $u$-channel diagrams multiplies the UV pole by $3$:
+\begin{equation}
+\mathcal{M}_{1\text{-loop}}^{\mathrm{UV}} = \dfrac{3\lambda^2 \mu^\epsilon}{32\pi^2}\left(\dfrac{2}{\epsilon} - \gamma_E + \ln 4\pi\right).
+\end{equation}
+In the **modified minimal subtraction ($\overline{\text{MS}}$)** scheme, the counterterm $-i\mu^\epsilon \delta_\lambda$ absorbs the universal combination $\dfrac{2}{\epsilon} - \gamma_E + \ln 4\pi$:
+\begin{equation}
+\delta_\lambda = \dfrac{3\lambda^2}{16\pi^2}\left(\dfrac{1}{\epsilon} + \dfrac{\ln(4\pi) - \gamma_E}{2}\right) \equiv \dfrac{3\lambda^2}{32\pi^2}\left(\dfrac{2}{\epsilon} - \gamma_E + \ln 4\pi\right).
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Callan–Symanzik $\beta$-Function & Running Coupling]
+Because the bare coupling $\lambda_0 = \mu^\epsilon\bigl(\lambda(\mu) + \delta_\lambda(\lambda(\mu))\bigr)$ is strictly independent of the arbitrary renormalization scale $\mu$, i.e., $\mu\dfrac{d\lambda_0}{d\mu} = 0$:
+\begin{enumerate}
+\item Derive the one-loop $\beta$-function $\beta(\lambda) := \mu\dfrac{d\lambda}{d\mu}$ in the limit $\epsilon \to 0$ directly from $\lambda_0 = \mu^\epsilon\bigl(\lambda + \dfrac{c_1 \lambda^2}{\epsilon} + \mathcal{O}(\lambda^3)\bigr)$, verifying $\beta(\lambda) = +\dfrac{3\lambda^2}{16\pi^2}$ (and note why the one-loop field-strength anomalous dimension $\gamma_\phi$ vanishes in $\phi^4$).
+\item Integrate the differential equation $\mu\dfrac{d\lambda}{d\mu} = \dfrac{3\lambda^2}{16\pi^2}$ from a reference scale $\mu_0$ to $\mu$, determine the scale of the **Landau pole**, and discuss what this implies for the UV vs. IR behavior of pure $\phi^4$ theory in $d = 4$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Differentiating $\ln\lambda_0 = \epsilon\ln\mu + \ln\!\left(\lambda + \dfrac{c_1\lambda^2}{\epsilon} + \cdots\right)$ with respect to $\ln\mu$ while holding $\lambda_0$ fixed gives
+\begin{equation}
+0 = \epsilon + \dfrac{1 + \frac{2c_1\lambda}{\epsilon}}{\lambda + \frac{c_1\lambda^2}{\epsilon}}\,\mu\dfrac{d\lambda}{d\mu} \implies \mu\dfrac{d\lambda}{d\mu} = -\epsilon\lambda + c_1\lambda^2 + \mathcal{O}(\epsilon\lambda^2, \lambda^3).
+\end{equation}
+Notice that the $1/\epsilon$ poles cancel automatically when matching orders in $\lambda$ (a crucial consistency check of renormalizability!). Taking $\epsilon \to 0$ with $c_1 = \dfrac{3}{16\pi^2}$ gives
+\begin{equation}
+\beta(\lambda) = \dfrac{3\lambda^2}{16\pi^2} > 0.
+\end{equation}
+At one loop, the only self-energy diagram in $\phi^4$ is the tadpole $-\frac{i\lambda}{2}\int \frac{d^dk}{(2\pi)^d}\frac{i}{k^2-m^2}$, which is independent of external momentum $p^2$. Hence $\left.\dfrac{d\Sigma}{dp^2}\right|_{1\text{-loop}} = 0$, giving $\delta_Z = 0$ and $\gamma_\phi = \frac{1}{2}\mu\frac{d\ln Z}{d\mu} = 0$ at one loop.
+\item Separating variables $\dfrac{d\lambda}{\lambda^2} = \dfrac{3}{16\pi^2}d\ln\mu$ and integrating from $(\mu_0, \lambda_0 := \lambda(\mu_0))$ to $(\mu, \lambda(\mu))$ gives
+\begin{equation}
+\dfrac{1}{\lambda(\mu_0)} - \dfrac{1}{\lambda(\mu)} = \dfrac{3}{16\pi^2}\ln\!\left(\dfrac{\mu}{\mu_0}\right) \implies \lambda(\mu) = \dfrac{\lambda_0}{1 - \dfrac{3\lambda_0}{16\pi^2}\ln\!\left(\dfrac{\mu}{\mu_0}\right)}.
+\end{equation}
+As $\mu$ decreases toward the **infrared** ($\mu \to 0$), $\lambda(\mu) \to 0$ logarithmically (IR-free / Gaussian fixed point). Conversely, as $\mu$ increases into the **ultraviolet**, $\lambda(\mu)$ diverges at the **Landau pole**
+\begin{equation}
+\mu_{\mathrm{Landau}} = \mu_0 \exp\!\left(\dfrac{16\pi^2}{3\lambda_0}\right),
+\end{equation}
+signaling that pure $\lambda\phi^4$ theory in $d=4$ is only a consistent low-energy effective field theory (quantum triviality unless embedded in a UV-complete theory).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Dimensional Regularization', 'Renormalization Group', 'Landau Pole'],
+    status: 'published',
+    createdAt: '2026-12-29T03:00:00.000Z',
+    updatedAt: '2026-12-29T03:00:00.000Z',
+  },
+  {
+    id: 'ps-039-qed-vacuum-polarization-uehling',
+    setCode: 'PS-039',
+    title: r`QED Vacuum Polarization, Running $\alpha(Q^2)$ & the Uehling Potential`,
+    date: '2026-12-30',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Radiative Corrections & Gauge-Invariant Regularization',
+    summary: r`Evaluating the one-loop QED photon self-energy tensor $\Pi^{\mu\nu}(q)$ in dimensional regularization, proving gauge transversality $q_\mu\Pi^{\mu\nu}=0$, and deriving the running fine-structure constant and Uehling Coulomb shift.`,
+    bodyTex: r`\section{Charge Screening by Virtual Electron–Positron Pairs}
+
+Unlike pure scalar theory, QED radiative corrections dress the photon propagator via virtual $e^- e^+$ loops—the **vacuum polarization** tensor $i\Pi^{\mu\nu}(q)$. Maintaining $U(1)$ gauge invariance requires a regulator such as dimensional regularization that preserves the Ward identity $q_\mu \Pi^{\mu\nu}(q) = 0$, guaranteeing that the photon remains strictly massless at all loop orders.
+
+\begin{problem}[One-Loop Vacuum Polarization Tensor & Transversality]
+In $d = 4 - \epsilon$ dimensions with $\bar{e}_0 = \mu^{\epsilon/2} e$, the one-loop photon self-energy reads (including the fermionic loop minus sign):
+\begin{equation}
+i\Pi^{\mu\nu}(q) = (-1)(-ie\mu^{\epsilon/2})^2 \int \dfrac{d^dk}{(2\pi)^d}\operatorname{Tr}\!\left[\gamma^\mu\dfrac{i(\not\!k + m)}{k^2 - m^2 + i\epsilon}\gamma^\nu\dfrac{i(\not\!k + \not\!q + m)}{(k+q)^2 - m^2 + i\epsilon}\right].
+\end{equation}
+\begin{enumerate}
+\item Introduce a Feynman parameter $x \in [0, 1]$, shift $\ell := k + xq$, and use symmetric integration ($\ell^\mu \to 0$, $\ell^\mu\ell^\nu \to \frac{\ell^2}{d}\eta^{\mu\nu}$) to evaluate the Dirac trace and cast $\Pi^{\mu\nu}(q)$ in the explicitly transverse form
+\begin{equation}
+\Pi^{\mu\nu}(q) = \bigl(q^2 \eta^{\mu\nu} - q^\mu q^\nu\bigr)\Pi(q^2).
+\end{equation}
+\item Integrate over Euclidean $\ell_E$ in $d = 4 - \epsilon$ dimensions to find the exact one-loop expression for $\Pi(q^2)$, identifying the UV pole in $\epsilon$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Combining the denominators gives $(k+xq)^2 - \Delta + i\epsilon$ with $\Delta := m^2 - x(1-x)q^2$. Setting $\ell = k + xq$, the numerator trace is
+\begin{equation}
+N^{\mu\nu} = \operatorname{Tr}\!\bigl[\gamma^\mu(\not\!\ell - x\not\!q + m)\gamma^\nu(\not\!\ell + (1-x)\not\!q + m)\bigr].
+\end{equation}
+Dropping odd powers of $\ell$ and odd products of $\gamma$-matrices (using $\operatorname{Tr}(\mathbf{I}) = 4$ in dim-reg trace conventions):
+\begin{equation}
+N^{\mu\nu} = 4\Bigl[2\ell^\mu\ell^\nu - \eta^{\mu\nu}\ell^2 - 2x(1-x)q^\mu q^\nu + \eta^{\mu\nu}\bigl(m^2 + x(1-x)q^2\bigr)\Bigr].
+\end{equation}
+Replacing $\ell^\mu\ell^\nu \to \frac{1}{d}\eta^{\mu\nu}\ell^2$ and Wick rotating $\ell^0 = i\ell_E^0$ ($\ell^2 = -\ell_E^2$, $d^d\ell = i\,d^d\ell_E$) yields
+\begin{equation}
+i\Pi^{\mu\nu}(q) = -4ie^2\mu^\epsilon\int_0^1 dx\int\dfrac{d^d\ell_E}{(2\pi)^d}\dfrac{\eta^{\mu\nu}\bigl[\left(1 - \frac{2}{d}\right)\ell_E^2 + m^2 + x(1-x)q^2\bigr] - 2x(1-x)q^\mu q^\nu}{(\ell_E^2 + \Delta)^2}.
+\end{equation}
+Evaluate the $\eta^{\mu\nu}$ coefficient using the $d$-dimensional identity $\int \frac{d^d\ell_E}{(2\pi)^d}\frac{\ell_E^2}{(\ell_E^2+\Delta)^2} = \frac{d/2}{1-d/2}\Delta\int\frac{d^d\ell_E}{(2\pi)^d}\frac{1}{(\ell_E^2+\Delta)^2}$:
+\begin{equation}
+\left(1 - \dfrac{2}{d}\right)\dfrac{d/2}{1 - d/2}\Delta = -\Delta = -m^2 + x(1-x)q^2.
+\end{equation}
+Adding $+m^2 + x(1-x)q^2$ cancels $m^2$ identically and leaves $+2x(1-x)q^2 \eta^{\mu\nu}$, combining with $-2x(1-x)q^\mu q^\nu$ into the exact **transverse** projector:
+\begin{equation}
+i\Pi^{\mu\nu}(q) = i\bigl(q^2 \eta^{\mu\nu} - q^\mu q^\nu\bigr)\left[-8e^2\mu^\epsilon \int_0^1 dx\, x(1-x)\int\dfrac{d^d\ell_E}{(2\pi)^d}\dfrac{1}{(\ell_E^2 + \Delta)^2}\right],
+\end{equation}
+satisfying $q_\mu \Pi^{\mu\nu}(q) = 0$ identically!
+\item Performing the $d$-dimensional Euclidean integral and expanding around $d = 4 - \epsilon$:
+\begin{equation}
+\Pi(q^2) = -\dfrac{8e^2 \mu^\epsilon}{(4\pi)^{2-\epsilon/2}}\Gamma\!\left(\dfrac{\epsilon}{2}\right)\int_0^1 dx\,x(1-x)\,\Delta^{-\epsilon/2} = -\dfrac{e^2}{2\pi^2}\int_0^1 dx\, x(1-x)\left[\dfrac{2}{\epsilon} - \gamma_E + \ln\!\left(\dfrac{4\pi\mu^2}{m^2 - x(1-x)q^2}\right)\right].
+\end{equation}
+Since $\int_0^1 dx\,x(1-x) = \dfrac{1}{6}$, the UV divergence is $\Pi_{\mathrm{UV}} = -\dfrac{e^2}{12\pi^2}\left(\dfrac{2}{\epsilon} - \gamma_E + \ln 4\pi\right)$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Running Fine-Structure Constant & the Uehling Potential]
+Subtracting at on-shell momentum $q^2 = 0$ defines the physically renormalized vacuum polarization $\hat{\Pi}(q^2) := \Pi(q^2) - \Pi(0) = +\dfrac{2\alpha}{\pi}\int_0^1 dx\,x(1-x)\ln\!\left(1 - \dfrac{x(1-x)q^2}{m^2}\right)$, where $\alpha = e^2/(4\pi) \approx 1/137.036$.
+\begin{enumerate}
+\item Using Dyson resummation of the transverse propagator $G^{\mu\nu}(q) = \dfrac{-i\eta^{\mu\nu}}{q^2\bigl(1 - \hat{\Pi}(q^2)\bigr)}$ (up to gauge terms), define the effective running coupling $\alpha_{\mathrm{eff}}(Q^2) = \dfrac{\alpha}{1 - \hat{\Pi}(-Q^2)}$ at spacelike momentum $Q^2 := -q^2 \gg m^2$ and show it matches the QED $\beta$-function $\beta(e) = +\dfrac{e^3}{12\pi^2}$.
+\item For static Coulomb scattering ($q^0 = 0$, $q^2 = -|\mathbf{q}|^2$) in the non-relativistic regime $|\mathbf{q}|^2 \ll m^2$, expand $\hat{\Pi}(-|\mathbf{q}|^2)$ to leading order in $|\mathbf{q}|^2/m^2$ and derive the corresponding **Uehling contact/short-range modification** $\delta V(r)$ to the Coulomb potential $V_0(r) = -\dfrac{\alpha}{r}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item For $Q^2 = -q^2 \gg m^2$, $\ln\!\left(1 + \frac{x(1-x)Q^2}{m^2}\right) \approx \ln(Q^2/m^2) + \ln[x(1-x)]$, giving $\hat{\Pi}(-Q^2) > 0$:
+\begin{equation}
+\hat{\Pi}(-Q^2) \approx \dfrac{2\alpha}{\pi}\int_0^1 dx\,x(1-x)\ln\!\left(\dfrac{Q^2}{m^2}\right) - \dfrac{5\alpha}{9\pi} = \dfrac{\alpha}{3\pi}\left[\ln\!\left(\dfrac{Q^2}{m^2}\right) - \dfrac{5}{3}\right].
+\end{equation}
+Summing the 1PI geometric series $1 + \hat{\Pi} + \hat{\Pi}^2 + \cdots = (1 - \hat{\Pi})^{-1}$ increases the effective coupling at short distances ($Q^2 \gg m^2$):
+\begin{equation}
+\alpha_{\mathrm{eff}}(Q^2) = \dfrac{\alpha}{1 - \dfrac{\alpha}{3\pi}\ln\!\left(\dfrac{Q^2}{m^2}\right)} \implies Q\dfrac{d\alpha_{\mathrm{eff}}}{dQ} = \dfrac{2\alpha_{\mathrm{eff}}^2}{3\pi} \iff \mu\dfrac{de}{d\mu} = +\dfrac{e^3}{12\pi^2}.
+\end{equation}
+Physically, the quantum vacuum behaves as a dielectric medium: virtual $e^- e^+$ dipoles screen a bare test charge at large distances, so probing closer ($Q \to \infty$) penetrates the screening cloud and reveals a larger effective charge.
+\item For $|\mathbf{q}|^2 \ll m^2$, expanding $\ln\bigl(1 + x(1-x)|\mathbf{q}|^2/m^2\bigr) \approx x(1-x)\dfrac{|\mathbf{q}|^2}{m^2}$ and integrating $\int_0^1 dx\,x^2(1-x)^2 = \dfrac{1}{30}$ gives
+\begin{equation}
+\hat{\Pi}(-|\mathbf{q}|^2) \approx \dfrac{2\alpha}{\pi}\dfrac{|\mathbf{q}|^2}{m^2}\int_0^1 dx\,x^2(1-x)^2 = \dfrac{\alpha}{15\pi}\dfrac{|\mathbf{q}|^2}{m^2}.
+\end{equation}
+Inserting this into the static potential Fourier transform $V(r) = -\int\dfrac{d^3q}{(2\pi)^3}\dfrac{4\pi\alpha}{|\mathbf{q}|^2}\bigl[1 + \hat{\Pi}(-|\mathbf{q}|^2)\bigr]e^{i\mathbf{q}\cdot\mathbf{r}}$ cancels the $|\mathbf{q}|^2$ denominator in the correction term:
+\begin{equation}
+\delta V(r) = -\dfrac{4\alpha^2}{15m^2}\int\dfrac{d^3q}{(2\pi)^3}e^{i\mathbf{q}\cdot\mathbf{r}} = -\dfrac{4\alpha^2}{15 m^2}\delta^{(3)}(\mathbf{r}) \qquad (\text{for } r \gg m^{-1}).
+\end{equation}
+This negative (attractive) Uehling contact term lowers the energy of $2S_{1/2}$ relative to $2P_{1/2}$ in hydrogen, contributing $-27\;\mathrm{MHz}$ to the classic Lamb shift!
+\end{enumerate}
+\end{solution}`,
+    tags: ['Vacuum Polarization', 'Running Coupling', 'Uehling Potential'],
+    status: 'published',
+    createdAt: '2026-12-30T03:00:00.000Z',
+    updatedAt: '2026-12-30T03:00:00.000Z',
+  },
+  {
+    id: 'ps-040-yang-mills-faddeev-popov-asymptotic-freedom',
+    setCode: 'PS-040',
+    title: r`Yang–Mills Gauge Theory, Faddeev–Popov Ghosts & Asymptotic Freedom`,
+    date: '2026-12-31',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Non-Abelian Gauge Fields, BRST & QCD',
+    summary: r`Constructing $SU(N)$ Yang–Mills field strengths, deriving Faddeev–Popov ghost interactions and BRST invariance in covariant gauges, and analyzing gluon antiscreening and dimensional transmutation in QCD.`,
+    bodyTex: r`\section{Non-Abelian Gauge Invariance & Quantum Chromodynamics}
+
+Let $G = SU(N)$ have Hermitian Lie-algebra generators $T^a$ ($a = 1,\dots,N^2-1$) satisfying $[T^a, T^b] = i f^{abc} T^c$ and $\operatorname{Tr}(T^a T^b) = T_F\delta^{ab}$ in the fundamental representation ($T_F = 1/2$, $C_A = N$ in the adjoint). Under a local gauge transformation $U(x) = \exp(i\alpha^a(x)T^a)$, the covariant derivative $D_\mu = \partial_\mu - i g_s A_\mu^a T^a$ transforms as $D_\mu \to U D_\mu U^\dagger$.
+
+\begin{problem}[Yang–Mills Field Strength, Faddeev–Popov Determinant & BRST Symmetry]
+\begin{enumerate}
+\item From the commutator $[D_\mu, D_\nu] = -i g_s F_{\mu\nu}^a T^a$, derive the explicit non-Abelian field strength $F_{\mu\nu}^a$ in terms of $A_\mu^a$ and structure constants $f^{abc}$, and verify why the Yang–Mills Lagrangian $\mathcal{L}_{\mathrm{YM}} = -\dfrac{1}{4}F_{\mu\nu}^a F^{a\,\mu\nu}$ contains cubic and quartic gluon self-interactions.
+\item Apply the **Faddeev–Popov gauge-fixing procedure** in Lorenz gauge $G^a(A) = \partial^\mu A_\mu^a - \omega^a(x) = 0$ (averaging over $\omega^a$ with Gaussian width $\xi$) to show that the gauge-fixing determinant $\det\!\left(\dfrac{\delta G^a(A^\alpha)}{\delta \alpha^b}\right)$ introduces anticommuting scalar **ghost fields** $(c^a, \bar{c}^a)$ with Lagrangian
+\begin{equation}
+\mathcal{L}_{\mathrm{FP}} = -\dfrac{1}{2\xi}(\partial^\mu A_\mu^a)^2 + \bar{c}^a \bigl(-\partial^\mu D_\mu^{ab}\bigr)c^b, \qquad D_\mu^{ab} = \delta^{ab}\partial_\mu + g_s f^{acb} A_\mu^c.
+\end{equation}
+\item State the nilpotent **BRST transformation** ($\delta_B^2 = 0$) with Grassmann parameter $\theta$ on $A_\mu^a$, $\psi$, $c^a$, and $\bar{c}^a$ (using the Nakanishi–Lautrup auxiliary field $B^a$) and verify $\delta_B c^a = -\frac{1}{2}\theta g_s f^{abc} c^b c^c$ ensures $\delta_B^2 A_\mu^a = 0$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Expanding $[D_\mu, D_\nu]\psi = [\partial_\mu - ig_s A_\mu, \partial_\nu - ig_s A_\nu]\psi$ yields
+\begin{equation}
+[D_\mu, D_\nu] = -ig_s\bigl(\partial_\mu A_\nu - \partial_\nu A_\mu - ig_s[A_\mu, A_\nu]\bigr) \implies F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g_s f^{abc} A_\mu^b A_\nu^c.
+\end{equation}
+Squaring $F_{\mu\nu}^a F^{a\mu\nu}$ generates a quadratic kinetic term, an $\mathcal{O}(g_s)$ three-gluon derivative vertex $\propto g_s f^{abc}(\partial_\mu A_\nu^a)A^{b\mu}A^{c\nu}$, and an $\mathcal{O}(g_s^2)$ four-gluon contact vertex $\propto g_s^2 f^{abe}f^{cde} A_\mu^a A_\nu^b A^{c\mu} A^{d\nu}$ because gluons themselves carry color charge.
+\item Under an infinitesimal gauge rotation $\delta A_\mu^a = D_\mu^{ab}\alpha^b$ (where $D_\mu^{ab} = \delta^{ab}\partial_\mu + g_s f^{acb} A_\mu^c$, since $(T^c_{\mathrm{adj}})_{ab} = -i f^{cab}$), the gauge condition shifts by
+\begin{equation}
+\dfrac{\delta G^a(A^\alpha)(x)}{\delta \alpha^b(y)} = \partial^\mu D_\mu^{ab}\,\delta^{(4)}(x-y).
+\end{equation}
+Inserting $1 = \int \mathcal{D}\alpha\,\delta(G(A^\alpha))\det\bigl(\frac{\delta G}{\delta\alpha}\bigr)$ into the path integral, factoring out the gauge-group volume $\int \mathcal{D}\alpha$, and integrating against $\exp\!\left(-\frac{i}{2\xi}\int d^4x\,(\omega^a)^2\right)$ yields the gauge-fixing term $-\frac{1}{2\xi}(\partial^\mu A_\mu^a)^2$ while expressing the determinant via Grassmann Berezin integration over complex adjoint scalars $c^a, \bar{c}^a$:
+\begin{equation}
+\det(-\partial^\mu D_\mu^{ab}) = \int \mathcal{D}\bar{c}\,\mathcal{D}c\,\exp\!\left(i\int d^4x\,\bar{c}^a (-\partial^\mu D_\mu^{ab}) c^b\right).
+\end{equation}
+\item Introducing the auxiliary field $B^a$ so $\mathcal{L}_{\mathrm{GF}} = \frac{\xi}{2}(B^a)^2 + B^a(\partial^\mu A_\mu^a)$, the BRST variations are
+\begin{align}
+s A_\mu^a &= D_\mu^{ab} c^b, \qquad s\psi = i g_s c^a T^a \psi, \\
+s c^a &= -\dfrac{g_s}{2}f^{abc}c^b c^c, \qquad s\bar{c}^a = B^a, \qquad s B^a = 0.
+\end{align}
+Applying $s$ twice to $A_\mu^a$ as a graded odd derivation ($s^2 A_\mu^a = \partial_\mu(sc^a) + g_s f^{acb}(sA_\mu^c)c^b + g_s f^{acb}A_\mu^c(sc^b)$), the $\partial_\mu$ and $A_\mu$ terms cancel identically by antisymmetry of $f^{abc}$ and the Jacobi identity $f^{acd}f^{bde} + \text{cyclic} = 0$, proving $s^2 = 0$! Thus $\mathcal{L}_{\mathrm{GF}} + \mathcal{L}_{\mathrm{ghost}} = s\bigl[\bar{c}^a(\frac{\xi}{2}B^a + \partial^\mu A_\mu^a)\bigr]$ is BRST-exact, decoupling unphysical longitudinal gluons and ghosts from physical states.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Asymptotic Freedom & Dimensional Transmutation in QCD]
+The Gross–Wilczek–Politzer one-loop $\beta$-function for $SU(N)$ Yang–Mills coupled to $n_f$ Dirac quark flavors is
+\begin{equation}
+\beta(g_s) := \mu\dfrac{dg_s}{d\mu} = -\dfrac{g_s^3}{16\pi^2}\,b_0, \qquad b_0 = \dfrac{11}{3}C_A - \dfrac{4}{3}T_F n_f \qquad (C_A = N,\; T_F = \tfrac{1}{2}).
+\end{equation}
+\begin{enumerate}
+\item For real QCD ($N = 3$, $n_f = 6$), compute $b_0$, find the maximum number of flavors $n_f^{\max}$ preserving asymptotic freedom, and solve for the running strong coupling $\alpha_s(Q^2) := \dfrac{g_s^2(Q^2)}{4\pi}$ in terms of the **QCD scale** $\Lambda_{\mathrm{QCD}}$ (**dimensional transmutation**).
+\item Explain physically (in terms of gluon vacuum polarization vs. Coulomb gauge orbital/paramagnetic spin interactions) why gluons generate a negative sign ($-\frac{11}{3}C_A$) leading to **antiscreening** rather than QED-like screening.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item For $N = 3$ ($C_A = 3$) and $T_F = 1/2$:
+\begin{equation}
+b_0 = 11 - \dfrac{2}{3}n_f \implies \text{for } n_f = 6:\; b_0 = 11 - 4 = 7 > 0, \qquad n_f^{\max} = 16 \quad (\text{since } 11 - \tfrac{2}{3}n_f > 0 \iff n_f < 16.5).
+\end{equation}
+Converting $\mu \dfrac{dg_s}{d\mu} = -\dfrac{b_0 g_s^3}{16\pi^2}$ to $\alpha_s = \dfrac{g_s^2}{4\pi}$ gives $Q^2\dfrac{d\alpha_s}{dQ^2} = -\dfrac{b_0}{4\pi}\alpha_s^2$. Integrating:
+\begin{equation}
+\dfrac{1}{\alpha_s(Q^2)} - \dfrac{1}{\alpha_s(\mu_0^2)} = \dfrac{b_0}{4\pi}\ln\!\left(\dfrac{Q^2}{\mu_0^2}\right).
+\end{equation}
+Defining the renormalization-group-invariant scale $\Lambda_{\mathrm{QCD}} := \mu_0 \exp\!\left(-\dfrac{2\pi}{b_0\alpha_s(\mu_0^2)}\right)$ trades the dimensionless coupling $\alpha_s(\mu_0)$ for a single dimensionful mass scale (**dimensional transmutation**):
+\begin{equation}
+\alpha_s(Q^2) = \dfrac{4\pi}{b_0 \ln(Q^2/\Lambda_{\mathrm{QCD}}^2)} \xrightarrow{Q^2 \to \infty} 0,
+\end{equation}
+proving **asymptotic freedom**: quarks and gluons interact weakly at short distances ($Q \gg \Lambda_{\mathrm{QCD}} \approx 200\;\mathrm{MeV}$) while becoming strongly coupled in the infrared (**color confinement**).
+\item In background-field or Coulomb gauge, the gluon contribution to $-b_0$ (the coefficient in $\beta(g_s) = -\frac{g_s^3}{16\pi^2}b_0$) splits into $+\frac{1}{3}C_A$ from **convective orbital** vacuum polarization (standard dielectric **screening** of color charges, identical in sign to $+\frac{4}{3}T_F n_f$ from quarks) and $-4 C_A$ from the **chromomagnetic dipole (spin-1)** coupling of transverse virtual gluons! Because a spin-1 gluon's paramagnetic alignment enhances the external chromoelectric field ($\frac{1}{3} - 4 = -\frac{11}{3}$, so $b_0 = +\frac{11}{3}C_A - \frac{4}{3}T_F n_f$), **paramagnetic antiscreening** overwhelms dielectric screening, spreading color flux outward and weakening the effective charge at short distances.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Yang-Mills', 'Faddeev-Popov Ghosts', 'Asymptotic Freedom'],
+    status: 'published',
+    createdAt: '2026-12-31T03:00:00.000Z',
+    updatedAt: '2026-12-31T03:00:00.000Z',
+  },
+  {
+    id: 'ps-041-goldstone-higgs-chiral-anomaly',
+    setCode: 'PS-041',
+    title: r`Goldstone's Theorem, the Higgs Mechanism & the Adler–Bell–Jackiw Anomaly`,
+    date: '2027-01-01',
+    discipline: 'Theoretical Physics',
+    difficulty: 'Research',
+    sourceNote: 'Spontaneous Symmetry Breaking & Quantum Anomalies',
+    summary: r`Counting Goldstone modes under $O(N)\to O(N-1)$ symmetry breaking, deriving massive gauge bosons in the Abelian Higgs model ($R_\xi$ gauge), and obtaining the ABJ chiral anomaly via Fujikawa's path-integral Jacobian.`,
+    bodyTex: r`\section{Symmetry Breaking & Quantum Non-Conservation of Classical Symmetries}
+
+Modern gauge theories rest on two subtle ways a classical symmetry fails to appear directly in the particle spectrum: **spontaneous symmetry breaking** (the Lagrangian is invariant, while the vacuum $|\Omega\rangle$ is not) and **quantum anomalies** (the classical action is invariant, while the path-integral measure is not).
+
+\begin{problem}[Goldstone's Theorem & the Abelian Higgs Mechanism]
+\begin{enumerate}
+\item Consider an $N$-component real scalar field $\boldsymbol{\Phi} = (\phi_1,\dots,\phi_N)^T$ with $O(N)$-symmetric potential $V(\boldsymbol{\Phi}) = -\dfrac{\mu^2}{2}\boldsymbol{\Phi}^2 + \dfrac{\lambda}{4}(\boldsymbol{\Phi}^2)^2$ ($\mu^2, \lambda > 0$). Expand around the vacuum expectation value $\langle\boldsymbol{\Phi}\rangle = (0,\dots,0,v)^T$, find $v$, and show explicitly that the spectrum contains $1$ massive Higgs-like radial mode and $\dim O(N) - \dim O(N-1) = N - 1$ **massless Nambu–Goldstone bosons**.
+\item Couple a complex scalar $\phi$ to a $U(1)$ gauge field via $\mathcal{L} = -\dfrac{1}{4}F_{\mu\nu}F^{\mu\nu} + |(\partial_\mu - iqA_\mu)\phi|^2 - \lambda(|\phi|^2 - v^2/2)^2$. Parameterize $\phi(x) = \dfrac{v + h(x)}{\sqrt{2}}\,e^{i\pi(x)/v}$ (**polar / unitary gauge**), eliminate $\pi(x)$ by a gauge transformation $A_\mu \to A'_\mu = A_\mu - \dfrac{1}{qv}\partial_\mu\pi$, and determine the physical masses $M_A, M_h$ and degree-of-freedom count before and after symmetry breaking.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Minimizing $V(\boldsymbol{\Phi})$ sets $\boldsymbol{\Phi}_0^2 = v^2 = \dfrac{\mu^2}{\lambda}$. Expanding $\boldsymbol{\Phi}(x) = (\pi_1(x), \dots, \pi_{N-1}(x), v + \sigma(x))^T$ gives
+\begin{equation}
+\boldsymbol{\Phi}^2 - v^2 = 2v\sigma + \sigma^2 + \sum_{a=1}^{N-1}\pi_a^2.
+\end{equation}
+Rewriting $V(\boldsymbol{\Phi}) = \dfrac{\lambda}{4}(\boldsymbol{\Phi}^2 - v^2)^2 - \dfrac{\mu^4}{4\lambda}$ and expanding to quadratic order yields
+\begin{equation}
+V_{\mathrm{quad}} = \lambda v^2 \sigma^2 + 0 \cdot \sum_{a=1}^{N-1}\pi_a^2 \implies m_\sigma^2 = 2\lambda v^2 = 2\mu^2, \qquad m_{\pi_a}^2 = 0 \quad (a = 1,\dots,N-1).
+\end{equation}
+Because $O(N)$ has $\frac{1}{2}N(N-1)$ generators and the unbroken stabilizer $O(N-1)$ has $\frac{1}{2}(N-1)(N-2)$, there are $\frac{1}{2}N(N-1) - \frac{1}{2}(N-1)(N-2) = N - 1$ broken generators, matching the $N - 1$ massless Goldstone modes guaranteed by Goldstone's theorem.
+\item Substituting $\phi = \frac{v+h}{\sqrt{2}}e^{i\pi/v}$ into the covariant derivative:
+\begin{equation}
+(\partial_\mu - iqA_\mu)\phi = \dfrac{e^{i\pi/v}}{\sqrt{2}}\left[\partial_\mu h - iq(v+h)\left(A_\mu - \dfrac{1}{qv}\partial_\mu\pi\right)\right].
+\end{equation}
+Performing the gauge transformation $A'_\mu := A_\mu - \frac{1}{qv}\partial_\mu\pi$ leaves $F'_{\mu\nu} = F_{\mu\nu}$ invariant and removes $\pi(x)$ completely from $\mathcal{L}$ (**unitary gauge**):
+\begin{equation}
+\mathcal{L} = -\dfrac{1}{4}F'_{\mu\nu}F'^{\mu\nu} + \dfrac{1}{2}(q v)^2 A'_\mu A'^\mu + \dfrac{1}{2}(\partial_\mu h)^2 - \lambda v^2 h^2 + \mathcal{L}_{\mathrm{int}}(h, A').
+\end{equation}
+Reading off the quadratic terms gives a **massive spin-1 vector boson** with $M_A = |q|v$ and a **massive Higgs boson** with $M_h = \sqrt{2\lambda}\,v$. Counting physical degrees of freedom:
+\begin{itemize}
+\item Before SSB: $2$ (complex scalar $\phi$) $+$ $2$ (massless photon polarizations) $= 4$.
+\item After SSB: $1$ (real scalar $h$) $+$ $3$ (massive vector: $2$ transverse $+$ $1$ longitudinal eaten Goldstone $\pi$) $= 4$.
+\end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Fujikawa's Derivation of the ABJ Chiral Anomaly]
+Consider a massless Dirac fermion coupled to a classical background electromagnetic field $A_\mu(x)$, with Euclidean Dirac operator $\not\!\!D_E = \gamma_E^\mu(\partial_\mu + ieA_\mu)$ (Hermitian $\not\!\!D_E^\dagger = \not\!\!D_E$ with orthonormal eigenmodes $\not\!\!D_E \varphi_n = \lambda_n \varphi_n$). Under a local chiral transformation $\psi(x) \to e^{i\alpha(x)\gamma_5}\psi(x)$, $\bar{\psi}(x) \to \bar{\psi}(x)e^{i\alpha(x)\gamma_5}$:
+\begin{enumerate}
+\item Show classically via Noether's theorem that the axial current $J_5^\mu := \bar{\psi}\gamma^\mu\gamma^5\psi$ satisfies $\partial_\mu J_5^\mu = 2im\,\bar{\psi}\gamma^5\psi$ (vanishing for $m = 0$).
+\item Following Fujikawa's method, expand $\psi = \sum_n a_n \varphi_n$ and compute the regulated Jacobian $\ln J[\alpha] = -2i\int d^4x\,\alpha(x)\lim_{M\to\infty}\sum_n \varphi_n^\dagger(x)\gamma_5 e^{-\lambda_n^2/M^2}\varphi_n(x)$ using $\not\!\!D_E^2 = D_E^2 + \frac{e}{2}\sigma_E^{\mu\nu}F_{\mu\nu}$ (where $\sigma_E^{\mu\nu} = \frac{i}{2}[\gamma_E^\mu,\gamma_E^\nu]$) to derive the Minkowski **Adler–Bell–Jackiw (ABJ) chiral anomaly**:
+\begin{equation}
+\partial_\mu J_5^\mu = -\dfrac{e^2}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma} \qquad (\epsilon^{0123} = +1),
+\end{equation}
+and explain briefly why this non-conservation governs the neutral pion decay $\pi^0 \to \gamma\gamma$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Varying $S = \int d^4x\,\bar{\psi}(i\not\!\!D - m)\psi$ under $\delta\psi = i\alpha(x)\gamma^5\psi$ and $\delta\bar{\psi} = i\alpha(x)\bar{\psi}\gamma^5$ (noting $\{\gamma^\mu, \gamma^5\} = 0$, so $\bar{\psi}\gamma^5\gamma^\mu\psi = -\bar{\psi}\gamma^\mu\gamma^5\psi$):
+\begin{equation}
+\delta S = \int d^4x\,\bigl[-(\partial_\mu\alpha)\bar{\psi}\gamma^\mu\gamma^5\psi - 2im\alpha\,\bar{\psi}\gamma^5\psi\bigr] = \int d^4x\,\alpha(x)\bigl(\partial_\mu J_5^\mu - 2im\,\bar{\psi}\gamma^5\psi\bigr),
+\end{equation}
+so on-shell classical invariance gives $\partial_\mu J_5^\mu = 2im\,\bar{\psi}\gamma^5\psi = 0$ at $m = 0$.
+\item Because Grassmann integration measures transform inversely ($d a'_n = C_{nm}^{-1} d a_m$), shifting both $\psi$ and $\bar{\psi}$ by $e^{i\alpha\gamma_5}$ multiplies $\mathcal{D}\bar{\psi}\mathcal{D}\psi$ by $\det(e^{-i\alpha\gamma_5})^2 = \exp\!\left(-2i\int d^4x\,\alpha(x)\mathcal{A}(x)\right)$, where the regulated trace is
+\begin{equation}
+\mathcal{A}(x) = \lim_{M\to\infty}\operatorname{Tr}\!\left[\gamma_5 \exp\!\left(-\dfrac{\not\!\!D_E^2}{M^2}\right)\delta^{(4)}(x-y)\right]_{y\to x}.
+\end{equation}
+Using $\not\!\!D_E^2 = D_E^2 + \frac{e}{2}\sigma_E^{\mu\nu}F_{\mu\nu}$ (with $[\gamma_E^\mu, \gamma_E^\nu]\to 2\sigma_E^{\mu\nu}/i$ and $[D_\mu, D_\nu] = ie F_{\mu\nu}$) and plane-wave resolution $\delta^{(4)}(x-y) = \int \frac{d^4k}{(2\pi)^4}e^{ik\cdot(x-y)}$, only terms with at least four gamma matrices survive $\operatorname{Tr}(\gamma_5 \cdots)$! Thus the leading non-vanishing contribution comes from expanding $\exp\!\left(-\frac{e}{2M^2}\sigma_E^{\mu\nu}F_{\mu\nu}\right)$ to **second order**:
+\begin{equation}
+\mathcal{A}(x) = \lim_{M\to\infty}\dfrac{1}{2!}\left(\dfrac{e}{2M^2}\right)^2 F_{\mu\nu}F_{\rho\sigma}\operatorname{Tr}\!\left(\gamma_5 \dfrac{i}{2}[\gamma_E^\mu,\gamma_E^\nu]\dfrac{i}{2}[\gamma_E^\rho,\gamma_E^\sigma]\right)\int\dfrac{d^4k}{(2\pi)^4}e^{-k^2/M^2}.
+\end{equation}
+Evaluating the Euclidean Gaussian integral $\int \frac{d^4k}{(2\pi)^4}e^{-k^2/M^2} = \dfrac{M^4}{16\pi^2}$ cancels $M^{-4}$ identically! Rotating back to Minkowski signature (where $\operatorname{Tr}(\gamma^5\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma) = -4i\epsilon^{\mu\nu\rho\sigma}$ with $\epsilon^{0123} = +1$ and Euclidean $d^4x_E \to i d^4x$) yields the exact quantum anomaly:
+\begin{equation}
+\partial_\mu J_5^\mu = -\dfrac{e^2}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma} = \dfrac{e^2}{2\pi^2}\,\mathbf{E}\cdot\mathbf{B}.
+\end{equation}
+In QCD, the neutral pion $\pi^0$ is the Goldstone boson of broken $SU(2)_A$ chiral symmetry associated with $J_5^{\mu\,3}$; without the ABJ anomaly, Sutherland–Veltman's low-energy theorem would strongly suppress $\pi^0 \to \gamma\gamma$. Including the anomaly with $N_c = 3$ quark colors matches the observed $\pi^0 \to \gamma\gamma$ decay rate within a few percent, providing classic experimental proof of $N_c = 3$.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Higgs Mechanism', 'Goldstone Theorem', 'Chiral Anomaly'],
+    status: 'published',
+    createdAt: '2027-01-01T03:00:00.000Z',
+    updatedAt: '2027-01-01T03:00:00.000Z',
+  },
+
+  // =========================================================================
+  // 9 CONCEPTUAL DFT PROBLEM SETS (PS-042 to PS-050)
+  // =========================================================================
+  {
+    id: 'ps-042-hohenberg-kohn-levy-lieb-derivative-discontinuity',
+    setCode: 'PS-042',
+    title: r`Hohenberg–Kohn Theorems, Levy–Lieb Search & the Derivative Discontinuity`,
+    date: '2027-01-02',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Foundations of Density Functional Theory · Exact Theorems',
+    summary: r`Extending Hohenberg–Kohn uniqueness via the Levy–Lieb constrained search over $N$-representable wavefunctions, constructing Lieb's convex conjugate functional, and proving PPLB piecewise linearity and the $\Delta_{\mathrm{xc}}$ jump.`,
+    bodyTex: r`\section{Exact Variational Foundations & Fractional Electron Number}
+
+In electronic structure theory, the $N$-electron Born–Oppenheimer Hamiltonian is $\hat{H}_v = \hat{T} + \hat{V}_{ee} + \sum_{i=1}^N v(\mathbf{r}_i)$, where the external potential $v(\mathbf{r})$ enters solely through $\int v(\mathbf{r})\rho(\mathbf{r})\,d^3r$. Conceptual DFT rests on the differentiability and convexity properties of the exact ground-state functional $E[N, v(\mathbf{r})]$.
+
+\begin{problem}[Levy–Lieb Constrained Search & Convex Legendre Conjugate]
+\begin{enumerate}
+\item Prove the first Hohenberg–Kohn theorem by reductio ad absurdum: show that two external potentials $v_1(\mathbf{r})$ and $v_2(\mathbf{r})$ differing by more than an additive constant cannot share the same non-degenerate ground-state density $\rho(\mathbf{r})$.
+\item Explain why the original HK domain ($v$-representable densities) is restrictive, define the Levy–Lieb constrained-search functional
+\begin{equation}
+F_{\mathrm{LL}}[\rho] := \inf_{\Psi \to \rho} \langle \Psi | \hat{T} + \hat{V}_{ee} | \Psi \rangle,
+\end{equation}
+over antisymmetric $N$-representable wavefunctions $\Psi \in \mathcal{W}_N$ yielding $\rho$, and show how $E_0[v] = \inf_{\rho \in \mathcal{I}_N} \bigl\{F_{\mathrm{LL}}[\rho] + \int v(\mathbf{r})\rho(\mathbf{r})\,d^3r\bigr\}$ resolves degenerate ground states cleanly.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Suppose $v_1(\mathbf{r})$ and $v_2(\mathbf{r})$ ($v_1 - v_2 \neq \text{const}$) produce normalized non-degenerate ground states $\Psi_1 \neq \Psi_2$ sharing the same electron density $\rho(\mathbf{r})$. By the Rayleigh–Ritz variational principle with strict inequality for non-degenerate ground states:
+\begin{align}
+E_1 &= \langle \Psi_1 | \hat{H}_{v_1} | \Psi_1 \rangle < \langle \Psi_2 | \hat{H}_{v_1} | \Psi_2 \rangle = E_2 + \int \bigl(v_1(\mathbf{r}) - v_2(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r, \\
+E_2 &= \langle \Psi_2 | \hat{H}_{v_2} | \Psi_2 \rangle < \langle \Psi_1 | \hat{H}_{v_2} | \Psi_1 \rangle = E_1 + \int \bigl(v_2(\mathbf{r}) - v_1(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r.
+\end{align}
+Adding the two strict inequalities cancels the potential integrals identically and yields $E_1 + E_2 < E_1 + E_2$, a contradiction! Thus $\rho$ uniquely determines $v(\mathbf{r})$ up to an additive constant, and hence determines $\hat{H}_v$ and all ground- and excited-state observables.
+\item Not every smooth non-negative density integrating to $N$ arises as a ground state of a local potential ($v$-representability fails even for certain weighted combinations of degenerate states). By contrast, any non-negative density with $\sqrt{\rho} \in H^1(\mathbb{R}^3)$ and $\int \rho\,d^3r = N$ is $N$-representable by an antisymmetric wavefunction (Harriman construction). Splitting the variational search into an inner search over $\Psi \to \rho$ and an outer search over $\rho$:
+\begin{equation}
+E_0[v] = \inf_{\Psi \in \mathcal{W}_N} \langle \Psi | \hat{T} + \hat{V}_{ee} + \hat{V}_{\mathrm{ext}} | \Psi \rangle = \inf_{\rho \in \mathcal{I}_N} \left\{\inf_{\Psi \to \rho}\langle\Psi|\hat{T}+\hat{V}_{ee}|\Psi\rangle + \int v(\mathbf{r})\rho(\mathbf{r})\,d^3r\right\},
+\end{equation}
+defines $F_{\mathrm{LL}}[\rho]$ on all $\mathcal{I}_N$ without assuming non-degeneracy or $v$-representability. (Its convex hull, Lieb's Legendre transform $F_L[\rho] = \sup_v \{E_0[v] - \int v\rho\,d^3r\}$, extends seamlessly to ensemble density matrices $\hat{\Gamma}$ needed for fractional $N$.)
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[PPLB Ensemble Piecewise Linearity & Derivative Discontinuity]
+Consider an open $T \to 0$ quantum system coupled to an electron reservoir at chemical potential $\mu$, modeled by the zero-temperature grand-canonical ensemble $\hat{\Gamma} = (1 - \omega)|N_0\rangle\langle N_0| + \omega|N_0 + 1\rangle\langle N_0 + 1|$ for fractional electron number $N = N_0 + \omega$ ($0 \le \omega \le 1$, assuming convexity $E(N_0 + 1) + E(N_0 - 1) - 2E(N_0) = \mathrm{IE} - \mathrm{EA} > 0$).
+\begin{enumerate}
+\item Prove that the zero-temperature ensemble energy $E(N)$ is strictly **piecewise linear** between consecutive integers, and compute the left and right one-sided chemical potentials $\mu^- = \left(\dfrac{\partial E}{\partial N}\right)_v^-$ and $\mu^+ = \left(\dfrac{\partial E}{\partial N}\right)_v^+$ at $N = N_0$.
+\item Explain why the exact Kohn–Sham HOMO eigenvalue equals $-\mathrm{IE}$ on $(N_0 - 1, N_0)$ and $-\mathrm{EA}$ on $(N_0, N_0 + 1)$, jumping abruptly by the **exchange-correlation derivative discontinuity** $\Delta_{\mathrm{xc}}$ across integer $N_0$:
+\begin{equation}
+\mathrm{IE} - \mathrm{EA} = (\varepsilon_{\mathrm{LUMO}}^{\mathrm{KS}} - \varepsilon_{\mathrm{HOMO}}^{\mathrm{KS}}) + \Delta_{\mathrm{xc}}.
+\end{equation}
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Minimizing $\operatorname{Tr}(\hat{\Gamma}\hat{H}_v)$ subject to $\operatorname{Tr}(\hat{\Gamma}\hat{N}) = N_0 + \omega$ and $\sum_M p_M = 1$ ($p_M \ge 0$) when $E(M)$ is strictly convex ($E(N_0+1) - E(N_0) > E(N_0) - E(N_0-1)$) concentrates probability weight solely onto the two adjacent integer ground states $N_0$ and $N_0 + 1$ ($p_{N_0} = 1 - \omega$, $p_{N_0+1} = \omega$):
+\begin{equation}
+E(N_0 + \omega) = (1 - \omega)E(N_0) + \omega E(N_0 + 1) = E(N_0) - \omega\,\mathrm{EA}(N_0),
+\end{equation}
+and symmetrically on $[N_0 - 1, N_0]$ with $N = N_0 - \delta$ ($0 \le \delta \le 1$): $E(N_0 - \delta) = E(N_0) + \delta\,\mathrm{IE}(N_0)$. Differentiating on either side of $N_0$ gives exact straight-line slopes:
+\begin{equation}
+\mu^- = \lim_{\delta \to 0^+} \dfrac{E(N_0) - E(N_0-\delta)}{\delta} = -\mathrm{IE}, \qquad \mu^+ = \lim_{\omega \to 0^+} \dfrac{E(N_0+\omega) - E(N_0)}{\omega} = -\mathrm{EA},
+\end{equation}
+so $\mu(N)$ is a staircase function jumping by $\mu^+ - \mu^- = \mathrm{IE} - \mathrm{EA} > 0$ at every integer $N_0$ (meaning exact $\left(\partial^2 E/\partial N^2\right)_v = (\mathrm{IE} - \mathrm{EA})\delta(N - N_0)$ in the zero-temperature PPLB limit, whereas smooth quadratic interpolation yields finite $\eta_{\mathrm{PP}} = \mathrm{IE} - \mathrm{EA}$).
+\item By Janak's theorem, $\dfrac{\partial E}{\partial n_i} = \varepsilon_i^{\mathrm{KS}}$ for the highest partially occupied Kohn–Sham orbital. Approaching $N_0$ from below ($N_0 - 0^+$), the fractional occupation resides in the $N_0$-electron HOMO, pinning $\varepsilon_{\mathrm{HOMO}}^{\mathrm{KS}}(N_0^-) = \mu^- = -\mathrm{IE}$. Approaching from above ($N_0 + 0^+$), the $(N_0+1)$-th orbital (LUMO of the $N_0$-electron potential) begins filling, pinning $\varepsilon_{\mathrm{HOMO}}^{\mathrm{KS}}(N_0^+) = \mu^+ = -\mathrm{EA}$. Because the Hartree and external potentials vary continuously across $N_0$, the Kohn–Sham exchange-correlation potential $v_{\mathrm{xc}}(\mathbf{r})$ must shift uniformly by a spatially constant step $\Delta_{\mathrm{xc}}$ on crossing $N_0$:
+\begin{equation}
+\varepsilon_{\mathrm{HOMO}}^{\mathrm{KS}}(N_0^+) = \varepsilon_{\mathrm{LUMO}}^{\mathrm{KS}}(N_0^-) + \Delta_{\mathrm{xc}} \implies \mathrm{IE} - \mathrm{EA} = (\varepsilon_{\mathrm{LUMO}}^{\mathrm{KS}} - \varepsilon_{\mathrm{HOMO}}^{\mathrm{KS}}) + \Delta_{\mathrm{xc}}.
+\end{equation}
+Standard semilocal functionals (LDA/GGA) miss $\Delta_{\mathrm{xc}}$, systematically underestimating fundamental band gaps and causing delocalization (fractional-charge) errors.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Hohenberg-Kohn', 'Levy-Lieb', 'Derivative Discontinuity'],
+    status: 'published',
+    createdAt: '2027-01-02T03:00:00.000Z',
+    updatedAt: '2027-01-02T03:00:00.000Z',
+  },
+  {
+    id: 'ps-043-electronegativity-equalization-eem-charge-transfer',
+    setCode: 'PS-043',
+    title: r`Sanderson Electronegativity Equalization, Parr–Pearson $\Delta N$ & Mortier EEM`,
+    date: '2027-01-03',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Charge Transfer & Equalization Models',
+    summary: r`Deriving Parr–Pearson donor–acceptor electron transfer $\Delta N$ and stabilization energy $\Delta E_{\mathrm{CT}}$ for \ce{NH3 + BF3}, and solving Mortier's distance-dependent Electronegativity Equalization Method (EEM) with Coulomb coupling $J_{AB}$.`,
+    bodyTex: r`\section{Chemical Potential Equalization & Interatomic Electrostatic Coupling}
+
+When two isolated chemical fragments $A$ and $B$ approach to form a complex $A\text{–}B$, electrons flow from the higher chemical potential (lower Mulliken electronegativity $\chi = -\mu$) to the lower chemical potential until a unified molecular chemical potential $\mu_{\mathrm{eq}}$ is reached—Sanderson's **Electronegativity Equalization Principle**.
+
+\begin{problem}[Parr–Pearson Donor–Acceptor Charge Transfer in \ce{NH3 -> BF3}]
+In the isolated-fragment parabolic energy expansion (Parr–Pearson convention $\eta = \mathrm{IE} - \mathrm{EA}$), fragments $A$ and $B$ have ground-state energies $E_X(\Delta N_X) = E_X^0 + \mu_X^0 \Delta N_X + \dfrac{1}{2}\eta_X (\Delta N_X)^2$.
+\begin{enumerate}
+\item Enforcing total electron conservation $\Delta N_B = -\Delta N_A =: \Delta N > 0$ (electron flow $A \to B$), minimize $E_{\mathrm{tot}}(\Delta N) = E_A(-\Delta N) + E_B(+\Delta N)$ to derive the exact Parr–Pearson charge transfer $\Delta N$ and second-order charge-transfer stabilization $\Delta E_{\mathrm{CT}}$:
+\begin{equation}
+\Delta N = \dfrac{\mu_A^0 - \mu_B^0}{\eta_A + \eta_B}, \qquad \Delta E_{\mathrm{CT}} = -\dfrac{(\mu_A^0 - \mu_B^0)^2}{2(\eta_A + \eta_B)}.
+\end{equation}
+\item Evaluate $\mu^0$, $\eta$, $\Delta N$, and $\Delta E_{\mathrm{CT}}$ (in $\mathrm{eV}$ and $\mathrm{kJ\,mol^{-1}}$) for Lewis adduct formation $\ce{NH3} + \ce{BF3} \to \ce{H3N-BF3}$, given vertical values $\mathrm{IE}(\ce{NH3}) = 10.07\;\mathrm{eV}$, $\mathrm{EA}(\ce{NH3}) = -0.56\;\mathrm{eV}$, $\mathrm{IE}(\ce{BF3}) = 15.56\;\mathrm{eV}$, and $\mathrm{EA}(\ce{BF3}) = -0.78\;\mathrm{eV}$ ($1\;\mathrm{eV} = 96.485\;\mathrm{kJ\,mol^{-1}}$).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Writing the total energy change upon transferring $\Delta N$ electrons from $A$ to $B$ ($\Delta N_A = -\Delta N$, $\Delta N_B = +\Delta N$):
+\begin{equation}
+\Delta E(\Delta N) = \bigl(\mu_B^0 - \mu_A^0\bigr)\Delta N + \dfrac{1}{2}\bigl(\eta_A + \eta_B\bigr)(\Delta N)^2.
+\end{equation}
+Setting $\dfrac{d\,\Delta E}{d(\Delta N)} = 0$ equalizes the instantaneous fragment chemical potentials $\mu_A(-\Delta N) = \mu_A^0 - \eta_A \Delta N$ and $\mu_B(+\Delta N) = \mu_B^0 + \eta_B \Delta N$:
+\begin{equation}
+\mu_B^0 - \mu_A^0 + (\eta_A + \eta_B)\Delta N = 0 \implies \Delta N = \dfrac{\mu_A^0 - \mu_B^0}{\eta_A + \eta_B} = \dfrac{\chi_B^0 - \chi_A^0}{\eta_A + \eta_B}.
+\end{equation}
+Substituting $\Delta N$ back into $\Delta E$ yields the universal exothermic charge-transfer stabilization:
+\begin{equation}
+\Delta E_{\mathrm{CT}} = (\mu_B^0 - \mu_A^0)\dfrac{\mu_A^0 - \mu_B^0}{\eta_A + \eta_B} + \dfrac{1}{2}\dfrac{(\mu_A^0 - \mu_B^0)^2}{\eta_A + \eta_B} = -\dfrac{(\mu_A^0 - \mu_B^0)^2}{2(\eta_A + \eta_B)}.
+\end{equation}
+\item Computing the global descriptors for $\ce{NH3}$ ($A$) and $\ce{BF3}$ ($B$):
+\begin{align}
+\mu_A^0 &= -\dfrac{10.07 - 0.56}{2} = -4.755\;\mathrm{eV}, \qquad \eta_A = 10.07 - (-0.56) = 10.63\;\mathrm{eV}, \\
+\mu_B^0 &= -\dfrac{15.56 - 0.78}{2} = -7.390\;\mathrm{eV}, \qquad \eta_B = 15.56 - (-0.78) = 16.34\;\mathrm{eV}.
+\end{align}
+Thus $\mu_A^0 - \mu_B^0 = +2.635\;\mathrm{eV}$ and $\eta_A + \eta_B = 26.97\;\mathrm{eV}$, giving
+\begin{align}
+\Delta N &= \dfrac{2.635}{26.97} = 0.0977\;e^- \quad (\text{from }\ce{NH3}\text{ to }\ce{BF3}), \\
+\Delta E_{\mathrm{CT}} &= -\dfrac{(2.635)^2}{2(26.97)} = -0.1287\;\mathrm{eV} \approx -12.4\;\mathrm{kJ\,mol^{-1}}.
+\end{align}
+Notice that $\Delta E_{\mathrm{CT}}$ represents only the purely covalent/charge-transfer component at $R \to \infty$; adding the strong dipole–quadrupole/electrostatic Madelung attraction at the $1.60\;\text{\AA}$ $\ce{N-B}$ bond accounts for the full $\sim 70\;\mathrm{kJ\,mol^{-1}}$ binding energy.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Mortier's Electronegativity Equalization Method (EEM) with Finite Coulomb Coupling]
+In Mortier's EEM for an $n$-site molecule with net partial charges $q_i = -\Delta N_i$ constrained by $\sum_{i=1}^n q_i = Q_{\mathrm{tot}}$, the energy includes explicit intersite electrostatic interactions $J_{ij}$ ($J_{ii} = \eta_i^0$):
+\begin{equation}
+E(\mathbf{q}) = \sum_{i=1}^n \left(E_i^0 + \chi_i^0 q_i + \dfrac{1}{2}\eta_i^0 q_i^2\right) + \dfrac{1}{2}\sum_{i \neq j} J_{ij}\, q_i q_j.
+\end{equation}
+\begin{enumerate}
+\item Using a Lagrange multiplier $\bar{\chi} = -\mu_{\mathrm{mol}}$ for the charge constraint $\sum_i q_i = Q_{\mathrm{tot}}$, derive the linear $(n+1)\times(n+1)$ EEM matrix equation determining all atomic charges $\{q_i\}$ and the equalized molecular electronegativity $\bar{\chi}$.
+\item Solve the $n = 2$ neutral case ($Q_{\mathrm{tot}} = 0$, $q_A = -q_B = q$) with point-charge coupling $J_{AB} = \dfrac{14.40}{R_{AB}}\;\mathrm{eV}$ at $R_{AB} = 2.00\;\text{\AA}$ ($J_{AB} = 7.20\;\mathrm{eV}$) using the $\ce{NH3}/\ce{BF3}$ parameters above, and explain why $J_{AB} > 0$ **increases** charge transfer relative to the infinite-separation Parr–Pearson formula.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Forming the Lagrangian $\mathcal{L}(\mathbf{q}, \bar{\chi}) = E(\mathbf{q}) - \bar{\chi}\left(\sum_{i=1}^n q_i - Q_{\mathrm{tot}}\right)$ and setting $\dfrac{\partial \mathcal{L}}{\partial q_i} = 0$ for each $i = 1, \dots, n$:
+\begin{equation}
+\chi_i(\mathbf{q}) = \chi_i^0 + \eta_i^0 q_i + \sum_{j \neq i} J_{ij} q_j = \bar{\chi}, \qquad \sum_{i=1}^n q_i = Q_{\mathrm{tot}}.
+\end{equation}
+In block matrix form (negating the charge-conservation row to preserve symmetry since $J_{ij} = J_{ji}$), this gives the symmetric $(n+1)\times(n+1)$ linear system:
+\begin{equation}
+\begin{pmatrix} \eta_1^0 & J_{12} & \cdots & J_{1n} & -1 \\ J_{21} & \eta_2^0 & \cdots & J_{2n} & -1 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ J_{n1} & J_{n2} & \cdots & \eta_n^0 & -1 \\ -1 & -1 & \cdots & -1 & 0 \end{pmatrix} \begin{pmatrix} q_1 \\ q_2 \\ \vdots \\ q_n \\ \bar{\chi} \end{pmatrix} = \begin{pmatrix} -\chi_1^0 \\ -\chi_2^0 \\ \vdots \\ -\chi_n^0 \\ -Q_{\mathrm{tot}} \end{pmatrix}.
+\end{equation}
+\item For $n = 2$ neutral sites ($q_A = +q$, $q_B = -q$), subtracting the two equalization equations eliminates $\bar{\chi}$:
+\begin{equation}
+\bigl(\chi_A^0 + \eta_A^0 q - J_{AB} q\bigr) - \bigl(\chi_B^0 - \eta_B^0 q + J_{AB} q\bigr) = 0 \implies q = \dfrac{\chi_B^0 - \chi_A^0}{\eta_A^0 + \eta_B^0 - 2J_{AB}}.
+\end{equation}
+Inserting $\chi_B^0 - \chi_A^0 = 7.390 - 4.755 = 2.635\;\mathrm{eV}$, $\eta_A^0 + \eta_B^0 = 26.97\;\mathrm{eV}$, and $2J_{AB} = 14.40\;\mathrm{eV}$:
+\begin{equation}
+q = \dfrac{2.635}{26.97 - 14.40} = \dfrac{2.635}{12.57} = 0.2096\;e^- \quad (\text{more than double } 0.0977\;e^-!).
+\end{equation}
+Physically, because $q_A = +q$ and $q_B = -q$ carry **opposite** signs, the Coulomb cross-term $J_{AB} q_A q_B = -J_{AB} q^2 < 0$ is attractive, stabilizing the charge-separated state and reducing the effective hardness barrier against electron transfer from $\eta_A + \eta_B$ down to $\eta_A + \eta_B - 2J_{AB}$ (provided $\eta_A + \eta_B > 2J_{AB}$ to avoid the short-range point-charge polarization catastrophe, which damped Klopman–Ohno kernels prevent).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Electronegativity Equalization', 'EEM', 'Charge Transfer'],
+    status: 'published',
+    createdAt: '2027-01-03T03:00:00.000Z',
+    updatedAt: '2027-01-03T03:00:00.000Z',
+  },
+  {
+    id: 'ps-044-functional-hierarchy-linear-response-berkowitz-parr',
+    setCode: 'PS-044',
+    title: r`Canonical DFT Hierarchy, Linear Response Kernel $\chi$ & the Berkowitz–Parr Identity`,
+    date: '2027-01-04',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Functional Derivatives & Response Functions',
+    summary: r`Constructing the first- and second-order functional derivative table of $E[N, v(\mathbf{r})]$ via Maxwell reciprocity, and deriving the exact Berkowitz–Parr decomposition $\chi(\mathbf{r},\mathbf{r}') = -s(\mathbf{r},\mathbf{r}') + \dfrac{s(\mathbf{r})s(\mathbf{r}')}{S}$.`,
+    bodyTex: r`\section{Functional Response Hierarchy & Canonical vs. Grand-Canonical Kernels}
+
+In the **canonical** picture, the electronic energy $E[N, v(\mathbf{r})]$ is a state functional of the number of electrons $N$ and external potential $v(\mathbf{r})$. Shifting to the **grand canonical** ensemble via Legendre transform $\Omega[\mu, v(\mathbf{r})] = E - \mu N$ exchanges the independent variable $N$ for the chemical potential $\mu$, creating deep Maxwell and inverse-kernel identities linking global, local, and non-local reactivity descriptors.
+
+\begin{problem}[Maxwell Reciprocity & First/Second Response Hierarchy of $E[N, v]$]
+Using the Hellmann–Feynman theorem $\left(\dfrac{\delta E}{\delta v(\mathbf{r})}\right)_N = \rho(\mathbf{r})$ and $\left(\dfrac{\partial E}{\partial N}\right)_v = \mu$:
+\begin{enumerate}
+\item Expand $dE = \mu\,dN + \int \rho(\mathbf{r})\,\delta v(\mathbf{r})\,d^3r$ and invoke Schwarz/Maxwell symmetry of mixed second derivatives to prove that the Fukui function satisfies two equivalent definitions:
+\begin{equation}
+f(\mathbf{r}) := \left(\dfrac{\partial \rho(\mathbf{r})}{\partial N}\right)_v = \left(\dfrac{\delta \mu}{\delta v(\mathbf{r})}\right)_N, \qquad \int f(\mathbf{r})\,d^3r = 1.
+\end{equation}
+\item Identify all three second-order canonical derivatives of $E[N, v]$—global hardness $\eta$, Fukui function $f(\mathbf{r})$, and the static linear density response function $\chi(\mathbf{r}, \mathbf{r}') := \left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_N$—and prove that $\chi(\mathbf{r}, \mathbf{r}')$ is symmetric, negative semidefinite, and satisfies the zero-sum rule $\int \chi(\mathbf{r}, \mathbf{r}')\,d^3r' = 0$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Since $E[N, v]$ is a state functional of $(N, v)$, its first differential is
+\begin{equation}
+dE = \left(\dfrac{\partial E}{\partial N}\right)_v dN + \int \left(\dfrac{\delta E}{\delta v(\mathbf{r})}\right)_N \delta v(\mathbf{r})\,d^3r = \mu\,dN + \int \rho(\mathbf{r})\,\delta v(\mathbf{r})\,d^3r.
+\end{equation}
+Equating mixed second partial/functional derivatives $\dfrac{\delta}{\delta v(\mathbf{r})}\left(\dfrac{\partial E}{\partial N}\right)_v = \dfrac{\partial}{\partial N}\left(\dfrac{\delta E}{\delta v(\mathbf{r})}\right)_N$ yields immediately
+\begin{equation}
+\left(\dfrac{\delta \mu}{\delta v(\mathbf{r})}\right)_N = \left(\dfrac{\partial \rho(\mathbf{r})}{\partial N}\right)_v = f(\mathbf{r}).
+\end{equation}
+Differentiating the electron-count identity $\int \rho(\mathbf{r})\,d^3r = N$ with respect to $N$ at fixed $v(\mathbf{r})$ gives $\int f(\mathbf{r})\,d^3r = \dfrac{\partial N}{\partial N} = 1$.
+\item The three second derivatives of $E[N, v]$ are: (i) $\eta = \left(\dfrac{\partial^2 E}{\partial N^2}\right)_v = \left(\dfrac{\partial \mu}{\partial N}\right)_v$, (ii) $f(\mathbf{r}) = \dfrac{\partial}{\partial N}\!\left(\dfrac{\delta E}{\delta v(\mathbf{r})}\right)_N$, and (iii) $\chi(\mathbf{r},\mathbf{r}') = \left(\dfrac{\delta^2 E}{\delta v(\mathbf{r})\delta v(\mathbf{r}')}\right)_N = \left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_N$. Symmetry $\chi(\mathbf{r},\mathbf{r}') = \chi(\mathbf{r}',\mathbf{r})$ follows directly from interchangeability of functional derivatives (and explicitly from second-order perturbation theory $\chi(\mathbf{r},\mathbf{r}') = -2\sum_{k\neq 0}\frac{\langle 0|\hat{\rho}(\mathbf{r})|k\rangle\langle k|\hat{\rho}(\mathbf{r}')|0\rangle}{E_k - E_0}$ for real eigenstates, which is manifestly negative semidefinite: $\iint \delta v(\mathbf{r})\chi(\mathbf{r},\mathbf{r}')\delta v(\mathbf{r}')\,d^3r\,d^3r' \le 0$ because $E[N, v]$ is concave in $v$). Finally, varying $v(\mathbf{r}')$ at **fixed** $N$ leaves $\int \rho(\mathbf{r})\,d^3r = N$ unchanged, so
+\begin{equation}
+\int \chi(\mathbf{r},\mathbf{r}')\,d^3r = \left(\dfrac{\delta}{\delta v(\mathbf{r}')}\int \rho(\mathbf{r})\,d^3r\right)_N = \left(\dfrac{\delta N}{\delta v(\mathbf{r}')}\right)_N = 0,
+\end{equation}
+and by symmetry $\int \chi(\mathbf{r},\mathbf{r}')\,d^3r' = 0$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Derivation of the Berkowitz–Parr Identity]
+In the grand canonical ensemble $\Omega[\mu, v(\mathbf{r})] = E - \mu N$, define the grand-canonical softness kernel (density response at fixed $\mu$) by $s(\mathbf{r},\mathbf{r}') := -\left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_\mu$, the local softness by $s(\mathbf{r}) := \left(\dfrac{\partial \rho(\mathbf{r})}{\partial \mu}\right)_v = \int s(\mathbf{r},\mathbf{r}')\,d^3r'$, and the global softness by $S := \left(\dfrac{\partial N}{\partial \mu}\right)_v = \dfrac{1}{\eta}$.
+\begin{enumerate}
+\item Using the multivariate chain rule transforming between $(\mu, v)$ and $(N, v)$ variables, derive the **Berkowitz–Parr relation**:
+\begin{equation}
+\chi(\mathbf{r}, \mathbf{r}') = -s(\mathbf{r}, \mathbf{r}') + \dfrac{s(\mathbf{r})\,s(\mathbf{r}')}{S}.
+\end{equation}
+\item Verify directly from this relation that $\int \chi(\mathbf{r},\mathbf{r}')\,d^3r' = 0$ and show how $\chi(\mathbf{r},\mathbf{r}')$ splits into a purely polarization (intramolecular charge-redistribution) component and a global charge-transfer screening term.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item View $\rho(\mathbf{r})$ as a functional of $(\mu, v(\mathbf{r}'))$ where $\mu = \mu[N, v(\mathbf{r}')]$. Differentiating $\rho\bigl(\mathbf{r}; \mu[N, v], v\bigr)$ functionally with respect to $v(\mathbf{r}')$ at **constant $N$** via the chain rule gives:
+\begin{equation}
+\chi(\mathbf{r},\mathbf{r}') = \left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_N = \left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_\mu + \left(\dfrac{\partial \rho(\mathbf{r})}{\partial \mu}\right)_v \left(\dfrac{\delta \mu}{\delta v(\mathbf{r}')}\right)_N.
+\end{equation}
+By definition, $\left(\dfrac{\delta\rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_\mu = -s(\mathbf{r},\mathbf{r}')$ and $\left(\dfrac{\partial\rho(\mathbf{r})}{\partial \mu}\right)_v = s(\mathbf{r})$. Moreover, from Problem 1, $\left(\dfrac{\delta \mu}{\delta v(\mathbf{r}')}\right)_N = f(\mathbf{r}')$. Finally, applying the chain rule between $f(\mathbf{r}')$ and $s(\mathbf{r}')$:
+\begin{equation}
+s(\mathbf{r}') = \left(\dfrac{\partial \rho(\mathbf{r}')}{\partial \mu}\right)_v = \left(\dfrac{\partial \rho(\mathbf{r}')}{\partial N}\right)_v \left(\dfrac{\partial N}{\partial \mu}\right)_v = f(\mathbf{r}')\,S \implies f(\mathbf{r}') = \dfrac{s(\mathbf{r}')}{S}.
+\end{equation}
+Substituting these three identities into the chain rule gives the exact Berkowitz–Parr relation:
+\begin{equation}
+\chi(\mathbf{r},\mathbf{r}') = -s(\mathbf{r},\mathbf{r}') + \dfrac{s(\mathbf{r})\,s(\mathbf{r}')}{S}.
+\end{equation}
+\item Integrating over $\mathbf{r}'$ and using $\int s(\mathbf{r},\mathbf{r}')\,d^3r' = s(\mathbf{r})$ alongside $\int s(\mathbf{r}')\,d^3r' = S\int f(\mathbf{r}')\,d^3r' = S$:
+\begin{equation}
+\int \chi(\mathbf{r},\mathbf{r}')\,d^3r' = -s(\mathbf{r}) + \dfrac{s(\mathbf{r})\,S}{S} = 0,
+\end{equation}
+confirming exact particle-number conservation! Conceptually, $-s(\mathbf{r},\mathbf{r}')$ measures how the density responds to an external potential perturbation in an **open** reservoir where $N$ may fluctuate freely, while adding $+\dfrac{s(\mathbf{r})s(\mathbf{r}')}{S} = \eta\,s(\mathbf{r})s(\mathbf{r}')$ subtracts off the net change in total electron count (enforcing canonical $\delta N = 0$ charge redistribution).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Linear Response', 'Berkowitz-Parr', 'Functional Hierarchy'],
+    status: 'published',
+    createdAt: '2027-01-04T03:00:00.000Z',
+    updatedAt: '2027-01-04T03:00:00.000Z',
+  },
+  {
+    id: 'ps-045-fukui-dual-descriptor-spin-polarized',
+    setCode: 'PS-045',
+    title: r`The Morell–Grand–Toro-Labbé Dual Descriptor & Spin-Polarized Fukui Functions`,
+    date: '2027-01-05',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Higher-Order & Spin-Resolved Reactivity',
+    summary: r`Deriving the dual descriptor $\Delta f(\mathbf{r}) \approx f^+(\mathbf{r}) - f^-(\mathbf{r})$ from second-order density expansions, resolving ambident regioselectivity in enolates and $\alpha,\beta$-unsaturated systems, and formulating spin-polarized Fukui indices.`,
+    bodyTex: r`\section{Second-Order Density Reactivity & Spin-Resolved Conceptual DFT}
+
+While $f^+(\mathbf{r})$ and $f^-(\mathbf{r})$ separately probe nucleophilic and electrophilic susceptibility, Morell, Grand, and Toro-Labbé introduced the **dual descriptor** $f^{(2)}(\mathbf{r}) \equiv \Delta f(\mathbf{r})$ to map electrophilic and nucleophilic regions simultaneously in a single signed scalar field.
+
+\begin{problem}[Dual Descriptor $\Delta f(\mathbf{r})$ & Ambident Enolate Regioselectivity]
+\begin{enumerate}
+\item Expand $\Delta \rho(\mathbf{r})$ to second order in $(\Delta N, \delta v)$ or expand $\rho(N + \Delta N, \mathbf{r})$ around $N_0$ to define the dual descriptor $\Delta f(\mathbf{r}) := \left(\dfrac{\partial f(\mathbf{r})}{\partial N}\right)_v = \left(\dfrac{\partial^2 \rho(\mathbf{r})}{\partial N^2}\right)_v$. Use Maxwell reciprocity on $E[N, v]$ to prove $\Delta f(\mathbf{r}) = \left(\dfrac{\delta \eta}{\delta v(\mathbf{r})}\right)_N$, show $\int \Delta f(\mathbf{r})\,d^3r = 0$, and derive its three-point finite-difference formula $\Delta f(\mathbf{r}) \approx f^+(\mathbf{r}) - f^-(\mathbf{r})$.
+\item For an ambident acetaldehyde enolate anion (\ce{CH2=CH-O^-}), condensed Fukui values at the terminal carbon ($\mathrm{C\beta}$) and oxygen ($\mathrm{O}$) are $f_{\mathrm{C\beta}}^- = 0.42$, $f_{\mathrm{C\beta}}^+ = 0.08$ vs. $f_{\mathrm{O}}^- = 0.36$, $f_{\mathrm{O}}^+ = 0.52$ (with frozen-orbital approximation $f^+ \approx |\psi_{\mathrm{LUMO}}|^2$, $f^- \approx |\psi_{\mathrm{HOMO}}|^2$). Compute $\Delta f_k$ at both sites and explain why soft electrophiles attack $\mathrm{C\beta}$ while $\Delta f_{\mathrm{O}} > 0$ signals partial ambiphilic/hard character at $\mathrm{O}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Differentiating $f(\mathbf{r}) = \left(\dfrac{\delta \mu}{\delta v(\mathbf{r})}\right)_N$ with respect to $N$ at fixed $v(\mathbf{r})$ and exchanging derivative order gives:
+\begin{equation}
+\Delta f(\mathbf{r}) = \left(\dfrac{\partial f(\mathbf{r})}{\partial N}\right)_v = \dfrac{\partial}{\partial N}\left(\dfrac{\delta \mu}{\delta v(\mathbf{r})}\right)_N = \left(\dfrac{\delta}{\delta v(\mathbf{r})}\left(\dfrac{\partial \mu}{\partial N}\right)_v\right)_N = \left(\dfrac{\delta \eta}{\delta v(\mathbf{r})}\right)_N.
+\end{equation}
+Integrating over all space and differentiating $\int f(\mathbf{r})\,d^3r = 1$ with respect to $N$:
+\begin{equation}
+\int \Delta f(\mathbf{r})\,d^3r = \dfrac{\partial}{\partial N}\int f(\mathbf{r})\,d^3r = \dfrac{\partial (1)}{\partial N} = 0.
+\end{equation}
+Using one-sided differences $f^+(\mathbf{r}) \approx \rho_{N_0+1}(\mathbf{r}) - \rho_{N_0}(\mathbf{r})$ and $f^-(\mathbf{r}) \approx \rho_{N_0}(\mathbf{r}) - \rho_{N_0-1}(\mathbf{r})$ centered at $N_0$:
+\begin{equation}
+\Delta f(\mathbf{r}) \approx \dfrac{f^+(\mathbf{r}) - f^-(\mathbf{r})}{1} = \rho_{N_0+1}(\mathbf{r}) - 2\rho_{N_0}(\mathbf{r}) + \rho_{N_0-1}(\mathbf{r}) \approx |\psi_{\mathrm{LUMO}}(\mathbf{r})|^2 - |\psi_{\mathrm{HOMO}}(\mathbf{r})|^2.
+\end{equation}
+Notice that $\Delta f(\mathbf{r}) > 0$ identifies regions governed by LUMO accumulation (preferentially **electrophilic** sites awaiting nucleophilic attack), whereas $\Delta f(\mathbf{r}) < 0$ identifies regions governed by HOMO depletion (preferentially **nucleophilic** sites).
+\item Evaluating $\Delta f_k = f_k^+ - f_k^-$:
+\begin{align}
+\Delta f_{\mathrm{C\beta}} &= 0.08 - 0.42 = -0.34 < 0 \quad (\text{strongly nucleophilic site}), \\
+\Delta f_{\mathrm{O}} &= 0.52 - 0.36 = +0.16 > 0 \quad (\text{net LUMO-accepting / weak covalent donor}).
+\end{align}
+Because $\Delta f_{\mathrm{C\beta}} = -0.34$ is strongly negative ($f^-$ dominates overwhelmingly over $f^+$), soft covalent electrophiles (such as alkyl halides) selectively react at $\mathrm{C\beta}$ ($\mathrm{C}$-alkylation). Conversely, oxygen carries high negative electrostatic charge ($q_{\mathrm{O}} \approx -0.78$) despite $\Delta f_{\mathrm{O}} > 0$, explaining why hard electrophiles (e.g., $\ce{Me3SiCl}$, $\ce{H^+}$) bind $\mathrm{O}$ via electrostatic charge control while soft electrophiles favor $\mathrm{C\beta}$ via $\Delta f < 0$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Spin-Polarized Conceptual DFT & Spin-Resolved Fukui Functions]
+To describe radical additions, spin-state crossings, and open-shell reactions, Galván, Vela, and Gázquez replace $(N, v(\mathbf{r}))$ with total electron number $N = N_\alpha + N_\beta$, spin number $N_S = N_\alpha - N_\beta$, external potential $v(\mathbf{r})$, and external magnetic field $B(\mathbf{r})$ (coupling to spin density $\rho_S(\mathbf{r}) = \rho_\alpha(\mathbf{r}) - \rho_\beta(\mathbf{r})$ via $-\mu_B \int B(\mathbf{r})\rho_S(\mathbf{r})\,d^3r$).
+\begin{enumerate}
+\item Write the differential $dE[N, N_S, v, B]$ defining the charge chemical potential $\mu_N$ and **spin chemical potential** $\mu_S$, and define the four spin-polarized Fukui functions $f_{NN}(\mathbf{r}), f_{NS}(\mathbf{r}), f_{SN}(\mathbf{r}), f_{SS}(\mathbf{r})$.
+\item Derive the exact expressions for $f_{NN}(\mathbf{r})$ and $f_{SS}(\mathbf{r})$ in the frozen-orbital limit for a doublet radical with singly occupied $\alpha$-orbital $\psi_{\mathrm{SOMO}}(\mathbf{r})$, and verify their spatial normalization integrals.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item In terms of $(N, N_S, v, B)$:
+\begin{equation}
+dE = \mu_N\,dN + \mu_S\,dN_S + \int \rho(\mathbf{r})\,\delta v(\mathbf{r})\,d^3r - \mu_B \int \rho_S(\mathbf{r})\,\delta B(\mathbf{r})\,d^3r,
+\end{equation}
+where $\mu_N = \left(\dfrac{\partial E}{\partial N}\right)_{N_S,v,B} = \dfrac{\mu_\alpha + \mu_\beta}{2}$ and $\mu_S = \left(\dfrac{\partial E}{\partial N_S}\right)_{N,v,B} = \dfrac{\mu_\alpha - \mu_\beta}{2}$. Differentiating $\rho(\mathbf{r})$ and $\rho_S(\mathbf{r})$ with respect to $N$ and $N_S$ yields four distinct spin-polarized Fukui functions:
+\begin{align}
+f_{NN}(\mathbf{r}) &= \left(\dfrac{\partial \rho(\mathbf{r})}{\partial N}\right)_{N_S,v,B}, \qquad f_{NS}(\mathbf{r}) = \left(\dfrac{\partial \rho(\mathbf{r})}{\partial N_S}\right)_{N,v,B}, \\
+f_{SN}(\mathbf{r}) &= \left(\dfrac{\partial \rho_S(\mathbf{r})}{\partial N}\right)_{N_S,v,B}, \qquad f_{SS}(\mathbf{r}) = \left(\dfrac{\partial \rho_S(\mathbf{r})}{\partial N_S}\right)_{N,v,B}.
+\end{align}
+\item In a doublet radical with unpaired $\alpha$-electron in $\psi_{\mathrm{SOMO}}$ ($N_\alpha = M + 1$, $N_\beta = M$), adding or removing an electron at fixed $N_S$ ($dN_\alpha = dN_\beta = \frac{1}{2}dN$) vs. changing spin at fixed $N$ ($dN_\alpha = -dN_\beta = \frac{1}{2}dN_S$) gives distinct one-sided frozen-orbital responses ($\psi_{\mathrm{SOMO}}^\alpha \approx \psi_{\mathrm{SOMO}}^\beta \equiv \psi_{\mathrm{SOMO}}$):
+\begin{itemize}
+\item At constant $N_S$, adding electrons ($\delta N > 0$) places $\frac{1}{2}\delta N$ in the empty $\beta$-$\mathrm{SOMO}$ and $\frac{1}{2}\delta N$ in the $\alpha$-$\mathrm{LUMO}$, whereas removing electrons ($\delta N < 0$) depletes $\frac{1}{2}|\delta N|$ from $\alpha$-$\mathrm{SOMO}$ and $\frac{1}{2}|\delta N|$ from $\beta$-$\mathrm{HOMO}$:
+\begin{equation}
+f_{NN}^+(\mathbf{r}) \approx \dfrac{1}{2}\bigl(|\psi_{\mathrm{LUMO}}(\mathbf{r})|^2 + |\psi_{\mathrm{SOMO}}(\mathbf{r})|^2\bigr), \qquad f_{NN}^-(\mathbf{r}) \approx \dfrac{1}{2}\bigl(|\psi_{\mathrm{SOMO}}(\mathbf{r})|^2 + |\psi_{\mathrm{HOMO}}(\mathbf{r})|^2\bigr).
+\end{equation}
+\item At constant $N$, decreasing spin ($\delta N_S < 0$, $\alpha$-$\mathrm{SOMO} \to \beta$-$\mathrm{SOMO}$) reverses the spin density solely within the SOMO, whereas increasing spin ($\delta N_S > 0$, $\beta$-$\mathrm{HOMO} \to \alpha$-$\mathrm{LUMO}$) promotes spin across the frontier gap:
+\begin{equation}
+f_{SS}^-(\mathbf{r}) \approx |\psi_{\mathrm{SOMO}}(\mathbf{r})|^2, \qquad f_{SS}^+(\mathbf{r}) \approx \dfrac{1}{2}\bigl(|\psi_{\mathrm{LUMO}}(\mathbf{r})|^2 + |\psi_{\mathrm{HOMO}}(\mathbf{r})|^2\bigr).
+\end{equation}
+\end{itemize}
+From $\int \rho\,d^3r = N$ and $\int \rho_S\,d^3r = N_S$, their spatial normalizations are exact:
+\begin{equation}
+\int f_{NN}(\mathbf{r})\,d^3r = 1, \qquad \int f_{SS}(\mathbf{r})\,d^3r = 1, \qquad \int f_{NS}(\mathbf{r})\,d^3r = \int f_{SN}(\mathbf{r})\,d^3r = 0.
+\end{equation}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Dual Descriptor', 'Fukui Function', 'Spin DFT'],
+    status: 'published',
+    createdAt: '2027-01-05T03:00:00.000Z',
+    updatedAt: '2027-01-05T03:00:00.000Z',
+  },
+  {
+    id: 'ps-046-maximum-hardness-minimum-electrophilicity-gazquez-mendez-hsab',
+    setCode: 'PS-046',
+    title: r`Maximum Hardness Principle, Minimum Electrophilicity & Gazquez–Méndez Local HSAB`,
+    date: '2027-01-06',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Stability Principles & Local HSAB',
+    summary: r`Deriving Parr–Chattaraj's Maximum Hardness Principle from grand-canonical fluctuation-dissipation, formulating Minimum Electrophilicity, and proving Gazquez–Méndez's local softness-matching rule $s_A(\mathbf{r}_A) \approx s_B(\mathbf{r}_B)$ for soft–soft interactions.`,
+    bodyTex: r`\section{Electronic Stability Extremum Principles & Local HSAB}
+
+Beyond predicting reaction sites, Conceptual DFT encodes universal thermodynamic and structural stability rules: molecules rearrange at constant chemical potential and external potential to maximize hardness $\eta$ and minimize polarizability $\alpha$ and electrophilicity $\omega$.
+
+\begin{problem}[Maximum Hardness Principle & Minimum Electrophilicity Along Coordinates]
+\begin{enumerate}
+\item Using the grand-canonical fluctuation formula at temperature $T > 0$, $\left(\dfrac{\partial N}{\partial \mu}\right)_{T,v} = S = \dfrac{1}{\eta} = \dfrac{\langle (\Delta N)^2 \rangle}{k_B T}$, together with the Gibbs–Bogoliubov convexity inequality on the grand potential $\Omega[\mu, v]$, outline Parr and Chattaraj's proof that an equilibrium nuclear geometry maximizes chemical hardness $\eta$ whenever $\mu$ and $v_{\mathrm{eff}}$ (or the symmetric chemical-potential constraint) remain constant along a distortion coordinate $Q$.
+\item Apply the **Maximum Hardness Principle (MHP)** and **Minimum Electrophilicity Principle (MEP)** to contrast the equilibrium $C_{3v}$ pyramidal geometry of $\ce{NH3}$ against its planar $D_{3h}$ inversion transition state ($\eta(C_{3v}) = 10.6\;\mathrm{eV}$, $\mu(C_{3v}) = -4.76\;\mathrm{eV}$ vs. $\eta(D_{3h}) = 8.9\;\mathrm{eV}$, $\mu(D_{3h}) = -4.45\;\mathrm{eV}$), and note when MHP fails if $\mu$ is **not** conserved.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Consider a reaction or symmetric vibrational distortion parameterized by $Q$ that preserves the chemical potential $\mu$ (and imposes constant $v(\mathbf{r})$ or stationary $\Omega$ up to nuclear reorganization). Along a small displacement $\delta Q$ away from equilibrium, $\Omega(Q)$ attains a local minimum ($\delta\Omega = 0, \delta^2\Omega > 0$). Expressing the thermodynamic density-fluctuation susceptibility in the grand canonical ensemble gives:
+\begin{equation}
+\dfrac{1}{\eta} = S = \left(\dfrac{\partial N}{\partial \mu}\right)_{T,v} = \dfrac{\langle (N - \langle N\rangle)^2 \rangle}{k_B T} = -\left(\dfrac{\partial^2 \Omega}{\partial \mu^2}\right)_{T,v}.
+\end{equation}
+Because maximizing stability at fixed $\mu$ minimizes the electronic susceptibility to external charge fluctuations (analogous to minimizing the polarizability $\alpha \propto S^3$ or frontier gap closure), the equilibrium structure minimizes $S = 1/\eta$ and therefore **maximizes $\eta$** ($\eta_{\mathrm{eq}} > \eta_{\mathrm{TS}}$), while simultaneously minimizing $\omega = \dfrac{\mu^2}{2\eta}$ (**Minimum Electrophilicity Principle**) whenever $\mu$ varies negligibly across the distortion.
+\item Evaluating $\omega = \dfrac{\mu^2}{2\eta}$ for pyramidal vs. planar $\ce{NH3}$:
+\begin{equation}
+\omega(C_{3v}) = \dfrac{(-4.76)^2}{2(10.6)} = 1.07\;\mathrm{eV}, \qquad \omega(D_{3h}) = \dfrac{(-4.45)^2}{2(8.9)} = 1.11\;\mathrm{eV}.
+\end{equation}
+At the planar $D_{3h}$ inversion transition state, the lone pair shifts from $sp^3$ into a higher-energy pure $2p_z$ orbital, shrinking the HOMO–LUMO gap ($\eta$ drops from $10.6$ to $8.9\;\mathrm{eV}$) and raising $\omega$ from $1.07$ to $1.11\;\mathrm{eV}$, cleanly obeying both MHP ($\eta_{\mathrm{eq}} > \eta_{\mathrm{TS}}$) and MEP ($\omega_{\mathrm{eq}} < \omega_{\mathrm{TS}}$). If a strongly non-totally-symmetric coordinate shifts $\mu$ significantly (e.g., charge-transfer internal rotation where $\Delta\mu \neq 0$), MHP need not hold strictly without projecting out $\Delta\mu$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Gazquez–Méndez Local HSAB Rule & Ambident \ce{SCN^-} Reactivity]
+According to Gazquez and Méndez (1994), when two species $A$ and $B$ interact covalently through local regions $A_k$ and $B_l$ at equalized chemical potential, the interaction energy up to second order in local softness mismatch is:
+\begin{equation}
+\Delta E_{\mathrm{cov}} \approx -\dfrac{(\mu_A - \mu_B)^2}{2}\dfrac{s_{A,k} s_{B,l}}{s_{A,k} + s_{B,l}} + \dfrac{\lambda}{2}\left(\dfrac{1}{s_{A,k}} - \dfrac{1}{s_{B,l}}\right)^2 \quad (\lambda > 0,\text{ minimized near } s_{A,k} \approx s_{B,l}).
+\end{equation}
+\begin{enumerate}
+\item Explain from the local charge-transfer functional $\Delta E_{\mathrm{local}}(s_{A,k}, s_{B,l}) = -\dfrac{1}{2}\dfrac{(\mu_A - \mu_B)^2 s_{A,k} s_{B,l}}{s_{A,k} + s_{B,l}} + \dfrac{1}{2}\Delta E_{\mathrm{reorg}}$ why, for a fixed global driving force, **soft–soft covalent stabilization** requires matching local softnesses $s_{A,k} \approx s_{B,l}$ when combined with the global-hardness constraint $S_A = \sum_k s_{A,k}$.
+\item Apply local softness ($s_k^\pm = S f_k^\pm$) to rationalize why the thiocyanate ion \ce{SCN^-} ($S = 0.24\;\mathrm{eV^{-1}}$, $f_{\mathrm{S}}^- = 0.68$, $f_{\mathrm{N}}^- = 0.24$; $q_{\mathrm{S}} = -0.35$, $q_{\mathrm{N}} = -0.58$) coordinates through nitrogen to hard \ce{Fe^{3+}} / \ce{H^+} yet coordinates through sulfur to soft \ce{Hg^{2+}} / \ce{Pt^{2+}}.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item When charge $\Delta N_{kl}$ transfers locally between active site $k \in A$ (local hardness $\eta_{A,k} = 1/s_{A,k}$) and site $l \in B$ ($\eta_{B,l} = 1/s_{B,l}$), equalizing local chemical potentials gives $\Delta N_{kl} = \dfrac{\mu_A - \mu_B}{\eta_{A,k} + \eta_{B,l}} = (\mu_A - \mu_B)\dfrac{s_{A,k} s_{B,l}}{s_{A,k} + s_{B,l}}$ and covalent energy lowering $-\dfrac{(\mu_A-\mu_B)^2}{2}\dfrac{s_{A,k} s_{B,l}}{s_{A,k}+s_{B,l}}$. Minimizing total energy with respect to a local density redistribution (under fixed total softness budget and reorganization penalty $\propto (\eta_{A,k} - \eta_{B,l})^2$ upon bond formation so that neither site polarizes asymmetrically) establishes the **Gazquez–Méndez local HSAB rule**: soft covalent bond formation is optimal when the two interacting atoms possess nearly identical local softnesses,
+\begin{equation}
+s_{A,k}^\pm \approx s_{B,l}^\mp.
+\end{equation}
+Meanwhile, hard–hard interactions possess small $s$ (large $\eta$) and negligible $\Delta N$, being governed instead by the electrostatic Madelung term $q_{A,k} q_{B,l} / R_{kl}$.
+\item Computing the condensed nucleophilic local softnesses of \ce{SCN^-}:
+\begin{equation}
+s_{\mathrm{S}}^- = (0.24)(0.68) = 0.163\;\mathrm{eV^{-1}}, \qquad s_{\mathrm{N}}^- = (0.24)(0.24) = 0.058\;\mathrm{eV^{-1}}.
+\end{equation}
+\begin{itemize}
+\item Soft cations (\ce{Hg^{2+}}, \ce{Pt^{2+}}) have large local softness $s^+$, matching $s_{\mathrm{S}}^- = 0.163\;\mathrm{eV^{-1}}$ closely and maximizing covalent $\Delta E_{\mathrm{cov}}$ at **sulfur** (forming \ce{M-SCN}).
+\item Hard cations (\ce{Fe^{3+}}, \ce{H^+}) have small $s^+$ and high charge density, favoring **nitrogen** via electrostatic charge control ($q_{\mathrm{N}} = -0.58$ vs. $q_{\mathrm{S}} = -0.35$, plus smaller $s_{\mathrm{N}}^- = 0.058\;\mathrm{eV^{-1}}$ matching hard acid softness), forming \ce{M-NCS}.
+\end{itemize}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Maximum Hardness', 'HSAB', 'Local Softness'],
+    status: 'published',
+    createdAt: '2027-01-06T03:00:00.000Z',
+    updatedAt: '2027-01-06T03:00:00.000Z',
+  },
+  {
+    id: 'ps-047-grand-canonical-softness-kernel-electrodonating-accepting',
+    setCode: 'PS-047',
+    title: r`Grand Canonical $\Omega[\mu, v]$, Inverse Softness Kernel & Electrodonating/Accepting Power`,
+    date: '2027-01-07',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Grand Canonical Ensemble & Dual Electrophilicity',
+    summary: r`Proving the exact inverse-kernel integral identity between the hardness kernel $\eta(\mathbf{r},\mathbf{r}')$ and softness kernel $s(\mathbf{r},\mathbf{r}')$, and deriving Gázquez–Cedillo–Vela's asymmetric electrodonating ($\omega^-$) and electroaccepting ($\omega^+$) powers.`,
+    bodyTex: r`\section{Grand Canonical Kernels & Asymmetric Charge-Exchange Powers}
+
+Because electron addition and electron removal face fundamentally different energy barriers in asymmetric $E(N)$ curves, a single electrophilicity index $\omega$ cannot separately capture donating vs. accepting capability—prompting Gázquez, Cedillo, and Vela to introduce $\omega^-$ and $\omega^+$ alongside the nonlocal softness kernel $s(\mathbf{r},\mathbf{r}')$.
+
+\begin{problem}[Hardness–Softness Kernel Reciprocity in $\Omega[\mu, v]$]
+Define the nonlocal hardness kernel $\eta(\mathbf{r},\mathbf{r}') := \dfrac{\delta^2 F_{\mathrm{HK}}[\rho]}{\delta \rho(\mathbf{r})\delta \rho(\mathbf{r}')} = -\left(\dfrac{\delta u(\mathbf{r})}{\delta \rho(\mathbf{r}')}\right)$ (where $u(\mathbf{r}) := v(\mathbf{r}) - \mu$ is the negative of the modified chemical potential) and the grand-canonical softness kernel $s(\mathbf{r},\mathbf{r}') := -\left(\dfrac{\delta \rho(\mathbf{r})}{\delta u(\mathbf{r}')}\right)_T = -\left(\dfrac{\delta \rho(\mathbf{r})}{\delta v(\mathbf{r}')}\right)_\mu$.
+\begin{enumerate}
+\item Prove the functional inverse identity
+\begin{equation}
+\int \eta(\mathbf{r}, \mathbf{r}'')\, s(\mathbf{r}'', \mathbf{r}')\,d^3r'' = \delta^{(3)}(\mathbf{r} - \mathbf{r}').
+\end{equation}
+\item Starting from $s(\mathbf{r}) = \int s(\mathbf{r},\mathbf{r}')\,d^3r'$ and $S = \int s(\mathbf{r})\,d^3r$, prove that the **global hardness** is the Fukui-weighted spatial double integral of the hardness kernel:
+\begin{equation}
+\eta = \iint f(\mathbf{r})\,\eta(\mathbf{r},\mathbf{r}')\,f(\mathbf{r}')\,d^3r\,d^3r', \qquad \text{and} \qquad \int \eta(\mathbf{r},\mathbf{r}')\,f(\mathbf{r}')\,d^3r' = \eta.
+\end{equation}
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item At equilibrium in the grand canonical ensemble, minimizing $\Omega[\rho] = F[\rho] + \int (v(\mathbf{r}) - \mu)\rho(\mathbf{r})\,d^3r = F[\rho] + \int u(\mathbf{r})\rho(\mathbf{r})\,d^3r$ gives the Euler–Lagrange equation:
+\begin{equation}
+\dfrac{\delta F[\rho]}{\delta \rho(\mathbf{r})} + u(\mathbf{r}) = 0 \implies u(\mathbf{r}) = -\dfrac{\delta F[\rho]}{\delta \rho(\mathbf{r})}.
+\end{equation}
+Because $u(\mathbf{r})$ and $\rho(\mathbf{r})$ are Legendre-dual variables, applying the functional chain rule to $\delta u(\mathbf{r}) / \delta u(\mathbf{r}') = \delta^{(3)}(\mathbf{r} - \mathbf{r}')$ gives
+\begin{equation}
+\delta^{(3)}(\mathbf{r} - \mathbf{r}') = \int \dfrac{\delta u(\mathbf{r})}{\delta \rho(\mathbf{r}'')}\dfrac{\delta \rho(\mathbf{r}'')}{\delta u(\mathbf{r}')}\,d^3r'' = \int \bigl(-\eta(\mathbf{r},\mathbf{r}'')\bigr)\bigl(-s(\mathbf{r}'',\mathbf{r}')\bigr)\,d^3r'' = \int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'',\mathbf{r}')\,d^3r''.
+\end{equation}
+\item Multiply $\int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'',\mathbf{r}')\,d^3r'' = \delta^{(3)}(\mathbf{r}-\mathbf{r}')$ by $1$ and integrate over $\mathbf{r}'$:
+\begin{equation}
+\int \eta(\mathbf{r},\mathbf{r}'')\left(\int s(\mathbf{r}'',\mathbf{r}')\,d^3r'\right)d^3r'' = \int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'')\,d^3r'' = 1.
+\end{equation}
+Substituting $s(\mathbf{r}'') = S\,f(\mathbf{r}'')$ and dividing by $S = 1/\eta$ yields the pointwise constant identity
+\begin{equation}
+\int \eta(\mathbf{r},\mathbf{r}'')\,f(\mathbf{r}'')\,d^3r'' = \dfrac{1}{S} = \eta \quad (\text{independent of }\mathbf{r}!).
+\end{equation}
+Multiplying both sides by $f(\mathbf{r})$ and integrating over $\mathbf{r}$ using $\int f(\mathbf{r})\,d^3r = 1$ gives
+\begin{equation}
+\iint f(\mathbf{r})\,\eta(\mathbf{r},\mathbf{r}')\,f(\mathbf{r}')\,d^3r\,d^3r' = \eta \int f(\mathbf{r})\,d^3r = \eta.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Electrodonating ($\omega^-$) vs. Electroaccepting ($\omega^+$) Power]
+To decouple electron donation ($-1 \le \Delta N \le 0$) from electron acceptance ($0 \le \Delta N \le +1$), Gázquez, Cedillo, and Vela (2007) interpolate two separate quadratic branches $\Delta E^\pm(\Delta N) = \mu^\pm \Delta N + \dfrac{1}{2}\eta^\pm (\Delta N)^2$ anchored at $(0, 0)$ with boundary energies $\Delta E^-(-1) = +\mathrm{IE}$ and $\Delta E^+(+1) = -\mathrm{EA}$, taking midpoint chemical potentials $\mu^- = -\dfrac{3\mathrm{IE} + \mathrm{EA}}{4}$ (donation) and $\mu^+ = -\dfrac{\mathrm{IE} + 3\mathrm{EA}}{4}$ (acceptance).
+\begin{enumerate}
+\item Show that matching $\Delta E^-(-1) = +\mathrm{IE}$ and $\Delta E^+(+1) = -\mathrm{EA}$ uniquely fixes both branch hardnesses to $\eta^- = \eta^+ = \dfrac{\mathrm{IE} - \mathrm{EA}}{2}$, derive the **electrodonating power** $\omega^-$ and **electroaccepting power** $\omega^+$:
+\begin{equation}
+\omega^- = \dfrac{(3\mathrm{IE} + \mathrm{EA})^2}{16(\mathrm{IE} - \mathrm{EA})}, \qquad \omega^+ = \dfrac{(\mathrm{IE} + 3\mathrm{EA})^2}{16(\mathrm{IE} - \mathrm{EA})},
+\end{equation}
+and prove $\omega^- > \omega_{\mathrm{GCV}} > \omega^+$ whenever $\mathrm{IE} > \mathrm{EA}$ and $\mathrm{IE} + 3\mathrm{EA} \ge 0$, where $\omega_{\mathrm{GCV}} := \dfrac{\mu^2}{2(\mathrm{IE}-\mathrm{EA})/2} = \dfrac{(\mathrm{IE}+\mathrm{EA})^2}{4(\mathrm{IE}-\mathrm{EA})}$.
+\item Compute $\omega_{\mathrm{GCV}}$, $\omega^-$, and $\omega^+$ for tetracyanoethylene ($\mathrm{TCNE}$: $\mathrm{IE} = 11.79\;\mathrm{eV}$, $\mathrm{EA} = 3.17\;\mathrm{eV}$) and tetrathiafulvalene ($\mathrm{TTF}$: $\mathrm{IE} = 6.70\;\mathrm{eV}$, $\mathrm{EA} = -0.30\;\mathrm{eV}$), and explain why a **stronger electron donor** has a **smaller** $\omega^-$ whereas a **stronger electron acceptor** has a **larger** $\omega^+$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Enforcing the integer-transfer boundary conditions on each quadratic branch $\Delta E^\pm(\Delta N) = \mu^\pm\Delta N + \dfrac{1}{2}\eta^\pm(\Delta N)^2$:
+\begin{align}
+\Delta E^-(-1) &= -\mu^- + \dfrac{1}{2}\eta^- = \mathrm{IE} \implies \dfrac{1}{2}\eta^- = \mathrm{IE} - \dfrac{3\mathrm{IE}+\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4} \implies \eta^- = \dfrac{\mathrm{IE}-\mathrm{EA}}{2}, \\
+\Delta E^+(+1) &= +\mu^+ + \dfrac{1}{2}\eta^+ = -\mathrm{EA} \implies \dfrac{1}{2}\eta^+ = -\mathrm{EA} + \dfrac{\mathrm{IE}+3\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4} \implies \eta^+ = \dfrac{\mathrm{IE}-\mathrm{EA}}{2}.
+\end{align}
+Minimizing each branch ($\Delta N^\pm_{\max} = -\mu^\pm / \eta^\pm$) gives the saturation stabilization $\omega^\pm := -\Delta E^\pm_{\min} = \dfrac{(\mu^\pm)^2}{2\eta^\pm}$:
+\begin{align}
+\omega^- &= \dfrac{\bigl(-(3\mathrm{IE}+\mathrm{EA})/4\bigr)^2}{2\bigl((\mathrm{IE}-\mathrm{EA})/2\bigr)} = \dfrac{(3\mathrm{IE}+\mathrm{EA})^2}{16(\mathrm{IE}-\mathrm{EA})}, \\
+\omega^+ &= \dfrac{\bigl(-(\mathrm{IE}+3\mathrm{EA})/4\bigr)^2}{2\bigl((\mathrm{IE}-\mathrm{EA})/2\bigr)} = \dfrac{(\mathrm{IE}+3\mathrm{EA})^2}{16(\mathrm{IE}-\mathrm{EA})}.
+\end{align}
+Because $\mathrm{IE} > \mathrm{EA}$ and $\mathrm{IE} + 3\mathrm{EA} \ge 0$, we have $(3\mathrm{IE} + \mathrm{EA}) - 2(\mathrm{IE} + \mathrm{EA}) = \mathrm{IE} - \mathrm{EA} > 0$ and $2(\mathrm{IE} + \mathrm{EA}) - (\mathrm{IE} + 3\mathrm{EA}) = \mathrm{IE} - \mathrm{EA} > 0$; squaring these non-negative ordered quantities and dividing by $16(\mathrm{IE}-\mathrm{EA}) > 0$ proves $\omega^- > \omega_{\mathrm{GCV}} > \omega^+$. (Note that if Parr's single-curve definition $\omega_{\mathrm{PP}} = (\mathrm{IE}+\mathrm{EA})^2/[8(\mathrm{IE}-\mathrm{EA})] = \frac{1}{2}\omega_{\mathrm{GCV}}$ is used instead, $\omega_{\mathrm{PP}}$ uses $\eta_{\mathrm{PP}} = \mathrm{IE}-\mathrm{EA}$ rather than the branch hardness $\frac{1}{2}(\mathrm{IE}-\mathrm{EA})$.)
+\item Evaluating the descriptors for $\mathrm{TCNE}$ ($\mathrm{IE} - \mathrm{EA} = 8.62\;\mathrm{eV}$) and $\mathrm{TTF}$ ($\mathrm{IE} - \mathrm{EA} = 7.00\;\mathrm{eV}$):
+\begin{itemize}
+\item **$\mathrm{TCNE}$ (acceptor):** $\omega_{\mathrm{GCV}} = \dfrac{(14.96)^2}{4(8.62)} = 6.49\;\mathrm{eV}$, $\omega^- = \dfrac{(38.54)^2}{16(8.62)} = 10.77\;\mathrm{eV}$, $\omega^+ = \dfrac{(21.30)^2}{16(8.62)} = 3.29\;\mathrm{eV}$.
+\item **$\mathrm{TTF}$ (donor):** $\omega_{\mathrm{GCV}} = \dfrac{(6.40)^2}{4(7.00)} = 1.46\;\mathrm{eV}$, $\omega^- = \dfrac{(19.80)^2}{16(7.00)} = 3.50\;\mathrm{eV}$, $\omega^+ = \dfrac{(5.80)^2}{16(7.00)} = 0.30\;\mathrm{eV}$.
+\end{itemize}
+Both descriptors measure the propensity to **absorb** charge from the sea along their respective branches: a larger $\omega^+$ reflects a deep energy lowering upon electron acceptance (strong electrophile/acceptor, $\mathrm{TCNE}$: $\omega^+ = 3.29\;\mathrm{eV}$), whereas a strong electron donor resists electron *donation* only weakly, meaning the energy penalty of the $\omega^-$ curvature scale stays small (low $\mathrm{IE}$ makes $3\mathrm{IE}+\mathrm{EA}$ small, so $\mathrm{TTF}$ has a much **smaller** $\omega^- = 3.50\;\mathrm{eV}$ than $\mathrm{TCNE}$'s $10.77\;\mathrm{eV}$; donor power thus scales inversely as $1/\omega^-$).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Softness Kernel', 'Electrodonating Power', 'Grand Canonical'],
+    status: 'published',
+    createdAt: '2027-01-07T03:00:00.000Z',
+    updatedAt: '2027-01-07T03:00:00.000Z',
+  },
+  {
+    id: 'ps-048-nci-reduced-density-gradient-elf-qtaim',
+    setCode: 'PS-048',
+    title: r`Reduced Density Gradient (NCI), Electron Localization Function (ELF) & QTAIM Topology`,
+    date: '2027-01-08',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual & Real-Space DFT · Topological Descriptors',
+    summary: r`Classifying hydrogen bonding, dispersion, and steric clashes via Yang's Reduced Density Gradient $s(\mathbf{r})$ and $\operatorname{sgn}(\lambda_2)\rho$, deriving Becke–Edgecombe's ELF Pauli excess, and verifying Bader's Poincaré–Hopf rule.`,
+    bodyTex: r`\section{Real-Space Electron-Density Topology & Pauli Localization}
+
+Beyond global and condensed atomic indices, real-space Conceptual DFT extracts chemical bonding, non-covalent interactions, and electron-pair localization directly from derivatives of $\rho(\mathbf{r})$ and the Kohn–Sham kinetic energy density $\tau(\mathbf{r}) = \dfrac{1}{2}\sum_i |\nabla \psi_i(\mathbf{r})|^2$.
+
+\begin{problem}[NCI Reduced Density Gradient & Hessian $\lambda_2$ Classification]
+Johnson, Keinan, Mori-Sánchez, Contreras-García, Cohen, and Yang (2010) identify non-covalent interactions (NCIs) through the dimensionless **Reduced Density Gradient**:
+\begin{equation}
+s(\mathbf{r}) := \dfrac{1}{2(3\pi^2)^{1/3}} \dfrac{|\nabla \rho(\mathbf{r})|}{\rho(\mathbf{r})^{4/3}}.
+\end{equation}
+\begin{enumerate}
+\item Verify why $s(\mathbf{r})$ is strictly dimensionless, evaluate its asymptotic behavior far from an isolated atom where $\rho(r) \sim A e^{-2\alpha r}$, and explain why $s(\mathbf{r}) \to 0$ produces sharp low-density spikes specifically in inter-fragment bonding and steric-contact regions.
+\item Diagonalize the density Hessian $\mathbf{H}_{ij}(\mathbf{r}) = \dfrac{\partial^2 \rho}{\partial x_i \partial x_j}$ with eigenvalues $\lambda_1 \le \lambda_2 \le \lambda_3$ along the bond axis ($z$-axis, perpendicular to $x, y$). Using $\nabla^2\rho = \lambda_1 + \lambda_2 + \lambda_3$, prove why $\operatorname{sgn}(\lambda_2)\rho(\mathbf{r}) < 0$ diagnoses attractive interactions (hydrogen bonds), $\operatorname{sgn}(\lambda_2)\rho(\mathbf{r}) > 0$ diagnoses repulsive steric clashes, and $\lambda_2 \approx 0$ ($\rho \approx 0$) diagnoses weak van der Waals dispersion.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Since $[\rho] = L^{-3}$ and $[\nabla\rho] = L^{-4}$, the ratio $[\nabla\rho]/[\rho^{4/3}] = L^{-4}/(L^{-3})^{4/3} = L^0$ is strictly dimensionless (normalized to the Thomas–Fermi Fermi wavevector $k_F = (3\pi^2\rho)^{1/3}$). In an exponential tail $\rho(r) \sim A e^{-2\alpha r}$, $|\nabla\rho| \sim 2\alpha \rho$, so $s(r) \propto \rho^{-1/3} \sim e^{+(2/3)\alpha r} \to +\infty$: non-interacting tails diverge monotonically! By contrast, wherever two molecular fragments overlap, $\nabla\rho(\mathbf{r}) = \mathbf{0}$ at a density critical point ($\rho \neq 0$), forcing $s(\mathbf{r})$ to plummet cleanly to zero ($s \approx 0$) at low electron density ($\rho \le 0.05\;\text{a.u.}$), producing narrow diagnostic spikes on an $s$ vs. $\operatorname{sgn}(\lambda_2)\rho$ plot.
+\item Choose local axes so that the $z$-axis ($e_3$) connects the two interacting atoms ($\lambda_3 > 0$, density reaches a minimum along the bond path between nuclear cusps) while $x, y$ lie perpendicular to the interaction line ($\lambda_1 \le \lambda_2$).
+\begin{itemize}
+\item **Attractive interaction (e.g., $\ce{O-H\cdots O}$ H-bond):** Electron density concentrates perpendicular to the bond axis toward the interatomic line, so $\rho$ has a perpendicular maximum ($\lambda_1 < 0, \lambda_2 < 0$), yielding $\operatorname{sgn}(\lambda_2)\rho < 0$ (typically $\rho \approx 0.01\text{–}0.05\;\text{a.u.}$).
+\item **Steric ring/cage clash:** Density is depleted away from the center of a crowded ring or cage, creating a perpendicular minimum along at least one transverse axis ($\lambda_1 < 0$ or $>0$, $\lambda_2 > 0$, $\lambda_3 > 0$), giving $\operatorname{sgn}(\lambda_2)\rho > 0$.
+\item **Dispersion (vdW):** Very small density ($\rho \lesssim 0.005\;\text{a.u.}$) with $\lambda_2 \approx 0^-$ or $0^+$, giving spikes clustered tightly around $\operatorname{sgn}(\lambda_2)\rho \approx 0$.
+\end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Becke–Edgecombe ELF & Bader's QTAIM Poincaré–Hopf Theorem]
+\begin{enumerate}
+\item Define Becke and Edgecombe's **Electron Localization Function (ELF)** in terms of the positive-definite Pauli kinetic-energy excess $D(\mathbf{r}) = \tau(\mathbf{r}) - \dfrac{|\nabla\rho(\mathbf{r})|^2}{8\rho(\mathbf{r})}$ and the uniform-electron-gas reference $D_h(\mathbf{r}) = \dfrac{3}{10}(3\pi^2)^{2/3}\rho(\mathbf{r})^{5/3}$:
+\begin{equation}
+\mathrm{ELF}(\mathbf{r}) := \dfrac{1}{1 + \bigl[D(\mathbf{r})/D_h(\mathbf{r})\bigr]^2}.
+\end{equation}
+Prove that $D(\mathbf{r}) \ge 0$ everywhere via the Cauchy–Schwarz inequality on $\tau(\mathbf{r}) = \dfrac{1}{2}\sum_i |\nabla \psi_i|^2$ (for a closed-shell determinant, or per spin channel), verify $\mathrm{ELF}(\mathbf{r}) = 1$ in any single-orbital / localized-pair region, and state its value in a homogeneous electron gas.
+\item State the **Poincaré–Hopf topological relation** relating the counts of Nuclear ($n_{\mathrm{NCP}}$), Bond ($n_{\mathrm{BCP}}$), Ring ($n_{\mathrm{RCP}}$), and Cage ($n_{\mathrm{CCP}}$) critical points of $\rho(\mathbf{r})$ in any isolated molecule, and verify it explicitly for benzene ($\ce{C6H6}$) and cubane ($\ce{C8H8}$).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item For a spin-compensated closed-shell determinant of doubly occupied orbitals $\{\phi_i\}$ ($\rho = 2\sum_i |\phi_i|^2$, $\tau = \sum_i |\nabla\phi_i|^2$, or within one spin channel $\rho_\sigma = \sum_i |\psi_{i\sigma}|^2$, $\tau_\sigma = \frac{1}{2}\sum_i |\nabla\psi_{i\sigma}|^2$), write $\nabla\rho = 2\sum_i (\psi_i \nabla\psi_i^* + \text{c.c.})$ (for real orbitals, $\nabla\rho = 4\sum_i \phi_i\nabla\phi_i$). Applying Cauchy–Schwarz to $\sum_i \phi_i (\nabla\phi_i)$:
+\begin{equation}
+|\nabla\rho|^2 = 16\left|\sum_i \phi_i \nabla\phi_i\right|^2 \le 16\left(\sum_i \phi_i^2\right)\left(\sum_i |\nabla\phi_i|^2\right) = 8\rho\,\tau \implies \tau(\mathbf{r}) - \dfrac{|\nabla\rho(\mathbf{r})|^2}{8\rho(\mathbf{r})} \ge 0.
+\end{equation}
+In any one-orbital or localized electron-pair region (a single $\phi_1$, such as a covalent bonding pair, lone pair, or atomic $1s$ core), Cauchy–Schwarz becomes an equality: $D(\mathbf{r}) = \tau - T_W = 0$, yielding $\mathrm{ELF}(\mathbf{r}) = (1 + 0)^{-1} = 1$ (perfect localization!). In a homogeneous electron gas ($\nabla\rho = 0$ and $\tau = D_h$), $D(\mathbf{r}) = D_h(\mathbf{r})$, giving $\mathrm{ELF}(\mathbf{r}) = (1 + 1)^{-1} = 0.50$.
+\item Bader's QTAIM Poincaré–Hopf theorem for an asymptotically decaying 3D density field ($\chi_{\mathrm{Euler}} = 1$) reads:
+\begin{equation}
+n_{\mathrm{NCP}} - n_{\mathrm{BCP}} + n_{\mathrm{RCP}} - n_{\mathrm{CCP}} = 1.
+\end{equation}
+\begin{itemize}
+\item **Benzene (\ce{C6H6}):** $n_{\mathrm{NCP}} = 12$ ($6\;\ce{C} + 6\;\ce{H}$), $n_{\mathrm{BCP}} = 12$ ($6\;\ce{C-C} + 6\;\ce{C-H}$), $n_{\mathrm{RCP}} = 1$ (central ring point), $n_{\mathrm{CCP}} = 0 \implies 12 - 12 + 1 - 0 = 1$.
+\item **Cubane (\ce{C8H8}):** $n_{\mathrm{NCP}} = 16$ ($8\;\ce{C} + 8\;\ce{H}$), $n_{\mathrm{BCP}} = 20$ ($12\;\ce{C-C} + 8\;\ce{C-H}$), $n_{\mathrm{RCP}} = 6$ ($6$ square faces), $n_{\mathrm{CCP}} = 1$ (interior cage point) $\implies 16 - 20 + 6 - 1 = 1$.
+\end{itemize}
+\end{enumerate}
+\end{solution}`,
+    tags: ['NCI', 'ELF', 'QTAIM'],
+    status: 'published',
+    createdAt: '2027-01-08T03:00:00.000Z',
+    updatedAt: '2027-01-08T03:00:00.000Z',
+  },
+  {
+    id: 'ps-049-reaction-force-electronic-flux-polar-diels-alder',
+    setCode: 'PS-049',
+    title: r`Reaction Force $F(\xi)$, Electronic Flux $J(\xi)$ & Polar Diels–Alder $\Delta\omega$ Reactivity`,
+    date: '2027-01-09',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Intrinsic Reaction Coordinate Dynamics',
+    summary: r`Partitioning activation barriers into structural and electronic work via Toro-Labbé's Reaction Force $F(\xi)$ and Reaction Electronic Flux $J(\xi)$, and quantifying polar Diels–Alder mechanisms via $\Delta\omega$ and global electron density transfer ($\mathrm{GEDT}$).`,
+    bodyTex: r`\section{Conceptual DFT Along Intrinsic Reaction Coordinates}
+
+Evaluating global DFT descriptors along an Intrinsic Reaction Coordinate ($\mathrm{IRC}$) $\xi$ transforms static molecular indices into time-resolved mechanistic probes separating structural distortion from bond-forming electronic reorganization.
+
+\begin{problem}[Toro-Labbé Reaction Force $F(\xi)$ & Reaction Electronic Flux $J(\xi)$]
+Along a single-step reaction profile $V(\xi)$ from reactant ($\xi_R$) through transition state ($\xi_\ddagger$, where $V'(\xi_\ddagger) = 0$) to product ($\xi_P$), Toro-Labbé defines the **Reaction Force** and **Reaction Electronic Flux**:
+\begin{equation}
+F(\xi) := -\dfrac{dV(\xi)}{d\xi}, \qquad J(\xi) := -\dfrac{d\mu(\xi)}{d\xi}.
+\end{equation}
+\begin{enumerate}
+\item Locate the force minimum $\xi_1 < \xi_\ddagger$ and force maximum $\xi_2 > \xi_\ddagger$ ($F'(\xi_1) = F'(\xi_2) = 0$) partitioning the IRC into three physical regions: **reactant region** $[\xi_R, \xi_1]$, **transition-state region** $[\xi_1, \xi_2]$, and **product region** $[\xi_2, \xi_P]$. Decompose the activation energy $\Delta E^\ddagger$ into structural preparation work $W_1 = -\int_{\xi_R}^{\xi_1} F(\xi)\,d\xi$ and electronic transition work $W_2 = -\int_{\xi_1}^{\xi_\ddagger} F(\xi)\,d\xi$.
+\item Explain the thermodynamic analogy $J(\xi) = J_{\mathrm{pol}}(\xi) + J_{\mathrm{et}}(\xi)$ and justify why $J(\xi) > 0$ ($\mu$ decreasing toward $\xi_P$) signals spontaneous **bond-strengthening / electron-accepting** electronic activity, whereas $J(\xi) < 0$ signals **bond-weakening / preparative** activity.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Because $V(\xi)$ rises monotonically from a minimum at $\xi_R$ to a maximum at $\xi_\ddagger$, it must possess an inflection point $\xi_1 \in (\xi_R, \xi_\ddagger)$ where $V''(\xi_1) = 0$ and $F(\xi) = -V'(\xi)$ reaches its negative minimum ($F(\xi_1) < 0$, maximal restoring force). Symmetrically, on the downhill side $(\xi_\ddagger, \xi_P)$, a second inflection point $\xi_2$ marks the positive force maximum ($F(\xi_2) > 0$, maximal driving force). Integrating $F(\xi) = -dV/d\xi$ splits the activation barrier identically:
+\begin{equation}
+\Delta E^\ddagger = V(\xi_\ddagger) - V(\xi_R) = \underbrace{-\int_{\xi_R}^{\xi_1} F(\xi)\,d\xi}_{W_1\;\text{(structural preparation)}} \;+\; \underbrace{-\int_{\xi_1}^{\xi_\ddagger} F(\xi)\,d\xi}_{W_2\;\text{(electronic reordering)}}.
+\end{equation}
+In $[\xi_R, \xi_1]$, geometries distort (bond stretching, angle bending) with minimal bonding topology change ($W_1$ dominates steric/conformational barriers); inside the narrow TS zone $[\xi_1, \xi_2]$, structural rearrangements pause while bond cleavage and bond formation execute rapidly ($W_2$ dominates electronic barriers); finally $[\xi_2, \xi_P]$ covers structural relaxation ($W_3 + W_4 = \Delta E_{\mathrm{rxn}} - \Delta E^\ddagger$).
+\item By analogy to Fick's law of particle diffusion $J_{\mathrm{diff}} \propto -\nabla\mu$, a negative gradient of chemical potential with respect to $\xi$ drives spontaneous electronic reorganization toward lower chemical potential ($J(\xi) = -d\mu/d\xi > 0$). Partitioning $\mu(\xi)$ across a bimolecular complex $A\text{–}B$ into intramolecular polarization $J_{\mathrm{pol}}$ and intermolecular charge transfer $J_{\mathrm{et}}$:
+\begin{itemize}
+\item In the reactant preparation zone $[\xi_R, \xi_1]$, bond stretching weakens existing bonds and transiently destabilizes the HOMO (raising $\mu$), giving $J(\xi) < 0$ (non-spontaneous electronic preparation).
+\item Passing $\xi_1$ into $[\xi_1, \xi_2]$, rapid new-bond formation stabilizes electrons into lower-energy bonding orbitals (lowering $\mu$), creating a sharp positive spike $J(\xi) > 0$ driven by spontaneous electron-density accumulation in the emerging bond.
+\end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Domingo Polarity Index ($\Delta \omega$) & Global Electron Density Transfer ($\mathrm{GEDT}$)]
+Domingo classifies Diels–Alder cycloadditions as **non-polar** ($\Delta\omega < 1.0\;\mathrm{eV}$, synchronous concerted) vs. **polar** ($\Delta\omega > 2.0\;\mathrm{eV}$, asynchronous two-stage one-step) using the electrophilicity difference $\Delta\omega = |\omega_{\mathrm{E}} - \omega_{\mathrm{Nu}}|$ and the transition-state Global Electron Density Transfer $\mathrm{GEDT} \approx \Delta N_{\max,\mathrm{pair}} = \dfrac{\mu_{\mathrm{Nu}} - \mu_{\mathrm{E}}}{\eta_{\mathrm{Nu}} + \eta_{\mathrm{E}}}$.
+
+Given $\mathrm{HOMO}/\mathrm{LUMO}$ Kohn–Sham frontier energies (in $\mathrm{eV}$, taking $\mathrm{IE} \approx -\varepsilon_{\mathrm{HOMO}}$, $\mathrm{EA} \approx -\varepsilon_{\mathrm{LUMO}}$):
+\begin{itemize}
+\item **Cyclopentadiene ($\mathrm{Cp}$):** $\varepsilon_{\mathrm{HOMO}} = -5.88\;\mathrm{eV}$, $\varepsilon_{\mathrm{LUMO}} = -0.72\;\mathrm{eV}$;
+\item **Tetracyanoethylene ($\mathrm{TCNE}$):** $\varepsilon_{\mathrm{HOMO}} = -9.12\;\mathrm{eV}$, $\varepsilon_{\mathrm{LUMO}} = -4.65\;\mathrm{eV}$.
+\end{itemize}
+
+Compute $\mu, \eta_{\mathrm{PP}}, \omega$ for both partners, evaluate $\Delta\omega$ and predicted $\mathrm{GEDT}$, and assign the cycloaddition regime (normal vs. inverse electron demand, polar vs. non-polar).
+\end{problem}
+
+\begin{solution}
+Using $\mu = \dfrac{\varepsilon_{\mathrm{HOMO}} + \varepsilon_{\mathrm{LUMO}}}{2}$, $\eta_{\mathrm{PP}} = \varepsilon_{\mathrm{LUMO}} - \varepsilon_{\mathrm{HOMO}}$, and $\omega = \dfrac{\mu^2}{2\eta_{\mathrm{PP}}}$:
+\begin{itemize}
+\item **Cyclopentadiene ($\mathrm{Cp}$):**
+\begin{equation}
+\mu_{\mathrm{Cp}} = \dfrac{-5.88 - 0.72}{2} = -3.30\;\mathrm{eV}, \quad \eta_{\mathrm{Cp}} = -0.72 - (-5.88) = 5.16\;\mathrm{eV}, \quad \omega_{\mathrm{Cp}} = \dfrac{(-3.30)^2}{2(5.16)} = 1.055\;\mathrm{eV}.
+\end{equation}
+\item **Tetracyanoethylene ($\mathrm{TCNE}$):**
+\begin{equation}
+\mu_{\mathrm{TCNE}} = \dfrac{-9.12 - 4.65}{2} = -6.885\;\mathrm{eV}, \quad \eta_{\mathrm{TCNE}} = -4.65 - (-9.12) = 4.47\;\mathrm{eV}, \quad \omega_{\mathrm{TCNE}} = \dfrac{(-6.885)^2}{2(4.47)} = 5.302\;\mathrm{eV}.
+\end{equation}
+\end{itemize}
+Evaluating the polarity and electron-transfer descriptors:
+\begin{align}
+\Delta\omega &= |\omega_{\mathrm{TCNE}} - \omega_{\mathrm{Cp}}| = 5.302 - 1.055 = 4.25\;\mathrm{eV} \gg 2.0\;\mathrm{eV}, \\
+\mathrm{GEDT} &\approx \dfrac{\mu_{\mathrm{Cp}} - \mu_{\mathrm{TCNE}}}{\eta_{\mathrm{Cp}} + \eta_{\mathrm{TCNE}}} = \dfrac{-3.30 - (-6.885)}{5.16 + 4.47} = \dfrac{3.585}{9.63} = 0.372\;e^- \quad (\text{from }\mathrm{Cp}\text{ to }\mathrm{TCNE}).
+\end{align}
+Because $\mu_{\mathrm{Cp}} > \mu_{\mathrm{TCNE}}$ and $\omega_{\mathrm{TCNE}} = 5.30\;\mathrm{eV}$ classifies $\mathrm{TCNE}$ as a superelectrophile while $\Delta\omega = 4.25\;\mathrm{eV}$, this is a **strongly polar normal-electron-demand** cycloaddition ($\mathrm{Cp}$ acts as nucleophile, $\mathrm{TCNE}$ as electrophile) featuring large $\mathrm{GEDT} \approx 0.37\;e^-$ that drives a rapid, low-barrier reaction even at room temperature.
+\end{solution}`,
+    tags: ['Reaction Force', 'Electronic Flux', 'Polar Diels-Alder'],
+    status: 'published',
+    createdAt: '2027-01-09T03:00:00.000Z',
+    updatedAt: '2027-01-09T03:00:00.000Z',
+  },
+  {
+    id: 'ps-050-information-theoretic-dft-fisher-shannon-steric-potential',
+    setCode: 'PS-050',
+    title: r`Information-Theoretic DFT: Shannon Entropy, Fisher Information & Liu's Steric Potential`,
+    date: '2027-01-10',
+    discipline: 'Physical & Quantum',
+    difficulty: 'Research',
+    sourceNote: 'Conceptual DFT · Information-Theoretic Approach (ITA)',
+    summary: r`Connecting Shannon entropy $S_S[\rho]$ and Fisher information $I_F[\rho] = 8T_W[\rho]$ analytically for hydrogenic atoms, and deriving Shubin Liu's steric energy $E_{\mathrm{steric}}$ and steric potential $v_s(\mathbf{r}) = \delta T_W / \delta \rho(\mathbf{r})$.`,
+    bodyTex: r`\section{Information-Theoretic Measures & Steric Potential in DFT}
+
+In the Information-Theoretic Approach (ITA) to Conceptual DFT (Nalewajski, Parr, Sears, and Shubin Liu), the normalized shape function $\sigma(\mathbf{r}) = \rho(\mathbf{r})/N$ (or total density $\rho$) serves as a spatial probability distribution whose Shannon entropy, Fisher information, and Kullback–Leibler divergence quantify delocalization, steric crowding, and aromaticity.
+
+\begin{problem}[Shannon Entropy, Fisher Information & Exact Hydrogenic Evaluation]
+For a normalized $1$-electron density $\rho(\mathbf{r})$ ($\int \rho\,d^3r = 1$), define the **Shannon entropy** $S_S[\rho]$ and **Fisher information** $I_F[\rho]$:
+\begin{equation}
+S_S[\rho] := -\int \rho(\mathbf{r})\ln\rho(\mathbf{r})\,d^3r, \qquad I_F[\rho] := \int \dfrac{|\nabla\rho(\mathbf{r})|^2}{\rho(\mathbf{r})}\,d^3r.
+\end{equation}
+\begin{enumerate}
+\item Verify the exact identity $I_F[\rho] = 8\,T_W[\rho]$ relating Fisher information to the von Weizsäcker kinetic energy functional $T_W[\rho] = \dfrac{1}{8}\int \dfrac{|\nabla\rho|^2}{\rho}\,d^3r$ (in atomic units $\hbar = m_e = 1$), and show via $T_W[\rho] = \dfrac{1}{2}\int |\nabla\sqrt{\rho}|^2\,d^3r$ why $I_F$ measures spatial **sharpness / localization** while $S_S$ measures **delocalization**.
+\item Evaluate $S_S[\rho]$ and $I_F[\rho]$ analytically for the ground-state $1s$ hydrogenic ion density $\rho(r) = \dfrac{Z^3}{\pi} e^{-2Zr}$, and explain why the Stam–Sears uncertainty inequality $S_S[\rho] + \frac{3}{2}\ln I_F[\rho]$ remains independent of nuclear charge $Z$!
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Writing $\nabla\sqrt{\rho} = \dfrac{\nabla\rho}{2\sqrt{\rho}}$ gives $|\nabla\sqrt{\rho}|^2 = \dfrac{|\nabla\rho|^2}{4\rho}$, so
+\begin{equation}
+T_W[\rho] = \dfrac{1}{8}\int \dfrac{|\nabla\rho(\mathbf{r})|^2}{\rho(\mathbf{r})}\,d^3r = \dfrac{1}{2}\int |\nabla\sqrt{\rho(\mathbf{r})}|^2\,d^3r = \dfrac{1}{8}I_F[\rho].
+\end{equation}
+Because $I_F[\rho]$ integrates the squared gradient of $\sqrt{\rho}$, sharp radial compression or nodal localization amplifies $I_F$ ($\propto L^{-2}$), whereas spreading density evenly increases $S_S$ ($\propto 3\ln L$): the two measures respond oppositely under scale dilation $\rho_\lambda(\mathbf{r}) = \lambda^3 \rho(\lambda\mathbf{r})$, where $S_S[\rho_\lambda] = S_S[\rho] - 3\ln\lambda$ and $I_F[\rho_\lambda] = \lambda^2 I_F[\rho]$.
+\item Using $\int_0^\infty 4\pi r^2 \rho(r)\,d r = 1$ and $\langle r \rangle = 4\pi \dfrac{Z^3}{\pi}\int_0^\infty r^3 e^{-2Zr}\,dr = 4Z^3 \dfrac{3!}{(2Z)^4} = \dfrac{3}{2Z}$:
+\begin{align}
+S_S[\rho] &= -\int \rho(\mathbf{r})\bigl(\ln(Z^3/\pi) - 2Zr\bigr)\,d^3r = -\ln\!\left(\dfrac{Z^3}{\pi}\right) + 2Z\langle r \rangle = 3 + \ln\pi - 3\ln Z, \\
+I_F[\rho] &= \int \dfrac{|-2Z\hat{r}\,\rho(\mathbf{r})|^2}{\rho(\mathbf{r})}\,d^3r = 4Z^2 \int \rho(\mathbf{r})\,d^3r = 4Z^2 \quad \Bigl(\text{so } T_W = \dfrac{1}{8}(4Z^2) = \dfrac{Z^2}{2}\Bigr).
+\end{align}
+For $Z = 1$ (hydrogen atom), $S_S = 3 + \ln\pi \approx 4.1447$ and $I_F = 4\;\text{a.u.}$ Notice that under $Z$-scaling:
+\begin{equation}
+S_S[\rho] + \dfrac{3}{2}\ln I_F[\rho] = \bigl(3 + \ln\pi - 3\ln Z\bigr) + \dfrac{3}{2}\bigl(\ln 4 + 2\ln Z\bigr) = 3 + \ln(8\pi),
+\end{equation}
+canceling $\ln Z$ identically—a manifestation of scale invariance of the dimensionless Shannon–Fisher product $I_F e^{2S_S/3} \ge 6\pi e$!
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Liu's Steric Energy Partitioning & Local Steric Potential $v_s(\mathbf{r})$]
+In Shubin Liu's energy decomposition of DFT, $E[\rho] = E_{\mathrm{steric}}[\rho] + E_{\mathrm{elec}}[\rho] + E_{\mathrm{quantum}}[\rho]$, the steric energy is identified purely with the von Weizsäcker kinetic energy $E_{\mathrm{steric}}[\rho] := T_W[\rho] = \dfrac{1}{8}I_F[\rho]$ (the hypothetical kinetic energy of $N$ non-interacting bosons sharing the identical ground-state density $\rho(\mathbf{r})$), while $E_{\mathrm{quantum}}[\rho] = T_s[\rho] - T_W[\rho] + E_{\mathrm{xc}}[\rho]$ captures the Pauli exclusion and exchange–correlation energy.
+\begin{enumerate}
+\item Compute the functional derivative $v_s(\mathbf{r}) := \dfrac{\delta E_{\mathrm{steric}}[\rho]}{\delta \rho(\mathbf{r})}$ (assuming $\rho$ vanishes exponentially at infinity) to derive Liu's **steric potential**:
+\begin{equation}
+v_s(\mathbf{r}) = \dfrac{1}{8}\dfrac{|\nabla\rho(\mathbf{r})|^2}{\rho(\mathbf{r})^2} - \dfrac{1}{4}\dfrac{\nabla^2\rho(\mathbf{r})}{\rho(\mathbf{r})},
+\end{equation}
+and evaluate $v_s(r)$ explicitly for the $1s$ hydrogenic density $\rho(r) = \dfrac{Z^3}{\pi}e^{-2Zr}$.
+\item Explain physically why $E_{\mathrm{steric}}$ increases when electron clouds compress into a smaller volume (contributing to the $\sim 12\;\mathrm{kJ\,mol^{-1}}$ rotational barrier of ethane alongside Pauli/hyperconjugative $E_{\mathrm{quantum}}$), and evaluate the integrated **steric charge** $Q_s := \int v_s(\mathbf{r})\rho(\mathbf{r})\,d^3r$ explicitly in terms of $E_{\mathrm{steric}}[\rho]$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Taking the first variation of $T_W[\rho] = \dfrac{1}{8}\int \dfrac{|\nabla\rho|^2}{\rho}\,d^3r$ and integrating the $\nabla\delta\rho$ term once by parts (surface terms vanish at infinity):
+\begin{align}
+\delta T_W &= \dfrac{1}{8}\int \left(\dfrac{2\nabla\rho\cdot\nabla\delta\rho}{\rho} - \dfrac{|\nabla\rho|^2}{\rho^2}\delta\rho\right)d^3r \nonumber \\
+&= \int \left[-\dfrac{1}{4}\nabla\cdot\left(\dfrac{\nabla\rho}{\rho}\right) - \dfrac{1}{8}\dfrac{|\nabla\rho|^2}{\rho^2}\right]\delta\rho\,d^3r.
+\end{align}
+Expanding $\nabla\cdot\left(\dfrac{\nabla\rho}{\rho}\right) = \dfrac{\nabla^2\rho}{\rho} - \dfrac{|\nabla\rho|^2}{\rho^2}$ gives
+\begin{equation}
+v_s(\mathbf{r}) = \dfrac{\delta T_W}{\delta \rho(\mathbf{r})} = -\dfrac{1}{4}\dfrac{\nabla^2\rho}{\rho} + \dfrac{1}{4}\dfrac{|\nabla\rho|^2}{\rho^2} - \dfrac{1}{8}\dfrac{|\nabla\rho|^2}{\rho^2} = \dfrac{1}{8}\dfrac{|\nabla\rho(\mathbf{r})|^2}{\rho(\mathbf{r})^2} - \dfrac{1}{4}\dfrac{\nabla^2\rho(\mathbf{r})}{\rho(\mathbf{r})}.
+\end{equation}
+(Notice that in terms of $\sqrt{\rho}$, this simplifies identically to $v_s(\mathbf{r}) = -\dfrac{\nabla^2\sqrt{\rho}}{2\sqrt{\rho}}$—the exact Bohm quantum potential!) For the $1s$ hydrogenic density $\sqrt{\rho} = \sqrt{Z^3/\pi}\,e^{-Zr}$, $\nabla^2(e^{-Zr}) = \left(Z^2 - \dfrac{2Z}{r}\right)e^{-Zr}$, yielding
+\begin{equation}
+v_s(r) = -\dfrac{1}{2}\left(Z^2 - \dfrac{2Z}{r}\right) = \dfrac{Z}{r} - \dfrac{Z^2}{2},
+\end{equation}
+which cancels the attractive nuclear Coulomb potential $-\dfrac{Z}{r}$ identically up to the ground-state eigenvalue $-\dfrac{Z^2}{2}$!
+\item When bulky functional groups approach (such as the eclipsed conformation of ethane or crowded $\mathrm{S_N2}$ transition states), electron density is squeezed into a smaller spatial volume, increasing $|\nabla\rho|^2/\rho$ and raising $E_{\mathrm{steric}} = T_W[\rho]$ (greater steric confinement). Integrating $v_s(\mathbf{r})\rho(\mathbf{r})$ over $\mathbb{R}^3$ using $\int \nabla^2\rho\,d^3r = 0$ (divergence theorem for localized densities) gives
+\begin{equation}
+\int v_s(\mathbf{r})\rho(\mathbf{r})\,d^3r = \dfrac{1}{8}\int \dfrac{|\nabla\rho|^2}{\rho}\,d^3r - \dfrac{1}{4}\int \nabla^2\rho\,d^3r = T_W[\rho] = E_{\mathrm{steric}}[\rho] > 0!
+\end{equation}
+Thus $v_s(\mathbf{r})\rho(\mathbf{r})$ is the exact local **steric energy density**, while $-\nabla v_s(\mathbf{r})$ defines the microscopic **steric force** driving conformational relaxation.
+\end{enumerate}
+\end{solution}`,
+    tags: ['Information-Theoretic DFT', 'Fisher Information', 'Steric Potential'],
+    status: 'published',
+    createdAt: '2027-01-10T03:00:00.000Z',
+    updatedAt: '2027-01-10T03:00:00.000Z',
+  },
+  // =========================================================================
+  // 10 NEW CHEMISTRY OLYMPIAD PROBLEM SETS (PS-051 to PS-060)
+  // =========================================================================
+  {
+    id: 'ps-051-colligative-virial-donnan-thermodynamics',
+    setCode: 'PS-051',
+    title: r`Colligative Freezing-Point Thermodynamics, Osmotic Virial Expansion & Donnan Equilibria`,
+    date: '2027-01-11',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Physical Chemistry · Solutions & Macromolecules',
+    summary: r`Deriving exact cryoscopic depression with $\Delta C_p$ corrections for benzoic acid dimerization in benzene, extracting polymer $M_n$ and Flory $\chi$ from osmotic virial data, and solving Donnan membrane ion partitioning.`,
+    bodyTex: r`\section{Chemical Potential of Solutions & Membrane Thermodynamics}
+
+Colligative phenomena arise directly from equating the solvent chemical potential $\mu_A(T, p, x_A) = \mu_A^*(T, p) + RT\ln a_A$ across a phase boundary or semipermeable membrane.
+
+\begin{problem}[Exact Cryoscopic Derivation & Carboxylic Acid Dimerization]
+For pure benzene (\ce{C6H6}, $M_A = 78.11\;\mathrm{g\,mol^{-1}}$), the normal freezing point is $T_f^\circ = 278.68\;\mathrm{K}$, the enthalpy of fusion is $\Delta_{\mathrm{fus}}H^\circ = 9.95\;\mathrm{kJ\,mol^{-1}}$, and $\Delta_{\mathrm{fus}}C_p^\circ = C_{p,l} - C_{p,s} = +15.8\;\mathrm{J\,K^{-1}\,mol^{-1}}$.
+\begin{enumerate}
+\item Integrating the Gibbs–Helmholtz equation $\dfrac{\partial (\Delta_{\mathrm{fus}}G^\circ/T)}{\partial T} = -\dfrac{\Delta_{\mathrm{fus}}H^\circ(T)}{T^2}$ from $T_f^\circ$ to $T_f$, derive the exact solvent activity relation $-\ln a_A$ including the $\Delta_{\mathrm{fus}}C_p^\circ$ heat-capacity term, and verify the ideal cryoscopic constant $K_f = \dfrac{R(T_f^\circ)^2 M_A}{\Delta_{\mathrm{fus}}H^\circ}$ for benzene.
+\item Dissolving $1.2212\;\mathrm{g}$ of benzoic acid (\ce{C6H5COOH}, $M_B = 122.12\;\mathrm{g\,mol^{-1}}$) in $50.00\;\mathrm{g}$ of benzene produces a freezing-point depression $\Delta T_f = 0.560\;\mathrm{K}$. Evaluate the van 't Hoff factor $i$, the degree of dimerization $\beta$ in $2\ce{HA} \rightleftharpoons \ce{(HA)2}$, and the molality-based dimerization constant $K_d$.
+\end{enumerate}
+\end{problem}
+
+\begin{hint}
+At $\Delta T_f = 0.560\;\mathrm{K}$, check whether the $\Delta_{\mathrm{fus}}C_p^\circ$ correction scales as $O\bigl((\Delta T_f/T_f^\circ)^2\bigr)$ and compute the total effective solute molality $m_{\mathrm{eff}} = m_0(1 - \beta/2)$.
+\end{hint}
+
+\begin{solution}
+\begin{enumerate}
+\item At equilibrium between pure solid solvent and solution at $T_f$, $\mu_A^*(s, T_f) = \mu_A^*(l, T_f) + RT_f\ln a_A$, so $-\ln a_A = \dfrac{\Delta_{\mathrm{fus}}G^\circ(T_f)}{RT_f}$. Writing $\Delta_{\mathrm{fus}}H^\circ(T) = \Delta_{\mathrm{fus}}H^\circ(T_f^\circ) + \Delta_{\mathrm{fus}}C_p^\circ(T - T_f^\circ)$ and integrating $\dfrac{\Delta_{\mathrm{fus}}G^\circ(T_f)}{T_f} - 0 = -\int_{T_f^\circ}^{T_f} \dfrac{\Delta_{\mathrm{fus}}H^\circ(T)}{T^2}\,dT$ gives:
+\begin{equation}
+-\ln a_A = \dfrac{\Delta_{\mathrm{fus}}H^\circ(T_f^\circ)}{R}\left(\dfrac{1}{T_f} - \dfrac{1}{T_f^\circ}\right) - \dfrac{\Delta_{\mathrm{fus}}C_p^\circ}{R}\left(\dfrac{T_f^\circ - T_f}{T_f} - \ln\dfrac{T_f^\circ}{T_f}\right).
+\end{equation}
+Expanding in $\Delta T_f = T_f^\circ - T_f \ll T_f^\circ$, the $\Delta_{\mathrm{fus}}C_p^\circ$ bracket is $\dfrac{1}{2}(\Delta T_f / T_f^\circ)^2 + \dots \approx 2.0 \times 10^{-6}$ (giving a negligible relative correction of $\sim 3.8 \times 10^{-6}$ in $\ln a_A$). In the dilute limit $-\ln x_A \approx M_A m_{\mathrm{eff}}$, giving $\Delta T_f \approx K_f m_{\mathrm{eff}}$ with
+\begin{equation}
+K_f = \dfrac{R(T_f^\circ)^2 M_A}{\Delta_{\mathrm{fus}}H^\circ} = \dfrac{8.3145 \times (278.68)^2 \times 0.07811}{9950} = 5.069\;\mathrm{K\,kg\,mol^{-1}}.
+\end{equation}
+\item The stoichiometric molality of benzoic acid is
+\begin{equation}
+m_0 = \dfrac{1.2212 / 122.12}{0.05000\;\mathrm{kg}} = 0.2000\;\mathrm{mol\,kg^{-1}}.
+\end{equation}
+The apparent van 't Hoff factor is
+\begin{equation}
+i = \dfrac{\Delta T_f}{K_f m_0} = \dfrac{0.560}{5.069 \times 0.2000} = 0.5524.
+\end{equation}
+Since each mole of monomer undergoing dimerization ($2\ce{HA} \rightleftharpoons \ce{(HA)2}$) converts to $\frac{1}{2}\;\mathrm{mol}$ of dimer, total solute molality is $m_{\mathrm{eff}} = (1 - \beta)m_0 + \frac{1}{2}\beta m_0 = m_0(1 - \beta/2) = i\,m_0$, giving:
+\begin{equation}
+\beta = 2(1 - i) = 2(1 - 0.5524) = 0.8952 \quad (89.5\%\text{ dimerized}).
+\end{equation}
+Thus $m_{\ce{HA}} = (1 - \beta)m_0 = 0.02096\;\mathrm{mol\,kg^{-1}}$ and $m_{\ce{(HA)2}} = \frac{1}{2}\beta m_0 = 0.08952\;\mathrm{mol\,kg^{-1}}$, yielding
+\begin{equation}
+K_d = \dfrac{m_{\ce{(HA)2}}/m^\circ}{(m_{\ce{HA}}/m^\circ)^2} = \dfrac{0.08952}{(0.02096)^2} = 203.8 \approx 2.04 \times 10^2.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Osmotic Virial Expansion & Donnan Membrane Equilibrium]
+\begin{enumerate}
+\item The osmotic pressure $\Pi$ of an aqueous polymer solution ($\bar{v}_2 = 0.780\;\mathrm{cm^3\,g^{-1}}$, solvent molar volume $V_1 = 18.07\;\mathrm{cm^3\,mol^{-1}}$) at $298.15\;\mathrm{K}$ obeys the McMillan–Mayer virial expansion $\dfrac{\Pi}{cRT} = \dfrac{1}{M_n} + B_2 c$. Measured values are $\Pi_1 = 316.0\;\mathrm{Pa}$ at $c_1 = 5.00\;\mathrm{g\,L^{-1}}$ and $\Pi_2 = 1189\;\mathrm{Pa}$ at $c_2 = 15.00\;\mathrm{g\,L^{-1}}$. Determine the number-average molar mass $M_n$ (in $\mathrm{g\,mol^{-1}}$), the second virial coefficient $B_2$ (in $\mathrm{mol\,m^3\,kg^{-2}} = \mathrm{mol\,cm^3\,g^{-2}}$), and the Flory–Huggins interaction parameter $\chi$ using $B_2 = \dfrac{\bar{v}_2^2}{V_1}\left(\dfrac{1}{2} - \chi\right)$.
+\item A compartment $\alpha$ initially contains $1.00 \times 10^{-3}\;\mathrm{M}$ of non-permeating macroion salt \ce{Na10P} ($\ce{P^{10-}}$, $z = -10$) separated by a membrane permeable only to \ce{Na+} and \ce{Cl-} from an equal-volume compartment $\beta$ initially containing $0.0500\;\mathrm{M}$ \ce{NaCl} at $298.15\;\mathrm{K}$. Find the equilibrium ion concentrations in both compartments and the total ideal osmotic pressure $\Pi$ (in $\mathrm{Pa}$).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Using $RT = (8.3145)(298.15) = 2478.97\;\mathrm{J\,mol^{-1}}$ and noting $1\;\mathrm{g\,L^{-1}} = 1\;\mathrm{kg\,m^{-3}}$:
+\begin{align}
+\dfrac{\Pi_1}{c_1 RT} &= \dfrac{316.0}{5.00 \times 2478.97} = 0.025494\;\mathrm{mol\,kg^{-1}}, \\
+\dfrac{\Pi_2}{c_2 RT} &= \dfrac{1189}{15.00 \times 2478.97} = 0.031976\;\mathrm{mol\,kg^{-1}}.
+\end{align}
+Computing the slope and intercept against $c$:
+\begin{align}
+B_2 &= \dfrac{0.031976 - 0.025494}{15.00 - 5.00} = 6.482 \times 10^{-4}\;\mathrm{mol\,m^3\,kg^{-2}}, \\
+\dfrac{1}{M_n} &= 0.025494 - (6.482 \times 10^{-4})(5.00) = 0.022253\;\mathrm{mol\,kg^{-1}} \implies M_n = 44.94\;\mathrm{kg\,mol^{-1}} \approx 4.49 \times 10^4\;\mathrm{g\,mol^{-1}}.
+\end{align}
+Note that $1\;\mathrm{mol\,m^3\,kg^{-2}} = 1\;\mathrm{mol\,cm^3\,g^{-2}}$, so
+\begin{equation}
+\dfrac{\bar{v}_2^2}{V_1} = \dfrac{(0.780)^2}{18.07} = 0.03367\;\mathrm{mol\,cm^3\,g^{-2}} \implies \chi = \dfrac{1}{2} - \dfrac{6.482 \times 10^{-4}}{0.03367} = 0.4807 < 0.50,
+\end{equation}
+indicating a mildly good solvent just above the $\Theta$-point ($\chi = 0.50$).
+\item Let $x = [\ce{Cl-}]_\alpha$ at equilibrium. By conservation of chloride across equal volumes, $[\ce{Cl-}]_\beta = 0.0500 - x$. Electroneutrality in each compartment requires:
+\begin{equation}
+[\ce{Na+}]_\alpha = x + 10(1.00 \times 10^{-3}) = x + 0.0100\;\mathrm{M}, \qquad [\ce{Na+}]_\beta = [\ce{Cl-}]_\beta = 0.0500 - x.
+\end{equation}
+Equating the chemical potential of diffusible \ce{NaCl}, $[\ce{Na+}]_\alpha[\ce{Cl-}]_\alpha = [\ce{Na+}]_\beta[\ce{Cl-}]_\beta$:
+\begin{equation}
+x(x + 0.0100) = (0.0500 - x)^2 \implies 0.110\,x = 0.00250 \implies x = 0.02273\;\mathrm{M}.
+\end{equation}
+Hence $[\ce{Cl-}]_\alpha = 0.02273\;\mathrm{M}$, $[\ce{Na+}]_\alpha = 0.03273\;\mathrm{M}$, and $[\ce{Na+}]_\beta = [\ce{Cl-}]_\beta = 0.02727\;\mathrm{M}$. The total osmolality difference is
+\begin{equation}
+\Delta c_{\mathrm{osm}} = \bigl([\ce{P^{10-}}] + [\ce{Na+}]_\alpha + [\ce{Cl-}]_\alpha\bigr) - \bigl([\ce{Na+}]_\beta + [\ce{Cl-}]_\beta\bigr) = 0.05646 - 0.05455 = 1.91 \times 10^{-3}\;\mathrm{M} = 1.91\;\mathrm{mol\,m^{-3}},
+\end{equation}
+yielding $\Pi = \Delta c_{\mathrm{osm}} RT = 1.91 \times 2478.97 \approx 4.73 \times 10^3\;\mathrm{Pa}$ (nearly double the $2.48 \times 10^3\;\mathrm{Pa}$ value from the macroion alone due to asymmetric Donnan counterion excess).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Thermodynamics', 'Colligative Properties', 'Donnan Equilibrium'],
+    status: 'published',
+    createdAt: '2027-01-11T03:00:00.000Z',
+    updatedAt: '2027-01-11T03:00:00.000Z',
+  },
+  {
+    id: 'ps-052-xrd-structure-factors-wustite-defects',
+    setCode: 'PS-052',
+    title: r`X-Ray Structure Factor Extinctions, Powder Indexing & Wüstite Defect Stoichiometry`,
+    date: '2027-01-12',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Solid-State & Crystallography · Diffraction & Non-Stoichiometry',
+    summary: r`Deriving Bravais systematic absences from complex structure factors $F_{hkl}$, indexing a cubic metal powder diffractogram with $\ce{Cu}\;K\alpha$ radiation, and solving non-stoichiometric wüstite $\ce{Fe_{1-x}O}$ defect equilibria.`,
+    bodyTex: r`\section{Reciprocal-Lattice Diffraction & Point-Defect Thermodynamics}
+
+The intensity of a powder X-ray reflection $(hkl)$ is governed by the squared modulus of the unit-cell structure factor,
+\begin{equation}
+F_{hkl} = \sum_{j=1}^N f_j\,\exp\!\bigl[2\pi i(h x_j + k y_j + l z_j)\bigr].
+\end{equation}
+
+\begin{problem}[Structure Factor Extinctions & Powder XRD Indexing]
+\begin{enumerate}
+\item Starting from fractional atomic positions in a conventional cubic unit cell, derive the systematic absence conditions ($F_{hkl} = 0$) for: (a) a body-centered cubic ($\mathrm{BCC}$) metal ($2$ atoms at $(0,0,0)$ and $(\frac{1}{2},\frac{1}{2},\frac{1}{2})$), (b) a face-centered cubic ($\mathrm{FCC}$) metal ($4$ atoms at $(0,0,0)$, $(0,\frac{1}{2},\frac{1}{2})$, $(\frac{1}{2},0,\frac{1}{2})$, $(\frac{1}{2},\frac{1}{2},0)$), and (c) the diamond cubic lattice (an $\mathrm{FCC}$ lattice with a two-atom basis $(0,0,0)$ and $(\frac{1}{4},\frac{1}{4},\frac{1}{4})$).
+\item A pure metallic element exhibits $\ce{Cu}\;K\alpha$ ($\lambda = 154.06\;\mathrm{pm}$) powder diffraction peaks at $2\theta = 38.47^\circ$, $44.72^\circ$, $65.10^\circ$, $78.23^\circ$, and $82.44^\circ$. Index all five reflections to determine the Bravais lattice, lattice parameter $a$, atomic radius $r$, crystal density $\rho$ ($M = 26.9815\;\mathrm{g\,mol^{-1}}$), and element identity.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Evaluating $F_{hkl}$ explicitly for each lattice:
+\begin{itemize}
+\item **$\mathrm{BCC}$:** $F_{hkl} = f\bigl[1 + e^{\pi i(h+k+l)}\bigr] = f\bigl[1 + (-1)^{h+k+l}\bigr]$, which vanishes whenever **$h + k + l$ is odd**; allowed reflections satisfy $h^2 + k^2 + l^2 = 2, 4, 6, 8, 10, \dots$
+\item **$\mathrm{FCC}$:** $F_{hkl} = f\bigl[1 + (-1)^{k+l} + (-1)^{h+l} + (-1)^{h+k}\bigr]$. If $h, k, l$ are **all even** or **all odd** (unmixed parity), every exponent is even and $F_{hkl} = 4f$; if parity is mixed, two exponents are odd and one is even, giving $1 - 1 - 1 + 1 = 0$. Allowed sums are $h^2 + k^2 + l^2 = 3, 4, 8, 11, 12, 16, \dots$
+\item **Diamond cubic:** Multiplication by the two-atom basis factor gives $F_{hkl}^{\mathrm{diam}} = F_{hkl}^{\mathrm{FCC}}\bigl[1 + e^{i\pi(h+k+l)/2}\bigr]$. When $h, k, l$ are all even and $h + k + l = 4n + 2$ (such as $(200)$ or $(222)$), $e^{i\pi(2n+1)} = -1 \implies F_{hkl}^{\mathrm{diam}} = 0$!
+\end{itemize}
+\item From Bragg's law $\sin^2\theta = \dfrac{\lambda^2}{4a^2}(h^2 + k^2 + l^2)$, computing $\sin^2\theta$ and ratios relative to $\sin^2\theta_1$:
+\begin{align}
+\sin^2(19.235^\circ) &= 0.10852 \quad (\text{ratio } 1.000 \times 3 = 3.00 \implies (111)), \\
+\sin^2(22.36^\circ) &= 0.14469 \quad (\text{ratio } 1.333 \times 3 = 4.00 \implies (200)), \\
+\sin^2(32.55^\circ) &= 0.28945 \quad (\text{ratio } 2.667 \times 3 = 8.00 \implies (220)), \\
+\sin^2(39.115^\circ) &= 0.39804 \quad (\text{ratio } 3.668 \times 3 = 11.00 \implies (311)), \\
+\sin^2(41.22^\circ) &= 0.43422 \quad (\text{ratio } 4.001 \times 3 = 12.00 \implies (222)).
+\end{align}
+The integer sequence $3 : 4 : 8 : 11 : 12$ uniquely identifies an **$\mathrm{FCC}$ lattice** ($Z = 4$). Using $a = \dfrac{\lambda\sqrt{h^2+k^2+l^2}}{2\sin\theta}$ across all five peaks gives $a = 404.95\;\mathrm{pm}$ ($4.0495\;\text{\AA}$). Since face-diagonal contact obeys $4r = a\sqrt{2}$:
+\begin{equation}
+r = \dfrac{a}{2\sqrt{2}} = \dfrac{404.95}{2.8284} = 143.2\;\mathrm{pm}, \qquad \rho = \dfrac{4 \times 26.9815}{6.02214 \times 10^{23} \times (404.95 \times 10^{-10}\;\mathrm{cm})^3} = 2.699\;\mathrm{g\,cm^{-3}},
+\end{equation}
+identifying **aluminum ($\ce{Al}$)**.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Non-Stoichiometric Wüstite ($\ce{Fe_{1-x}O}$) & Kröger–Vink Mass Action]
+Wüstite adopts a rock-salt ($\mathrm{NaCl}$) structure ($Z = 4$ formula units based on a complete $\ce{O^{2-}}$ sublattice) in which iron vacancies $V_{\ce{Fe}}''$ are charge-compensated by $\ce{Fe^{3+}}$ electron holes ($\mathrm{h}^\bullet \equiv \ce{Fe_{Fe}^\bullet}$).
+\begin{enumerate}
+\item A wüstite sample has lattice parameter $a = 429.2\;\mathrm{pm}$ and measured bulk density $\rho = 5.640\;\mathrm{g\,cm^{-3}}$ ($M_{\ce{Fe}} = 55.845$, $M_{\ce{O}} = 15.999\;\mathrm{g\,mol^{-1}}$). Assuming all vacancies reside exclusively on the cation sublattice, calculate the non-stoichiometry parameter $x$ in $\ce{Fe_{1-x}O}$ and the percentage of iron atoms present as $\ce{Fe^{3+}}$.
+\item Write the balanced Kröger–Vink defect incorporation equilibrium for $\ce{O2}(g)$ forming $V_{\ce{Fe}}''$ and $\mathrm{h}^\bullet$, and derive the power-law dependence of electrical conductivity $\sigma \propto [\mathrm{h}^\bullet] \propto P_{\ce{O2}}^{1/n}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Because the anion sublattice has $4$ $\ce{O^{2-}}$ ions per unit cell, there are $4$ formula units of $\ce{Fe_{1-x}O}$ per cell. Computing the apparent molar mass $M_{\mathrm{cell}}/4$ from the measured density:
+\begin{equation}
+M(\ce{Fe_{1-x}O}) = \dfrac{\rho N_A a^3}{4} = \dfrac{5.640 \times 6.02214 \times 10^{23} \times (429.2 \times 10^{-10})^3}{4} = 67.135\;\mathrm{g\,mol^{-1}}.
+\end{equation}
+Equating to $(1 - x)(55.845) + 15.999 = 67.135$:
+\begin{equation}
+1 - x = \dfrac{67.135 - 15.999}{55.845} = 0.9157 \implies x = 0.0843 \quad (\ce{Fe_{0.9157}O}).
+\end{equation}
+Charge neutrality per formula unit requires $2n_{\ce{Fe^{2+}}} + 3n_{\ce{Fe^{3+}}} = 2$ alongside $n_{\ce{Fe^{2+}}} + n_{\ce{Fe^{3+}}} = 1 - x$, giving $n_{\ce{Fe^{3+}}} = 2x = 0.1686$. Hence the fraction of iron oxidized to $\ce{Fe^{3+}}$ is
+\begin{equation}
+\dfrac{n_{\ce{Fe^{3+}}}}{1 - x} = \dfrac{2x}{1 - x} = \dfrac{0.1686}{0.9157} = 0.1841 \quad (18.4\%).
+\end{equation}
+\item Incorporating half a mole of $\ce{O2}(g)$ creates one normal lattice oxygen, one doubly negatively charged iron vacancy, and two holes:
+\begin{equation}
+\dfrac{1}{2}\ce{O2}(g) \rightleftharpoons \ce{O_O^\times} + V_{\ce{Fe}}'' + 2\,\mathrm{h}^\bullet, \qquad K_{\mathrm{ox}} = \dfrac{[V_{\ce{Fe}}''][\mathrm{h}^\bullet]^2}{P_{\ce{O2}}^{1/2}}.
+\end{equation}
+Applying the Brouwer electroneutrality approximation $[\mathrm{h}^\bullet] \approx 2[V_{\ce{Fe}}'']$ yields $\frac{1}{2}[\mathrm{h}^\bullet]^3 = K_{\mathrm{ox}} P_{\ce{O2}}^{1/2}$, so
+\begin{equation}
+[\mathrm{h}^\bullet] = (2K_{\mathrm{ox}})^{1/3} P_{\ce{O2}}^{1/6} \implies \sigma \propto P_{\ce{O2}}^{+1/6} \quad (n = 6,\; p\text{-type semiconductor}).
+\end{equation}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Crystallography', 'XRD', 'Solid-State Defects'],
+    status: 'published',
+    createdAt: '2027-01-12T03:00:00.000Z',
+    updatedAt: '2027-01-12T03:00:00.000Z',
+  },
+  {
+    id: 'ps-053-complexometric-edta-masking-titrations',
+    setCode: 'PS-053',
+    title: r`Complexometric EDTA Titrations, Competing Ligands & Masking/Demasking Analysis`,
+    date: '2027-01-13',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Analytical Chemistry · Ringbom Conditional Constants',
+    summary: r`Computing Ringbom conditional formation constants $K'_{\mathrm{MY}} = \alpha_{\mathrm{M}}\alpha_{\ce{Y^{4-}}}K_{\mathrm{MY}}$ for ammoniacal $\ce{Zn^{2+}}$-EDTA titrations and solving multi-metal $\mathrm{pH}$/cyanide masking–demasking mixtures.`,
+    bodyTex: r`\section{Ringbom Conditional Equilibria & Selective Complexometry}
+
+In buffered complexometric titrations with $\mathrm{H_4Y}$ ($\mathrm{EDTA}$), both protonation of $\ce{Y^{4-}}$ and auxiliary complexation of the metal ion $\ce{M^{n+}}$ by buffer ligands $L$ (such as $\ce{NH3}$) shift the effective thermodynamic stability:
+\begin{equation}
+K'_{\mathrm{MY}} = \dfrac{[\ce{MY}]}{C_{\mathrm{M}}' C_{\mathrm{Y}}'} = \alpha_{\mathrm{M}} \alpha_{\ce{Y^{4-}}} K_{\mathrm{MY}},
+\end{equation}
+where $\alpha_{\mathrm{M}} = [\ce{M^{n+}}] / C_{\mathrm{M}}'$ and $\alpha_{\ce{Y^{4-}}} = [\ce{Y^{4-}}] / C_{\mathrm{Y}}'$.
+
+\begin{problem}[Ammoniacal $\ce{Zn^{2+}}$–EDTA Titration Curve]
+A $50.00\;\mathrm{mL}$ aliquot of $0.0100\;\mathrm{M}$ $\ce{Zn^{2+}}$ is buffered at $\mathrm{pH} = 10.00$ ($\alpha_{\ce{Y^{4-}}} = 0.35$) with a fixed free ammonia concentration $[\ce{NH3}] = 0.100\;\mathrm{M}$, and titrated with $0.0100\;\mathrm{M}$ $\mathrm{EDTA}$. Given $\log K_{\ce{ZnY}} = 16.50$ and overall zinc–ammine formation constants $\log\beta_1 = 2.21$, $\log\beta_2 = 4.50$, $\log\beta_3 = 6.86$, $\log\beta_4 = 8.89$:
+\begin{enumerate}
+\item Calculate $\alpha_{\ce{Zn^{2+}}}$ and the conditional formation constant $K'_{\ce{ZnY}}$.
+\item Compute exact $\mathrm{pZn} = -\log_{10}[\ce{Zn^{2+}}]$ at titrant volumes $V = 0.00$, $25.00$, $50.00$ (equivalence), and $55.00\;\mathrm{mL}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Summing all $\ce{Zn(NH3)}_j^{2+}$ species ($j = 0,\dots,4$) at $[\ce{NH3}] = 0.100\;\mathrm{M}$:
+\begin{align}
+\alpha_{\ce{Zn^{2+}}}^{-1} &= 1 + 10^{2.21}(0.1) + 10^{4.50}(0.1)^2 + 10^{6.86}(0.1)^3 + 10^{8.89}(0.1)^4 \nonumber \\
+&= 1 + 16.22 + 316.2 + 7244 + 77{,}625 = 8.520 \times 10^4,
+\end{align}
+so $\alpha_{\ce{Zn^{2+}}} = 1.174 \times 10^{-5}$. Thus the conditional stability constant is
+\begin{equation}
+K'_{\ce{ZnY}} = (1.174 \times 10^{-5})(0.35)(3.162 \times 10^{16}) = 1.299 \times 10^{11}.
+\end{equation}
+\item Using $[\ce{Zn^{2+}}] = \alpha_{\ce{Zn^{2+}}} C_{\mathrm{Zn}}'$ across the four regimes:
+\begin{itemize}
+\item **$V = 0.00\;\mathrm{mL}$:** $C_{\mathrm{Zn}}' = 0.0100\;\mathrm{M} \implies [\ce{Zn^{2+}}] = (1.174 \times 10^{-5})(0.0100) = 1.174 \times 10^{-7}\;\mathrm{M} \implies \mathrm{pZn} = 6.93$.
+\item **$V = 25.00\;\mathrm{mL}$ ($50\%$):** $C_{\mathrm{Zn}}' = 0.0100 \times \dfrac{25.00}{75.00} = 3.333 \times 10^{-3}\;\mathrm{M} \implies [\ce{Zn^{2+}}] = 3.913 \times 10^{-8}\;\mathrm{M} \implies \mathrm{pZn} = 7.41$.
+\item **$V = 50.00\;\mathrm{mL}$ (equivalence):** $C_{\ce{ZnY}} = \dfrac{0.0100 \times 50.00}{100.00} = 5.00 \times 10^{-3}\;\mathrm{M}$, and $C_{\mathrm{Zn}}' = C_{\mathrm{Y}}' = \sqrt{\dfrac{C_{\ce{ZnY}}}{K'_{\ce{ZnY}}}} = \sqrt{\dfrac{5.00 \times 10^{-3}}{1.299 \times 10^{11}}} = 1.962 \times 10^{-7}\;\mathrm{M}$. Multiplying by $\alpha_{\ce{Zn^{2+}}}$ gives $[\ce{Zn^{2+}}] = 2.303 \times 10^{-12}\;\mathrm{M} \implies \mathrm{pZn} = 11.64$.
+\item **$V = 55.00\;\mathrm{mL}$ ($110\%$):** $C_{\ce{ZnY}} = \dfrac{0.500}{105.0}\;\mathrm{M}$ and excess EDTA $C_{\mathrm{Y}}' = \dfrac{0.0500}{105.0}\;\mathrm{M}$, so $C_{\mathrm{Zn}}' = \dfrac{C_{\ce{ZnY}}}{K'_{\ce{ZnY}} C_{\mathrm{Y}}'} = \dfrac{10.0}{1.299 \times 10^{11}} = 7.698 \times 10^{-11}\;\mathrm{M}$. Thus $[\ce{Zn^{2+}}] = (1.174 \times 10^{-5})(7.698 \times 10^{-11}) = 9.036 \times 10^{-16}\;\mathrm{M} \implies \mathrm{pZn} = 15.04$.
+\end{itemize}
+\end{solution}
+
+\begin{problem}[Sequential Masking & Back-Titration of a \ce{Bi^{3+}}/\ce{Pb^{2+}}/\ce{Zn^{2+}} Alloy]
+A $25.00\;\mathrm{mL}$ acidic digest containing \ce{Bi^{3+}}, \ce{Pb^{2+}}, and \ce{Zn^{2+}} ($\log K_{\mathrm{MY}} = 27.94, 18.04, 16.50$, respectively) is analyzed in three steps using $0.02000\;\mathrm{M}$ $\mathrm{EDTA}$:
+\begin{enumerate}
+\item Adjusted to $\mathrm{pH} = 1.50$ ($\alpha_{\ce{Y^{4-}}} = 6.5 \times 10^{-16}$), direct titration with xylenol orange consumes $12.40\;\mathrm{mL}$ of EDTA. Prove quantitatively why \ce{Bi^{3+}} is titrated cleanly while \ce{Pb^{2+}} and \ce{Zn^{2+}} do not interfere ($K'_{\mathrm{MY}} \ge 10^6$ feasibility criterion).
+\item Next, the same flask is buffered to $\mathrm{pH} = 5.50$ with hexamine and requires an additional $28.60\;\mathrm{mL}$ of EDTA to reach a second endpoint. Finally, a fresh $25.00\;\mathrm{mL}$ aliquot is adjusted to $\mathrm{pH} = 10.00$, excess tartrate (an auxiliary ligand preventing \ce{Bi^{3+}} hydroxide precipitation) and excess $\ce{KCN}$ are added, and titration requires $30.10\;\mathrm{mL}$ of $0.02000\;\mathrm{M}$ EDTA; subsequent addition of formaldehyde–acetic acid (\ce{HCHO}/\ce{HOAc}) selectively liberates one masked ion, which consumes $10.90\;\mathrm{mL}$ of EDTA. Determine the molarities of \ce{Bi^{3+}}, \ce{Pb^{2+}}, and \ce{Zn^{2+}} in the digest (verify consistency across the independent steps!).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item At $\mathrm{pH} = 1.50$ ($\alpha_{\ce{Y^{4-}}} = 6.5 \times 10^{-16}$):
+\begin{align}
+K'_{\ce{BiY}} &= (6.5 \times 10^{-16})(10^{27.94}) = 5.7 \times 10^{12} \gg 10^6 \quad (\text{quantitative}), \\
+K'_{\ce{PbY}} &= (6.5 \times 10^{-16})(10^{18.04}) = 7.1 \times 10^2 \ll 10^6, \qquad K'_{\ce{ZnY}} = 21 \ll 10^6,
+\end{align}
+so neither \ce{Pb^{2+}} nor \ce{Zn^{2+}} binds EDTA significantly at $\mathrm{pH} = 1.50$. Thus
+\begin{equation}
+[\ce{Bi^{3+}}] = \dfrac{0.02000 \times 12.40}{25.00} = 0.009920\;\mathrm{M}.
+\end{equation}
+\item At $\mathrm{pH} = 5.50$, both \ce{Pb^{2+}} ($\log K' \approx 12.6$) and \ce{Zn^{2+}} ($\log K' \approx 11.1$) react quantitatively with EDTA, so the second endpoint ($28.60\;\mathrm{mL}$) equals the sum $n_{\ce{Pb}} + n_{\ce{Zn}}$:
+\begin{equation}
+[\ce{Pb^{2+}}] + [\ce{Zn^{2+}}] = \dfrac{0.02000 \times 28.60}{25.00} = 0.02288\;\mathrm{M}.
+\end{equation}
+In the fresh aliquot at $\mathrm{pH} = 10.00$, cyanide masks \ce{Zn^{2+}} tightly as \ce{[Zn(CN)4]^{2-}} ($\log\beta_4 = 19.6$), while tartrate prevents \ce{Bi^{3+}} hydrolysis without outcompeting EDTA and \ce{Pb^{2+}} does not form strong tetracyano complexes, so the $30.10\;\mathrm{mL}$ titration gives $n_{\ce{Bi}} + n_{\ce{Pb}}$:
+\begin{equation}
+[\ce{Bi^{3+}}] + [\ce{Pb^{2+}}] = \dfrac{0.02000 \times 30.10}{25.00} = 0.02408\;\mathrm{M} \implies [\ce{Pb^{2+}}] = 0.02408 - 0.009920 = 0.01416\;\mathrm{M}.
+\end{equation}
+Formaldehyde destroys the zinc–cyanide complex selectively ($\ce{[Zn(CN)4]^{2-} + 4HCHO + 4H+ -> Zn^{2+} + 4HOCH2CN}$), freeing \ce{Zn^{2+}} alone for titration ($10.90\;\mathrm{mL}$):
+\begin{equation}
+[\ce{Zn^{2+}}] = \dfrac{0.02000 \times 10.90}{25.00} = 0.008720\;\mathrm{M}.
+\end{equation}
+Cross-checking with step 2: $[\ce{Pb^{2+}}] + [\ce{Zn^{2+}}] = 0.01416 + 0.008720 = 0.02288\;\mathrm{M}$, matching the $28.60\;\mathrm{mL}$ hexamine sum identically!
+\end{enumerate}
+\end{solution}`,
+    tags: ['Analytical', 'EDTA', 'Complexometry'],
+    status: 'published',
+    createdAt: '2027-01-13T03:00:00.000Z',
+    updatedAt: '2027-01-13T03:00:00.000Z',
+  },
+  {
+    id: 'ps-054-favorskii-luche-baeyer-villiger-beckmann',
+    setCode: 'PS-054',
+    title: r`Favorskii Ring Contraction, Luche Reduction, Retentive Baeyer–Villiger & Beckmann Rearrangement`,
+    date: '2027-01-14',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Organic Mechanisms · Skeletal Rearrangements & Isotopic Labeling',
+    summary: r`Rationalizing $\ce{^{14}C}$-scrambling in Favorskii ring contraction via a symmetric cyclopropanone, $\ce{Ce^{3+}}$ hard/soft switching in Luche reduction, retentive Baeyer–Villiger oxidation of $(-)$-menthone, and antiperiplanar Beckmann stereospecificity.`,
+    bodyTex: r`\section{Carbanion/Carbonyl Skeletal Rearrangements & Chemoselectivity}
+
+\begin{problem}[Favorskii $\ce{^{14}C}$ Isotopic Scrambling & Luche 1,2-Reduction]
+Consider the two classical organic transformations below:
+\chemdiagram{ps054-favorskii-scheme}
+\begin{enumerate}
+\item When $2$-chlorocyclohexanone ($\mathbf{1}$) specifically labeled with $\ce{^{14}C}$ at $\mathrm{C2}$ (the $\mathrm{C-Cl}$ carbon) undergoes Favorskii rearrangement with $\ce{NaOMe}/\ce{MeOH}$, methyl cyclopentanecarboxylate ($\mathbf{A}$) is isolated. Using the cyclopropanone mechanism (Loftfield's classic labeling proof), determine the **exact percentage and ring/carbonyl positions** of $\ce{^{14}C}$ in $\mathbf{A}$, and explain why $1$-chlorobicyclo$[2.2.1]$heptan-$2$-one cannot form a symmetric cyclopropanone yet undergoes a **semibenzilic** ring contraction.
+\item Predict the structure of major product $\mathbf{B}$ from $\Delta^{1,9}$-$2$-octalone ($\mathbf{2}$) with $\ce{NaBH4}/\ce{CeCl3\cdot 7H2O}$, explaining via HSAB theory and catalytic $\ce{Ce^{3+}}$–alcohol solvation why $\ce{CeCl3}$ suppresses $1,4$-conjugate reduction.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Deprotonation at the non-halogenated $\alpha'$-carbon ($\mathrm{C6}$) generates an enolate that displaces $\mathrm{Cl}^-$ intramolecularly via $3$-exo-tet closure to form the symmetrical $C_{2v}$ **bicyclo$[3.1.0]$hexan-$6$-one** cyclopropanone intermediate. In this symmetric cyclopropanone, original $\mathrm{C2}$ ($\ce{^{14}C}$) and $\mathrm{C6}$ become chemically equivalent cyclopropane bridgeheads flanking the bridge carbonyl ($\mathrm{C1}=\mathrm{O}$). Nucleophilic addition of $\ce{MeO^-}$ at the cyclopropanone carbonyl opens either the $\mathrm{C1-C6}$ bond or the $\mathrm{C1-C2}$ bond with equal $50:50$ probability:
+\begin{itemize}
+\item **$\mathrm{C1-C6}$ cleavage ($50\%$):** The $-\mathrm{CO_2Me}$ ester carbon remains bonded to $\mathrm{C2}$, placing $\ce{^{14}C}$ at the ring $\alpha$-methine carbon **$\mathrm{C1}_{\text{ring}}$ ($50\%$)**.
+\item **$\mathrm{C1-C2}$ cleavage ($50\%$):** The $-\mathrm{CO_2Me}$ ester carbon remains bonded to $\mathrm{C6}$ instead, placing $\ce{^{14}C}$ at an adjacent ortho-methylene ring carbon (**$25\%$ at $\mathrm{C2}_{\text{ring}}$ and $25\%$ at $\mathrm{C5}_{\text{ring}}$** by ring symmetry, with $0\%$ in $-\mathrm{CO_2Me}$, $\mathrm{C3}_{\text{ring}}$, or $\mathrm{C4}_{\text{ring}}$).
+\end{itemize}
+Meanwhile, bridgehead $1$-chlorobicyclo$[2.2.1]$heptan-$2$-one lacks an enolizable $\alpha'$-proton that can generate a strained Bredt-violating cyclopropanone; instead, $\ce{MeO^-}$ adds directly to $\mathrm{C=O}$ followed by concerted $1,2$-alkyl migration displacing $\mathrm{Cl}^-$ (**semibenzilic** mechanism).
+\item In Luche reduction, hard oxophilic $\ce{Ce^{3+}}$ coordinates strongly to $\ce{MeOH}$ and then binds the carbonyl oxygen, accelerating $\ce{NaBH4 + MeOH -> NaBH(OMe)_n}$ formation; harder methoxyborohydride species selectively deliver hydride in a $1,2$-fashion to the $\ce{Ce^{3+}}$-activated carbonyl carbon ($\mathrm{C2}$), producing the **allylic alcohol $\Delta^{1,9}$-$2$-octalol ($\mathbf{B}$)** in $>98\%$ chemoselectivity without conjugate saturation of the double bond.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Retentive Baeyer–Villiger Oxidation & Antiperiplanar Beckmann Rearrangement]
+Examine the stereospecific oxidative and nitrogen-insertion rearrangements below:
+\chemdiagram{ps054-bv-beckmann-scheme}
+\begin{enumerate}
+\item Using $\ce{^{18}O}$ carbonyl-labeled *m*-CPBA ($\mathrm{ArC(=^{18}O)OOH}$), determine which oxygen atom of lactone $\mathbf{C}$ (carbonyl $\mathrm{C=O}$ vs. endocyclic $-\mathrm{O}-$) carries the $\ce{^{18}O}$ label, justify why the secondary $\mathrm{C2}$-isopropyl carbon migrates over the $\mathrm{C6}$-methylene, and assign the $(R)/(S)$ configuration of lactone $\mathbf{C}$.
+\item Predict the product if the pure **$(Z)$-acetophenone oxime** isomer is treated with $\ce{TsCl}/\mathrm{Py}$ instead of the $(E)$-isomer, and explain why **$(Z)$-pivalophenone oxime** ($\mathrm{PhC(=NOH)CMe_3}$, where $-\mathrm{C_6H_5} > -\mathrm{C(CH_3)_3}$ by CIP priority so $-\mathrm{CMe_3}$ sits *anti* to $-\mathrm{OH}$) undergoes **second-order Beckmann fragmentation** upon acid treatment.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item In the Criegee intermediate formed from $(-)$-menthone and $\mathrm{ArC(=^{18}O)OOH}$, the $\ce{^{18}O}$ atom resides solely on the **leaving carboxylate carbonyl**, NOT in the weak $\mathrm{O-O}$ peroxide bridge; therefore, **neither** oxygen in lactone $\mathbf{C}$ incorporates $\ce{^{18}O}$ ($100\%$ of the label departs in $m\text{-}\ce{ClC6H4CO^{18}OH}$)! Concerted $1,2$-migration into the $\sigma^*_{\mathrm{O-O}}$ antibonding orbital builds partial positive charge on the migrating group, favoring the more substituted carbon ($3^\circ > 2^\circ > 1^\circ > \mathrm{Me}$); thus the secondary $\mathrm{C2}$ stereocenter migrates selectively with **strict retention of configuration**, converting $(2S, 5R)$-menthone into **$(4R, 7S)$-$7$-isopropyl-$4$-methyloxepan-$2$-one ($\mathbf{C}$)**.
+\item Because Beckmann rearrangement proceeds via concerted antiperiplanar $1,2$-migration opposite the leaving $-\mathrm{OTs}$ group:
+\begin{itemize}
+\item **$(E)$-Acetophenone oxime** places $\mathrm{Ph}$ *trans* (anti) to $-\mathrm{OH}$, giving acetanilide ($\mathbf{D}$, $\ce{PhNHCOCH3}$).
+\item **$(Z)$-Acetophenone oxime** places $\ce{CH3}$ *trans* (anti) to $-\mathrm{OH}$, so methyl migrates to yield **$N$-methylbenzamide ($\ce{PhCONHCH3}$)**.
+\item In **$(Z)$-pivalophenone oxime** (the sterically favored isomer placing $-\mathrm{CMe_3}$ *anti* to $-\mathrm{OH}$, since phenyl outranks *tert*-butyl at CIP sphere 2), cleavage of the $\mathrm{C-CMe_3}$ bond synchronously eliminates $\mathrm{H_2O}$ directly into a stabilized tertiary carbocation (**second-order Beckmann fragmentation**) instead of $1,2$-migration, yielding **benzonitrile ($\ce{PhC#N}$)** plus the **$t$-butyl cation ($\ce{Me3C^+}$)** (giving isobutylene or $t$-butanol upon aqueous workup).
+\end{itemize}
+\end{solution}`,
+    tags: ['Organic Synthesis', 'Favorskii', 'Baeyer-Villiger', 'Beckmann'],
+    status: 'published',
+    createdAt: '2027-01-14T03:00:00.000Z',
+    updatedAt: '2027-01-14T03:00:00.000Z',
+  },
+  {
+    id: 'ps-055-carbohydrate-anomeric-mutarotation-periodate',
+    setCode: 'PS-055',
+    title: r`Carbohydrate Anomeric Effect, Mutarotation Kinetics & Periodate/Permethylation Proof`,
+    date: '2027-01-15',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Bioorganic Chemistry · Stereoelectronic & Structural Elucidation',
+    summary: r`Explaining the $n_{\mathrm{O5}} \to \sigma^*_{\mathrm{C1-O}}$ anomeric preference in methyl D-glucopyranosides, solving coupled mutarotation optical-rotation kinetics, and determining glycosidic linkage connectivity via permethylation and $\ce{NaIO4}$ cleavage.`,
+    bodyTex: r`\section{Stereoelectronics & Chemical Degradation of Carbohydrates}
+
+\begin{problem}[Anomeric Equilibrium & First-Order Mutarotation Kinetics]
+\chemdiagram{ps055-anomeric-scheme}
+\begin{enumerate}
+\item Explain the **endo-anomeric effect** ($n_{\mathrm{O5}} \to \sigma^*_{\mathrm{C1-OCH3}}$ hyperconjugation and $\mathrm{C5-O5-C1-OCH_3}$ dipole alignment) and compute the equilibrium $\alpha : \beta$ percentage ratio of methyl D-glucopyranoside in acidic methanol at $298.15\;\mathrm{K}$ given $\Delta G^\circ_{\beta \to \alpha} = -1.80\;\mathrm{kJ\,mol^{-1}}$ (where steric $A$-value preference favors $\beta$ by $+4.20\;\mathrm{kJ\,mol^{-1}}$ while electronic anomeric stabilization favors $\alpha$ by $-6.00\;\mathrm{kJ\,mol^{-1}}$). Contrast why free D-glucose in **water** instead equilibrates to only $36.4\%$ $\alpha$-anomer.
+\item Pure crystalline $\alpha$-D-glucose ($[\alpha]_D = +112.2^\circ$) and pure $\beta$-D-glucose ($[\alpha]_D = +18.7^\circ$) mutarotate in water at $298.15\;\mathrm{K}$ to an equilibrium specific rotation $[\alpha]_{D,\mathrm{eq}} = +52.7^\circ$, with an observed first-order relaxation rate constant $k_{\mathrm{obs}} = k_1 + k_{-1} = 2.40 \times 10^{-2}\;\mathrm{min^{-1}}$ for $\alpha \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \beta$. Determine the equilibrium ratio $K = [\beta]/[\alpha]$, the individual forward and reverse rate constants $k_1$ and $k_{-1}$, and the time $t$ required for $[\alpha]_D$ starting from pure $\alpha$-D-glucose to reach $+75.0^\circ$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item In the $^4C_1$ chair of methyl $\alpha$-D-glucopyranoside, an axial lone-pair orbital on ring oxygen $\mathrm{O5}$ lies strictly **antiperiplanar** ($\phi = 180^\circ$) to the axial $\mathrm{C1-OCH_3}$ antibonding orbital $\sigma^*_{\mathrm{C1-O}}$, permitting strong $n_{\mathrm{O5}} \to \sigma^*_{\mathrm{C1-O}}$ electron delocalization (shortening $\mathrm{O5-C1}$ and lengthening $\mathrm{C1-O1}$), while placing the $\mathrm{C1-O1}$ and $\mathrm{C5-O5-C1}$ dipoles nearly antiparallel (reducing electrostatic repulsion). At $298.15\;\mathrm{K}$ ($RT = 2.479\;\mathrm{kJ\,mol^{-1}}$):
+\begin{equation}
+K = \dfrac{[\alpha]}{[\beta]} = \exp\!\left(-\dfrac{\Delta G^\circ_{\beta\to\alpha}}{RT}\right) = \exp\!\left(+\dfrac{1.80}{2.479}\right) = 2.067 \implies \%\alpha = \dfrac{2.067}{3.067} = 67.4\%, \quad \%\beta = 32.6\%.
+\end{equation}
+In **water**, high solvent dielectric constant ($\varepsilon_r = 78.4$) screens dipole–dipole repulsion strongly and water preferentially hydrogen-bonds to the more sterically accessible **equatorial** $\mathrm{C1-OH}$ of the $\beta$-anomer, flipping preference to $36.4\%$ $\alpha$ and $63.6\%$ $\beta$.
+\item By linear additivity of specific rotations, $x_\alpha(112.2) + (1 - x_\alpha)(18.7) = 52.7$:
+\begin{equation}
+x_{\alpha,\mathrm{eq}} = \dfrac{52.7 - 18.7}{112.2 - 18.7} = \dfrac{34.0}{93.5} = 0.3636 \;(36.4\%), \qquad x_{\beta,\mathrm{eq}} = 0.6364 \implies K = \dfrac{k_1}{k_{-1}} = \dfrac{0.6364}{0.3636} = 1.750.
+\end{equation}
+Solving $k_1 + k_{-1} = 2.40 \times 10^{-2}\;\mathrm{min^{-1}}$ with $k_1 = 1.750\,k_{-1}$:
+\begin{equation}
+k_{-1} = \dfrac{2.40 \times 10^{-2}}{2.750} = 8.73 \times 10^{-3}\;\mathrm{min^{-1}}, \qquad k_1 = 1.53 \times 10^{-2}\;\mathrm{min^{-1}}.
+\end{equation}
+Reversible first-order approach to equilibrium follows $\dfrac{[\alpha]_t - [\alpha]_{\mathrm{eq}}}{[\alpha]_0 - [\alpha]_{\mathrm{eq}}} = e^{-k_{\mathrm{obs}} t}$:
+\begin{equation}
+t = -\dfrac{1}{2.40 \times 10^{-2}}\ln\!\left(\dfrac{75.0 - 52.7}{112.2 - 52.7}\right) = -\dfrac{1}{0.0240}\ln(0.3748) = 40.9\;\mathrm{min}.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Permethylation & Periodate Degradation of $\beta$-D-Cellobiose]
+\chemdiagram{ps055-cellobiose-diagram}
+\begin{enumerate}
+\item Reducing disaccharide $\beta$-D-cellobiose undergoes exhaustive methylation ($\ce{MeI}/\ce{Ag2O}$) followed by aqueous $\ce{HCl}$ hydrolysis. Identify the two resulting $O$-methylated D-glucose monosaccharides and explain why anomeric $\mathrm{C1-OCH_3}$ hydrolyzes cleanly while ether methyls ($\mathrm{C2, C3, C6-OCH_3}$) survive.
+\item To distinguish $(1 \to 4)$ from $(1 \to 6)$ linkage without ambiguity, cellobiose is converted cleanly to **methyl $\beta$-D-cellobioside** (locking both rings as pyranosides) and oxidized with excess $\ce{NaIO4}$. Calculate the exact molar equivalents of $\ce{NaIO4}$ consumed, $\ce{HCOOH}$ released, and $\ce{HCHO}$ released per mole of methyl $\beta$-D-cellobioside, and contrast these counts against **methyl $\beta$-D-gentiobioside** ($\beta$-$(1 \to 6)$-linked D-glucose dimer).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Exhaustive $\ce{MeI}/\ce{Ag2O}$ methylates all $8$ free $-\mathrm{OH}$ groups to form octa-$O$-methyl-$\beta$-cellobiose. Acidic hydrolysis cleaves **only acetal bonds** ($\mathrm{C1'-O-C4}$ glycosidic bond and $\mathrm{C1-OCH_3}$ methyl glycoside) via oxocarbenium intermediates, leaving stable aliphatic ethers untouched. This yields an equimolar $1:1$ mixture of:
+\begin{itemize}
+\item **$2,3,4,6$-tetra-$O$-methyl-D-glucose** (from the non-reducing glucopyranosyl ring), and
+\item **$2,3,6$-tri-$O$-methyl-D-glucose** (from the reducing ring, where $\mathrm{C4-OH}$ was engaged in the glycosidic bond).
+\end{itemize}
+\item Periodate ($\ce{IO4^-}$) cleaves each $1,2$-diol bond quantitatively using $1\;\mathrm{eq}$ $\ce{NaIO4}$, converting a middle secondary alcohol in a contiguous triol ($\mathrm{-CH(OH)-CH(OH)-CH(OH)-}$) into $1\;\mathrm{eq}$ formic acid ($\ce{HCOOH}$), and a primary terminal $\mathrm{-CH(OH)-CH2OH}$ only if present into $\ce{HCHO}$:
+\begin{itemize}
+\item **Methyl $\beta$-D-cellobioside ($\beta$-$(1\to 4)$):** The non-reducing ring carries a contiguous $\mathrm{C2'-C3'-C4'}$ triol ($2\;\mathrm{eq}$ $\ce{NaIO4}$ $\to 1\;\mathrm{eq}$ $\ce{HCOOH}$). The reducing ring has $\mathrm{C4}$ blocked by the glycosidic link and $\mathrm{C1}$ blocked as $-\mathrm{OCH_3}$, leaving only an isolated $\mathrm{C2-C3}$ diol ($1\;\mathrm{eq}$ $\ce{NaIO4}$, $0\;\mathrm{eq}$ $\ce{HCOOH}$). **Total:** **$3\;\mathrm{mol}\;\ce{NaIO4}$**, **$1\;\mathrm{mol}\;\ce{HCOOH}$**, **$0\;\mathrm{mol}\;\ce{HCHO}$**.
+\item **Methyl $\beta$-D-gentiobioside ($\beta$-$(1\to 6)$):** The non-reducing ring again consumes $2\;\mathrm{eq}$ $\ce{NaIO4}$ ($1\;\mathrm{eq}$ $\ce{HCOOH}$), and because $\mathrm{C4}$ on the reducing ring is now free ($\mathrm{C6}$ is linked instead!), the reducing ring carries a $\mathrm{C2-C3-C4}$ triol consuming another $2\;\mathrm{eq}$ $\ce{NaIO4}$ ($1\;\mathrm{eq}$ $\ce{HCOOH}$). **Total:** **$4\;\mathrm{mol}\;\ce{NaIO4}$**, **$2\;\mathrm{mol}\;\ce{HCOOH}$**, **$0\;\mathrm{mol}\;\ce{HCHO}$**.
+\end{itemize}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Carbohydrates', 'Anomeric Effect', 'Kinetics'],
+    status: 'published',
+    createdAt: '2027-01-15T03:00:00.000Z',
+    updatedAt: '2027-01-15T03:00:00.000Z',
+  },
+  {
+    id: 'ps-056-bioinorganic-hemoglobin-bohr-oxygen-carriers',
+    setCode: 'PS-056',
+    title: r`Bioinorganic Oxygen Transport: Wyman–Bohr Linkage, Adair Cooperativity & Non-Heme Sites`,
+    date: '2027-01-16',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Bioinorganic Chemistry · Metalloproteins & Cooperative Binding',
+    summary: r`Quantifying hemoglobin's pH-driven Bohr oxygen delivery via Wyman thermodynamic linkage, extracting intrinsic Adair interaction free energies, and contrasting $\ce{Fe^{III}-O2^{\bullet-}}$ myoglobin vs. $\mu$-$\eta^2:\eta^2$-peroxo hemocyanin.`,
+    bodyTex: r`\section{Allosteric Linkage & Transition-Metal Dioxygen Activation}
+
+\begin{problem}[Wyman–Bohr Thermodynamic Linkage & Adair Cooperativity]
+Adult human hemoglobin ($\mathrm{Hb}$, $4$ subunits) binds $\ce{O2}$ cooperatively with Hill coefficient $n_H = 2.80$ and arterial half-saturation pressure $P_{50} = 26.8\;\mathrm{Torr}$ at $\mathrm{pH} = 7.40$ ($310\;\mathrm{K}$). The heterotropic **Bohr effect** obeys the Wyman linkage identity:
+\begin{equation}
+\left(\dfrac{\partial \log_{10} P_{50}}{\partial \mathrm{pH}}\right)_T = -\Delta\nu_{\ce{H+}} \approx -0.48,
+\end{equation}
+where $\Delta\nu_{\ce{H+}}$ is the number of protons released per $\ce{O2}$ molecule bound.
+\begin{enumerate}
+\item Compute the shifted $P_{50}$ inside exercising muscle at $\mathrm{pH} = 7.15$, evaluate the fractional $\ce{O2}$ saturation $Y_{\ce{O2}} = \dfrac{P_{\ce{O2}}^{n_H}}{P_{\ce{O2}}^{n_H} + P_{50}^{n_H}}$ in arterial lungs ($P_{\ce{O2}} = 100\;\mathrm{Torr}, \mathrm{pH} = 7.40$) vs. muscle ($P_{\ce{O2}} = 20.0\;\mathrm{Torr}, \mathrm{pH} = 7.15$), and find what percentage of total $\mathrm{Hb}$ capacity is delivered *specifically* because of the Bohr $\mathrm{pH}$ drop.
+\item Relate the four macroscopic Adair binding constants $K_1, \dots, K_4$ to the intrinsic microscopic site constants $K_i^{\mathrm{intr}}$ via statistical degeneracy factors, and compute the total allosteric interaction free energy $\Delta\Delta G_{\mathrm{int}} = \Delta G_4^{\circ,\mathrm{intr}} - \Delta G_1^{\circ,\mathrm{intr}} = -RT\ln(K_4^{\mathrm{intr}}/K_1^{\mathrm{intr}})$ at $310\;\mathrm{K}$ if $K_1 = 0.018\;\mathrm{Torr^{-1}}$ and $K_4 = 0.42\;\mathrm{Torr^{-1}}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Over $\Delta\mathrm{pH} = 7.15 - 7.40 = -0.25$:
+\begin{equation}
+\log_{10}\!\left(\dfrac{P_{50}(7.15)}{26.8}\right) = (-0.48)(-0.25) = +0.120 \implies P_{50}(7.15) = 26.8 \times 10^{0.120} = 35.33\;\mathrm{Torr}.
+\end{equation}
+Evaluating the Hill saturation $Y_{\ce{O2}}$ with $n_H = 2.80$:
+\begin{align}
+Y_{\mathrm{art}}(100\;\mathrm{Torr}, \mathrm{pH}\;7.40) &= \dfrac{100^{2.80}}{100^{2.80} + 26.8^{2.80}} = 0.9756 \;(97.6\%), \\
+Y_{\mathrm{mus}}^{\text{no Bohr}}(20.0\;\mathrm{Torr}, \mathrm{pH}\;7.40) &= \dfrac{20.0^{2.80}}{20.0^{2.80} + 26.8^{2.80}} = 0.3059 \;(30.6\%), \\
+Y_{\mathrm{mus}}^{\mathrm{Bohr}}(20.0\;\mathrm{Torr}, \mathrm{pH}\;7.15) &= \dfrac{20.0^{2.80}}{20.0^{2.80} + 35.33^{2.80}} = 0.1689 \;(16.9\%).
+\end{align}
+Thus unloading increases from $97.6\% - 30.6\% = 67.0\%$ to $97.6\% - 16.9\% = 80.7\%$—an extra **$13.7\%$** of total carrying capacity delivered purely via the Bohr $\mathrm{pH}$ shift!
+\item Because a tetramer has $\binom{4}{i}$ equivalent ways to occupy $i$ sites, the statistical ratio linking $i$-th step macroscopic $K_i$ and microscopic $K_i^{\mathrm{intr}}$ is $\dfrac{\binom{4}{i}}{\binom{4}{i-1}} = \dfrac{5 - i}{i}$:
+\begin{equation}
+K_1 = 4K_1^{\mathrm{intr}} \implies K_1^{\mathrm{intr}} = \dfrac{0.018}{4} = 4.5 \times 10^{-3}\;\mathrm{Torr^{-1}}, \qquad K_4 = \dfrac{1}{4}K_4^{\mathrm{intr}} \implies K_4^{\mathrm{intr}} = 4(0.42) = 1.68\;\mathrm{Torr^{-1}}.
+\end{equation}
+Hence the intrinsic T$\to$R cooperative free-energy change between the first and fourth $\ce{O2}$ molecules is
+\begin{equation}
+\Delta\Delta G_{\mathrm{int}} = -RT\ln\!\left(\dfrac{K_4^{\mathrm{intr}}}{K_1^{\mathrm{intr}}}\right) = -(8.3145)(310)\ln\!\left(\dfrac{1.68}{0.0045}\right) = -15.27\;\mathrm{kJ\,mol^{-1}} \quad (15.3\;\mathrm{kJ\,mol^{-1}}\text{ cooperative enhancement}).
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Heme vs. Non-Heme Dioxygen Binding Modes & $\ce{O2}/\ce{CO}$ Discrimination]
+\begin{enumerate}
+\item Compare the formal metal oxidation states, geometry of bound $\ce{O2}$, magnetic behavior, and resonance Raman $\nu(\ce{O-O})$ stretching frequencies ($1555\;\mathrm{cm^{-1}}$ in free $\ce{O2}(g)$) across: (a) oxy-myoglobin ($\mathrm{MbO_2}$), (b) oxy-hemocyanin ($\mathrm{HcO_2}$), and (c) oxy-hemerythrin ($\mathrm{HrO_2}$).
+\item Free unhindered $\ce{Fe(II)}$-porphyrins bind toxic $\ce{CO}$ roughly $25{,}000\times$ more tightly than $\ce{O2}$, yet native myoglobin lowers $K_{\ce{CO}}/K_{\ce{O2}}$ to $\sim 25$. Explain the **electronic** and **hydrogen-bonding** roles of the distal histidine ($\mathrm{His64}$) in achieving this $\sim 1000$-fold selectivity shift.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Summarizing the three biological $\ce{O2}$-transport centers:
+\begin{itemize}
+\item **Oxy-myoglobin ($\mathrm{MbO_2}$):** One-electron transfer from low-spin $\ce{Fe(II)}$ gives bent ($\angle\ce{Fe-O-O} \approx 115^\circ\text{–}120^\circ$) end-on **$\eta^1$-superoxo** $\ce{Fe^{III}-O2^{\bullet-}}$, lowering $\nu(\ce{O-O})$ from $1555$ to **$1105\;\mathrm{cm^{-1}}$** (characteristic of $\ce{O2^{\bullet-}}$). Strong antiferromagnetic coupling between $S = \frac{1}{2}$ $\ce{Fe(III)}$ and $S = \frac{1}{2}$ $\ce{O2^{\bullet-}}$ renders $\mathrm{MbO_2}$ **diamagnetic** ($S_{\mathrm{tot}} = 0$).
+\item **Oxy-hemocyanin ($\mathrm{HcO_2}$):** Two $\ce{Cu(I)}$ centers ($d^{10}$, colorless) transfer two electrons to form a side-on bridging **$\mu$-$\eta^2:\eta^2$-peroxo** $\ce{Cu^{II}_2(\mu\text{-}\eta^2:\eta^2\text{-}O2)}$ complex ($\nu(\ce{O-O}) \approx \mathbf{750\;\mathrm{cm^{-1}}}$), diamagnetic via superexchange across the $\ce{O2^{2-}}$ bridge and intense royal blue ($\lambda_{\max} \approx 350\;\mathrm{nm}$ $\ce{O2^{2-} -> Cu^{II}}$ LMCT).
+\item **Oxy-hemerythrin ($\mathrm{HrO_2}$):** A diiron(II) center transfers two electrons plus a bridging $\mu$-hydroxo proton to yield an end-on **hydroperoxo** $\ce{Fe^{III}-O-OH}$ bridged to the second $\ce{Fe^{III}}$ via a $\mu$-oxo bridge ($\nu(\ce{O-O}) \approx \mathbf{845\;\mathrm{cm^{-1}}}$, diamagnetic).
+\end{itemize}
+\item Because $\ce{Fe^{III}-O2^{\bullet-}}$ carries strong negative charge on the terminal oxygen atom and adopts a bent $120^\circ$ geometry, distal $\mathrm{His64}$ forms a stabilizing **$\mathrm{N-H\cdots O}$ hydrogen bond** worth $\sim 15\;\mathrm{kJ\,mol^{-1}}$ selectively to bound $\ce{O2}$. By contrast, $\ce{Fe^{II}-C#O}$ prefers a nearly linear upright geometry with weak dipole/charge on oxygen and experiences steric clash with $\mathrm{His64}$ while gaining almost no hydrogen-bond stabilization—together reducing $K_{\ce{CO}}/K_{\ce{O2}}$ by three orders of magnitude ($\Delta\Delta G^\circ \approx 17\;\mathrm{kJ\,mol^{-1}}$).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Bioinorganic', 'Hemoglobin', 'O2 Activation'],
+    status: 'published',
+    createdAt: '2027-01-16T03:00:00.000Z',
+    updatedAt: '2027-01-16T03:00:00.000Z',
+  },
+  {
+    id: 'ps-057-radiochemistry-batemann-isochron-dating',
+    setCode: 'PS-057',
+    title: r`Radiochemistry: Bateman Transient Equilibrium, Medical Generators & $\ce{Rb-Sr}$ Isochrons`,
+    date: '2027-01-17',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Nuclear & Radiochemistry · Decay Chains & Geochronology',
+    summary: r`Solving the exact Bateman differential equation for sequential decay $A \to B \to C$, optimizing elution time $t_{\max}$ in a $^{99}\mathrm{Mo}/{}^{99m}\mathrm{Tc}$ generator, and dating cogenetic minerals via $\ce{Rb-Sr}$ isochron regression.`,
+    bodyTex: r`\section{Sequential Nuclear Decay & Geochronological Isochrons}
+
+\begin{problem}[Bateman Equation & $^{99}\mathrm{Mo} \to {}^{99m}\mathrm{Tc}$ Medical Generator]
+Parent nuclide $A$ decays sequentially through radioactive daughter $B$ to stable $C$: $A \xrightarrow{\lambda_1} B \xrightarrow{\lambda_2} C$, with branching fraction $b$ from $A$ into $B$ and initial conditions $N_A(0) = N_{A,0}$, $N_B(0) = 0$.
+\begin{enumerate}
+\item Solve the first-order ODE $\dfrac{dN_B}{dt} = b\lambda_1 N_A(t) - \lambda_2 N_B(t)$ to prove the Bateman activity law:
+\begin{equation}
+A_B(t) = b\,A_A(0)\,\dfrac{\lambda_2}{\lambda_2 - \lambda_1}\bigl(e^{-\lambda_1 t} - e^{-\lambda_2 t}\bigr),
+\end{equation}
+and derive the exact time $t_{\max}$ of maximum daughter activity and the asymptotic **transient equilibrium** ratio $A_B(t)/A_A(t)$ when $\lambda_2 > \lambda_1$.
+\item In a hospital $^{99}\mathrm{Mo}/{}^{99m}\mathrm{Tc}$ generator ($t_{1/2}(^{99}\mathrm{Mo}) = 65.94\;\mathrm{h}$, $t_{1/2}(^{99m}\mathrm{Tc}) = 6.007\;\mathrm{h}$, branching $b = 0.876$), calculate $t_{\max}$ after full elution and the ratio $A_{^{99m}\mathrm{Tc}}(t_{\max}) / A_{^{99}\mathrm{Mo}}(0)$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Substituting $N_A(t) = N_{A,0} e^{-\lambda_1 t}$ and multiplying by integrating factor $e^{\lambda_2 t}$:
+\begin{equation}
+\dfrac{d}{dt}\bigl(N_B(t) e^{\lambda_2 t}\bigr) = b\lambda_1 N_{A,0} e^{(\lambda_2 - \lambda_1)t}.
+\end{equation}
+Integrating from $0$ to $t$ with $N_B(0) = 0$:
+\begin{equation}
+N_B(t) = b\,N_{A,0}\dfrac{\lambda_1}{\lambda_2 - \lambda_1}\bigl(e^{-\lambda_1 t} - e^{-\lambda_2 t}\bigr) \implies A_B(t) = \lambda_2 N_B(t) = b\,A_A(0)\dfrac{\lambda_2}{\lambda_2 - \lambda_1}\bigl(e^{-\lambda_1 t} - e^{-\lambda_2 t}\bigr).
+\end{equation}
+Setting $\dfrac{dA_B}{dt} = 0$ gives $\lambda_1 e^{-\lambda_1 t_{\max}} = \lambda_2 e^{-\lambda_2 t_{\max}}$, yielding
+\begin{equation}
+t_{\max} = \dfrac{\ln(\lambda_2/\lambda_1)}{\lambda_2 - \lambda_1}.
+\end{equation}
+At long times ($t \gg \lambda_2^{-1}$) when $\lambda_2 > \lambda_1$, $e^{-\lambda_2 t} \ll e^{-\lambda_1 t}$ and $A_A(t) = A_A(0)e^{-\lambda_1 t}$, so the **transient equilibrium** activity ratio stabilizes at $\dfrac{A_B(t)}{A_A(t)} \to b\,\dfrac{\lambda_2}{\lambda_2 - \lambda_1}$ (reducing to secular equilibrium $A_B \to b\,A_A$ when $\lambda_2 \gg \lambda_1$).
+\item Evaluating decay constants $\lambda_1 = \dfrac{\ln 2}{65.94} = 0.010512\;\mathrm{h^{-1}}$ and $\lambda_2 = \dfrac{\ln 2}{6.007} = 0.11539\;\mathrm{h^{-1}}$:
+\begin{equation}
+t_{\max} = \dfrac{\ln(0.11539 / 0.010512)}{0.11539 - 0.010512} = \dfrac{\ln(10.977)}{0.10488} = \dfrac{2.3958}{0.10488} = 22.84\;\mathrm{h}.
+\end{equation}
+At $t_{\max} = 22.84\;\mathrm{h}$ ($e^{-\lambda_1 t_{\max}} = 0.7866$, $e^{-\lambda_2 t_{\max}} = 0.0717$):
+\begin{equation}
+\dfrac{A_{^{99m}\mathrm{Tc}}(t_{\max})}{A_{^{99}\mathrm{Mo}}(0)} = 0.876 \times \dfrac{0.11539}{0.10488}(0.7866 - 0.0717) = 0.6890 \quad (68.9\%\text{ of initial }\mathrm{Mo}\text{ activity}).
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[$\ce{^{87}Rb\text{–}^{87}Sr}$ Mineral Isochron Age Determination]
+Rubidium-$87$ decays via $\beta^-$ emission ($\ce{^{87}Rb -> ^{87}Sr} + e^- + \bar{\nu}_e$) with half-life $t_{1/2} = 4.96 \times 10^{10}\;\mathrm{yr}$ ($\lambda = 1.3975 \times 10^{-11}\;\mathrm{yr^{-1}}$), while $\ce{^{86}Sr}$ is stable and non-radiogenic.
+\begin{enumerate}
+\item Derive the linear isochron equation relating the present-day ratios $\left(\dfrac{^{87}\mathrm{Sr}}{^{86}\mathrm{Sr}}\right)_t$ and $\left(\dfrac{^{87}\mathrm{Rb}}{^{86}\mathrm{Sr}}\right)_t$ for a closed system crystallizing at $t = 0$ with initial isotopic ratio $\left(\dfrac{^{87}\mathrm{Sr}}{^{86}\mathrm{Sr}}\right)_0$.
+\item Two cogenetic minerals separated from a Precambrian granite yield: **Plagioclase** ($^{87}\mathrm{Rb}/^{86}\mathrm{Sr} = 0.240$, $^{87}\mathrm{Sr}/^{86}\mathrm{Sr} = 0.7098$) and **Biotite** ($^{87}\mathrm{Rb}/^{86}\mathrm{Sr} = 3.640$, $^{87}\mathrm{Sr}/^{86}\mathrm{Sr} = 0.7964$). Determine the crystallization age $t$ (in $\mathrm{Gyr}$) and initial mantle signature $(^{87}\mathrm{Sr}/^{86}\mathrm{Sr})_0$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item In a closed mineral grain, total $^{87}\mathrm{Sr}(t) = {}^{87}\mathrm{Sr}_0 + \bigl({}^{87}\mathrm{Rb}_0 - {}^{87}\mathrm{Rb}(t)\bigr)$. Using $^{87}\mathrm{Rb}_0 = {}^{87}\mathrm{Rb}(t) e^{\lambda t}$ and dividing by constant $^{86}\mathrm{Sr}$ gives the isochron line:
+\begin{equation}
+\left(\dfrac{^{87}\mathrm{Sr}}{^{86}\mathrm{Sr}}\right)_t = \left(\dfrac{^{87}\mathrm{Sr}}{^{86}\mathrm{Sr}}\right)_0 + \left(\dfrac{^{87}\mathrm{Rb}}{^{86}\mathrm{Sr}}\right)_t \bigl(e^{\lambda t} - 1\bigr).
+\end{equation}
+\item Computing the slope $m = e^{\lambda t} - 1$ from the two mineral phases:
+\begin{equation}
+m = \dfrac{0.7964 - 0.7098}{3.640 - 0.240} = \dfrac{0.08660}{3.400} = 0.02547.
+\end{equation}
+Solving $e^{\lambda t} = 1.02547$:
+\begin{equation}
+t = \dfrac{\ln(1.02547)}{1.3975 \times 10^{-11}\;\mathrm{yr^{-1}}} = \dfrac{0.02515}{1.3975 \times 10^{-11}} = 1.800 \times 10^9\;\mathrm{yr} = 1.80\;\mathrm{Gyr}.
+\end{equation}
+Evaluating the $y$-intercept from plagioclase:
+\begin{equation}
+\left(\dfrac{^{87}\mathrm{Sr}}{^{86}\mathrm{Sr}}\right)_0 = 0.7098 - (0.02547)(0.240) = 0.7037.
+\end{equation}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Radiochemistry', 'Nuclear Kinetics', 'Geochronology'],
+    status: 'published',
+    createdAt: '2027-01-17T03:00:00.000Z',
+    updatedAt: '2027-01-17T03:00:00.000Z',
+  },
+  {
+    id: 'ps-058-polymer-carothers-flory-stockmayer-mayo-lewis',
+    setCode: 'PS-058',
+    title: r`Polymer Networks: Carothers Stoichiometry, Flory–Stockmayer Gelation & Mayo–Lewis Copolymerization`,
+    date: '2027-01-18',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Polymer Chemistry · Step-Growth & Radical Copolymerization',
+    summary: r`Predicting critical gel-point conversion $p_c$ for trifunctional glycerol–phthalic anhydride polyesters via Flory–Stockmayer branching probability, and solving Mayo–Lewis azeotropic and alternating copolymerization regimes.`,
+    bodyTex: r`\section{Step-Growth Branching & Radical Copolymer Composition}
+
+\begin{problem}[Carothers Equation & Flory–Stockmayer Gelation Threshold]
+Consider step-growth polyesterification between trifunctional glycerol ($\ce{A3}$, $f_A = 3$, molar count $N_A = 2.00\;\mathrm{mol}$) and difunctional phthalic anhydride ($\ce{B2}$, $f_B = 2$, molar count $N_B = 3.60\;\mathrm{mol}$, with $r = \dfrac{f_A N_A}{f_B N_B} \le 1$ measuring the ratio of limiting $-\mathrm{OH}$ to excess $-\mathrm{COOH}$ equivalents).
+\begin{enumerate}
+\item Derive the linear non-stoichiometric Carothers degree of polymerization $DP_n = \dfrac{1+r}{1+r-2rp_A}$ (for difunctional monomers at extent $p_A$ of limiting $A$-groups) and show why $DP_n \to \dfrac{1+r}{1-r}$ as $p_A \to 1$.
+\item Defining the branching coefficient $\alpha$ as the probability that a chain originating at one branch unit ($\ce{A3}$) connects through $-\mathrm{B-B}-$ to another branch unit, derive Flory–Stockmayer's exact gelation threshold $\alpha_c = \dfrac{1}{f_A - 1}$ and calculate the critical conversion $p_{A,c}$ at gelation for the $2.00\;\mathrm{mol}$ glycerol + $3.60\;\mathrm{mol}$ phthalic anhydride mixture using $p_{A,c} = \dfrac{1}{\sqrt{r(f_A - 1)(f_B - 1)}}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item For difunctional $\ce{A2}$ ($N_A$ mol) + $\ce{B2}$ ($N_B = N_A/r$ mol), total initial molecules are $N_0 = N_A\left(1 + \dfrac{1}{r}\right) = \dfrac{N_A(1+r)}{r}$. Each reacted $A$-group consumes one molecule (forming an ester linkage), leaving $N_t = N_0 - 2N_A p_A$ molecules at fractional conversion $p_A$ of $A$-groups (because $2N_A$ total $A$-groups are present). Thus
+\begin{equation}
+DP_n = \dfrac{N_0}{N_t} = \dfrac{N_A(1+r)/r}{N_A(1+r)/r - 2N_A p_A} = \dfrac{1+r}{1 + r - 2r p_A}.
+\end{equation}
+At $p_A = 1$, $DP_n^{\max} = \dfrac{1+r}{1-r}$, showing that even a $1\%$ stoichiometric imbalance ($r = 0.99$) caps linear chains at $DP_n \le 199$.
+\item Each branch unit entering a growing network via one reacted arm leaves $f_A - 1$ remaining arms. Each remaining arm leads with probability $\alpha$ to a *new* branch unit, spawning on average $\alpha(f_A - 1)$ new branches per generation. An infinite percolating gel network diverges when the expected branching multiplier hits $1$, giving $\alpha_c = \dfrac{1}{f_A - 1}$. Because connecting $\mathrm{A} \to \mathrm{B}$ occurs with probability $p_A$ and the second $\mathrm{B}$ group reacts with probability $p_B = r p_A$ ($\alpha = p_A p_B = r p_A^2$ when all $\ce{A}$ is $f_A$-functional and $\ce{B}$ is $f_B$-functional; in general $\alpha = \dfrac{r p_A^2}{1}$ for $f_B = 2$):
+\begin{equation}
+\alpha = r p_A^2 = \dfrac{1}{(f_A - 1)(f_B - 1)} \implies p_{A,c} = \dfrac{1}{\sqrt{r(f_A - 1)(f_B - 1)}}.
+\end{equation}
+With $N_{\mathrm{OH}} = 3(2.00) = 6.00\;\mathrm{mol}$ and $N_{\mathrm{COOH}} = 2(3.60) = 7.20\;\mathrm{mol}$, $r = \dfrac{6.00}{7.20} = 0.8333$:
+\begin{equation}
+p_{A,c} = \dfrac{1}{\sqrt{0.8333(3 - 1)(2 - 1)}} = \dfrac{1}{\sqrt{1.6667}} = 0.7746 \quad (77.5\%\;\mathrm{OH}\text{ conversion}).
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Mayo–Lewis Copolymerization & Azeotropic Composition]
+In free-radical copolymerization of monomers $M_1$ and $M_2$, terminal-model reactivity ratios are $r_1 = k_{11}/k_{12}$ and $r_2 = k_{22}/k_{21}$.
+\begin{enumerate}
+\item Applying the steady-state condition $k_{12}[M_1^\bullet][M_2] = k_{21}[M_2^\bullet][M_1]$ to the Mayo–Lewis equation $\dfrac{d[M_1]}{d[M_2]} = \dfrac{[M_1](r_1[M_1] + [M_2])}{[M_2]([M_1] + r_2[M_2])}$, express the instantaneous copolymer mole fraction $F_1 = \dfrac{d[M_1]}{d[M_1] + d[M_2]}$ in terms of monomer feed mole fraction $f_1 = \dfrac{[M_1]}{[M_1] + [M_2]}$ ($f_2 = 1 - f_1$), and derive the **azeotropic** feed composition $f_{1,\mathrm{az}}$ where $F_1 = f_1$.
+\item Compute $f_{1,\mathrm{az}}$ for styrene ($M_1$) + methyl methacrylate ($M_2$) ($r_1 = 0.52$, $r_2 = 0.46$), and contrast how the $F_1$ vs. $f_1$ curve behaves for an **alternating** pair ($r_1 = 0.02, r_2 = 0.01$, e.g., styrene + maleic anhydride) vs. an **ideal** pair ($r_1 r_2 = 1$).
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Dividing numerator and denominator of the Mayo–Lewis rate ratio by $([M_1] + [M_2])^2$ and setting $F_1 = \dfrac{d[M_1]/d[M_2]}{1 + d[M_1]/d[M_2]}$:
+\begin{equation}
+F_1 = \dfrac{r_1 f_1^2 + f_1 f_2}{r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}.
+\end{equation}
+Setting $F_1 = f_1$ (for $0 < f_1 < 1$) gives $r_1 f_1 + f_2 = r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2$, which simplifies via $f_1 + f_2 = 1$ to:
+\begin{equation}
+f_1(r_1 - 1)(f_1 - 1) = f_2(1 - r_2)(f_1 - 1) \implies (1 - r_1) f_1 = (1 - r_2)(1 - f_1) \implies f_{1,\mathrm{az}} = \dfrac{1 - r_2}{2 - r_1 - r_2}.
+\end{equation}
+Notice an interior azeotrope ($0 < f_{1,\mathrm{az}} < 1$) exists **only** when either $r_1 < 1, r_2 < 1$ or $r_1 > 1, r_2 > 1$.
+\item For styrene / methyl methacrylate ($r_1 = 0.52$, $r_2 = 0.46$):
+\begin{equation}
+f_{1,\mathrm{az}} = \dfrac{1 - 0.46}{2 - 0.52 - 0.46} = \dfrac{0.54}{1.02} = 0.5294 \quad (52.9\;\mathrm{mol\%}\text{ styrene}),
+\end{equation}
+producing a compositionally uniform $52.9 : 47.1$ copolymer with zero compositional drift across all conversions. For **styrene + maleic anhydride** ($r_1 = 0.02, r_2 = 0.01$), $r_1 r_2 \approx 2 \times 10^{-4} \ll 1$, so cross-propagation overwhelms homopropagation: $F_1$ flattens into a broad plateau at $F_1 \approx 0.50$ across nearly the entire feed range $0.1 < f_1 < 0.9$ (**alternating copolymer**). By contrast, an **ideal** pair ($r_1 r_2 = 1$, $r_2 = 1/r_1$) never exhibits an azeotrope ($F_1 = \dfrac{r_1 f_1}{r_1 f_1 + f_2}$ stays strictly monotonic above or below $F_1 = f_1$).
+\end{enumerate}
+\end{solution}`,
+    tags: ['Polymers', 'Gelation', 'Copolymerization'],
+    status: 'published',
+    createdAt: '2027-01-18T03:00:00.000Z',
+    updatedAt: '2027-01-18T03:00:00.000Z',
+  },
+  {
+    id: 'ps-059-photochemistry-stern-volmer-fret',
+    setCode: 'PS-059',
+    title: r`Photophysics: Combined Stern–Volmer Quenching & Förster Resonance Energy Transfer`,
+    date: '2027-01-19',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Physical & Biophysical Photochemistry · Fluorescence',
+    summary: r`Deconvolving dynamic collisional quenching ($K_D = k_q\tau_0$) from ground-state static complexation ($K_S$) using lifetime and steady-state Stern–Volmer plots, and deriving donor–acceptor distances via Förster FRET.`,
+    bodyTex: r`\section{Excited-State Deactivation, Quenching & Dipole–Dipole Energy Transfer}
+
+\begin{problem}[Dynamic vs. Static Stern–Volmer Quenching & Diffusion Limit]
+An organic fluorophore $F^*$ in water at $298.15\;\mathrm{K}$ ($\eta = 0.890\;\mathrm{mPa\,s}$) has intrinsic unquenched fluorescence lifetime $\tau_0 = 4.20\;\mathrm{ns}$ and quantum yield $\Phi_F^0 = 0.35$. Adding quencher $Q$ yields both steady-state intensity ratios $I_0/I$ and time-resolved lifetime ratios $\tau_0/\tau$:
+\begin{itemize}
+\item At $[Q] = 0.0200\;\mathrm{M}$: $\tau_0 / \tau = 1.480$, while $I_0 / I = 1.924$;
+\item At $[Q] = 0.0400\;\mathrm{M}$: $\tau_0 / \tau = 1.960$, while $I_0 / I = 3.136$.
+\end{itemize}
+\begin{enumerate}
+\item Determine the radiative decay rate $k_r$ and total non-radiative rate $k_{\mathrm{nr}} = k_{\mathrm{ic}} + k_{\mathrm{isc}}$ of the unquenched fluorophore.
+\item Using $\dfrac{\tau_0}{\tau} = 1 + K_D[Q]$ and the combined Stern–Volmer relation $\dfrac{I_0}{I} = (1 + K_D[Q])(1 + K_S[Q])$, extract the dynamic Stern–Volmer constant $K_D$, bimolecular quenching rate constant $k_q$, and static ground-state association constant $K_S$, and compare $k_q$ against the Smoluchowski diffusion-controlled rate constant $k_{\mathrm{diff}} = \dfrac{8RT}{3\eta}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Since $\tau_0 = (k_r + k_{\mathrm{nr}})^{-1}$ and $\Phi_F^0 = k_r \tau_0$:
+\begin{align}
+k_r &= \dfrac{\Phi_F^0}{\tau_0} = \dfrac{0.35}{4.20 \times 10^{-9}\;\mathrm{s}} = 8.33 \times 10^7\;\mathrm{s^{-1}}, \\
+k_{\mathrm{nr}} &= \dfrac{1 - \Phi_F^0}{\tau_0} = \dfrac{0.65}{4.20 \times 10^{-9}\;\mathrm{s}} = 1.55 \times 10^8\;\mathrm{s^{-1}}.
+\end{align}
+\item Lifetime depends **only** on dynamic collisional quenching of $F^*$ (non-fluorescent ground-state $F\text{–}Q$ complexes do not emit and therefore do not perturb $\tau$ of free $F^*$):
+\begin{equation}
+K_D = \dfrac{1.480 - 1}{0.0200} = \dfrac{1.960 - 1}{0.0400} = 24.0\;\mathrm{M^{-1}} \implies k_q = \dfrac{K_D}{\tau_0} = \dfrac{24.0}{4.20 \times 10^{-9}} = 5.71 \times 10^9\;\mathrm{M^{-1}\,s^{-1}}.
+\end{equation}
+Dividing $I_0/I$ by $\tau_0/\tau = 1 + K_D[Q]$ isolates the pure static factor $1 + K_S[Q]$:
+\begin{equation}
+\dfrac{I_0/I}{\tau_0/\tau} = \dfrac{1.924}{1.480} = 1.300 \quad (\text{and } \dfrac{3.136}{1.960} = 1.600) \implies K_S = \dfrac{0.300}{0.0200} = \dfrac{0.600}{0.0400} = 15.0\;\mathrm{M^{-1}}.
+\end{equation}
+Evaluating the Smoluchowski diffusion rate constant in water ($\eta = 8.90 \times 10^{-4}\;\mathrm{kg\,m^{-1}\,s^{-1}}$, $1\;\mathrm{m^3} = 10^3\;\mathrm{L}$):
+\begin{equation}
+k_{\mathrm{diff}} = \dfrac{8RT}{3\eta} \times 10^3\;\mathrm{L\,m^{-3}} = \dfrac{8(8.3145)(298.15)}{3(8.90 \times 10^{-4})} \times 10^3 = 7.43 \times 10^9\;\mathrm{M^{-1}\,s^{-1}}.
+\end{equation}
+Thus $k_q / k_{\mathrm{diff}} = 0.77$, showing dynamic quenching operates near the diffusion limit with $77\%$ collisional efficiency.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Förster Resonance Energy Transfer (FRET) & Dipole Orientation]
+A donor–acceptor FRET pair anchored onto a folded protein has Förster critical radius $R_0 = 5.40\;\mathrm{nm}$ (for $\kappa^2 = 2/3$) and unquenched donor lifetime $\tau_D^0 = 4.20\;\mathrm{ns}$. Upon protein folding, the donor lifetime drops to $\tau_{DA} = 1.344\;\mathrm{ns}$.
+\begin{enumerate}
+\item From the $r^{-6}$ dipole–dipole transfer rate $k_{\mathrm{ET}} = \tau_D^0{}^{-1}(R_0/r)^6$, show that the FRET efficiency is $E_{\mathrm{FRET}} = 1 - \dfrac{\tau_{DA}}{\tau_D^0} = \dfrac{R_0^6}{R_0^6 + r^6}$, and compute $E_{\mathrm{FRET}}$ and the donor–acceptor distance $r$.
+\item Write the orientational factor $\kappa^2 = (\cos\theta_T - 3\cos\theta_D\cos\theta_A)^2$ (where $\theta_T$ is the angle between donor and acceptor transition dipoles, and $\theta_D, \theta_A$ are their angles with the inter-dipole vector $\hat{R}$), determine the exact minimum and maximum possible values of $\kappa^2$, and explain why isotropic rotational averaging yields $\langle\kappa^2\rangle = \dfrac{2}{3}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item With energy transfer competing against intrinsic donor decay ($k_D = 1/\tau_D^0$), total donor lifetime is $\tau_{DA} = (k_D + k_{\mathrm{ET}})^{-1}$:
+\begin{equation}
+E_{\mathrm{FRET}} = \dfrac{k_{\mathrm{ET}}}{k_D + k_{\mathrm{ET}}} = 1 - \dfrac{\tau_{DA}}{\tau_D^0} = \dfrac{(R_0/r)^6}{1 + (R_0/r)^6} = \dfrac{R_0^6}{R_0^6 + r^6}.
+\end{equation}
+Evaluating numerically:
+\begin{equation}
+E_{\mathrm{FRET}} = 1 - \dfrac{1.344}{4.20} = 0.680 \;(68.0\%) \implies r = R_0\left(\dfrac{1 - E}{E}\right)^{1/6} = 5.40\left(\dfrac{0.320}{0.680}\right)^{1/6} = 5.40(0.8820) = 4.76\;\mathrm{nm}.
+\end{equation}
+\item Writing unit dipole vectors $\hat{\mu}_D = (\sin\theta_D\cos\phi_D, \sin\theta_D\sin\phi_D, \cos\theta_D)$ and $\hat{\mu}_A = (\sin\theta_A\cos\phi_A, \sin\theta_A\sin\phi_A, \cos\theta_A)$ relative to $\hat{R} = (0,0,1)$ gives $\kappa = \hat{\mu}_D\cdot\hat{\mu}_A - 3(\hat{\mu}_D\cdot\hat{R})(\hat{\mu}_A\cdot\hat{R}) = \sin\theta_D\sin\theta_A\cos(\phi_D-\phi_A) - 2\cos\theta_D\cos\theta_A$.
+\begin{itemize}
+\item **Minimum ($\kappa^2_{\min} = 0$):** Orthogonal dipoles ($\theta_T = 90^\circ$) with one perpendicular to $\hat{R}$ ($\theta_D = 90^\circ, \theta_A = 0^\circ$), or magic-angle canceling configurations.
+\item **Maximum ($\kappa^2_{\max} = 4$):** Head-to-tail collinear dipoles along $\hat{R}$ ($\theta_D = \theta_A = 0^\circ$, $\theta_T = 0^\circ \implies \kappa = 1 - 3 = -2 \implies \kappa^2 = 4$).
+\item **Dynamic isotropic average:** Averaging $\kappa^2$ independently over $\phi_D - \phi_A$ ($\langle\cos^2\Delta\phi\rangle = \frac{1}{2}$, cross term vanishes) and over $\cos\theta_{D,A} \in [-1, 1]$ ($\langle\cos^2\theta\rangle = \frac{1}{3}$, $\langle\sin^2\theta\rangle = \frac{2}{3}$) yields $\langle\kappa^2\rangle = \frac{1}{2}\left(\frac{2}{3}\right)\left(\frac{2}{3}\right) + 4\left(\frac{1}{3}\right)\left(\frac{1}{3}\right) = \frac{2}{9} + \frac{4}{9} = \dfrac{2}{3}$.
+\end{itemize}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Photochemistry', 'Stern-Volmer', 'FRET'],
+    status: 'published',
+    createdAt: '2027-01-19T03:00:00.000Z',
+    updatedAt: '2027-01-19T03:00:00.000Z',
+  },
+  {
+    id: 'ps-060-surface-bet-isotherm-ellingham-metallurgy',
+    setCode: 'PS-060',
+    title: r`BET Multilayer Adsorption Isotherm & Ellingham Thermodynamics of Carbothermic Reduction`,
+    date: '2027-01-20',
+    discipline: 'Chemistry Olympiad',
+    difficulty: 'Olympiad',
+    sourceNote: 'IChO Physical & Inorganic Chemistry · Surfaces & Extractive Metallurgy',
+    summary: r`Deriving the linearized Brunauer–Emmett–Teller (BET) equation to determine porous catalyst surface area, and analyzing Ellingham $\Delta G^\circ(T)$ crossovers and Boudouard $\ce{CO}/\ce{CO2}$ equilibria in smelting furnaces.`,
+    bodyTex: r`\section{Multilayer Surface Physisorption & High-Temperature Oxide Reduction}
+
+\begin{problem}[BET Multilayer Isotherm & Catalyst Surface Area]
+In the Brunauer–Emmett–Teller (BET) model, adsorption rate onto bare surface fraction $\theta_0$ equals desorption from monolayer $\theta_1$ ($k_a p\,\theta_0 = k_{d1}\theta_1$), while layers $j \ge 2$ experience condensation/evaporation rates governed by the bulk liquid vapor pressure $p_0$ ($k_c p\,\theta_{j-1} = k_v \theta_j$, with $C := \dfrac{k_a k_v}{k_{d1} k_c} \approx \exp\!\left(\dfrac{\Delta_{\mathrm{vap}}H^\circ - \Delta_{\mathrm{ads}}H_1^\circ}{RT}\right)$).
+\begin{enumerate}
+\item Using $\theta_j = C x^j \theta_0$ ($j \ge 1$, $x = p/p_0 < 1$) and total coverage $\dfrac{V}{V_m} = \dfrac{\sum_{j=1}^\infty j\theta_j}{\sum_{j=0}^\infty \theta_j}$, derive the linearized BET equation:
+\begin{equation}
+\dfrac{x}{V(1 - x)} = \dfrac{1}{V_m C} + \dfrac{C - 1}{V_m C}\,x,
+\end{equation}
+and show how it simplifies to the Langmuir isotherm when $x \ll 1$ and $C \gg 1$.
+\item $\ce{N2}$ physisorption at $77.0\;\mathrm{K}$ on $1.00\;\mathrm{g}$ of a mesoporous catalyst yields a linear BET plot ($0.05 \le x \le 0.30$) with slope $s = 3.467 \times 10^{-2}\;\mathrm{g\,cm^{-3}(STP)}$ and intercept $b = 4.128 \times 10^{-4}\;\mathrm{g\,cm^{-3}(STP)}$ (where $V$ is specific volume in $\mathrm{cm^3(STP)\,g^{-1}}$). Compute the monolayer capacity $V_m$, the BET parameter $C$, the excess first-layer adsorption enthalpy $\Delta_{\mathrm{ads}}H_1^\circ - \Delta_{\mathrm{vap}}H^\circ$, and the specific surface area $S_{\mathrm{BET}}$ ($\mathrm{m^2\,g^{-1}}$) given $\sigma_{\ce{N2}} = 0.162\;\mathrm{nm^2}$ and STP molar volume $V_{\mathrm{STP}} = 22{,}414\;\mathrm{cm^3\,mol^{-1}}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Summing the geometric series for $x < 1$:
+\begin{equation}
+\sum_{j=0}^\infty \theta_j = \theta_0\left(1 + C\sum_{j=1}^\infty x^j\right) = \theta_0\left(1 + \dfrac{C x}{1 - x}\right) = \theta_0\dfrac{1 - x + C x}{1 - x}, \qquad \sum_{j=1}^\infty j\theta_j = \theta_0 C\sum_{j=1}^\infty j x^j = \theta_0\dfrac{C x}{(1 - x)^2}.
+\end{equation}
+Dividing gives $\dfrac{V}{V_m} = \dfrac{C x}{(1 - x)(1 - x + C x)}$. Rearranging to isolate $\dfrac{x}{V(1-x)}$:
+\begin{equation}
+\dfrac{x}{V(1 - x)} = \dfrac{1 - x + C x}{V_m C} = \dfrac{1}{V_m C} + \dfrac{C - 1}{V_m C}\,x.
+\end{equation}
+At $x \ll 1$ with $C \gg 1$, $1 - x \approx 1$, reducing to $\dfrac{V}{V_m} \approx \dfrac{C x}{1 + C x}$, which is the exact **Langmuir** monolayer isotherm ($K_{\mathrm{L}} = C/p_0$).
+\item Adding slope $s = \dfrac{C-1}{V_m C}$ and intercept $b = \dfrac{1}{V_m C}$ eliminates $C$ immediately:
+\begin{align}
+V_m &= \dfrac{1}{s + b} = \dfrac{1}{0.03467 + 0.0004128} = 28.50\;\mathrm{cm^3(STP)\,g^{-1}}, \\
+C &= 1 + \dfrac{s}{b} = 1 + \dfrac{0.03467}{4.128 \times 10^{-4}} = 85.0.
+\end{align}
+From $C \approx \exp\!\left(-\dfrac{\Delta_{\mathrm{ads}}H_1^\circ - \Delta_{\mathrm{vap}}H^\circ}{RT}\right)$ at $T = 77.0\;\mathrm{K}$:
+\begin{equation}
+\Delta_{\mathrm{ads}}H_1^\circ - \Delta_{\mathrm{vap}}H^\circ = -RT\ln C = -(8.3145)(77.0)\ln(85.0) = -2.84\;\mathrm{kJ\,mol^{-1}} \quad (\text{exothermic beyond liquefaction}).
+\end{equation}
+Converting $V_m$ to molecules per gram and multiplying by $\sigma_{\ce{N2}} = 0.162 \times 10^{-18}\;\mathrm{m^2}$:
+\begin{equation}
+S_{\mathrm{BET}} = \dfrac{28.50}{22{,}414} \times 6.02214 \times 10^{23} \times 0.162 \times 10^{-18} = 124.1\;\mathrm{m^2\,g^{-1}}.
+\end{equation}
+\end{enumerate}
+\end{solution}
+
+\begin{problem}[Ellingham Diagram & Carbothermic Blast-Furnace Equilibria]
+Given standard Gibbs free energies (in $\mathrm{kJ\,(mol\;\ce{O2})^{-1}}$) on an Ellingham diagram:
+\begin{align}
+\ce{2Fe}(s) + \ce{O2}(g) &\longrightarrow \ce{2FeO}(s), & \Delta G^\circ_1(T) &= -529.0 + 0.130\,T \\
+\ce{\frac{4}{3}Al}(s) + \ce{O2}(g) &\longrightarrow \ce{\frac{2}{3}Al2O3}(s), & \Delta G^\circ_2(T) &= -1117.0 + 0.213\,T \\
+\ce{C}(s) + \ce{O2}(g) &\longrightarrow \ce{CO2}(g), & \Delta G^\circ_3(T) &= -394.0 - 0.001\,T \\
+\ce{2C}(s) + \ce{O2}(g) &\longrightarrow \ce{2CO}(g), & \Delta G^\circ_4(T) &= -221.0 - 0.179\,T.
+\end{align}
+\begin{enumerate}
+\item Explain from $\Delta S^\circ = -\left(\dfrac{\partial \Delta G^\circ}{\partial T}\right)_p$ why metal oxidation lines slope upward, $\ce{C -> CO2}$ is essentially flat, and $\ce{2C -> 2CO}$ slopes sharply downward, and find the minimum temperature $T_{\min}$ required to reduce $\ce{FeO}$ and $\ce{Al2O3}$ carbothermically to $\ce{CO}(g)$.
+\item Derive $\Delta G^\circ(T)$ for the **Boudouard equilibrium** $\ce{C}(s) + \ce{CO2}(g) \rightleftharpoons \ce{2CO}(g)$, determine the inversion temperature where $K_p = 1$, and compute the equilibrium gas mole fraction $P_{\ce{CO}}$ at $1100\;\mathrm{K}$ under total pressure $P_{\mathrm{tot}} = 1.00\;\mathrm{bar}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Each metal oxidation consumes $1\;\mathrm{mol}$ of high-entropy gas $\ce{O2}(g)$ to form condensed oxide ($\Delta n_{\mathrm{gas}} = -1$), making $\Delta S^\circ < 0$ and slope $-\Delta S^\circ > 0$. Converting solid $\ce{C}$ + $1\;\mathrm{mol}\;\ce{O2}(g)$ to $1\;\mathrm{mol}\;\ce{CO2}(g)$ preserves gas moles ($\Delta n_{\mathrm{gas}} = 0 \implies \Delta S^\circ \approx +1\;\mathrm{J\,K^{-1}}$), leaving a flat line. By contrast, $\ce{2C}(s) + \ce{O2}(g) \to \ce{2CO}(g)$ doubles the gas count ($\Delta n_{\mathrm{gas}} = +1$, $\Delta S^\circ = +179\;\mathrm{J\,K^{-1}\,mol^{-1}} > 0$), giving a steep negative slope $-0.179\;\mathrm{kJ\,K^{-1}}$ that eventually undercuts every metal oxide line! Setting $\Delta G^\circ_4(T) = \Delta G^\circ_1(T)$ and $\Delta G^\circ_4(T) = \Delta G^\circ_2(T)$:
+\begin{align}
+T_{\min}(\ce{FeO}) &= \dfrac{529.0 - 221.0}{0.130 + 0.179} = \dfrac{308.0}{0.309} = 997\;\mathrm{K} \;(724^\circ\mathrm{C}), \\
+T_{\min}(\ce{Al2O3}) &= \dfrac{1117.0 - 221.0}{0.213 + 0.179} = \dfrac{896.0}{0.392} = 2286\;\mathrm{K} \;(2013^\circ\mathrm{C}, \text{ requiring Hall–Héroult electrolysis}).
+\end{align}
+\item Subtracting reaction (3) from reaction (4) gives the endothermic Boudouard reaction $\ce{C}(s) + \ce{CO2}(g) \rightleftharpoons \ce{2CO}(g)$:
+\begin{equation}
+\Delta G^\circ_{\mathrm{Boud}}(T) = (-221.0 + 394.0) + (-0.179 + 0.001)T = +173.0 - 0.178\,T\;\mathrm{kJ\,mol^{-1}}.
+\end{equation}
+Thus $K_p = 1$ ($\Delta G^\circ_{\mathrm{Boud}} = 0$) at $T_{\mathrm{inv}} = \dfrac{173.0}{0.178} = 972\;\mathrm{K}$ ($699^\circ\mathrm{C}$). At $1100\;\mathrm{K}$:
+\begin{equation}
+\Delta G^\circ_{\mathrm{Boud}}(1100) = 173.0 - 0.178(1100) = -22.8\;\mathrm{kJ\,mol^{-1}} \implies K_p = \exp\!\left(\dfrac{22{,}800}{8.3145 \times 1100}\right) = 12.10.
+\end{equation}
+With $P_{\ce{CO}} + P_{\ce{CO2}} = 1.00\;\mathrm{bar}$, solving $\dfrac{P_{\ce{CO}}^2}{1.00 - P_{\ce{CO}}} = 12.10$ ($P_{\ce{CO}}^2 + 12.10\,P_{\ce{CO}} - 12.10 = 0$) yields
+\begin{equation}
+P_{\ce{CO}} = \dfrac{-12.10 + \sqrt{12.10^2 + 48.40}}{2} = 0.929\;\mathrm{bar} \quad (92.9\%\;\ce{CO},\;7.1\%\;\ce{CO2}).
+\end{equation}
+\end{enumerate}
+\end{solution}`,
+    tags: ['Surface Chemistry', 'BET Isotherm', 'Ellingham Diagram'],
+    status: 'published',
+    createdAt: '2027-01-20T03:00:00.000Z',
+    updatedAt: '2027-01-20T03:00:00.000Z',
   },
 ];

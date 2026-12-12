@@ -11,7 +11,7 @@ type ProblemSetDiscipline =
   | 'Mathematics Olympiad'
   | 'Physical & Quantum'
   | 'Organic & Inorganic'
-  | 'Physics';
+  | 'Theoretical Physics';
 
 type ProblemSetDifficulty = 'Introductory' | 'Intermediate' | 'Olympiad' | 'Research';
 type ProblemSetStatus = 'draft' | 'published';
@@ -43,7 +43,7 @@ const VALID_DISCIPLINES = new Set<ProblemSetDiscipline>([
   'Mathematics Olympiad',
   'Physical & Quantum',
   'Organic & Inorganic',
-  'Physics',
+  'Theoretical Physics',
 ]);
 
 const VALID_DIFFICULTIES = new Set<ProblemSetDifficulty>([
@@ -344,6 +344,226 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
     await sql`
       INSERT INTO app_settings (key, value, updated_at)
       VALUES ('problem_sets_seeded_v6', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV7 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v7'`;
+  if (metaV7.length === 0) {
+    await sql`
+      UPDATE problem_sets
+      SET discipline = 'Theoretical Physics',
+          updated_at = ${new Date().toISOString()}
+      WHERE discipline = 'Physics' OR id = 'ps-032-dirac-weyl-majorana-fermions'
+    `;
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v7', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV8 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v8'`;
+  if (metaV8.length === 0) {
+    const qftProblemSetIds = new Set([
+      'ps-033-noether-belinfante-canonical-quantization',
+      'ps-034-feynman-propagator-wicks-theorem',
+      'ps-035-lsz-reduction-scattering-cross-section',
+      'ps-036-path-integrals-grassmann-schwinger-dyson',
+      'ps-037-qed-traces-casimir-ward-identity',
+      'ps-038-dim-reg-msbar-renormalization-group',
+      'ps-039-qed-vacuum-polarization-uehling',
+      'ps-040-yang-mills-faddeev-popov-asymptotic-freedom',
+      'ps-041-goldstone-higgs-chiral-anomaly',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => qftProblemSetIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          set_code = EXCLUDED.set_code,
+          title = EXCLUDED.title,
+          set_date = EXCLUDED.set_date,
+          discipline = EXCLUDED.discipline,
+          difficulty = EXCLUDED.difficulty,
+          source_note = EXCLUDED.source_note,
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          tags = EXCLUDED.tags,
+          status = EXCLUDED.status,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v8', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV9 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v9'`;
+  if (metaV9.length === 0) {
+    const auditedIds = new Set([
+      'ps-001-ramanujan-nagell-vieta-descent',
+      'ps-017-inversion-miquel-geometry',
+      'ps-030-sabatier-volcano-degree-rate-control',
+      'ps-035-lsz-reduction-scattering-cross-section',
+      'ps-036-path-integrals-grassmann-schwinger-dyson',
+      'ps-040-yang-mills-faddeev-popov-asymptotic-freedom',
+      'ps-041-goldstone-higgs-chiral-anomaly',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => auditedIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v9', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV10 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v10'`;
+  if (metaV10.length === 0) {
+    const cdftIds = new Set([
+      'ps-042-hohenberg-kohn-levy-lieb-derivative-discontinuity',
+      'ps-043-electronegativity-equalization-eem-charge-transfer',
+      'ps-044-functional-hierarchy-linear-response-berkowitz-parr',
+      'ps-045-fukui-dual-descriptor-spin-polarized',
+      'ps-046-maximum-hardness-minimum-electrophilicity-gazquez-mendez-hsab',
+      'ps-047-grand-canonical-softness-kernel-electrodonating-accepting',
+      'ps-048-nci-reduced-density-gradient-elf-qtaim',
+      'ps-049-reaction-force-electronic-flux-polar-diels-alder',
+      'ps-050-information-theoretic-dft-fisher-shannon-steric-potential',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => cdftIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          set_code = EXCLUDED.set_code,
+          title = EXCLUDED.title,
+          set_date = EXCLUDED.set_date,
+          discipline = EXCLUDED.discipline,
+          difficulty = EXCLUDED.difficulty,
+          source_note = EXCLUDED.source_note,
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          tags = EXCLUDED.tags,
+          status = EXCLUDED.status,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v10', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV11 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v11'`;
+  if (metaV11.length === 0) {
+    const cdftAuditedIds = new Set([
+      'ps-043-electronegativity-equalization-eem-charge-transfer',
+      'ps-044-functional-hierarchy-linear-response-berkowitz-parr',
+      'ps-045-fukui-dual-descriptor-spin-polarized',
+      'ps-046-maximum-hardness-minimum-electrophilicity-gazquez-mendez-hsab',
+      'ps-047-grand-canonical-softness-kernel-electrodonating-accepting',
+      'ps-049-reaction-force-electronic-flux-polar-diels-alder',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => cdftAuditedIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v11', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
+
+  const metaV12 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v12'`;
+  if (metaV12.length === 0) {
+    const chemOlympiadIds = new Set([
+      'ps-051-colligative-virial-donnan-thermodynamics',
+      'ps-052-xrd-structure-factors-wustite-defects',
+      'ps-053-complexometric-edta-masking-titrations',
+      'ps-054-favorskii-luche-baeyer-villiger-beckmann',
+      'ps-055-carbohydrate-anomeric-mutarotation-periodate',
+      'ps-056-bioinorganic-hemoglobin-bohr-oxygen-carriers',
+      'ps-057-radiochemistry-batemann-isochron-dating',
+      'ps-058-polymer-carothers-flory-stockmayer-mayo-lewis',
+      'ps-059-photochemistry-stern-volmer-fret',
+      'ps-060-surface-bet-isotherm-ellingham-metallurgy',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => chemOlympiadIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          set_code = EXCLUDED.set_code,
+          title = EXCLUDED.title,
+          set_date = EXCLUDED.set_date,
+          discipline = EXCLUDED.discipline,
+          difficulty = EXCLUDED.difficulty,
+          source_note = EXCLUDED.source_note,
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          tags = EXCLUDED.tags,
+          status = EXCLUDED.status,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v12', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
       ON CONFLICT (key) DO NOTHING
     `;
   }

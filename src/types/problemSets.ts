@@ -3,7 +3,7 @@ export type ProblemSetDiscipline =
   | 'Mathematics Olympiad'
   | 'Physical & Quantum'
   | 'Organic & Inorganic'
-  | 'Physics';
+  | 'Theoretical Physics';
 
 export type ProblemSetDifficulty = 'Introductory' | 'Intermediate' | 'Olympiad' | 'Research';
 

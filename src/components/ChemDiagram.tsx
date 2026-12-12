@@ -1155,6 +1155,120 @@ function Ps031MobiusTopologyDiagram() {
   );
 }
 
+function Ps054FavorskiiScheme() {
+  return (
+    <div className="flex flex-col gap-3 py-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 px-2 py-1">
+        <OclMolecule
+          smiles="O=C1C(Cl)CCCC1"
+          scale={0.86}
+          label={String.raw`\mathbf{1}\;\;(\ce{^{14}C}\text{-labeled at }\mathrm{C2\text{-}Cl})`}
+        />
+        <ReactionArrowBlock
+          above={[String.raw`\ce{NaOMe}`]}
+          below={[String.raw`\ce{MeOH},\;\Delta`]}
+          minWidthClass="min-w-[84px]"
+        />
+        <OclMolecule
+          smiles="COC(=O)C1CCCC1"
+          scale={0.86}
+          label={String.raw`\mathbf{A}\;\;(\text{locate }\ce{^{14}C}\text{ distribution})`}
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1">
+        <OclMolecule
+          smiles="O=C1CCC2CCCCC2=C1"
+          scale={0.84}
+          label={String.raw`\mathbf{2}\;\;(\Delta^{1,9}\text{-2-octalone})`}
+        />
+        <ReactionArrowBlock
+          above={[String.raw`\ce{NaBH4},\;\ce{CeCl3\cdot 7H2O}`]}
+          below={[String.raw`\ce{MeOH},\;0^\circ\mathrm{C}`]}
+          minWidthClass="min-w-[116px]"
+        />
+        <UnknownProduct label="B" sub={String.raw`\text{major product}`} />
+      </div>
+    </div>
+  );
+}
+
+function Ps054BvBeckmannScheme() {
+  return (
+    <div className="flex flex-col gap-3 py-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 px-2 py-1">
+        <OclMolecule
+          smiles="CC(C)[C@@H]1CC[C@@H](C)CC1=O"
+          scale={0.85}
+          label={String.raw`(-)\text{-Menthone }\;(2\mathrm{S},5\mathrm{R})`}
+        />
+        <ReactionArrowBlock
+          above={[String.raw`m\text{-CPBA}\;(^{18}\mathrm{O}\text{-acyl})`]}
+          below={[String.raw`\ce{NaHCO3},\;\ce{CH2Cl2}`]}
+          minWidthClass="min-w-[110px]"
+        />
+        <OclMolecule
+          smiles="CC(C)[C@@H]1CC[C@@H](C)CC(=O)O1"
+          scale={0.85}
+          label={String.raw`\mathbf{C}\;\;(4\mathrm{R},7\mathrm{S})\text{-Lactone}`}
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1">
+        <OclMolecule
+          smiles="C/C(=N/O)c1ccccc1"
+          scale={0.86}
+          label={String.raw`(E)\text{-Acetophenone oxime}`}
+        />
+        <ReactionArrowBlock
+          above={[String.raw`\ce{TsCl},\;\mathrm{Py}`]}
+          below={[String.raw`\text{or }\ce{H2SO4}`]}
+          minWidthClass="min-w-[88px]"
+        />
+        <OclMolecule
+          smiles="CC(=O)Nc1ccccc1"
+          scale={0.86}
+          label={String.raw`\mathbf{D}\;\;(\text{Acetanilide})`}
+        />
+      </div>
+    </div>
+  );
+}
+
+function Ps055AnomericScheme() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3 py-2">
+      <OclMolecule
+        smiles="OC[C@H]1O[C@H](OC)[C@H](O)[C@@H](O)[C@@H]1O"
+        scale={0.84}
+        label={String.raw`\text{Methyl }\alpha\text{-D-glucopyranoside}`}
+        sub={String.raw`\text{axial }\mathrm{OCH_3}\;(\text{anomeric } n_{\mathrm{O5}}\to\sigma^*_{\mathrm{C1-O}})`}
+      />
+      <ReactionArrowBlock
+        above={[String.raw`\ce{HCl}/\ce{MeOH}`]}
+        below={[String.raw`\Delta G^\circ_{\beta\to\alpha} = -1.80\;\mathrm{kJ\,mol^{-1}}`]}
+        minWidthClass="min-w-[126px]"
+      />
+      <OclMolecule
+        smiles="OC[C@H]1O[C@@H](OC)[C@H](O)[C@@H](O)[C@@H]1O"
+        scale={0.84}
+        label={String.raw`\text{Methyl }\beta\text{-D-glucopyranoside}`}
+        sub={String.raw`\text{equatorial }\mathrm{OCH_3}`}
+      />
+    </div>
+  );
+}
+
+function Ps055CellobioseDiagram() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3 py-2">
+      <OclMolecule
+        smiles="OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O"
+        scale={0.82}
+        label={String.raw`\beta\text{-D-Cellobiose}\;\;[\beta\text{-D-Glc}p\text{-(}1\to 4\text{)-}\beta\text{-D-Glc}p]`}
+      />
+    </div>
+  );
+}
+
 const DIAGRAM_REGISTRY: Record<
   string,
   { render: () => React.ReactNode; defaultCaption: string }
@@ -1223,6 +1337,22 @@ const DIAGRAM_REGISTRY: Record<
     render: () => <Ps031MobiusTopologyDiagram />,
     defaultCaption:
       'Comparison of Hückel ($0$ half-twists, vertex-down Frost polygon) and Heilbronner Möbius ($1$ half-twist, edge-down Frost polygon) $\\pi$-systems.',
+  },
+  'ps054-favorskii-scheme': {
+    render: () => <Ps054FavorskiiScheme />,
+    defaultCaption: 'Favorskii ring contraction of 2-chlorocyclohexanone and Luche 1,2-reduction of an α,β-unsaturated ketone.',
+  },
+  'ps054-bv-beckmann-scheme': {
+    render: () => <Ps054BvBeckmannScheme />,
+    defaultCaption: 'Retentive Baeyer–Villiger oxidation of (-)-menthone and antiperiplanar Beckmann rearrangement of (E)-acetophenone oxime.',
+  },
+  'ps055-anomeric-scheme': {
+    render: () => <Ps055AnomericScheme />,
+    defaultCaption: 'Equilibrium between axial methyl α-D-glucopyranoside and equatorial methyl β-D-glucopyranoside.',
+  },
+  'ps055-cellobiose-diagram': {
+    render: () => <Ps055CellobioseDiagram />,
+    defaultCaption: 'Structure of reducing disaccharide β-D-cellobiose confirmed by permethylation and periodate stoichiometry.',
   },
 };
 

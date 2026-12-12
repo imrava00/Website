@@ -21,7 +21,7 @@ const DISCIPLINE_OPTIONS: Array<{ id: DisciplineFilter; label: string }> = [
   { id: 'Mathematics Olympiad', label: 'Mathematics Olympiad' },
   { id: 'Physical & Quantum', label: 'Physical & Quantum' },
   { id: 'Organic & Inorganic', label: 'Organic & Inorganic' },
-  { id: 'Physics', label: 'Physics' },
+  { id: 'Theoretical Physics', label: 'Theoretical Physics' },
 ];
 
 export function ProblemSetsSection() {
