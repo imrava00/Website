@@ -1199,17 +1199,17 @@ function Ps054BvBeckmannScheme() {
         <OclMolecule
           smiles="CC(C)[C@@H]1CC[C@@H](C)CC1=O"
           scale={0.85}
-          label={String.raw`(-)\text{-Menthone }\;(2\mathrm{S},5\mathrm{R})`}
+          label={String.raw`(-)\text{-Menthone }\;(2S,5R)`}
         />
         <ReactionArrowBlock
-          above={[String.raw`m\text{-CPBA}\;(^{18}\mathrm{O}\text{-acyl})`]}
+          above={[String.raw`m\text{-CPBA}\;({}^{18}\mathrm{O}\text{-acyl})`]}
           below={[String.raw`\ce{NaHCO3},\;\ce{CH2Cl2}`]}
           minWidthClass="min-w-[110px]"
         />
         <OclMolecule
           smiles="CC(C)[C@@H]1CC[C@@H](C)CC(=O)O1"
           scale={0.85}
-          label={String.raw`\mathbf{C}\;\;(4\mathrm{R},7\mathrm{S})\text{-Lactone}`}
+          label={String.raw`\mathbf{C}\;\;(4R,7S)\text{-Lactone}`}
         />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 px-2 pt-3 pb-1">
@@ -1240,7 +1240,7 @@ function Ps055AnomericScheme() {
         smiles="OC[C@H]1O[C@H](OC)[C@H](O)[C@@H](O)[C@@H]1O"
         scale={0.84}
         label={String.raw`\text{Methyl }\alpha\text{-D-glucopyranoside}`}
-        sub={String.raw`\text{axial }\mathrm{OCH_3}\;(\text{anomeric } n_{\mathrm{O5}}\to\sigma^*_{\mathrm{C1-O}})`}
+        sub={String.raw`\text{axial }\ce{OCH3}\;(\text{anomeric } n_{\mathrm{O5}}\to\sigma^*_{\mathrm{C1\text{-}O}})`}
       />
       <ReactionArrowBlock
         above={[String.raw`\ce{HCl}/\ce{MeOH}`]}
@@ -1251,7 +1251,7 @@ function Ps055AnomericScheme() {
         smiles="OC[C@H]1O[C@@H](OC)[C@H](O)[C@@H](O)[C@@H]1O"
         scale={0.84}
         label={String.raw`\text{Methyl }\beta\text{-D-glucopyranoside}`}
-        sub={String.raw`\text{equatorial }\mathrm{OCH_3}`}
+        sub={String.raw`\text{equatorial }\ce{OCH3}`}
       />
     </div>
   );
@@ -1340,19 +1340,23 @@ const DIAGRAM_REGISTRY: Record<
   },
   'ps054-favorskii-scheme': {
     render: () => <Ps054FavorskiiScheme />,
-    defaultCaption: 'Favorskii ring contraction of 2-chlorocyclohexanone and Luche 1,2-reduction of an α,β-unsaturated ketone.',
+    defaultCaption:
+      'Favorskii ring contraction of $2$-chlorocyclohexanone and Luche $1,2$-reduction of an $\\alpha,\\beta$-unsaturated ketone.',
   },
   'ps054-bv-beckmann-scheme': {
     render: () => <Ps054BvBeckmannScheme />,
-    defaultCaption: 'Retentive Baeyer–Villiger oxidation of (-)-menthone and antiperiplanar Beckmann rearrangement of (E)-acetophenone oxime.',
+    defaultCaption:
+      'Retentive Baeyer–Villiger oxidation of $(-)$-menthone and antiperiplanar Beckmann rearrangement of $(E)$-acetophenone oxime.',
   },
   'ps055-anomeric-scheme': {
     render: () => <Ps055AnomericScheme />,
-    defaultCaption: 'Equilibrium between axial methyl α-D-glucopyranoside and equatorial methyl β-D-glucopyranoside.',
+    defaultCaption:
+      'Equilibrium between axial methyl $\\alpha$-D-glucopyranoside and equatorial methyl $\\beta$-D-glucopyranoside.',
   },
   'ps055-cellobiose-diagram': {
     render: () => <Ps055CellobioseDiagram />,
-    defaultCaption: 'Structure of reducing disaccharide β-D-cellobiose confirmed by permethylation and periodate stoichiometry.',
+    defaultCaption:
+      'Structure of reducing disaccharide $\\beta$-D-cellobiose confirmed by permethylation and periodate stoichiometry.',
   },
 };
 

@@ -567,6 +567,59 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
       ON CONFLICT (key) DO NOTHING
     `;
   }
+
+  const metaV13 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v13'`;
+  if (metaV13.length === 0) {
+    const sanityAuditedIds = new Set([
+      'ps-003-lte-cyclotomic-divisors',
+      'ps-022-sharpless-felkin-anh-stereocontrol',
+      'ps-033-noether-belinfante-canonical-quantization',
+      'ps-034-feynman-propagator-wicks-theorem',
+      'ps-037-qed-traces-casimir-ward-identity',
+      'ps-038-dim-reg-msbar-renormalization-group',
+      'ps-039-qed-vacuum-polarization-uehling',
+      'ps-040-yang-mills-faddeev-popov-asymptotic-freedom',
+      'ps-041-goldstone-higgs-chiral-anomaly',
+      'ps-044-functional-hierarchy-linear-response-berkowitz-parr',
+      'ps-045-fukui-dual-descriptor-spin-polarized',
+      'ps-047-grand-canonical-softness-kernel-electrodonating-accepting',
+      'ps-048-nci-reduced-density-gradient-elf-qtaim',
+      'ps-050-information-theoretic-dft-fisher-shannon-steric-potential',
+      'ps-051-colligative-virial-donnan-thermodynamics',
+      'ps-052-xrd-structure-factors-wustite-defects',
+      'ps-053-complexometric-edta-masking-titrations',
+      'ps-054-favorskii-luche-baeyer-villiger-beckmann',
+      'ps-055-carbohydrate-anomeric-mutarotation-periodate',
+      'ps-056-bioinorganic-hemoglobin-bohr-oxygen-carriers',
+      'ps-057-radiochemistry-batemann-isochron-dating',
+      'ps-058-polymer-carothers-flory-stockmayer-mayo-lewis',
+      'ps-059-photochemistry-stern-volmer-fret',
+      'ps-060-surface-bet-isotherm-ellingham-metallurgy',
+    ]);
+    for (const item of SEED_PROBLEM_SETS.filter((entry) => sanityAuditedIds.has(entry.id))) {
+      await sql`
+        INSERT INTO problem_sets (
+          id, set_code, title, set_date, discipline, difficulty,
+          source_note, summary, body_tex, tags, status, created_at, updated_at
+        ) VALUES (
+          ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+          ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+          ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+          ${item.status}, ${item.createdAt}, ${item.updatedAt}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          title = EXCLUDED.title,
+          summary = EXCLUDED.summary,
+          body_tex = EXCLUDED.body_tex,
+          updated_at = EXCLUDED.updated_at
+      `;
+    }
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v13', '{"seeded":true}'::jsonb, ${new Date().toISOString()})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
 }
 
 async function loadProblemSets(): Promise<ProblemSetRecord[]> {
