@@ -1,267 +1,931 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Eye, EyeOff, Printer, Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  FlaskConical,
+  Lightbulb,
+  ListChecks,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 import type { PageId } from '../App';
 import {
-  BOAS_CHAPTERS,
-  BOAS_PARTS,
-  type BoasPartId,
-} from '../data/boasCurriculum';
-import { KatexInline, KatexProse } from './KatexInline';
-import { LatexDocument } from './LatexDocument';
+  ALL_MATH_SECTIONS,
+  getChapterForSection,
+  getMathSectionById,
+  MATH_CHAPTERS,
+  type MathSectionEntry,
+} from '../data/mathFoundationSyllabus';
+import { KatexInline } from './KatexInline';
+import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { MathFoundationVisuals } from './MathFoundationVisuals';
 
 interface MathFoundationSectionProps {
   onNavigate: (page: PageId) => void;
 }
 
+type LectureMode = 'notes' | 'practice' | 'formulas';
+
+const STORAGE_KEY_COMPLETED = 'math_foundation_completed_sections_v1';
+const STORAGE_KEY_ACTIVE = 'math_foundation_active_section_v1';
+
+function loadCompletedSet(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY_COMPLETED);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? new Set(parsed.filter((item): item is string => typeof item === 'string'))
+      : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
 export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps) {
-  const [partFilter, setPartFilter] = useState<BoasPartId>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeId, setActiveId] = useState<string>(BOAS_CHAPTERS[0].id);
-  const [expandAllSolutions, setExpandAllSolutions] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string>(() => {
+    if (typeof window === 'undefined') return '1-1';
+    const saved = window.localStorage.getItem(STORAGE_KEY_ACTIVE);
+    return saved && getMathSectionById(saved) ? saved : '1-1';
+  });
+
+  const [lectureMode, setLectureMode] = useState<LectureMode>('notes');
+  const [syllabusQuery, setSyllabusQuery] = useState('');
+  const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
+
+  const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>(() => ({
+    1: true,
+    2: true,
+    3: true,
+  }));
+
+  const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
+
+  // Expand/collapse individual solutions & hints in Lecture Notes & Practice Problems
+  const [openExampleSolutions, setOpenExampleSolutions] = useState<Record<string, boolean>>({});
+  const [openPracticeHints, setOpenPracticeHints] = useState<Record<string, boolean>>({});
+  const [openPracticeSolutions, setOpenPracticeSolutions] = useState<Record<string, boolean>>({});
+
+  const activeSection: MathSectionEntry = useMemo(
+    () => getMathSectionById(activeSectionId) ?? ALL_MATH_SECTIONS[0],
+    [activeSectionId]
+  );
+
+  const activeChapter = useMemo(
+    () => getChapterForSection(activeSection.chapterNumber) ?? MATH_CHAPTERS[0],
+    [activeSection.chapterNumber]
+  );
+
+  const activeLinearIndex = useMemo(
+    () => ALL_MATH_SECTIONS.findIndex((s) => s.id === activeSection.id),
+    [activeSection.id]
+  );
+
+  const prevSection =
+    activeLinearIndex > 0 ? ALL_MATH_SECTIONS[activeLinearIndex - 1] : undefined;
+  const nextSection =
+    activeLinearIndex >= 0 && activeLinearIndex < ALL_MATH_SECTIONS.length - 1
+      ? ALL_MATH_SECTIONS[activeLinearIndex + 1]
+      : undefined;
+
+  // Ensure active chapter stays expanded & persist active section
+  useEffect(() => {
+    setExpandedChapters((prev) =>
+      prev[activeSection.chapterNumber]
+        ? prev
+        : { ...prev, [activeSection.chapterNumber]: true }
+    );
+    try {
+      window.localStorage.setItem(STORAGE_KEY_ACTIVE, activeSection.id);
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [activeSection.id, activeSection.chapterNumber]);
+
+  const selectSection = (sectionId: string, preferredMode: LectureMode = 'notes') => {
+    setActiveSectionId(sectionId);
+    setLectureMode(preferredMode);
+    setOpenExampleSolutions({});
+    setOpenPracticeHints({});
+    setOpenPracticeSolutions({});
+    setMobileIndexOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleChapter = (chapterNum: number) => {
+    setExpandedChapters((prev) => ({ ...prev, [chapterNum]: !prev[chapterNum] }));
+  };
+
+  const toggleCompleted = (sectionId: string) => {
+    setCompletedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(sectionId)) next.delete(sectionId);
+      else next.add(sectionId);
+      try {
+        window.localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify([...next]));
+      } catch {
+        // Ignore storage quota issues
+      }
+      return next;
+    });
+  };
+
+  const normalizedQuery = syllabusQuery.trim().toLowerCase();
 
   const filteredChapters = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return BOAS_CHAPTERS.filter((ch) => {
-      if (partFilter !== 'all' && ch.partId !== partFilter) return false;
-      if (!q) return true;
-      const haystack = [
-        `ch ${ch.chapterNumber}`,
-        `chapter ${ch.chapterNumber}`,
-        ch.title,
-        ch.partLabel,
-        ch.physicalContext,
-        ch.summary,
-        ...ch.chemistryLinks.map((l) => l.label),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [partFilter, searchQuery]);
+    if (!normalizedQuery) return MATH_CHAPTERS;
+    return MATH_CHAPTERS.map((chapter) => {
+      const chapterMatches =
+        chapter.title.toLowerCase().includes(normalizedQuery) ||
+        `chapter ${chapter.number}`.includes(normalizedQuery) ||
+        `ch ${chapter.number}`.includes(normalizedQuery);
 
-  const activeChapter = useMemo(() => {
-    if (filteredChapters.length === 0) return null;
-    return filteredChapters.find((ch) => ch.id === activeId) ?? filteredChapters[0];
-  }, [filteredChapters, activeId]);
+      const matchedSections = chapter.sections.filter(
+        (sec) =>
+          chapterMatches ||
+          sec.title.toLowerCase().includes(normalizedQuery) ||
+          sec.sectionCode.toLowerCase().includes(normalizedQuery)
+      );
+
+      return { ...chapter, sections: matchedSections };
+    }).filter((chapter) => chapter.sections.length > 0);
+  }, [normalizedQuery]);
+
+  const isCompleted = completedIds.has(activeSection.id);
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
-      {/* Page Header */}
+      {/* Header */}
       <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
-              Mary L. Boas · Mathematical Methods in the Physical Sciences (3rd ed.)
+              Progressive Lecture Notes · Mary L. Boas
             </p>
             <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
               Mathematical Foundation
             </h1>
             <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400 sm:text-[17px]">
-              Core mathematical methods across all fifteen chapters of Boas—paired with interactive
-              explorers, worked physical-science examples, and links to chemistry simulations.
+              Step-by-step mathematical methods structured chapter by chapter and section by
+              section, moving from foundational definitions and proofs to worked examples and
+              independent practice problems.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 print:py-2">
-        {/* Filter & Search Toolbar */}
-        <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
-          <select
-            id="boas-part-filter"
-            aria-label="Filter by book part"
-            value={partFilter}
-            onChange={(e) => setPartFilter(e.target.value as BoasPartId)}
-            className="h-9 w-full shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:w-72"
-          >
-            {BOAS_PARTS.map((part) => (
-              <option key={part.id} value={part.id}>
-                {part.label}
-              </option>
-            ))}
-          </select>
-
-          <div className="relative min-w-0 flex-1">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Boas chapters, theorems, or chemistry topics..."
-              aria-label="Search Mathematical Foundation chapters"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
-            />
-          </div>
-
+      {/* Main Split Textbook Workspace */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 print:py-2">
+        {/* Mobile Syllabus Toggle */}
+        <div className="mb-4 lg:hidden print:hidden">
           <button
             type="button"
-            onClick={() => setExpandAllSolutions((v) => !v)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            onClick={() => setMobileIndexOpen((v) => !v)}
+            aria-expanded={mobileIndexOpen}
+            className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
           >
-            {expandAllSolutions ? (
-              <>
-                <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                Collapse Solutions
-              </>
-            ) : (
-              <>
-                <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                Expand Solutions
-              </>
-            )}
+            <span className="flex items-center gap-2 min-w-0">
+              <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <span className="truncate">
+                Syllabus Index · § {activeSection.sectionCode} {activeSection.title}
+              </span>
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                mobileIndexOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
           </button>
         </div>
 
-        {filteredChapters.length === 0 ? (
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-            <BookOpen className="mx-auto h-7 w-7 text-slate-400 dark:text-slate-500" aria-hidden="true" />
-            <h2 className="mt-3 font-latex text-xl font-semibold text-slate-900 dark:text-slate-100">
-              No matching chapters
-            </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Adjust the part filter or search query to browse all 15 chapters of Boas.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            {/* Left Sticky Chapter Index */}
-            <aside className="space-y-2.5 lg:sticky lg:top-20 lg:col-span-4 print:hidden">
-              <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                <span>Chapter Index</span>
-                <span>
-                  {filteredChapters.length} {filteredChapters.length === 1 ? 'chapter' : 'chapters'}
-                </span>
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[276px_minmax(0,1fr)] lg:items-start xl:grid-cols-[296px_minmax(0,1fr)] xl:gap-8">
+          {/* Left Sticky Course Syllabus Tree */}
+          <aside
+            aria-label="Course syllabus navigation"
+            className={`${
+              mobileIndexOpen ? 'block' : 'hidden lg:block'
+            } lg:sticky lg:top-20 print:hidden`}
+          >
+            <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <div className="border-b border-slate-200 p-3.5 dark:border-slate-800">
+                <div className="flex items-center justify-between pb-2.5">
+                  <span className="text-[13px] font-semibold text-slate-900 dark:text-slate-100">
+                    Course Contents
+                  </span>
+                  <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                    {completedIds.size}/{ALL_MATH_SECTIONS.length} completed
+                  </span>
+                </div>
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={syllabusQuery}
+                    onChange={(e) => setSyllabusQuery(e.target.value)}
+                    placeholder="Filter chapters or sections..."
+                    aria-label="Filter Boas syllabus"
+                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-3 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                  />
+                </div>
               </div>
 
-              <div className="max-h-[560px] divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
-                {filteredChapters.map((ch) => {
-                  const isSelected = activeChapter?.id === ch.id;
-                  return (
+              <nav className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800/80">
+                {filteredChapters.length === 0 ? (
+                  <p className="p-4 text-center text-[13px] text-slate-500 dark:text-slate-400">
+                    No matching sections found.
+                  </p>
+                ) : (
+                  filteredChapters.map((chapter) => {
+                    const isOpen = !!expandedChapters[chapter.number] || normalizedQuery.length > 0;
+                    const containsActive = chapter.number === activeSection.chapterNumber;
+                    return (
+                      <div key={chapter.number} className="py-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleChapter(chapter.number)}
+                          aria-expanded={isOpen}
+                          className={`flex w-full items-start justify-between gap-2 px-3.5 py-2 text-left transition-colors cursor-pointer ${
+                            containsActive
+                              ? 'text-slate-950 dark:text-white'
+                              : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
+                              Chapter {chapter.number}
+                            </p>
+                            <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
+                              {chapter.title}
+                            </p>
+                          </div>
+                          {isOpen ? (
+                            <ChevronDown
+                              className="mt-1 h-4 w-4 shrink-0 text-slate-400"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <ChevronRight
+                              className="mt-1 h-4 w-4 shrink-0 text-slate-400"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+
+                        {isOpen && (
+                          <div className="pb-1.5">
+                            {chapter.sections.map((section) => {
+                              const isSelected = section.id === activeSection.id;
+                              const done = completedIds.has(section.id);
+                              const isPublished = section.status === 'published';
+
+                              return (
+                                <button
+                                  key={section.id}
+                                  type="button"
+                                  onClick={() => selectSection(section.id)}
+                                  className={`flex w-full items-start gap-2 px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-blue-50/85 font-semibold text-blue-900 dark:bg-blue-950/60 dark:text-blue-100'
+                                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-100'
+                                  }`}
+                                >
+                                  <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                                    §{section.sectionCode}
+                                  </span>
+                                  <span className="min-w-0 flex-1 leading-snug">
+                                    {section.title}
+                                  </span>
+                                  <span className="mt-0.5 shrink-0">
+                                    {done ? (
+                                      <CheckCircle2
+                                        className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                        aria-label="Completed"
+                                      />
+                                    ) : isPublished ? (
+                                      <span
+                                        className="block h-1.5 w-1.5 translate-y-1 rounded-full bg-blue-700 dark:bg-blue-400"
+                                        title="Full lecture available"
+                                      />
+                                    ) : null}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </nav>
+            </div>
+          </aside>
+
+          {/* Right Progressive Lecture Manuscript */}
+          <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:p-0">
+            {/* Breadcrumb & Section Actions */}
+            <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  <span className="font-semibold text-blue-700 dark:text-blue-400">
+                    Chapter {activeChapter.number}: {activeChapter.title}
+                  </span>
+                  <span aria-hidden="true">/</span>
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    Section {activeSection.sectionCode}
+                  </span>
+                </div>
+
+                <h2 className="mt-2 font-latex text-xl font-bold tracking-tight text-slate-900 sm:text-[1.45rem] sm:leading-snug dark:text-slate-100">
+                  § {activeSection.sectionCode} <LatexInlineText text={activeSection.title} />
+                </h2>
+
+                {/* Prerequisites & Chemistry Links inline */}
+                {(activeSection.prerequisites.length > 0 ||
+                  (activeSection.chemistryConnections &&
+                    activeSection.chemistryConnections.length > 0)) && (
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-slate-600 dark:text-slate-300">
+                    {activeSection.prerequisites.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-medium text-slate-500 dark:text-slate-400">
+                          Prerequisites:
+                        </span>
+                        {activeSection.prerequisites.map((preId, idx) => {
+                          const pre = getMathSectionById(preId);
+                          if (!pre) return null;
+                          return (
+                            <span key={pre.id} className="inline-flex items-center gap-1">
+                              {idx > 0 && (
+                                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                                  ,
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => selectSection(pre.id)}
+                                className="font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
+                              >
+                                § {pre.sectionCode}
+                              </button>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {activeSection.chemistryConnections &&
+                      activeSection.chemistryConnections.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium text-slate-500 dark:text-slate-400">
+                            Applied in:
+                          </span>
+                          {activeSection.chemistryConnections.map((conn, idx) => (
+                            <span key={conn.pageId} className="inline-flex items-center gap-1">
+                              {idx > 0 && (
+                                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                                  ·
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => onNavigate(conn.pageId)}
+                                title={conn.context}
+                                className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline underline-offset-4 cursor-pointer dark:text-emerald-400"
+                              >
+                                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                                {conn.label}
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => toggleCompleted(activeSection.id)}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isCompleted
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  {isCompleted ? 'Completed' : 'Mark Completed'}
+                </button>
+              </div>
+            </div>
+
+            {activeSection.status === 'published' ? (
+              <>
+                {/* Study Mode Selection Bar */}
+                <div className="mt-5 border-b border-slate-100 pb-5 dark:border-slate-800 print:hidden">
+                  <div
+                    role="tablist"
+                    aria-label="Section study mode"
+                    className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                  >
                     <button
-                      key={ch.id}
                       type="button"
-                      onClick={() => setActiveId(ch.id)}
-                      className={`block w-full px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-blue-50/75 dark:bg-blue-950/50'
-                          : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/70'
+                      role="tab"
+                      aria-selected={lectureMode === 'notes'}
+                      onClick={() => setLectureMode('notes')}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        lectureMode === 'notes'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                        <span className={isSelected ? 'font-semibold text-blue-700 dark:text-blue-400' : 'font-medium'}>
-                          Chapter {String(ch.chapterNumber).padStart(2, '0')}
-                        </span>
-                        <span className="truncate">{ch.partLabel}</span>
-                      </div>
-                      <h2 className="mt-1 line-clamp-2 font-latex text-[14.5px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
-                        {ch.title}
-                      </h2>
-                      <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                        {ch.physicalContext}
-                      </p>
+                      <BookOpen className="h-4 w-4" aria-hidden="true" />
+                      Lecture Notes
                     </button>
-                  );
-                })}
-              </div>
-            </aside>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={lectureMode === 'practice'}
+                      onClick={() => setLectureMode('practice')}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        lectureMode === 'practice'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      }`}
+                    >
+                      <ListChecks className="h-4 w-4" aria-hidden="true" />
+                      Practice Problems ({activeSection.practiceProblems?.length ?? 0})
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={lectureMode === 'formulas'}
+                      onClick={() => setLectureMode('formulas')}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        lectureMode === 'formulas'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      }`}
+                    >
+                      <FileText className="h-4 w-4" aria-hidden="true" />
+                      Formulas &amp; Pitfalls
+                    </button>
+                  </div>
+                </div>
 
-            {/* Right Chapter Reference & Interactive Workbench */}
-            {activeChapter && (
-              <article className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 print:border-slate-200 print:bg-white print:text-slate-900">
-                <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-start">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
-                      <span className="font-semibold text-blue-700 dark:text-blue-400">
-                        {activeChapter.boasSections}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeChapter.partLabel}</span>
-                    </div>
-                    <h2 className="mt-1.5 font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-[1.75rem]">
-                      Chapter {activeChapter.chapterNumber}. {activeChapter.title}
-                    </h2>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-300">
-                      <KatexProse text={activeChapter.summary} />
-                    </p>
-
-                    {activeChapter.chemistryLinks.length > 0 && (
-                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 print:hidden">
-                        <span className="font-medium text-slate-600 dark:text-slate-300">
-                          Applied in site tools:
-                        </span>
-                        {activeChapter.chemistryLinks.map((link) => (
-                          <a
-                            key={link.pageId}
-                            href={`#${link.pageId}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onNavigate(link.pageId);
-                            }}
-                            className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 whitespace-nowrap"
-                          >
-                            {link.label}
-                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                          </a>
+                {/* MODE 1: LECTURE NOTES */}
+                {lectureMode === 'notes' && (
+                  <div className="mt-6">
+                    {/* Learning Goals & Overview */}
+                    <section id="lecture-overview">
+                      <p className="text-[13px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Learning Objectives
+                      </p>
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-6 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+                        {activeSection.learningObjectives.map((obj, idx) => (
+                          <li key={idx}>
+                            <LatexInlineText text={obj} />
+                          </li>
                         ))}
+                      </ul>
+
+                      {activeSection.overviewTex && (
+                        <div className="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
+                          <LatexDocument source={activeSection.overviewTex} />
+                        </div>
+                      )}
+                    </section>
+
+                    {/* Core Theory Blocks */}
+                    {activeSection.lectureBlocks?.map((block) => (
+                      <section
+                        key={block.id}
+                        id={block.id}
+                        className="mt-9 border-t border-slate-100 pt-7 dark:border-slate-800"
+                      >
+                        <h3 className="mb-3.5 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                          <LatexInlineText text={block.heading} />
+                        </h3>
+                        <LatexDocument source={block.bodyTex} />
+                      </section>
+                    ))}
+
+                    {/* Interactive Visual Intuition */}
+                    {activeSection.visualId && (
+                      <section
+                        id="lecture-visual"
+                        className="mt-9 border-t border-slate-100 pt-7 dark:border-slate-800"
+                      >
+                        <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                          Visual Intuition: Watch Terms &amp; Partial Sums Evolve
+                        </h3>
+                        <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+                          {activeSection.visualId === 'alternating-series-bounds' ? (
+                            <>
+                              Adjust the exponent <KatexInline tex="p" /> and cutoff index{' '}
+                              <KatexInline tex="N" /> to see how alternating partial sums{' '}
+                              <KatexInline tex="S_N" /> bracket the exact limit{' '}
+                              <KatexInline tex="S_{\infty}" /> inside the Leibniz error band{' '}
+                              <KatexInline tex="|S_{\infty} - S_N| \le |a_{N+1}|" />.
+                            </>
+                          ) : (
+                            <>
+                              Vary the series parameter and cutoff index{' '}
+                              <KatexInline tex="N" /> directly to observe how the discrete terms{' '}
+                              <KatexInline tex="a_n" /> dictate whether the cumulative sum{' '}
+                              <KatexInline tex="S_N" /> stabilizes or grows unbounded.
+                            </>
+                          )}
+                        </p>
+                        <MathFoundationVisuals visualId={activeSection.visualId} />
+                      </section>
+                    )}
+
+                    {/* Worked Examples (Paul's Notes Signature Step-by-Step Reveal) */}
+                    {activeSection.workedExamples &&
+                      activeSection.workedExamples.length > 0 && (
+                        <section
+                          id="lecture-examples"
+                          className="mt-9 border-t border-slate-200 pt-8 dark:border-slate-800"
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <div>
+                              <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                                Worked Examples
+                              </h3>
+                              <p className="mt-1 text-[15.5px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                Attempt each problem on paper first, then open the step-by-step
+                                derivation to verify every algebraic transition.
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="mt-6 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                            {activeSection.workedExamples.map((example) => {
+                              const isOpen = !!openExampleSolutions[example.id];
+                              return (
+                                <div key={example.id} className="py-6">
+                                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                                    <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+                                      {example.number}
+                                    </span>
+                                    <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
+                                      <LatexInlineText text={example.title} />
+                                    </h4>
+                                  </div>
+
+                                  <div className="mt-3">
+                                    <LatexDocument source={example.promptTex} />
+                                  </div>
+
+                                  {example.stepsNote && (
+                                    <p className="mt-2.5 text-[13.5px] italic text-slate-500 dark:text-slate-400">
+                                      Study note: <LatexInlineText text={example.stepsNote} />
+                                    </p>
+                                  )}
+
+                                  <div className="mt-4">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setOpenExampleSolutions((prev) => ({
+                                          ...prev,
+                                          [example.id]: !prev[example.id],
+                                        }))
+                                      }
+                                      aria-expanded={isOpen}
+                                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                                        isOpen
+                                          ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                                      }`}
+                                    >
+                                      {isOpen ? (
+                                        <>
+                                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                                          Hide Solution
+                                        </>
+                                      ) : (
+                                        <>
+                                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                          Show Step-by-Step Solution
+                                        </>
+                                      )}
+                                    </button>
+                                  </div>
+
+                                  {isOpen && (
+                                    <div className="mt-4 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
+                                      <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
+                                        Step-by-Step Solution
+                                      </p>
+                                      <LatexDocument source={example.solutionTex} />
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      )}
+
+                    {/* End-of-Notes CTA into Practice Problems */}
+                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50 px-5 py-4 dark:bg-slate-800/60 print:hidden">
+                      <p className="text-[14.5px] text-slate-600 dark:text-slate-300">
+                        Ready to test your mastery of § {activeSection.sectionCode} without looking
+                        at worked notes?
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLectureMode('practice');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
+                      >
+                        Go to Practice Problems ({activeSection.practiceProblems?.length ?? 0})
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* MODE 2: PRACTICE PROBLEMS (Paul's Online Math Notes Dedicated Practice Page) */}
+                {lectureMode === 'practice' && (
+                  <div className="mt-6">
+                    <div>
+                      <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                        Practice Problems: § {activeSection.sectionCode}
+                      </h3>
+                      <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+                        Work through each problem completely before opening the hint or solution.
+                        Every problem corresponds directly to the techniques in the lecture notes.
+                      </p>
+                    </div>
+
+                    <div className="mt-6 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                      {activeSection.practiceProblems?.map((problem) => {
+                        const hintOpen = !!openPracticeHints[problem.id];
+                        const solOpen = !!openPracticeSolutions[problem.id];
+
+                        return (
+                          <div key={problem.id} className="py-6">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <div className="flex flex-wrap items-baseline gap-2.5">
+                                <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+                                  Problem {problem.number}
+                                </span>
+                                <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
+                                  <LatexInlineText text={problem.title} />
+                                </h4>
+                              </div>
+                              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
+                                {problem.difficulty}
+                              </span>
+                            </div>
+
+                            <div className="mt-3">
+                              <LatexDocument source={problem.promptTex} />
+                            </div>
+
+                            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                              {problem.hintTex && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenPracticeHints((prev) => ({
+                                      ...prev,
+                                      [problem.id]: !prev[problem.id],
+                                    }))
+                                  }
+                                  aria-expanded={hintOpen}
+                                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                                    hintOpen
+                                      ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200'
+                                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                                  }`}
+                                >
+                                  <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                                  {hintOpen ? 'Hide Hint' : 'Show Hint'}
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setOpenPracticeSolutions((prev) => ({
+                                    ...prev,
+                                    [problem.id]: !prev[problem.id],
+                                  }))
+                                }
+                                aria-expanded={solOpen}
+                                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                                  solOpen
+                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                                }`}
+                              >
+                                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                                {solOpen ? 'Hide Solution' : 'Show Solution'}
+                              </button>
+                            </div>
+
+                            {hintOpen && problem.hintTex && (
+                              <div className="mt-3.5 rounded-lg border border-amber-200/80 bg-amber-50/40 p-4 dark:border-amber-900/70 dark:bg-amber-950/30">
+                                <p className="mb-1.5 text-[13px] font-bold text-amber-800 dark:text-amber-400">
+                                  Hint
+                                </p>
+                                <LatexDocument source={problem.hintTex} />
+                              </div>
+                            )}
+
+                            {solOpen && (
+                              <div className="mt-3.5 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
+                                <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
+                                  Full Solution
+                                </p>
+                                <LatexDocument source={problem.solutionTex} />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-6 flex items-center justify-between gap-3 print:hidden">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLectureMode('notes');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
+                      >
+                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                        Back to § {activeSection.sectionCode} Lecture Notes
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* MODE 3: FORMULAS & COMMON MISTAKES */}
+                {lectureMode === 'formulas' && (
+                  <div className="mt-6 space-y-8">
+                    <div>
+                      <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                        Key Identities &amp; Convergence Criteria
+                      </h3>
+                      <div className="mt-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                        <table className="w-full min-w-[540px] border-collapse text-left text-[15px]">
+                          <thead>
+                            <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
+                              <th className="px-4 py-3">Rule / Identity</th>
+                              <th className="px-4 py-3">Mathematical Statement</th>
+                              <th className="px-4 py-3">Validity &amp; Scope</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                            {activeSection.formulaSheet?.map((item) => (
+                              <tr key={item.name}>
+                                <td className="px-4 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
+                                  <LatexInlineText text={item.name} />
+                                </td>
+                                <td className="px-4 py-3.5 text-slate-900 dark:text-slate-100">
+                                  <KatexInline tex={item.formulaTex} />
+                                </td>
+                                <td className="px-4 py-3.5 text-[13.5px] text-slate-600 dark:text-slate-300">
+                                  <LatexInlineText text={item.conditionNote} />
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    {activeSection.commonMistakes && activeSection.commonMistakes.length > 0 && (
+                      <div className="border-t border-slate-200 pt-7 dark:border-slate-800">
+                        <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                          Common Pitfalls to Watch Out For
+                        </h3>
+                        <ul className="mt-3.5 list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
+                          {activeSection.commonMistakes.map((mistake, idx) => (
+                            <li key={idx}>
+                              <LatexInlineText text={mistake} />
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     )}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 print:hidden"
-                  >
-                    <Printer className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                    Print
-                  </button>
-                </div>
-
-                {/* Interactive Mathematical Sandbox */}
-                <div className="print:hidden">
-                  <h3 className="mb-2.5 font-latex text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Interactive Explorer
-                  </h3>
-                  <MathFoundationVisuals kind={activeChapter.visualKind} />
-                </div>
-
-                {/* Key Equations Summary Grid */}
-                <div>
-                  <h3 className="mb-3 font-latex text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Core Equations &amp; Identities
-                  </h3>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {activeChapter.keyFormulas.map((formula) => (
-                      <div
-                        key={formula.label}
-                        className="rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/40"
-                      >
-                        <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                          <KatexProse text={formula.label} />
-                        </p>
-                        <div className="mt-2 overflow-x-auto text-sm text-slate-900 dark:text-slate-100">
-                          <KatexInline tex={formula.tex} />
-                        </div>
-                      </div>
-                    ))}
+                )}
+              </>
+            ) : (
+              /* PLANNED SECTION SYLLABUS OUTLINE VIEW */
+              <div className="mt-6 space-y-6">
+                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="flex items-start gap-3">
+                    <Sparkles
+                      className="mt-0.5 h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400"
+                      aria-hidden="true"
+                    />
+                    <div className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">
+                        Section Syllabus Outline · Manuscript In Progress
+                      </p>
+                      <p className="mt-1">
+                        The complete step-by-step progressive lecture notes, derivations, and
+                        practice sets for § {activeSection.sectionCode} will be authored next once
+                        the lecture layout is finalized. Meanwhile, inspect{' '}
+                        <button
+                          type="button"
+                          onClick={() => selectSection('1-1')}
+                          className="font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
+                        >
+                          § 1.1 Partial Sums &amp; Geometric Series
+                        </button>{' '}
+                        or{' '}
+                        <button
+                          type="button"
+                          onClick={() => selectSection('1-2')}
+                          className="font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
+                        >
+                          § 1.2 Convergence Tests
+                        </button>{' '}
+                        for live authored examples.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Theorems & Worked Physical-Science Examples */}
-                <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
-                  <LatexDocument
-                    source={activeChapter.bodyTex}
-                    defaultRevealSolutions={expandAllSolutions}
-                  />
+                <div>
+                  <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                    Chapter Context
+                  </h3>
+                  <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+                    {activeChapter.subtitle}
+                  </p>
                 </div>
-              </article>
+
+                <div className="border-t border-slate-100 pt-6 dark:border-slate-800">
+                  <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                    Planned Learning Objectives
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
+                    {activeSection.learningObjectives.map((obj, idx) => (
+                      <li key={idx}>
+                        <LatexInlineText text={obj} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             )}
-          </div>
-        )}
+
+            {/* Simple Sequential Section Stepper */}
+            <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-slate-800 print:hidden">
+              {prevSection ? (
+                <button
+                  type="button"
+                  onClick={() => selectSection(prevSection.id)}
+                  className="inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
+                >
+                  <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    Previous: § {prevSection.sectionCode} {prevSection.title}
+                  </span>
+                </button>
+              ) : (
+                <div />
+              )}
+
+              {nextSection && (
+                <button
+                  type="button"
+                  onClick={() => selectSection(nextSection.id)}
+                  className="ml-auto inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
+                >
+                  <span className="truncate">
+                    Next: § {nextSection.sectionCode} {nextSection.title}
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              )}
+            </footer>
+          </article>
+        </div>
       </section>
     </div>
   );

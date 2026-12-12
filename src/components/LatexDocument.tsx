@@ -31,7 +31,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div className="my-2.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/80 px-3 py-2 dark:bg-slate-800/70">
+    <div className="my-3.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/80 px-4 py-3 dark:bg-slate-800/70">
       <div ref={ref} className="min-w-0 flex-1 overflow-x-auto text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
@@ -859,19 +859,19 @@ function ProblemClusterView({
   };
 
   return (
-    <div className="my-4 overflow-hidden rounded-lg border border-slate-200 bg-white first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
-      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
-        <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400">
+    <div className="my-5 overflow-hidden rounded-lg border border-slate-200 bg-white first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
+        <span className="text-[13.5px] font-bold text-blue-700 dark:text-blue-400">
           Problem {problem.number ?? ''}
         </span>
         {problem.title && (
-          <span className="font-latex text-[15.5px] font-bold text-slate-900 dark:text-slate-100">
+          <span className="font-latex text-base font-bold text-slate-900 dark:text-slate-100">
             {renderInlineRichText(problem.title)}
           </span>
         )}
       </div>
 
-      <div className="px-4 py-3.5 text-[15.5px] leading-[1.7] text-slate-700 dark:text-slate-300">
+      <div className="px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
         <BlockList nodes={problem.children} defaultRevealSolutions={defaultRevealSolutions} />
       </div>
 
@@ -924,7 +924,7 @@ function ProblemClusterView({
             return (
               <div
                 key={`body-${idx}`}
-                className={`border-t px-4 py-3.5 text-[15.5px] leading-[1.7] text-slate-700 dark:text-slate-300 ${
+                className={`border-t px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
                   isHint
                     ? 'border-amber-200/70 bg-amber-50/30 dark:border-amber-800/60 dark:bg-amber-950/30'
                     : 'border-emerald-200/70 bg-emerald-50/25 dark:border-emerald-800/60 dark:bg-emerald-950/30'
@@ -1016,7 +1016,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
         </button>
 
         {open && (
-          <div className="border-t border-slate-200/70 px-4 py-3.5 text-[15.5px] leading-[1.7] text-slate-700 dark:border-slate-800 dark:text-slate-300">
+          <div className="border-t border-slate-200/70 px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:border-slate-800 dark:text-slate-300">
             <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
           </div>
         )}
@@ -1028,24 +1028,24 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
 
   return (
     <div
-      className={`my-4 rounded-lg border px-4 py-3.5 ${
+      className={`my-5 rounded-lg border px-5 py-4 ${
         isProof
           ? 'border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/70'
           : 'border-blue-200/80 bg-blue-50/25 dark:border-blue-800/60 dark:bg-blue-950/30'
       }`}
     >
-      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-1.5 dark:border-slate-800">
-        <span className="text-[13px] font-bold text-slate-900 dark:text-slate-100">{baseLabel}</span>
+      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
+        <span className="text-[13.5px] font-bold text-slate-900 dark:text-slate-100">{baseLabel}</span>
         {node.title && (
-          <span className="font-latex text-[15.5px] font-bold text-slate-900 dark:text-slate-100">
+          <span className="font-latex text-base font-bold text-slate-900 dark:text-slate-100">
             {renderInlineRichText(node.title)}
           </span>
         )}
       </div>
-      <div className="mt-2 text-[15.5px] leading-[1.7] text-slate-700 dark:text-slate-300">
+      <div className="mt-2.5 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
         <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
         {isProof && (
-          <div className="mt-1.5 flex justify-end text-slate-500 dark:text-slate-400">
+          <div className="mt-2 flex justify-end text-slate-500 dark:text-slate-400">
             <KatexInline tex="\square" />
           </div>
         )}
@@ -1169,7 +1169,7 @@ function BlockList({
           return (
             <Tag
               key={idx}
-              className={`my-2.5 space-y-2 pl-5 text-[15.5px] leading-[1.7] text-slate-700 dark:text-slate-300 ${
+              className={`my-3 space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
                 node.ordered ? 'list-decimal' : 'list-disc'
               }`}
             >
@@ -1213,7 +1213,7 @@ function BlockList({
           );
         }
         return (
-          <p key={idx} className="my-2.5 text-[15.5px] leading-[1.7] text-slate-700 first:mt-0 last:mb-0 dark:text-slate-300">
+          <p key={idx} className="my-3 text-base leading-[1.75] text-slate-700 first:mt-0 last:mb-0 sm:text-[16.5px] dark:text-slate-300">
             {renderInlineRichText(node.text)}
           </p>
         );
