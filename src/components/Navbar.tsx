@@ -13,6 +13,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: 'about', label: 'About' },
   { id: 'mentorship', label: 'Mentorship' },
   { id: 'problem-sets', label: 'Problem Sets' },
+  { id: 'math-foundation', label: 'Math Foundation' },
   { id: 'chemistry-tools', label: 'Chemistry Tools' },
 ];
 
@@ -20,7 +21,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
   const isDark = theme === 'dark';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
         <a
           href="#about"
@@ -45,9 +46,12 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
                 ? activePage === 'mentorship'
                 : item.id === 'problem-sets'
                 ? activePage === 'problem-sets'
+                : item.id === 'math-foundation'
+                ? activePage === 'math-foundation'
                 : activePage !== 'about' &&
                   activePage !== 'mentorship' &&
                   activePage !== 'problem-sets' &&
+                  activePage !== 'math-foundation' &&
                   activePage !== 'admin';
             return (
               <a
@@ -70,7 +74,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
           })}
         </nav>
 
-        <div className="order-2 flex items-center gap-2 shrink-0 lg:order-3">
+        <div className="order-2 flex items-center gap-2 shrink-0 sm:order-3">
           <button
             type="button"
             onClick={onToggleTheme}

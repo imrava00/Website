@@ -12,10 +12,16 @@ const RESEARCH_SUBJECTS = [
 
 const EXPERIENCE = [
   {
-    role: 'Head of Competition Department · Star Generation',
+    role: 'Operational Manager · Star Generation',
     year: 'Present',
     summary:
-      'Lead competition strategy, curriculum planning, and student Olympiad training within the Competition Department at Star Generation.',
+      'Oversee daily operations, program coordination, and academic scheduling at Star Generation.',
+  },
+  {
+    role: 'Head of Competition Department · Star Generation',
+    year: '2026',
+    summary:
+      'Led competition strategy, curriculum planning, and student Olympiad training within the Competition Department at Star Generation.',
   },
   {
     role: 'Mathematics & Chemistry Olympiad Tutor',
@@ -90,7 +96,7 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                 Imanuel Rava
               </h2>
               <div className="mt-2 space-y-0.5 text-[15px] font-medium text-slate-700 dark:text-slate-300">
-                <p>Head of Competition Department · Star Generation</p>
+                <p>Operational Manager · Star Generation</p>
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-slate-600 dark:text-slate-400">

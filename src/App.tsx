@@ -29,6 +29,12 @@ const ProblemSetsSection = lazy(() =>
   }))
 );
 
+const MathFoundationSection = lazy(() =>
+  import('./components/MathFoundationSection').then((m) => ({
+    default: m.MathFoundationSection,
+  }))
+);
+
 const AdminSection = lazy(() =>
   import('./components/AdminSection').then((m) => ({
     default: m.AdminSection,
@@ -39,6 +45,7 @@ export type PageId =
   | 'about'
   | 'mentorship'
   | 'problem-sets'
+  | 'math-foundation'
   | 'admin'
   | 'chemistry-tools'
   | 'periodic-table'
@@ -76,6 +83,7 @@ const VALID_PAGES = new Set<PageId>([
   'about',
   'mentorship',
   'problem-sets',
+  'math-foundation',
   'admin',
   'chemistry-tools',
   'periodic-table',
@@ -179,6 +187,8 @@ export default function App() {
                 <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
+              ) : activePage === 'math-foundation' ? (
+                <MathFoundationSection onNavigate={handleNavigate} />
               ) : activePage === 'admin' ? (
                 <AdminSection
                   adminToken={adminToken}

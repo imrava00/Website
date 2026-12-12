@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   BookOpen,
-  Check,
-  Copy,
   Eye,
   EyeOff,
   Printer,
@@ -33,7 +31,6 @@ export function ProblemSetsSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [expandAllSolutions, setExpandAllSolutions] = useState(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [problemCount, setProblemCount] = useState(0);
   const [activeProblemNumber, setActiveProblemNumber] = useState<number | null>(null);
 
@@ -111,20 +108,10 @@ export function ProblemSetsSection() {
     setActiveProblemNumber(null);
   }, [activeSet?.id]);
 
-  const handleCopyLatex = async (entry: ProblemSetEntry) => {
-    try {
-      await navigator.clipboard.writeText(entry.bodyTex);
-      setCopiedId(entry.id);
-      window.setTimeout(() => setCopiedId((cur) => (cur === entry.id ? null : cur)), 1800);
-    } catch {
-      // Clipboard blocked in restricted browser contexts
-    }
-  };
-
   return (
-    <div className="bg-slate-50 dark:bg-slate-950">
+    <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
@@ -141,7 +128,7 @@ export function ProblemSetsSection() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 print:py-2">
         {/* Filter & Search Toolbar */}
         <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
           <select
@@ -303,23 +290,6 @@ export function ProblemSetsSection() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyLatex(activeSet)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      {copiedId === activeSet.id ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                          Copied TeX
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                          Copy LaTeX
-                        </>
-                      )}
-                    </button>
                     <button
                       type="button"
                       onClick={() => window.print()}
