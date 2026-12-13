@@ -2266,7 +2266,8 @@ Consider a real Klein–Gordon field $\phi(x)$ with $\mathcal{L} = \dfrac{1}{2}(
 \begin{enumerate}
 \item Using $\pi(t,\mathbf{y}) = \dot{\phi}(t,\mathbf{y}) = \int \dfrac{d^3q}{(2\pi)^3}(-i)\sqrt{\dfrac{\omega_{\mathbf{q}}}{2}}\bigl(a_{\mathbf{q}}e^{-iq\cdot y} - a_{\mathbf{q}}^\dagger e^{+iq\cdot y}\bigr)$ at $x^0 = y^0 = t$:
 \begin{align}
-[\phi(t,\mathbf{x}), \pi(t,\mathbf{y})] &= \int \dfrac{d^3p}{(2\pi)^3}\dfrac{d^3q}{(2\pi)^3}\dfrac{(-i)}{2}\sqrt{\dfrac{\omega_{\mathbf{q}}}{\omega_{\mathbf{p}}}}\Bigl(-[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]e^{i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})} + [a_{\mathbf{p}}^\dagger, a_{\mathbf{q}}]e^{-i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})}\Bigr) \nonumber \\
+[\phi(t,\mathbf{x}), \pi(t,\mathbf{y})] &= \int \dfrac{d^3p}{(2\pi)^3}\dfrac{d^3q}{(2\pi)^3}\dfrac{(-i)}{2}\sqrt{\dfrac{\omega_{\mathbf{q}}}{\omega_{\mathbf{p}}}} \nonumber \\
+&\quad \times \Bigl(-[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]e^{i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})} + [a_{\mathbf{p}}^\dagger, a_{\mathbf{q}}]e^{-i(\mathbf{p}\cdot\mathbf{x}-\mathbf{q}\cdot\mathbf{y})}\Bigr) \nonumber \\
 &= \dfrac{i}{2}\int\dfrac{d^3p}{(2\pi)^3}\bigl(e^{i\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})} + e^{-i\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\bigr) = i\delta^{(3)}(\mathbf{x}-\mathbf{y}).
 \end{align}
 Substituting the mode expansions into $H = \int d^3x\,\dfrac{1}{2}\bigl(\pi^2 + (\nabla\phi)^2 + m^2\phi^2\bigr)$ cancels the $a_{\mathbf{p}}a_{-\mathbf{p}}e^{-2i\omega_{\mathbf{p}}t}$ and $a_{\mathbf{p}}^\dagger a_{-\mathbf{p}}^\dagger e^{+2i\omega_{\mathbf{p}}t}$ cross terms via $\omega_{\mathbf{p}}^2 = |\mathbf{p}|^2 + m^2$, leaving after normal ordering:
@@ -3458,9 +3459,10 @@ and prove $\omega^- > \omega_{\mathrm{GCV}} > \omega^+$ whenever $\mathrm{IE} > 
 \begin{enumerate}
 \item Enforcing the integer-transfer boundary conditions on each quadratic branch $\Delta E^\pm(\Delta N) = \mu^\pm\Delta N + \dfrac{1}{2}\eta^\pm(\Delta N)^2$:
 \begin{align}
-\Delta E^-(-1) &= -\mu^- + \dfrac{1}{2}\eta^- = \mathrm{IE} \implies \dfrac{1}{2}\eta^- = \mathrm{IE} - \dfrac{3\mathrm{IE}+\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4} \implies \eta^- = \dfrac{\mathrm{IE}-\mathrm{EA}}{2}, \\
-\Delta E^+(+1) &= +\mu^+ + \dfrac{1}{2}\eta^+ = -\mathrm{EA} \implies \dfrac{1}{2}\eta^+ = -\mathrm{EA} + \dfrac{\mathrm{IE}+3\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4} \implies \eta^+ = \dfrac{\mathrm{IE}-\mathrm{EA}}{2}.
+\Delta E^-(-1) &= -\mu^- + \dfrac{1}{2}\eta^- = \mathrm{IE} \implies \dfrac{1}{2}\eta^- = \mathrm{IE} - \dfrac{3\mathrm{IE}+\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4}, \\
+\Delta E^+(+1) &= +\mu^+ + \dfrac{1}{2}\eta^+ = -\mathrm{EA} \implies \dfrac{1}{2}\eta^+ = -\mathrm{EA} + \dfrac{\mathrm{IE}+3\mathrm{EA}}{4} = \dfrac{\mathrm{IE}-\mathrm{EA}}{4},
 \end{align}
+yielding $\eta^- = \eta^+ = \dfrac{\mathrm{IE}-\mathrm{EA}}{2}$.
 Minimizing each branch ($\Delta N^\pm_{\max} = -\mu^\pm / \eta^\pm$) gives the saturation stabilization $\omega^\pm := -\Delta E^\pm_{\min} = \dfrac{(\mu^\pm)^2}{2\eta^\pm}$:
 \begin{align}
 \omega^- &= \dfrac{\bigl(-(3\mathrm{IE}+\mathrm{EA})/4\bigr)^2}{2\bigl((\mathrm{IE}-\mathrm{EA})/2\bigr)} = \dfrac{(3\mathrm{IE}+\mathrm{EA})^2}{16(\mathrm{IE}-\mathrm{EA})}, \\
@@ -3615,8 +3617,9 @@ Using $\mu = \dfrac{\varepsilon_{\mathrm{HOMO}} + \varepsilon_{\mathrm{LUMO}}}{2
 Evaluating the polarity and electron-transfer descriptors:
 \begin{align}
 \Delta\omega &= |\omega_{\mathrm{TCNE}} - \omega_{\mathrm{Cp}}| = 5.302 - 1.055 = 4.25\;\mathrm{eV} \gg 2.0\;\mathrm{eV}, \\
-\mathrm{GEDT} &\approx \dfrac{\mu_{\mathrm{Cp}} - \mu_{\mathrm{TCNE}}}{\eta_{\mathrm{Cp}} + \eta_{\mathrm{TCNE}}} = \dfrac{-3.30 - (-6.885)}{5.16 + 4.47} = \dfrac{3.585}{9.63} = 0.372\;e^- \quad (\text{from }\mathrm{Cp}\text{ to }\mathrm{TCNE}).
+\mathrm{GEDT} &\approx \dfrac{\mu_{\mathrm{Cp}} - \mu_{\mathrm{TCNE}}}{\eta_{\mathrm{Cp}} + \eta_{\mathrm{TCNE}}} = \dfrac{-3.30 - (-6.885)}{5.16 + 4.47} = \dfrac{3.585}{9.63} = 0.372\;e^-
 \end{align}
+(flowing from $\mathrm{Cp}$ to $\mathrm{TCNE}$).
 Because $\mu_{\mathrm{Cp}} > \mu_{\mathrm{TCNE}}$ and $\omega_{\mathrm{TCNE}} = 5.30\;\mathrm{eV}$ classifies $\mathrm{TCNE}$ as a superelectrophile while $\Delta\omega = 4.25\;\mathrm{eV}$, this is a **strongly polar normal-electron-demand** cycloaddition ($\mathrm{Cp}$ acts as nucleophile, $\mathrm{TCNE}$ as electrophile) featuring large $\mathrm{GEDT} \approx 0.37\;e^-$ that drives a rapid, low-barrier reaction even at room temperature.
 \end{solution}`,
     tags: ['Reaction Force', 'Electronic Flux', 'Polar Diels-Alder'],

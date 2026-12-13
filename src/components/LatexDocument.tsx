@@ -21,17 +21,79 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   const cleanTex = useMemo(() => sanitizeMathTex(tex), [tex]);
 
   useLayoutEffect(() => {
-    if (!ref.current) return;
-    katex.render(cleanTex, ref.current, {
+    const el = ref.current;
+    if (!el) return;
+
+    katex.render(cleanTex, el, {
       throwOnError: false,
       displayMode: true,
       strict: false,
       trust: false,
     });
+
+    const fitEquation = () => {
+      const katexEl = el.querySelector<HTMLElement>('.katex');
+      if (!katexEl) return;
+      const katexHtmlEl = katexEl.querySelector<HTMLElement>('.katex-html');
+
+      katexEl.style.fontSize = '';
+      el.style.overflowX = '';
+      el.style.paddingBottom = '';
+
+      const avail = el.clientWidth;
+      const needed = Math.max(
+        katexEl.scrollWidth,
+        katexHtmlEl?.scrollWidth ?? 0,
+        el.scrollWidth
+      );
+
+      if (avail > 0 && needed > avail + 2) {
+        const basePx = parseFloat(window.getComputedStyle(katexEl).fontSize) || 17;
+        const ratio = (avail - 4) / needed;
+        const scale = Math.max(0.68, Math.min(1, ratio));
+        katexEl.style.fontSize = `${(basePx * scale).toFixed(2)}px`;
+
+        const afterNeeded = Math.max(
+          katexEl.scrollWidth,
+          katexHtmlEl?.scrollWidth ?? 0,
+          el.scrollWidth
+        );
+        if (afterNeeded > el.clientWidth + 4) {
+          el.style.overflowX = 'auto';
+          el.style.paddingBottom = '4px';
+        } else {
+          el.style.overflowX = 'visible';
+        }
+      } else {
+        el.style.overflowX = 'visible';
+      }
+    };
+
+    fitEquation();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => {
+        fitEquation();
+      });
+      ro.observe(el);
+    }
+
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled) fitEquation();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+    };
   }, [cleanTex]);
 
   return (
-    <div className="my-3.5 flex items-center gap-3 rounded-lg bg-slate-50/80 px-4 py-3 dark:bg-slate-800/70">
+    <div className="my-4 flex items-center gap-2 sm:gap-3 rounded-lg bg-slate-50/80 px-2.5 py-3.5 sm:px-5 sm:py-4 dark:bg-slate-800/70">
       <div ref={ref} className="min-w-0 flex-1 text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
@@ -859,8 +921,8 @@ function ProblemClusterView({
   };
 
   return (
-    <div className="my-5 overflow-hidden rounded-lg border border-slate-200 bg-white first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
-      <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
+    <div className="my-5 rounded-lg border border-slate-200 bg-white first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-wrap items-baseline gap-2 rounded-t-lg border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
         <span className="text-[13.5px] font-bold text-blue-700 dark:text-blue-400">
           Problem {problem.number ?? ''}
         </span>
@@ -871,13 +933,13 @@ function ProblemClusterView({
         )}
       </div>
 
-      <div className="px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
+      <div className="px-4 py-4 text-base leading-[1.75] text-slate-700 sm:px-6 sm:py-5 sm:text-[16.5px] dark:text-slate-300">
         <BlockList nodes={problem.children} defaultRevealSolutions={defaultRevealSolutions} />
       </div>
 
       {attachments.length > 0 && (
-        <div className="border-t border-slate-100 bg-slate-50/40 dark:border-slate-800 dark:bg-slate-950/50">
-          <div className="flex flex-wrap items-center gap-2 px-4 py-2">
+        <div className="rounded-b-lg border-t border-slate-100 bg-slate-50/40 dark:border-slate-800 dark:bg-slate-950/50">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6">
             {attachments.map((att, idx) => {
               const isHint = att.kind === 'hint';
               const isOpen = !!openIndices[idx];
@@ -924,7 +986,7 @@ function ProblemClusterView({
             return (
               <div
                 key={`body-${idx}`}
-                className={`border-t px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
+                className={`border-t px-4 py-4 text-base leading-[1.75] text-slate-700 last:rounded-b-lg sm:px-6 sm:py-5 sm:text-[16.5px] dark:text-slate-300 ${
                   isHint
                     ? 'border-amber-200/70 bg-amber-50/30 dark:border-amber-800/60 dark:bg-amber-950/30'
                     : 'border-emerald-200/70 bg-emerald-50/25 dark:border-emerald-800/60 dark:bg-emerald-950/30'
@@ -1016,7 +1078,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
         </button>
 
         {open && (
-          <div className="border-t border-slate-200/70 px-5 py-4 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:border-slate-800 dark:text-slate-300">
+          <div className="border-t border-slate-200/70 px-4 py-4 text-base leading-[1.75] text-slate-700 sm:px-6 sm:py-5 sm:text-[16.5px] dark:border-slate-800 dark:text-slate-300">
             <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
           </div>
         )}
@@ -1028,7 +1090,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
 
   return (
     <div
-      className={`my-5 rounded-lg border px-5 py-4 ${
+      className={`my-5 rounded-lg border px-4 py-4 sm:px-6 sm:py-5 ${
         isProof
           ? 'border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/70'
           : 'border-blue-200/80 bg-blue-50/25 dark:border-blue-800/60 dark:bg-blue-950/30'

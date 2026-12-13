@@ -2,8 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   BookOpen,
+  ChevronDown,
   Eye,
   EyeOff,
+  PanelLeftClose,
+  PanelLeftOpen,
   Printer,
   Search,
 } from 'lucide-react';
@@ -34,6 +37,8 @@ export function ProblemSetsSection() {
   const [expandAllSolutions, setExpandAllSolutions] = useState(false);
   const [problemCount, setProblemCount] = useState(0);
   const [activeProblemNumber, setActiveProblemNumber] = useState<number | null>(null);
+  const [showArchive, setShowArchive] = useState(true);
+  const [mobileArchiveOpen, setMobileArchiveOpen] = useState(false);
 
   const fetchProblemSets = useCallback(async () => {
     setLoading(true);
@@ -119,7 +124,7 @@ export function ProblemSetsSection() {
         printHidden
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 print:py-2">
+      <section className="mx-auto max-w-7xl px-3 py-7 sm:px-6 sm:py-9 lg:px-8 print:py-2">
         {/* Filter & Search Toolbar */}
         <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
           <select
@@ -151,7 +156,7 @@ export function ProblemSetsSection() {
             />
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex flex-wrap shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setSortOrder((s) => (s === 'newest' ? 'oldest' : 'newest'))}
@@ -178,16 +183,34 @@ export function ProblemSetsSection() {
                 </>
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowArchive((v) => !v)}
+              className="hidden lg:inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {showArchive ? (
+                <>
+                  <PanelLeftClose className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                  Hide Index
+                </>
+              ) : (
+                <>
+                  <PanelLeftOpen className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  Show Index
+                </>
+              )}
+            </button>
           </div>
         </div>
 
         {loading ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
+            <div className="space-y-3">
               <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
               <div className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
             </div>
-            <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:col-span-8" />
+            <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
           </div>
         ) : errorMsg ? (
           <div className="mt-8 rounded-xl border border-rose-200 bg-white p-8 text-center dark:border-rose-800 dark:bg-slate-900">
@@ -212,9 +235,43 @@ export function ProblemSetsSection() {
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div
+            className={`mt-6 grid grid-cols-1 gap-6 lg:items-start ${
+              showArchive
+                ? 'lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-7'
+                : 'lg:grid-cols-1'
+            }`}
+          >
+            {/* Mobile Archive Accordion Toggle */}
+            <div className="lg:hidden print:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileArchiveOpen((v) => !v)}
+                aria-expanded={mobileArchiveOpen}
+                className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <span className="truncate">
+                    {activeSet ? `${activeSet.setCode} · ${activeSet.discipline}` : 'Problem Set Archive'} ({filteredSets.length})
+                  </span>
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                    mobileArchiveOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+
             {/* Left Archive Index */}
-            <aside className="space-y-2.5 lg:sticky lg:top-20 lg:col-span-4 print:hidden">
+            <aside
+              aria-label="Published problem sets archive"
+              className={`space-y-2.5 lg:sticky lg:top-20 print:hidden ${
+                mobileArchiveOpen ? 'block' : 'hidden'
+              } ${showArchive ? 'lg:block' : 'lg:hidden'}`}
+            >
               <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                 <span>Published Archive</span>
                 <span>
@@ -222,14 +279,17 @@ export function ProblemSetsSection() {
                 </span>
               </div>
 
-              <div className="max-h-[540px] divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+              <div className="max-h-[58vh] lg:max-h-[70vh] divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
                 {filteredSets.map((item) => {
                   const isSelected = activeSet?.id === item.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setActiveId(item.id)}
+                      onClick={() => {
+                        setActiveId(item.id);
+                        setMobileArchiveOpen(false);
+                      }}
                       className={`block w-full px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-blue-50/75 dark:bg-blue-950/50'
@@ -242,7 +302,7 @@ export function ProblemSetsSection() {
                         </span>
                         <span>{item.difficulty}</span>
                       </div>
-                      <h2 className="mt-1 line-clamp-2 font-latex text-[14.5px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                      <h2 className="mt-1 line-clamp-2 font-latex text-[14px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
                         <LatexInlineText text={item.title} />
                       </h2>
                       <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
@@ -256,7 +316,7 @@ export function ProblemSetsSection() {
 
             {/* Right Manuscript Canvas */}
             {activeSet && (
-              <article className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900 print:border-slate-200 print:bg-white print:text-slate-900">
+              <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-7 lg:p-9 dark:border-slate-800 dark:bg-slate-900 print:border-slate-200 print:bg-white print:p-0 print:text-slate-900">
                 <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-start">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -322,7 +382,7 @@ export function ProblemSetsSection() {
                   </div>
                 )}
 
-                <div className="mt-4">
+                <div className="mt-5">
                   <LatexDocument
                     source={activeSet.bodyTex}
                     defaultRevealSolutions={expandAllSolutions}

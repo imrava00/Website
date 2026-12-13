@@ -857,8 +857,8 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                         Key Identities &amp; Convergence Criteria
                       </h3>
-                      <div className="mt-3.5 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
-                        <table className="w-full border-collapse text-left text-[14.5px] sm:text-[15px]">
+                      <div className="mt-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                        <table className="w-full min-w-[540px] border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
                               <th className="px-3 py-3 sm:px-4">Rule / Identity</th>

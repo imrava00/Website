@@ -206,13 +206,13 @@
   }
 
   .katex-display {
-    margin: 0.25rem 0;
+    margin: 0.2rem 0;
     overflow: visible;
     max-width: 100%;
   }
 
   .katex-display > .katex {
-    font-size: 1.12em;
+    font-size: 1.08em;
     white-space: normal;
     max-width: 100%;
   }
@@ -221,8 +221,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: center;
-    row-gap: 0.45rem;
+    justify-content: safe center;
+    row-gap: 0.6rem;
   }
 
   .katex-wrap .katex-html {
@@ -234,7 +234,7 @@
 
   @media (max-width: 640px) {
     .katex-display > .katex {
-      font-size: clamp(0.84em, 3.4vw, 1.08em);
+      font-size: clamp(0.86em, 3.6vw, 1.05em);
     }
   }
 }
