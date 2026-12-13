@@ -3443,7 +3443,7 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
           String.raw`Apply the product, quotient, chain, implicit, and logarithmic differentiation rules cleanly to composite physical functions.`,
           String.raw`Classify stationary points ($f'(x_0) = 0$) and inflection points ($f''(x_0) = 0$) to locate energy minima and activation maxima.`,
         ],
-        overviewTex: String.raw`Differential calculus measures how a physical observable $f(x)$ responds to an infinitesimal change in a control coordinate, whether that is concentration evolving in time $d[\mathrm{A}]/dt$, intermolecular potential energy $V(r)$ varying with bond length, or molar free energy shifting with temperature. In Mary Boas's curriculum, single-variable differentiation acts as the workhorse behind Taylor series (§ 1.4), partial derivatives (Chapter 5), and differential equations (Chapter 9). Mastering limits, exact differentiation rules, and curvature diagnostics prepares every physical derivation that follows.`,
+        overviewTex: String.raw`Differential calculus measures how a physical observable $f(x)$ responds to an infinitesimal change in a control coordinate, whether that is concentration evolving in time $d[\mathrm{A}]/dt$, intermolecular potential energy $V(r)$ varying with bond length, or molar free energy shifting with temperature. The derivative $f'(x)$ is the slope of the tangent line to the curve $y = f(x)$ at a point $x$, and the second derivative $f''(x)$ measures local curvature. The Fundamental Theorem of Calculus connects derivatives to integrals, allowing us to compute areas under curves and solve differential equations.`,
         lectureBlocks: [
           {
             id: '4-1-limits',
@@ -3667,7 +3667,7 @@ $$[\mathrm{B}]_{\max} = [\mathrm{A}]_0 \dfrac{k_1}{k_2 - k_1}\left(1 - \dfrac{k_
           String.raw`Evaluate integrals systematically using $u$-substitution, integration by parts (including tabular/cyclic integrals), trigonometric identities, and partial fractions.`,
           String.raw`Exploit even/odd symmetry and change-of-limits invariance to eliminate unnecessary algebra in symmetric physics integrals.`,
         ],
-        overviewTex: String.raw`While differentiation extracts local rates of change, integration reconstructs cumulative physical totals, including reversible work $w = -\int P\,dV$, integrated kinetic rate laws, quantum expectation values $\langle x^2 \rangle$, and Fourier coefficients. In Boas's approach, fluency means recognizing which structural tool unlocks an integral immediately: symmetry, substitution, integration by parts, trigonometric reduction, or partial fractions, backed up by Leibniz differentiation under the integral sign whenever limits depend on a parameter.`,
+        overviewTex: String.raw`While differentiation extracts local rates of change, integration reconstructs cumulative physical totals, including reversible work $w = -\int P\,dV$, integrated kinetic rate laws, quantum expectation values $\langle x^2 \rangle$, and Fourier coefficients. The **Fundamental Theorem of Calculus (FTC)** connects these two operations, allowing us to compute definite integrals via antiderivatives. Systematic techniques such as $u$-substitution, integration by parts, trigonometric reduction, and partial fraction decomposition cover nearly all closed-form integrals encountered in physical chemistry.`,
         lectureBlocks: [
           {
             id: '4-2-ftc',
@@ -3882,7 +3882,7 @@ Setting $a = 0$ and $b = 0$ leaves $w_{\mathrm{rev}}^{\mathrm{ideal}} = -nRT\ln(
           String.raw`Evaluate Gaussian moments $\int_{-\infty}^\infty x^{2n}e^{-\alpha x^2}\,dx$ and radial Gamma integrals $\int_0^\infty r^n e^{-cr}\,dr$ via differentiation with respect to a parameter.`,
           String.raw`Approximate non-elementary definite integrals using the Trapezoidal and Simpson's $1/3$ quadrature rules and compute physical arc lengths and average values.`,
         ],
-        overviewTex: String.raw`Quantum orbitals extend to $r \to \infty$, Maxwell–Boltzmann speeds range over $[0, \infty)$, and real spectra require integrating experimental data or non-elementary functions such as $e^{-x^2}$. Section 4.3 bridges exact calculus with physical normalization and numerical computation: classifying improper integrals by rigorous limits, unlocking Boas's signature trick of differentiating under the integral sign with respect to a parameter $\alpha$, and bounding numerical approximations with Trapezoidal and Simpson quadrature.`,
+        overviewTex: String.raw`Quantum orbitals extend to $r \to \infty$, Maxwell–Boltzmann speeds range over $[0, \infty)$, and real spectra require integrating experimental data or non-elementary functions such as $e^{-x^2}$. Section 4.3 bridges exact calculus with physical normalization and numerical computation: classifying improper integrals by rigorous limits, evaluating Gaussian and radial integrals via parameter differentiation, and approximating definite integrals with Newton–Cotes quadrature rules for arc lengths and physical averages.`,
         lectureBlocks: [
           {
             id: '4-3-improper',
@@ -4797,7 +4797,7 @@ Integrating first with respect to $\eta$ gives $\partial_\xi u = \phi(\xi)$, and
         ],
         overviewTex: String.raw`Whenever we map one coordinate grid $(u, v)$ onto another $(x, y)$, a small coordinate rectangle of area $du\,dv$ stretches and shears into a parallelogram in $(x, y)$-space. The local ratio of mapped area to parameter area is governed by a determinant of partial derivatives called the **Jacobian**.
 
-Beyond supplying the $r\,dr\,d\theta$ and $r^2\sin\theta\,dr\,d\theta\,d\phi$ stretching factors required in multiple integrals (Chapter 6), Jacobians serve a second superpower emphasized by Mary Boas and thermodynamicists alike: **any partial derivative is a ratio of two Jacobians**, turning messy multi-variable thermodynamic proofs (like $C_P - C_V = T V \alpha^2 / \kappa_T$) into clean 3-line determinant algebra.`,
+Beyond supplying the $r\,dr\,d\theta$ and $r^2\sin\theta\,dr\,d\theta\,d\phi$ stretching factors required in multiple integrals (Chapter 6), Jacobians serve a second superpower widely used in thermodynamics: **any partial derivative is a ratio of two Jacobians**, turning messy multi-variable thermodynamic proofs (like $C_P - C_V = T V \alpha^2 / \kappa_T$) into clean 3-line determinant algebra.`,
         lectureBlocks: [
           {
             id: '5-3-jacobian-algebra',
@@ -5019,7 +5019,7 @@ Inverting both sides proves $\dfrac{\kappa_T}{\kappa_S} = \dfrac{C_P}{C_V} = \ga
         ],
         overviewTex: String.raw`In chemical thermodynamics, molecular geometry optimization, and statistical mechanics, nature seeks **extrema**: molecules relax to minima on potential energy surfaces $V(\mathbf{R})$ while crossing first-order saddle points (transition states), canonical ensembles maximize entropy $S$ at fixed mean energy $\langle E\rangle$, and reacting mixtures minimize Gibbs free energy $G$ subject to elemental conservation.
 
-Section 5.4 brings together the three central optimization and calculus tools of Mary Boas Chapter 4: unconstrained **Hessian classification** of multivariable extrema, **Lagrange multipliers** for algebraic constraints, and **Leibniz's rule for differentiation under the integral sign**, which turns parameter-dependent integrals and partition functions into algebraic differentiation.`,
+Section 5.4 brings together the three central optimization and calculus tools: unconstrained **Hessian classification** of multivariable extrema, **Lagrange multipliers** for algebraic constraints, and **Leibniz's rule for differentiation under the integral sign**, which turns parameter-dependent integrals and partition functions into algebraic differentiation.`,
         lectureBlocks: [
           {
             id: '5-4-hessian-extrema',
@@ -5257,7 +5257,7 @@ which rearranges directly to $K_P = e^{-\Delta_r G^\circ / (RT)}$.`,
         ],
         overviewTex: String.raw`Single integrals accumulate a quantity along one line segment $[a, b]$. In physical chemistry and applied mathematics, we constantly accumulate densities across two-dimensional planes and surfaces: electron probability $|\psi(x, y)|^2$ inside a quantum well, surface catalyst loading $\sigma(x, y)$ on an electrode, or joint molecular velocity probability $P(v_x, v_y)$ in a planar gas.
 
-Following Mary Boas Chapter 5, Section 6.1 develops **double integrals** $\iint_D f(x, y)\,dA$ as limits of 2D Riemann sums and reduces them to sequential one-dimensional integrals via **Fubini's Theorem**. Mastering how to sketch a region $D$ and reverse between vertical ($dy\,dx$) and horizontal ($dx\,dy$) slices turns seemingly impossible integrals such as $\int_0^1 \int_y^1 e^{-x^2}\,dx\,dy$ into one-line calculations.`,
+Section 6.1 formulates double integrals $\iint_D f(x, y)\,dA$ via 2D Riemann sums and applies Fubini's Theorem to evaluate them as iterated integrals. Sketching the region $D$ and reversing integration order between $dy\,dx$ and $dx\,dy$ turns integrals like $\int_0^1 \int_y^1 e^{-x^2}\,dx\,dy$ into quick, direct computations.`,
         lectureBlocks: [
           {
             id: '6-1-fubini-iterated',
@@ -5378,7 +5378,7 @@ Dividing by $\operatorname{Area}(T) = \dfrac{E^2}{2}$ gives $\langle xy \rangle 
           {
             id: 'prob-6-1-2',
             number: '6.1.2',
-            title: String.raw`Boas's Sine-Ratio Order Reversal`,
+            title: String.raw`Sine-Ratio Order Reversal`,
             difficulty: 'Standard',
             promptTex: String.raw`Evaluate the iterated integral $\displaystyle I = \int_0^{\pi/2} \int_x^{\pi/2} \dfrac{\sin y}{y}\,dy\,dx$.`,
             hintTex: String.raw`In the $xy$-plane, $0 \le x \le \pi/2$ and $x \le y \le \pi/2$ describes the triangle $0 \le x \le y \le \pi/2$.`,
@@ -5466,9 +5466,9 @@ because $\sin u \sin 2u = \frac{1}{2}(\cos u - \cos 3u)$ vanishes identically wh
           String.raw`Evaluate moments of inertia $I_z = \iiint_V (x^2 + y^2)\rho\,dV$, and apply Steiner's parallel-axis theorem and the perpendicular-axis theorem.`,
           String.raw`Connect moments of inertia and reduced mass directly to molecular rotational constants $B = \dfrac{h}{8\pi^2 c I}$ and rigid-rotor energy levels.`,
         ],
-        overviewTex: String.raw`Moving from two dimensions to three dimensions replaces area elements $dA = dx\,dy$ with the Cartesian volume element $dV = dx\,dy\,dz$. Following Mary Boas Sections 5.2 and 5.3, triple integrals evaluate 3D volumes, total mass or electron charge from variable density $\rho(x, y, z)$, centers of mass, and **moments of inertia**.
+        overviewTex: String.raw`Moving from two dimensions to three dimensions replaces area elements $dA = dx\,dy$ with the Cartesian volume element $dV = dx\,dy\,dz$. Sections 5.2 and 5.3, triple integrals evaluate 3D volumes, total mass or electron charge from variable density $\rho(x, y, z)$, centers of mass, and **moments of inertia**.
 
-In physical chemistry and spectroscopy, rotational energy spacings $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ and microwave rotational constants $B = \dfrac{h}{8\pi^2 c I}$ depend inversely on the principal moments of inertia $I_a, I_b, I_c$. Using Boas's integral definitions alongside the **parallel-axis theorem** and **perpendicular-axis theorem** lets us determine inertial constants for both continuous solids and discrete polyatomic molecules cleanly.`,
+In physical chemistry and spectroscopy, rotational energy spacings $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ and microwave rotational constants $B = \dfrac{h}{8\pi^2 c I}$ depend inversely on the principal moments of inertia $I_a, I_b, I_c$. Using moment-of-inertia integrals together with the parallel-axis theorem and perpendicular-axis theorem provides a clean way to find rotational inertia parameters for both continuous rigid bodies and discrete polyatomic molecules.`,
         lectureBlocks: [
           {
             id: '6-2-triple-projection',
@@ -5683,7 +5683,7 @@ Since rotational constants satisfy $B \propto \dfrac{1}{I_x}$ and $C \propto \df
           String.raw`Set up cylindrical ($dV = r\,dr\,d\theta\,dz$) and spherical ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$) integrals cleanly using physics conventions.`,
           String.raw`Normalize 3D hydrogenic atomic orbitals and the Maxwell-Boltzmann speed distribution via spherical shell integration.`,
         ],
-        overviewTex: String.raw`Cartesian boxes rarely match atomic, molecular, or statistical geometry. In Mary Boas Section 5.4, changing coordinates transforms curved boundaries into simple rectangles or boxes while introducing the local **Jacobian stretching factor** $|\det J|$ inside the integrand.
+        overviewTex: String.raw`Cartesian boxes rarely match atomic, molecular, or statistical geometry. Changing coordinates transforms curved boundaries into simple rectangles or boxes while introducing the local **Jacobian stretching factor** $\vert{}\det J\vert{}$ inside the integrand..
 
 This section covers the three indispensable curvilinear coordinate systems of chemistry and physics: **polar** ($dA = r\,dr\,d\theta$, which unlocks the Gaussian integral trick), **cylindrical** ($dV = r\,dr\,d\theta\,dz$), and **spherical** ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$, which separates radial wavefunctions $R_{nl}(r)$ from spherical harmonics $Y_l^m(\theta, \phi)$ and converts 3D Maxwell-Boltzmann velocity vectors into molecular speeds).`,
         lectureBlocks: [
@@ -5699,14 +5699,14 @@ In three dimensions, $\iiint_V f(x, y, z)\,dx\,dy\,dz = \iiint_{V^*} f(\mathbf{r
             heading: 'Polar Coordinates, Cylindrical Coordinates, and the Gaussian Integral',
             bodyTex: String.raw`For **2D polar coordinates** ($x = r\cos\theta$, $y = r\sin\theta$) and **3D cylindrical coordinates** ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$), the Jacobian determinant is $r \ge 0$, yielding:
 $$dA = r\,dr\,d\theta, \qquad dV = r\,dr\,d\theta\,dz \qquad \bigl(r^2 = x^2 + y^2\bigr).$$
-A flagship Boas application is evaluating the **Gaussian integral** $I = \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx$ ($\alpha > 0$) by squaring it into a 2D separable integral over $\mathbb{R}^2$ and switching to polar coordinates:
+A canonical application of polar coordinate substitution is evaluating the **Gaussian integral** $I = \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx$ ($\alpha > 0$) by squaring it into a separable 2D integral over $\mathbb{R}^2$:
 $$I^2 = \left(\int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx\right)\left(\int_{-\infty}^{\infty} e^{-\alpha y^2}\,dy\right) = \int_0^{2\pi} \int_0^\infty e^{-\alpha r^2}\,r\,dr\,d\theta = 2\pi \left[-\dfrac{e^{-\alpha r^2}}{2\alpha}\right]_0^\infty = \dfrac{\pi}{\alpha},$$
 which yields $\int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{\alpha}}$ immediately, even though $e^{-\alpha x^2}$ has no elementary antiderivative in 1D!`,
           },
           {
             id: '6-3-spherical-orbitals',
             heading: 'Spherical Coordinates, Solid Angle, and Atomic Orbitals',
-            bodyTex: String.raw`Following Mary Boas and physics/chemistry convention, **spherical coordinates** $(r, \theta, \phi)$ measure radial distance $r \ge 0$, polar colatitude $\theta \in [0, \pi]$ from the $+z$ axis, and azimuthal angle $\phi \in [0, 2\pi)$ around the $z$-axis:
+            bodyTex: String.raw`In physics/chemistry convention, **spherical coordinates** $(r, \theta, \phi)$ measure radial distance $r \ge 0$, polar colatitude $\theta \in [0, \pi]$ from the $+z$ axis, and azimuthal angle $\phi \in [0, 2\pi)$ around the $z$-axis:
 $$x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta, \qquad dV = r^2\sin\theta\,dr\,d\theta\,d\phi.$$
 Note carefully that $\sin\theta \ge 0$ over $[0, \pi]$ and the angular integral over a full sphere gives the solid angle $\int_0^{2\pi} \int_0^\pi \sin\theta\,d\theta\,d\phi = 4\pi$.
 
@@ -5887,7 +5887,7 @@ showing that nearly $95\%$ of the $2s$ electron density resides beyond the radia
           String.raw`Evaluate surface areas, curved shell masses/centroids, and scalar surface integrals $\iint_S g(x, y, z)\,d\sigma$.`,
           String.raw`Connect scalar surface elements $d\sigma$ directly to oriented vector flux $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma$ for Chapter 7.`,
         ],
-        overviewTex: String.raw`In single-variable calculus, arc length $ds = \sqrt{1 + (y')^2}\,dx$ stretches a horizontal increment $dx$ along a slanted tangent line. In Mary Boas Section 5.5, **surface integrals** generalize arc length to curved two-dimensional surfaces $S \subset \mathbb{R}^3$: a flat coordinate cell $du\,dv$ maps onto a tilted tangent parallelogram of area $d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv$.
+        overviewTex: String.raw`In single-variable calculus, arc length $ds = \sqrt{1 + (y')^2}\,dx$ stretches a horizontal increment $dx$ along a slanted tangent line. Surface integrals generalize arc length to curved two-dimensional surfaces $S \subset \mathbb{R}^3$: a flat coordinate cell $du\,dv$ maps onto a tilted tangent parallelogram of area $d\sigma = \Vert{}\mathbf{r}_u \times \mathbf{r}_v\Vert{}\,du\,dv$..
 
 Understanding how $d\sigma$ stretches a shadow area $dx\,dy$ by $\sec\gamma = \sqrt{1 + z_x^2 + z_y^2}$ lets us integrate surface charge densities, interfacial free energies on curved droplets, and spherical shell moments of inertia, while building the exact geometric foundation for flux, Gauss's theorem, and Stokes' theorem in Chapter 7.`,
         lectureBlocks: [
@@ -5903,7 +5903,7 @@ Whenever $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$, the surface is smoo
             heading: 'Explicit Surfaces $z = f(x, y)$ and the Secant Tilt Factor',
             bodyTex: String.raw`When $S$ is given explicitly as a graph $z = f(x, y)$ above a shadow region $D_{xy}$, choosing parameters $u = x$ and $v = y$ gives $\mathbf{r}(x, y) = \bigl(x, y, f(x, y)\bigr)$, with tangents $\mathbf{r}_x = (1, 0, f_x)$ and $\mathbf{r}_y = (0, 1, f_y)$. Their cross product is the upward normal $\mathbf{N} = \mathbf{r}_x \times \mathbf{r}_y = (-f_x, -f_y, 1)$, so:
 $$d\sigma = \sqrt{1 + \left(\dfrac{\partial f}{\partial x}\right)^2 + \left(\dfrac{\partial f}{\partial y}\right)^2}\,dx\,dy = \sec\gamma\,dx\,dy,$$
-where $\gamma$ is the angle between the local surface normal $\mathbf{N}$ and the vertical unit vector $\hat{\mathbf{k}}$, satisfying $\cos\gamma = \dfrac{|\mathbf{N}\cdot\hat{\mathbf{k}}|}{\|\mathbf{N}\|} = \dfrac{1}{\sqrt{1 + f_x^2 + f_y^2}}$. More generally, for an implicit level surface $F(x, y, z) = c$ projecting onto $D_{xy}$, the gradient $\nabla F$ points along the normal, giving Boas's universal projection formula:
+where $\gamma$ is the angle between the local surface normal $\mathbf{N}$ and the vertical unit vector $\hat{\mathbf{k}}$, satisfying $\cos\gamma = \dfrac{|\mathbf{N}\cdot\hat{\mathbf{k}}|}{\|\mathbf{N}\|} = \dfrac{1}{\sqrt{1 + f_x^2 + f_y^2}}$. More generally, for an implicit level surface $F(x, y, z) = c$ projecting onto $D_{xy}$, the gradient $\nabla F$ points along the normal, giving the universal projection formula:
 $$d\sigma = \dfrac{\|\nabla F\|}{|\nabla F \cdot \hat{\mathbf{k}}|}\,dx\,dy \qquad \text{(provided } F_z \neq 0\text{)}.$$`,
           },
           {
