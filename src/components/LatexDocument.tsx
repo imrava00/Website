@@ -31,8 +31,8 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div className="my-3.5 flex items-center gap-3 overflow-x-auto rounded-lg bg-slate-50/80 px-4 py-3 dark:bg-slate-800/70">
-      <div ref={ref} className="min-w-0 flex-1 overflow-x-auto text-center text-slate-900 dark:text-slate-100" />
+    <div className="my-3.5 flex items-center gap-3 rounded-lg bg-slate-50/80 px-4 py-3 dark:bg-slate-800/70">
+      <div ref={ref} className="min-w-0 flex-1 text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
           ({equationNumber})

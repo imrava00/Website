@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { KatexProse } from './KatexInline';
+import { PageHeader } from './PageHeader';
 
 type TrackFilterId = 'all' | 'math-olympiad' | 'chem-olympiad' | 'international-exams';
 
@@ -173,22 +174,11 @@ export function CompetitionsSection() {
   return (
     <div className="bg-slate-50 dark:bg-slate-950">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
-              Teaching &amp; Olympiad Tutoring
-            </p>
-            <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
-              Mentorship
-            </h1>
-            <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 sm:text-[17px] dark:text-slate-300">
-              A simple overview of national and international mathematics and chemistry olympiad
-              mentorship, alongside ongoing IB Chemistry tutoring.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Teaching & Olympiad Tutoring"
+        title="Mentorship"
+        description="A simple overview of national and international mathematics and chemistry olympiad mentorship, alongside ongoing IB Chemistry tutoring."
+      />
 
       {/* Main Content */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

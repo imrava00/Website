@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type { PageId } from '../App';
+import { PageHeader } from './PageHeader';
 import {
   ALL_CHAPTERS,
   CHEMISTRY_TOOLS,
@@ -722,20 +723,11 @@ export function ChemistryToolsSection({
       {/* Tools Hub Overview vs. Dedicated Tool View */}
       {isOverview ? (
         <>
-          <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-blue-700 dark:text-blue-400">Interactive Reference Suite</p>
-                <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
-                  Chemistry Tools
-                </h1>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                  Interactive 3D laboratory simulations and theoretical chemistry models organized by
-                  chapter.
-                </p>
-              </div>
-            </div>
-          </section>
+          <PageHeader
+            kicker="Interactive Reference Suite"
+            title="Chemistry Tools"
+            description="Interactive 3D laboratory experiments and theoretical chemistry models organized by chapter across atomic structure, bonding, and equilibria."
+          />
 
           <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 dark:border-slate-800 dark:bg-slate-950">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

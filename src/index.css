@@ -205,8 +205,37 @@
     font-size: 1.03em;
   }
 
-  .katex-display .katex {
+  .katex-display {
+    margin: 0.25rem 0;
+    overflow: visible;
+    max-width: 100%;
+  }
+
+  .katex-display > .katex {
     font-size: 1.12em;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .katex-display > .katex > .katex-html {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    row-gap: 0.45rem;
+  }
+
+  .katex-wrap .katex-html {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: 0.35rem;
+  }
+
+  @media (max-width: 640px) {
+    .katex-display > .katex {
+      font-size: clamp(0.84em, 3.4vw, 1.08em);
+    }
   }
 }
 

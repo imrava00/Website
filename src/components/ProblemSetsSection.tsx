@@ -10,6 +10,7 @@ import {
 import { SEED_PROBLEM_SETS } from '../data/seedProblemSets';
 import type { ProblemSetDiscipline, ProblemSetEntry } from '../types/problemSets';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
+import { PageHeader } from './PageHeader';
 
 type DisciplineFilter = 'all' | ProblemSetDiscipline;
 
@@ -111,22 +112,12 @@ export function ProblemSetsSection() {
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 print:hidden">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
-              Olympiad &amp; Research Preparation
-            </p>
-            <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
-              Problem Sets
-            </h1>
-            <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400 sm:text-[17px]">
-              Curated problem sets in Olympiad chemistry, physical chemistry, physics, and
-              mathematics, complete with step-by-step solutions.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Olympiad & Research Preparation"
+        title="Problem Sets"
+        description="Curated problem sets in Olympiad chemistry, physical chemistry, physics, and mathematics, complete with step-by-step solutions."
+        printHidden
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 print:py-2">
         {/* Filter & Search Toolbar */}

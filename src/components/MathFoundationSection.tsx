@@ -26,6 +26,7 @@ import {
 import { KatexInline } from './KatexInline';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { MathFoundationVisuals } from './MathFoundationVisuals';
+import { PageHeader } from './PageHeader';
 
 interface MathFoundationSectionProps {
   onNavigate: (page: PageId) => void;
@@ -164,23 +165,12 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {/* Header */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 print:hidden">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
-              Progressive Lecture Notes · Mary L. Boas
-            </p>
-            <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
-              Mathematical Foundation
-            </h1>
-            <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400 sm:text-[17px]">
-              Step-by-step mathematical methods structured chapter by chapter and section by
-              section, moving from foundational definitions and proofs to worked examples and
-              independent practice problems.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Progressive Lecture Notes"
+        title="Mathematical Foundation"
+        description="Step-by-step mathematical methods organized by chapter and section, moving from foundational proofs to worked examples and practice sets."
+        printHidden
+      />
 
       {/* Main Split Textbook Workspace */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 print:py-2">
@@ -235,7 +225,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     value={syllabusQuery}
                     onChange={(e) => setSyllabusQuery(e.target.value)}
                     placeholder="Filter chapters or sections..."
-                    aria-label="Filter Boas syllabus"
+                    aria-label="Filter syllabus"
                     className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-3 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
                 </div>
@@ -438,7 +428,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                   <div
                     role="tablist"
                     aria-label="Section study mode"
-                    className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                    className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-slate-800"
                   >
                     <button
                       type="button"
@@ -529,10 +519,90 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                         className="mt-9 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          Visual Intuition: Watch Terms &amp; Partial Sums Evolve
+                          {activeSection.visualId === 'argand-conjugate-geometry'
+                            ? 'Visual Intuition: Argand Plane & Conjugate Geometry'
+                            : activeSection.visualId === 'euler-roots-unity'
+                            ? "Visual Intuition: Euler's Circle & Roots of Unity"
+                            : activeSection.visualId === 'complex-log-hyperbolic'
+                            ? 'Visual Intuition: Complex Logarithms & Hyperbolic Bridge'
+                            : activeSection.visualId === 'matrix-algebra-transforms'
+                            ? 'Visual Intuition: Matrix Transformations & Invertibility'
+                            : activeSection.visualId === 'linear-systems-rref'
+                            ? 'Visual Intuition: Row Reduction, Rank & Intersection Geometry'
+                            : activeSection.visualId === 'determinants-inner-products'
+                            ? 'Visual Intuition: Signed Volume & Gram-Schmidt Orthogonalization'
+                            : activeSection.visualId === 'eigenvalues-diagonalization'
+                            ? 'Visual Intuition: Eigenvectors, Invariant Axes & Spectrum'
+                            : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                          {activeSection.visualId === 'alternating-series-bounds' ? (
+                          {activeSection.visualId === 'argand-conjugate-geometry' ? (
+                            <>
+                              Move the real coordinate <KatexInline tex="x = \operatorname{Re} z" />{' '}
+                              and imaginary coordinate <KatexInline tex="y = \operatorname{Im} z" />{' '}
+                              to watch the complex conjugate <KatexInline tex="z^*" />, modulus{' '}
+                              <KatexInline tex="|z|" />, argument <KatexInline tex="\theta" />, and
+                              reciprocal <KatexInline tex="z^{-1}" /> respond geometrically in the
+                              Argand plane.
+                            </>
+                          ) : activeSection.visualId === 'euler-roots-unity' ? (
+                            <>
+                              Sweep the angle <KatexInline tex="\theta" /> and exponent{' '}
+                              <KatexInline tex="n" /> on the unit circle to visualize De Moivre
+                              rotations <KatexInline tex="(e^{i\theta})^n = e^{in\theta}" /> and the
+                              symmetric regular <KatexInline tex="n" />-gon formed by the{' '}
+                              <KatexInline tex="n" />-th roots of unity.
+                            </>
+                          ) : activeSection.visualId === 'complex-log-hyperbolic' ? (
+                            <>
+                              Adjust the modulus <KatexInline tex="r = |z|" /> and principal
+                              argument <KatexInline tex="\theta" /> to watch the{' '}
+                              <KatexInline tex="2\pi i" /> sheet structure of{' '}
+                              <KatexInline tex="\ln z" /> and the branch-cut jump across{' '}
+                              <KatexInline tex="(-\infty, 0]" />, or switch modes to compare
+                              hyperbolic curves against circular functions.
+                            </>
+                          ) : activeSection.visualId === 'matrix-algebra-transforms' ? (
+                            <>
+                              Adjust the matrix entries <KatexInline tex="a_{11}, a_{12}, a_{21}, a_{22}" />{' '}
+                              or pick a matrix preset to watch how <KatexInline tex="A" /> maps the
+                              basis vectors <KatexInline tex="\mathbf{e}_1, \mathbf{e}_2" /> and the
+                              unit square, and see when <KatexInline tex="A^{-1}" /> exists or
+                              collapses at <KatexInline tex="ad - bc = 0" />.
+                            </>
+                          ) : activeSection.visualId === 'linear-systems-rref' ? (
+                            <>
+                              Tune the coefficients <KatexInline tex="a_{21}, a_{22}, b_2" /> of the
+                              second equation to watch the live reduced row echelon form{' '}
+                              <KatexInline tex="\operatorname{rref}[A\mid\mathbf{b}]" />, matrix
+                              rank, and geometric intersection transition between unique, infinite,
+                              and inconsistent solution regimes.
+                            </>
+                          ) : activeSection.visualId === 'determinants-inner-products' ? (
+                            <>
+                              Move the endpoints of <KatexInline tex="\mathbf{u}" /> and{' '}
+                              <KatexInline tex="\mathbf{v}" /> to see how{' '}
+                              <KatexInline tex="\det[\mathbf{u}\ \mathbf{v}]" /> tracks signed
+                              parallelogram area and orientation, or switch to Gram-Schmidt mode to
+                              subtract the orthogonal projection and build{' '}
+                              <KatexInline tex="\mathbf{v}_{\perp}" />.
+                            </>
+                          ) : activeSection.visualId === 'eigenvalues-diagonalization' ? (
+                            <>
+                              Sweep the probe vector <KatexInline tex="\mathbf{u}(\theta)" /> around
+                              the unit circle or adjust the entries of{' '}
+                              <KatexInline tex="A" /> to locate invariant eigendirections where{' '}
+                              <KatexInline tex="A\mathbf{u} = \lambda\mathbf{u}" />, and compare
+                              symmetric, defective, and complex spectral regimes.
+                            </>
+                          ) : activeSection.visualId === 'taylor-series-approximation' ? (
+                            <>
+                              Increase the polynomial degree <KatexInline tex="N" /> and move the
+                              probe coordinate <KatexInline tex="x" /> to compare the exact curve{' '}
+                              <KatexInline tex="f(x)" /> against <KatexInline tex="T_N(x)" /> inside
+                              and outside the radius of convergence <KatexInline tex="R" />.
+                            </>
+                          ) : activeSection.visualId === 'alternating-series-bounds' ? (
                             <>
                               Adjust the exponent <KatexInline tex="p" /> and cutoff index{' '}
                               <KatexInline tex="N" /> to see how alternating partial sums{' '}
@@ -787,25 +857,25 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                         Key Identities &amp; Convergence Criteria
                       </h3>
-                      <div className="mt-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-                        <table className="w-full min-w-[540px] border-collapse text-left text-[15px]">
+                      <div className="mt-3.5 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
+                        <table className="w-full border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                              <th className="px-4 py-3">Rule / Identity</th>
-                              <th className="px-4 py-3">Mathematical Statement</th>
-                              <th className="px-4 py-3">Validity &amp; Scope</th>
+                              <th className="px-3 py-3 sm:px-4">Rule / Identity</th>
+                              <th className="px-3 py-3 sm:px-4">Mathematical Statement</th>
+                              <th className="px-3 py-3 sm:px-4">Validity &amp; Scope</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                             {activeSection.formulaSheet?.map((item) => (
                               <tr key={item.name}>
-                                <td className="px-4 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
+                                <td className="px-3 py-3.5 align-top font-semibold text-slate-900 sm:px-4 dark:text-slate-100">
                                   <LatexInlineText text={item.name} />
                                 </td>
-                                <td className="px-4 py-3.5 text-slate-900 dark:text-slate-100">
-                                  <KatexInline tex={item.formulaTex} />
+                                <td className="px-3 py-3.5 align-top text-slate-900 sm:px-4 dark:text-slate-100">
+                                  <KatexInline tex={item.formulaTex} className="katex-wrap" />
                                 </td>
-                                <td className="px-4 py-3.5 text-[13.5px] text-slate-600 dark:text-slate-300">
+                                <td className="px-3 py-3.5 align-top text-[13.5px] text-slate-600 sm:px-4 dark:text-slate-300">
                                   <LatexInlineText text={item.conditionNote} />
                                 </td>
                               </tr>

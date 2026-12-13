@@ -13,7 +13,7 @@ export function ToolChapterKicker({ toolId }: ToolChapterKickerProps) {
       : 'text-blue-700 dark:text-blue-400';
 
   return (
-    <p className={`text-xs font-medium ${accentClass}`}>
+    <p className={`text-[13px] font-semibold ${accentClass}`}>
       <span>{tool.moduleCode}</span>
       <span aria-hidden="true" className="mx-1.5 text-slate-400 dark:text-slate-600">
         ·
