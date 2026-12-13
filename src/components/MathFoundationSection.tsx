@@ -66,6 +66,9 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     1: true,
     2: true,
     3: true,
+    4: true,
+    5: true,
+    6: true,
   }));
 
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
@@ -185,7 +188,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
             <span className="flex items-center gap-2 min-w-0">
               <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
               <span className="truncate">
-                Syllabus Index · § {activeSection.sectionCode} {activeSection.title}
+                Syllabus Index · § {activeSection.sectionCode} <LatexInlineText text={activeSection.title} />
               </span>
             </span>
             <ChevronDown
@@ -295,7 +298,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                                     §{section.sectionCode}
                                   </span>
                                   <span className="min-w-0 flex-1 leading-snug">
-                                    {section.title}
+                                    <LatexInlineText text={section.title} />
                                   </span>
                                   <span className="mt-0.5 shrink-0">
                                     {done ? (
@@ -533,6 +536,30 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                             ? 'Visual Intuition: Signed Volume & Gram-Schmidt Orthogonalization'
                             : activeSection.visualId === 'eigenvalues-diagonalization'
                             ? 'Visual Intuition: Eigenvectors, Invariant Axes & Spectrum'
+                            : activeSection.visualId === 'calculus-tangent-extrema'
+                            ? 'Visual Intuition: Secant-to-Tangent Limit & Curvature Extrema'
+                            : activeSection.visualId === 'calculus-riemann-ftc'
+                            ? 'Visual Intuition: Riemann Quadrature & Fundamental Theorem Accumulation'
+                            : activeSection.visualId === 'calculus-improper-gaussian'
+                            ? 'Visual Intuition: Improper Tail Convergence & Gaussian Normalization'
+                            : activeSection.visualId === 'calculus-polar-cylindrical'
+                            ? 'Visual Intuition: Polar Sector Area & Cylindrical Shell Integration'
+                            : activeSection.visualId === 'partial-total-exactness'
+                            ? 'Visual Intuition: Total Differentials, Exactness & Path Independence'
+                            : activeSection.visualId === 'chain-rule-cyclic-implicit'
+                            ? 'Visual Intuition: Thermodynamic Cyclic Identity & Polar Chain Rule'
+                            : activeSection.visualId === 'jacobian-area-thermo'
+                            ? 'Visual Intuition: Curvilinear Jacobians & Heat Capacity Difference'
+                            : activeSection.visualId === 'hessian-lagrange-optimization'
+                            ? 'Visual Intuition: Lagrange Tangency & Potential Energy Hessians'
+                            : activeSection.visualId === 'double-integral-fubini'
+                            ? 'Visual Intuition: Fubini Slicing & Order of Integration'
+                            : activeSection.visualId === 'triple-centroid-inertia'
+                            ? 'Visual Intuition: Mass Centers, Moments of Inertia & Parallel-Axis Theorem'
+                            : activeSection.visualId === 'curvilinear-multiple-integrals'
+                            ? 'Visual Intuition: Polar Gaussian & Spherical Orbital Shell Integrals'
+                            : activeSection.visualId === 'parametric-surface-area'
+                            ? 'Visual Intuition: Tangent Patch Projection & Surface Area Elements'
                             : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
@@ -594,6 +621,106 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               <KatexInline tex="A" /> to locate invariant eigendirections where{' '}
                               <KatexInline tex="A\mathbf{u} = \lambda\mathbf{u}" />, and compare
                               symmetric, defective, and complex spectral regimes.
+                            </>
+                          ) : activeSection.visualId === 'calculus-tangent-extrema' ? (
+                            <>
+                              Slide the probe coordinate <KatexInline tex="x_0" /> and shrink the
+                              secant step <KatexInline tex="\Delta x \to 0" /> to watch the secant
+                              slope <KatexInline tex="\Delta f / \Delta x" /> converge to the
+                              instantaneous derivative <KatexInline tex="f'(x_0)" />, and track how
+                              critical points (<KatexInline tex="f' = 0" />) and inflection points (
+                              <KatexInline tex="f'' = 0" />) classify local extrema.
+                            </>
+                          ) : activeSection.visualId === 'calculus-riemann-ftc' ? (
+                            <>
+                              Adjust the partition count <KatexInline tex="N" />, upper limit{' '}
+                              <KatexInline tex="b" />, and quadrature rule (Left, Midpoint,
+                              Trapezoid, Right) to watch discrete approximations{' '}
+                              <KatexInline tex="S_N" /> converge to the exact Fundamental Theorem
+                              integral <KatexInline tex="F(b) - F(a)" />.
+                            </>
+                          ) : activeSection.visualId === 'calculus-improper-gaussian' ? (
+                            <>
+                              Extend the cutoff <KatexInline tex="B" /> and tune the decay
+                              parameter (<KatexInline tex="\alpha" /> for Gaussian tails or{' '}
+                              <KatexInline tex="p" /> for <KatexInline tex="x^{-p}" /> tails) to
+                              observe finite asymptotic convergence versus logarithmic/power
+                              divergence across <KatexInline tex="p = 1" />.
+                            </>
+                          ) : activeSection.visualId === 'calculus-polar-cylindrical' ? (
+                            <>
+                              Sweep the polar angle <KatexInline tex="\theta_{\max}" /> and sector
+                              count <KatexInline tex="N" /> to see wedges{' '}
+                              <KatexInline tex="\frac{1}{2}r^2\Delta\theta" /> integrate{' '}
+                              <KatexInline tex="r(\theta)" />, or switch to Cylindrical Shell mode to
+                              slice solids by concentric shells{' '}
+                              <KatexInline tex="2\pi r\,h(r)\,\Delta r" /> and link directly to{' '}
+                              <KatexInline tex="dV = r\,dr\,d\theta\,dz" />.
+                            </>
+                          ) : activeSection.visualId === 'partial-total-exactness' ? (
+                            <>
+                              Move the base point and increments{' '}
+                              <KatexInline tex="(\Delta x, \Delta y)" /> to compare the tangent-plane
+                              linear differential <KatexInline tex="df" /> against exact{' '}
+                              <KatexInline tex="\Delta f" />, or switch to Exact vs. Inexact mode to
+                              see state functions <KatexInline tex="\Delta U, \Delta S" /> hold
+                              constant while path-dependent work <KatexInline tex="w" /> differs.
+                            </>
+                          ) : activeSection.visualId === 'chain-rule-cyclic-implicit' ? (
+                            <>
+                              Adjust molar volume <KatexInline tex="V" /> and temperature{' '}
+                              <KatexInline tex="T" /> along ideal and van der Waals isotherms to
+                              verify the triple product{' '}
+                              <KatexInline tex="(\partial P/\partial T)_V (\partial T/\partial V)_P (\partial V/\partial P)_T = -1" />
+                              , or switch to Polar Chain Rule mode to decompose{' '}
+                              <KatexInline tex="df/dt" /> into radial and angular parts.
+                            </>
+                          ) : activeSection.visualId === 'jacobian-area-thermo' ? (
+                            <>
+                              Explore how curvilinear mappings stretch coordinate cells by{' '}
+                              <KatexInline tex="|\det J|" /> to produce{' '}
+                              <KatexInline tex="r\,dr\,d\theta" /> and parabolic area elements, or
+                              switch to Heat Capacities mode to track{' '}
+                              <KatexInline tex="C_P - C_V = TV\alpha^2/\kappa_T" /> across van der
+                              Waals states.
+                            </>
+                          ) : activeSection.visualId === 'hessian-lagrange-optimization' ? (
+                            <>
+                              Sweep along the constraint curve <KatexInline tex="g(x,y) = R^2" />{' '}
+                              to spot constrained extrema where gradients align (
+                              <KatexInline tex="\nabla f = \lambda\nabla g" />
+                              ), or switch to Hessian PES mode to inspect stable wells (
+                              <KatexInline tex="D > 0, f_{xx} > 0" />) versus transition-state
+                              saddles (<KatexInline tex="D < 0" />).
+                            </>
+                          ) : activeSection.visualId === 'double-integral-fubini' ? (
+                            <>
+                              Switch between vertical (<KatexInline tex="dy\,dx" />) and horizontal (
+                              <KatexInline tex="dx\,dy" />) Fubini slicing strips across triangular,
+                              parabolic, and circular domains to see why reversing integration order
+                              unlocks integrals such as <KatexInline tex="e^{-x^2}" />.
+                            </>
+                          ) : activeSection.visualId === 'triple-centroid-inertia' ? (
+                            <>
+                              Vary shell thickness, cylinder aspect ratio, or linear density gradient
+                              and shift the rotation axis by <KatexInline tex="d" /> to watch the
+                              parallel-axis theorem <KatexInline tex="I(d) = I_{\mathrm{cm}} + Md^2" />{' '}
+                              and rotational constant scaling <KatexInline tex="B \propto 1/I" />.
+                            </>
+                          ) : activeSection.visualId === 'curvilinear-multiple-integrals' ? (
+                            <>
+                              Integrate the 2D Gaussian radial ring{' '}
+                              <KatexInline tex="2\pi r e^{-\alpha r^2}" /> to see how polar
+                              coordinates yield <KatexInline tex="\pi/\alpha" />, or inspect
+                              hydrogenic radial shell probabilities{' '}
+                              <KatexInline tex="r^2 |R_{nl}(r)|^2" /> and nodal shells.
+                            </>
+                          ) : activeSection.visualId === 'parametric-surface-area' ? (
+                            <>
+                              Adjust surface steepness and disk radius to see how flat base elements{' '}
+                              <KatexInline tex="dx\,dy" /> stretch onto curved surface patches{' '}
+                              <KatexInline tex="d\sigma = \sec\gamma\,dx\,dy" /> along the local
+                              normal vector <KatexInline tex="\mathbf{n}" />.
                             </>
                           ) : activeSection.visualId === 'taylor-series-approximation' ? (
                             <>
@@ -945,7 +1072,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     Chapter Context
                   </h3>
                   <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                    {activeChapter.subtitle}
+                    <LatexInlineText text={activeChapter.subtitle} />
                   </p>
                 </div>
 
@@ -974,7 +1101,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">
-                    Previous: § {prevSection.sectionCode} {prevSection.title}
+                    Previous: § {prevSection.sectionCode} <LatexInlineText text={prevSection.title} />
                   </span>
                 </button>
               ) : (
@@ -988,7 +1115,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                   className="ml-auto inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
                 >
                   <span className="truncate">
-                    Next: § {nextSection.sectionCode} {nextSection.title}
+                    Next: § {nextSection.sectionCode} <LatexInlineText text={nextSection.title} />
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>

@@ -13,7 +13,19 @@ export type SectionVisualId =
   | 'matrix-algebra-transforms'
   | 'linear-systems-rref'
   | 'determinants-inner-products'
-  | 'eigenvalues-diagonalization';
+  | 'eigenvalues-diagonalization'
+  | 'calculus-tangent-extrema'
+  | 'calculus-riemann-ftc'
+  | 'calculus-improper-gaussian'
+  | 'calculus-polar-cylindrical'
+  | 'partial-total-exactness'
+  | 'chain-rule-cyclic-implicit'
+  | 'jacobian-area-thermo'
+  | 'hessian-lagrange-optimization'
+  | 'double-integral-fubini'
+  | 'triple-centroid-inertia'
+  | 'curvilinear-multiple-integrals'
+  | 'parametric-surface-area';
 
 export interface WorkedExampleItem {
   id: string;
@@ -2710,10 +2722,10 @@ Because $\operatorname{rank}(M) = 3$ and there are $n = 4$ species, $\operatorna
         learningObjectives: [
           String.raw`Compute determinants $\det(A)$ via cofactor expansion and elementary row operations, and apply $\det(AB) = \det(A)\det(B)$.`,
           String.raw`Interpret $|\det A|$ geometrically as signed area/volume scaling and solve systems via Cramer's rule.`,
-          String.raw`Verify linear independence, span, basis, and dimension in $\mathbb{R}^n$, $\mathbb{C}^n$, and function spaces.`,
+          String.raw`Verify linear independence, span, basis, and dimension in $\mathbb{R}^n$, $\mathbb{C}^n$, and function spaces using the Wronskian determinant $W(f_1, \dots, f_n)(x)$.`,
           String.raw`Evaluate real and complex inner products $\langle \mathbf{u}\mid\mathbf{v}\rangle$, verify Cauchy-Schwarz, and construct orthonormal bases via Gram-Schmidt.`,
         ],
-        overviewTex: String.raw`In Sections 3.1 and 3.2 we manipulated matrices algebraically and tracked their pivots. Now we attach geometric measurement to linear algebra. First, the \textbf{determinant} distills any square matrix down to a single scalar measuring signed area or volume distortion, giving an immediate test for invertibility and linear independence.
+        overviewTex: String.raw`In Sections 3.1 and 3.2 we manipulated matrices algebraically and tracked their pivots. Now we attach geometric measurement to linear algebra. First, the \textbf{determinant} distills any square matrix down to a single scalar measuring signed area or volume distortion, giving an immediate test for invertibility and linear independence, both for coordinate vectors in $\mathbb{R}^n$ and, via the \textbf{Wronskian determinant}, for differentiable functions and quantum wavefunctions.
 
 Second, an \textbf{inner product} equips abstract vector spaces and quantum wavefunction spaces with lengths, angles, Cauchy-Schwarz bounds, and orthogonality. Using the \textbf{Gram-Schmidt process}, any linearly independent orbital or polynomial basis can be converted systematically into an orthonormal basis.`,
         lectureBlocks: [
@@ -2759,7 +2771,27 @@ Let $S = \{\mathbf{v}_1, \dots, \mathbf{v}_k\} \subset V$:
 \end{itemize}
 \end{definition}
 
-For $n$ column vectors $\mathbf{v}_1, \dots, \mathbf{v}_n \in \mathbb{R}^n$, stacking them into an $n \times n$ matrix $A = [\mathbf{v}_1\ \cdots\ \mathbf{v}_n]$ provides an instant basis criterion: they are linearly independent (and hence form a basis of $\mathbb{R}^n$) \textbf{if and only if} $\det(A) \neq 0$.`,
+For $n$ column vectors $\mathbf{v}_1, \dots, \mathbf{v}_n \in \mathbb{R}^n$, stacking them into an $n \times n$ matrix $A = [\mathbf{v}_1\ \cdots\ \mathbf{v}_n]$ provides an instant basis criterion: they are linearly independent (and hence form a basis of $\mathbb{R}^n$) \textbf{if and only if} $\det(A) \neq 0$.
+
+For $n$ smooth functions $f_1(x), \dots, f_n(x)$ on an interval $I$, we cannot evaluate at just one point $x$ to form an $n \times n$ matrix; instead, we differentiate $n - 1$ times to build the \textbf{Wronskian determinant}:
+\begin{equation}
+W(f_1, \dots, f_n)(x) = \det\begin{bmatrix}
+f_1(x) & f_2(x) & \cdots & f_n(x) \\
+f_1'(x) & f_2'(x) & \cdots & f_n'(x) \\
+\vdots & \vdots & \ddots & \vdots \\
+f_1^{(n-1)}(x) & f_2^{(n-1)}(x) & \cdots & f_n^{(n-1)}(x)
+\end{bmatrix}.
+\end{equation}
+If $c_1 f_1(x) + \dots + c_n f_n(x) = 0$ identically on $I$ with some $c_j \neq 0$, differentiating $(n - 1)$ times shows that $\mathbf{c} = (c_1, \dots, c_n)^T$ is a nontrivial null vector of the Wronskian matrix at every $x \in I$, forcing $W(x) \equiv 0$. Taking the contrapositive yields the fundamental function-space independence test:
+
+\begin{theorem}[Wronskian Linear Independence Criterion]
+Let $f_1, \dots, f_n$ be $(n - 1)$-times differentiable on an open interval $I$:
+\begin{enumerate}
+  \item \textbf{Sufficient Test:} If $W(f_1, \dots, f_n)(x_0) \neq 0$ at \emph{even a single point} $x_0 \in I$, then $\{f_1, \dots, f_n\}$ are \textbf{linearly independent} on $I$.
+  \item \textbf{Converse Caveat:} For arbitrary $C^{n-1}$ functions, $W(x) \equiv 0$ does \emph{not} automatically guarantee dependence (e.g., $x^2$ and $x|x|$ on $\mathbb{R}$). However, if $f_1, \dots, f_n$ are real-analytic or solve the \emph{same} homogeneous linear ODE $y^{(n)} + p_{n-1}(x)y^{(n-1)} + \dots + p_0(x)y = 0$ with continuous coefficients (Section 9.2), then $W(x) \equiv 0$ holds \textbf{if and only if} $\{f_1, \dots, f_n\}$ are linearly dependent.
+\end{enumerate}
+\end{theorem}
+In quantum mechanics, the Wronskian verifies that counter-propagating states $\{e^{ikx}, e^{-ikx}\}$ form a complete basis for scattering solutions, determines probability flux $j \propto \operatorname{Im} W(\psi^*, \psi)$, and explains why 1D bound eigenstates cannot be degenerate.`,
           },
           {
             id: 'sec-3-3-innerproducts',
@@ -2881,6 +2913,47 @@ Subtract the projections:
 $$u_2(x) = x^2 - \dfrac{2/3}{2}(1) - 0 = x^2 - \dfrac{1}{3}.$$
 Scaling so $P_n(1) = 1$ yields the Legendre polynomials $P_0(x) = 1$, $P_1(x) = x$, and $P_2(x) = \dfrac{1}{2}(3x^2 - 1)$ (the angular factor of a $d_{z^2}$ atomic orbital with $x = \cos\theta$).`,
           },
+          {
+            id: 'ex-3-3-4',
+            number: 'Example 3.3.4',
+            title: String.raw`Wronskian Tests for Exponential, Trigonometric, and Degenerate Modes`,
+            promptTex: String.raw`Compute the Wronskian determinant to test linear independence on $\mathbb{R}$ for each set of functions:
+(a) $\{e^{r_1 x}, e^{r_2 x}, e^{r_3 x}\}$ with distinct constants $r_1, r_2, r_3$;
+(b) $\{1, \cos^2 x, \sin^2 x\}$;
+(c) $\{e^{-\alpha x}, x e^{-\alpha x}\}$ ($\alpha \in \mathbb{R}$), arising in critically damped kinetics and hydrogenic radial equations.`,
+            stepsNote: String.raw`Factor common exponentials out of columns before taking determinants, and check whether a single point gives $W \neq 0$.`,
+            solutionTex: String.raw`\textbf{Part (a): Distinct exponentials via the Vandermonde determinant.}
+Differentiating $e^{r_j x}$ twice and factoring $e^{r_j x}$ out of each column gives:
+\begin{align*}
+W(e^{r_1 x}, e^{r_2 x}, e^{r_3 x}) &= \det\begin{bmatrix}
+e^{r_1 x} & e^{r_2 x} & e^{r_3 x} \\
+r_1 e^{r_1 x} & r_2 e^{r_2 x} & r_3 e^{r_3 x} \\
+r_1^2 e^{r_1 x} & r_2^2 e^{r_2 x} & r_3^2 e^{r_3 x}
+\end{bmatrix} \\
+&= e^{(r_1 + r_2 + r_3)x}\det\begin{bmatrix} 1 & 1 & 1 \\ r_1 & r_2 & r_3 \\ r_1^2 & r_2^2 & r_3^2 \end{bmatrix} \\
+&= e^{(r_1 + r_2 + r_3)x}(r_2 - r_1)(r_3 - r_1)(r_3 - r_2).
+\end{align*}
+Since $r_1, r_2, r_3$ are distinct, $W(x) \neq 0$ everywhere on $\mathbb{R}$, proving linear independence.
+
+\textbf{Part (b): Trigonometric identity detected by $W \equiv 0$.}
+Expanding along the first column gives:
+$$W(1, \cos^2 x, \sin^2 x) = \det\begin{bmatrix}
+1 & \cos^2 x & \sin^2 x \\
+0 & -\sin 2x & \sin 2x \\
+0 & -2\cos 2x & 2\cos 2x
+\end{bmatrix} = (-2\sin 2x\cos 2x) - (-2\sin 2x\cos 2x) = 0$$
+identically on $\mathbb{R}$, consistent with the linear relation $\cos^2 x + \sin^2 x - 1 = 0$.
+
+\textbf{Part (c): Repeated-root / radial-factor pair $\{e^{-\alpha x}, x e^{-\alpha x}\}$.}
+\begin{align*}
+W(e^{-\alpha x}, x e^{-\alpha x}) &= \det\begin{bmatrix}
+e^{-\alpha x} & x e^{-\alpha x} \\
+-\alpha e^{-\alpha x} & (1 - \alpha x)e^{-\alpha x}
+\end{bmatrix} \\
+&= e^{-2\alpha x}\bigl[(1 - \alpha x) - (-\alpha x)\bigr] = e^{-2\alpha x} > 0,
+\end{align*}
+proving that multiplying by $x$ produces a genuinely independent second solution.`,
+          },
         ],
         practiceProblems: [
           {
@@ -2967,6 +3040,30 @@ Compute the squared norm of $u_2$ by expanding the inner product bilinearly:
 Dividing $u_2$ by $\|u_2\| = \sqrt{1 - S^2}$ yields the orthonormal molecular basis orbital:
 $$\psi_2 = \dfrac{\phi_2 - S\phi_1}{\sqrt{1 - S^2}}.$$`,
           },
+          {
+            id: 'prob-3-3-5',
+            number: '3.3.5',
+            title: String.raw`Wronskian for Quantum Plane Waves and Peano's Counterexample`,
+            difficulty: 'Standard',
+            promptTex: String.raw`(a) Compute the Wronskian $W(e^{ikx}, e^{-ikx})$ ($k > 0$) for 1D free-particle wavefunctions, show that $W$ is constant on $\mathbb{R}$, and relate $W(\psi^*, \psi)$ for $\psi(x) = e^{ikx}$ to the quantum probability current $j = \dfrac{\hbar}{2mi}\bigl(\psi^*\psi' - \psi\psi^{*\prime}\bigr)$.
+(b) For $f_1(x) = x^2$ and $f_2(x) = x|x|$, compute $W(f_1, f_2)(x)$ for $x > 0$, $x < 0$, and $x = 0$, and prove directly from $c_1 f_1 + c_2 f_2 = 0$ that $\{f_1, f_2\}$ are nonetheless linearly independent on $[-1, 1]$.`,
+            hintTex: String.raw`In part (b), evaluate $c_1 x^2 + c_2 x|x| = 0$ at $x = 1$ and $x = -1$ separately.`,
+            solutionTex: String.raw`\textbf{Part (a): Free-particle plane waves and probability current.}
+$$W(e^{ikx}, e^{-ikx}) = \det\begin{bmatrix}
+e^{ikx} & e^{-ikx} \\
+ik e^{ikx} & -ik e^{-ikx}
+\end{bmatrix} = -ik - ik = -2ik \neq 0.$$
+Because $e^{ikx}$ and $e^{-ikx}$ are independent everywhere, they span the 2D solution space of $\psi'' + k^2\psi = 0$. Moreover, for $\psi = e^{ikx}$ ($\psi^* = e^{-ikx}$), $W(\psi^*, \psi) = \psi^*\psi' - \psi(\psi^*)' = 2ik$, giving a uniform probability current
+$$j = \dfrac{\hbar}{2mi} W(\psi^*, \psi) = \dfrac{\hbar k}{m} = \dfrac{p}{m} = v.$$
+
+\textbf{Part (b): Peano's non-analytic counterexample.}
+Notice $f_2(x) = x^2$ for $x \ge 0$ and $f_2(x) = -x^2$ for $x < 0$, so $f_2'(x) = 2|x|$ is continuous at $x = 0$:
+- For $x > 0$: $W(x^2, x^2) = x^2(2x) - x^2(2x) = 0$.
+- For $x < 0$: $W(x^2, -x^2) = x^2(-2x) - (-x^2)(2x) = 0$.
+- At $x = 0$: $f_1(0) = f_2(0) = f_1'(0) = f_2'(0) = 0 \implies W(0) = 0$.
+
+Thus $W(x) \equiv 0$ everywhere on $[-1, 1]$. Yet setting $c_1 x^2 + c_2 x|x| = 0$ at $x = 1$ and $x = -1$ gives $c_1 + c_2 = 0$ and $c_1 - c_2 = 0$, forcing $c_1 = c_2 = 0$: $\{x^2, x|x|\}$ is linearly independent on $[-1, 1]$ (which poses no contradiction because $f_2$ is not real-analytic at $0$).`,
+          },
         ],
         formulaSheet: [
           {
@@ -2978,6 +3075,11 @@ $$\psi_2 = \dfrac{\phi_2 - S\phi_1}{\sqrt{1 - S^2}}.$$`,
             name: 'Determinant Product & Inverse',
             formulaTex: String.raw`\displaystyle \det(AB) = \det(A)\det(B), \qquad \det(A^{-1}) = \dfrac{1}{\det(A)}`,
             conditionNote: String.raw`Also $\det(cA) = c^n \det(A)$ and $\det(A^T) = \det(A)$`,
+          },
+          {
+            name: 'Wronskian Determinant',
+            formulaTex: String.raw`\displaystyle W(f_1, \dots, f_n)(x) = \det\bigl[f_j^{(i-1)}(x)\bigr]_{i,j=1}^n`,
+            conditionNote: String.raw`$W(x_0) \neq 0$ at any point proves linear independence; if ODE solutions, $W \equiv 0 \iff$ dependent`,
           },
           {
             name: 'Hermitian Inner Product',
@@ -2998,6 +3100,7 @@ $$\psi_2 = \dfrac{\phi_2 - S\phi_1}{\sqrt{1 - S^2}}.$$`,
         commonMistakes: [
           String.raw`Writing $\det(cA) = c\det(A)$ instead of $c^n\det(A)$ for an $n \times n$ matrix, or assuming $\det(A + B) = \det(A) + \det(B)$.`,
           String.raw`Forgetting the alternating $(-1)^{i+j}$ checkerboard signs during Laplace cofactor expansion.`,
+          String.raw`Concluding that $W(f_1, f_2)(x) \equiv 0$ proves linear dependence for arbitrary $C^1$ functions; that converse requires real-analytic functions or solutions to the same homogeneous linear ODE.`,
           String.raw`Forgetting to conjugate the left vector $\mathbf{u}^*$ inside $\langle \mathbf{u} \mid \mathbf{v} \rangle$ over $\mathbb{C}^n$ or $L^2$.`,
           String.raw`Projecting $\mathbf{v}_j$ onto the original raw vectors $\mathbf{v}_i$ instead of the already orthogonalized vectors $\mathbf{u}_i$ during Gram-Schmidt.`,
         ],
@@ -3311,97 +3414,2663 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
   },
   {
     number: 4,
-    title: 'Partial Differentiation',
-    subtitle: 'Total differentials, Maxwell relations, Jacobians, and Lagrange multipliers.',
+    title: 'Basic Calculus',
+    subtitle:
+      'Limits, derivatives and extrema, Fundamental Theorem integration techniques, improper Gaussian integrals, and polar/cylindrical integration.',
     sections: [
       {
         id: '4-1',
         chapterNumber: 4,
         sectionCode: '4.1',
-        title: 'Total Differentials, Exactness, and Chain Rule',
-        status: 'planned',
-        estimatedMinutes: 30,
+        title: 'Limits, Continuity, and Differentiation Rules',
+        status: 'published',
+        estimatedMinutes: 35,
         prerequisites: ['1-4'],
         chemistryConnections: [
           {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Instantaneous reaction rates d[A]/dt and consecutive-intermediate extrema.',
+          },
+          {
             pageId: 'thermodynamics-phase',
             label: 'Thermodynamics & Phase Diagrams',
-            context: 'State functions (U, H, A, G), Euler reciprocity, and Maxwell relations.',
+            context: 'Lennard-Jones equilibrium bond distance, force constant, and inflection points.',
           },
         ],
         learningObjectives: [
-          'Distinguish exact differentials of state functions from path-dependent inexact differentials.',
-          'Derive thermodynamic Maxwell relations using equality of mixed partial derivatives.',
+          String.raw`Evaluate indeterminate limits ($0/0$, $\infty/\infty$, $1^\infty$) using L'Hôpital's rule and Taylor expansions from § 1.4.`,
+          String.raw`Apply the product, quotient, chain, implicit, and logarithmic differentiation rules cleanly to composite physical functions.`,
+          String.raw`Classify stationary points ($f'(x_0) = 0$) and inflection points ($f''(x_0) = 0$) to locate energy minima and activation maxima.`,
+        ],
+        overviewTex: String.raw`Differential calculus measures how a physical observable $f(x)$ responds to an infinitesimal change in a control coordinate, whether that is concentration evolving in time $d[\mathrm{A}]/dt$, intermolecular potential energy $V(r)$ varying with bond length, or molar free energy shifting with temperature. In Mary Boas's curriculum, single-variable differentiation acts as the workhorse behind Taylor series (§ 1.4), partial derivatives (Chapter 5), and differential equations (Chapter 9). Mastering limits, exact differentiation rules, and curvature diagnostics prepares every physical derivation that follows.`,
+        lectureBlocks: [
+          {
+            id: '4-1-limits',
+            heading: "Limits, Continuity, and L'Hôpital's Rule",
+            bodyTex: String.raw`The limit $\lim_{x \to a} f(x) = L$ describes the value $f(x)$ approaches as $x$ gets arbitrarily close to $a$ (without requiring $f(a)$ to be defined). A function is continuous at $a$ when $\lim_{x \to a} f(x) = f(a)$. When direct substitution yields an indeterminate form $0/0$ or $\infty/\infty$, **L'Hôpital's Rule** relates the limit to the ratio of derivatives (provided $f, g$ are differentiable near $a$, $g'(x) \neq 0$, and the right-hand limit exists):
+$$\lim_{x \to a} \dfrac{f(x)}{g(x)} = \lim_{x \to a} \dfrac{f'(x)}{g'(x)}.$$
+Other indeterminate forms ($0 \cdot \infty$, $\infty - \infty$, $0^0$, $1^\infty$, $\infty^0$) are first converted into $0/0$ or $\infty/\infty$ algebraically or by taking logarithms ($\ln y$). In practice, Taylor series from § 1.4 often resolve higher-order $0/0$ limits faster and with less algebra than repeated differentiation.`,
+          },
+          {
+            id: '4-1-rules',
+            heading: 'The Derivative & Exact Differentiation Rules',
+            bodyTex: String.raw`The derivative $f'(x) = \dfrac{df}{dx}$ is defined as the limit of the difference quotient (secant slope shrinking to the tangent slope):
+$$f'(x) = \lim_{\Delta x \to 0} \dfrac{f(x + \Delta x) - f(x)}{\Delta x}.$$
+For differentiable functions $u(x)$ and $v(x)$, linearity plus four core structural rules govern every derivative:
+\begin{align*}
+\text{Product Rule:} \qquad (uv)' &= u'v + uv', \\
+\text{Quotient Rule:} \qquad \left(\dfrac{u}{v}\right)' &= \dfrac{u'v - uv'}{v^2} \quad (v \neq 0), \\
+\text{Chain Rule:} \qquad \dfrac{d}{dx} f\bigl(g(x)\bigr) &= f'\bigl(g(x)\bigr)\,g'(x), \\
+\text{Implicit / Inverse Rule:} \qquad \dfrac{dy}{dx} &= -\dfrac{F_x}{F_y} \quad \text{along } F(x, y) = c, \qquad \dfrac{d}{dx}\bigl[f^{-1}(x)\bigr] = \dfrac{1}{f'\bigl(f^{-1}(x)\bigr)}.
+\end{align*}
+For products, powers, or variable exponents $y = u(x)^{v(x)}$ ($u > 0$), **logarithmic differentiation** converts products and exponents into sums before differentiating:
+$$\ln y = v(x)\ln u(x) \implies \dfrac{y'}{y} = v'(x)\ln u(x) + v(x)\dfrac{u'(x)}{u(x)}.$$`,
+          },
+          {
+            id: '4-1-extrema',
+            heading: 'Critical Points, Curvature, and Potential Energy Surfaces',
+            bodyTex: String.raw`By Fermat's Theorem, any interior local extremum of a differentiable function satisfies $f'(x_0) = 0$ (a **critical point**; endpoints and non-differentiable corners must be checked separately). The **Second Derivative Test** classifies a smooth critical point $x_0$ via local curvature:
+\begin{itemize}
+  \item $f''(x_0) > 0$: strictly concave up, so $x_0$ is a **local minimum** (stable mechanical equilibrium with restoring force constant $k = V''(x_0)$);
+  \item $f''(x_0) < 0$: strictly concave down, so $x_0$ is a **local maximum** (activation barrier or unstable saddle along a reaction coordinate);
+  \item $f''(x_0) = 0$: inconclusive; check whether $f'(x)$ changes sign, or inspect the first nonzero higher derivative $f^{(n)}(x_0)$. Points where $f''$ changes sign are **inflection points** (e.g., where the attractive restoring force of a bond reaches maximum magnitude before bond dissociation).
+\end{itemize}`,
+          },
+        ],
+        visualId: 'calculus-tangent-extrema',
+        workedExamples: [
+          {
+            id: 'ex-4-1-1',
+            number: 'Example 4.1.1',
+            title: "Higher-Order Indeterminate Limit via L'Hôpital and Taylor Check",
+            promptTex: String.raw`Evaluate the limit
+$$L = \lim_{x \to 0} \dfrac{e^x - 1 - x - \dfrac{1}{2}x^2}{x - \sin x}$$
+using L'Hôpital's rule, and verify the answer with Maclaurin series.`,
+            stepsNote: String.raw`Confirm $0/0$ before each application of L'Hôpital's rule.`,
+            solutionTex: String.raw`\textbf{Method 1: Repeated L'Hôpital's Rule.}
+At $x = 0$, both numerator and denominator vanish ($0/0$). Differentiating top and bottom sequentially:
+\begin{align*}
+L &= \lim_{x \to 0} \dfrac{e^x - 1 - x}{1 - \cos x} && \left[\dfrac{0}{0}\right] \\
+  &= \lim_{x \to 0} \dfrac{e^x - 1}{\sin x} && \left[\dfrac{0}{0}\right] \\
+  &= \lim_{x \to 0} \dfrac{e^x}{\cos x} = \dfrac{e^0}{\cos 0} = 1.
+\end{align*}
+
+\textbf{Method 2: Maclaurin Series Cross-Check (§ 1.4).}
+Substitute $e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + O(x^4)$ and $\sin x = x - \dfrac{x^3}{3!} + O(x^5)$:
+$$L = \lim_{x \to 0} \dfrac{\dfrac{x^3}{6} + O(x^4)}{\dfrac{x^3}{6} + O(x^5)} = \lim_{x \to 0} \dfrac{\dfrac{1}{6} + O(x)}{\dfrac{1}{6} + O(x^2)} = 1.$$`,
+          },
+          {
+            id: 'ex-4-1-2',
+            number: 'Example 4.1.2',
+            title: 'Logarithmic Differentiation of a Variable-Exponent Function',
+            promptTex: String.raw`Find $\dfrac{dy}{dx}$ for $y = x^{\sin x}$ ($x > 0$) and determine the slope of the tangent line at $x = \dfrac{\pi}{2}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Take the natural logarithm of both sides.}
+Because both the base and exponent depend on $x$, apply $\ln$:
+$$\ln y = \ln\bigl(x^{\sin x}\bigr) = \sin x \ln x.$$
+
+\textbf{Step 2: Differentiate implicitly with respect to $x$.}
+Using the chain rule on the left and the product rule on the right:
+$$\dfrac{1}{y}\dfrac{dy}{dx} = (\cos x)\ln x + (\sin x)\dfrac{1}{x}.$$
+
+\textbf{Step 3: Multiply by $y = x^{\sin x}$ and evaluate at $x = \dfrac{\pi}{2}$.}
+$$\dfrac{dy}{dx} = x^{\sin x}\left(\cos x \ln x + \dfrac{\sin x}{x}\right).$$
+At $x = \dfrac{\pi}{2}$, $\sin\left(\dfrac{\pi}{2}\right) = 1$ and $\cos\left(\dfrac{\pi}{2}\right) = 0$, giving:
+$$\left.\dfrac{dy}{dx}\right|_{x = \pi/2} = \left(\dfrac{\pi}{2}\right)^1 \left(0 + \dfrac{1}{\pi/2}\right) = 1.$$`,
+          },
+          {
+            id: 'ex-4-1-3',
+            number: 'Example 4.1.3',
+            title: 'Lennard-Jones Potential Equilibrium, Harmonic Constant, and Inflection Point',
+            promptTex: String.raw`Two neutral atoms interact via the Lennard-Jones $12\text{--}6$ potential
+$$V(r) = 4\varepsilon\left[\left(\dfrac{\sigma}{r}\right)^{12} - \left(\dfrac{\sigma}{r}\right)^6\right] \qquad (r > 0, \;\varepsilon, \sigma > 0).$$
+Find the equilibrium separation $r_{\min}$, the well depth $V(r_{\min})$, the harmonic force constant $k_{\mathrm{eff}} = V''(r_{\min})$, and the inflection point $r_{\mathrm{inf}}$ where the attractive restoring force $-V'(r)$ is maximal.`,
+            solutionTex: String.raw`\textbf{Step 1: Locate the stationary point $V'(r) = 0$.}
+Write $V(r) = 4\varepsilon(\sigma^{12} r^{-12} - \sigma^6 r^{-6})$ and differentiate:
+$$V'(r) = 4\varepsilon\left(-12\,\sigma^{12} r^{-13} + 6\,\sigma^6 r^{-7}\right) = \dfrac{24\varepsilon}{r}\left(\dfrac{\sigma}{r}\right)^6\left[1 - 2\left(\dfrac{\sigma}{r}\right)^6\right].$$
+Setting $V'(r) = 0$ yields $\left(\dfrac{\sigma}{r_{\min}}\right)^6 = \dfrac{1}{2}$, so:
+$$r_{\min} = 2^{1/6}\sigma \approx 1.1225\,\sigma.$$
+At this minimum, the potential energy is:
+$$V(r_{\min}) = 4\varepsilon\left(\dfrac{1}{4} - \dfrac{1}{2}\right) = -\varepsilon.$$
+
+\textbf{Step 2: Compute $V''(r)$ to verify stability and extract $k_{\mathrm{eff}}$.}
+$$V''(r) = 4\varepsilon\left(156\,\sigma^{12} r^{-14} - 42\,\sigma^6 r^{-8}\right) = \dfrac{24\varepsilon}{r^2}\left(\dfrac{\sigma}{r}\right)^6\left[26\left(\dfrac{\sigma}{r}\right)^6 - 7\right].$$
+Evaluating at $\left(\dfrac{\sigma}{r_{\min}}\right)^6 = \dfrac{1}{2}$ and $r_{\min}^2 = 2^{1/3}\sigma^2$:
+$$k_{\mathrm{eff}} = V''(r_{\min}) = \dfrac{24\varepsilon}{2^{1/3}\sigma^2}\left(\dfrac{1}{2}\right)\left[26\left(\dfrac{1}{2}\right) - 7\right] = \dfrac{72\varepsilon}{2^{1/3}\sigma^2} = \dfrac{36 \cdot 2^{2/3}\varepsilon}{\sigma^2} > 0.$$
+
+\textbf{Step 3: Find the inflection point $V''(r_{\mathrm{inf}}) = 0$.}
+Setting the bracket to zero gives $26\left(\dfrac{\sigma}{r_{\mathrm{inf}}}\right)^6 = 7$, hence:
+$$r_{\mathrm{inf}} = \left(\dfrac{26}{7}\right)^{1/6}\sigma \approx 1.2445\,\sigma,$$
+beyond which $V''(r) < 0$ and the attractive force $-V'(r)$ softens toward dissociation.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-4-1-1',
+            number: '4.1.1',
+            title: 'Product, Chain, and Logarithmic Simplification Derivatives',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Differentiate each function with respect to the indicated variable and simplify cleanly:
+(a) $f(t) = t^2 e^{-kt}$ ($k$ constant);
+(b) $g(x) = \ln\sqrt{\dfrac{1+x}{1-x}}$ ($|x| < 1$).`,
+            hintTex: String.raw`For (b), rewrite $\ln\sqrt{(1+x)/(1-x)} = \dfrac{1}{2}[\ln(1+x) - \ln(1-x)]$ before differentiating.`,
+            solutionTex: String.raw`\textbf{Part (a):} Apply the product and chain rules:
+$$f'(t) = 2t\,e^{-kt} + t^2(-k e^{-kt}) = t(2 - kt)e^{-kt}.$$
+
+\textbf{Part (b):} Expanding the logarithm first avoids nested quotient and square-root chain rules:
+$$g(x) = \dfrac{1}{2}\bigl[\ln(1+x) - \ln(1-x)\bigr] \implies g'(x) = \dfrac{1}{2}\left(\dfrac{1}{1+x} - \dfrac{-1}{1-x}\right) = \dfrac{1}{2}\cdot\dfrac{(1-x) + (1+x)}{1 - x^2} = \dfrac{1}{1 - x^2}.$$`,
+          },
+          {
+            id: 'prob-4-1-2',
+            number: '4.1.2',
+            title: 'Einstein Solid High-Temperature Heat Capacity Limit',
+            difficulty: 'Standard',
+            promptTex: String.raw`In the Einstein model of a crystalline solid, the molar heat capacity at constant volume is $C_V = 3R\,\dfrac{x^2 e^x}{(e^x - 1)^2}$, where $x = \dfrac{\Theta_E}{T}$. Compute
+$$\lim_{x \to 0^+} \dfrac{x^2 e^x}{(e^x - 1)^2}$$
+to prove recovery of the classical Dulong–Petit law $C_V \to 3R$ as $T \to \infty$.`,
+            hintTex: String.raw`Factor the ratio as $e^x \left(\dfrac{x}{e^x - 1}\right)^2$ and apply L'Hôpital's rule once inside the parentheses.`,
+            solutionTex: String.raw`Using continuity of squaring and products:
+$$\lim_{x \to 0^+} \dfrac{x^2 e^x}{(e^x - 1)^2} = \left(\lim_{x \to 0^+} e^x\right)\left(\lim_{x \to 0^+} \dfrac{x}{e^x - 1}\right)^2.$$
+Since $\lim_{x \to 0^+} e^x = 1$ and L'Hôpital's rule on the $0/0$ inner factor gives $\lim_{x \to 0^+} \dfrac{x}{e^x - 1} = \lim_{x \to 0^+} \dfrac{1}{e^x} = 1$, the limit equals $1 \cdot 1^2 = 1$, so $C_V \to 3R$.`,
+          },
+          {
+            id: 'prob-4-1-3',
+            number: '4.1.3',
+            title: 'Implicit Differentiation and Second Derivative Curvature',
+            difficulty: 'Standard',
+            promptTex: String.raw`Given the Folium of Descartes $x^3 + y^3 = 6xy$, compute the slope $\dfrac{dy}{dx}$ and the second derivative $\dfrac{d^2y}{dx^2}$ at the point $(3, 3)$.`,
+            hintTex: String.raw`Differentiate once to find $y'(3,3) = -1$, then differentiate the implicit relation a second time before plugging in $x = 3, y = 3, y' = -1$.`,
+            solutionTex: String.raw`Verify $(3,3)$ lies on the curve: $27 + 27 = 54 = 6(3)(3)$.
+Differentiate $x^3 + y^3 = 6xy$ with respect to $x$ and divide by $3$:
+$$x^2 + y^2 y' = 2y + 2x y' \implies y' = \dfrac{2y - x^2}{y^2 - 2x}.$$
+At $(3, 3)$, $y'(3) = \dfrac{6 - 9}{9 - 6} = -1$.
+
+Differentiate $x^2 + y^2 y' = 2y + 2x y'$ a second time using the product rule:
+$$2x + 2y(y')^2 + y^2 y'' = 2y' + 2y' + 2x y''.$$
+Substitute $x = 3$, $y = 3$, and $y' = -1$:
+$$6 + 6(1) + 9y'' = -4 + 6y'' \implies 3y'' = -16 \implies \left.\dfrac{d^2y}{dx^2}\right|_{(3,3)} = -\dfrac{16}{3}.$$`,
+          },
+          {
+            id: 'prob-4-1-4',
+            number: '4.1.4',
+            title: 'Maximum Intermediate Concentration in Consecutive Kinetics',
+            difficulty: 'Derivation',
+            promptTex: String.raw`For the consecutive first-order reaction $\mathrm{A} \xrightarrow{k_1} \mathrm{B} \xrightarrow{k_2} \mathrm{C}$ ($k_1 \neq k_2$) starting from $[\mathrm{A}](0) = [\mathrm{A}]_0$ and $[\mathrm{B}](0) = 0$, the intermediate concentration is
+$$[\mathrm{B}](t) = \dfrac{k_1[\mathrm{A}]_0}{k_2 - k_1}\left(e^{-k_1 t} - e^{-k_2 t}\right) \qquad (t \ge 0).$$
+Find the time $t_{\max}$ at which $[\mathrm{B}](t)$ peaks, verify via the second derivative that it is a maximum, and show that $[\mathrm{B}]_{\max} = [\mathrm{A}]_0 \left(\dfrac{k_1}{k_2}\right)^{k_2/(k_2 - k_1)}$.`,
+            solutionTex: String.raw`Differentiate $[\mathrm{B}](t)$ with respect to $t$:
+$$\dfrac{d[\mathrm{B}]}{dt} = \dfrac{k_1[\mathrm{A}]_0}{k_2 - k_1}\left(-k_1 e^{-k_1 t} + k_2 e^{-k_2 t}\right) = 0 \implies k_2 e^{-k_2 t_{\max}} = k_1 e^{-k_1 t_{\max}}.$$
+Rearranging gives $e^{(k_2 - k_1)t_{\max}} = \dfrac{k_2}{k_1}$, so:
+$$t_{\max} = \dfrac{\ln(k_2 / k_1)}{k_2 - k_1} > 0 \qquad (\text{positive whether } k_2 > k_1 \text{ or } k_2 < k_1).$$
+At $t_{\max}$, $k_2 e^{-k_2 t_{\max}} = k_1 e^{-k_1 t_{\max}}$, so the second derivative simplifies to:
+$$\left.\dfrac{d^2[\mathrm{B}]}{dt^2}\right|_{t_{\max}} = \dfrac{k_1[\mathrm{A}]_0}{k_2 - k_1}\left(k_1^2 e^{-k_1 t_{\max}} - k_2^2 e^{-k_2 t_{\max}}\right) = \dfrac{k_1[\mathrm{A}]_0}{k_2 - k_1}\,k_1 e^{-k_1 t_{\max}}(k_1 - k_2) = -k_1^2[\mathrm{A}]_0 e^{-k_1 t_{\max}} < 0,$$
+confirming a strict maximum. Finally, using $e^{-k_1 t_{\max}} = \left(\dfrac{k_1}{k_2}\right)^{k_1/(k_2-k_1)}$ and $e^{-k_2 t_{\max}} = \dfrac{k_1}{k_2}e^{-k_1 t_{\max}}$:
+$$[\mathrm{B}]_{\max} = [\mathrm{A}]_0 \dfrac{k_1}{k_2 - k_1}\left(1 - \dfrac{k_1}{k_2}\right)\left(\dfrac{k_1}{k_2}\right)^{\frac{k_1}{k_2 - k_1}} = [\mathrm{A}]_0 \left(\dfrac{k_1}{k_2}\right)^{1 + \frac{k_1}{k_2 - k_1}} = [\mathrm{A}]_0 \left(\dfrac{k_1}{k_2}\right)^{\frac{k_2}{k_2 - k_1}}.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Derivative & Tangent Definition',
+            formulaTex: String.raw`\displaystyle f'(x) = \lim_{\Delta x \to 0} \dfrac{f(x + \Delta x) - f(x)}{\Delta x}`,
+            conditionNote: String.raw`Differentiability at $x$ implies continuity at $x$, though the converse can fail`,
+          },
+          {
+            name: 'Product, Quotient & Chain Rules',
+            formulaTex: String.raw`\displaystyle \begin{aligned} (uv)' &= u'v + uv' \\ \left(\dfrac{u}{v}\right)' &= \dfrac{u'v - uv'}{v^2} \\ \bigl[f(g(x))\bigr]' &= f'(g(x))\,g'(x) \end{aligned}`,
+            conditionNote: String.raw`Core algebraic rules for all elementary and physical composite functions`,
+          },
+          {
+            name: 'Logarithmic & Implicit Differentiation',
+            formulaTex: String.raw`\displaystyle \bigl(u^v\bigr)' = u^v\left(v'\ln u + v\dfrac{u'}{u}\right), \qquad \dfrac{dy}{dx} = -\dfrac{F_x}{F_y}`,
+            conditionNote: String.raw`Requires $u(x) > 0$ for $u^v$, and $F_y \neq 0$ along level curves $F(x,y) = c$`,
+          },
+          {
+            name: "L'Hôpital's Rule",
+            formulaTex: String.raw`\displaystyle \lim_{x \to a}\dfrac{f(x)}{g(x)} = \lim_{x \to a}\dfrac{f'(x)}{g'(x)}`,
+            conditionNote: String.raw`Valid only for $0/0$ or $\infty/\infty$ forms when the right-hand limit exists`,
+          },
+          {
+            name: 'Second Derivative & Inflection Tests',
+            formulaTex: String.raw`\displaystyle f'(x_0) = 0 \;\text{and}\; \begin{cases} f''(x_0) > 0 \implies \text{local min} \\ f''(x_0) < 0 \implies \text{local max} \end{cases}`,
+            conditionNote: String.raw`Inflection points occur where $f''$ changes sign ($f'' = 0$ is necessary when $f''$ is continuous)`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Applying L'Hôpital's rule blindly when the ratio is not $0/0$ or $\infty/\infty$, or differentiating top and bottom together via the quotient rule instead of separately ($f'/g'$).`,
+          String.raw`Applying the power rule $\dfrac{d}{dx}(x^n) = nx^{n-1}$ to $x^x$ or $a^x$: variable exponents require rewriting as $e^{v \ln u}$ or logarithmic differentiation.`,
+          String.raw`Forgetting the inner factor $g'(x)$ in the chain rule, especially in implicit differentiation where $\dfrac{d}{dx}(y^3) = 3y^2 \dfrac{dy}{dx}$, not $3y^2$.`,
+          String.raw`Assuming every point with $f''(x_0) = 0$ is an inflection point: $f(x) = x^4$ has $f''(0) = 0$ yet has a local minimum with no concavity change.`,
         ],
       },
       {
         id: '4-2',
         chapterNumber: 4,
         sectionCode: '4.2',
-        title: 'Implicit Differentiation, Jacobians, and Lagrange Multipliers',
-        status: 'planned',
-        estimatedMinutes: 35,
-        prerequisites: ['4-1', '3-3'],
+        title: 'Definite Integrals, the Fundamental Theorem, and Integration Techniques',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['4-1'],
+        chemistryConnections: [
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Reversible PV expansion work, heat-capacity enthalpy integrals, and Clausius entropy.',
+          },
+          {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Integrating mixed second-order rate laws via partial fraction decomposition.',
+          },
+        ],
         learningObjectives: [
-          'Compute cyclic partial derivative identities and thermodynamic coordinate Jacobians.',
-          'Optimize functions subject to algebraic constraints using Lagrange multipliers (Boltzmann distribution).',
+          String.raw`Connect Riemann sums to antiderivatives using both parts of the Fundamental Theorem of Calculus and Leibniz's rule for variable limits.`,
+          String.raw`Evaluate integrals systematically using $u$-substitution, integration by parts (including tabular/cyclic integrals), trigonometric identities, and partial fractions.`,
+          String.raw`Exploit even/odd symmetry and change-of-limits invariance to eliminate unnecessary algebra in symmetric physics integrals.`,
+        ],
+        overviewTex: String.raw`While differentiation extracts local rates of change, integration reconstructs cumulative physical totals, including reversible work $w = -\int P\,dV$, integrated kinetic rate laws, quantum expectation values $\langle x^2 \rangle$, and Fourier coefficients. In Boas's approach, fluency means recognizing which structural tool unlocks an integral immediately: symmetry, substitution, integration by parts, trigonometric reduction, or partial fractions, backed up by Leibniz differentiation under the integral sign whenever limits depend on a parameter.`,
+        lectureBlocks: [
+          {
+            id: '4-2-ftc',
+            heading: 'Riemann Sums, Fundamental Theorem of Calculus, and Leibniz Rule',
+            bodyTex: String.raw`On a partition $a = x_0 < x_1 < \dots < x_N = b$ with $\Delta x_k = x_k - x_{k-1}$ and sample points $x_k^* \in [x_{k-1}, x_k]$, the definite integral is the limit of Riemann sums:
+$$\int_a^b f(x)\,dx = \lim_{\max \Delta x_k \to 0} \sum_{k=1}^{N} f(x_k^*)\,\Delta x_k.$$
+The **Fundamental Theorem of Calculus (FTC)** binds differentiation and integration as inverse operations for continuous $f$:
+\begin{align*}
+\text{FTC I (Accumulation):} \qquad \dfrac{d}{dx}\int_a^x f(t)\,dt &= f(x), \\
+\text{FTC II (Evaluation):} \qquad \int_a^b f(x)\,dx &= F(b) - F(a) \qquad \text{whenever } F'(x) = f(x).
+\end{align*}
+Combining FTC I with the chain rule produces **Leibniz's Rule for variable limits** (for smooth $u(x), v(x)$ and continuous $f$):
+$$\dfrac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x).$$`,
+          },
+          {
+            id: '4-2-techniques',
+            heading: 'Core Integration Toolkit: Substitution, IBP, Trig & Partial Fractions',
+            bodyTex: String.raw`Four systematic methods cover nearly all closed-form integrals in physical science:
+\begin{enumerate}
+  \item \textbf{$u$-Substitution (Reverse Chain Rule):} Setting $u = g(x)$ gives $du = g'(x)\,dx$, and for definite integrals the limits transform cleanly via $\int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$.
+  \item \textbf{Integration by Parts (Reverse Product Rule):} $\int u\,dv = uv - \int v\,du$ (or $[uv]_a^b - \int_a^b v\,du$). Repeated IBP handles $x^n e^{ax}$, $x^n \sin(ax)$, and cyclic $e^{ax}\cos(bx)$ forms.
+  \item \textbf{Trigonometric Reduction & Substitutions:} Even powers like $\sin^2\theta = \dfrac{1 - \cos 2\theta}{2}$ and $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$ collapse via half-angle identities; radicals $\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$, and $\sqrt{x^2 - a^2}$ rationalize via $x = a\sin\theta$, $a\tan\theta$, and $a\sec\theta$, respectively.
+  \item \textbf{Partial Fractions:} Every proper rational function $P(x)/Q(x)$ ($\deg P < \deg Q$) splits into linear $\dfrac{A}{(x-r)^k}$ and irreducible quadratic $\dfrac{Bx + C}{(x^2 + px + q)^m}$ terms, turning rate-law and propagator integrals into logarithms and $\arctan$.
+\end{enumerate}`,
+          },
+          {
+            id: '4-2-symmetry',
+            heading: 'Parity Symmetry on $[-a, a]$ & Mean Value Intuition',
+            bodyTex: String.raw`Before computing an integral on a symmetric domain $[-a, a]$, inspect parity:
+$$\int_{-a}^{a} f(x)\,dx = \begin{cases} 0 & \text{if } f(-x) = -f(x) \text{ (odd)}, \\ 2\displaystyle\int_0^a f(x)\,dx & \text{if } f(-x) = f(x) \text{ (even)}. \end{cases}$$
+In quantum mechanics, parity immediately forces expectation values such as $\langle x \rangle = \int_{-a}^a x |\psi(x)|^2\,dx = 0$ for symmetric wavefunctions, and zeroes half of all transition dipole matrix elements by selection rules without computing a single antiderivative.`,
+          },
+        ],
+        visualId: 'calculus-riemann-ftc',
+        workedExamples: [
+          {
+            id: 'ex-4-2-1',
+            number: 'Example 4.2.1',
+            title: 'Particle-in-a-Box Position Variance Integral',
+            promptTex: String.raw`For the ground state $\psi_1(x) = \sqrt{\dfrac{2}{L}}\sin\left(\dfrac{\pi x}{L}\right)$ of a particle in a 1D box $[0, L]$, evaluate
+$$\langle x^2 \rangle = \dfrac{2}{L}\int_0^L x^2 \sin^2\left(\dfrac{\pi x}{L}\right)\,dx$$
+using the half-angle identity and integration by parts.`,
+            stepsNote: String.raw`Lower $\sin^2(\pi x/L)$ first, then apply IBP twice to $x^2 \cos(2\pi x/L)$.`,
+            solutionTex: String.raw`\textbf{Step 1: Apply $\sin^2\theta = \dfrac{1}{2}(1 - \cos 2\theta)$.}
+$$\langle x^2 \rangle = \dfrac{1}{L}\int_0^L x^2\left[1 - \cos\left(\dfrac{2\pi x}{L}\right)\right]dx = \dfrac{1}{L}\left(\dfrac{L^3}{3} - \int_0^L x^2\cos\left(\dfrac{2\pi x}{L}\right)dx\right).$$
+
+\textbf{Step 2: Integrate $I = \int_0^L x^2\cos\left(\dfrac{2\pi x}{L}\right)dx$ by parts twice.}
+First IBP ($u = x^2$, $dv = \cos\left(\dfrac{2\pi x}{L}\right)dx$):
+$$I = \left[x^2 \dfrac{L}{2\pi}\sin\left(\dfrac{2\pi x}{L}\right)\right]_0^L - \dfrac{L}{\pi}\int_0^L x\sin\left(\dfrac{2\pi x}{L}\right)dx = 0 - \dfrac{L}{\pi}\int_0^L x\sin\left(\dfrac{2\pi x}{L}\right)dx.$$
+Second IBP ($u = x$, $dv = \sin\left(\dfrac{2\pi x}{L}\right)dx$):
+\begin{align*}
+I &= -\dfrac{L}{\pi}\left(\left[-x\dfrac{L}{2\pi}\cos\left(\dfrac{2\pi x}{L}\right)\right]_0^L + \dfrac{L}{2\pi}\int_0^L \cos\left(\dfrac{2\pi x}{L}\right)dx\right) \\
+  &= -\dfrac{L}{\pi}\left(-\dfrac{L^2}{2\pi} + 0\right) = \dfrac{L^3}{2\pi^2}.
+\end{align*}
+
+\textbf{Step 3: Combine results.}
+$$\langle x^2 \rangle = \dfrac{1}{L}\left(\dfrac{L^3}{3} - \dfrac{L^3}{2\pi^2}\right) = L^2\left(\dfrac{1}{3} - \dfrac{1}{2\pi^2}\right).$$`,
+          },
+          {
+            id: 'ex-4-2-2',
+            number: 'Example 4.2.2',
+            title: 'Mixed Second-Order Chemical Kinetics via Partial Fractions',
+            promptTex: String.raw`For the bimolecular reaction $\mathrm{A} + \mathrm{B} \to \mathrm{Products}$ with initial concentrations $a = [\mathrm{A}]_0 \neq b = [\mathrm{B}]_0$, the reacted extent $x(t)$ satisfies
+$$\int_0^x \dfrac{d\xi}{(a - \xi)(b - \xi)} = k t \qquad \bigl(0 \le x < \min(a, b)\bigr).$$
+Evaluate the integral using partial fractions to obtain the integrated second-order rate law.`,
+            solutionTex: String.raw`\textbf{Step 1: Decompose the integrand into partial fractions.}
+Write
+$$\dfrac{1}{(a - \xi)(b - \xi)} = \dfrac{A}{a - \xi} + \dfrac{B}{b - \xi}.$$
+Clearing denominators gives $1 = A(b - \xi) + B(a - \xi)$. Setting $\xi = a$ yields $A = \dfrac{1}{b - a}$; setting $\xi = b$ yields $B = \dfrac{1}{a - b} = -\dfrac{1}{b - a}$.
+
+\textbf{Step 2: Integrate from $0$ to $x$.}
+\begin{align*}
+k t &= \dfrac{1}{b - a}\int_0^x \left(\dfrac{1}{a - \xi} - \dfrac{1}{b - \xi}\right)d\xi \\
+    &= \dfrac{1}{b - a}\Bigl[-\ln(a - \xi) + \ln(b - \xi)\Bigr]_0^x \\
+    &= \dfrac{1}{b - a}\left[\ln\left(\dfrac{b - x}{a - x}\right) - \ln\left(\dfrac{b}{a}\right)\right] \\
+    &= \dfrac{1}{b - a}\ln\left(\dfrac{a(b - x)}{b(a - x)}\right) = \dfrac{1}{[\mathrm{B}]_0 - [\mathrm{A}]_0}\ln\left(\dfrac{[\mathrm{A}]_0 [\mathrm{B}](t)}{[\mathrm{B}]_0 [\mathrm{A}](t)}\right).
+\end{align*}`,
+          },
+          {
+            id: 'ex-4-2-3',
+            number: 'Example 4.2.3',
+            title: 'Differentiating an Integral with Variable Limits (Leibniz Rule)',
+            promptTex: String.raw`Let $G(x) = \displaystyle\int_x^{x^2} \dfrac{\sin t}{t}\,dt$ for $x > 0$ (where the integrand extends continuously to $1$ at $t = 0$). Compute $G'(x)$ without finding an elementary antiderivative for $\dfrac{\sin t}{t}$.`,
+            solutionTex: String.raw`Identify $f(t) = \dfrac{\sin t}{t}$, lower limit $u(x) = x$ ($u'(x) = 1$), and upper limit $v(x) = x^2$ ($v'(x) = 2x$). By Leibniz's variable-limit formula:
+\begin{align*}
+G'(x) &= f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x) \\
+      &= \dfrac{\sin(x^2)}{x^2}\cdot(2x) - \dfrac{\sin x}{x}\cdot(1) \\
+      &= \dfrac{2\sin(x^2) - \sin x}{x}.
+\end{align*}
+Notice that even though $\operatorname{Si}(x) = \int_0^x \frac{\sin t}{t}\,dt$ is non-elementary, its derivative is completely elementary.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-4-2-1',
+            number: '4.2.1',
+            title: 'Trigonometric Powers & Parity Symmetry Shortcut',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Evaluate both definite integrals:
+(a) $\displaystyle\int_0^{\pi/2} \sin^3\theta \cos^2\theta\,d\theta$;
+(b) $\displaystyle\int_{-a}^{a} x^3 \cos(x^2)\,dx$ ($a > 0$).`,
+            hintTex: String.raw`In (a), peel off one $\sin\theta\,d\theta$ and set $u = \cos\theta$. In (b), check whether the integrand is even or odd.`,
+            solutionTex: String.raw`\textbf{Part (a):} Rewrite $\sin^2\theta = 1 - \cos^2\theta$ and substitute $u = \cos\theta$, $du = -\sin\theta\,d\theta$ (mapping $\theta = 0 \mapsto u = 1$ and $\theta = \pi/2 \mapsto u = 0$):
+$$\int_0^{\pi/2} (1 - \cos^2\theta)\cos^2\theta\sin\theta\,d\theta = \int_1^0 (1 - u^2)u^2(-du) = \int_0^1 (u^2 - u^4)\,du = \dfrac{1}{3} - \dfrac{1}{5} = \dfrac{2}{15}.$$
+
+\textbf{Part (b):} Let $f(x) = x^3 \cos(x^2)$. Since $f(-x) = (-x)^3\cos((-x)^2) = -x^3\cos(x^2) = -f(x)$, $f$ is continuous and odd on $[-a, a]$, so:
+$$\int_{-a}^{a} x^3\cos(x^2)\,dx = 0.$$`,
+          },
+          {
+            id: 'prob-4-2-2',
+            number: '4.2.2',
+            title: 'Trigonometric Substitution for Coulomb / Biot–Savart Radicals',
+            difficulty: 'Standard',
+            promptTex: String.raw`For $a > 0$, evaluate
+$$I = \int_0^{a/2} \dfrac{dx}{(a^2 - x^2)^{3/2}}.$$`,
+            hintTex: String.raw`Use $x = a\sin\theta$, transforming the limits from $x \in [0, a/2]$ to $\theta \in [0, \pi/6]$.`,
+            solutionTex: String.raw`Set $x = a\sin\theta$, so $dx = a\cos\theta\,d\theta$ and $(a^2 - x^2)^{3/2} = (a^2\cos^2\theta)^{3/2} = a^3\cos^3\theta$ on $[0, \pi/6]$ (where $\cos\theta > 0$):
+$$I = \int_0^{\pi/6} \dfrac{a\cos\theta\,d\theta}{a^3\cos^3\theta} = \dfrac{1}{a^2}\int_0^{\pi/6} \sec^2\theta\,d\theta = \dfrac{1}{a^2}\Bigl[\tan\theta\Bigr]_0^{\pi/6} = \dfrac{1}{a^2\sqrt{3}}.$$`,
+          },
+          {
+            id: 'prob-4-2-3',
+            number: '4.2.3',
+            title: 'Cyclic Integration by Parts (Damped Cosine / Laplace Kernel)',
+            difficulty: 'Standard',
+            promptTex: String.raw`For constants $\alpha > 0$ and $\omega \neq 0$, find the antiderivative
+$$I(x) = \int e^{-\alpha x}\cos(\omega x)\,dx,$$
+and use it to compute $\displaystyle\int_0^L e^{-\alpha x}\cos(\omega x)\,dx$ and its $L \to \infty$ limit.`,
+            hintTex: String.raw`Integrate by parts twice with $u = \cos(\omega x)$ then $u = \sin(\omega x)$ until $I(x)$ reappears on the right-hand side.`,
+            solutionTex: String.raw`First IBP ($u = \cos(\omega x)$, $dv = e^{-\alpha x}dx \implies v = -\dfrac{1}{\alpha}e^{-\alpha x}$):
+$$I(x) = -\dfrac{1}{\alpha}e^{-\alpha x}\cos(\omega x) - \dfrac{\omega}{\alpha}\int e^{-\alpha x}\sin(\omega x)\,dx.$$
+Second IBP on the remaining integral ($u = \sin(\omega x)$, $dv = e^{-\alpha x}dx$):
+\begin{align*}
+I(x) &= -\dfrac{1}{\alpha}e^{-\alpha x}\cos(\omega x) - \dfrac{\omega}{\alpha}\left(-\dfrac{1}{\alpha}e^{-\alpha x}\sin(\omega x) + \dfrac{\omega}{\alpha}\int e^{-\alpha x}\cos(\omega x)\,dx\right) \\
+     &= \dfrac{e^{-\alpha x}}{\alpha^2}\bigl(\omega\sin(\omega x) - \alpha\cos(\omega x)\bigr) - \dfrac{\omega^2}{\alpha^2}I(x).
+\end{align*}
+Solving for $I(x)$ gives $\left(1 + \dfrac{\omega^2}{\alpha^2}\right)I(x)$, hence:
+$$I(x) = \dfrac{e^{-\alpha x}\bigl(\omega\sin(\omega x) - \alpha\cos(\omega x)\bigr)}{\alpha^2 + \omega^2} + C.$$
+Evaluating from $0$ to $L$ gives:
+$$\int_0^L e^{-\alpha x}\cos(\omega x)\,dx = \dfrac{\alpha}{\alpha^2 + \omega^2} + \dfrac{e^{-\alpha L}\bigl(\omega\sin(\omega L) - \alpha\cos(\omega L)\bigr)}{\alpha^2 + \omega^2} \xrightarrow{L \to \infty} \dfrac{\alpha}{\alpha^2 + \omega^2}.$$`,
+          },
+          {
+            id: 'prob-4-2-4',
+            number: '4.2.4',
+            title: 'Isothermal Reversible Work of a van der Waals Gas',
+            difficulty: 'Derivation',
+            promptTex: String.raw`A van der Waals gas satisfies $P(V) = \dfrac{nRT}{V - nb} - \dfrac{a n^2}{V^2}$ at constant temperature $T$. Compute the reversible expansion work $w_{\mathrm{rev}} = -\displaystyle\int_{V_1}^{V_2} P(V)\,dV$ from volume $V_1 > nb$ to $V_2 > nb$, and verify that $a = b = 0$ reproduces the ideal-gas work formula.`,
+            solutionTex: String.raw`Integrate term-by-term with respect to $V$:
+\begin{align*}
+w_{\mathrm{rev}} &= -\int_{V_1}^{V_2} \left(\dfrac{nRT}{V - nb} - \dfrac{a n^2}{V^2}\right)dV \\
+                 &= -nRT\Bigl[\ln(V - nb)\Bigr]_{V_1}^{V_2} + a n^2\left[-\dfrac{1}{V}\right]_{V_1}^{V_2} \\
+                 &= -nRT\ln\left(\dfrac{V_2 - nb}{V_1 - nb}\right) + a n^2\left(\dfrac{1}{V_1} - \dfrac{1}{V_2}\right).
+\end{align*}
+Setting $a = 0$ and $b = 0$ leaves $w_{\mathrm{rev}}^{\mathrm{ideal}} = -nRT\ln(V_2/V_1)$, confirming the ideal-gas limit.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Fundamental Theorem of Calculus',
+            formulaTex: String.raw`\displaystyle \dfrac{d}{dx}\int_a^x f(t)\,dt = f(x), \qquad \int_a^b f(x)\,dx = F(b) - F(a)`,
+            conditionNote: String.raw`Holds for continuous $f$ on $[a, b]$ with $F' = f$`,
+          },
+          {
+            name: 'Leibniz Variable-Limit Differentiation',
+            formulaTex: String.raw`\displaystyle \dfrac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x)`,
+            conditionNote: String.raw`Essential for parametric and Green's-function derivatives`,
+          },
+          {
+            name: 'Integration by Parts',
+            formulaTex: String.raw`\displaystyle \int_a^b u\,dv = \Bigl[uv\Bigr]_a^b - \int_a^b v\,du`,
+            conditionNote: String.raw`Also underpins variational Euler–Lagrange and Sturm–Liouville adjoints`,
+          },
+          {
+            name: 'Half-Angle & Trigonometric Substitutions',
+            formulaTex: String.raw`\displaystyle \sin^2\theta = \dfrac{1 - \cos 2\theta}{2}, \qquad \cos^2\theta = \dfrac{1 + \cos 2\theta}{2}`,
+            conditionNote: String.raw`Pair with $x = a\sin\theta$, $a\tan\theta$, $a\sec\theta$ for quadratic radicals`,
+          },
+          {
+            name: String.raw`Parity Symmetry on $[-a, a]$`,
+            formulaTex: String.raw`\displaystyle \int_{-a}^{a} f_{\mathrm{odd}}(x)\,dx = 0, \qquad \int_{-a}^{a} f_{\mathrm{even}}(x)\,dx = 2\int_0^a f_{\mathrm{even}}(x)\,dx`,
+            conditionNote: String.raw`Applies only when limits are strictly symmetric about $0$ and $f$ is integrable`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Changing variables $u = g(x)$ while leaving the old $x$-limits on the integral, or forgetting to convert $dx$ via $du = g'(x)\,dx$.`,
+          String.raw`Integrating $\int (1/x)\,dx = \ln x$ without absolute value $\ln|x|$ when $x < 0$, or forgetting $+C$ on indefinite integrals inside ODEs.`,
+          String.raw`Dropping the boundary term $[uv]_a^b$ in definite integration by parts, or misapplying even/odd parity on asymmetric intervals such as $[0, L]$.`,
+          String.raw`Attempting partial fractions before performing polynomial long division when $\deg P \ge \deg Q$.`,
+        ],
+      },
+      {
+        id: '4-3',
+        chapterNumber: 4,
+        sectionCode: '4.3',
+        title: 'Improper Integrals, Numerical Quadrature, and Physical Applications',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['4-2', '1-2'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Normalizing radial hydrogenic wavefunctions over [0, infinity) and computing <r>.',
+          },
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a Box',
+            context: 'Comparing continuous normalization and discrete numerical quadrature.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Define and test Type I (infinite interval) and Type II (unbounded integrand) improper integrals using limit definitions, $p$-integrals, and comparison tests.`,
+          String.raw`Evaluate Gaussian moments $\int_{-\infty}^\infty x^{2n}e^{-\alpha x^2}\,dx$ and radial Gamma integrals $\int_0^\infty r^n e^{-cr}\,dr$ via differentiation with respect to a parameter.`,
+          String.raw`Approximate non-elementary definite integrals using the Trapezoidal and Simpson's $1/3$ quadrature rules and compute physical arc lengths and average values.`,
+        ],
+        overviewTex: String.raw`Quantum orbitals extend to $r \to \infty$, Maxwell–Boltzmann speeds range over $[0, \infty)$, and real spectra require integrating experimental data or non-elementary functions such as $e^{-x^2}$. Section 4.3 bridges exact calculus with physical normalization and numerical computation: classifying improper integrals by rigorous limits, unlocking Boas's signature trick of differentiating under the integral sign with respect to a parameter $\alpha$, and bounding numerical approximations with Trapezoidal and Simpson quadrature.`,
+        lectureBlocks: [
+          {
+            id: '4-3-improper',
+            heading: 'Type I & Type II Improper Integrals and $p$-Integral Benchmarks',
+            bodyTex: String.raw`An integral is **improper** if either an integration limit is infinite (**Type I**) or the integrand blows up at a point $c \in [a, b]$ (**Type II**). Both must be evaluated as limits of proper definite integrals:
+$$\int_a^\infty f(x)\,dx = \lim_{B \to \infty}\int_a^B f(x)\,dx, \qquad \int_a^b f(x)\,dx = \lim_{t \to b^-}\int_a^t f(x)\,dx \quad (\text{singularity at } b).$$
+For doubly infinite integrals $\int_{-\infty}^\infty f(x)\,dx$ or interior singularities at $c \in (a, b)$, split the integral into two pieces; **both** one-sided limits must converge independently for the integral to converge.
+The fundamental $p$-integral benchmarks (mirroring the $p$-series in § 1.2) are:
+$$\int_1^\infty \dfrac{dx}{x^p}\;\text{converges} \iff p > 1, \qquad\qquad \int_0^1 \dfrac{dx}{x^p}\;\text{converges} \iff p < 1.$$
+Note the opposite thresholds: large-$x$ tails need fast decay ($p > 1$), whereas near-$0$ singularities allow integrable spikes ($p < 1$). By the **Comparison Test**, if $0 \le f(x) \le g(x)$ and $\int g$ converges, then $\int f$ converges; if $\int f$ diverges, then $\int g$ diverges.`,
+          },
+          {
+            id: '4-3-gaussian',
+            heading: 'The Gaussian Integral, Radial Gamma Formula & Parameter Differentiation',
+            bodyTex: String.raw`Although $e^{-\alpha x^2}$ ($\alpha > 0$) has no elementary antiderivative, its improper integral over $(-\infty, \infty)$ evaluates exactly by squaring and switching to polar coordinates ($x^2 + y^2 = r^2$, $dx\,dy = r\,dr\,d\theta$):
+$$I_0(\alpha)^2 = \left(\int_{-\infty}^\infty e^{-\alpha x^2}\,dx\right)^2 = \int_0^{2\pi}\int_0^\infty e^{-\alpha r^2}\,r\,dr\,d\theta = 2\pi\left[-\dfrac{e^{-\alpha r^2}}{2\alpha}\right]_0^\infty = \dfrac{\pi}{\alpha} \implies \int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{\alpha}}.$$
+Notice how **differentiating with respect to $\alpha$** generates all even Gaussian moments effortlessly ($\frac{d}{d\alpha}e^{-\alpha x^2} = -x^2 e^{-\alpha x^2}$):
+$$\int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx = -\dfrac{d}{d\alpha}\left(\sqrt{\dfrac{\pi}{\alpha}}\right) = \dfrac{1}{2}\sqrt{\dfrac{\pi}{\alpha^3}}, \qquad \int_{-\infty}^\infty x^4 e^{-\alpha x^2}\,dx = \dfrac{3}{4}\sqrt{\dfrac{\pi}{\alpha^5}}.$$
+Similarly, applying repeated IBP (or differentiating $\int_0^\infty e^{-cr}\,dr = \dfrac{1}{c}$ with respect to $c > 0$) gives the radial Slater/hydrogenic integral for integer $n \ge 0$:
+$$\int_0^\infty r^n e^{-cr}\,dr = \dfrac{n!}{c^{n+1}}.$$`,
+          },
+          {
+            id: '4-3-quadrature',
+            heading: 'Numerical Quadrature, Arc Length, and Physical Averages',
+            bodyTex: String.raw`When $f(x)$ lacks a closed antiderivative or comes from discrete spectroscopy data on $[a, b]$ with $N$ uniform steps of width $h = \dfrac{b - a}{N}$ at nodes $x_k = a + kh$, two classical Newton–Cotes rules apply:
+\begin{align*}
+\text{Trapezoidal Rule } \bigl(O(h^2)\bigr): \qquad T_N &= \dfrac{h}{2}\Bigl[f(x_0) + 2f(x_1) + 2f(x_2) + \dots + 2f(x_{N-1}) + f(x_N)\Bigr], \\
+\text{Simpson's } \tfrac{1}{3} \text{ Rule } \bigl(O(h^4),\; N \text{ even}\bigr): \qquad S_N &= \dfrac{h}{3}\Bigl[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \dots + 4f(x_{N-1}) + f(x_N)\Bigr].
+\end{align*}
+Finally, two continuous geometric applications of $\int_a^b$ appear throughout mechanics and statistical data analysis: the **average value** $\bar{f} = \dfrac{1}{b-a}\int_a^b f(x)\,dx$, and the **arc length** of a smooth curve $y = f(x)$:
+$$s = \int_a^b \sqrt{1 + \bigl[f'(x)\bigr]^2}\,dx.$$`,
+          },
+        ],
+        visualId: 'calculus-improper-gaussian',
+        workedExamples: [
+          {
+            id: 'ex-4-3-1',
+            number: 'Example 4.3.1',
+            title: String.raw`Hydrogen $1s$ Orbital Normalization and Mean Radius`,
+            promptTex: String.raw`The trial ground-state hydrogen wavefunction has radial dependence $\psi_{1s}(r) = N e^{-r/a_0}$ ($a_0 > 0$). Using the spherical shell volume element $4\pi r^2\,dr$, find the normalization constant $N > 0$ from $\displaystyle\int_0^\infty 4\pi r^2 |\psi_{1s}(r)|^2\,dr = 1$, and compute the expectation value $\langle r \rangle = \displaystyle\int_0^\infty 4\pi r^3 |\psi_{1s}(r)|^2\,dr$.`,
+            stepsNote: String.raw`Apply the radial integral identity $\int_0^\infty r^n e^{-cr}\,dr = n!/c^{n+1}$ with $c = 2/a_0$.`,
+            solutionTex: String.raw`\textbf{Step 1: Normalize the wavefunction.}
+With $c = \dfrac{2}{a_0}$ and $n = 2$:
+$$1 = 4\pi N^2 \int_0^\infty r^2 e^{-2r/a_0}\,dr = 4\pi N^2 \cdot \dfrac{2!}{(2/a_0)^3} = 4\pi N^2 \cdot \dfrac{2 a_0^3}{8} = \pi a_0^3 N^2.$$
+Taking the positive root gives:
+$$N = \dfrac{1}{\sqrt{\pi a_0^3}} \implies \psi_{1s}(r) = \dfrac{1}{\sqrt{\pi a_0^3}}\,e^{-r/a_0}.$$
+
+\textbf{Step 2: Compute $\langle r \rangle$ ($n = 3$).}
+$$\langle r \rangle = 4\pi N^2 \int_0^\infty r^3 e^{-2r/a_0}\,dr = \dfrac{4}{a_0^3}\cdot\dfrac{3!}{(2/a_0)^4} = \dfrac{4}{a_0^3}\cdot\dfrac{6 a_0^4}{16} = \dfrac{3}{2}a_0.$$
+Because the radial density peaks at $r_{\mathrm{mp}} = a_0$ yet has an asymmetric exponential tail, the mean radius $\dfrac{3}{2}a_0$ exceeds the Bohr radius.`,
+          },
+          {
+            id: 'ex-4-3-2',
+            number: 'Example 4.3.2',
+            title: 'Type II Improper Integrals: Direct Limit vs. Comparison Test',
+            promptTex: String.raw`Determine whether each improper integral converges or diverges, and evaluate if convergent:
+(a) $\displaystyle\int_0^1 \dfrac{dx}{\sqrt{x}}$;
+(b) $\displaystyle\int_0^1 \dfrac{dx}{x(1 + x)}$.`,
+            solutionTex: String.raw`\textbf{Part (a): Convergent Type II integral ($p = 1/2 < 1$).}
+The integrand diverges at $x = 0$, so replace $0$ by $t \to 0^+$:
+$$\int_0^1 x^{-1/2}\,dx = \lim_{t \to 0^+} \Bigl[2x^{1/2}\Bigr]_t^1 = \lim_{t \to 0^+}\left(2 - 2\sqrt{t}\right) = 2.$$
+
+\textbf{Part (b): Divergent Type II integral via Comparison Test.}
+On $(0, 1]$, we have $1 + x \le 2$, so
+$$\dfrac{1}{x(1 + x)} \ge \dfrac{1}{2x} > 0.$$
+Since $\displaystyle\int_0^1 \dfrac{dx}{2x} = \lim_{t \to 0^+}\dfrac{1}{2}(-\ln t) = +\infty$, by the Comparison Test $\displaystyle\int_0^1 \dfrac{dx}{x(1+x)}$ **diverges** to $+\infty$.`,
+          },
+          {
+            id: 'ex-4-3-3',
+            number: 'Example 4.3.3',
+            title: 'Maxwell–Boltzmann Mean Squared Molecular Speed',
+            promptTex: String.raw`The 3D Maxwell–Boltzmann speed distribution for molecules of mass $m$ at temperature $T$ is
+$$f(v) = 4\pi\left(\dfrac{m}{2\pi k_B T}\right)^{3/2} v^2 e^{-\alpha v^2}, \qquad \alpha = \dfrac{m}{2k_B T}.$$
+Using parametric Gaussian differentiation, verify $\displaystyle\int_0^\infty f(v)\,dv = 1$ and compute $\langle v^2 \rangle = \displaystyle\int_0^\infty v^2 f(v)\,dv$ and $v_{\mathrm{rms}} = \sqrt{\langle v^2 \rangle}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute the even half-line Gaussian integrals.}
+Because $v^{2k}e^{-\alpha v^2}$ is even, half-line integrals equal half of the full-line values:
+\begin{align*}
+J_2(\alpha) &= \int_0^\infty v^2 e^{-\alpha v^2}\,dv = \dfrac{1}{4}\sqrt{\dfrac{\pi}{\alpha^3}}, \\
+J_4(\alpha) &= -\dfrac{dJ_2}{d\alpha} = \dfrac{3}{8}\sqrt{\dfrac{\pi}{\alpha^5}}.
+\end{align*}
+
+\textbf{Step 2: Verify normalization.}
+Notice $4\pi\left(\dfrac{m}{2\pi k_B T}\right)^{3/2} = 4\pi\left(\dfrac{\alpha}{\pi}\right)^{3/2} = \dfrac{4\alpha^{3/2}}{\sqrt{\pi}}$, so:
+$$\int_0^\infty f(v)\,dv = \dfrac{4\alpha^{3/2}}{\sqrt{\pi}}\cdot \dfrac{1}{4}\sqrt{\dfrac{\pi}{\alpha^3}} = 1.$$
+
+\textbf{Step 3: Compute $\langle v^2 \rangle$ and $v_{\mathrm{rms}}$.}
+$$\langle v^2 \rangle = \dfrac{J_4(\alpha)}{J_2(\alpha)} = \dfrac{\dfrac{3}{8}\sqrt{\dfrac{\pi}{\alpha^5}}}{\dfrac{1}{4}\sqrt{\dfrac{\pi}{\alpha^3}}} = \dfrac{3}{2\alpha} = \dfrac{3 k_B T}{m}.$$
+Hence $v_{\mathrm{rms}} = \sqrt{\dfrac{3 k_B T}{m}}$ and the mean translational kinetic energy is $\langle E_{\mathrm{kin}} \rangle = \dfrac{1}{2}m\langle v^2 \rangle = \dfrac{3}{2}k_B T$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-4-3-1',
+            number: '4.3.1',
+            title: 'Type I & Type II Convergence Classification',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Determine whether each improper integral converges or diverges, and find its exact value if convergent:
+(a) $\displaystyle\int_1^\infty x^{-3/2}\,dx$;
+(b) $\displaystyle\int_0^4 (4 - x)^{-2/3}\,dx$;
+(c) $\displaystyle\int_2^\infty \dfrac{dx}{x\ln x}$.`,
+            hintTex: String.raw`In (b), take the limit at the upper endpoint $x \to 4^-$. In (c), substitute $u = \ln x$.`,
+            solutionTex: String.raw`\textbf{Part (a):} Converges ($p = 3/2 > 1$):
+$$\lim_{B \to \infty}\int_1^B x^{-3/2}\,dx = \lim_{B \to \infty}\Bigl[-2x^{-1/2}\Bigr]_1^B = 0 - (-2) = 2.$$
+
+\textbf{Part (b):} Singularity at $x = 4$ ($p = 2/3 < 1$):
+$$\lim_{t \to 4^-}\int_0^t (4 - x)^{-2/3}\,dx = \lim_{t \to 4^-}\Bigl[-3(4 - x)^{1/3}\Bigr]_0^t = 0 - (-3 \cdot 4^{1/3}) = 3\cdot 4^{1/3}.$$
+
+\textbf{Part (c):} Set $u = \ln x$, $du = \dfrac{dx}{x}$:
+$$\lim_{B \to \infty}\int_2^B \dfrac{dx}{x\ln x} = \lim_{B \to \infty}\Bigl[\ln(\ln B) - \ln(\ln 2)\Bigr] = +\infty \qquad (\text{diverges}).$$`,
+          },
+          {
+            id: 'prob-4-3-2',
+            number: '4.3.2',
+            title: 'Quantum Harmonic Oscillator Ground-State Normalization & Variance',
+            difficulty: 'Standard',
+            promptTex: String.raw`The ground-state wavefunction of a 1D quantum harmonic oscillator is $\psi_0(x) = A e^{-\alpha x^2/2}$ ($\alpha = m\omega/\hbar > 0$). Find the normalization constant $A > 0$ from $\displaystyle\int_{-\infty}^\infty |\psi_0(x)|^2\,dx = 1$, and compute the position variance $\langle x^2 \rangle = \displaystyle\int_{-\infty}^\infty x^2|\psi_0(x)|^2\,dx$.`,
+            hintTex: String.raw`Note that $|\psi_0(x)|^2 = A^2 e^{-\alpha x^2}$ has exponent $-\alpha x^2$ (not $-\alpha x^2/2$).`,
+            solutionTex: String.raw`Integrating $|\psi_0(x)|^2 = A^2 e^{-\alpha x^2}$ over $(-\infty, \infty)$:
+$$1 = A^2 \int_{-\infty}^\infty e^{-\alpha x^2}\,dx = A^2 \sqrt{\dfrac{\pi}{\alpha}} \implies A = \left(\dfrac{\alpha}{\pi}\right)^{1/4}.$$
+Using the Gaussian second-moment formula:
+$$\langle x^2 \rangle = A^2 \int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\alpha}{\pi}}\cdot\dfrac{1}{2}\sqrt{\dfrac{\pi}{\alpha^3}} = \dfrac{1}{2\alpha} = \dfrac{\hbar}{2m\omega}.$$`,
+          },
+          {
+            id: 'prob-4-3-3',
+            number: '4.3.3',
+            title: "Numerical Gaussian Integral via Simpson's 1/3 Rule",
+            difficulty: 'Standard',
+            promptTex: String.raw`Use Simpson's $1/3$ rule with $N = 4$ subintervals ($h = 0.5$) to approximate the non-elementary error-function integral
+$$I = \int_0^2 e^{-x^2}\,dx,$$
+rounding intermediate evaluations to five decimal places (compare with the true value $\approx 0.88208$).`,
+            hintTex: String.raw`Evaluate $f(x) = e^{-x^2}$ at $x \in \{0, 0.5, 1.0, 1.5, 2.0\}$ and apply weights $1, 4, 2, 4, 1$.`,
+            solutionTex: String.raw`The node values are:
+\begin{align*}
+f(0) &= 1, & f(0.5) &= e^{-0.25} \approx 0.77880, & f(1) &= e^{-1} \approx 0.36788, \\
+f(1.5) &= e^{-2.25} \approx 0.10540, & f(2) &= e^{-4} \approx 0.01832.
+\end{align*}
+Applying $S_4 = \dfrac{h}{3}[f_0 + 4f_1 + 2f_2 + 4f_3 + f_4]$ with $h = 0.5$:
+\begin{align*}
+S_4 &= \dfrac{0.5}{3}\Bigl[1 + 4(0.77880) + 2(0.36788) + 4(0.10540) + 0.01832\Bigr] \\
+    &= \dfrac{1}{6}(5.29088) \approx 0.88181,
+\end{align*}
+within $2.7 \times 10^{-4}$ of the exact value using only $5$ function evaluations.`,
+          },
+          {
+            id: 'prob-4-3-4',
+            number: '4.3.4',
+            title: String.raw`Divergence vs. Cauchy Principal Value on $(-\infty, +\infty)$`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Explain carefully why $\displaystyle\int_{-\infty}^\infty \dfrac{x}{1 + x^2}\,dx$ **diverges**, even though the symmetric limit $\lim_{B \to \infty}\displaystyle\int_{-B}^B \dfrac{x}{1 + x^2}\,dx$ equals $0$.`,
+            solutionTex: String.raw`By definition, an improper integral over $(-\infty, \infty)$ converges if and only if **both** half-line integrals $\int_{-\infty}^0$ and $\int_0^\infty$ converge independently. Splitting at $0$:
+$$\int_0^\infty \dfrac{x}{1+x^2}\,dx = \lim_{B \to \infty}\left[\dfrac{1}{2}\ln(1 + x^2)\right]_0^B = \lim_{B \to \infty}\dfrac{1}{2}\ln(1 + B^2) = +\infty,$$
+and similarly $\int_{-\infty}^0 \dfrac{x}{1+x^2}\,dx = -\infty$. Because neither tail converges to a finite number, the integral **diverges** ($\infty - \infty$ is indeterminate). The symmetric limit $\lim_{B \to \infty}\int_{-B}^B f(x)\,dx = 0$ is only the **Cauchy Principal Value**, which relies on cancelling opposite infinite tails.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: String.raw`$p$-Integral Convergence Thresholds`,
+            formulaTex: String.raw`\displaystyle \int_1^\infty x^{-p}\,dx < \infty \iff p > 1, \qquad \int_0^1 x^{-p}\,dx < \infty \iff p < 1`,
+            conditionNote: String.raw`Borderline $p = 1$ ($1/x$) diverges logarithmically at both $0$ and $\infty$`,
+          },
+          {
+            name: 'Gaussian Integrals & Even Moments',
+            formulaTex: String.raw`\displaystyle \begin{aligned} \int_{-\infty}^\infty e^{-\alpha x^2}\,dx &= \sqrt{\dfrac{\pi}{\alpha}} \\ \int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx &= \dfrac{1}{2}\sqrt{\dfrac{\pi}{\alpha^3}} \end{aligned}`,
+            conditionNote: String.raw`Valid for $\operatorname{Re}(\alpha) > 0$; half-line integrals $[0, \infty)$ carry an extra factor $1/2$`,
+          },
+          {
+            name: 'Radial Exponential / Gamma Integral',
+            formulaTex: String.raw`\displaystyle \int_0^\infty r^n e^{-cr}\,dr = \dfrac{n!}{c^{n+1}}`,
+            conditionNote: String.raw`Valid for integer $n \ge 0$ and $c > 0$; generalizes to $\Gamma(n+1)/c^{n+1}$`,
+          },
+          {
+            name: "Trapezoidal & Simpson's 1/3 Rules",
+            formulaTex: String.raw`\displaystyle S_N = \dfrac{h}{3}\bigl(f_0 + 4f_1 + 2f_2 + \dots + 4f_{N-1} + f_N\bigr)`,
+            conditionNote: String.raw`Simpson requires even $N$, has $O(h^4)$ error, and integrates cubics exactly`,
+          },
+          {
+            name: 'Curve Arc Length & Average Value',
+            formulaTex: String.raw`\displaystyle s = \int_a^b \sqrt{1 + [f'(x)]^2}\,dx, \qquad \bar{f} = \dfrac{1}{b - a}\int_a^b f(x)\,dx`,
+            conditionNote: String.raw`Requires $f'$ continuous on $[a, b]$ for smooth arc length`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Cancelling infinite tails via $\lim_{B \to \infty}\int_{-B}^B f(x)\,dx$ and declaring convergence when $\int_0^\infty f(x)\,dx$ and $\int_{-\infty}^0 f(x)\,dx$ diverge individually.`,
+          String.raw`Evaluating an integral across an interior singularity (such as $\int_{-1}^1 x^{-2}\,dx = [-x^{-1}]_{-1}^1 = -2$) without noticing the positive integrand blows up at $x = 0$.`,
+          String.raw`Reversing the $p$-integral rule: $\int_0^1 x^{-1/2}\,dx$ converges ($p = 1/2 < 1$), whereas $\int_1^\infty x^{-1/2}\,dx$ diverges.`,
+          String.raw`Applying Simpson's $1/3$ rule with an odd number of subintervals $N$ or swapping the $4, 2, 4$ weight pattern.`,
+        ],
+      },
+      {
+        id: '4-4',
+        chapterNumber: 4,
+        sectionCode: '4.4',
+        title: 'Polar Integration, Cylindrical Shells, and Coordinate Volume Elements',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['4-2', '4-3'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Polar, cylindrical, and spherical volume elements used in orbital densities and dipole symmetries.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Cylindrical & spherical integration for moments of inertia and equipartition phase spaces.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Compute area and arc length of parametric and polar curves via $A = \dfrac{1}{2}\int_{\theta_1}^{\theta_2} r(\theta)^2\,d\theta$ and $ds = \sqrt{r^2 + (dr/d\theta)^2}\,d\theta$.`,
+          String.raw`Calculate volumes and surface areas of revolution using the disk/washer and cylindrical shell methods ($V = 2\pi\int_a^b x\,h(x)\,dx$).`,
+          String.raw`Set up and evaluate integrals using polar ($dA = r\,dr\,d\theta$), cylindrical ($dV = r\,dr\,d\theta\,dz$), and spherical ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$) elements for physical masses and moments of inertia.`,
+        ],
+        overviewTex: String.raw`Physical systems rarely align with Cartesian boxes: diatomic rotors spin around cylindrical axes, atomic wavefunctions depend on spherical radius $r$, and spectroscopy phase plots live in polar angle $\theta$. Section 4.4 completes single-variable calculus by developing parametric and polar integration ($dA = \frac{1}{2}r^2\,d\theta$), disk and cylindrical-shell solids of revolution ($dV = 2\pi r h(r)\,dr$), and the coordinate area and volume elements (polar $r\,dr\,d\theta$, cylindrical $r\,dr\,d\theta\,dz$, and spherical $r^2\sin\theta\,dr\,d\theta\,d\phi$) that anchor Chapter 6 multiple integrals.`,
+        lectureBlocks: [
+          {
+            id: '4-4-polar',
+            heading: 'Parametric Calculus and Polar Integration ($dA = \\frac{1}{2}r^2\\,d\\theta$)',
+            bodyTex: String.raw`For a smooth parametric curve $x = x(t)$, $y = y(t)$ ($t \in [t_1, t_2]$), the chain rule gives the tangent slope and parametric arc length:
+$$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt} \quad \bigl(x'(t) \neq 0\bigr), \qquad s = \int_{t_1}^{t_2} \sqrt{\bigl[x'(t)\bigr]^2 + \bigl[y'(t)\bigr]^2}\,dt.$$
+Converting to **polar coordinates** ($x = r\cos\theta$, $y = r\sin\theta$) for a curve $r = r(\theta)$ traced over $[\theta_1, \theta_2]$, a thin circular sector of radius $r$ and central angle $d\theta$ has area $\dfrac{1}{2}r^2\,d\theta$ and arc length $ds = \sqrt{dr^2 + (r\,d\theta)^2}$:
+$$A = \dfrac{1}{2}\int_{\theta_1}^{\theta_2} \bigl[r(\theta)\bigr]^2\,d\theta, \qquad s = \int_{\theta_1}^{\theta_2} \sqrt{\bigl[r(\theta)\bigr]^2 + \left(\dfrac{dr}{d\theta}\right)^2}\,d\theta.$$
+Notice that when $r(\theta)$ sweeps between two bounding curves $r_{\mathrm{in}}(\theta) \le r \le r_{\mathrm{out}}(\theta)$, the net sector area is $A = \dfrac{1}{2}\displaystyle\int_{\theta_1}^{\theta_2}\bigl(r_{\mathrm{out}}(\theta)^2 - r_{\mathrm{in}}(\theta)^2\bigr)\,d\theta$.`,
+          },
+          {
+            id: '4-4-shells',
+            heading: 'Volumes of Revolution: Disks, Washers, and Cylindrical Shells',
+            bodyTex: String.raw`When a plane region revolves around an axis, slicing along the coordinate axis gives two complementary single-variable integration formulas:
+\begin{align*}
+\text{Disk / Washer (perpendicular to axis } x\text{):} \qquad V &= \pi\int_a^b \Bigl(\bigl[R(x)\bigr]^2 - \bigl[r(x)\bigr]^2\Bigr)\,dx, \\
+\text{Cylindrical Shells (parallel to axis } y\text{):} \qquad V &= 2\pi\int_a^b r\,h(r)\,dr \qquad (0 \le a \le r \le b), \\
+\text{Surface Area of Revolution (about } x\text{-axis):} \qquad S &= 2\pi\int_a^b y(x)\sqrt{1 + \bigl[y'(x)\bigr]^2}\,dx.
+\end{align*}
+Each cylindrical shell at radius $r$ has circumference $2\pi r$, height $h(r)$, and radial wall thickness $dr$, yielding $dV = 2\pi r\,h(r)\,dr$. Choosing cylindrical shells over washers avoids inverting complicated height functions $z = h(r)$ into $r = h^{-1}(z)$.`,
+          },
+          {
+            id: '4-4-elements',
+            heading: 'Polar, Cylindrical, and Spherical Coordinate Integration Elements',
+            bodyTex: String.raw`Cylindrical shells bridge directly to two- and three-dimensional integration in curvilinear coordinates (expanded fully in Chapter 6):
+\begin{align*}
+\text{Polar Area Element:} \qquad dA &= r\,dr\,d\theta, \\
+\text{Cylindrical Volume Element:} \qquad dV &= r\,dr\,d\theta\,dz \qquad (x = r\cos\theta,\; y = r\sin\theta,\; z = z), \\
+\text{Spherical Volume Element:} \qquad dV &= r^2\sin\theta\,dr\,d\theta\,d\phi \qquad (0 \le \theta \le \pi,\; 0 \le \phi < 2\pi).
+\end{align*}
+Because an axial solid has radial height $0 \le z \le h(r)$ and full azimuth $0 \le \theta < 2\pi$, integrating $dV = r\,dr\,d\theta\,dz$ over $\theta$ and $z$ immediately recovers the cylindrical shell element $2\pi r\,h(r)\,dr$. In rotational mechanics and molecular spectroscopy, integrating $r^2\,dm = \rho\,r^2\,dV$ in cylindrical coordinates gives axial moments of inertia $I_z = \int r^2\rho\,dV$, while spherical integration over $\theta$ and $\phi$ produces the $4\pi r^2\,dr$ radial shell element used in hydrogenic orbitals.`,
+          },
+        ],
+        visualId: 'calculus-polar-cylindrical',
+        workedExamples: [
+          {
+            id: 'ex-4-4-1',
+            number: 'Example 4.4.1',
+            title: String.raw`Cardioid Polar Area and Full Perimeter Arc Length`,
+            promptTex: String.raw`Consider the cardioid $r(\theta) = a(1 + \cos\theta)$ for $0 \le \theta \le 2\pi$ ($a > 0$). Compute both:
+(a) the enclosed polar area $A = \dfrac{1}{2}\displaystyle\int_0^{2\pi} r(\theta)^2\,d\theta$;
+(b) the total perimeter arc length $s$.`,
+            stepsNote: String.raw`Use $\cos^2\theta = \frac{1}{2}(1 + \cos 2\theta)$ for the area, and $1 + \cos\theta = 2\cos^2(\theta/2)$ for the arc length radical.`,
+            solutionTex: String.raw`\textbf{Part (a): Enclosed polar area.}
+Expand $r(\theta)^2 = a^2(1 + 2\cos\theta + \cos^2\theta)$ and integrate over $[0, 2\pi]$:
+\begin{align*}
+A &= \dfrac{a^2}{2}\int_0^{2\pi} \left(1 + 2\cos\theta + \dfrac{1 + \cos 2\theta}{2}\right)d\theta \\
+  &= \dfrac{a^2}{2}\left[\dfrac{3}{2}\theta + 2\sin\theta + \dfrac{1}{4}\sin 2\theta\right]_0^{2\pi} = \dfrac{a^2}{2}(3\pi) = \dfrac{3}{2}\pi a^2.
+\end{align*}
+
+\textbf{Part (b): Total arc length.}
+With $r'(\theta) = -a\sin\theta$, the polar integrand simplifies via $\cos^2\theta + \sin^2\theta = 1$:
+$$r^2 + (r')^2 = a^2(1 + 2\cos\theta + \cos^2\theta + \sin^2\theta) = 2a^2(1 + \cos\theta) = 4a^2\cos^2\!\left(\dfrac{\theta}{2}\right).$$
+By symmetry across the polar axis and because $\cos(\theta/2) \ge 0$ on $[0, \pi]$:
+$$s = 2\int_0^\pi 2a\cos\!\left(\dfrac{\theta}{2}\right)d\theta = 4a\Bigl[2\sin\!\left(\dfrac{\theta}{2}\right)\Bigr]_0^\pi = 8a.$$`,
+          },
+          {
+            id: 'ex-4-4-2',
+            number: 'Example 4.4.2',
+            title: String.raw`Cylindrical Integration for Volume and Axial Moment of Inertia`,
+            promptTex: String.raw`A solid right circular cylinder of radius $R$, height $H$, and uniform mass density $\rho$ (total mass $M = \rho\pi R^2 H$) lies along the $z$-axis ($0 \le z \le H$). Using cylindrical coordinates $dV = r\,dr\,d\theta\,dz$, compute its volume $V$ and its moment of inertia $I_z = \displaystyle\int r^2\rho\,dV$ about the symmetry axis.`,
+            solutionTex: String.raw`\textbf{Step 1: Volume via cylindrical coordinates.}
+Because the bounds $0 \le r \le R$, $0 \le \theta \le 2\pi$, and $0 \le z \le H$ are independent, the triple integral factors cleanly:
+$$V = \int_0^{2\pi} d\theta \int_0^H dz \int_0^R r\,dr = (2\pi)(H)\left[\dfrac{r^2}{2}\right]_0^R = \pi R^2 H.$$
+
+\textbf{Step 2: Axial moment of inertia $I_z$.}
+Notice the distance squared from the $z$-axis is $x^2 + y^2 = r^2$, so multiplying $dV = r\,dr\,d\theta\,dz$ by $\rho r^2$ gives:
+\begin{align*}
+I_z &= \rho \int_0^{2\pi} d\theta \int_0^H dz \int_0^R r^3\,dr \\
+    &= 2\pi H \rho \left[\dfrac{r^4}{4}\right]_0^R = \dfrac{1}{2}(\rho\pi R^2 H)R^2 = \dfrac{1}{2}M R^2.
+\end{align*}`,
+          },
+          {
+            id: 'ex-4-4-3',
+            number: 'Example 4.4.3',
+            title: String.raw`Paraboloid Volume via Cylindrical Shells vs. Cylindrical Coordinates`,
+            promptTex: String.raw`Find the volume of the solid dome bounded below by $z = 0$ and above by the paraboloid $z = H\!\left(1 - \dfrac{r^2}{R^2}\right)$ ($0 \le r \le R$, $H > 0$), first by the single-variable cylindrical shell method and then directly in cylindrical coordinates.`,
+            solutionTex: String.raw`\textbf{Method 1: Single-variable cylindrical shells.}
+Each thin shell at radius $r$ has circumference $2\pi r$, height $h(r) = H(1 - r^2/R^2)$, and thickness $dr$:
+$$V = 2\pi\int_0^R r\cdot H\!\left(1 - \dfrac{r^2}{R^2}\right)dr = 2\pi H\left[\dfrac{r^2}{2} - \dfrac{r^4}{4R^2}\right]_0^R = 2\pi H\left(\dfrac{R^2}{4}\right) = \dfrac{1}{2}\pi R^2 H.$$
+
+\textbf{Method 2: Iterated cylindrical volume integral.}
+Integrating $dV = r\,dz\,dr\,d\theta$ from $z = 0$ up to $z = H(1 - r^2/R^2)$ reproduces the shell integrand automatically:
+$$V = \int_0^{2\pi}d\theta \int_0^R r\left(\int_0^{H(1 - r^2/R^2)} dz\right)dr = 2\pi\int_0^R r H\!\left(1 - \dfrac{r^2}{R^2}\right)dr = \dfrac{1}{2}\pi R^2 H,$$
+exactly half the volume $\pi R^2 H$ of the circumscribing cylinder.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-4-4-1',
+            number: '4.4.1',
+            title: String.raw`Area of a Four-Leaf Polar Rose`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Consider the four-leaf polar rose $r(\theta) = a\cos(2\theta)$ ($a > 0$). Find the area enclosed by a single petal ($\theta \in [-\pi/4, \pi/4]$) and deduce the total area enclosed by all four petals.`,
+            hintTex: String.raw`Use symmetry on $[0, \pi/4]$ and the half-angle identity $\cos^2(2\theta) = \dfrac{1}{2}(1 + \cos 4\theta)$.`,
+            solutionTex: String.raw`One full petal is traced as $\theta$ runs from $-\pi/4$ (where $r = 0$) to $+\pi/4$. By even symmetry:
+\begin{align*}
+A_{\mathrm{petal}} &= \dfrac{1}{2}\int_{-\pi/4}^{\pi/4} a^2\cos^2(2\theta)\,d\theta = a^2\int_0^{\pi/4}\dfrac{1 + \cos(4\theta)}{2}\,d\theta \\
+                   &= \dfrac{a^2}{2}\left[\theta + \dfrac{\sin(4\theta)}{4}\right]_0^{\pi/4} = \dfrac{a^2}{2}\left(\dfrac{\pi}{4} + 0\right) = \dfrac{\pi a^2}{8}.
+\end{align*}
+Multiplying by the $4$ symmetric petals gives total area $A_{\mathrm{total}} = 4\cdot\dfrac{\pi a^2}{8} = \dfrac{\pi a^2}{2}$ (half the circumscribing disk $\pi a^2$).`,
+          },
+          {
+            id: 'prob-4-4-2',
+            number: '4.4.2',
+            title: String.raw`Parametric Cycloid Slope and Arch Arc Length`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A cycloid traced by a rolling circle of radius $a > 0$ has parameterization $x(t) = a(t - \sin t)$, $y(t) = a(1 - \cos t)$ for $0 \le t \le 2\pi$. Compute the tangent slope $\dfrac{dy}{dx}$ at $t = \dfrac{\pi}{2}$ and the total arc length $s$ of one full arch.`,
+            hintTex: String.raw`Use $1 - \cos t = 2\sin^2(t/2)$ inside the arc-length square root.`,
+            solutionTex: String.raw`Differentiating $x(t)$ and $y(t)$ gives $x'(t) = a(1 - \cos t)$ and $y'(t) = a\sin t$. At $t = \dfrac{\pi}{2}$:
+$$\left.\dfrac{dy}{dx}\right|_{t = \pi/2} = \dfrac{a\sin(\pi/2)}{a(1 - \cos(\pi/2))} = \dfrac{1}{1 - 0} = 1.$$
+For the arc length, compute the speed squared:
+$$\bigl[x'(t)\bigr]^2 + \bigl[y'(t)\bigr]^2 = a^2\bigl(1 - 2\cos t + \cos^2 t + \sin^2 t\bigr) = 2a^2(1 - \cos t) = 4a^2\sin^2\!\left(\dfrac{t}{2}\right).$$
+Because $\sin(t/2) \ge 0$ for $t \in [0, 2\pi]$:
+$$s = \int_0^{2\pi} 2a\sin\!\left(\dfrac{t}{2}\right)dt = 2a\Bigl[-2\cos\!\left(\dfrac{t}{2}\right)\Bigr]_0^{2\pi} = 4a\bigl(1 - (-1)\bigr) = 8a.$$`,
+          },
+          {
+            id: 'prob-4-4-3',
+            number: '4.4.3',
+            title: String.raw`Hollow Cylindrical Rotor Volume and Moment of Inertia`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A uniform annular cylinder (hollow rotor) of mass $M$ and uniform density $\rho$ spans inner radius $R_1$, outer radius $R_2$ ($0 < R_1 < R_2$), and height $H$. Using cylindrical integration $dV = r\,dr\,d\theta\,dz$, compute its volume $V$ and prove that $I_z = \dfrac{1}{2}M(R_1^2 + R_2^2)$.`,
+            hintTex: String.raw`Factor $R_2^4 - R_1^4 = (R_2^2 - R_1^2)(R_2^2 + R_1^2)$ and substitute $M = \rho V$.`,
+            solutionTex: String.raw`Integrating $dV = r\,dr\,d\theta\,dz$ over $r \in [R_1, R_2]$, $\theta \in [0, 2\pi]$, $z \in [0, H]$:
+$$V = \int_0^{2\pi} d\theta \int_0^H dz \int_{R_1}^{R_2} r\,dr = 2\pi H\left[\dfrac{r^2}{2}\right]_{R_1}^{R_2} = \pi H\bigl(R_2^2 - R_1^2\bigr).$$
+Next integrate $I_z = \displaystyle\int r^2\rho\,dV$:
+\begin{align*}
+I_z &= \rho\int_0^{2\pi} d\theta \int_0^H dz \int_{R_1}^{R_2} r^3\,dr = 2\pi H\rho\left[\dfrac{r^4}{4}\right]_{R_1}^{R_2} \\
+    &= \dfrac{1}{2}\rho\pi H\bigl(R_2^2 - R_1^2\bigr)\bigl(R_2^2 + R_1^2\bigr) = \dfrac{1}{2}M\bigl(R_1^2 + R_2^2\bigr).
+\end{align*}
+Setting $R_1 \to 0$ recovers the solid cylinder $\frac{1}{2}MR_2^2$, while $R_1 \to R_2$ recovers the thin hoop $MR_2^2$.`,
+          },
+          {
+            id: 'prob-4-4-4',
+            number: '4.4.4',
+            title: String.raw`Polar Disk Gaussian Integral & Spherical Volume Recovery`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`(a) Using polar coordinates $dA = r\,dr\,d\theta$, evaluate $\displaystyle\iint_{x^2+y^2 \le R^2} e^{-\alpha(x^2+y^2)}\,dx\,dy$ ($\alpha > 0$) on a finite disk of radius $R$ and take the limit $R \to \infty$.
+(b) Using the spherical volume element $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$, integrate over $0 \le r \le R$, $0 \le \theta \le \pi$, $0 \le \phi < 2\pi$ to recover $V_{\mathrm{sphere}} = \dfrac{4}{3}\pi R^3$.`,
+            solutionTex: String.raw`\textbf{Part (a): Polar Gaussian disk integral.}
+With $x^2 + y^2 = r^2$ and $dx\,dy = r\,dr\,d\theta$:
+$$\int_0^{2\pi} d\theta \int_0^R e^{-\alpha r^2} r\,dr = 2\pi\left[-\dfrac{e^{-\alpha r^2}}{2\alpha}\right]_0^R = \dfrac{\pi}{\alpha}\bigl(1 - e^{-\alpha R^2}\bigr) \xrightarrow{R \to \infty} \dfrac{\pi}{\alpha}.$$
+
+\textbf{Part (b): Spherical volume element check.}
+Integrating $1$ over all $r, \theta, \phi$ separates into three 1D integrals:
+$$V_{\mathrm{sphere}} = \left(\int_0^{2\pi} d\phi\right)\left(\int_0^\pi \sin\theta\,d\theta\right)\left(\int_0^R r^2\,dr\right) = (2\pi)\Bigl[-\cos\theta\Bigr]_0^\pi\left(\dfrac{R^3}{3}\right) = (2\pi)(2)\left(\dfrac{R^3}{3}\right) = \dfrac{4}{3}\pi R^3.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Polar Area & Arc Length',
+            formulaTex: String.raw`\displaystyle A = \dfrac{1}{2}\int_{\theta_1}^{\theta_2} r(\theta)^2\,d\theta, \qquad s = \int_{\theta_1}^{\theta_2} \sqrt{r^2 + \left(\dfrac{dr}{d\theta}\right)^2}\,d\theta`,
+            conditionNote: String.raw`Requires non-overlapping sweep $\theta_1 \le \theta \le \theta_2$; check $r(\theta) = 0$ petals separately`,
+          },
+          {
+            name: 'Parametric Slope & Arc Length',
+            formulaTex: String.raw`\displaystyle \dfrac{dy}{dx} = \dfrac{y'(t)}{x'(t)}, \qquad s = \int_{t_1}^{t_2} \sqrt{\bigl[x'(t)\bigr]^2 + \bigl[y'(t)\bigr]^2}\,dt`,
+            conditionNote: String.raw`Valid along smooth regular curves with $x'(t) \neq 0$ for slope`,
+          },
+          {
+            name: 'Cylindrical Shell & Disk/Washer Volumes',
+            formulaTex: String.raw`\displaystyle V_{\mathrm{shell}} = 2\pi\int_a^b r\,h(r)\,dr, \qquad V_{\mathrm{washer}} = \pi\int_a^b \bigl(R^2 - r^2\bigr)\,dx`,
+            conditionNote: String.raw`Shell integrates parallel to the axis of symmetry ($0 \le a \le r \le b$); washer integrates perpendicular`,
+          },
+          {
+            name: 'Polar & Cylindrical Coordinate Elements',
+            formulaTex: String.raw`\displaystyle dA = r\,dr\,d\theta, \qquad dV_{\mathrm{cyl}} = r\,dr\,d\theta\,dz`,
+            conditionNote: String.raw`Factor $r$ is the Jacobian $|\partial(x,y)/\partial(r,\theta)|$ accounting for widening arcs`,
+          },
+          {
+            name: 'Spherical Coordinate Volume Element',
+            formulaTex: String.raw`\displaystyle dV_{\mathrm{sph}} = r^2\sin\theta\,dr\,d\theta\,d\phi`,
+            conditionNote: String.raw`Polar angle $\theta \in [0, \pi]$, azimuth $\phi \in [0, 2\pi)$; angular integral gives $4\pi$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Integrating $\int_{\theta_1}^{\theta_2} r(\theta)\,d\theta$ or dropping the factor $\dfrac{1}{2}$ in the polar sector area formula $A = \dfrac{1}{2}\int r^2\,d\theta$.`,
+          String.raw`Integrating over $0 \le \theta \le 2\pi$ blindly when a polar curve such as $r = 2\sin\theta$ or $r = \cos(3\theta)$ traces the entire curve twice on $[0, 2\pi]$.`,
+          String.raw`Forgetting the Jacobian radius factor $r$ in $dA = r\,dr\,d\theta$ and $dV = r\,dr\,d\theta\,dz$ (or $r^2\sin\theta$ in spherical coordinates).`,
+          String.raw`Confusing shell radius $r$ with shell height $h(r)$, or using $2\pi\int r h\,dr$ with washers' $\pi\int R^2\,dx$ limits simultaneously.`,
         ],
       },
     ],
   },
   {
     number: 5,
-    title: 'Multiple Integrals',
-    subtitle: 'Iterated integrals, Jacobian determinants, and spherical coordinate normalization.',
+    title: 'Partial Differentiation',
+    subtitle:
+      'Total differentials, exactness and Maxwell relations, multivariable chain rules, Jacobians, and Lagrange multipliers.',
     sections: [
       {
         id: '5-1',
         chapterNumber: 5,
         sectionCode: '5.1',
-        title: 'Multiple Integrals, Polar/Spherical Jacobians, and Orbital Normalization',
-        status: 'planned',
+        title: 'Partial Derivatives, Total Differentials, Exactness, and Maxwell Relations',
+        status: 'published',
         estimatedMinutes: 35,
-        prerequisites: ['4-2'],
+        prerequisites: ['4-1', '1-4'],
         chemistryConnections: [
           {
-            pageId: 'atomic-orbitals',
-            label: 'Atomic Orbitals 3D',
-            context: 'Radial probability density 4 pi r^2 |R_{nl}(r)|^2 dr in spherical coordinates.',
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'State functions (U, H, A, G), Euler reciprocity, and Maxwell relations.',
+          },
+          {
+            pageId: 'gas-laws',
+            label: 'Gas Laws & Kinetic Theory',
+            context: 'Ideal and van der Waals equations of state and internal pressure derivatives.',
           },
         ],
         learningObjectives: [
-          String.raw`Transform volume integrals using the Jacobian determinant $|\det(\partial(x,y,z)/\partial(u,v,w))|$.`,
-          String.raw`Normalize hydrogenic 3D wavefunctions over spherical volume element $r^2 \sin\theta\,dr\,d\theta\,d\phi$.`,
+          String.raw`Compute first-order and mixed higher-order partial derivatives while explicitly tracking held-constant variables such as $\left(\dfrac{\partial U}{\partial T}\right)_V$ versus $\left(\dfrac{\partial U}{\partial T}\right)_P$.`,
+          String.raw`Construct the total differential $df$ and linear tangent-plane approximation for experimental error propagation in physical laws.`,
+          String.raw`Distinguish exact state differentials ($dU, dH, dA, dG$) from path-dependent inexact differentials ($\delta q, \delta w$) using Clairaut's equality of mixed partials (Euler reciprocity) and integrating factors.`,
+          String.raw`Derive all four thermodynamic Maxwell relations directly from the fundamental thermodynamic differential identities.`,
+        ],
+        overviewTex: String.raw`Physical quantities almost never depend on a single control variable: pressure $P(V, T, n)$ depends on volume, temperature, and amount of substance; reaction rate $k(A, E_a, T)$ depends on pre-exponential factor, barrier height, and temperature; and potential energy surfaces depend on many nuclear coordinates. **Partial differentiation** extends single-variable calculus to multivariable functions by varying one coordinate at a time while holding all other independent coordinates strictly fixed.
+
+In thermodynamics and physical chemistry, holding different variables constant changes the physical meaning and numerical value of a derivative completely, motivating the mandatory subscript notation $\left(\dfrac{\partial U}{\partial T}\right)_V \neq \left(\dfrac{\partial U}{\partial T}\right)_P$. Even more fundamentally, testing whether a differential form $M\,dx + N\,dy$ satisfies **Euler's reciprocity criterion** $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$ separates path-independent state functions (like $U, H, S, G$) from path-dependent transfers (heat $\delta q$ and work $\delta w$) and yields the thermodynamic **Maxwell relations**.`,
+        lectureBlocks: [
+          {
+            id: '5-1-partials-differential',
+            heading: 'Partial Derivatives, Subscripts, and the Total Differential',
+            bodyTex: String.raw`For a smooth function $f(x, y)$ on an open domain in $\mathbb{R}^2$, the first-order **partial derivatives** measure directional rates of change along the coordinate axes:
+$$\left(\dfrac{\partial f}{\partial x}\right)_y = \lim_{\Delta x \to 0} \dfrac{f(x + \Delta x, y) - f(x, y)}{\Delta x}, \qquad \left(\dfrac{\partial f}{\partial y}\right)_x = \lim_{\Delta y \to 0} \dfrac{f(x, y + \Delta y) - f(x, y)}{\Delta y}.$$
+Subscripts remind us which variables are held constant, which is crucial whenever multiple equations of state relate variables such as $P, V, T, S$.
+
+When $x$ and $y$ both change simultaneously by small increments $\Delta x = dx$ and $\Delta y = dy$, the tangent-plane linear approximation gives the **total differential**:
+$$df = \left(\dfrac{\partial f}{\partial x}\right)_y dx + \left(\dfrac{\partial f}{\partial y}\right)_x dy, \qquad \Delta f = f(x + \Delta x, y + \Delta y) - f(x, y) \approx df.$$
+Dividing $df$ by $f$ converts absolute changes into **relative (fractional) uncertainties**: for any product/quotient law $f = C\,x^a y^b$, taking $\ln f$ first gives $\dfrac{df}{f} = a\,\dfrac{dx}{x} + b\,\dfrac{dy}{y}$.
+
+\begin{theorem}[Clairaut–Schwarz Equality of Mixed Partials]
+If $f(x, y)$ has continuous second-order partial derivatives $f_{xy}$ and $f_{yx}$ on an open neighborhood of $(x_0, y_0)$, then the order of differentiation commutes:
+$$\dfrac{\partial}{\partial y}\!\left(\dfrac{\partial f}{\partial x}\right)_y = \dfrac{\partial}{\partial x}\!\left(\dfrac{\partial f}{\partial y}\right)_x, \qquad \text{or concisely } f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0).$$
+\end{theorem}`,
+          },
+          {
+            id: '5-1-exactness-path',
+            heading: 'Exact vs. Inexact Differentials and Integrating Factors',
+            bodyTex: String.raw`Consider a general first-order differential form (Pfaffian form) in two variables:
+$$\delta\omega = M(x, y)\,dx + N(x, y)\,dy.$$
+We say $\delta\omega$ is an **exact differential** if there exists a single-valued potential (state function) $\phi(x, y)$ such that $\delta\omega = d\phi = \phi_x\,dx + \phi_y\,dy$. Whenever $\delta\omega = d\phi$ is exact, its line integral between two endpoints $A$ and $B$ depends *only* on the endpoints and vanishes around every closed cycle:
+$$\int_A^B d\phi = \phi(B) - \phi(A), \qquad \oint d\phi = 0.$$
+By Clairaut's theorem ($\phi_{xy} = \phi_{yx}$), exactness immediately implies the **Euler reciprocity condition** $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$. Conversely, on a simply connected domain (no holes), Euler's test is both necessary and sufficient:
+
+\begin{theorem}[Euler Criterion & Potential Reconstruction]
+Let $M(x, y)$ and $N(x, y)$ be continuously differentiable on a simply connected open region $D \subseteq \mathbb{R}^2$. Then $M\,dx + N\,dy$ is an exact differential $d\phi$ on $D$ if and only if
+$$\left(\dfrac{\partial M}{\partial y}\right)_x = \left(\dfrac{\partial N}{\partial x}\right)_y \quad \text{everywhere on } D.$$
+When this test passes, integrate $\phi(x, y) = \displaystyle\int M(x, y)\,dx + g(y)$ and solve $g'(y) = N(x, y) - \dfrac{\partial}{\partial y}\displaystyle\int M(x, y)\,dx$ to recover the state function $\phi(x, y)$.
+\end{theorem}
+
+If $\dfrac{\partial M}{\partial y} \neq \dfrac{\partial N}{\partial x}$, the form $\delta\omega$ is **inexact** and path-dependent: $\oint \delta\omega \neq 0$. In thermodynamics, reversible heat $\delta q_{\mathrm{rev}} = dU + P\,dV = C_V\,dT + \dfrac{nRT}{V}\,dV$ is inexact because $\dfrac{\partial C_V}{\partial V} = 0 \neq \dfrac{nR}{V} = \dfrac{\partial}{\partial T}\!\left(\dfrac{nRT}{V}\right)$. Multiplying an inexact two-variable differential by a suitable **integrating factor** $\mu(x, y)$ restores exactness: dividing $\delta q_{\mathrm{rev}}$ by $\mu^{-1} = T$ yields entropy,
+$$dS = \dfrac{\delta q_{\mathrm{rev}}}{T} = \dfrac{C_V}{T}\,dT + \dfrac{nR}{V}\,dV, \qquad \dfrac{\partial}{\partial V}\!\left(\dfrac{C_V}{T}\right) = 0 = \dfrac{\partial}{\partial T}\!\left(\dfrac{nR}{V}\right),$$
+making $S(T, V)$ a true thermodynamic state function.`,
+          },
+          {
+            id: '5-1-maxwell',
+            heading: 'Thermodynamic State Potentials and Maxwell Relations',
+            bodyTex: String.raw`Combining the First and Second Laws of thermodynamics for a reversible closed system ($P$-$V$ work only) gives the four exact **fundamental differential equations** corresponding to internal energy $U(S, V)$, enthalpy $H(S, P) = U + PV$, Helmholtz free energy $A(T, V) = U - TS$, and Gibbs free energy $G(T, P) = H - TS$:
+\begin{align*}
+dU &= T\,dS - P\,dV \quad &\Longrightarrow& \quad T = \left(\dfrac{\partial U}{\partial S}\right)_V, \quad -P = \left(\dfrac{\partial U}{\partial V}\right)_S, \\
+dH &= T\,dS + V\,dP \quad &\Longrightarrow& \quad T = \left(\dfrac{\partial H}{\partial S}\right)_P, \quad V = \left(\dfrac{\partial H}{\partial P}\right)_S, \\
+dA &= -S\,dT - P\,dV \quad &\Longrightarrow& \quad -S = \left(\dfrac{\partial A}{\partial T}\right)_V, \quad -P = \left(\dfrac{\partial A}{\partial V}\right)_T, \\
+dG &= -S\,dT + V\,dP \quad &\Longrightarrow& \quad -S = \left(\dfrac{\partial G}{\partial T}\right)_P, \quad V = \left(\dfrac{\partial G}{\partial P}\right)_T.
+\end{align*}
+Applying Euler reciprocity ($\phi_{xy} = \phi_{yx}$) to each of these four exact differentials immediately produces the four classical **Maxwell relations**:
+\begin{align*}
+\text{From } dU:\quad \left(\dfrac{\partial T}{\partial V}\right)_S &= -\left(\dfrac{\partial P}{\partial S}\right)_V, \qquad
+&\text{From } dH:\quad \left(\dfrac{\partial T}{\partial P}\right)_S &= \left(\dfrac{\partial V}{\partial S}\right)_P, \\
+\text{From } dA:\quad \left(\dfrac{\partial S}{\partial V}\right)_T &= \left(\dfrac{\partial P}{\partial T}\right)_V, \qquad
+&\text{From } dG:\quad \left(\dfrac{\partial S}{\partial P}\right)_T &= -\left(\dfrac{\partial V}{\partial T}\right)_P.
+\end{align*}
+Notice why these identities are indispensable in the laboratory: entropy derivatives like $\left(\dfrac{\partial S}{\partial V}\right)_T$ and $\left(\dfrac{\partial S}{\partial P}\right)_T$ cannot be read off a pressure gauge directly, yet the Maxwell relations convert them into measurable equation-of-state slopes $\left(\dfrac{\partial P}{\partial T}\right)_V$ and $-\left(\dfrac{\partial V}{\partial T}\right)_P$.`,
+          },
+        ],
+        visualId: 'partial-total-exactness',
+        workedExamples: [
+          {
+            id: 'ex-5-1-1',
+            number: 'Example 5.1.1',
+            title: String.raw`Total Differential & Error Propagation for Gas Density`,
+            promptTex: String.raw`An ideal gas of molar mass $M$ obeys $\rho(P, T) = \dfrac{P M}{R T}$.
+(a) Derive the exact total differential $d\rho$ and the fractional uncertainty formula $\dfrac{d\rho}{\rho}$.
+(b) Estimate the maximum fractional error and linear change in $\rho$ if $P = 1.00 \pm 0.02\ \text{atm}$ and $T = 300 \pm 3\ \text{K}$.`,
+            stepsNote: String.raw`Compute $(\partial \rho / \partial P)_T$ and $(\partial \rho / \partial T)_P$ first, then divide by $\rho$ to reveal dimensionless relative errors.`,
+            solutionTex: String.raw`\textbf{Part (a): Total differential and fractional change.}
+Differentiating $\rho = \dfrac{PM}{RT}$ partially with respect to $P$ and $T$:
+$$\left(\dfrac{\partial \rho}{\partial P}\right)_T = \dfrac{M}{R T}, \qquad \left(\dfrac{\partial \rho}{\partial T}\right)_P = -\dfrac{P M}{R T^2}.$$
+Hence the total differential is
+$$d\rho = \dfrac{M}{R T}\,dP - \dfrac{P M}{R T^2}\,dT.$$
+Dividing both sides by $\rho = \dfrac{PM}{RT}$ cancels $M, R, P, T$ cleanly:
+$$\dfrac{d\rho}{\rho} = \dfrac{dP}{P} - \dfrac{dT}{T}.$$
+
+\textbf{Part (b): Worst-case linear uncertainty bound.}
+Here $\left|\dfrac{\Delta P}{P}\right| = \dfrac{0.02}{1.00} = 0.020$ ($2.0\%$) and $\left|\dfrac{\Delta T}{T}\right| = \dfrac{3}{300} = 0.010$ ($1.0\%$). Because $\Delta P$ and $\Delta T$ can push $\rho$ in the same direction (higher $P$, lower $T$), the worst-case linear error bound adds their magnitudes:
+$$\left|\dfrac{\Delta \rho}{\rho}\right|_{\max} \approx \left|\dfrac{\Delta P}{P}\right| + \left|\dfrac{\Delta T}{T}\right| = 0.020 + 0.010 = 0.030 \quad (3.0\%).$$
+(If errors in $P$ and $T$ are statistically independent, quadrature gives $\sigma_\rho/\rho = \sqrt{0.020^2 + 0.010^2} \approx 2.24\%$.)`,
+          },
+          {
+            id: 'ex-5-1-2',
+            number: 'Example 5.1.2',
+            title: String.raw`Testing Exactness, Finding Potentials, and Integrating Factors`,
+            promptTex: String.raw`Determine whether each differential form is exact on $\mathbb{R}^2$:
+(a) $\omega_1 = (2xy + e^x)\,dx + (x^2 + 3y^2)\,dy$; if exact, find the state function $\phi(x, y)$ such that $\omega_1 = d\phi$.
+(b) $\omega_2 = y\,dx - x\,dy$; show it is inexact and verify that $\mu(x) = \dfrac{1}{x^2}$ ($x \neq 0$) converts it into an exact differential.`,
+            solutionTex: String.raw`\textbf{Part (a): Euler test and potential reconstruction for $\omega_1$.}
+Identify $M = 2xy + e^x$ and $N = x^2 + 3y^2$. Compute the cross partials:
+$$\dfrac{\partial M}{\partial y} = 2x, \qquad \dfrac{\partial N}{\partial x} = 2x.$$
+Since $M_y = N_x$ everywhere on $\mathbb{R}^2$, $\omega_1$ is **exact**. Integrate $M$ partially with respect to $x$:
+$$\phi(x, y) = \int (2xy + e^x)\,dx = x^2 y + e^x + g(y).$$
+Differentiate with respect to $y$ and match against $N$:
+$$\dfrac{\partial \phi}{\partial y} = x^2 + g'(y) = x^2 + 3y^2 \implies g'(y) = 3y^2 \implies g(y) = y^3 + C.$$
+Thus $\phi(x, y) = x^2 y + e^x + y^3 + C$.
+
+\textbf{Part (b): Inexactness of $\omega_2$ and integrating factor.}
+For $\omega_2 = y\,dx - x\,dy$, $M_y = 1 \neq -1 = N_x$, so $\omega_2$ is **inexact** (around the unit circle, $\oint (y\,dx - x\,dy) = -2\pi \neq 0$). Multiplying by $\mu(x) = \dfrac{1}{x^2}$ for $x \neq 0$ yields
+$$\dfrac{\omega_2}{x^2} = \dfrac{y}{x^2}\,dx - \dfrac{1}{x}\,dy,$$
+which now satisfies $\dfrac{\partial}{\partial y}\!\left(\dfrac{y}{x^2}\right) = \dfrac{1}{x^2} = \dfrac{\partial}{\partial x}\!\left(-\dfrac{1}{x}\right)$ and equals $-d\!\left(\dfrac{y}{x}\right)$.`,
+          },
+          {
+            id: 'ex-5-1-3',
+            number: 'Example 5.1.3',
+            title: String.raw`Internal Pressure $(\partial U/\partial V)_T$ of a van der Waals Gas`,
+            promptTex: String.raw`Use $dU = T\,dS - P\,dV$ and an appropriate Maxwell relation to prove the thermodynamic equation of state
+$$\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P,$$
+and evaluate the molar internal pressure $\left(\dfrac{\partial U_m}{\partial V_m}\right)_T$ for a van der Waals gas $\left(P + \dfrac{a}{V_m^2}\right)(V_m - b) = RT$.`,
+            solutionTex: String.raw`\textbf{Step 1: Divide $dU = T\,dS - P\,dV$ along an isotherm ($dT = 0$).}
+Treating $U$ and $S$ as functions of $(T, V)$ and dividing by $dV$ while holding $T$ fixed yields:
+$$\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial S}{\partial V}\right)_T - P.$$
+
+\textbf{Step 2: Apply the Helmholtz Maxwell relation.}
+From $dA = -S\,dT - P\,dV$, equality of mixed partials gives $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$. Substituting this eliminates entropy completely:
+$$\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P.$$
+
+\textbf{Step 3: Evaluate for the van der Waals equation of state.}
+Solving for $P$ gives $P = \dfrac{RT}{V_m - b} - \dfrac{a}{V_m^2}$, so at fixed molar volume $V_m$:
+$$\left(\dfrac{\partial P}{\partial T}\right)_{V_m} = \dfrac{R}{V_m - b}.$$
+Substituting back produces the classic result:
+$$\left(\dfrac{\partial U_m}{\partial V_m}\right)_T = T\left(\dfrac{R}{V_m - b}\right) - \left(\dfrac{RT}{V_m - b} - \dfrac{a}{V_m^2}\right) = \dfrac{a}{V_m^2}.$$
+For an ideal gas ($a = 0$), $\left(\dfrac{\partial U_m}{\partial V_m}\right)_T = 0$ (Joule's law); for real attractive forces ($a > 0$), expanding a gas isothermally increases $U_m$ because work must be done against intermolecular attraction.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-5-1-1',
+            number: '5.1.1',
+            title: String.raw`Mixed Partial Derivatives and Clairaut Symmetry`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`For $f(x, y) = e^{-2x}\cos(3y) + x^2 y$, compute $f_x$, $f_y$, $f_{xx}$, $f_{yy}$, and verify directly that $f_{xy} = f_{yx}$.`,
+            hintTex: String.raw`Treat $y$ as a constant when differentiating with respect to $x$, and vice versa.`,
+            solutionTex: String.raw`First partials:
+$$f_x = -2e^{-2x}\cos(3y) + 2xy, \qquad f_y = -3e^{-2x}\sin(3y) + x^2.$$
+Pure second partials:
+$$f_{xx} = 4e^{-2x}\cos(3y) + 2y, \qquad f_{yy} = -9e^{-2x}\cos(3y).$$
+Mixed partials computed in both orders:
+\begin{align*}
+f_{xy} = \dfrac{\partial}{\partial y}\!\bigl(-2e^{-2x}\cos(3y) + 2xy\bigr) &= 6e^{-2x}\sin(3y) + 2x, \\
+f_{yx} = \dfrac{\partial}{\partial x}\!\bigl(-3e^{-2x}\sin(3y) + x^2\bigr) &= 6e^{-2x}\sin(3y) + 2x,
+\end{align*}
+confirming $f_{xy} = f_{yx}$.`,
+          },
+          {
+            id: 'prob-5-1-2',
+            number: '5.1.2',
+            title: String.raw`Thermodynamic Sensitivity of the Arrhenius Rate Constant`,
+            difficulty: 'Standard',
+            promptTex: String.raw`The Arrhenius rate law is $k(A, E_a, T) = A\,e^{-E_a / (RT)}$. Derive the relative differential $\dfrac{dk}{k}$ in terms of $\dfrac{dA}{A}$, $dE_a$, and $\dfrac{dT}{T}$. Then estimate the fractional error $\left|\dfrac{\Delta k}{k}\right|$ induced solely by a temperature uncertainty $\Delta T = \pm 1\ \text{K}$ at $T = 300\ \text{K}$ when $E_a = 50.0\ \text{kJ mol}^{-1}$ ($R = 8.3145\ \text{J mol}^{-1}\text{K}^{-1}$).`,
+            hintTex: String.raw`Take $\ln k = \ln A - \dfrac{E_a}{R T}$ before taking the total differential.`,
+            solutionTex: String.raw`Taking the natural logarithm simplifies products and exponentials:
+$$\ln k = \ln A - \dfrac{E_a}{R T}.$$
+Taking the total differential gives:
+$$\dfrac{dk}{k} = \dfrac{dA}{A} - \dfrac{dE_a}{RT} + \dfrac{E_a}{RT}\dfrac{dT}{T}.$$
+When $A$ and $E_a$ are fixed ($dA = dE_a = 0$), $\dfrac{E_a}{RT} = \dfrac{50{,}000}{8.3145 \times 300} \approx 20.05$, so a $\pm 1\ \text{K}$ uncertainty ($\left|\Delta T/T\right| = 1/300$) amplifies twentyfold:
+$$\left|\dfrac{\Delta k}{k}\right| \approx 20.05 \times \dfrac{1}{300} \approx 0.0668 \quad (\pm 6.7\%).$$`,
+          },
+          {
+            id: 'prob-5-1-3',
+            number: '5.1.3',
+            title: String.raw`Exact Differential Path Integral`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Verify that $\delta\omega = (3x^2 y - \sin x)\,dx + (x^3 + 2y)\,dy$ is exact on $\mathbb{R}^2$, recover its potential $\phi(x, y)$, and evaluate $\displaystyle\int_{(0,0)}^{(\pi, 2)} \delta\omega$ along any smooth curve connecting $(0, 0)$ to $(\pi, 2)$.`,
+            hintTex: String.raw`Check $M_y = N_x$ first; then evaluate $\phi(\pi, 2) - \phi(0, 0)$ without parameterizing a curve.`,
+            solutionTex: String.raw`With $M = 3x^2 y - \sin x$ and $N = x^3 + 2y$:
+$$\dfrac{\partial M}{\partial y} = 3x^2 = \dfrac{\partial N}{\partial x},$$
+so $\delta\omega = d\phi$ is exact. Integrating $M$ with respect to $x$ gives $\phi(x, y) = x^3 y + \cos x + g(y)$, and matching $\phi_y = x^3 + g'(y) = x^3 + 2y$ gives $g'(y) = 2y \implies g(y) = y^2 + C$. Hence $\phi(x, y) = x^3 y + \cos x + y^2$.
+By path independence:
+$$\int_{(0,0)}^{(\pi, 2)} \delta\omega = \phi(\pi, 2) - \phi(0, 0) = \bigl(2\pi^3 + \cos\pi + 4\bigr) - (0 + \cos 0 + 0) = 2\pi^3 + 2.$$`,
+          },
+          {
+            id: 'prob-5-1-4',
+            number: '5.1.4',
+            title: String.raw`Isothermal Enthalpy-Pressure Slope (Joule–Thomson Numerator)`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Starting from $dH = T\,dS + V\,dP$ and the Gibbs free energy differential $dG = -S\,dT + V\,dP$, prove the thermodynamic identity
+$$\left(\dfrac{\partial H}{\partial P}\right)_T = V - T\left(\dfrac{\partial V}{\partial T}\right)_P,$$
+and verify that $\left(\dfrac{\partial H}{\partial P}\right)_T = 0$ for an ideal gas ($PV = nRT$).`,
+            solutionTex: String.raw`Dividing $dH = T\,dS + V\,dP$ by $dP$ along an isotherm ($dT = 0$) gives:
+$$\left(\dfrac{\partial H}{\partial P}\right)_T = T\left(\dfrac{\partial S}{\partial P}\right)_T + V.$$
+Applying Clairaut's equality of mixed partials to $dG = -S\,dT + V\,dP$ yields the fourth Maxwell relation:
+$$\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P.$$
+Substituting this back into the enthalpy slope gives:
+$$\left(\dfrac{\partial H}{\partial P}\right)_T = V - T\left(\dfrac{\partial V}{\partial T}\right)_P.$$
+For an ideal gas, $V = \dfrac{nRT}{P} \implies \left(\dfrac{\partial V}{\partial T}\right)_P = \dfrac{nR}{P}$, so $V - T\left(\dfrac{nR}{P}\right) = 0$: ideal-gas enthalpy depends only on temperature and experiences zero Joule–Thomson cooling.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Total Differential & Tangent Plane',
+            formulaTex: String.raw`\displaystyle df = \left(\dfrac{\partial f}{\partial x}\right)_y dx + \left(\dfrac{\partial f}{\partial y}\right)_x dy`,
+            conditionNote: String.raw`Requires continuous partials; $\Delta f \approx df$ for small increments`,
+          },
+          {
+            name: 'Relative Error Propagation',
+            formulaTex: String.raw`\displaystyle f = C\,x^a y^b \implies \dfrac{df}{f} = a\dfrac{dx}{x} + b\dfrac{dy}{y}`,
+            conditionNote: String.raw`Sum absolute magnitudes for worst-case linear bound`,
+          },
+          {
+            name: 'Euler Exactness Criterion',
+            formulaTex: String.raw`\displaystyle M\,dx + N\,dy = d\phi \iff \left(\dfrac{\partial M}{\partial y}\right)_x = \left(\dfrac{\partial N}{\partial x}\right)_y`,
+            conditionNote: String.raw`Holds on simply connected domains with $C^1$ coefficients`,
+          },
+          {
+            name: 'Integrating Factor for Entropy',
+            formulaTex: String.raw`\displaystyle dS = \dfrac{\delta q_{\mathrm{rev}}}{T}`,
+            conditionNote: String.raw`$1/T$ converts inexact heat $\delta q_{\mathrm{rev}}$ into exact state function $S$`,
+          },
+          {
+            name: 'The Four Maxwell Relations',
+            formulaTex: String.raw`\displaystyle \begin{aligned} \left(\dfrac{\partial T}{\partial V}\right)_S &= -\left(\dfrac{\partial P}{\partial S}\right)_V, & \left(\dfrac{\partial T}{\partial P}\right)_S &= \left(\dfrac{\partial V}{\partial S}\right)_P, \\ \left(\dfrac{\partial S}{\partial V}\right)_T &= \left(\dfrac{\partial P}{\partial T}\right)_V, & \left(\dfrac{\partial S}{\partial P}\right)_T &= -\left(\dfrac{\partial V}{\partial T}\right)_P \end{aligned}`,
+            conditionNote: String.raw`Derived directly from Clairaut's theorem on $dU, dH, dA, dG$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Omitting subscripts in thermodynamics and treating $\left(\dfrac{\partial U}{\partial T}\right)_V$ ($= C_V$) as equal to $\left(\dfrac{\partial U}{\partial T}\right)_P$.`,
+          String.raw`Reversing the order of derivatives in Euler's test: checking $M_x = N_y$ instead of $M_y = N_x$.`,
+          String.raw`Forgetting the arbitrary function $g(y)$ (writing only $+ C$) when integrating $\phi = \int M\,dx$ to reconstruct a potential.`,
+          String.raw`Assuming $\oint \delta q_{\mathrm{rev}} = 0$ around a cyclic thermodynamic process; heat and work are path-dependent, and only state functions ($U, H, S, A, G$) have zero cyclic integrals.`,
+        ],
+      },
+      {
+        id: '5-2',
+        chapterNumber: 5,
+        sectionCode: '5.2',
+        title: 'Multivariable Chain Rule, Implicit Differentiation, and Cyclic Identities',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['5-1', '4-1'],
+        chemistryConnections: [
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Thermodynamic cyclic rule (dP/dT)_V (dT/dV)_P (dV/dP)_T = -1 and Legendre transforms.',
+          },
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Oscillator',
+            context: 'Transforming two-body kinetic energy into center-of-mass and reduced-mass bond coordinates.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Apply the first- and second-order multivariable chain rules along parameterized trajectories and under orthogonal coordinate transformations such as the 2D polar Laplacian.`,
+          String.raw`Compute partial derivatives of implicitly defined surfaces $F(x, y, z) = 0$ directly without solving explicitly for $z(x, y)$.`,
+          String.raw`Derive and apply the reciprocal and triple-product cyclic identities $\left(\dfrac{\partial x}{\partial y}\right)_z \left(\dfrac{\partial y}{\partial z}\right)_x \left(\dfrac{\partial z}{\partial x}\right)_y = -1$ to real equations of state.`,
+          String.raw`Construct Legendre transformations systematically to switch natural independent variables between $U, H, A$, and $G$.`,
+        ],
+        overviewTex: String.raw`In real experiments and quantum calculations, the variables in which a law is simplest are rarely the variables we directly control. Quantum wavefunctions separate cleanly in polar or center-of-mass coordinates rather than raw Cartesian coordinates; thermodynamic laws start naturally in $(S, V)$, whereas benchtop reactors run at controlled $(T, P)$; and equations of state like van der Waals relate $P, V, T$ through an implicit relation $F(P, V, T) = 0$ that cannot be inverted smoothly near a phase transition.
+
+The **multivariable chain rule**, **implicit differentiation**, **cyclic triple-product identity**, and **Legendre transformations** provide the exact algebraic machinery for changing independent variables cleanly without losing track of held-constant constraints.`,
+        lectureBlocks: [
+          {
+            id: '5-2-chain-rule',
+            heading: 'Multivariable Chain Rule and Second-Order Coordinate Transformations',
+            bodyTex: String.raw`Suppose $f(x, y)$ is differentiable and the arguments $x = x(u, v)$, $y = y(u, v)$ themselves depend smoothly on new coordinates $(u, v)$. Substituting into the total differential $df = f_x\,dx + f_y\,dy$ and expanding $dx = x_u\,du + x_v\,dv$, $dy = y_u\,du + y_v\,dv$ gives the **multivariable chain rule**:
+$$\left(\dfrac{\partial f}{\partial u}\right)_v = \left(\dfrac{\partial f}{\partial x}\right)_y\left(\dfrac{\partial x}{\partial u}\right)_v + \left(\dfrac{\partial f}{\partial y}\right)_x\left(\dfrac{\partial y}{\partial u}\right)_v, \qquad \left(\dfrac{\partial f}{\partial v}\right)_u = \left(\dfrac{\partial f}{\partial x}\right)_y\left(\dfrac{\partial x}{\partial v}\right)_u + \left(\dfrac{\partial f}{\partial y}\right)_x\left(\dfrac{\partial y}{\partial v}\right)_u.$$
+Along a single-parameter curve $(x(t), y(t))$, this specializes to the total time derivative $\dfrac{df}{dt} = \dfrac{\partial f}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial f}{\partial y}\dfrac{dy}{dt} = \nabla f \cdot \mathbf{v}(t)$.
+
+Notice an essential operational rule for **differential operators** in physics and quantum chemistry: we write the operator transformation explicitly,
+$$\dfrac{\partial}{\partial x} = \left(\dfrac{\partial u}{\partial x}\right)_y \dfrac{\partial}{\partial u} + \left(\dfrac{\partial v}{\partial x}\right)_y \dfrac{\partial}{\partial v},$$
+and apply it *twice* with the product rule whenever converting second-order operators such as the kinetic-energy Laplacian $\nabla^2 = \partial_{xx} + \partial_{yy}$ into polar or internal molecular coordinates.`,
+          },
+          {
+            id: '5-2-implicit-cyclic',
+            heading: 'Implicit Differentiation and the Cyclic Triple-Product Rule',
+            bodyTex: String.raw`Suppose three physical variables $(x, y, z)$ satisfy a single smooth constraint $F(x, y, z) = 0$ (such as an equation of state $F(P, V, T) = 0$), leaving two independent degrees of freedom. Taking the total differential along the surface gives
+$$dF = F_x\,dx + F_y\,dy + F_z\,dz = 0.$$
+Holding $y$ constant ($dy = 0$) immediately yields the **implicit partial derivative** (valid whenever $F_z \neq 0$):
+$$\left(\dfrac{\partial z}{\partial x}\right)_y = -\dfrac{F_x}{F_z} = -\dfrac{(\partial F/\partial x)_{y,z}}{(\partial F/\partial z)_{x,y}}.$$
+Permuting $x \to y \to z \to x$ cyclically produces two immediate consequences:
+
+\begin{theorem}[Reciprocal and Cyclic Triple-Product Identities]
+For any smooth surface $F(x, y, z) = 0$ with nonzero first partials $F_x, F_y, F_z \neq 0$:
+\begin{enumerate}
+  \item \textbf{Reciprocal Rule (same variable held constant):}
+  $$\left(\dfrac{\partial x}{\partial y}\right)_z = \dfrac{1}{\left(\dfrac{\partial y}{\partial x}\right)_z}.$$
+  \item \textbf{Cyclic Triple-Product Rule (Euler Chain Relation):}
+  $$\left(\dfrac{\partial x}{\partial y}\right)_z \left(\dfrac{\partial y}{\partial z}\right)_x \left(\dfrac{\partial z}{\partial x}\right)_y = \left(-\dfrac{F_y}{F_x}\right)\left(-\dfrac{F_z}{F_y}\right)\left(-\dfrac{F_x}{F_z}\right) = -1.$$
+\end{enumerate}
+\end{theorem}
+Notice the **minus sign** in the cyclic rule! Do not blindly cancel differentials as if they were ordinary fractions because each derivative holds a *different* third variable constant. Alternatively, setting $dz = \left(\frac{\partial z}{\partial x}\right)_y dx + \left(\frac{\partial z}{\partial y}\right)_x dy$ inside $dx = \left(\frac{\partial x}{\partial y}\right)_z dy + \left(\frac{\partial x}{\partial z}\right)_y dz$ gives $\left(\frac{\partial x}{\partial y}\right)_z + \left(\frac{\partial x}{\partial z}\right)_y\left(\frac{\partial z}{\partial y}\right)_x = 0$, which rearranges immediately to the $-1$ triple product.`,
+          },
+          {
+            id: '5-2-legendre',
+            heading: 'Legendre Transformations: Swapping Natural Variables',
+            bodyTex: String.raw`In thermodynamics and analytical mechanics (Lagrangian $\leftrightarrow$ Hamiltonian), we frequently want to replace an inconvenient independent variable $x$ by its conjugate slope $p = \left(\dfrac{\partial f}{\partial x}\right)_y$. Simply substituting $x(p)$ loses information unless we subtract the product $p x$ via a **Legendre transform**:
+$$g(p, y) = f - p\,x, \qquad p = \left(\dfrac{\partial f}{\partial x}\right)_y.$$
+Taking the differential proves why $p$ and $y$ automatically become the new natural independent variables of $g$:
+$$dg = df - p\,dx - x\,dp = \bigl(p\,dx + f_y\,dy\bigr) - p\,dx - x\,dp = -x\,dp + f_y\,dy.$$
+Applying this systematic recipe to internal energy $dU = T\,dS - P\,dV$ generates the entire thermodynamic potential hierarchy without guessing signs:
+\begin{align*}
+\text{Swap } V \leftrightarrow -P:\quad H(S, P) &= U - (-P)V = U + PV \implies dH = T\,dS + V\,dP, \\
+\text{Swap } S \leftrightarrow T:\quad A(T, V) &= U - T S \implies dA = -S\,dT - P\,dV, \\
+\text{Swap both}:\quad G(T, P) &= U - TS + PV \implies dG = -S\,dT + V\,dP.
+\end{align*}`,
+          },
+        ],
+        visualId: 'chain-rule-cyclic-implicit',
+        workedExamples: [
+          {
+            id: 'ex-5-2-1',
+            number: 'Example 5.2.1',
+            title: String.raw`Transforming the 2D Laplacian $\nabla^2 f$ to Polar Coordinates`,
+            promptTex: String.raw`Given $x = r\cos\theta$, $y = r\sin\theta$ ($r > 0$), use the multivariable chain rule to express $\dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2}$ in polar coordinates $(r, \theta)$.`,
+            stepsNote: String.raw`Invert to $r_x = \cos\theta$, $\theta_x = -\dfrac{\sin\theta}{r}$, $r_y = \sin\theta$, $\theta_y = \dfrac{\cos\theta}{r}$ first, then differentiate the operator $\partial_x$ carefully with the product rule.`,
+            solutionTex: String.raw`\textbf{Step 1: First-order inverse partial derivatives.}
+From $r^2 = x^2 + y^2$ and $\tan\theta = \dfrac{y}{x}$, differentiating implicitly gives:
+$$r_x = \dfrac{x}{r} = \cos\theta, \quad r_y = \dfrac{y}{r} = \sin\theta, \quad \theta_x = -\dfrac{y}{r^2} = -\dfrac{\sin\theta}{r}, \quad \theta_y = \dfrac{x}{r^2} = \dfrac{\cos\theta}{r}.$$
+Therefore the first-order differential operators are:
+$$\partial_x = \cos\theta\,\partial_r - \dfrac{\sin\theta}{r}\,\partial_\theta, \qquad \partial_y = \sin\theta\,\partial_r + \dfrac{\cos\theta}{r}\,\partial_\theta.$$
+
+\textbf{Step 2: Apply $\partial_x$ to $\partial_x f$ using the product rule.}
+\begin{align*}
+\dfrac{\partial^2 f}{\partial x^2} &= \left(\cos\theta\,\partial_r - \dfrac{\sin\theta}{r}\,\partial_\theta\right)\!\left(\cos\theta\,f_r - \dfrac{\sin\theta}{r}\,f_\theta\right) \\
+&= \cos^2\theta\,f_{rr} - \dfrac{2\sin\theta\cos\theta}{r}\,f_{r\theta} + \dfrac{2\sin\theta\cos\theta}{r^2}\,f_\theta + \dfrac{\sin^2\theta}{r}\,f_r + \dfrac{\sin^2\theta}{r^2}\,f_{\theta\theta}.
+\end{align*}
+Similarly, replacing $\theta \to \theta - \frac{\pi}{2}$ (or applying $\partial_y$ to $\partial_y f$) gives:
+$$\dfrac{\partial^2 f}{\partial y^2} = \sin^2\theta\,f_{rr} + \dfrac{2\sin\theta\cos\theta}{r}\,f_{r\theta} - \dfrac{2\sin\theta\cos\theta}{r^2}\,f_\theta + \dfrac{\cos^2\theta}{r}\,f_r + \dfrac{\cos^2\theta}{r^2}\,f_{\theta\theta}.$$
+
+\textbf{Step 3: Sum $\partial_{xx}f + \partial_{yy}f$.}
+Using $\cos^2\theta + \sin^2\theta = 1$, all cross terms cancel identically:
+$$\nabla^2 f = \dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2} = \dfrac{\partial^2 f}{\partial r^2} + \dfrac{1}{r}\dfrac{\partial f}{\partial r} + \dfrac{1}{r^2}\dfrac{\partial^2 f}{\partial \theta^2}.$$`,
+          },
+          {
+            id: 'ex-5-2-2',
+            number: 'Example 5.2.2',
+            title: String.raw`Cyclic Triple-Product Identity for the van der Waals Equation`,
+            promptTex: String.raw`Consider $F(P, V_m, T) = \left(P + \dfrac{a}{V_m^2}\right)(V_m - b) - RT = 0$. Compute $\left(\dfrac{\partial P}{\partial T}\right)_{V_m}$, $\left(\dfrac{\partial T}{\partial V_m}\right)_P$, and $\left(\dfrac{\partial V_m}{\partial P}\right)_T$ by implicit differentiation and verify the cyclic identity.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute the three partials of $F(P, V_m, T)$.}
+\begin{align*}
+F_P &= V_m - b, \qquad F_T = -R, \\
+F_{V_m} &= \left(P + \dfrac{a}{V_m^2}\right) - \dfrac{2a(V_m - b)}{V_m^3} = \dfrac{RT}{V_m - b} - \dfrac{2a(V_m - b)}{V_m^3}.
+\end{align*}
+
+\textbf{Step 2: Evaluate each cyclic slope via $-F_{\text{num}}/F_{\text{den}}$.}
+$$\left(\dfrac{\partial P}{\partial T}\right)_{V_m} = -\dfrac{F_T}{F_P} = \dfrac{R}{V_m - b}, \qquad \left(\dfrac{\partial T}{\partial V_m}\right)_P = -\dfrac{F_{V_m}}{F_T} = \dfrac{F_{V_m}}{R}, \qquad \left(\dfrac{\partial V_m}{\partial P}\right)_T = -\dfrac{F_P}{F_{V_m}} = -\dfrac{V_m - b}{F_{V_m}}.$$
+
+\textbf{Step 3: Multiply the three slopes.}
+$$\left(\dfrac{\partial P}{\partial T}\right)_{V_m}\left(\dfrac{\partial T}{\partial V_m}\right)_P\left(\dfrac{\partial V_m}{\partial P}\right)_T = \left(\dfrac{R}{V_m - b}\right)\left(\dfrac{F_{V_m}}{R}\right)\left(-\dfrac{V_m - b}{F_{V_m}}\right) = -1.$$
+Notice that at the gas–liquid critical point, $F_{V_m} = 0$, causing the isothermal compressibility $\kappa_T = -\frac{1}{V_m}(\partial V_m/\partial P)_T$ to diverge to $+\infty$.`,
+          },
+          {
+            id: 'ex-5-2-3',
+            number: 'Example 5.2.3',
+            title: String.raw`Center-of-Mass & Reduced-Mass Transformation in Diatomic Quantum Mechanics`,
+            promptTex: String.raw`Two particles of masses $m_1, m_2$ move in 1D with coordinates $x_1, x_2$. Define total mass $M = m_1 + m_2$, center-of-mass coordinate $R = \dfrac{m_1 x_1 + m_2 x_2}{M}$, and relative bond displacement $r = x_2 - x_1$. Prove that
+$$\dfrac{1}{m_1}\dfrac{\partial^2 \psi}{\partial x_1^2} + \dfrac{1}{m_2}\dfrac{\partial^2 \psi}{\partial x_2^2} = \dfrac{1}{M}\dfrac{\partial^2 \psi}{\partial R^2} + \dfrac{1}{\mu}\dfrac{\partial^2 \psi}{\partial r^2}, \qquad \text{where } \dfrac{1}{\mu} = \dfrac{1}{m_1} + \dfrac{1}{m_2}.$$`,
+            solutionTex: String.raw`\textbf{Step 1: Chain rule for first derivatives.}
+Since $R_{x_1} = \dfrac{m_1}{M}$, $R_{x_2} = \dfrac{m_2}{M}$, $r_{x_1} = -1$, and $r_{x_2} = +1$:
+$$\dfrac{\partial}{\partial x_1} = \dfrac{m_1}{M}\dfrac{\partial}{\partial R} - \dfrac{\partial}{\partial r}, \qquad \dfrac{\partial}{\partial x_2} = \dfrac{m_2}{M}\dfrac{\partial}{\partial R} + \dfrac{\partial}{\partial r}.$$
+
+\textbf{Step 2: Square each constant-coefficient operator.}
+$$\dfrac{1}{m_1}\dfrac{\partial^2}{\partial x_1^2} = \dfrac{m_1}{M^2}\dfrac{\partial^2}{\partial R^2} - \dfrac{2}{M}\dfrac{\partial^2}{\partial R\,\partial r} + \dfrac{1}{m_1}\dfrac{\partial^2}{\partial r^2},$$
+$$\dfrac{1}{m_2}\dfrac{\partial^2}{\partial x_2^2} = \dfrac{m_2}{M^2}\dfrac{\partial^2}{\partial R^2} + \dfrac{2}{M}\dfrac{\partial^2}{\partial R\,\partial r} + \dfrac{1}{m_2}\dfrac{\partial^2}{\partial r^2}.$$
+
+\textbf{Step 3: Add the two terms.}
+The mixed derivative $\mp \dfrac{2}{M}\partial_{Rr}^2$ cancels identically, while $\dfrac{m_1 + m_2}{M^2} = \dfrac{1}{M}$:
+$$\dfrac{1}{m_1}\dfrac{\partial^2 \psi}{\partial x_1^2} + \dfrac{1}{m_2}\dfrac{\partial^2 \psi}{\partial x_2^2} = \dfrac{1}{M}\dfrac{\partial^2 \psi}{\partial R^2} + \left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right)\dfrac{\partial^2 \psi}{\partial r^2} = \dfrac{1}{M}\dfrac{\partial^2 \psi}{\partial R^2} + \dfrac{1}{\mu}\dfrac{\partial^2 \psi}{\partial r^2},$$
+separating overall molecular translation ($M$) from internal vibration ($\mu$).`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-5-2-1',
+            number: '5.2.1',
+            title: String.raw`Chain Rule Along a Decaying Spiral Trajectory`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Let $z = \ln(x^2 + y^2)$ along the inward spiral $x(t) = e^{-t}\cos t$, $y(t) = e^{-t}\sin t$. Compute $\dfrac{dz}{dt}$ using the multivariable chain rule and verify your answer by substituting $x(t), y(t)$ first.`,
+            hintTex: String.raw`Keep $x$ and $y$ symbolic in $z_x$ and $z_y$, then substitute $x^2 + y^2 = e^{-2t}$ at the end.`,
+            solutionTex: String.raw`Computing partials: $z_x = \dfrac{2x}{x^2+y^2}$, $z_y = \dfrac{2y}{x^2+y^2}$, and $x'(t) = -e^{-t}(\cos t + \sin t)$, $y'(t) = e^{-t}(\cos t - \sin t)$.
+By the chain rule:
+\begin{align*}
+\dfrac{dz}{dt} &= \dfrac{2x\,x'(t) + 2y\,y'(t)}{x^2 + y^2} \\
+&= \dfrac{2e^{-2t}\bigl[-\cos t(\cos t + \sin t) + \sin t(\cos t - \sin t)\bigr]}{e^{-2t}} \\
+&= -2(\cos^2 t + \sin^2 t) = -2.
+\end{align*}
+Direct check: $z(t) = \ln(e^{-2t}) = -2t \implies dz/dt = -2$.`,
+          },
+          {
+            id: 'prob-5-2-2',
+            number: '5.2.2',
+            title: String.raw`Implicit Tangent Plane Slope on a Cubic Surface`,
+            difficulty: 'Standard',
+            promptTex: String.raw`The surface $x^3 + y^3 + z^3 - 3xyz = 4$ defines $z(x, y)$ implicitly near $(1, 1, 2)$. Compute $\left(\dfrac{\partial z}{\partial x}\right)_y$ and $\left(\dfrac{\partial z}{\partial y}\right)_x$ in general and evaluate both at $(1, 1, 2)$.`,
+            hintTex: String.raw`Apply $\left(\dfrac{\partial z}{\partial x}\right)_y = -\dfrac{F_x}{F_z}$ to $F(x, y, z) = x^3 + y^3 + z^3 - 3xyz - 4 = 0$.`,
+            solutionTex: String.raw`Verify $(1, 1, 2)$ lies on the surface: $1 + 1 + 8 - 6 = 4$. Compute the gradient components of $F$:
+$$F_x = 3(x^2 - yz), \qquad F_y = 3(y^2 - xz), \qquad F_z = 3(z^2 - xy).$$
+Hence
+$$\left(\dfrac{\partial z}{\partial x}\right)_y = -\dfrac{x^2 - yz}{z^2 - xy}, \qquad \left(\dfrac{\partial z}{\partial y}\right)_x = -\dfrac{y^2 - xz}{z^2 - xy}.$$
+At $(1, 1, 2)$, $z^2 - xy = 4 - 1 = 3$ and $x^2 - yz = 1 - 2 = -1 = y^2 - xz$, giving
+$$\left.\left(\dfrac{\partial z}{\partial x}\right)_y\right|_{(1,1,2)} = \dfrac{1}{3}, \qquad \left.\left(\dfrac{\partial z}{\partial y}\right)_x\right|_{(1,1,2)} = \dfrac{1}{3}.$$`,
+          },
+          {
+            id: 'prob-5-2-3',
+            number: '5.2.3',
+            title: String.raw`Isochoric Thermal Pressure Coefficient from $\alpha$ and $\kappa_T$`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Define the isobaric thermal expansion coefficient $\alpha = \dfrac{1}{V}\left(\dfrac{\partial V}{\partial T}\right)_P$ and isothermal compressibility $\kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T$. Use the cyclic rule to prove $\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{\alpha}{\kappa_T}$, and compute the pressure rise $\Delta P$ needed to hold liquid water at constant volume if heated by $10\ \text{K}$ near $25^\circ\text{C}$ ($\alpha = 2.57 \times 10^{-4}\ \text{K}^{-1}$, $\kappa_T = 4.52 \times 10^{-5}\ \text{bar}^{-1}$).`,
+            hintTex: String.raw`Isolate $\left(\dfrac{\partial P}{\partial T}\right)_V$ in $\left(\dfrac{\partial P}{\partial T}\right)_V \left(\dfrac{\partial T}{\partial V}\right)_P \left(\dfrac{\partial V}{\partial P}\right)_T = -1$.`,
+            solutionTex: String.raw`By the cyclic and reciprocal rules:
+$$\left(\dfrac{\partial P}{\partial T}\right)_V = -\dfrac{(\partial V/\partial T)_P}{(\partial V/\partial P)_T} = -\dfrac{V\alpha}{-V\kappa_T} = \dfrac{\alpha}{\kappa_T}.$$
+For liquid water at $25^\circ\text{C}$:
+$$\left(\dfrac{\partial P}{\partial T}\right)_V = \dfrac{2.57 \times 10^{-4}\ \text{K}^{-1}}{4.52 \times 10^{-5}\ \text{bar}^{-1}} \approx 5.69\ \text{bar K}^{-1}.$$
+Heating by $\Delta T = 10\ \text{K}$ in a rigid sealed vessel raises pressure by $\Delta P \approx 56.9\ \text{bar}$!`,
+          },
+          {
+            id: 'prob-5-2-4',
+            number: '5.2.4',
+            title: String.raw`Characteristic Coordinates & d'Alembert Wave Equation`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Use characteristic coordinates $\xi = x - ct$, $\eta = x + ct$ ($c > 0$) and the multivariable chain rule to transform the 1D wave equation $\dfrac{\partial^2 u}{\partial t^2} - c^2\dfrac{\partial^2 u}{\partial x^2} = 0$ into $\dfrac{\partial^2 u}{\partial \xi\,\partial \eta} = 0$, and deduce the general solution $u(x, t) = f(x - ct) + g(x + ct)$.`,
+            solutionTex: String.raw`The chain rule gives first-order operators:
+$$\partial_x = \partial_\xi + \partial_\eta, \qquad \partial_t = -c\,\partial_\xi + c\,\partial_\eta.$$
+Applying each twice:
+$$\partial_{xx}u = u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta}, \qquad \partial_{tt}u = c^2\bigl(u_{\xi\xi} - 2u_{\xi\eta} + u_{\eta\eta}\bigr).$$
+Subtracting $c^2\partial_{xx}u$ from $\partial_{tt}u$ cancels $u_{\xi\xi}$ and $u_{\eta\eta}$:
+$$\partial_{tt}u - c^2\partial_{xx}u = -4c^2 u_{\xi\eta} = 0 \implies \dfrac{\partial^2 u}{\partial\xi\,\partial\eta} = 0.$$
+Integrating first with respect to $\eta$ gives $\partial_\xi u = \phi(\xi)$, and integrating with respect to $\xi$ gives $u(\xi, \eta) = f(\xi) + g(\eta) = f(x - ct) + g(x + ct)$, representing counter-propagating waves.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Multivariable Chain Rule',
+            formulaTex: String.raw`\displaystyle \left(\dfrac{\partial f}{\partial u}\right)_v = \left(\dfrac{\partial f}{\partial x}\right)_y\left(\dfrac{\partial x}{\partial u}\right)_v + \left(\dfrac{\partial f}{\partial y}\right)_x\left(\dfrac{\partial y}{\partial u}\right)_v`,
+            conditionNote: String.raw`Same held variable $v$ must appear on every partial with respect to $u$`,
+          },
+          {
+            name: 'Implicit Surface Differentiation',
+            formulaTex: String.raw`\displaystyle F(x, y, z) = 0 \implies \left(\dfrac{\partial z}{\partial x}\right)_y = -\dfrac{F_x}{F_z}`,
+            conditionNote: String.raw`Valid wherever $F_z \neq 0$ by the Implicit Function Theorem`,
+          },
+          {
+            name: 'Thermodynamic Cyclic Triple Product',
+            formulaTex: String.raw`\displaystyle \left(\dfrac{\partial x}{\partial y}\right)_z \left(\dfrac{\partial y}{\partial z}\right)_x \left(\dfrac{\partial z}{\partial x}\right)_y = -1`,
+            conditionNote: String.raw`Three cyclic derivatives holding distinct third variables fixed multiply to $-1$`,
+          },
+          {
+            name: 'Legendre Transform Recipe',
+            formulaTex: String.raw`\displaystyle g(p, y) = f(x, y) - p\,x, \qquad p = \left(\dfrac{\partial f}{\partial x}\right)_y \implies dg = -x\,dp + f_y\,dy`,
+            conditionNote: String.raw`Constructs $H = U + PV$, $A = U - TS$, $G = U + PV - TS$`,
+          },
+          {
+            name: '2D Polar Laplacian Operator',
+            formulaTex: String.raw`\displaystyle \nabla^2 f = \dfrac{\partial^2 f}{\partial r^2} + \dfrac{1}{r}\dfrac{\partial f}{\partial r} + \dfrac{1}{r^2}\dfrac{\partial^2 f}{\partial \theta^2}`,
+            conditionNote: String.raw`Used in 2D rotors, disk membranes, and cylindrical problems ($r > 0$)`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Canceling partial derivatives like ordinary fractions to get $+1$ instead of $-1$ in the cyclic triple product $\left(\dfrac{\partial P}{\partial T}\right)_V\left(\dfrac{\partial T}{\partial V}\right)_P\left(\dfrac{\partial V}{\partial P}\right)_T = -1$.`,
+          String.raw`Inverting $\left(\dfrac{\partial x}{\partial y}\right)_z = 1\big/\left(\dfrac{\partial y}{\partial x}\right)_w$ when the held-constant variables $z \neq w$ do not match.`,
+          String.raw`Forgetting the product rule on $\cos\theta$, $\sin\theta$, and $1/r$ when computing second derivatives $\partial_{xx}f$ in polar coordinates.`,
+          String.raw`Changing variables from $U(S, V)$ to $U(T, P)$ by direct substitution without performing a Legendre transform ($G = U - TS + PV$), which forfeits the simple conjugate relations $\partial G/\partial T = -S$ and $\partial G/\partial P = V$.`,
+        ],
+      },
+      {
+        id: '5-3',
+        chapterNumber: 5,
+        sectionCode: '5.3',
+        title: 'Jacobians, Coordinate Transformations, and Thermodynamic Derivatives',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['5-2', '3-3'],
+        chemistryConnections: [
+          {
+            pageId: 'calorimetry',
+            label: 'Calorimetry & Heat Capacity',
+            context: 'Exact Jacobian derivation of C_P - C_V = T V alpha^2 / kappa_T and kappa_T / kappa_S = gamma.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Systematic transformation of arbitrary thermodynamic partial derivatives via Maxwell Jacobians.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Compute $2 \times 2$ and $3 \times 3$ Jacobian determinants $\dfrac{\partial(u, v)}{\partial(x, y)}$ and interpret $|\det J|$ geometrically as local area or volume magnification.`,
+          String.raw`Apply the Jacobian chain rule, inverse identity, and antisymmetry rules to invert coupled nonlinear coordinate mappings without solving explicitly.`,
+          String.raw`Derive curvilinear area and volume factors ($r$ in polar/cylindrical, $r^2\sin\theta$ in spherical coordinates) from determinant algebra.`,
+          String.raw`Reduce thermodynamic heat-capacity and compressibility relations (including $C_P - C_V$ and $\kappa_T/\kappa_S = C_P/C_V$) systematically using Jacobian identities.`,
+        ],
+        overviewTex: String.raw`Whenever we map one coordinate grid $(u, v)$ onto another $(x, y)$, a small coordinate rectangle of area $du\,dv$ stretches and shears into a parallelogram in $(x, y)$-space. The local ratio of mapped area to parameter area is governed by a determinant of partial derivatives called the **Jacobian**.
+
+Beyond supplying the $r\,dr\,d\theta$ and $r^2\sin\theta\,dr\,d\theta\,d\phi$ stretching factors required in multiple integrals (Chapter 6), Jacobians serve a second superpower emphasized by Mary Boas and thermodynamicists alike: **any partial derivative is a ratio of two Jacobians**, turning messy multi-variable thermodynamic proofs (like $C_P - C_V = T V \alpha^2 / \kappa_T$) into clean 3-line determinant algebra.`,
+        lectureBlocks: [
+          {
+            id: '5-3-jacobian-algebra',
+            heading: 'Jacobian Determinants, Local Area Scaling, and Algebraic Rules',
+            bodyTex: String.raw`Let $u(x, y)$ and $v(x, y)$ be smooth functions of $(x, y)$ (or inversely $x(u, v), y(u, v)$). The **Jacobian determinant** of $(u, v)$ with respect to $(x, y)$ is the determinant of the $2 \times 2$ matrix of first partial derivatives:
+$$J = \dfrac{\partial(u, v)}{\partial(x, y)} = \det\begin{bmatrix} \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y} \\[8pt] \dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y} \end{bmatrix} = \dfrac{\partial u}{\partial x}\dfrac{\partial v}{\partial y} - \dfrac{\partial u}{\partial y}\dfrac{\partial v}{\partial x}.$$
+Analogously in 3D, $\dfrac{\partial(x, y, z)}{\partial(u, v, w)}$ is the $3 \times 3$ determinant whose columns (or rows) are the tangent vectors $\dfrac{\partial\mathbf{r}}{\partial u}, \dfrac{\partial\mathbf{r}}{\partial v}, \dfrac{\partial\mathbf{r}}{\partial w}$, so $|\det J|$ gives the signed local parallelogram area (2D) or parallelepiped volume (3D) magnification factor:
+$$dx\,dy = \left|\dfrac{\partial(x, y)}{\partial(u, v)}\right| du\,dv, \qquad dx\,dy\,dz = \left|\dfrac{\partial(x, y, z)}{\partial(u, v, w)}\right| du\,dv\,dw.$$
+
+Because the Jacobian is a determinant of derivative matrices, linear algebra (Section 3.3) yields four effortless identities:
+\begin{align*}
+\text{1. Antisymmetry:} \qquad &\dfrac{\partial(u, v)}{\partial(x, y)} = -\dfrac{\partial(v, u)}{\partial(x, y)} = -\dfrac{\partial(u, v)}{\partial(y, x)}, \\
+\text{2. Chain Rule:} \qquad &\dfrac{\partial(u, v)}{\partial(x, y)}\dfrac{\partial(x, y)}{\partial(s, t)} = \dfrac{\partial(u, v)}{\partial(s, t)}, \\
+\text{3. Inverse Identity:} \qquad &\dfrac{\partial(u, v)}{\partial(x, y)}\dfrac{\partial(x, y)}{\partial(u, v)} = 1 \qquad (\det J \neq 0), \\
+\text{4. Partial Derivative Rule:} \qquad &\dfrac{\partial(u, y)}{\partial(x, y)} = \det\begin{bmatrix} \left(\frac{\partial u}{\partial x}\right)_y & \left(\frac{\partial u}{\partial y}\right)_x \\ 0 & 1 \end{bmatrix} = \left(\dfrac{\partial u}{\partial x}\right)_y.
+\end{align*}`,
+          },
+          {
+            id: '5-3-curvilinear-jacobians',
+            heading: 'Curvilinear Coordinate Jacobians: Polar, Cylindrical, and Spherical',
+            bodyTex: String.raw`Evaluating the Jacobian matrix directly derives every coordinate area and volume element used across physics and quantum chemistry:
+
+- **Polar coordinates** ($x = r\cos\theta$, $y = r\sin\theta$):
+$$\dfrac{\partial(x, y)}{\partial(r, \theta)} = \det\begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{bmatrix} = r(\cos^2\theta + \sin^2\theta) = r \implies dA = r\,dr\,d\theta.$$
+- **Cylindrical coordinates** ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$): the $3 \times 3$ matrix is block-diagonal with $\partial z/\partial z = 1$, giving $\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)} = r \implies dV = r\,dr\,d\theta\,dz$.
+- **Spherical coordinates** ($x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$): as derived in Example 5.3.1, $\dfrac{\partial(x, y, z)}{\partial(r, \theta, \phi)} = r^2\sin\theta \implies dV = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+
+Notice what happens where $\det J = 0$: at the origin $r = 0$ in polar/cylindrical coordinates, or along the polar $z$-axis ($\sin\theta = 0$) in spherical coordinates, the coordinate map fails to be one-to-one because distinct angular values collapse onto the same spatial point. Everywhere else ($r > 0$, $0 < \theta < \pi$), the inverse transformation is locally smooth by the Inverse Function Theorem.`,
+          },
+          {
+            id: '5-3-thermo-jacobians',
+            heading: 'Thermodynamic Jacobian Method for State Derivatives',
+            bodyTex: String.raw`By Property 4 above, **every thermodynamic partial derivative can be rewritten as a Jacobian ratio** with an arbitrary pair of independent state variables $(X, Y)$:
+$$\left(\dfrac{\partial u}{\partial x}\right)_y = \dfrac{\partial(u, y)}{\partial(x, y)} = \dfrac{\partial(u, y)/\partial(X, Y)}{\partial(x, y)/\partial(X, Y)}.$$
+Even better, the four Maxwell relations collapse into a **single symmetric Jacobian identity**:
+$$\dfrac{\partial(T, S)}{\partial(P, V)} = 1.$$
+To verify this in one line, expand $\dfrac{\partial(T, S)}{\partial(P, V)}$ in natural variables $(T, P)$:
+$$\dfrac{\partial(T, S)}{\partial(P, V)} = \dfrac{\partial(T, S)/\partial(T, P)}{\partial(P, V)/\partial(T, P)} = \dfrac{\left(\partial S/\partial P\right)_T}{-\left(\partial V/\partial T\right)_P} = \dfrac{-\left(\partial V/\partial T\right)_P}{-\left(\partial V/\partial T\right)_P} = 1,$$
+by the Gibbs Maxwell relation $\left(\partial S/\partial P\right)_T = -\left(\partial V/\partial T\right)_P$! Multiplying or dividing by $\dfrac{\partial(T, S)}{\partial(P, V)} = 1$ converts any $(S, T)$ determinant into a measurable $(P, V)$ determinant without hunting through memorized formulas.`,
+          },
+        ],
+        visualId: 'jacobian-area-thermo',
+        workedExamples: [
+          {
+            id: 'ex-5-3-1',
+            number: 'Example 5.3.1',
+            title: String.raw`Deriving the Spherical Volume Jacobian $\partial(x,y,z)/\partial(r,\theta,\phi)$`,
+            promptTex: String.raw`Compute the $3 \times 3$ Jacobian determinant $\dfrac{\partial(x, y, z)}{\partial(r, \theta, \phi)}$ for spherical coordinates
+$$x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta \qquad (r > 0,\; 0 < \theta < \pi).$$`,
+            solutionTex: String.raw`Assemble the $3 \times 3$ matrix of partial derivatives and expand along the third row (which has a zero entry $\partial z/\partial \phi = 0$):
+\begin{align*}
+\dfrac{\partial(x, y, z)}{\partial(r, \theta, \phi)} &= \det\begin{bmatrix}
+\sin\theta\cos\phi & r\cos\theta\cos\phi & -r\sin\theta\sin\phi \\
+\sin\theta\sin\phi & r\cos\theta\sin\phi & r\sin\theta\cos\phi \\
+\cos\theta & -r\sin\theta & 0
+\end{bmatrix} \\[8pt]
+&= \cos\theta\det\begin{bmatrix} r\cos\theta\cos\phi & -r\sin\theta\sin\phi \\ r\cos\theta\sin\phi & r\sin\theta\cos\phi \end{bmatrix} \\
+&\quad - (-r\sin\theta)\det\begin{bmatrix} \sin\theta\cos\phi & -r\sin\theta\sin\phi \\ \sin\theta\sin\phi & r\sin\theta\cos\phi \end{bmatrix}.
+\end{align*}
+Evaluate each $2 \times 2$ minor using $\cos^2\phi + \sin^2\phi = 1$:
+- First minor: $r^2\sin\theta\cos\theta(\cos^2\phi + \sin^2\phi) = r^2\sin\theta\cos\theta$.
+- Second minor: $r\sin^2\theta(\cos^2\phi + \sin^2\phi) = r\sin^2\theta$.
+
+Combining both terms gives:
+$$\dfrac{\partial(x, y, z)}{\partial(r, \theta, \phi)} = r^2\sin\theta\cos^2\theta + r^2\sin^3\theta = r^2\sin\theta(\cos^2\theta + \sin^2\theta) = r^2\sin\theta.$$`,
+          },
+          {
+            id: 'ex-5-3-2',
+            number: 'Example 5.3.2',
+            title: String.raw`Inverting Coupled Nonlinear Coordinates via Jacobians`,
+            promptTex: String.raw`Suppose $u = x^2 - y^2$ and $v = 2xy$ (for $x^2 + y^2 > 0$). Without solving explicitly for $x(u, v)$ and $y(u, v)$, use Jacobians to evaluate $\left(\dfrac{\partial x}{\partial u}\right)_v$ and $\left(\dfrac{\partial y}{\partial u}\right)_v$ in terms of $(x, y)$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute the forward Jacobian $\dfrac{\partial(u, v)}{\partial(x, y)}$.}
+$$\dfrac{\partial(u, v)}{\partial(x, y)} = \det\begin{bmatrix} 2x & -2y \\ 2y & 2x \end{bmatrix} = 4(x^2 + y^2).$$
+
+\textbf{Step 2: Write each inverse partial as a ratio of Jacobians.}
+Using $\left(\dfrac{\partial x}{\partial u}\right)_v = \dfrac{\partial(x, v)}{\partial(u, v)} = \dfrac{\partial(x, v)/\partial(x, y)}{\partial(u, v)/\partial(x, y)}$:
+$$\dfrac{\partial(x, v)}{\partial(x, y)} = \det\begin{bmatrix} 1 & 0 \\ 2y & 2x \end{bmatrix} = 2x \implies \left(\dfrac{\partial x}{\partial u}\right)_v = \dfrac{2x}{4(x^2 + y^2)} = \dfrac{x}{2(x^2 + y^2)}.$$
+Similarly, for $\left(\dfrac{\partial y}{\partial u}\right)_v = \dfrac{\partial(y, v)}{\partial(u, v)}$:
+$$\dfrac{\partial(y, v)}{\partial(x, y)} = \det\begin{bmatrix} 0 & 1 \\ 2y & 2x \end{bmatrix} = -2y \implies \left(\dfrac{\partial y}{\partial u}\right)_v = -\dfrac{2y}{4(x^2 + y^2)} = -\dfrac{y}{2(x^2 + y^2)}.$$`,
+          },
+          {
+            id: 'ex-5-3-3',
+            number: 'Example 5.3.3',
+            title: String.raw`Exact Thermodynamic Derivation of $C_P - C_V = \dfrac{T V \alpha^2}{\kappa_T}$`,
+            promptTex: String.raw`Using $C_V = T\left(\dfrac{\partial S}{\partial T}\right)_V$, $C_P = T\left(\dfrac{\partial S}{\partial T}\right)_P$, and Jacobian identities in $(T, P)$ coordinates, prove that
+$$C_P - C_V = -T\dfrac{(\partial V/\partial T)_P^2}{(\partial V/\partial P)_T} = \dfrac{T V \alpha^2}{\kappa_T}.$$`,
+            solutionTex: String.raw`Rewrite $C_V$ as a Jacobian ratio in $(T, P)$ coordinates:
+$$C_V = T\left(\dfrac{\partial S}{\partial T}\right)_V = T\dfrac{\partial(S, V)}{\partial(T, V)} = T\dfrac{\partial(S, V)/\partial(T, P)}{\partial(T, V)/\partial(T, P)}.$$
+Expand both $2 \times 2$ determinants with respect to $(T, P)$:
+\begin{align*}
+\dfrac{\partial(S, V)}{\partial(T, P)} &= \left(\dfrac{\partial S}{\partial T}\right)_P \left(\dfrac{\partial V}{\partial P}\right)_T - \left(\dfrac{\partial S}{\partial P}\right)_T \left(\dfrac{\partial V}{\partial T}\right)_P, \\
+\dfrac{\partial(T, V)}{\partial(T, P)} &= \det\begin{bmatrix} 1 & 0 \\ (\partial V/\partial T)_P & (\partial V/\partial P)_T \end{bmatrix} = \left(\dfrac{\partial V}{\partial P}\right)_T.
+\end{align*}
+Substitute $\left(\dfrac{\partial S}{\partial T}\right)_P = \dfrac{C_P}{T}$ and the Maxwell relation $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$:
+$$C_V = T\dfrac{\dfrac{C_P}{T}\left(\dfrac{\partial V}{\partial P}\right)_T + \left(\dfrac{\partial V}{\partial T}\right)_P^2}{\left(\partial V/\partial P\right)_T} = C_P + T\dfrac{(\partial V/\partial T)_P^2}{(\partial V/\partial P)_T}.$$
+Rearranging and substituting $\left(\partial V/\partial T\right)_P = V\alpha$ and $\left(\partial V/\partial P\right)_T = -V\kappa_T$ yields:
+$$C_P - C_V = -T\dfrac{(V\alpha)^2}{-V\kappa_T} = \dfrac{T V \alpha^2}{\kappa_T}.$$
+Because thermodynamic stability requires $\kappa_T > 0$ and $\alpha^2 \ge 0$, we always have $C_P \ge C_V$ (even for water at $4^\circ\text{C}$, where $\alpha = 0$ makes $C_P = C_V$).`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-5-3-1',
+            number: '5.3.1',
+            title: String.raw`Parabolic Coordinate Jacobian & Orthogonality`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Parabolic cylindrical coordinates in the $xy$-plane are $x = \dfrac{1}{2}(u^2 - v^2)$, $y = uv$. Compute the Jacobian $\dfrac{\partial(x, y)}{\partial(u, v)}$ and show that the coordinate tangent vectors $\dfrac{\partial \mathbf{r}}{\partial u}$ and $\dfrac{\partial \mathbf{r}}{\partial v}$ are perpendicular everywhere.`,
+            hintTex: String.raw`Form the $2 \times 2$ derivative matrix; its columns are $\partial \mathbf{r}/\partial u$ and $\partial \mathbf{r}/\partial v$.`,
+            solutionTex: String.raw`The coordinate tangent vectors are $\dfrac{\partial \mathbf{r}}{\partial u} = \begin{bmatrix} u \\ v \end{bmatrix}$ and $\dfrac{\partial \mathbf{r}}{\partial v} = \begin{bmatrix} -v \\ u \end{bmatrix}$.
+Their Jacobian determinant is:
+$$\dfrac{\partial(x, y)}{\partial(u, v)} = \det\begin{bmatrix} u & -v \\ v & u \end{bmatrix} = u^2 + v^2.$$
+Their dot product is $\dfrac{\partial \mathbf{r}}{\partial u} \cdot \dfrac{\partial \mathbf{r}}{\partial v} = u(-v) + vu = 0$, proving the parabolic coordinate grid is orthogonal everywhere away from the origin.`,
+          },
+          {
+            id: 'prob-5-3-2',
+            number: '5.3.2',
+            title: String.raw`Euler Beta Substitution Jacobian & Inverse Check`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Consider the transformation $x = u(1 - v)$, $y = uv$ ($u > 0$, $0 < v < 1$), used to convert double Gamma integrals into Beta functions. Compute $\dfrac{\partial(x, y)}{\partial(u, v)}$, invert to $u = x + y$, $v = \dfrac{y}{x+y}$, compute $\dfrac{\partial(u, v)}{\partial(x, y)}$, and verify their product equals $1$.`,
+            hintTex: String.raw`Compute both $2 \times 2$ determinants separately and multiply them.`,
+            solutionTex: String.raw`Forward Jacobian:
+$$\dfrac{\partial(x, y)}{\partial(u, v)} = \det\begin{bmatrix} 1 - v & -u \\ v & u \end{bmatrix} = u(1 - v) - (-uv) = u.$$
+For the inverse $u = x + y$, $v = \dfrac{y}{x+y}$, we have $v_x = -\dfrac{y}{(x+y)^2}$ and $v_y = \dfrac{x}{(x+y)^2}$:
+$$\dfrac{\partial(u, v)}{\partial(x, y)} = \det\begin{bmatrix} 1 & 1 \\ -\dfrac{y}{(x+y)^2} & \dfrac{x}{(x+y)^2} \end{bmatrix} = \dfrac{x + y}{(x+y)^2} = \dfrac{1}{x+y} = \dfrac{1}{u}.$$
+Multiplying gives $u \cdot \dfrac{1}{u} = 1$, confirming the inverse Jacobian theorem.`,
+          },
+          {
+            id: 'prob-5-3-3',
+            number: '5.3.3',
+            title: String.raw`Adiabatic Temperature–Pressure Slope $(\partial T/\partial P)_S$`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Use Jacobian identities in $(T, P)$ coordinates to prove that the reversible adiabatic compression coefficient is
+$$\left(\dfrac{\partial T}{\partial P}\right)_S = \dfrac{T V \alpha}{C_P},$$
+where $\alpha = \dfrac{1}{V}\left(\dfrac{\partial V}{\partial T}\right)_P$ and $C_P = T\left(\dfrac{\partial S}{\partial T}\right)_P$.`,
+            hintTex: String.raw`Write $\left(\dfrac{\partial T}{\partial P}\right)_S = \dfrac{\partial(T, S)}{\partial(P, S)}$ and divide numerator and denominator by $\partial(T, P)$.`,
+            solutionTex: String.raw`Expressing the adiabatic derivative as a Jacobian ratio in $(T, P)$:
+$$\left(\dfrac{\partial T}{\partial P}\right)_S = \dfrac{\partial(T, S)/\partial(T, P)}{\partial(P, S)/\partial(T, P)}.$$
+Evaluating both $2 \times 2$ determinants:
+- Numerator: $\dfrac{\partial(T, S)}{\partial(T, P)} = \det\begin{bmatrix} 1 & 0 \\ (\partial S/\partial T)_P & (\partial S/\partial P)_T \end{bmatrix} = \left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P = -V\alpha$.
+- Denominator: $\dfrac{\partial(P, S)}{\partial(T, P)} = \det\begin{bmatrix} 0 & 1 \\ (\partial S/\partial T)_P & (\partial S/\partial P)_T \end{bmatrix} = -\left(\dfrac{\partial S}{\partial T}\right)_P = -\dfrac{C_P}{T}$.
+
+Dividing yields $\left(\dfrac{\partial T}{\partial P}\right)_S = \dfrac{-V\alpha}{-C_P/T} = \dfrac{T V \alpha}{C_P}$.`,
+          },
+          {
+            id: 'prob-5-3-4',
+            number: '5.3.4',
+            title: String.raw`Ratio of Isothermal to Adiabatic Compressibility ($\kappa_T/\kappa_S = C_P/C_V$)`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Given $\kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T$ and the adiabatic compressibility $\kappa_S = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_S$, use the Jacobian chain rule to prove
+$$\dfrac{\kappa_T}{\kappa_S} = \dfrac{C_P}{C_V} = \gamma.$$`,
+            solutionTex: String.raw`Form the ratio $\dfrac{\kappa_S}{\kappa_T}$ and replace both partials with Jacobians:
+$$\dfrac{\kappa_S}{\kappa_T} = \dfrac{(\partial V/\partial P)_S}{(\partial V/\partial P)_T} = \dfrac{\partial(V, S)/\partial(P, S)}{\partial(V, T)/\partial(P, T)}.$$
+By the Jacobian chain rule, factor the numerator as:
+$$\dfrac{\partial(V, S)}{\partial(P, S)} = \dfrac{\partial(V, S)}{\partial(V, T)}\cdot\dfrac{\partial(V, T)}{\partial(P, T)}\cdot\dfrac{\partial(P, T)}{\partial(P, S)}.$$
+Dividing by $\dfrac{\partial(V, T)}{\partial(P, T)}$ and applying the inverse Jacobian rule $\dfrac{\partial(P, T)}{\partial(P, S)} = \left[\dfrac{\partial(P, S)}{\partial(P, T)}\right]^{-1}$ gives:
+$$\dfrac{\kappa_S}{\kappa_T} = \dfrac{\partial(V, S)/\partial(V, T)}{\partial(P, S)/\partial(P, T)} = \dfrac{(\partial S/\partial T)_V}{(\partial S/\partial T)_P} = \dfrac{C_V/T}{C_P/T} = \dfrac{C_V}{C_P}.$$
+Inverting both sides proves $\dfrac{\kappa_T}{\kappa_S} = \dfrac{C_P}{C_V} = \gamma$ (essential for the speed of sound $c_s = \sqrt{\gamma / (\rho\kappa_T)}$).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: '2D & 3D Jacobian Determinant',
+            formulaTex: String.raw`\displaystyle \dfrac{\partial(u, v)}{\partial(x, y)} = \det\begin{bmatrix} u_x & u_y \\ v_x & v_y \end{bmatrix}, \qquad dx\,dy = \left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|du\,dv`,
+            conditionNote: String.raw`Measures local oriented area/volume distortion under change of coordinates`,
+          },
+          {
+            name: 'Jacobian Chain & Inverse Identities',
+            formulaTex: String.raw`\displaystyle \dfrac{\partial(u, v)}{\partial(x, y)}\dfrac{\partial(x, y)}{\partial(s, t)} = \dfrac{\partial(u, v)}{\partial(s, t)}, \qquad \dfrac{\partial(u, v)}{\partial(x, y)}\dfrac{\partial(x, y)}{\partial(u, v)} = 1`,
+            conditionNote: String.raw`Swapping two top or two bottom variables flips the sign of the determinant`,
+          },
+          {
+            name: 'Curvilinear Jacobians',
+            formulaTex: String.raw`\displaystyle \dfrac{\partial(x,y)}{\partial(r,\theta)} = r, \qquad \dfrac{\partial(x,y,z)}{\partial(r,\theta,z)} = r, \qquad \dfrac{\partial(x,y,z)}{\partial(r,\theta,\phi)} = r^2\sin\theta`,
+            conditionNote: String.raw`Gives polar $r\,dr\,d\theta$, cylindrical $r\,dr\,d\theta\,dz$, spherical $r^2\sin\theta\,dr\,d\theta\,d\phi$`,
+          },
+          {
+            name: 'Partial Derivative as Jacobian Ratio',
+            formulaTex: String.raw`\displaystyle \left(\dfrac{\partial u}{\partial x}\right)_y = \dfrac{\partial(u, y)}{\partial(x, y)} = \dfrac{\partial(u, y)/\partial(X, Y)}{\partial(x, y)/\partial(X, Y)}`,
+            conditionNote: String.raw`Converts any state derivative into any chosen independent pair $(X, Y)$`,
+          },
+          {
+            name: 'Heat Capacity Difference Identity',
+            formulaTex: String.raw`\displaystyle C_P - C_V = -T\dfrac{(\partial V/\partial T)_P^2}{(\partial V/\partial P)_T} = \dfrac{T V \alpha^2}{\kappa_T}`,
+            conditionNote: String.raw`Reduces to $C_P - C_V = nR$ for an ideal gas ($\alpha = 1/T$, $\kappa_T = 1/P$)`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Writing $\dfrac{\partial(u, v)}{\partial(x, y)} = \dfrac{\partial(u, v)}{\partial(y, x)}$ without the mandatory minus sign when two columns or rows are swapped.`,
+          String.raw`Confusing the Jacobian $\dfrac{\partial(x, y)}{\partial(u, v)}$ with its reciprocal $\dfrac{\partial(u, v)}{\partial(x, y)}$ when transforming integrals $dx\,dy \to du\,dv$.`,
+          String.raw`Dropping absolute-value bars around $\left|\det J\right|$ inside area/volume integrals when an orientation-reversing coordinate order is chosen.`,
+          String.raw`Misreading $\dfrac{\partial(S, V)}{\partial(T, P)}$ as a single partial derivative rather than the full $2 \times 2$ determinant $S_T V_P - S_P V_T$.`,
+        ],
+      },
+      {
+        id: '5-4',
+        chapterNumber: 5,
+        sectionCode: '5.4',
+        title: 'Multivariable Extrema, Lagrange Multipliers, and Leibniz Integral Rule',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['5-1', '5-3', '4-3'],
+        chemistryConnections: [
+          {
+            pageId: 'speciation-equilibria',
+            label: 'Speciation & Chemical Equilibria',
+            context: 'Minimizing Gibbs free energy subject to elemental mass conservation to derive chemical equilibrium.',
+          },
+          {
+            pageId: 'gas-laws',
+            label: 'Gas Laws & Kinetic Theory',
+            context: 'Maximizing entropy subject to fixed particle count and average energy to derive the Boltzmann distribution.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Locate stationary points ($\nabla f = \mathbf{0}$) and classify them as local minima, local maxima, or saddle points (reaction transition states) using the Hessian determinant $D = f_{xx}f_{yy} - f_{xy}^2$.`,
+          String.raw`Solve constrained optimization problems on curves and surfaces using Lagrange multipliers ($\nabla f = \lambda \nabla g$) and interpret $\lambda$ physically.`,
+          String.raw`Derive fundamental physical laws, including the canonical Boltzmann distribution and chemical equilibrium $\sum_i \nu_i \mu_i = 0$, via constrained Lagrangian optimization.`,
+          String.raw`Differentiate parameterized integrals with variable limits and interior parameters using Leibniz's rule (Feynman's integration trick).`,
+        ],
+        overviewTex: String.raw`In chemical thermodynamics, molecular geometry optimization, and statistical mechanics, nature seeks **extrema**: molecules relax to minima on potential energy surfaces $V(\mathbf{R})$ while crossing first-order saddle points (transition states), canonical ensembles maximize entropy $S$ at fixed mean energy $\langle E\rangle$, and reacting mixtures minimize Gibbs free energy $G$ subject to elemental conservation.
+
+Section 5.4 brings together the three central optimization and calculus tools of Mary Boas Chapter 4: unconstrained **Hessian classification** of multivariable extrema, **Lagrange multipliers** for algebraic constraints, and **Leibniz's rule for differentiation under the integral sign**, which turns parameter-dependent integrals and partition functions into algebraic differentiation.`,
+        lectureBlocks: [
+          {
+            id: '5-4-hessian-extrema',
+            heading: 'Stationary Points, the Hessian Matrix, and Potential Energy Surfaces',
+            bodyTex: String.raw`Expanding a smooth function $f(x, y)$ to second order around a point $\mathbf{x}_0 = (x_0, y_0)$ with displacement $\mathbf{h} = (h_1, h_2)^T$ gives the **multivariable Taylor expansion**:
+$$f(\mathbf{x}_0 + \mathbf{h}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot \mathbf{h} + \dfrac{1}{2}\mathbf{h}^T H(\mathbf{x}_0)\mathbf{h} + O(\|\mathbf{h}\|^3),$$
+where $\nabla f = (f_x, f_y)^T$ is the gradient and $H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix}$ is the symmetric **Hessian matrix** (symmetric because $f_{xy} = f_{yx}$). At an interior **stationary (critical) point**, $\nabla f(\mathbf{x}_0) = \mathbf{0}$, so local curvature is governed entirely by the eigenvalues $\lambda_1, \lambda_2 \in \mathbb{R}$ of $H$, or equivalently by the Hessian determinant $D = \det H = \lambda_1 \lambda_2 = f_{xx}f_{yy} - f_{xy}^2$ and trace $f_{xx} + f_{yy} = \lambda_1 + \lambda_2$:
+
+\begin{theorem}[Second-Derivative Hessian Classification]
+Let $\nabla f(x_0, y_0) = \mathbf{0}$ and $D = f_{xx}(x_0, y_0)f_{yy}(x_0, y_0) - \bigl[f_{xy}(x_0, y_0)\bigr]^2$:
+\begin{enumerate}
+  \item $D > 0$ and $f_{xx} > 0$ ($\lambda_1, \lambda_2 > 0$): \textbf{Local Minimum} (stable equilibrium geometry / reactant or product well).
+  \item $D > 0$ and $f_{xx} < 0$ ($\lambda_1, \lambda_2 < 0$): \textbf{Local Maximum}.
+  \item $D < 0$ ($\lambda_1 \lambda_2 < 0$, one positive and one negative eigenvalue): \textbf{Saddle Point} (in computational chemistry, a \textbf{first-order transition state}: a maximum along the reaction coordinate and a minimum in all perpendicular vibrational modes).
+  \item $D = 0$: Test is inconclusive; inspect higher-order terms directly.
+\end{enumerate}
+\end{theorem}`,
+          },
+          {
+            id: '5-4-lagrange',
+            heading: 'Constrained Optimization via Lagrange Multipliers',
+            bodyTex: String.raw`Often we must extremize an objective $f(\mathbf{x})$ while restricted to a constraint surface $g(\mathbf{x}) = c$ (or $m$ constraints $g_1(\mathbf{x}) = c_1, \dots, g_m(\mathbf{x}) = c_m$). Along any smooth curve $\mathbf{r}(t)$ lying inside the constraint surface, $g(\mathbf{r}(t)) = c \implies \nabla g \cdot \mathbf{r}'(t) = 0$: every allowed displacement $\mathbf{r}'(t)$ is orthogonal to $\nabla g$. At a constrained extremum, the directional derivative of $f$ along every allowed direction must also vanish ($\nabla f \cdot \mathbf{r}'(t) = 0$). Therefore $\nabla f$ must be parallel to $\nabla g$ (or lie in the span of $\{\nabla g_k\}$):
+
+\begin{theorem}[Method of Lagrange Multipliers]
+To extremize $f(\mathbf{x})$ subject to smooth independent constraints $g_k(\mathbf{x}) = c_k$ ($k = 1, \dots, m$, with linearly independent gradients $\nabla g_k$), form the **Lagrangian function**
+$$\mathcal{L}(\mathbf{x}, \lambda_1, \dots, \lambda_m) = f(\mathbf{x}) - \sum_{k=1}^{m} \lambda_k \bigl(g_k(\mathbf{x}) - c_k\bigr),$$
+and solve the coupled stationarity system $\nabla_{\mathbf{x}}\mathcal{L} = \mathbf{0}$ together with $g_k(\mathbf{x}) = c_k$:
+$$\nabla f(\mathbf{x}) = \sum_{k=1}^{m} \lambda_k \nabla g_k(\mathbf{x}), \qquad g_k(\mathbf{x}) = c_k.$$
+\end{theorem}
+
+Crucially, **Lagrange multipliers carry direct physical meaning**: differentiating the optimal value $f^*$ with respect to $c_k$ gives $\dfrac{\partial f^*}{\partial c_k} = \lambda_k$, so $\lambda$ measures sensitivity to relaxing the constraint (e.g., inverse temperature $\beta = 1/(k_B T)$ in statistical mechanics, or atomic chemical potential in stoichiometry). Remember also to check boundary points if the constraint region has endpoints.`,
+          },
+          {
+            id: '5-4-leibniz',
+            heading: 'Differentiation Under the Integral Sign (Leibniz Integral Rule)',
+            bodyTex: String.raw`Physical models regularly contain definite integrals that depend on an external parameter $\alpha$ both inside the integrand and in the integration limits:
+$$I(\alpha) = \int_{u(\alpha)}^{v(\alpha)} f(x, \alpha)\,dx.$$
+Combining the Fundamental Theorem of Calculus (Section 4.2) with the multivariable chain rule produces **Leibniz's integral rule**:
+
+\begin{theorem}[Leibniz Rule for Differentiation Under the Integral Sign]
+If $f(x, \alpha)$ and $\dfrac{\partial f}{\partial \alpha}(x, \alpha)$ are continuous on $[a, b] \times [\alpha_1, \alpha_2]$ and $u(\alpha), v(\alpha)$ are differentiable with values in $[a, b]$, then
+$$\dfrac{d}{d\alpha}\int_{u(\alpha)}^{v(\alpha)} f(x, \alpha)\,dx = f\bigl(v(\alpha), \alpha\bigr)\,v'(\alpha) - f\bigl(u(\alpha), \alpha\bigr)\,u'(\alpha) + \int_{u(\alpha)}^{v(\alpha)} \dfrac{\partial f}{\partial \alpha}(x, \alpha)\,dx.$$
+When the limits $u, v$ are constant (independent of $\alpha$), the boundary terms drop out and $\dfrac{d}{d\alpha}$ passes cleanly inside the integral as $\dfrac{\partial}{\partial\alpha}$.
+\end{theorem}
+For improper integrals on $[0, \infty)$ or $(-\infty, \infty)$, passing $\frac{d}{d\alpha}$ inside the integral is valid whenever $\int \left|\frac{\partial f}{\partial\alpha}\right| dx$ converges uniformly in $\alpha$. In statistical thermodynamics, differentiating the partition function $Z(\beta) = \int e^{-\beta H}\,dq\,dp$ under the integral sign gives mean energy $\langle E\rangle = -\dfrac{\partial \ln Z}{\partial \beta}$ immediately; in pure integration, differentiating with respect to an introduced parameter (**Feynman's trick**) solves many stubborn definite integrals in seconds.`,
+          },
+        ],
+        visualId: 'hessian-lagrange-optimization',
+        workedExamples: [
+          {
+            id: 'ex-5-4-1',
+            number: 'Example 5.4.1',
+            title: String.raw`Minima and Transition-State Saddle on a Coupled 2D Potential Energy Surface`,
+            promptTex: String.raw`Locate and classify all stationary points of the coupled 2D double-well potential energy surface
+$$V(x, y) = x^4 - 2x^2 + 2y^2 - 2xy,$$
+and compute the activation barrier $\Delta V^\ddagger = V_{\text{saddle}} - V_{\min}$ separating the two equilibrium wells.`,
+            stepsNote: String.raw`Set $V_x = 0$ and $V_y = 0$ simultaneously, then evaluate the Hessian matrix $H(x,y)$ and its determinant $D = V_{xx}V_{yy} - V_{xy}^2$ at each point.`,
+            solutionTex: String.raw`\textbf{Step 1: Find all stationary points ($\nabla V = \mathbf{0}$).}
+$$V_x = 4x^3 - 4x - 2y = 0, \qquad V_y = 4y - 2x = 0 \implies y = \dfrac{x}{2}.$$
+Substituting $y = \dfrac{x}{2}$ into $V_x = 0$:
+$$4x^3 - 4x - x = x(4x^2 - 5) = 0 \implies x = 0 \quad \text{or} \quad x = \pm\dfrac{\sqrt{5}}{2}.$$
+Thus there are three stationary points: $S_0 = (0, 0)$ and $W_{\pm} = \left(\pm\dfrac{\sqrt{5}}{2}, \pm\dfrac{\sqrt{5}}{4}\right)$.
+
+\textbf{Step 2: Evaluate the Hessian matrix and classify each point.}
+The second partial derivatives are $V_{xx} = 12x^2 - 4$, $V_{xy} = -2$, $V_{yy} = 4$, giving
+$$D(x, y) = V_{xx}V_{yy} - V_{xy}^2 = 4(12x^2 - 4) - (-2)^2 = 48x^2 - 20.$$
+- At $S_0 = (0, 0)$: $D = -20 < 0$ (Hessian eigenvalues $\lambda_{\pm} = \pm 2\sqrt{5}$), so $(0, 0)$ is a **first-order transition-state saddle point** with $V(0, 0) = 0$.
+- At $W_{\pm}$ ($x^2 = \frac{5}{4}$): $V_{xx} = 12\!\left(\frac{5}{4}\right) - 4 = 11 > 0$ and $D = 48\!\left(\frac{5}{4}\right) - 20 = 40 > 0$, so both $W_{+}$ and $W_{-}$ are **symmetric stable minima** (reactant and product wells).
+
+\textbf{Step 3: Activation barrier.}
+Evaluating $V$ at $W_{\pm}$:
+$$V_{\min} = \left(\dfrac{5}{4}\right)^2 - 2\left(\dfrac{5}{4}\right) + 2\left(\dfrac{5}{16}\right) - 2\left(\dfrac{5}{8}\right) = \dfrac{25 - 40 + 10 - 20}{16} = -\dfrac{25}{16}.$$
+Hence the activation barrier between the wells is $\Delta V^\ddagger = V(0,0) - V_{\min} = \dfrac{25}{16}$.`,
+          },
+          {
+            id: 'ex-5-4-2',
+            number: 'Example 5.4.2',
+            title: String.raw`Deriving the Canonical Boltzmann Distribution via Lagrange Multipliers`,
+            promptTex: String.raw`A physical system occupies discrete microstates $i = 1, 2, \dots, M$ of energies $E_i$ with probabilities $p_i > 0$. Maximize the Gibbs–Shannon entropy $S(\{p_i\}) = -k_B \sum_{i=1}^M p_i \ln p_i$ subject to normalization $\sum_{i=1}^M p_i = 1$ and fixed mean energy $\sum_{i=1}^M p_i E_i = \langle E\rangle$ to derive the Boltzmann distribution.`,
+            solutionTex: String.raw`\textbf{Step 1: Construct the Lagrangian with multipliers $\alpha$ and $\beta$.}
+Introduce dimensionless multipliers $\alpha$ (normalization) and $\beta$ (mean energy) on $S/k_B$:
+$$\mathcal{L}(\{p_i\}, \alpha, \beta) = -\sum_{i=1}^M p_i \ln p_i - \alpha\left(\sum_{i=1}^M p_i - 1\right) - \beta\left(\sum_{i=1}^M p_i E_i - \langle E\rangle\right).$$
+
+\textbf{Step 2: Set partial derivatives $\dfrac{\partial \mathcal{L}}{\partial p_i} = 0$.}
+For each state $i$:
+$$\dfrac{\partial \mathcal{L}}{\partial p_i} = -(\ln p_i + 1) - \alpha - \beta E_i = 0 \implies \ln p_i = -(1 + \alpha) - \beta E_i,$$
+which exponentiates to $p_i = e^{-(1+\alpha)} e^{-\beta E_i}$.
+
+\textbf{Step 3: Enforce $\sum_{i=1}^M p_i = 1$ and check concavity.}
+Summing over $i$ yields $e^{1+\alpha} = \sum_{j=1}^M e^{-\beta E_j} \equiv Z$ (the canonical partition function), giving:
+$$p_i = \dfrac{e^{-\beta E_i}}{Z}, \qquad \beta = \dfrac{1}{k_B T}.$$
+Because $\dfrac{\partial^2 \mathcal{L}}{\partial p_i \partial p_j} = -\dfrac{1}{p_i}\delta_{ij}$ has strictly negative eigenvalues on $p_i > 0$, this stationary distribution is a strict global maximum of entropy.`,
+          },
+          {
+            id: 'ex-5-4-3',
+            number: 'Example 5.4.3',
+            title: String.raw`Evaluating $\int_0^\infty \frac{e^{-x} - e^{-\alpha x}}{x}\,dx$ via Leibniz's Rule`,
+            promptTex: String.raw`Use differentiation under the integral sign (Feynman's trick) to evaluate the Frullani-type integral
+$$I(\alpha) = \int_0^\infty \dfrac{e^{-x} - e^{-\alpha x}}{x}\,dx \qquad (\alpha > 0).$$`,
+            solutionTex: String.raw`\textbf{Step 1: Differentiate with respect to $\alpha$.}
+Notice that for $\alpha \ge \alpha_0 > 0$, $\left|\dfrac{\partial}{\partial \alpha}\!\left(\dfrac{e^{-x} - e^{-\alpha x}}{x}\right)\right| = e^{-\alpha x} \le e^{-\alpha_0 x}$, which is integrable on $[0, \infty)$. Differentiating under the integral sign removes the troublesome $\dfrac{1}{x}$ factor:
+$$I'(\alpha) = \int_0^\infty \dfrac{\partial}{\partial \alpha}\!\left(\dfrac{e^{-x} - e^{-\alpha x}}{x}\right)dx = \int_0^\infty e^{-\alpha x}\,dx = \left[-\dfrac{e^{-\alpha x}}{\alpha}\right]_0^\infty = \dfrac{1}{\alpha}.$$
+
+\textbf{Step 2: Integrate $I'(\alpha)$ and apply $I(1) = 0$.}
+Integrating $I'(\alpha) = \dfrac{1}{\alpha}$ gives $I(\alpha) = \ln\alpha + C$. Setting $\alpha = 1$ directly in the definition gives $I(1) = \displaystyle\int_0^\infty \frac{e^{-x} - e^{-x}}{x}\,dx = 0$, so $C = 0$ and therefore:
+$$I(\alpha) = \int_0^\infty \dfrac{e^{-x} - e^{-\alpha x}}{x}\,dx = \ln\alpha \qquad (\alpha > 0).$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-5-4-1',
+            number: '5.4.1',
+            title: String.raw`Classifying Stationary Points of a Coupled Cubic`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Find all stationary points of $f(x, y) = x^3 + y^3 - 3xy$ and classify each using the Hessian determinant test.`,
+            hintTex: String.raw`Solve $f_x = 3x^2 - 3y = 0$ for $y$ in terms of $x$, then substitute into $f_y = 0$.`,
+            solutionTex: String.raw`Setting the gradient to zero:
+$$f_x = 3(x^2 - y) = 0 \implies y = x^2; \qquad f_y = 3(y^2 - x) = 3(x^4 - x) = 3x(x^3 - 1) = 0.$$
+Real stationary points are $(0, 0)$ and $(1, 1)$. Compute the Hessian entries:
+$$f_{xx} = 6x, \qquad f_{xy} = -3, \qquad f_{yy} = 6y, \qquad D = 36xy - 9.$$
+- At $(0, 0)$: $D = -9 < 0 \implies$ **saddle point**.
+- At $(1, 1)$: $f_{xx} = 6 > 0$ and $D = 36 - 9 = 27 > 0 \implies$ **local minimum** with $f(1, 1) = -1$.`,
+          },
+          {
+            id: 'prob-5-4-2',
+            number: '5.4.2',
+            title: String.raw`Minimum-Area Cylindrical Reactor via Lagrange Multipliers`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A closed cylindrical batch reactor of radius $r > 0$ and height $h > 0$ must hold a fixed volume $V_0 = \pi r^2 h$. Use Lagrange multipliers to minimize its total outer surface area $S(r, h) = 2\pi r^2 + 2\pi r h$ and find the optimal height-to-radius aspect ratio $h/r$.`,
+            hintTex: String.raw`Write $\nabla S = \lambda \nabla(\pi r^2 h)$ and eliminate $\lambda$ between the two component equations.`,
+            solutionTex: String.raw`Form $\mathcal{L}(r, h, \lambda) = 2\pi r^2 + 2\pi r h - \lambda(\pi r^2 h - V_0)$:
+\begin{align*}
+\dfrac{\partial \mathcal{L}}{\partial r} &= 4\pi r + 2\pi h - 2\pi\lambda r h = 0 \implies 2r + h = \lambda r h, \\
+\dfrac{\partial \mathcal{L}}{\partial h} &= 2\pi r - \pi\lambda r^2 = 0 \implies \lambda = \dfrac{2}{r}.
+\end{align*}
+Substituting $\lambda = \dfrac{2}{r}$ into the first equation yields:
+$$2r + h = \left(\dfrac{2}{r}\right) r h = 2h \implies h = 2r \quad \left(\dfrac{h}{r} = 2\right).$$
+With $V_0 = \pi r^2(2r) = 2\pi r^3$, the unique minimum-area proportions are $r = \left(\dfrac{V_0}{2\pi}\right)^{1/3}$ and $h = 2r$ (diameter equals height).`,
+          },
+          {
+            id: 'prob-5-4-3',
+            number: '5.4.3',
+            title: String.raw`Parameter Differentiation of a Logarithmic Integral`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Using Leibniz's rule on $J(\alpha) = \displaystyle\int_0^1 \dfrac{x^\alpha - 1}{\ln x}\,dx$ for $\alpha > -1$, find a closed-form expression for $J(\alpha)$.`,
+            hintTex: String.raw`Use $\dfrac{\partial}{\partial\alpha}\left(x^\alpha\right) = x^\alpha \ln x$ to cancel $\ln x$ in the denominator.`,
+            solutionTex: String.raw`Differentiating under the integral sign with respect to $\alpha > -1$:
+$$J'(\alpha) = \int_0^1 \dfrac{\partial}{\partial \alpha}\!\left(\dfrac{x^\alpha - 1}{\ln x}\right)dx = \int_0^1 \dfrac{x^\alpha \ln x}{\ln x}\,dx = \int_0^1 x^\alpha\,dx = \left[\dfrac{x^{\alpha + 1}}{\alpha + 1}\right]_0^1 = \dfrac{1}{\alpha + 1}.$$
+Integrating with respect to $\alpha$ gives $J(\alpha) = \ln(\alpha + 1) + C$. Since $J(0) = \displaystyle\int_0^1 \frac{1 - 1}{\ln x}\,dx = 0$, we obtain $C = 0$ and:
+$$J(\alpha) = \int_0^1 \dfrac{x^\alpha - 1}{\ln x}\,dx = \ln(\alpha + 1) \qquad (\alpha > -1).$$`,
+          },
+          {
+            id: 'prob-5-4-4',
+            number: '5.4.4',
+            title: String.raw`Chemical Equilibrium via Constrained Gibbs Energy Minimization`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`An ideal gas mixture at fixed $(T, P)$ undergoes the dissociation reaction $\mathrm{A}(g) \rightleftharpoons 2\mathrm{B}(g)$, with molar amounts $n_A, n_B > 0$ constrained by atom conservation $g(n_A, n_B) = n_A + \dfrac{1}{2}n_B = n_0$. Given chemical potentials $\mu_i = \left(\dfrac{\partial G}{\partial n_i}\right)_{T,P,n_{j\neq i}} = \mu_i^\circ(T) + RT\ln\!\left(\dfrac{P_i}{P^\circ}\right)$, use Lagrange multipliers to prove the equilibrium condition $\mu_A = 2\mu_B$ and derive the mass-action law $K_P = \dfrac{(P_B/P^\circ)^2}{P_A/P^\circ} = e^{-\Delta_r G^\circ/(RT)}$, where $\Delta_r G^\circ = 2\mu_B^\circ - \mu_A^\circ$.`,
+            solutionTex: String.raw`Set up the Lagrangian $\mathcal{L}(n_A, n_B, \lambda) = G(n_A, n_B) - \lambda\left(n_A + \dfrac{1}{2}n_B - n_0\right)$ and enforce stationarity at fixed $(T, P)$:
+\begin{align*}
+\dfrac{\partial \mathcal{L}}{\partial n_A} &= \left(\dfrac{\partial G}{\partial n_A}\right)_{T,P,n_B} - \lambda = \mu_A - \lambda = 0 \implies \mu_A = \lambda, \\
+\dfrac{\partial \mathcal{L}}{\partial n_B} &= \left(\dfrac{\partial G}{\partial n_B}\right)_{T,P,n_A} - \dfrac{1}{2}\lambda = \mu_B - \dfrac{1}{2}\lambda = 0 \implies 2\mu_B = \lambda.
+\end{align*}
+Eliminating $\lambda$ gives the exact chemical equilibrium criterion $\Delta_r G = 2\mu_B - \mu_A = 0$, or $\mu_A = 2\mu_B$. Substituting $\mu_i = \mu_i^\circ + RT\ln(P_i/P^\circ)$ yields:
+$$0 = (2\mu_B^\circ - \mu_A^\circ) + RT\ln\!\left[\dfrac{(P_B/P^\circ)^2}{P_A/P^\circ}\right] = \Delta_r G^\circ + RT\ln K_P,$$
+which rearranges directly to $K_P = e^{-\Delta_r G^\circ / (RT)}$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: '2D Hessian Determinant Test',
+            formulaTex: String.raw`\displaystyle D = f_{xx}f_{yy} - f_{xy}^2 \quad \text{at } \nabla f = \mathbf{0}`,
+            conditionNote: String.raw`$D > 0, f_{xx} > 0$: min; $D > 0, f_{xx} < 0$: max; $D < 0$: saddle (transition state)`,
+          },
+          {
+            name: 'Lagrange Multiplier Condition',
+            formulaTex: String.raw`\displaystyle \nabla f(\mathbf{x}) = \sum_{k=1}^{m} \lambda_k \nabla g_k(\mathbf{x}), \qquad g_k(\mathbf{x}) = c_k`,
+            conditionNote: String.raw`Requires linearly independent constraint gradients $\nabla g_k$; check boundaries separately`,
+          },
+          {
+            name: 'Leibniz Integral Rule',
+            formulaTex: String.raw`\displaystyle \dfrac{d}{d\alpha}\int_{u(\alpha)}^{v(\alpha)} f(x, \alpha)\,dx = f(v,\alpha)v'(\alpha) - f(u,\alpha)u'(\alpha) + \int_{u(\alpha)}^{v(\alpha)} \dfrac{\partial f}{\partial \alpha}\,dx`,
+            conditionNote: String.raw`Boundary terms vanish when limits $u, v$ are independent of $\alpha$`,
+          },
+          {
+            name: 'Canonical Boltzmann Probability',
+            formulaTex: String.raw`\displaystyle p_i = \dfrac{e^{-\beta E_i}}{Z}, \qquad Z = \sum_i e^{-\beta E_i}, \qquad \langle E\rangle = -\dfrac{\partial \ln Z}{\partial \beta}`,
+            conditionNote: String.raw`Maximizes entropy $S = -k_B \sum p_i\ln p_i$ at fixed $\langle E\rangle$ with $\beta = 1/(k_B T)$`,
+          },
+          {
+            name: 'Chemical Equilibrium Mass-Action Criterion',
+            formulaTex: String.raw`\displaystyle \Delta_r G = \sum_i \nu_i \mu_i = 0 \implies K = \exp\!\left(-\dfrac{\Delta_r G^\circ}{R T}\right)`,
+            conditionNote: String.raw`Derived by minimizing $G(\{n_i\})$ at constant $(T, P)$ under elemental conservation`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Checking only $f_{xx} > 0$ without checking $D = f_{xx}f_{yy} - f_{xy}^2 > 0$: a steep negative $f_{xy}^2$ can still turn a point into a saddle!`,
+          String.raw`Forgetting to solve the constraint equation $g(\mathbf{x}) = c$ alongside $\nabla f = \lambda \nabla g$, or assuming $\lambda$ cannot vanish ($\lambda = 0$ occurs whenever an unconstrained stationary point happens to lie on $g = c$).`,
+          String.raw`Dropping the endpoint derivative terms $f(v(\alpha), \alpha)v'(\alpha) - f(u(\alpha), \alpha)u'(\alpha)$ when the integration limits themselves depend on $\alpha$.`,
+          String.raw`Differentiating under an improper integral without verifying convergence of $\int |\partial f/\partial \alpha|\,dx$ (e.g., differentiating $\int_0^\infty \sin(\alpha x)\,dx$ blindly without an $e^{-\epsilon x}$ convergence factor).`,
         ],
       },
     ],
   },
   {
     number: 6,
-    title: 'Vector Analysis',
-    subtitle: 'Gradient, divergence, curl, conservative fields, and Stokes / Gauss theorems.',
+    title: 'Multiple Integrals',
+    subtitle:
+      'Iterated Fubini double integrals, 3D mass and inertia tensors, polar/cylindrical/spherical Jacobians, orbital normalization, and surface integrals.',
     sections: [
       {
         id: '6-1',
         chapterNumber: 6,
         sectionCode: '6.1',
-        title: 'Gradient, Divergence, Curl, and Conservative Potentials',
-        status: 'planned',
+        title: "Double Integrals, Fubini's Theorem, and Order Reversal",
+        status: 'published',
         estimatedMinutes: 35,
-        prerequisites: ['4-1', '5-1'],
+        prerequisites: ['4-2', '4-4'],
+        chemistryConnections: [
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a Box',
+            context: '2D rectangular box normalization and separable expectation values over [0, L_x] x [0, L_y].',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Two-dimensional state integrals and area-bounded thermodynamic cycle regions.',
+          },
+        ],
         learningObjectives: [
-          String.raw`Interpret $\nabla\phi$, $\nabla\cdot\mathbf{F}$, and $\nabla\times\mathbf{F}$ physically in electrostatic and fluid fields.`,
-          String.raw`Verify path independence via $\nabla\times\mathbf{F} = \mathbf{0}$ and construct scalar potentials $U(\mathbf{r})$.`,
+          String.raw`Interpret $\iint_D f(x, y)\,dA$ geometrically as signed volume and physically as total mass, charge, or probability over a 2D domain $D$.`,
+          String.raw`Set up iterated Cartesian integrals over Type I ($dy\,dx$) and Type II ($dx\,dy$) regions and apply separability over rectangles.`,
+          String.raw`Reverse the order of integration via Fubini's theorem by sketching $D$ and reslicing to evaluate integrals with non-elementary inner antiderivatives.`,
+          String.raw`Normalize 2D quantum particle-in-a-box wavefunctions and joint probability densities over rectangular and triangular domains.`,
+        ],
+        overviewTex: String.raw`Single integrals accumulate a quantity along one line segment $[a, b]$. In physical chemistry and applied mathematics, we constantly accumulate densities across two-dimensional planes and surfaces: electron probability $|\psi(x, y)|^2$ inside a quantum well, surface catalyst loading $\sigma(x, y)$ on an electrode, or joint molecular velocity probability $P(v_x, v_y)$ in a planar gas.
+
+Following Mary Boas Chapter 5, Section 6.1 develops **double integrals** $\iint_D f(x, y)\,dA$ as limits of 2D Riemann sums and reduces them to sequential one-dimensional integrals via **Fubini's Theorem**. Mastering how to sketch a region $D$ and reverse between vertical ($dy\,dx$) and horizontal ($dx\,dy$) slices turns seemingly impossible integrals such as $\int_0^1 \int_y^1 e^{-x^2}\,dx\,dy$ into one-line calculations.`,
+        lectureBlocks: [
+          {
+            id: '6-1-fubini-iterated',
+            heading: "Riemann Double Integrals, Fubini's Theorem, and Iterated Limits",
+            bodyTex: String.raw`Partition a bounded region $D \subset \mathbb{R}^2$ into small rectangles of area $\Delta A_{ij} = \Delta x_i\,\Delta y_j$. Summing $f(x_i^*, y_j^*)\,\Delta A_{ij}$ over all cells inside $D$ and refining the mesh defines the **double integral**:
+$$\iint_D f(x, y)\,dA = \lim_{\Delta x, \Delta y \to 0} \sum_{i, j} f(x_i^*, y_j^*)\,\Delta x_i\,\Delta y_j.$$
+When $f(x, y) \ge 0$, $\iint_D f\,dA$ equals the volume under the surface $z = f(x, y)$ above $D$; when $f(x, y) \equiv 1$, $\iint_D 1\,dA = \operatorname{Area}(D)$.
+
+\begin{theorem}[Fubini's Theorem for Rectangular & Bounded Domains]
+If $f(x, y)$ is continuous on a region $D$:
+\begin{enumerate}
+  \item \textbf{Type I ($y$-simple, vertical slices):} If $D = \{(x, y) : a \le x \le b,\; g_1(x) \le y \le g_2(x)\}$, then
+  $$\iint_D f(x, y)\,dA = \int_a^b \left[\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\right] dx.$$
+  \item \textbf{Type II ($x$-simple, horizontal slices):} If $D = \{(x, y) : c \le y \le d,\; h_1(y) \le x \le h_2(y)\}$, then
+  $$\iint_D f(x, y)\,dA = \int_c^d \left[\int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\right] dy.$$
+  \item \textbf{Separable Rectangles:} On $R = [a, b] \times [c, d]$, if $f(x, y) = p(x)\,q(y)$, the double integral factors immediately:
+  $$\int_a^b \int_c^d p(x)q(y)\,dy\,dx = \left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right).$$
+\end{enumerate}
+\end{theorem}`,
+          },
+          {
+            id: '6-1-reversal-symmetry',
+            heading: 'Reversing Integration Order and Parity Symmetry',
+            bodyTex: String.raw`In any iterated integral, the **outer limits must be constants**, while the **inner limits depend only on the outer variable**. When an inner integral has no elementary antiderivative (such as $\int e^{-x^2}\,dx$, $\int \frac{\sin y}{y}\,dy$, or $\int \cos(x^2)\,dx$) or splits into multiple awkward pieces, **reverse the order of integration** using a three-step geometric protocol:
+\begin{enumerate}
+  \item \textbf{Extract inequalities:} Read off the outer constant range and inner curve bounds directly from the given iterated integral.
+  \item \textbf{Sketch the region $D$:} Plot every boundary curve, compute their intersection points, and shade the interior $D$.
+  \item \textbf{Reslice orthogonally:} Draw a strip parallel to the new inner variable (horizontal for $dx\,dy$, vertical for $dy\,dx$) to read off its entry curve, exit curve, and the new outer constant span.
+\end{enumerate}
+Always check **symmetry** before integrating: if $D$ is symmetric across the $y$-axis ($(-x, y) \in D$ whenever $(x, y) \in D$), then $\iint_D f(x, y)\,dA = 0$ whenever $f(-x, y) = -f(x, y)$ (odd in $x$), and $\iint_D f\,dA = 2\iint_{D_+} f\,dA$ whenever $f(-x, y) = f(x, y)$ (even in $x$).`,
+          },
+          {
+            id: '6-1-quantum-joint-density',
+            heading: 'Chemistry Link: 2D Quantum Wells and Joint Probability Distributions',
+            bodyTex: String.raw`For a particle of mass $m$ confined to a two-dimensional rectangular quantum corral or conjugated graphene nano-island $[0, L_x] \times [0, L_y]$, the stationary eigenstates separate as $\psi_{n_x, n_y}(x, y) = \psi_{n_x}(x)\,\psi_{n_y}(y) = A \sin\!\left(\dfrac{n_x\pi x}{L_x}\right)\sin\!\left(\dfrac{n_y\pi y}{L_y}\right)$. Because the domain is rectangular and $|\psi|^2$ factors, **normalization** reduces to a product of two 1D integrals:
+$$\int_0^{L_x}\int_0^{L_y} |\psi_{n_x, n_y}(x, y)|^2\,dy\,dx = |A|^2 \left(\int_0^{L_x} \sin^2\!\dfrac{n_x\pi x}{L_x}\,dx\right)\left(\int_0^{L_y} \sin^2\!\dfrac{n_y\pi y}{L_y}\,dy\right) = 1.$$
+By contrast, when two coordinates are coupled through a triangular or circular constraint (such as mole fractions $x_1 + x_2 \le 1$ with $x_1, x_2 \ge 0$, or kinetic energies $E_1 + E_2 \le E_{\mathrm{tot}}$ in Rice–Ramsperger–Kassel–Marcus unimolecular rate theory), the integration limits become coupled and Fubini slicing over non-rectangular regions is mandatory.`,
+          },
+        ],
+        visualId: 'double-integral-fubini',
+        workedExamples: [
+          {
+            id: 'ex-6-1-1',
+            number: 'Example 6.1.1',
+            title: String.raw`Evaluating $\iint_D (x + 2y)\,dA$ in Both Fubini Orders`,
+            promptTex: String.raw`Evaluate $I = \displaystyle\iint_D (x + 2y)\,dA$ over the region $D$ bounded by $y = x^2$ and $y = x$ in both orders ($dy\,dx$ and $dx\,dy$) to verify Fubini's theorem.`,
+            stepsNote: String.raw`Find the intersection points of $y = x^2$ and $y = x$ first so both vertical and horizontal bounds are exact.`,
+            solutionTex: String.raw`\textbf{Step 1: Locate intersections.}
+Setting $x^2 = x$ gives $x(x - 1) = 0$, so the curves intersect at $(0, 0)$ and $(1, 1)$. On $[0, 1]$, $x^2 \le x$, so $y = x$ forms the upper boundary and $y = x^2$ forms the lower boundary.
+
+\textbf{Step 2: Type I order ($dy\,dx$).}
+\begin{align*}
+I &= \int_0^1 \int_{x^2}^x (x + 2y)\,dy\,dx \\
+&= \int_0^1 \Bigl[xy + y^2\Bigr]_{y=x^2}^{y=x}\,dx \\
+&= \int_0^1 \bigl[(x^2 + x^2) - (x^3 + x^4)\bigr]\,dx \\
+&= \int_0^1 (2x^2 - x^3 - x^4)\,dx = \left[\dfrac{2}{3}x^3 - \dfrac{1}{4}x^4 - \dfrac{1}{5}x^5\right]_0^1 = \dfrac{40 - 15 - 12}{60} = \dfrac{13}{60}.
+\end{align*}
+
+\textbf{Step 3: Type II order ($dx\,dy$).}
+Solving for $x$ gives $y \le x \le \sqrt{y}$ for $0 \le y \le 1$:
+\begin{align*}
+I &= \int_0^1 \int_y^{\sqrt{y}} (x + 2y)\,dx\,dy \\
+&= \int_0^1 \left[\dfrac{1}{2}x^2 + 2xy\right]_{x=y}^{x=\sqrt{y}}\,dy \\
+&= \int_0^1 \left(\dfrac{1}{2}y + 2y^{3/2} - \dfrac{5}{2}y^2\right)dy = \left[\dfrac{1}{4}y^2 + \dfrac{4}{5}y^{5/2} - \dfrac{5}{6}y^3\right]_0^1 = \dfrac{15 + 48 - 50}{60} = \dfrac{13}{60}.
+\end{align*}`,
+          },
+          {
+            id: 'ex-6-1-2',
+            number: 'Example 6.1.2',
+            title: String.raw`Reversing Order to Evaluate $\int_0^1 \int_y^1 e^{-x^2}\,dx\,dy$`,
+            promptTex: String.raw`Evaluate the iterated integral $\displaystyle I = \int_0^1 \int_y^1 e^{-x^2}\,dx\,dy$ by sketching the domain and reversing the order of integration.`,
+            stepsNote: String.raw`Although $\int e^{-x^2}\,dx$ cannot be written in elementary functions, integrating first with respect to $y$ produces a factor of $x$ that enables $u = x^2$.`,
+            solutionTex: String.raw`\textbf{Step 1: Read the inequalities and sketch $D$.}
+The given limits describe $0 \le y \le 1$ and $y \le x \le 1$, which is the lower-right triangle bounded by $x = y$, $y = 0$, and $x = 1$.
+
+\textbf{Step 2: Reslice vertically ($dy\,dx$).}
+For fixed $x \in [0, 1]$, a vertical slice rises from $y = 0$ up to $y = x$:
+$$I = \int_0^1 \int_0^x e^{-x^2}\,dy\,dx.$$
+
+\textbf{Step 3: Integrate.}
+Since $e^{-x^2}$ is constant during the inner $y$-integration:
+$$I = \int_0^1 x\,e^{-x^2}\,dx = \left[-\dfrac{1}{2}e^{-x^2}\right]_0^1 = \dfrac{1}{2}\left(1 - e^{-1}\right) \approx 0.3161.$$`,
+          },
+          {
+            id: 'ex-6-1-3',
+            number: 'Example 6.1.3',
+            title: String.raw`2D Particle-in-a-Box Normalization and Coupled Phase-Space Average`,
+            promptTex: String.raw`(a) Find the positive normalization constant $A$ for the 2D box eigenstate $\psi_{n_x, n_y}(x, y) = A \sin\!\left(\dfrac{n_x\pi x}{L_x}\right)\sin\!\left(\dfrac{n_y\pi y}{L_y}\right)$ on $R = [0, L_x] \times [0, L_y]$.
+(b) In a simplified microcanonical two-mode reaction model, two dimensionless mode energies $(x, y)$ lie uniformly over the simplex $T = \{(x, y) : x \ge 0,\; y \ge 0,\; x + y \le E\}$. Compute the average product $\langle xy \rangle = \dfrac{\iint_T xy\,dA}{\iint_T 1\,dA}$.`,
+            solutionTex: String.raw`\textbf{Part (a): Rectangular separability.}
+Using $\displaystyle\int_0^L \sin^2\!\left(\dfrac{n\pi u}{L}\right)du = \dfrac{L}{2}$ for any positive integer $n$:
+$$1 = \int_0^{L_x}\int_0^{L_y} A^2 \sin^2\!\left(\dfrac{n_x\pi x}{L_x}\right)\sin^2\!\left(\dfrac{n_y\pi y}{L_y}\right)dy\,dx = A^2 \left(\dfrac{L_x}{2}\right)\left(\dfrac{L_y}{2}\right),$$
+so $A = \dfrac{2}{\sqrt{L_x L_y}}$.
+
+\textbf{Part (b): Simplex integration.}
+The area of the triangle $0 \le y \le E - x$, $0 \le x \le E$ is $\operatorname{Area}(T) = \dfrac{1}{2}E^2$. Now evaluate the numerator:
+\begin{align*}
+\iint_T xy\,dA &= \int_0^E x \left[\int_0^{E-x} y\,dy\right]dx = \dfrac{1}{2}\int_0^E x(E - x)^2\,dx \\
+&= \dfrac{1}{2}\int_0^E (E^2 x - 2E x^2 + x^3)\,dx = \dfrac{1}{2}\left[\dfrac{E^4}{2} - \dfrac{2E^4}{3} + \dfrac{E^4}{4}\right] = \dfrac{E^4}{24}.
+\end{align*}
+Dividing by $\operatorname{Area}(T) = \dfrac{E^2}{2}$ gives $\langle xy \rangle = \dfrac{E^4/24}{E^2/2} = \dfrac{E^2}{12}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-6-1-1',
+            number: '6.1.1',
+            title: String.raw`Order Reversal with $\cos(x^2)$`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Sketch the domain of integration and evaluate $\displaystyle \int_0^2 \int_{y^2}^4 y\cos(x^2)\,dx\,dy$ by reversing the order of integration.`,
+            hintTex: String.raw`Notice $x = y^2$ with $y \ge 0$ means $0 \le y \le \sqrt{x}$ for $0 \le x \le 4$.`,
+            solutionTex: String.raw`The region is $0 \le x \le 4$ and $0 \le y \le \sqrt{x}$. Reversing the order gives:
+\begin{align*}
+\int_0^4 \int_0^{\sqrt{x}} y\cos(x^2)\,dy\,dx &= \int_0^4 \cos(x^2)\left[\dfrac{y^2}{2}\right]_0^{\sqrt{x}}dx \\
+&= \dfrac{1}{2}\int_0^4 x\cos(x^2)\,dx = \dfrac{1}{4}\Bigl[\sin(x^2)\Bigr]_0^4 = \dfrac{1}{4}\sin(16).
+\end{align*}`,
+          },
+          {
+            id: 'prob-6-1-2',
+            number: '6.1.2',
+            title: String.raw`Boas's Sine-Ratio Order Reversal`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate the iterated integral $\displaystyle I = \int_0^{\pi/2} \int_x^{\pi/2} \dfrac{\sin y}{y}\,dy\,dx$.`,
+            hintTex: String.raw`In the $xy$-plane, $0 \le x \le \pi/2$ and $x \le y \le \pi/2$ describes the triangle $0 \le x \le y \le \pi/2$.`,
+            solutionTex: String.raw`Rewriting $0 \le x \le y \le \pi/2$ with $y$ as the outer variable gives $0 \le y \le \pi/2$ and $0 \le x \le y$:
+$$I = \int_0^{\pi/2} \int_0^y \dfrac{\sin y}{y}\,dx\,dy = \int_0^{\pi/2} \dfrac{\sin y}{y}\cdot y\,dy = \int_0^{\pi/2} \sin y\,dy = \Bigl[-\cos y\Bigr]_0^{\pi/2} = 1.$$`,
+          },
+          {
+            id: 'prob-6-1-3',
+            number: '6.1.3',
+            title: String.raw`Choosing the Optimal Slicing Direction Over a Triangle`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate $\displaystyle \iint_D x\,dA$, where $D$ is the triangle bounded by $y = 0$, $y = 2x$, and $x + y = 3$.`,
+            hintTex: String.raw`Integrate $dx\,dy$ so the triangle requires only a single iterated integral from $x = y/2$ to $x = 3 - y$.`,
+            solutionTex: String.raw`The lines $y = 2x$ and $x + y = 3$ intersect at $(1, 2)$, while $y = 0$ meets them at $(0, 0)$ and $(3, 0)$. Using horizontal slices ($0 \le y \le 2$, $\frac{y}{2} \le x \le 3 - y$):
+\begin{align*}
+\iint_D x\,dA &= \int_0^2 \int_{y/2}^{3-y} x\,dx\,dy = \dfrac{1}{2}\int_0^2 \left[(3 - y)^2 - \dfrac{y^2}{4}\right]dy \\
+&= \dfrac{1}{2}\int_0^2 \left(9 - 6y + \dfrac{3}{4}y^2\right)dy = \dfrac{1}{2}\left[9y - 3y^2 + \dfrac{1}{4}y^3\right]_0^2 = \dfrac{1}{2}(18 - 12 + 2) = 4.
+\end{align*}`,
+          },
+          {
+            id: 'prob-6-1-4',
+            number: '6.1.4',
+            title: String.raw`2D Quantum Corral Quadrant Probability and Orthogonality`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`For the normalized 2D particle-in-a-box states $\psi_{n_x, n_y}(x, y) = \dfrac{2}{\sqrt{L_x L_y}}\sin\!\left(\dfrac{n_x\pi x}{L_x}\right)\sin\!\left(\dfrac{n_y\pi y}{L_y}\right)$:
+(a) Compute the probability of finding the $(1, 1)$ ground-state particle inside the lower-left quadrant $[0, L_x/2] \times [0, L_y/2]$.
+(b) Prove orthogonality $\displaystyle \iint_R \psi_{1, 1}(x, y)\,\psi_{1, 2}(x, y)\,dA = 0$ over $R = [0, L_x] \times [0, L_y]$.`,
+            solutionTex: String.raw`\textbf{Part (a): Quadrant probability.}
+By separability over $[0, L_x/2] \times [0, L_y/2]$:
+$$P = \left(\dfrac{2}{L_x}\int_0^{L_x/2} \sin^2\!\dfrac{\pi x}{L_x}\,dx\right)\left(\dfrac{2}{L_y}\int_0^{L_y/2} \sin^2\!\dfrac{\pi y}{L_y}\,dy\right).$$
+Since $\sin^2(\pi u/L) = \frac{1}{2}\bigl(1 - \cos(2\pi u/L)\bigr)$ integrates over $[0, L/2]$ to $\frac{L}{4}$, each parenthetical factor equals $\dfrac{2}{L}\cdot\dfrac{L}{4} = \dfrac{1}{2}$, giving $P = \dfrac{1}{2}\cdot\dfrac{1}{2} = \dfrac{1}{4}$ (matching fourfold box symmetry).
+
+\textbf{Part (b): Orthogonality.}
+Factoring the rectangular integral separates the $x$ and $y$ integrals:
+$$\iint_R \psi_{1,1}\psi_{1,2}\,dA = \left(\dfrac{2}{L_x}\int_0^{L_x}\sin^2\!\dfrac{\pi x}{L_x}\,dx\right)\left(\dfrac{2}{L_y}\int_0^{L_y}\sin\!\dfrac{\pi y}{L_y}\sin\!\dfrac{2\pi y}{L_y}\,dy\right) = 1 \cdot 0 = 0,$$
+because $\sin u \sin 2u = \frac{1}{2}(\cos u - \cos 3u)$ vanishes identically when integrated over $[0, \pi]$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Fubini Type I & Type II Reduction',
+            formulaTex: String.raw`\displaystyle \int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy`,
+            conditionNote: String.raw`Valid when $f$ is continuous on the bounded region $D$; always sketch $D$ before swapping limits`,
+          },
+          {
+            name: 'Separable Rectangular Integral',
+            formulaTex: String.raw`\displaystyle \int_a^b \int_c^d p(x)q(y)\,dy\,dx = \left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right)`,
+            conditionNote: String.raw`Requires constant limits AND a multiplicatively factored integrand`,
+          },
+          {
+            name: '2D Average Value & Density Integral',
+            formulaTex: String.raw`\displaystyle f_{\mathrm{avg}} = \dfrac{1}{\operatorname{Area}(D)}\iint_D f(x, y)\,dA, \qquad M = \iint_D \sigma(x, y)\,dA`,
+            conditionNote: String.raw`Gives mean value over $D$ or total mass/charge from areal density $\sigma(x, y)$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Blindly swapping $\int_a^b \int_{g_1(x)}^{g_2(x)}$ to $\int_{g_1(x)}^{g_2(x)} \int_a^b$ without solving for the inverse boundaries on a sketch (outer limits must always be constants!).`,
+          String.raw`Applying rectangular separability $\iint p(x)q(y)\,dA = (\int p\,dx)(\int q\,dy)$ over a non-rectangular triangle or disk where limits depend on $x$ or $y$.`,
+          String.raw`Claiming $\iint_D f\,dA = 0$ by odd parity when the domain $D$ itself is not symmetric across the reflection axis.`,
         ],
       },
       {
         id: '6-2',
         chapterNumber: 6,
         sectionCode: '6.2',
+        title: 'Triple Integrals, Mass, Centroids, and Moments of Inertia',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['6-1'],
+        chemistryConnections: [
+          {
+            pageId: 'molecular-geometry',
+            label: 'Molecular Geometry & VSEPR',
+            context: 'Center of mass and principal moments of inertia (I_a, I_b, I_c) that classify rotational spectra.',
+          },
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Three-dimensional integration of electron density rho(x,y,z) and charge moments.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Set up 3D Cartesian triple integrals $\iiint_V f(x, y, z)\,dz\,dy\,dx$ by projecting a solid $V$ onto a 2D shadow domain $D_{xy}$.`,
+          String.raw`Compute total mass, total charge, geometric centroids, and centers of mass $\bar{\mathbf{r}} = \dfrac{1}{M}\iiint_V \mathbf{r}\,\rho\,dV$ for inhomogeneous bodies.`,
+          String.raw`Evaluate moments of inertia $I_z = \iiint_V (x^2 + y^2)\rho\,dV$, and apply Steiner's parallel-axis theorem and the perpendicular-axis theorem.`,
+          String.raw`Connect moments of inertia and reduced mass directly to molecular rotational constants $B = \dfrac{h}{8\pi^2 c I}$ and rigid-rotor energy levels.`,
+        ],
+        overviewTex: String.raw`Moving from two dimensions to three dimensions replaces area elements $dA = dx\,dy$ with the Cartesian volume element $dV = dx\,dy\,dz$. Following Mary Boas Sections 5.2 and 5.3, triple integrals evaluate 3D volumes, total mass or electron charge from variable density $\rho(x, y, z)$, centers of mass, and **moments of inertia**.
+
+In physical chemistry and spectroscopy, rotational energy spacings $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ and microwave rotational constants $B = \dfrac{h}{8\pi^2 c I}$ depend inversely on the principal moments of inertia $I_a, I_b, I_c$. Using Boas's integral definitions alongside the **parallel-axis theorem** and **perpendicular-axis theorem** lets us determine inertial constants for both continuous solids and discrete polyatomic molecules cleanly.`,
+        lectureBlocks: [
+          {
+            id: '6-2-triple-projection',
+            heading: 'Setting Up 3D Triple Integrals by Shadow Projection',
+            bodyTex: String.raw`For a 3D region $V$ bounded below by a surface $z = z_1(x, y)$ and above by $z = z_2(x, y)$, first project every vertical line through $V$ onto its 2D **shadow** $D_{xy}$ in the $xy$-plane:
+$$\iiint_V f(x, y, z)\,dV = \iint_{D_{xy}} \left[\int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z)\,dz\right] dA_{xy}.$$
+More generally, any of the $3! = 6$ integration orders ($dz\,dy\,dx$, $dx\,dz\,dy$, etc.) may be chosen depending on which coordinate yields the cleanest boundary surfaces and shadow $D$. Once the inner $z$-integral is completed, the remaining double integral over $D_{xy}$ is handled by Section 6.1.`,
+          },
+          {
+            id: '6-2-mass-centroid',
+            heading: 'Total Mass, Charge Density, and Centers of Mass',
+            bodyTex: String.raw`Given a mass density $\rho(x, y, z)$ (or electron probability density $|\psi(x, y, z)|^2$), the total mass $M$ and **center of mass** coordinates $(\bar{x}, \bar{y}, \bar{z})$ are ratios of first moments to total mass:
+$$M = \iiint_V \rho(x, y, z)\,dV, \qquad \bar{x} = \dfrac{1}{M}\iiint_V x\,\rho\,dV, \qquad \bar{y} = \dfrac{1}{M}\iiint_V y\,\rho\,dV, \qquad \bar{z} = \dfrac{1}{M}\iiint_V z\,\rho\,dV.$$
+When $\rho$ is constant, $\rho$ cancels between numerator and denominator, reducing $(\bar{x}, \bar{y}, \bar{z})$ to the purely geometric **centroid** $\bar{\mathbf{r}} = \dfrac{1}{\operatorname{Vol}(V)}\iiint_V \mathbf{r}\,dV$. Similarly, in quantum chemistry, the electric dipole expectation value $\langle \boldsymbol{\mu} \rangle = -e\iiint \mathbf{r}\,|\psi|^2\,dV$ is simply the charge-weighted centroid of the electron cloud.`,
+          },
+          {
+            id: '6-2-inertia-theorems',
+            heading: 'Moments of Inertia, Parallel-Axis Theorem, and Rotational Spectroscopy',
+            bodyTex: String.raw`The **moment of inertia** about any axis measures resistance to angular acceleration and equals the integral of mass times squared perpendicular distance $r_\perp^2$ from that axis:
+$$I_x = \iiint_V (y^2 + z^2)\rho\,dV, \qquad I_y = \iiint_V (x^2 + z^2)\rho\,dV, \qquad I_z = \iiint_V (x^2 + y^2)\rho\,dV.$$
+Two powerful structural theorems eliminate redundant integrations:
+
+\begin{theorem}[Parallel-Axis (Steiner) &amp; Perpendicular-Axis Theorems]
+\begin{enumerate}
+  \item \textbf{Parallel-Axis Theorem (any 3D body):} If $I_{\mathrm{cm}}$ is the moment of inertia about an axis passing through the center of mass, then the moment of inertia about a parallel axis displaced by distance $d$ is
+  $$I = I_{\mathrm{cm}} + M d^2.$$
+  Consequently, $I$ is always strictly minimized when the axis passes through the center of mass ($d = 0$).
+  \item \textbf{Perpendicular-Axis Theorem (planar 2D bodies only):} For any flat lamina lying in the $xy$-plane ($z = 0$), the out-of-plane moment satisfies
+  $$I_z = I_x + I_y.$$
+\end{enumerate}
+\end{theorem}
+In microwave rotational spectroscopy, a molecule's principal moments $(I_a \le I_b \le I_c)$ determine its rotational constants $B_k = \dfrac{h}{8\pi^2 c I_k}$ (in $\mathrm{cm}^{-1}$). For any planar molecule such as $\mathrm{BF}_3$ or benzene, the perpendicular-axis theorem requires $I_c = I_a + I_b$ (up to small zero-point vibrational inertial defects), immediately distinguishing planar geometries from non-planar ones.`,
+          },
+        ],
+        visualId: 'triple-centroid-inertia',
+        workedExamples: [
+          {
+            id: 'ex-6-2-1',
+            number: 'Example 6.2.1',
+            title: String.raw`Mass and Center of Mass of an Inhomogeneous Tetrahedron`,
+            promptTex: String.raw`Find the total mass $M$ and center of mass $(\bar{x}, \bar{y}, \bar{z})$ of the tetrahedron $T = \{(x, y, z) : x \ge 0,\; y \ge 0,\; z \ge 0,\; x + y + z \le a\}$ with variable density $\rho(x, y, z) = \rho_0 z$.`,
+            stepsNote: String.raw`Project $T$ onto the $xy$-plane triangle $x \ge 0, y \ge 0, x + y \le a$, with $0 \le z \le a - x - y$. Notice the symmetry between $x$ and $y$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute total mass $M$.}
+\begin{align*}
+M &= \rho_0 \int_0^a \int_0^{a-x} \int_0^{a-x-y} z\,dz\,dy\,dx = \dfrac{\rho_0}{2}\int_0^a \int_0^{a-x} (a - x - y)^2\,dy\,dx \\
+&= \dfrac{\rho_0}{6}\int_0^a (a - x)^3\,dx = \dfrac{\rho_0 a^4}{24}.
+\end{align*}
+
+\textbf{Step 2: Compute $\bar{z}$.}
+\begin{align*}
+\iiint_T z\,\rho\,dV &= \rho_0 \int_0^a \int_0^{a-x} \int_0^{a-x-y} z^2\,dz\,dy\,dx = \dfrac{\rho_0}{3}\int_0^a \int_0^{a-x} (a - x - y)^3\,dy\,dx \\
+&= \dfrac{\rho_0}{12}\int_0^a (a - x)^4\,dx = \dfrac{\rho_0 a^5}{60}.
+\end{align*}
+Hence $\bar{z} = \dfrac{\rho_0 a^5 / 60}{\rho_0 a^4 / 24} = \dfrac{2}{5}a$ (shifted upward relative to the uniform-density centroid $a/4$ because $\rho$ increases with $z$).
+
+\textbf{Step 3: Compute $\bar{x}$ and $\bar{y}$ by symmetry.}
+Since both $T$ and $\rho(x,y,z) = \rho_0 z$ are invariant under swapping $x \leftrightarrow y$, we have $\bar{x} = \bar{y}$:
+$$\iiint_T x\,\rho\,dV = \rho_0 \int_0^a x \left[\dfrac{(a - x)^3}{6}\right] dx = \dfrac{\rho_0}{6}\int_0^a (a - u)^3 u\,du = \dfrac{\rho_0 a^5}{120},$$
+so $\bar{x} = \bar{y} = \dfrac{\rho_0 a^5 / 120}{\rho_0 a^4 / 24} = \dfrac{a}{5}$. Thus $(\bar{x}, \bar{y}, \bar{z}) = \left(\dfrac{a}{5}, \dfrac{a}{5}, \dfrac{2a}{5}\right)$.`,
+          },
+          {
+            id: 'ex-6-2-2',
+            number: 'Example 6.2.2',
+            title: String.raw`Moments of Inertia of a Solid Cylinder and Parallel/Perpendicular-Axis Shortcuts`,
+            promptTex: String.raw`For a uniform solid cylinder of mass $M$, radius $R$, and height $H$ centered at the origin along the $z$-axis ($x^2 + y^2 \le R^2$, $-H/2 \le z \le H/2$):
+(a) Derive $I_z$ and $I_x$ using $dA_{xy} = r\,dr\,d\theta$ and $dz$.
+(b) Deduce the thin-disk limit ($H \to 0$) and the moment $I_{\mathrm{edge}}$ about an axis tangent to the cylinder's outer wall parallel to $z$.`,
+            solutionTex: String.raw`\textbf{Part (a): Axial moment $I_z$ and transverse moment $I_x$.}
+With uniform density $\rho = \dfrac{M}{\pi R^2 H}$:
+$$I_z = \rho \int_{-H/2}^{H/2} \int_0^{2\pi} \int_0^R r^2 \cdot r\,dr\,d\theta\,dz = \rho H (2\pi)\dfrac{R^4}{4} = \dfrac{1}{2}(\rho \pi R^2 H)R^2 = \dfrac{1}{2}M R^2.$$
+For the transverse $x$-axis ($r_\perp^2 = y^2 + z^2 = r^2\sin^2\theta + z^2$), use $\int_0^{2\pi}\sin^2\theta\,d\theta = \pi$:
+\begin{align*}
+I_x &= \rho \int_{-H/2}^{H/2} \int_0^{2\pi} \int_0^R (r^2\sin^2\theta + z^2)\,r\,dr\,d\theta\,dz \\
+&= \rho \left[ H\cdot \pi\cdot \dfrac{R^4}{4} + 2\pi\cdot \dfrac{R^2}{2}\cdot \dfrac{2(H/2)^3}{3} \right] = M\left(\dfrac{1}{4}R^2 + \dfrac{1}{12}H^2\right).
+\end{align*}
+
+\textbf{Part (b): Thin-disk perpendicular-axis check and parallel-axis shift.}
+Setting $H \to 0$ gives a flat circular disk with $I_x = I_y = \dfrac{1}{4}MR^2$ and $I_z = \dfrac{1}{2}MR^2$, verifying $I_z = I_x + I_y$. Shifting the $z$-axis to a parallel line on the cylinder rim ($d = R$) by Steiner's theorem gives:
+$$I_{\mathrm{edge}} = I_z + M R^2 = \dfrac{1}{2}MR^2 + MR^2 = \dfrac{3}{2}M R^2.$$`,
+          },
+          {
+            id: 'ex-6-2-3',
+            number: 'Example 6.2.3',
+            title: String.raw`Connecting Steiner's Theorem to Diatomic Reduced Mass ($I_{\mathrm{cm}} = \mu r_e^2$)`,
+            promptTex: String.raw`Model a heteronuclear diatomic molecule (such as $\mathrm{H}^{35}\mathrm{Cl}$) as two masses $m_1, m_2$ separated by bond length $r_e$ along the $x$-axis, with $m_1$ at $x = 0$ and $m_2$ at $x = r_e$. Compute $x_{\mathrm{cm}}$ and apply the parallel-axis theorem to prove that the rotational inertia about the center of mass equals $I_{\mathrm{cm}} = \mu r_e^2$, where $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ is the reduced mass.`,
+            solutionTex: String.raw`\textbf{Step 1: Locate the center of mass.}
+For total mass $M = m_1 + m_2$:
+$$x_{\mathrm{cm}} = \dfrac{m_1(0) + m_2(r_e)}{m_1 + m_2} = \dfrac{m_2}{M}r_e.$$
+
+\textbf{Step 2: Apply the parallel-axis theorem from $x = 0$.}
+The moment of inertia about an axis perpendicular to the bond passing through $m_1$ at $x = 0$ is simply $I_0 = m_1(0)^2 + m_2 r_e^2 = m_2 r_e^2$. By Steiner's theorem $I_0 = I_{\mathrm{cm}} + M x_{\mathrm{cm}}^2$:
+\begin{align*}
+I_{\mathrm{cm}} &= I_0 - M x_{\mathrm{cm}}^2 = m_2 r_e^2 - M\left(\dfrac{m_2}{M}r_e\right)^2 \\
+&= m_2 r_e^2 \left(1 - \dfrac{m_2}{m_1 + m_2}\right) = \dfrac{m_1 m_2}{m_1 + m_2} r_e^2 = \mu r_e^2.
+\end{align*}
+Thus isotopic substitution ($\mathrm{DCl}$ vs $\mathrm{HCl}$) alters $\mu$, directly shifting the microwave line spacing $2B = \dfrac{h}{4\pi^2 c I_{\mathrm{cm}}}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-6-2-1',
+            number: '6.2.1',
+            title: String.raw`Volume and Centroid of a Uniform Square Pyramid`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`A uniform square pyramid of height $H$ and base side $a$ occupies $0 \le z \le H$ with $|x| \le \dfrac{a}{2}\left(1 - \dfrac{z}{H}\right)$ and $|y| \le \dfrac{a}{2}\left(1 - \dfrac{z}{H}\right)$. Compute its volume $V$ and vertical centroid $\bar{z}$ using triple integration.`,
+            hintTex: String.raw`Integrate $dx\,dy$ first at fixed $z$ to obtain the horizontal cross-sectional area $A(z) = a^2(1 - z/H)^2$, then integrate over $z \in [0, H]$.`,
+            solutionTex: String.raw`At fixed height $z$, the square slice has side $a(1 - z/H)$ and area $a^2(1 - z/H)^2$:
+$$V = \int_0^H a^2\left(1 - \dfrac{z}{H}\right)^2 dz = a^2 \left[-\dfrac{H}{3}\left(1 - \dfrac{z}{H}\right)^3\right]_0^H = \dfrac{1}{3}a^2 H.$$
+With $u = 1 - z/H$ ($z = H(1 - u)$, $dz = -H\,du$):
+$$\iiint_V z\,dV = \int_0^H z\,a^2\left(1 - \dfrac{z}{H}\right)^2 dz = a^2 H^2 \int_0^1 (1 - u)u^2\,du = a^2 H^2 \left(\dfrac{1}{3} - \dfrac{1}{4}\right) = \dfrac{a^2 H^2}{12}.$$
+Dividing by $V = \frac{1}{3}a^2 H$ yields $\bar{z} = \dfrac{a^2 H^2 / 12}{a^2 H / 3} = \dfrac{H}{4}$.`,
+          },
+          {
+            id: 'prob-6-2-2',
+            number: '6.2.2',
+            title: String.raw`Inhomogeneous Rectangular Plate Mass, Centroid & Inertia`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A flat rectangular lamina $[0, a] \times [0, b]$ has variable areal density $\sigma(x, y) = \sigma_0 x y$. Compute its total mass $M$, center of mass $(\bar{x}, \bar{y})$, and out-of-plane moment of inertia $I_z$ about the origin.`,
+            solutionTex: String.raw`Because $[0, a] \times [0, b]$ is rectangular and $\sigma$ is separable:
+$$M = \sigma_0 \left(\int_0^a x\,dx\right)\left(\int_0^b y\,dy\right) = \dfrac{1}{4}\sigma_0 a^2 b^2.$$
+For the center of mass:
+$$\bar{x} = \dfrac{\sigma_0 \left(\int_0^a x^2\,dx\right)\left(\int_0^b y\,dy\right)}{M} = \dfrac{\sigma_0 (a^3/3)(b^2/2)}{\sigma_0 a^2 b^2 / 4} = \dfrac{2}{3}a, \qquad \bar{y} = \dfrac{2}{3}b.$$
+Using $I_z = I_x + I_y = \iint (x^2 + y^2)\sigma_0 x y\,dx\,dy$:
+$$I_z = \sigma_0\left[\left(\int_0^a x^3\,dx\right)\left(\int_0^b y\,dy\right) + \left(\int_0^a x\,dx\right)\left(\int_0^b y^3\,dy\right)\right] = \sigma_0\left(\dfrac{a^4 b^2}{8} + \dfrac{a^2 b^4}{8}\right) = \dfrac{1}{2}M(a^2 + b^2).$$`,
+          },
+          {
+            id: 'prob-6-2-3',
+            number: '6.2.3',
+            title: String.raw`Proof of Steiner's Parallel-Axis Theorem`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Let $\mathbf{r}_\perp = (x, y)$ denote position perpendicular to the $z$-axis and $\mathbf{r}_{\mathrm{cm}, \perp} = (\bar{x}, \bar{y})$ denote the center of mass in that plane. Derive $I_z = I_{\mathrm{cm}} + M d^2$ for an arbitrary parallel axis displaced to $\mathbf{a} = (a_x, a_y)$ at distance $d = \|\mathbf{r}_{\mathrm{cm}, \perp} - \mathbf{a}\|$ from the center of mass.`,
+            solutionTex: String.raw`Write $\mathbf{r}_\perp - \mathbf{a} = (\mathbf{r}_\perp - \mathbf{r}_{\mathrm{cm},\perp}) + (\mathbf{r}_{\mathrm{cm},\perp} - \mathbf{a}) = \mathbf{u} + \mathbf{D}$, where $\|\mathbf{D}\| = d$ is constant. Expanding $\|\mathbf{u} + \mathbf{D}\|^2 = \|\mathbf{u}\|^2 + 2\mathbf{D}\cdot\mathbf{u} + d^2$ inside the mass integral:
+$$I_{\mathbf{a}} = \iiint_V \|\mathbf{u}\|^2 \rho\,dV + 2\mathbf{D}\cdot \iiint_V (\mathbf{r}_\perp - \mathbf{r}_{\mathrm{cm},\perp})\rho\,dV + d^2\iiint_V \rho\,dV.$$
+By definition of $\mathbf{r}_{\mathrm{cm},\perp}$, $\iiint_V \mathbf{r}_\perp \rho\,dV = M\mathbf{r}_{\mathrm{cm},\perp}$, so the middle cross-term vanishes identically:
+$$I_{\mathbf{a}} = I_{\mathrm{cm}} + M d^2.$$`,
+          },
+          {
+            id: 'prob-6-2-4',
+            number: '6.2.4',
+            title: String.raw`Planar Ring Rotor and Benzene Symmetry Top Identity`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A planar symmetric molecule (such as benzene, $\mathrm{C}_6\mathrm{H}_6$, approximated by a thin circular ring of mass $M$ and radius $R$ in the $xy$-plane) rotates freely in 3D. Compute $I_z$, use the perpendicular-axis theorem and planar symmetry to find $I_x$ and $I_y$, and deduce the ratio of principal rotational constants $C / B$ (where $C \propto 1/I_z$ and $B \propto 1/I_x$).`,
+            solutionTex: String.raw`Every mass element on the ring lies at fixed radius $R$ from the $z$-axis, so:
+$$I_z = \int r_\perp^2\,dm = M R^2.$$
+Because the ring lies entirely in the $xy$-plane and is rotationally invariant between the $x$- and $y$-axes ($I_x = I_y$), the perpendicular-axis theorem $I_z = I_x + I_y$ gives:
+$$2 I_x = M R^2 \implies I_x = I_y = \dfrac{1}{2}M R^2.$$
+Since rotational constants satisfy $B \propto \dfrac{1}{I_x}$ and $C \propto \dfrac{1}{I_z}$, we obtain $\dfrac{C}{B} = \dfrac{I_x}{I_z} = \dfrac{1}{2}$, which is the hallmark experimental signature of a planar oblate symmetric top.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Cartesian Mass & Center of Mass',
+            formulaTex: String.raw`\displaystyle M = \iiint_V \rho\,dV, \qquad \bar{\mathbf{r}} = \dfrac{1}{M}\iiint_V \mathbf{r}\,\rho\,dV`,
+            conditionNote: String.raw`Reduces to geometric centroid when $\rho$ is constant`,
+          },
+          {
+            name: 'Moments of Inertia (Cartesian)',
+            formulaTex: String.raw`\displaystyle I_z = \iiint_V (x^2 + y^2)\rho\,dV, \qquad I_x = \iiint_V (y^2 + z^2)\rho\,dV`,
+            conditionNote: String.raw`Integrates perpendicular squared distance $r_\perp^2$ weighted by mass density $\rho$`,
+          },
+          {
+            name: "Steiner's Parallel-Axis Theorem",
+            formulaTex: String.raw`\displaystyle I = I_{\mathrm{cm}} + M d^2`,
+            conditionNote: String.raw`Valid for any 3D body; $d$ is distance between the parallel axis and the center of mass`,
+          },
+          {
+            name: 'Perpendicular-Axis Theorem',
+            formulaTex: String.raw`\displaystyle I_z = I_x + I_y \qquad (\text{planar bodies in } z = 0)`,
+            conditionNote: String.raw`Applies strictly to 2D flat laminas or planar molecules; fails for 3D solids with $z$-thickness`,
+          },
+          {
+            name: 'Rigid-Rotor Spectroscopic Constant',
+            formulaTex: String.raw`\displaystyle E_J = \dfrac{\hbar^2}{2I}J(J + 1), \qquad B = \dfrac{h}{8\pi^2 c I}`,
+            conditionNote: String.raw`For diatomic rotors, $I_{\mathrm{cm}} = \mu r_e^2$ with $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Applying the perpendicular-axis theorem $I_z = I_x + I_y$ to a 3D solid (like a cylinder or sphere) instead of only planar ($z = 0$) bodies.`,
+          String.raw`Shifting between two non-centroid axes using $I_2 = I_1 + Md^2$ instead of always stepping through the center of mass ($I_1 - Md_1^2 = I_{\mathrm{cm}} = I_2 - Md_2^2$).`,
+          String.raw`Forgetting to divide by total mass $M$ when reporting $(\bar{x}, \bar{y}, \bar{z})$ (the numerator alone has units of mass times length).`,
+          String.raw`Evaluating $\iiint r_\perp^2\,dV$ without multiplying by density $\rho$, leaving volume units instead of mass $\cdot$ length$^2$.`,
+        ],
+      },
+      {
+        id: '6-3',
+        chapterNumber: 6,
+        sectionCode: '6.3',
+        title: 'Change of Variables: Polar, Cylindrical, and Spherical Integrals',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['6-2', '5-3'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Spherical volume element r^2 sin(theta) dr dtheta dphi for 1s, 2s, 2p orbital normalization and <r>.',
+          },
+          {
+            pageId: 'gas-laws',
+            label: 'Kinetic Theory & Gas Laws',
+            context: '3D Maxwell-Boltzmann velocity distribution normalized via spherical velocity-space shells.',
+          },
+          {
+            pageId: 'slater-shielding',
+            label: 'Slater Rules & Radial Shielding',
+            context: 'Radial exponential Slater integrals evaluated in spherical coordinates.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Transform double and triple integrals under general curvilinear mappings using the Jacobian determinant factor $|\det J|$.`,
+          String.raw`Evaluate Gaussian integrals $\int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\pi/\alpha}$ and disk/annular integrals via polar coordinates ($dA = r\,dr\,d\theta$).`,
+          String.raw`Set up cylindrical ($dV = r\,dr\,d\theta\,dz$) and spherical ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$) integrals cleanly using physics conventions.`,
+          String.raw`Normalize 3D hydrogenic atomic orbitals and the Maxwell-Boltzmann speed distribution via spherical shell integration.`,
+        ],
+        overviewTex: String.raw`Cartesian boxes rarely match atomic, molecular, or statistical geometry. In Mary Boas Section 5.4, changing coordinates transforms curved boundaries into simple rectangles or boxes while introducing the local **Jacobian stretching factor** $|\det J|$ inside the integrand.
+
+This section covers the three indispensable curvilinear coordinate systems of chemistry and physics: **polar** ($dA = r\,dr\,d\theta$, which unlocks the Gaussian integral trick), **cylindrical** ($dV = r\,dr\,d\theta\,dz$), and **spherical** ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$, which separates radial wavefunctions $R_{nl}(r)$ from spherical harmonics $Y_l^m(\theta, \phi)$ and converts 3D Maxwell-Boltzmann velocity vectors into molecular speeds).`,
+        lectureBlocks: [
+          {
+            id: '6-3-jacobian-transformation',
+            heading: 'General Jacobian Change of Variables in 2D and 3D',
+            bodyTex: String.raw`As derived in Section 5.3, an invertible smooth mapping $(x, y) = \bigl(x(u, v), y(u, v)\bigr)$ maps an infinitesimal rectangle of area $du\,dv$ in parameter space to a parallelogram of area $\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right| du\,dv$ in physical space:
+$$\iint_R f(x, y)\,dx\,dy = \iint_{R^*} f\bigl(x(u, v), y(u, v)\bigr)\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right| du\,dv.$$
+In three dimensions, $\iiint_V f(x, y, z)\,dx\,dy\,dz = \iiint_{V^*} f(\mathbf{r}(u,v,w))\left|\dfrac{\partial(x, y, z)}{\partial(u, v, w)}\right| du\,dv\,dw$. Whenever you define a linear substitution $u = ax + by$, $v = cx + dy$, remember that the reciprocal identity gives $\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right| = \left|\dfrac{\partial(u, v)}{\partial(x, y)}\right|^{-1}$, saving you from solving for $x, y$ explicitly just to differentiate.`,
+          },
+          {
+            id: '6-3-polar-cylindrical-gauss',
+            heading: 'Polar Coordinates, Cylindrical Coordinates, and the Gaussian Integral',
+            bodyTex: String.raw`For **2D polar coordinates** ($x = r\cos\theta$, $y = r\sin\theta$) and **3D cylindrical coordinates** ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$), the Jacobian determinant is $r \ge 0$, yielding:
+$$dA = r\,dr\,d\theta, \qquad dV = r\,dr\,d\theta\,dz \qquad \bigl(r^2 = x^2 + y^2\bigr).$$
+A flagship Boas application is evaluating the **Gaussian integral** $I = \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx$ ($\alpha > 0$) by squaring it into a 2D separable integral over $\mathbb{R}^2$ and switching to polar coordinates:
+$$I^2 = \left(\int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx\right)\left(\int_{-\infty}^{\infty} e^{-\alpha y^2}\,dy\right) = \int_0^{2\pi} \int_0^\infty e^{-\alpha r^2}\,r\,dr\,d\theta = 2\pi \left[-\dfrac{e^{-\alpha r^2}}{2\alpha}\right]_0^\infty = \dfrac{\pi}{\alpha},$$
+which yields $\int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{\alpha}}$ immediately, even though $e^{-\alpha x^2}$ has no elementary antiderivative in 1D!`,
+          },
+          {
+            id: '6-3-spherical-orbitals',
+            heading: 'Spherical Coordinates, Solid Angle, and Atomic Orbitals',
+            bodyTex: String.raw`Following Mary Boas and physics/chemistry convention, **spherical coordinates** $(r, \theta, \phi)$ measure radial distance $r \ge 0$, polar colatitude $\theta \in [0, \pi]$ from the $+z$ axis, and azimuthal angle $\phi \in [0, 2\pi)$ around the $z$-axis:
+$$x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta, \qquad dV = r^2\sin\theta\,dr\,d\theta\,d\phi.$$
+Note carefully that $\sin\theta \ge 0$ over $[0, \pi]$ and the angular integral over a full sphere gives the solid angle $\int_0^{2\pi} \int_0^\pi \sin\theta\,d\theta\,d\phi = 4\pi$.
+
+In quantum chemistry, hydrogenic wavefunctions factor as $\psi_{nlm}(r, \theta, \phi) = R_{nl}(r)\,Y_l^m(\theta, \phi)$ with normalized spherical harmonics $\int_0^{2\pi}\int_0^\pi |Y_l^m|^2\sin\theta\,d\theta\,d\phi = 1$, leaving the 1D **radial probability density** $P_{nl}(r) = r^2 |R_{nl}(r)|^2$ (or $4\pi r^2 |\psi_{ns}(r)|^2$ for spherically symmetric $s$ orbitals). Similarly, in statistical thermodynamics, integrating the 3D Maxwell-Boltzmann velocity density over spherical shells $4\pi v^2\,dv$ converts Cartesian components $(v_x, v_y, v_z)$ into the 1D speed distribution $f(v)\,dv$.`,
+          },
+        ],
+        visualId: 'curvilinear-multiple-integrals',
+        workedExamples: [
+          {
+            id: 'ex-6-3-1',
+            number: 'Example 6.3.1',
+            title: String.raw`Normalizing the 3D Maxwell-Boltzmann Speed Distribution & Mean Speed $\langle v \rangle$`,
+            promptTex: String.raw`In kinetic molecular theory, the 3D velocity vector $\mathbf{v} = (v_x, v_y, v_z)$ of a gas molecule of mass $m$ at temperature $T$ has unnormalized density $e^{-m(v_x^2 + v_y^2 + v_z^2)/(2k_B T)}$. Using spherical coordinates in velocity space, find the normalized speed distribution $f(v)$ and compute the mean molecular speed $\langle v \rangle$.`,
+            stepsNote: String.raw`Write $v = \|\mathbf{v}\|$, let $\beta = m/(2k_B T)$, and integrate over spherical shells $d^3\mathbf{v} = v^2\sin\theta\,dv\,d\theta\,d\phi$.`,
+            solutionTex: String.raw`\textbf{Step 1: Normalize over $\mathbb{R}^3$ velocity space.}
+Let $\alpha = \dfrac{m}{2k_B T}$. Since the integrand depends only on speed $v = \sqrt{v_x^2 + v_y^2 + v_z^2}$, integrating over all angles gives $4\pi$:
+$$\iiint_{\mathbb{R}^3} e^{-\alpha v^2}\,d^3\mathbf{v} = 4\pi \int_0^\infty v^2 e^{-\alpha v^2}\,dv.$$
+Using integration by parts ($u = v$, $dv' = v e^{-\alpha v^2}\,dv$) and the Gaussian result $\int_0^\infty e^{-\alpha v^2}\,dv = \dfrac{1}{2}\sqrt{\dfrac{\pi}{\alpha}}$:
+$$\int_0^\infty v^2 e^{-\alpha v^2}\,dv = \left[-\dfrac{v}{2\alpha}e^{-\alpha v^2}\right]_0^\infty + \dfrac{1}{2\alpha}\int_0^\infty e^{-\alpha v^2}\,dv = \dfrac{1}{4\alpha}\sqrt{\dfrac{\pi}{\alpha}}.$$
+Multiplying by $4\pi$ gives $\left(\dfrac{\pi}{\alpha}\right)^{3/2} = \left(\dfrac{2\pi k_B T}{m}\right)^{3/2}$, so the normalized 1D speed distribution is:
+$$f(v) = 4\pi \left(\dfrac{m}{2\pi k_B T}\right)^{3/2} v^2 e^{-m v^2/(2k_B T)} \qquad (v \ge 0).$$
+
+\textbf{Step 2: Evaluate mean speed $\langle v \rangle$.}
+\begin{align*}
+\langle v \rangle &= \int_0^\infty v\,f(v)\,dv = 4\pi\left(\dfrac{\alpha}{\pi}\right)^{3/2}\int_0^\infty v^3 e^{-\alpha v^2}\,dv \\
+&= 4\pi\left(\dfrac{\alpha}{\pi}\right)^{3/2} \left(\dfrac{1}{2\alpha^2}\right) \qquad \left(\text{via } u = \alpha v^2,\; \int_0^\infty u e^{-u}\,du = 1\right) \\
+&= \dfrac{2}{\sqrt{\pi\alpha}} = \sqrt{\dfrac{8 k_B T}{\pi m}}.
+\end{align*}`,
+          },
+          {
+            id: 'ex-6-3-2',
+            number: 'Example 6.3.2',
+            title: String.raw`Moment of Inertia of a Uniform Solid Sphere via Spherical Coordinates`,
+            promptTex: String.raw`Using spherical coordinates $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$, derive the moment of inertia $I_z = \dfrac{2}{5}M R^2$ of a uniform solid sphere of radius $R$ and total mass $M = \dfrac{4}{3}\pi R^3 \rho$.`,
+            solutionTex: String.raw`\textbf{Step 1: Express $r_\perp^2 = x^2 + y^2$ in spherical coordinates.}
+Since $x = r\sin\theta\cos\phi$ and $y = r\sin\theta\sin\phi$, the squared perpendicular distance to the $z$-axis is $x^2 + y^2 = r^2\sin^2\theta$.
+
+\textbf{Step 2: Separate the spherical triple integral.}
+Because the limits ($0 \le r \le R$, $0 \le \theta \le \pi$, $0 \le \phi \le 2\pi$) are all constants and the integrand factors:
+$$I_z = \rho \int_0^{2\pi} \int_0^\pi \int_0^R (r^2\sin^2\theta)\,r^2\sin\theta\,dr\,d\theta\,d\phi = \rho \left(\int_0^{2\pi} d\phi\right)\left(\int_0^\pi \sin^3\theta\,d\theta\right)\left(\int_0^R r^4\,dr\right).$$
+
+\textbf{Step 3: Evaluate each 1D factor.}
+With $\int_0^\pi \sin^3\theta\,d\theta = \int_{-1}^1 (1 - u^2)\,du = \dfrac{4}{3}$ ($u = \cos\theta$):
+$$I_z = \rho (2\pi)\left(\dfrac{4}{3}\right)\left(\dfrac{R^5}{5}\right) = \dfrac{8\pi}{15}\rho R^5 = \dfrac{2}{5}\left(\dfrac{4}{3}\pi R^3\rho\right)R^2 = \dfrac{2}{5}M R^2.$$`,
+          },
+          {
+            id: 'ex-6-3-3',
+            number: 'Example 6.3.3',
+            title: String.raw`Hydrogen $2p_z$ Orbital Normalization and Average Electron Radius $\langle r \rangle$`,
+            promptTex: String.raw`The unnormalized hydrogen $2p_z$ wavefunction is $\psi_{2p_z}(r, \theta, \phi) = C\,r\,e^{-r/(2a_0)}\cos\theta$ ($C > 0$). Determine $C$ so that $\iiint_{\mathbb{R}^3} |\psi_{2p_z}|^2\,dV = 1$, and compute the expectation value $\langle r \rangle$.`,
+            stepsNote: String.raw`Use the standard gamma factorial identity $\int_0^\infty r^n e^{-r/a_0}\,dr = n!\,a_0^{n+1}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Normalize in spherical coordinates.}
+\begin{align*}
+1 &= C^2 \left(\int_0^{2\pi} d\phi\right)\left(\int_0^\pi \cos^2\theta \sin\theta\,d\theta\right)\left(\int_0^\infty r^4 e^{-r/a_0}\,dr\right) \\
+&= C^2 (2\pi)\left[-\dfrac{\cos^3\theta}{3}\right]_0^\pi (4!\,a_0^5) = C^2 (2\pi)\left(\dfrac{2}{3}\right)(24\,a_0^5) = 32\pi a_0^5 C^2.
+\end{align*}
+Solving for $C > 0$ gives $C = \dfrac{1}{4\sqrt{2\pi}\,a_0^{5/2}}$.
+
+\textbf{Step 2: Compute $\langle r \rangle$.}
+The angular factors cancel identically against normalization:
+$$\langle r \rangle = C^2 (2\pi)\left(\dfrac{2}{3}\right)\int_0^\infty r^5 e^{-r/a_0}\,dr = \dfrac{1}{32\pi a_0^5}\cdot \dfrac{4\pi}{3}\cdot (5!\,a_0^6) = \dfrac{5!}{4!}\,a_0 = 5 a_0.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-6-3-1',
+            number: '6.3.1',
+            title: String.raw`Linear Jacobian Transformation Over a Skewed Parallelogram`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Evaluate $\displaystyle \iint_R (x - y)\,dx\,dy$ over the parallelogram $R$ bounded by $x - y = 0$, $x - y = 2$, $x + 2y = 0$, and $x + 2y = 3$.`,
+            hintTex: String.raw`Let $u = x - y$ and $v = x + 2y$, compute $\partial(u, v)/\partial(x, y)$, and invert to find $|\partial(x, y)/\partial(u, v)|$.`,
+            solutionTex: String.raw`Setting $u = x - y \in [0, 2]$ and $v = x + 2y \in [0, 3]$, the forward Jacobian is:
+$$\dfrac{\partial(u, v)}{\partial(x, y)} = \det\begin{bmatrix} 1 & -1 \\ 1 & 2 \end{bmatrix} = 3 \implies dx\,dy = \left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|du\,dv = \dfrac{1}{3}\,du\,dv.$$
+Integrating over the mapped rectangle $[0, 2] \times [0, 3]$ gives:
+$$\iint_R (x - y)\,dx\,dy = \dfrac{1}{3}\int_0^3 \int_0^2 u\,du\,dv = \dfrac{1}{3}\left(\dfrac{2^2}{2}\right)(3) = 2.$$`,
+          },
+          {
+            id: 'prob-6-3-2',
+            number: '6.3.2',
+            title: String.raw`Polar Integral Over an Off-Center Disk`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate $\displaystyle \iint_D \sqrt{x^2 + y^2}\,dA$, where $D$ is the disk $x^2 + y^2 \le 2ax$ ($a > 0$).`,
+            hintTex: String.raw`In polar coordinates, $x^2 + y^2 \le 2ax$ becomes $r \le 2a\cos\theta$ for $-\pi/2 \le \theta \le \pi/2$.`,
+            solutionTex: String.raw`Converting to polar coordinates ($r \le 2a\cos\theta$, $\theta \in [-\pi/2, \pi/2]$) with $dA = r\,dr\,d\theta$:
+\begin{align*}
+\iint_D r\,dA &= \int_{-\pi/2}^{\pi/2} \int_0^{2a\cos\theta} r^2\,dr\,d\theta = \dfrac{8a^3}{3}\int_{-\pi/2}^{\pi/2} \cos^3\theta\,d\theta \\
+&= \dfrac{16a^3}{3}\int_0^{\pi/2} (1 - \sin^2\theta)\cos\theta\,d\theta = \dfrac{16a^3}{3}\left(1 - \dfrac{1}{3}\right) = \dfrac{32a^3}{9}.
+\end{align*}`,
+          },
+          {
+            id: 'prob-6-3-3',
+            number: '6.3.3',
+            title: String.raw`Cylindrical Volume of a Sphere Pierced by a Cylinder`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the volume inside the sphere $x^2 + y^2 + z^2 = 4$ and outside the cylinder $x^2 + y^2 = 1$ using cylindrical coordinates.`,
+            solutionTex: String.raw`In cylindrical coordinates, the solid occupies $1 \le r \le 2$, $0 \le \theta \le 2\pi$, and $-\sqrt{4 - r^2} \le z \le \sqrt{4 - r^2}$:
+\begin{align*}
+V &= \int_0^{2\pi} \int_1^2 \int_{-\sqrt{4-r^2}}^{\sqrt{4-r^2}} r\,dz\,dr\,d\theta = 4\pi \int_1^2 r\sqrt{4 - r^2}\,dr \\
+&= 4\pi \left[-\dfrac{1}{3}(4 - r^2)^{3/2}\right]_1^2 = 4\pi\left(0 + \dfrac{3^{3/2}}{3}\right) = 4\sqrt{3}\,\pi.
+\end{align*}`,
+          },
+          {
+            id: 'prob-6-3-4',
+            number: '6.3.4',
+            title: String.raw`Hydrogen $2s$ Radial Node Probability Check`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`For the normalized hydrogen $2s$ orbital $\psi_{2s}(r) = \dfrac{1}{4\sqrt{2\pi}\,a_0^{3/2}}\left(2 - \dfrac{r}{a_0}\right)e^{-r/(2a_0)}$:
+(a) Verify that $\displaystyle\int_0^\infty 4\pi r^2 |\psi_{2s}(r)|^2\,dr = 1$.
+(b) Compute the exact probability $P(r \le 2a_0)$ of finding the electron inside the radial node at $r = 2a_0$.`,
+            solutionTex: String.raw`\textbf{Part (a): Normalization.}
+Set the dimensionless variable $x = r/a_0$ ($dr = a_0\,dx$). Then:
+$$\int_0^\infty 4\pi r^2 |\psi_{2s}|^2\,dr = \dfrac{4\pi}{32\pi}\int_0^\infty x^2(2 - x)^2 e^{-x}\,dx = \dfrac{1}{8}\int_0^\infty (4x^2 - 4x^3 + x^4)e^{-x}\,dx.$$
+Using $\int_0^\infty x^n e^{-x}\,dx = n!$, this equals $\dfrac{1}{8}\bigl(4(2!) - 4(3!) + 4!\bigr) = \dfrac{1}{8}(8 - 24 + 24) = 1$.
+
+\textbf{Part (b): Inner-node probability.}
+Verify by differentiating that $\dfrac{d}{dx}\bigl[-(x^4 + 4x^2 + 8x + 8)e^{-x}\bigr] = (x^4 - 4x^3 + 4x^2)e^{-x}$. Evaluating between $x = 0$ and $x = 2$:
+$$P(r \le 2a_0) = \dfrac{1}{8}\Bigl[-(x^4 + 4x^2 + 8x + 8)e^{-x}\Bigr]_0^2 = \dfrac{1}{8}\left(8 - 56e^{-2}\right) = 1 - \dfrac{7}{e^2} \approx 0.0527,$$
+showing that nearly $95\%$ of the $2s$ electron density resides beyond the radial node $r = 2a_0$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'General 2D & 3D Jacobian Substitution',
+            formulaTex: String.raw`\displaystyle dx\,dy = \left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|du\,dv, \qquad dx\,dy\,dz = \left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw`,
+            conditionNote: String.raw`Remember absolute value $|\det J|$; inverse Jacobian satisfies $\partial(x,y)/\partial(u,v) = [\partial(u,v)/\partial(x,y)]^{-1}$`,
+          },
+          {
+            name: 'Polar & Cylindrical Volume Elements',
+            formulaTex: String.raw`\displaystyle dA = r\,dr\,d\theta, \qquad dV = r\,dr\,d\theta\,dz \qquad (x = r\cos\theta,\; y = r\sin\theta)`,
+            conditionNote: String.raw`Include $r \ge 0$ in every integrand before integrating over $r$`,
+          },
+          {
+            name: 'Spherical Volume Element (Physics Convention)',
+            formulaTex: String.raw`\displaystyle dV = r^2\sin\theta\,dr\,d\theta\,d\phi \qquad (0 \le \theta \le \pi,\; 0 \le \phi < 2\pi)`,
+            conditionNote: String.raw`Full-sphere angular integral gives $\int_0^{2\pi}\int_0^\pi \sin\theta\,d\theta\,d\phi = 4\pi$`,
+          },
+          {
+            name: 'Gaussian Integral & Gamma Exponential Identity',
+            formulaTex: String.raw`\displaystyle \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{\alpha}}, \qquad \int_0^\infty r^n e^{-r/a_0}\,dr = n!\,a_0^{n+1}`,
+            conditionNote: String.raw`First proved via polar $I^2$; second evaluates Slater & hydrogenic radial expectations`,
+          },
+          {
+            name: 'Radial Probability Density',
+            formulaTex: String.raw`\displaystyle P_{nl}(r)\,dr = r^2 |R_{nl}(r)|^2\,dr = 4\pi r^2 |\psi_{ns}(r)|^2\,dr`,
+            conditionNote: String.raw`Peaks at most probable radius $r_{\mathrm{mp}}$ ($= a_0$ for H $1s$)`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Dropping the Jacobian stretching factor $r$ in polar/cylindrical coordinates or $r^2\sin\theta$ in spherical coordinates.`,
+          String.raw`Confusing the physics colatitude angle $\theta \in [0, \pi]$ (measured from $+z$) with the azimuthal angle $\phi \in [0, 2\pi)$ (measured in the $xy$-plane).`,
+          String.raw`Evaluating $\theta$ from $0$ to $2\pi$ when integrating over a full sphere, which doubles the negative hemisphere ($\sin\theta < 0$ on $(\pi, 2\pi)$) or cancels integrals erroneously.`,
+          String.raw`Using $1s$ angular $4\pi$ symmetry for non-$s$ orbitals ($p, d, f$) without integrating the angular factor $|Y_l^m(\theta, \phi)|^2$ properly.`,
+        ],
+      },
+      {
+        id: '6-4',
+        chapterNumber: 6,
+        sectionCode: '6.4',
+        title: 'Parametric Surfaces and Surface Integrals',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['6-3', '5-3'],
+        chemistryConnections: [
+          {
+            pageId: 'molecular-geometry',
+            label: 'Molecular Geometry & Solvent Surfaces',
+            context: 'Curved surface area elements for van der Waals and solvent-accessible molecular cavities.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Interfacial Energy',
+            context: 'Curved droplet interfacial energy gamma d sigma and Gauss-flux boundaries.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Parameterize surfaces $\mathbf{r}(u, v)$ and compute the fundamental cross-product normal $\mathbf{N} = \mathbf{r}_u \times \mathbf{r}_v$ and scalar surface element $d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv$.`,
+          String.raw`Derive and apply the explicit graph surface element $d\sigma = \sqrt{1 + f_x^2 + f_y^2}\,dx\,dy = \sec\gamma\,dx\,dy$ and its implicit counterpart $F(x, y, z) = c$.`,
+          String.raw`Evaluate surface areas, curved shell masses/centroids, and scalar surface integrals $\iint_S g(x, y, z)\,d\sigma$.`,
+          String.raw`Connect scalar surface elements $d\sigma$ directly to oriented vector flux $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma$ for Chapter 7.`,
+        ],
+        overviewTex: String.raw`In single-variable calculus, arc length $ds = \sqrt{1 + (y')^2}\,dx$ stretches a horizontal increment $dx$ along a slanted tangent line. In Mary Boas Section 5.5, **surface integrals** generalize arc length to curved two-dimensional surfaces $S \subset \mathbb{R}^3$: a flat coordinate cell $du\,dv$ maps onto a tilted tangent parallelogram of area $d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv$.
+
+Understanding how $d\sigma$ stretches a shadow area $dx\,dy$ by $\sec\gamma = \sqrt{1 + z_x^2 + z_y^2}$ lets us integrate surface charge densities, interfacial free energies on curved droplets, and spherical shell moments of inertia, while building the exact geometric foundation for flux, Gauss's theorem, and Stokes' theorem in Chapter 7.`,
+        lectureBlocks: [
+          {
+            id: '6-4-parametric-element',
+            heading: 'Parametric Surfaces and the Fundamental Cross-Product Element',
+            bodyTex: String.raw`Represent a smooth surface $S$ by a vector-valued parameterization $\mathbf{r}(u, v) = \bigl(x(u, v), y(u, v), z(u, v)\bigr)$ over a parameter region $D_{uv}$. Varying $u$ and $v$ independently generates two tangent vectors $\mathbf{r}_u = \dfrac{\partial \mathbf{r}}{\partial u}$ and $\mathbf{r}_v = \dfrac{\partial \mathbf{r}}{\partial v}$ spanning the local tangent plane. The infinitesimal parallelogram spanned by $\mathbf{r}_u\,du$ and $\mathbf{r}_v\,dv$ has area equal to the magnitude of their cross product:
+$$d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv, \qquad \text{Area}(S) = \iint_{D_{uv}} \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv.$$
+Whenever $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$, the surface is smooth and $\hat{\mathbf{n}} = \dfrac{\mathbf{r}_u \times \mathbf{r}_v}{\|\mathbf{r}_u \times \mathbf{r}_v\|}$ defines a unit normal vector perpendicular to $S$.`,
+          },
+          {
+            id: '6-4-explicit-secant',
+            heading: 'Explicit Surfaces $z = f(x, y)$ and the Secant Tilt Factor',
+            bodyTex: String.raw`When $S$ is given explicitly as a graph $z = f(x, y)$ above a shadow region $D_{xy}$, choosing parameters $u = x$ and $v = y$ gives $\mathbf{r}(x, y) = \bigl(x, y, f(x, y)\bigr)$, with tangents $\mathbf{r}_x = (1, 0, f_x)$ and $\mathbf{r}_y = (0, 1, f_y)$. Their cross product is the upward normal $\mathbf{N} = \mathbf{r}_x \times \mathbf{r}_y = (-f_x, -f_y, 1)$, so:
+$$d\sigma = \sqrt{1 + \left(\dfrac{\partial f}{\partial x}\right)^2 + \left(\dfrac{\partial f}{\partial y}\right)^2}\,dx\,dy = \sec\gamma\,dx\,dy,$$
+where $\gamma$ is the angle between the local surface normal $\mathbf{N}$ and the vertical unit vector $\hat{\mathbf{k}}$, satisfying $\cos\gamma = \dfrac{|\mathbf{N}\cdot\hat{\mathbf{k}}|}{\|\mathbf{N}\|} = \dfrac{1}{\sqrt{1 + f_x^2 + f_y^2}}$. More generally, for an implicit level surface $F(x, y, z) = c$ projecting onto $D_{xy}$, the gradient $\nabla F$ points along the normal, giving Boas's universal projection formula:
+$$d\sigma = \dfrac{\|\nabla F\|}{|\nabla F \cdot \hat{\mathbf{k}}|}\,dx\,dy \qquad \text{(provided } F_z \neq 0\text{)}.$$`,
+          },
+          {
+            id: '6-4-scalar-flux-bridge',
+            heading: 'Scalar Surface Integrals, Molecular Surfaces, and Bridge to Vector Flux',
+            bodyTex: String.raw`Integrating a scalar field $g(x, y, z)$ (such as surface mass density $\sigma$, electrostatic surface charge density, or solvent-accessible free-energy density $\gamma$) over $S$ simply weights each area patch by $d\sigma$:
+$$\iint_S g(x, y, z)\,d\sigma = \iint_{D_{uv}} g\bigl(\mathbf{r}(u, v)\bigr)\,\|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv.$$
+Notice the algebraic shortcut coming in Chapter 7: when computing the **oriented flux** of a vector field $\mathbf{F}$ across $S$, the normal vector $\hat{\mathbf{n}} = \dfrac{\mathbf{r}_u \times \mathbf{r}_v}{\|\mathbf{r}_u \times \mathbf{r}_v\|}$ cancels the norm $\|\mathbf{r}_u \times \mathbf{r}_v\|$ in $d\sigma$, leaving $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iint_{D_{uv}} \mathbf{F}\cdot(\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv$. By contrast, **scalar surface integrals** always retain the full radical factor $\|\mathbf{r}_u \times \mathbf{r}_v\|$ or $\sec\gamma$.`,
+          },
+        ],
+        visualId: 'parametric-surface-area',
+        workedExamples: [
+          {
+            id: 'ex-6-4-1',
+            number: 'Example 6.4.1',
+            title: String.raw`Surface Area of a Paraboloid Cut by a Horizontal Plane`,
+            promptTex: String.raw`Find the surface area of the paraboloid $z = x^2 + y^2$ lying below the plane $z = a^2$ ($a > 0$).`,
+            stepsNote: String.raw`Compute $d\sigma$ in Cartesian $(x, y)$ first, then convert the shadow integral over $x^2 + y^2 \le a^2$ to polar coordinates.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute the explicit secant factor.}
+With $f(x, y) = x^2 + y^2$, the partial derivatives are $f_x = 2x$ and $f_y = 2y$, so:
+$$d\sigma = \sqrt{1 + 4x^2 + 4y^2}\,dx\,dy = \sqrt{1 + 4r^2}\,r\,dr\,d\theta.$$
+
+\textbf{Step 2: Integrate over the polar shadow $0 \le r \le a$, $0 \le \theta \le 2\pi$.}
+Using $u = 1 + 4r^2$ ($du = 8r\,dr \implies r\,dr = \dfrac{du}{8}$):
+\begin{align*}
+S &= \int_0^{2\pi} \int_0^a \sqrt{1 + 4r^2}\,r\,dr\,d\theta = 2\pi \cdot \dfrac{1}{8}\int_1^{1+4a^2} u^{1/2}\,du \\
+&= \dfrac{\pi}{4}\left[\dfrac{2}{3}u^{3/2}\right]_1^{1+4a^2} = \dfrac{\pi}{6}\Bigl[(1 + 4a^2)^{3/2} - 1\Bigr].
+\end{align*}`,
+          },
+          {
+            id: 'ex-6-4-2',
+            number: 'Example 6.4.2',
+            title: String.raw`Parametric Sphere Area Element and Hollow Shell Moment of Inertia`,
+            promptTex: String.raw`Parameterize the sphere of radius $R$ by $\mathbf{r}(\theta, \phi) = R(\sin\theta\cos\phi,\; \sin\theta\sin\phi,\; \cos\theta)$ for $0 \le \theta \le \pi$, $0 \le \phi < 2\pi$. Derive $d\sigma = R^2\sin\theta\,d\theta\,d\phi$ from $\mathbf{r}_\theta \times \mathbf{r}_\phi$, verify $S = 4\pi R^2$, and compute the moment of inertia $I_z = \dfrac{2}{3}M R^2$ of a uniform thin spherical shell.`,
+            solutionTex: String.raw`\textbf{Step 1: Tangent vectors and cross product.}
+Differentiating $\mathbf{r}(\theta, \phi)$ gives:
+$$\mathbf{r}_\theta = R(\cos\theta\cos\phi,\; \cos\theta\sin\phi,\; -\sin\theta), \qquad \mathbf{r}_\phi = R(-\sin\theta\sin\phi,\; \sin\theta\cos\phi,\; 0).$$
+Taking the cross product yields:
+$$\mathbf{r}_\theta \times \mathbf{r}_\phi = R^2\bigl(\sin^2\theta\cos\phi,\; \sin^2\theta\sin\phi,\; \sin\theta\cos\theta\bigr) = R\sin\theta\,\mathbf{r}(\theta, \phi).$$
+Since $\|\mathbf{r}\| = R$ and $\sin\theta \ge 0$ on $[0, \pi]$:
+$$d\sigma = \|\mathbf{r}_\theta \times \mathbf{r}_\phi\|\,d\theta\,d\phi = R^2\sin\theta\,d\theta\,d\phi.$$
+
+\textbf{Step 2: Surface area and shell moment of inertia.}
+Integrating $1$ over $0 \le \theta \le \pi$, $0 \le \phi < 2\pi$ gives $S = R^2(2\pi)(2) = 4\pi R^2$. With uniform areal density $\sigma_0 = \dfrac{M}{4\pi R^2}$ and perpendicular distance squared $x^2 + y^2 = R^2\sin^2\theta$:
+$$I_z = \sigma_0 \int_0^{2\pi} \int_0^\pi (R^2\sin^2\theta)\,R^2\sin\theta\,d\theta\,d\phi = \sigma_0 R^4 (2\pi)\left(\dfrac{4}{3}\right) = \dfrac{2}{3}(4\pi R^2\sigma_0)R^2 = \dfrac{2}{3}M R^2.$$`,
+          },
+          {
+            id: 'ex-6-4-3',
+            number: 'Example 6.4.3',
+            title: String.raw`Scalar Surface Integral Over a Slanted Plane Inside a Cylinder`,
+            promptTex: String.raw`Evaluate the scalar surface integral $\displaystyle \iint_S (x^2 + y^2 + z)\,d\sigma$, where $S$ is the portion of the plane $z = 2 - x - 2y$ lying inside the cylinder $x^2 + y^2 \le 1$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $d\sigma$ on the plane.}
+With $z_x = -1$ and $z_y = -2$, the secant factor is constant:
+$$d\sigma = \sqrt{1 + (-1)^2 + (-2)^2}\,dx\,dy = \sqrt{6}\,dx\,dy.$$
+
+\textbf{Step 2: Substitute $z = 2 - x - 2y$ into the integrand.}
+$$\iint_S (x^2 + y^2 + z)\,d\sigma = \sqrt{6}\iint_{x^2+y^2 \le 1} (x^2 + y^2 + 2 - x - 2y)\,dx\,dy.$$
+
+\textbf{Step 3: Use disk symmetry and polar coordinates.}
+Because $x^2 + y^2 \le 1$ is symmetric across both axes, the odd terms $-x$ and $-2y$ integrate to zero. Converting the remaining radially symmetric terms to polar coordinates gives:
+$$\sqrt{6}\int_0^{2\pi}\int_0^1 (r^2 + 2)\,r\,dr\,d\theta = 2\pi\sqrt{6}\left[\dfrac{r^4}{4} + r^2\right]_0^1 = 2\pi\sqrt{6}\left(\dfrac{5}{4}\right) = \dfrac{5\sqrt{6}\,\pi}{2}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-6-4-1',
+            number: '6.4.1',
+            title: String.raw`Surface Area of a Tilted Plane Above a Rectangle`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Compute the surface area of the portion of the plane $2x + 3y + 6z = 12$ lying directly above the rectangle $[0, 1] \times [0, 2]$ in the $xy$-plane.`,
+            hintTex: String.raw`Solve for $z(x, y)$ or use $d\sigma = \dfrac{\|\nabla F\|}{|\nabla F \cdot \hat{\mathbf{k}}|}\,dx\,dy$ with $F(x, y, z) = 2x + 3y + 6z$.`,
+            solutionTex: String.raw`With $F(x, y, z) = 2x + 3y + 6z$, $\nabla F = (2, 3, 6)$ has magnitude $\|\nabla F\| = \sqrt{4 + 9 + 36} = 7$ and vertical component $|\nabla F \cdot \hat{\mathbf{k}}| = 6$. Hence $\sec\gamma = \dfrac{7}{6}$, and:
+$$\operatorname{Area}(S) = \int_0^2 \int_0^1 \dfrac{7}{6}\,dx\,dy = \dfrac{7}{6}(1\cdot 2) = \dfrac{7}{3}.$$`,
+          },
+          {
+            id: 'prob-6-4-2',
+            number: '6.4.2',
+            title: String.raw`Lateral Surface Area of a Circular Cone`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Use surface integration to prove that the lateral area of the cone $z = c\sqrt{x^2 + y^2}$ ($c > 0$) inside $x^2 + y^2 \le R^2$ equals $\pi R \ell$, where $\ell = \sqrt{R^2 + (cR)^2}$ is the slant height.`,
+            solutionTex: String.raw`For $z = c\sqrt{x^2 + y^2} = c r$ ($r > 0$), $z_x = \dfrac{cx}{r}$ and $z_y = \dfrac{cy}{r}$, so $z_x^2 + z_y^2 = c^2\dfrac{x^2 + y^2}{r^2} = c^2$. The stretching factor is therefore constant:
+$$d\sigma = \sqrt{1 + c^2}\,dx\,dy.$$
+Integrating over the base disk of area $\pi R^2$:
+$$S = \sqrt{1 + c^2}\,\pi R^2 = \pi R \sqrt{R^2 + c^2 R^2} = \pi R \ell.$$`,
+          },
+          {
+            id: 'prob-6-4-3',
+            number: '6.4.3',
+            title: String.raw`Centroid of a Thin Hemispherical Shell`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the vertical center-of-mass height $\bar{z}$ of a uniform thin hemispherical shell $x^2 + y^2 + z^2 = R^2$, $z \ge 0$.`,
+            solutionTex: String.raw`The shell has surface area $S = 2\pi R^2$ and parameterization $z = R\cos\theta$, $d\sigma = R^2\sin\theta\,d\theta\,d\phi$ for $0 \le \theta \le \pi/2$, $0 \le \phi < 2\pi$:
+$$\bar{z} = \dfrac{1}{2\pi R^2}\int_0^{2\pi}\int_0^{\pi/2} (R\cos\theta)\,R^2\sin\theta\,d\theta\,d\phi = R\int_0^{\pi/2} \cos\theta\sin\theta\,d\theta = R\left[\dfrac{\sin^2\theta}{2}\right]_0^{\pi/2} = \dfrac{R}{2}.$$`,
+          },
+          {
+            id: 'prob-6-4-4',
+            number: '6.4.4',
+            title: String.raw`Quadrupole Moment Integral Over a Spherical Surface`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Evaluate $\displaystyle\iint_S z^2\,d\sigma$ over the full sphere $S: x^2 + y^2 + z^2 = R^2$ both by spherical surface integration and by rotational symmetry.`,
+            solutionTex: String.raw`\textbf{Method 1: Explicit spherical surface integration.}
+With $z = R\cos\theta$ and $d\sigma = R^2\sin\theta\,d\theta\,d\phi$:
+$$\iint_S z^2\,d\sigma = \int_0^{2\pi}\int_0^\pi R^2\cos^2\theta \cdot R^2\sin\theta\,d\theta\,d\phi = 2\pi R^4 \left[-\dfrac{\cos^3\theta}{3}\right]_0^\pi = \dfrac{4}{3}\pi R^4.$$
+
+\textbf{Method 2: Spherical symmetry shortcut.}
+By permutation symmetry of $x, y, z$ on the sphere, $\iint_S x^2\,d\sigma = \iint_S y^2\,d\sigma = \iint_S z^2\,d\sigma$. Summing all three gives:
+$$3\iint_S z^2\,d\sigma = \iint_S (x^2 + y^2 + z^2)\,d\sigma = R^2\iint_S d\sigma = R^2(4\pi R^2) = 4\pi R^4,$$
+yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Parametric Surface Area Element',
+            formulaTex: String.raw`\displaystyle d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv, \qquad \operatorname{Area}(S) = \iint_{D_{uv}} d\sigma`,
+            conditionNote: String.raw`Most general surface area formula for any smooth parameterization $\mathbf{r}(u, v)$`,
+          },
+          {
+            name: 'Explicit Graph Surface Element',
+            formulaTex: String.raw`\displaystyle d\sigma = \sqrt{1 + f_x^2 + f_y^2}\,dx\,dy = \sec\gamma\,dx\,dy`,
+            conditionNote: String.raw`For $z = f(x, y)$ projected onto $D_{xy}$; $\gamma$ is angle between normal and $\hat{\mathbf{k}}$`,
+          },
+          {
+            name: 'Implicit Level Surface Element',
+            formulaTex: String.raw`\displaystyle d\sigma = \dfrac{\|\nabla F\|}{|\nabla F \cdot \hat{\mathbf{k}}|}\,dx\,dy \qquad (F(x, y, z) = c)`,
+            conditionNote: String.raw`Replace $\hat{\mathbf{k}}$ by $\hat{\mathbf{i}}$ or $\hat{\mathbf{j}}$ when projecting onto $yz$- or $xz$-planes`,
+          },
+          {
+            name: 'Spherical Shell Surface Element',
+            formulaTex: String.raw`\displaystyle d\sigma = R^2\sin\theta\,d\theta\,d\phi \qquad (0 \le \theta \le \pi,\; 0 \le \phi < 2\pi)`,
+            conditionNote: String.raw`Constant-radius slice of spherical $dV = dr \cdot d\sigma$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Replacing $d\sigma$ by the flat shadow $dx\,dy$ and omitting the secant stretching factor $\sqrt{1 + f_x^2 + f_y^2}$.`,
+          String.raw`Evaluating the integrand $g(x, y, z)$ over $D_{xy}$ while leaving $z$ un-substituted instead of plugging in $z = f(x, y)$ on the surface.`,
+          String.raw`Applying $d\sigma = \sqrt{1 + f_x^2 + f_y^2}\,dx\,dy$ to a vertical cylinder $x^2 + y^2 = R^2$ where $F_z = 0$ (use cylindrical parameters $(\theta, z)$ with $d\sigma = R\,d\theta\,dz$ instead!).`,
+          String.raw`Including $\|\mathbf{r}_u \times \mathbf{r}_v\|$ a second time when later computing vector flux $\mathbf{F}\cdot(\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv$.`,
+        ],
+      },
+    ],
+  },
+  {
+    number: 7,
+    title: 'Vector Analysis',
+    subtitle: 'Gradient, divergence, curl, conservative fields, and Stokes / Gauss theorems.',
+    sections: [
+      {
+        id: '7-1',
+        chapterNumber: 7,
+        sectionCode: '7.1',
+        title: 'Gradient, Divergence, Curl, and Conservative Potentials',
+        status: 'planned',
+        estimatedMinutes: 35,
+        prerequisites: ['5-1', '6-3', '6-4'],
+        learningObjectives: [
+          String.raw`Interpret $\nabla\phi$, $\nabla\cdot\mathbf{F}$, and $\nabla\times\mathbf{F}$ physically in electrostatic and fluid fields.`,
+          String.raw`Verify path independence via $\nabla\times\mathbf{F} = \mathbf{0}$ and construct scalar potentials $U(\mathbf{r})$.`,
+        ],
+      },
+      {
+        id: '7-2',
+        chapterNumber: 7,
+        sectionCode: '7.2',
         title: "Green's, Divergence (Gauss), and Stokes' Theorems",
         status: 'planned',
         estimatedMinutes: 35,
-        prerequisites: ['6-1'],
+        prerequisites: ['7-1'],
         learningObjectives: [
           'Convert flux integrals over closed surfaces into volume integrals of divergence.',
           'Connect circulation line integrals around closed loops to surface flux of curl.',
@@ -3410,18 +6079,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 7,
+    number: 8,
     title: 'Fourier Series and Transforms',
     subtitle: 'Harmonic decomposition, Parseval energy identity, and wavepacket transforms.',
     sections: [
       {
-        id: '7-1',
-        chapterNumber: 7,
-        sectionCode: '7.1',
+        id: '8-1',
+        chapterNumber: 8,
+        sectionCode: '8.1',
         title: 'Orthogonality, Trigonometric & Complex Fourier Series',
         status: 'planned',
         estimatedMinutes: 35,
-        prerequisites: ['2-2', '1-4'],
+        prerequisites: ['2-2', '4-2'],
         chemistryConnections: [
           {
             pageId: 'particle-box',
@@ -3435,13 +6104,13 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
         ],
       },
       {
-        id: '7-2',
-        chapterNumber: 7,
-        sectionCode: '7.2',
+        id: '8-2',
+        chapterNumber: 8,
+        sectionCode: '8.2',
         title: 'Fourier Transforms, Convolution, and Uncertainty',
         status: 'planned',
         estimatedMinutes: 35,
-        prerequisites: ['7-1'],
+        prerequisites: ['8-1', '4-3'],
         learningObjectives: [
           String.raw`Pass from discrete Fourier series to continuous Fourier integrals as $L \to \infty$.`,
           'Connect FT NMR free-induction decay and position–momentum wavepackets via Parseval.',
@@ -3450,18 +6119,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 8,
+    number: 9,
     title: 'Ordinary Differential Equations',
     subtitle: 'First-order integrating factors, harmonic oscillators, resonance, and Laplace transforms.',
     sections: [
       {
-        id: '8-1',
-        chapterNumber: 8,
-        sectionCode: '8.1',
+        id: '9-1',
+        chapterNumber: 9,
+        sectionCode: '9.1',
         title: 'First-Order Separable, Exact, and Linear Integrating-Factor ODEs',
         status: 'planned',
         estimatedMinutes: 30,
-        prerequisites: ['4-1'],
+        prerequisites: ['4-2', '5-1'],
         chemistryConnections: [
           {
             pageId: 'kinetics-lab',
@@ -3474,33 +6143,33 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
         ],
       },
       {
-        id: '8-2',
-        chapterNumber: 8,
-        sectionCode: '8.2',
+        id: '9-2',
+        chapterNumber: 9,
+        sectionCode: '9.2',
         title: 'Second-Order Linear ODEs, Damping, and Driven Resonance',
         status: 'planned',
         estimatedMinutes: 35,
-        prerequisites: ['8-1', '2-2'],
+        prerequisites: ['9-1', '2-2', '3-3'],
         learningObjectives: [
           'Classify underdamped, critically damped, and overdamped solutions via characteristic roots.',
-          'Find particular solutions using undetermined coefficients and variation of parameters.',
+          String.raw`Test fundamental solution sets using the Wronskian $W(y_1, y_2)$ and Abel's identity, and find particular solutions via undetermined coefficients and variation of parameters.`,
         ],
       },
     ],
   },
   {
-    number: 9,
+    number: 10,
     title: 'Calculus of Variations',
     subtitle: 'Stationary functionals, Euler–Lagrange equations, and variational quantum bounds.',
     sections: [
       {
-        id: '9-1',
-        chapterNumber: 9,
-        sectionCode: '9.1',
+        id: '10-1',
+        chapterNumber: 10,
+        sectionCode: '10.1',
         title: 'Functionals, Variation, and the Euler–Lagrange Equation',
         status: 'planned',
         estimatedMinutes: 35,
-        prerequisites: ['4-2', '8-2'],
+        prerequisites: ['5-4', '9-2'],
         learningObjectives: [
           String.raw`Derive the Euler–Lagrange equation from first-order stationarity $\delta J = 0$.`,
           'Connect variational stationary energy principles to Hartree–Fock and DFT.',
@@ -3509,18 +6178,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 10,
+    number: 11,
     title: 'Tensor Analysis',
     subtitle: 'Index notation, Kronecker delta, Levi-Civita symbol, and Cartesian coordinate invariants.',
     sections: [
       {
-        id: '10-1',
-        chapterNumber: 10,
-        sectionCode: '10.1',
+        id: '11-1',
+        chapterNumber: 11,
+        sectionCode: '11.1',
         title: 'Cartesian Tensors, Index Contraction, and Inertia/Polarizability Tensors',
         status: 'planned',
         estimatedMinutes: 30,
-        prerequisites: ['3-4', '6-1'],
+        prerequisites: ['3-4', '7-1'],
         learningObjectives: [
           String.raw`Manipulate Einstein summation convention, $\delta_{ij}$, and $\varepsilon_{ijk}$ cleanly.`,
           'Represent anisotropic molecular polarizability and moment-of-inertia tensors.',
@@ -3529,18 +6198,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 11,
+    number: 12,
     title: 'Special Functions',
     subtitle: 'Gamma, Beta, Error functions, and Stirling’s asymptotic factorial expansion.',
     sections: [
       {
-        id: '11-1',
-        chapterNumber: 11,
-        sectionCode: '11.1',
+        id: '12-1',
+        chapterNumber: 12,
+        sectionCode: '12.1',
         title: 'Gamma, Beta, Error Functions, and Stirling’s Formula',
         status: 'planned',
         estimatedMinutes: 30,
-        prerequisites: ['5-1'],
+        prerequisites: ['4-3', '6-3'],
         learningObjectives: [
           String.raw`Evaluate Gaussian and radial Slater integrals via $\Gamma\!\left(n + \dfrac{1}{2}\right)$.`,
           String.raw`Derive Stirling’s approximation $\ln N! \approx N \ln N - N$ via Laplace’s method.`,
@@ -3549,18 +6218,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 12,
+    number: 13,
     title: 'Series Solutions of Differential Equations',
     subtitle: 'Frobenius expansions, Legendre & Hermite polynomials, and spherical harmonics.',
     sections: [
       {
-        id: '12-1',
-        chapterNumber: 12,
-        sectionCode: '12.1',
+        id: '13-1',
+        chapterNumber: 13,
+        sectionCode: '13.1',
         title: 'Legendre, Hermite, Laguerre Polynomials, and Spherical Harmonics',
         status: 'planned',
         estimatedMinutes: 40,
-        prerequisites: ['8-2', '1-4'],
+        prerequisites: ['9-2', '1-4'],
         chemistryConnections: [
           {
             pageId: 'atomic-orbitals',
@@ -3576,18 +6245,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 13,
+    number: 14,
     title: 'Partial Differential Equations',
     subtitle: 'Separation of variables in Cartesian, cylindrical, and spherical geometries.',
     sections: [
       {
-        id: '13-1',
-        chapterNumber: 13,
-        sectionCode: '13.1',
+        id: '14-1',
+        chapterNumber: 14,
+        sectionCode: '14.1',
         title: 'Separation of Variables: Diffusion, Wave, and Schrödinger Equations',
         status: 'planned',
         estimatedMinutes: 40,
-        prerequisites: ['7-1', '12-1'],
+        prerequisites: ['8-1', '13-1'],
         chemistryConnections: [
           {
             pageId: 'particle-box',
@@ -3603,18 +6272,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 14,
+    number: 15,
     title: 'Functions of a Complex Variable',
     subtitle: 'Cauchy–Riemann equations, Laurent expansions, and contour residue integration.',
     sections: [
       {
-        id: '14-1',
-        chapterNumber: 14,
-        sectionCode: '14.1',
+        id: '15-1',
+        chapterNumber: 15,
+        sectionCode: '15.1',
         title: 'Analytic Functions, Cauchy–Riemann Conditions, and Residue Theorem',
         status: 'planned',
         estimatedMinutes: 40,
-        prerequisites: ['2-3', '6-2'],
+        prerequisites: ['2-3', '7-2'],
         learningObjectives: [
           'Test complex differentiability via Cauchy–Riemann equations and construct harmonic conjugates.',
           'Evaluate real improper integrals by closing contours and summing pole residues.',
@@ -3623,18 +6292,18 @@ Rearranging yields $(\lambda_2 - \lambda_1)\langle \mathbf{v}_1 \mid \mathbf{v}_
     ],
   },
   {
-    number: 15,
+    number: 16,
     title: 'Probability and Statistics',
     subtitle: 'Distributions, expectation values, Stirling microstates, and experimental error propagation.',
     sections: [
       {
-        id: '15-1',
-        chapterNumber: 15,
-        sectionCode: '15.1',
+        id: '16-1',
+        chapterNumber: 16,
+        sectionCode: '16.1',
         title: 'Probability Distributions, Expectation Values, and Variance',
         status: 'planned',
         estimatedMinutes: 30,
-        prerequisites: ['11-1'],
+        prerequisites: ['12-1'],
         learningObjectives: [
           String.raw`Compute moments $\langle x \rangle$, $\langle x^2 \rangle$, and variance for Binomial, Poisson, and Gaussian densities.`,
           'Propagate experimental uncertainties cleanly via partial derivatives and variance summation.',
