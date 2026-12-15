@@ -69,6 +69,12 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     4: true,
     5: true,
     6: true,
+    7: true,
+    8: true,
+    9: true,
+    10: true,
+    11: true,
+    12: true,
   }));
 
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
@@ -560,6 +566,52 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                             ? 'Visual Intuition: Polar Gaussian & Spherical Orbital Shell Integrals'
                             : activeSection.visualId === 'parametric-surface-area'
                             ? 'Visual Intuition: Tangent Patch Projection & Surface Area Elements'
+                            : activeSection.visualId === 'fourier-partial-sums'
+                            ? 'Visual Intuition: Trigonometric Harmonics & Fourier Convergence'
+                            : activeSection.visualId === 'fourier-symmetry-gibbs'
+                            ? 'Visual Intuition: Half-Range Extensions & Gibbs Ringing'
+                            : activeSection.visualId === 'fourier-complex-parseval'
+                            ? 'Visual Intuition: Complex Spectral Lines & Parseval Energy'
+                            : activeSection.visualId === 'fourier-transform-pairs'
+                            ? 'Visual Intuition: Time-Domain Decay & Continuous Fourier Spectra'
+                            : activeSection.visualId === 'fourier-convolution-uncertainty'
+                            ? 'Visual Intuition: Convolution Broadening & Uncertainty Reciprocity'
+                            : activeSection.visualId === 'ode-slope-integrating'
+                            ? 'Visual Intuition: Direction Fields & Integrating-Factor Trajectories'
+                            : activeSection.visualId === 'ode-damping-phase'
+                            ? 'Visual Intuition: Damping Regimes & Oscillator Phase Portraits'
+                            : activeSection.visualId === 'ode-driven-resonance'
+                            ? 'Visual Intuition: Driven Resonance Peak, Phase Lag & Beats'
+                            : activeSection.visualId === 'ode-laplace-poles'
+                            ? 'Visual Intuition: Complex s-Plane Poles & Impulse/Step Response'
+                            : activeSection.visualId === 'ode-systems-phase-plane'
+                            ? 'Visual Intuition: Coupled Linear Systems, Eigenvectors & Phase-Plane Stability'
+                            : activeSection.visualId === 'ode-runge-kutta'
+                            ? 'Visual Intuition: Euler vs. RK2 vs. RK4 Trajectories & Error Scaling'
+                            : activeSection.visualId === 'var-euler-lagrange'
+                            ? 'Visual Intuition: Extremal Curves & First Variation Stationarity'
+                            : activeSection.visualId === 'var-isoperimetric'
+                            ? 'Visual Intuition: Isoperimetric Constraints Under Fixed Arc Length'
+                            : activeSection.visualId === 'var-hamilton-lagrange'
+                            ? "Visual Intuition: Hamilton's Stationary Action vs. Virtual Paths"
+                            : activeSection.visualId === 'var-rayleigh-ritz'
+                            ? 'Visual Intuition: Quantum Trial Wavefunctions & Variational Upper Bounds'
+                            : activeSection.visualId === 'tensor-index-notation'
+                            ? 'Visual Intuition: Symmetric Strain vs. Antisymmetric Spin & Index Contraction'
+                            : activeSection.visualId === 'tensor-cartesian-transform'
+                            ? 'Visual Intuition: Coordinate Rotations, Principal Axes & Tensor Invariants'
+                            : activeSection.visualId === 'tensor-general-metric'
+                            ? 'Visual Intuition: Covariant Lattice Basis vs. Dual Contravariant Basis'
+                            : activeSection.visualId === 'tensor-covariant-derivative'
+                            ? 'Visual Intuition: Christoffel Cancellation & Curved-Space Holonomy'
+                            : activeSection.visualId === 'spec-gamma-factorial'
+                            ? 'Visual Intuition: Gamma Poles, Reflection & Factorial Extension'
+                            : activeSection.visualId === 'spec-beta-elliptic'
+                            ? 'Visual Intuition: Beta Density & Complete Elliptic Integrals'
+                            : activeSection.visualId === 'spec-erf-incomplete'
+                            ? 'Visual Intuition: Error Function Diffusion & Incomplete Gamma Split'
+                            : activeSection.visualId === 'spec-stirling-laplace'
+                            ? "Visual Intuition: Laplace's Gaussian Saddle, Stirling & Planck Integrals"
                             : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
@@ -721,6 +773,174 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               <KatexInline tex="dx\,dy" /> stretch onto curved surface patches{' '}
                               <KatexInline tex="d\sigma = \sec\gamma\,dx\,dy" /> along the local
                               normal vector <KatexInline tex="\mathbf{n}" />.
+                            </>
+                          ) : activeSection.visualId === 'fourier-partial-sums' ? (
+                            <>
+                              Select square, sawtooth, or triangular periodic waveforms, vary the
+                              harmonic cutoff <KatexInline tex="N" />, and scale the half-period{' '}
+                              <KatexInline tex="L" /> to watch orthogonal sine and cosine modes
+                              reconstruct sharp corners and jumps.
+                            </>
+                          ) : activeSection.visualId === 'fourier-symmetry-gibbs' ? (
+                            <>
+                              Compare odd (Dirichlet sine) and even (Neumann cosine) half-range
+                              extensions of <KatexInline tex="f(x) = x/\pi" />, or zoom into{' '}
+                              <KatexInline tex="x = 0" /> to inspect the persistent{' '}
+                              <KatexInline tex="8.95\%" /> Gibbs overshoot.
+                            </>
+                          ) : activeSection.visualId === 'fourier-complex-parseval' ? (
+                            <>
+                              Explore two-sided complex coefficients{' '}
+                              <KatexInline tex="|c_n|" />, shift the signal by{' '}
+                              <KatexInline tex="x_0" /> without altering its amplitude spectrum, and
+                              track cumulative Parseval energy capture as modes are added.
+                            </>
+                          ) : activeSection.visualId === 'fourier-transform-pairs' ? (
+                            <>
+                              Compare time-domain waveforms (NMR free-induction decay, Gaussian
+                              pulses, and boxcar gates) against their continuous Fourier transforms to
+                              see how faster decay broadens spectral linewidths.
+                            </>
+                          ) : activeSection.visualId === 'fourier-convolution-uncertainty' ? (
+                            <>
+                              Tighten position localization <KatexInline tex="\Delta x" /> to watch
+                              momentum spread <KatexInline tex="\Delta p" /> expand reciprocally
+                              along <KatexInline tex="\Delta x\,\Delta p = \hbar/2" />, or widen an
+                              optical slit to observe convolution broadening.
+                            </>
+                          ) : activeSection.visualId === 'ode-slope-integrating' ? (
+                            <>
+                              Adjust rate constants and initial concentration{' '}
+                              <KatexInline tex="y(0)" /> across consecutive reaction chains,
+                              logistic autocatalysis, and variable-coefficient integrating factors to
+                              watch integral curves follow the tangent direction field.
+                            </>
+                          ) : activeSection.visualId === 'ode-damping-phase' ? (
+                            <>
+                              Sweep the damping ratio <KatexInline tex="\zeta" /> across{' '}
+                              <KatexInline tex="\zeta = 0" />, underdamped, critically damped (
+                              <KatexInline tex="\zeta = 1" />), and overdamped regimes to connect
+                              characteristic roots to time decay and phase-plane spirals.
+                            </>
+                          ) : activeSection.visualId === 'ode-driven-resonance' ? (
+                            <>
+                              Tune the driving frequency ratio{' '}
+                              <KatexInline tex="\omega/\omega_0" /> and damping{' '}
+                              <KatexInline tex="\zeta" /> to observe resonance magnification,
+                              beat envelopes near <KatexInline tex="\omega \approx \omega_0" />,
+                              and linear amplitude blow-up at undamped resonance.
+                            </>
+                          ) : activeSection.visualId === 'ode-laplace-poles' ? (
+                            <>
+                              Shift the real decay rate <KatexInline tex="a" /> and natural
+                              frequency <KatexInline tex="\omega_0" /> to watch complex{' '}
+                              <KatexInline tex="s" />-plane poles govern impulse, step, and
+                              delayed-kick stability in real time.
+                            </>
+                          ) : activeSection.visualId === 'ode-systems-phase-plane' ? (
+                            <>
+                              Switch between reversible kinetics nodes, damped spirals, unstable
+                              saddles, and centers while dragging the initial state{' '}
+                              <KatexInline tex="(x_1(0), x_2(0))" /> to inspect eigenvector rays
+                              and trace–determinant stability.
+                            </>
+                          ) : activeSection.visualId === 'ode-runge-kutta' ? (
+                            <>
+                              Vary the step size <KatexInline tex="h" /> across stiff decay,
+                              logistic autocatalysis, and oscillatory forcing to compare Forward
+                              Euler, RK2 Midpoint, and Classical RK4 trajectories alongside their{' '}
+                              <KatexInline tex="\log\text{--}\log" /> global error slopes.
+                            </>
+                          ) : activeSection.visualId === 'var-euler-lagrange' ? (
+                            <>
+                              Add an endpoint-preserving variation <KatexInline tex="\varepsilon\eta(x)" />{' '}
+                              to planar geodesics, brachistochrone cycloids, or catenoids to watch
+                              the functional <KatexInline tex="J(\varepsilon)" /> sit squarely at its
+                              stationary minimum where <KatexInline tex="\delta J = 0" />.
+                            </>
+                          ) : activeSection.visualId === 'var-isoperimetric' ? (
+                            <>
+                              Deform the curve shape exponent <KatexInline tex="\gamma" /> while
+                              enforcing a strictly fixed arc length <KatexInline tex="L" /> to see
+                              Dido&apos;s circular arc maximize enclosed area and the catenary
+                              minimize gravitational energy.
+                            </>
+                          ) : activeSection.visualId === 'var-hamilton-lagrange' ? (
+                            <>
+                              Perturb a physical oscillator or ballistic path by{' '}
+                              <KatexInline tex="\varepsilon\sin(\pi t/T)" /> between fixed endpoints
+                              to verify that the true Newtonian trajectory minimizes the action{' '}
+                              <KatexInline tex="S = \int (T - V)\,dt" />.
+                            </>
+                          ) : activeSection.visualId === 'var-rayleigh-ritz' ? (
+                            <>
+                              Adjust the variational exponent <KatexInline tex="\alpha" /> on
+                              quantum harmonic, anharmonic, and Helium <KatexInline tex="1s^2" />{' '}
+                              trial wavefunctions to watch{' '}
+                              <KatexInline tex="E(\alpha) = \langle H\rangle" /> approach yet never
+                              drop below the exact ground state <KatexInline tex="E_0" />.
+                            </>
+                          ) : activeSection.visualId === 'tensor-index-notation' ? (
+                            <>
+                              Vary the components of a rank-2 tensor <KatexInline tex="T_{ij}" />{' '}
+                              to watch its symmetric strain field{' '}
+                              <KatexInline tex="S_{ij}" /> and antisymmetric spin field{' '}
+                              <KatexInline tex="A_{ij}" /> separate with{' '}
+                              <KatexInline tex="S_{ij}A_{ij} = 0" />, or explore the{' '}
+                              <KatexInline tex="\varepsilon_{ijk}\varepsilon_{imn}" /> BAC-CAB identity.
+                            </>
+                          ) : activeSection.visualId === 'tensor-cartesian-transform' ? (
+                            <>
+                              Rotate the coordinate axes <KatexInline tex="(x', y')" /> around a
+                              fixed physical tensor quadric to watch{' '}
+                              <KatexInline tex="T'_{ij}" /> transform while trace and determinant
+                              remain invariant, or snap directly onto the principal axes.
+                            </>
+                          ) : activeSection.visualId === 'tensor-general-metric' ? (
+                            <>
+                              Skew the lattice angle <KatexInline tex="\gamma" /> and basis length{' '}
+                              <KatexInline tex="|\mathbf{e}_2|" /> to compare tangent covariant{' '}
+                              <KatexInline tex="\mathbf{e}_i" /> and perpendicular reciprocal{' '}
+                              <KatexInline tex="\mathbf{e}^i" /> projections of{' '}
+                              <KatexInline tex="\mathbf{v}" />.
+                            </>
+                          ) : activeSection.visualId === 'tensor-covariant-derivative' ? (
+                            <>
+                              Sweep polar coordinates <KatexInline tex="(r, \theta)" /> to watch{' '}
+                              <KatexInline tex="\Gamma^r_{\theta\theta}v^\theta" /> cancel{' '}
+                              <KatexInline tex="\partial_\theta v^r" /> to zero, or transport a
+                              tangent vector around a latitude circle on{' '}
+                              <KatexInline tex="S^2" /> to see intrinsic holonomy curvature.
+                            </>
+                          ) : activeSection.visualId === 'spec-gamma-factorial' ? (
+                            <>
+                              Explore <KatexInline tex="\Gamma(p)" /> across positive and negative
+                              real values to see simple poles at{' '}
+                              <KatexInline tex="0, -1, -2, \dots" /> and half-integer Gaussian
+                              links, or inspect the peaked Euler integrand{' '}
+                              <KatexInline tex="t^{p-1}e^{-t}" />.
+                            </>
+                          ) : activeSection.visualId === 'spec-beta-elliptic' ? (
+                            <>
+                              Vary exponents <KatexInline tex="(p, q)" /> to watch the normalized
+                              Beta distribution reshape on <KatexInline tex="[0, 1]" />, or increase
+                              pendulum amplitude <KatexInline tex="\theta_0" /> to see{' '}
+                              <KatexInline tex="K(k)" /> lengthen the exact oscillation period.
+                            </>
+                          ) : activeSection.visualId === 'spec-erf-incomplete' ? (
+                            <>
+                              Compare <KatexInline tex="\operatorname{erf}(x)" />,{' '}
+                              <KatexInline tex="\operatorname{erfc}(x)" />, and a broadening Fickian
+                              diffusion wave, or split the Gamma integral into lower{' '}
+                              <KatexInline tex="\gamma(s, x)" /> and upper tail{' '}
+                              <KatexInline tex="\Gamma(s, x)" />.
+                            </>
+                          ) : activeSection.visualId === 'spec-stirling-laplace' ? (
+                            <>
+                              Increase <KatexInline tex="N" /> to see the factorial integrand sharpen
+                              into Laplace&apos;s Gaussian saddle and tighten Stirling&apos;s{' '}
+                              <KatexInline tex="\ln N!" /> bound, or compare Bose and Fermi Planck
+                              integrals.
                             </>
                           ) : activeSection.visualId === 'taylor-series-approximation' ? (
                             <>

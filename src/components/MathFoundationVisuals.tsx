@@ -9944,6 +9944,7185 @@ function ParametricSurfaceAreaVisual() {
   );
 }
 
+type VectorFrenetMode = 'frenet' | 'triple';
+type FrenetCurveId = 'ellipse' | 'cubic-irc';
+
+function VectorTripleFrenetVisual() {
+  const [mode, setMode] = useState<VectorFrenetMode>('frenet');
+  const [curveId, setCurveId] = useState<FrenetCurveId>('ellipse');
+  const [paramT, setParamT] = useState(0.85);
+  const [shapeAmp, setShapeAmp] = useState(1.1);
+  const [gammaDeg, setGammaDeg] = useState(65);
+  const [tiltDeg, setTiltDeg] = useState(24);
+
+  const frenetData = useMemo(() => {
+    const t = paramT;
+    let x = 0;
+    let y = 0;
+    let dx = 0;
+    let dy = 0;
+    let ddx = 0;
+    let ddy = 0;
+    if (curveId === 'ellipse') {
+      const a = 1.65;
+      const b = 0.72 * shapeAmp;
+      x = a * Math.cos(t);
+      y = b * Math.sin(t);
+      dx = -a * Math.sin(t);
+      dy = b * Math.cos(t);
+      ddx = -a * Math.cos(t);
+      ddy = -b * Math.sin(t);
+    } else {
+      const s = t - 1.5;
+      x = s * 1.15;
+      y = shapeAmp * (0.45 * s * s * s - 0.85 * s);
+      dx = 1.15;
+      dy = shapeAmp * (1.35 * s * s - 0.85);
+      ddx = 0;
+      ddy = shapeAmp * 2.7 * s;
+    }
+    const speed = Math.hypot(dx, dy) || 1e-6;
+    const tx = dx / speed;
+    const ty = dy / speed;
+    const crossZ = dx * ddy - dy * ddx;
+    const kappa = Math.abs(crossZ) / Math.pow(speed, 3);
+    const rho = kappa > 1e-4 ? 1 / kappa : 999;
+    const aT = (dx * ddx + dy * ddy) / speed;
+    const aN = kappa * speed * speed;
+    const signN = crossZ >= 0 ? 1 : -1;
+    const nx = -ty * signN;
+    const ny = tx * signN;
+
+    return { x, y, tx, ty, nx, ny, speed, kappa, rho, aT, aN };
+  }, [curveId, paramT, shapeAmp]);
+
+  const tripleData = useMemo(() => {
+    const gRad = (gammaDeg * Math.PI) / 180;
+    const thRad = (tiltDeg * Math.PI) / 180;
+    const a1 = [1.55, 0, 0] as const;
+    const a2 = [1.25 * Math.cos(gRad), 1.25 * Math.sin(gRad), 0] as const;
+    const a3 = [0.45, 1.3 * Math.sin(thRad), 1.3 * Math.cos(thRad)] as const;
+    const cross23 = [
+      a2[1] * a3[2] - a2[2] * a3[1],
+      a2[2] * a3[0] - a2[0] * a3[2],
+      a2[0] * a3[1] - a2[1] * a3[0],
+    ];
+    const signedVol = a1[0] * cross23[0] + a1[1] * cross23[1] + a1[2] * cross23[2];
+    const baseArea = Math.hypot(
+      a1[1] * a2[2] - a1[2] * a2[1],
+      a1[2] * a2[0] - a1[0] * a2[2],
+      a1[0] * a2[1] - a1[1] * a2[0]
+    );
+    const proj = (v: readonly [number, number, number]): [number, number] => [
+      300 + (v[0] - 0.55 * v[1]) * 115,
+      195 - (v[2] - 0.36 * v[1]) * 115,
+    ];
+    return { a1, a2, a3, signedVol, absVol: Math.abs(signedVol), baseArea, proj };
+  }, [gammaDeg, tiltDeg]);
+
+  const w = 640;
+  const h = 296;
+  const cx = 320;
+  const cy = 150;
+  const sc = 96;
+  const sx = (x: number) => cx + x * sc;
+  const sy = (y: number) => cy - y * sc;
+
+  const curvePath = useMemo(() => {
+    const steps = 110;
+    const tStart = curveId === 'ellipse' ? 0 : 0.1;
+    const tEnd = curveId === 'ellipse' ? 2 * Math.PI : 2.9;
+    return Array.from({ length: steps + 1 }, (_, i) => {
+      const u = tStart + ((tEnd - tStart) * i) / steps;
+      const px =
+        curveId === 'ellipse' ? 1.65 * Math.cos(u) : (u - 1.5) * 1.15;
+      const py =
+        curveId === 'ellipse'
+          ? 0.72 * shapeAmp * Math.sin(u)
+          : shapeAmp * (0.45 * Math.pow(u - 1.5, 3) - 0.85 * (u - 1.5));
+      return `${i === 0 ? 'M' : 'L'} ${sx(px).toFixed(1)} ${sy(py).toFixed(1)}`;
+    }).join(' ');
+  }, [curveId, shapeAmp]);
+
+  const oscRadiusClipped = Math.min(2.6, frenetData.rho);
+  const oscCx = frenetData.x + frenetData.nx * oscRadiusClipped;
+  const oscCy = frenetData.y + frenetData.ny * oscRadiusClipped;
+
+  const pO = tripleData.proj([0, 0, 0]);
+  const pA1 = tripleData.proj(tripleData.a1);
+  const pA2 = tripleData.proj(tripleData.a2);
+  const pA3 = tripleData.proj(tripleData.a3);
+  const p12 = tripleData.proj([
+    tripleData.a1[0] + tripleData.a2[0],
+    tripleData.a1[1] + tripleData.a2[1],
+    tripleData.a1[2] + tripleData.a2[2],
+  ]);
+  const p13 = tripleData.proj([
+    tripleData.a1[0] + tripleData.a3[0],
+    tripleData.a1[1] + tripleData.a3[1],
+    tripleData.a1[2] + tripleData.a3[2],
+  ]);
+  const p23 = tripleData.proj([
+    tripleData.a2[0] + tripleData.a3[0],
+    tripleData.a2[1] + tripleData.a3[1],
+    tripleData.a2[2] + tripleData.a3[2],
+  ]);
+  const p123 = tripleData.proj([
+    tripleData.a1[0] + tripleData.a2[0] + tripleData.a3[0],
+    tripleData.a1[1] + tripleData.a2[1] + tripleData.a3[1],
+    tripleData.a1[2] + tripleData.a2[2] + tripleData.a3[2],
+  ]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'frenet'
+              ? 'Frenet–Serret Frame (T, N) & Osculating Curvature'
+              : 'Scalar Triple Product & Crystal Unit-Cell Volume'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'frenet'
+              ? `κ = ${frenetData.kappa.toFixed(3)}`
+              : `V = |a1 · (a2 × a3)| = ${tripleData.absVol.toFixed(3)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'frenet'
+                ? String.raw`\mathbf{T} = \dfrac{\mathbf{r}'}{\|\mathbf{r}'\|}, \qquad \kappa = \dfrac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}, \qquad \mathbf{a} = \dot{v}\,\mathbf{T} + \kappa v^2\,\mathbf{N}`
+                : String.raw`V_{\mathrm{cell}} = \bigl|\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)\bigr| = \bigl|\det[\mathbf{a}_1\;\mathbf{a}_2\;\mathbf{a}_3]\bigr|`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            {mode === 'frenet' ? (
+              <svg
+                viewBox={`0 0 ${w} ${h}`}
+                role="img"
+                aria-label="Space curve with unit tangent T, principal normal N, and osculating circle"
+                className="h-auto w-full select-none"
+              >
+                <line x1={30} y1={cy} x2={w - 30} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+                <line x1={cx} y1={18} x2={cx} y2={h - 18} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+                {frenetData.rho < 3.5 && (
+                  <circle
+                    cx={sx(oscCx)}
+                    cy={sy(oscCy)}
+                    r={oscRadiusClipped * sc}
+                    fill="var(--diagram-amber)"
+                    fillOpacity={0.07}
+                    stroke="var(--diagram-amber)"
+                    strokeWidth={1.4}
+                    strokeDasharray="4 4"
+                  />
+                )}
+
+                <path d={curvePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+
+                {/* Unit Tangent T */}
+                <line
+                  x1={sx(frenetData.x)}
+                  y1={sy(frenetData.y)}
+                  x2={sx(frenetData.x + frenetData.tx * 0.72)}
+                  y2={sy(frenetData.y + frenetData.ty * 0.72)}
+                  stroke="var(--diagram-emerald)"
+                  strokeWidth={2.6}
+                />
+                <circle
+                  cx={sx(frenetData.x + frenetData.tx * 0.72)}
+                  cy={sy(frenetData.y + frenetData.ty * 0.72)}
+                  r={4}
+                  fill="var(--diagram-emerald)"
+                />
+                <text
+                  x={sx(frenetData.x + frenetData.tx * 0.82)}
+                  y={sy(frenetData.y + frenetData.ty * 0.82)}
+                  fill="var(--diagram-emerald)"
+                  fontSize={12}
+                  fontWeight={700}
+                >
+                  T
+                </text>
+
+                {/* Unit Normal N */}
+                <line
+                  x1={sx(frenetData.x)}
+                  y1={sy(frenetData.y)}
+                  x2={sx(frenetData.x + frenetData.nx * 0.65)}
+                  y2={sy(frenetData.y + frenetData.ny * 0.65)}
+                  stroke="var(--diagram-rose)"
+                  strokeWidth={2.4}
+                />
+                <circle
+                  cx={sx(frenetData.x + frenetData.nx * 0.65)}
+                  cy={sy(frenetData.y + frenetData.ny * 0.65)}
+                  r={4}
+                  fill="var(--diagram-rose)"
+                />
+                <text
+                  x={sx(frenetData.x + frenetData.nx * 0.76)}
+                  y={sy(frenetData.y + frenetData.ny * 0.76)}
+                  fill="var(--diagram-rose)"
+                  fontSize={12}
+                  fontWeight={700}
+                >
+                  N
+                </text>
+
+                <circle
+                  cx={sx(frenetData.x)}
+                  cy={sy(frenetData.y)}
+                  r={5.5}
+                  fill="var(--diagram-blue)"
+                  stroke="var(--diagram-surface)"
+                  strokeWidth={1.8}
+                />
+              </svg>
+            ) : (
+              <svg
+                viewBox={`0 0 ${w} ${h}`}
+                role="img"
+                aria-label="Parallelepiped spanned by three vectors illustrating scalar triple product volume"
+                className="h-auto w-full select-none"
+              >
+                {/* Base parallelogram */}
+                <polygon
+                  points={`${pO[0]},${pO[1]} ${pA1[0]},${pA1[1]} ${p12[0]},${p12[1]} ${pA2[0]},${pA2[1]}`}
+                  fill="var(--diagram-blue)"
+                  fillOpacity={0.14}
+                  stroke="var(--diagram-blue)"
+                  strokeWidth={1.3}
+                />
+                {/* Top parallelogram */}
+                <polygon
+                  points={`${pA3[0]},${pA3[1]} ${p13[0]},${p13[1]} ${p123[0]},${p123[1]} ${p23[0]},${p23[1]}`}
+                  fill="var(--diagram-emerald)"
+                  fillOpacity={0.12}
+                  stroke="var(--diagram-emerald)"
+                  strokeWidth={1.3}
+                />
+                {/* Vertical / slant edges */}
+                {[
+                  [pA1, p13],
+                  [p12, p123],
+                  [pA2, p23],
+                ].map(([u, v], idx) => (
+                  <line
+                    key={idx}
+                    x1={u[0]}
+                    y1={u[1]}
+                    x2={v[0]}
+                    y2={v[1]}
+                    stroke="var(--diagram-muted)"
+                    strokeWidth={1.2}
+                    strokeDasharray="4 3"
+                  />
+                ))}
+                {/* Primary vectors */}
+                <line x1={pO[0]} y1={pO[1]} x2={pA1[0]} y2={pA1[1]} stroke="var(--diagram-blue)" strokeWidth={2.6} />
+                <line x1={pO[0]} y1={pO[1]} x2={pA2[0]} y2={pA2[1]} stroke="var(--diagram-emerald)" strokeWidth={2.6} />
+                <line x1={pO[0]} y1={pO[1]} x2={pA3[0]} y2={pA3[1]} stroke="var(--diagram-rose)" strokeWidth={2.6} />
+                <text x={pA1[0] + 8} y={pA1[1] + 4} fill="var(--diagram-blue)" fontSize={12} fontWeight={700}>a1</text>
+                <text x={pA2[0] - 18} y={pA2[1] - 4} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>a2</text>
+                <text x={pA3[0] + 8} y={pA3[1] - 6} fill="var(--diagram-rose)" fontSize={12} fontWeight={700}>a3</text>
+              </svg>
+            )}
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              {mode === 'frenet' ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                    Unit Tangent <KatexInline tex="\mathbf{T}" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 bg-rose-700 dark:bg-rose-400" />
+                    Principal Normal <KatexInline tex="\mathbf{N}" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full border border-dashed border-amber-700 dark:border-amber-400" />
+                    Osculating Circle (<KatexInline tex="\rho = 1/\kappa" />)
+                  </span>
+                </>
+              ) : (
+                <span>
+                  Base area <KatexInline tex="\|\mathbf{a}_1\times\mathbf{a}_2\|" /> scaled by height along <KatexInline tex="\mathbf{a}_3" /> gives <KatexInline tex="V_{\mathrm{cell}}" />.
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['frenet', 'Frenet Frame'],
+                ['triple', 'Triple Volume'],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  mode === m
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {mode === 'frenet' ? (
+            <>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(
+                  [
+                    ['ellipse', 'Elliptic Orbit'],
+                    ['cubic-irc', 'Cubic IRC Path'],
+                  ] as const
+                ).map(([cid, label]) => (
+                  <button
+                    key={cid}
+                    type="button"
+                    onClick={() => {
+                      setCurveId(cid);
+                      setParamT(cid === 'ellipse' ? 0.85 : 1.9);
+                    }}
+                    className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      curveId === cid
+                        ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="frenet-t" className="font-medium text-slate-700 dark:text-slate-200">
+                    Parameter <KatexInline tex="t" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{paramT.toFixed(2)}</span>
+                </div>
+                <input
+                  id="frenet-t"
+                  type="range"
+                  min={curveId === 'ellipse' ? 0 : 0.25}
+                  max={curveId === 'ellipse' ? 6.2 : 2.75}
+                  step={0.05}
+                  value={paramT}
+                  onChange={(e) => setParamT(parseFloat(e.target.value))}
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="frenet-amp" className="font-medium text-slate-700 dark:text-slate-200">
+                    Shape Scale <KatexInline tex="b" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{shapeAmp.toFixed(2)}</span>
+                </div>
+                <input
+                  id="frenet-amp"
+                  type="range"
+                  min={0.5}
+                  max={1.6}
+                  step={0.05}
+                  value={shapeAmp}
+                  onChange={(e) => setShapeAmp(parseFloat(e.target.value))}
+                  className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+                />
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Speed <KatexInline tex="\|\mathbf{r}'(t)\|" /></span>
+                  <span className="font-semibold text-blue-700 dark:text-blue-400">{frenetData.speed.toFixed(3)}</span>
+                </div>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Radius <KatexInline tex="\rho = 1/\kappa" /></span>
+                  <span className="font-semibold text-amber-700 dark:text-amber-400">
+                    {frenetData.rho > 50 ? '> 50' : frenetData.rho.toFixed(3)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Centripetal <KatexInline tex="a_N = \kappa v^2" /></span>
+                  <span className="font-semibold text-rose-700 dark:text-rose-400">{frenetData.aN.toFixed(3)}</span>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="triple-gamma" className="font-medium text-slate-700 dark:text-slate-200">
+                    Base Angle <KatexInline tex="\gamma" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{gammaDeg}&deg;</span>
+                </div>
+                <input
+                  id="triple-gamma"
+                  type="range"
+                  min={15}
+                  max={150}
+                  step={1}
+                  value={gammaDeg}
+                  onChange={(e) => setGammaDeg(parseInt(e.target.value, 10))}
+                  className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="triple-tilt" className="font-medium text-slate-700 dark:text-slate-200">
+                    Out-of-Plane Tilt <KatexInline tex="\theta" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{tiltDeg}&deg;</span>
+                </div>
+                <input
+                  id="triple-tilt"
+                  type="range"
+                  min={-90}
+                  max={90}
+                  step={1}
+                  value={tiltDeg}
+                  onChange={(e) => setTiltDeg(parseInt(e.target.value, 10))}
+                  className="mt-1.5 w-full accent-rose-700 cursor-pointer dark:accent-rose-400"
+                />
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Base area</span>
+                  <span className="font-semibold text-blue-700 dark:text-blue-400">{tripleData.baseArea.toFixed(3)}</span>
+                </div>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Signed <KatexInline tex="\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)" /></span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">{tripleData.signedVol.toFixed(3)}</span>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type DelFieldMode = 'gradient' | 'divergence' | 'curl';
+
+function GradDivCurlVisual() {
+  const [mode, setMode] = useState<DelFieldMode>('gradient');
+  const [x0, setX0] = useState(0.75);
+  const [y0, setY0] = useState(0.55);
+  const [strength, setStrength] = useState(1.0);
+  const [dirDeg, setDirDeg] = useState(30);
+
+  const w = 640;
+  const h = 300;
+  const cx = 320;
+  const cy = 150;
+  const sc = 88;
+  const sx = (x: number) => cx + x * sc;
+  const sy = (y: number) => cy - y * sc;
+
+  const evalField = (x: number, y: number): [number, number] => {
+    if (mode === 'gradient') {
+      const e = Math.exp(-0.45 * (x * x + y * y));
+      return [-0.9 * strength * x * e, -0.9 * strength * y * e];
+    }
+    if (mode === 'divergence') {
+      return [0.75 * strength * x, 0.75 * strength * y];
+    }
+    return [-0.75 * strength * y, 0.75 * strength * x];
+  };
+
+  const probeVec = evalField(x0, y0);
+  const thetaRad = (dirDeg * Math.PI) / 180;
+  const uVec: [number, number] = [Math.cos(thetaRad), Math.sin(thetaRad)];
+  const dirDeriv = probeVec[0] * uVec[0] + probeVec[1] * uVec[1];
+  const divVal = mode === 'divergence' ? 1.5 * strength : mode === 'curl' ? 0 : -0.9 * strength * (2 - 0.9 * (x0 * x0 + y0 * y0)) * Math.exp(-0.45 * (x0 * x0 + y0 * y0));
+  const curlZ = mode === 'curl' ? 1.5 * strength : 0;
+
+  const gridArrows = useMemo(() => {
+    const out: Array<{ x: number; y: number; vx: number; vy: number }> = [];
+    for (let gx = -2.0; gx <= 2.01; gx += 0.5) {
+      for (let gy = -1.2; gy <= 1.21; gy += 0.4) {
+        if (Math.hypot(gx, gy) < 0.15) continue;
+        const [vx, vy] = evalField(gx, gy);
+        const mag = Math.hypot(vx, vy) || 1;
+        const cap = Math.min(0.32, mag * 0.28);
+        out.push({ x: gx, y: gy, vx: (vx / mag) * cap, vy: (vy / mag) * cap });
+      }
+    }
+    return out;
+  }, [mode, strength]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Del Operators (<KatexInline tex="\nabla\phi,\; \nabla\cdot\mathbf{F},\; \nabla\times\mathbf{F}" />)
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'gradient'
+              ? `D_u φ = ${dirDeriv.toFixed(3)}`
+              : mode === 'divergence'
+              ? `div F = ${divVal.toFixed(2)}`
+              : `(curl F)_z = ${curlZ.toFixed(2)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'gradient'
+                ? String.raw`\phi(x,y) = k\,e^{-0.45(x^2+y^2)}, \qquad D_{\hat{\mathbf{u}}}\phi = \nabla\phi\cdot\hat{\mathbf{u}}`
+                : mode === 'divergence'
+                ? String.raw`\mathbf{F} = 0.75\,k\,(x\hat{\mathbf{i}} + y\hat{\mathbf{j}}), \qquad \nabla\cdot\mathbf{F} = 1.5\,k`
+                : String.raw`\mathbf{F} = 0.75\,k\,(-y\hat{\mathbf{i}} + x\hat{\mathbf{j}}), \qquad (\nabla\times\mathbf{F})_z = 1.5\,k`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Vector field showing gradient, divergence, or curl behavior around probe point"
+              className="h-auto w-full select-none"
+            >
+              <line x1={30} y1={cy} x2={w - 30} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              <line x1={cx} y1={16} x2={cx} y2={h - 16} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+              {mode === 'gradient' &&
+                [0.45, 0.9, 1.35].map((rad) => (
+                  <circle
+                    key={rad}
+                    cx={cx}
+                    cy={cy}
+                    r={rad * sc}
+                    fill="none"
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1.2}
+                    strokeDasharray="4 4"
+                  />
+                ))}
+
+              {gridArrows.map((a, idx) => (
+                <g key={idx}>
+                  <line
+                    x1={sx(a.x)}
+                    y1={sy(a.y)}
+                    x2={sx(a.x + a.vx)}
+                    y2={sy(a.y + a.vy)}
+                    stroke="var(--diagram-blue)"
+                    strokeWidth={1.5}
+                    strokeOpacity={0.68}
+                  />
+                  <circle
+                    cx={sx(a.x + a.vx)}
+                    cy={sy(a.y + a.vy)}
+                    r={2.1}
+                    fill="var(--diagram-blue)"
+                    fillOpacity={0.78}
+                  />
+                </g>
+              ))}
+
+              {/* Divergence test box or Curl loop around probe */}
+              {mode === 'divergence' && (
+                <rect
+                  x={sx(x0 - 0.25)}
+                  y={sy(y0 + 0.25)}
+                  width={0.5 * sc}
+                  height={0.5 * sc}
+                  fill="var(--diagram-emerald)"
+                  fillOpacity={0.14}
+                  stroke="var(--diagram-emerald)"
+                  strokeWidth={1.6}
+                />
+              )}
+              {mode === 'curl' && (
+                <circle
+                  cx={sx(x0)}
+                  cy={sy(y0)}
+                  r={0.28 * sc}
+                  fill="var(--diagram-rose)"
+                  fillOpacity={0.12}
+                  stroke="var(--diagram-rose)"
+                  strokeWidth={1.6}
+                  strokeDasharray="4 3"
+                />
+              )}
+
+              {/* Probe vector */}
+              <line
+                x1={sx(x0)}
+                y1={sy(y0)}
+                x2={sx(x0 + probeVec[0] * 0.65)}
+                y2={sy(y0 + probeVec[1] * 0.65)}
+                stroke="var(--diagram-emerald)"
+                strokeWidth={2.7}
+              />
+              <circle
+                cx={sx(x0 + probeVec[0] * 0.65)}
+                cy={sy(y0 + probeVec[1] * 0.65)}
+                r={4}
+                fill="var(--diagram-emerald)"
+              />
+
+              {mode === 'gradient' && (
+                <>
+                  <line
+                    x1={sx(x0)}
+                    y1={sy(y0)}
+                    x2={sx(x0 + uVec[0] * 0.55)}
+                    y2={sy(y0 + uVec[1] * 0.55)}
+                    stroke="var(--diagram-amber)"
+                    strokeWidth={2.2}
+                    strokeDasharray="4 3"
+                  />
+                  <circle
+                    cx={sx(x0 + uVec[0] * 0.55)}
+                    cy={sy(y0 + uVec[1] * 0.55)}
+                    r={3.5}
+                    fill="var(--diagram-amber)"
+                  />
+                </>
+              )}
+
+              <circle
+                cx={sx(x0)}
+                cy={sy(y0)}
+                r={5.5}
+                fill="var(--diagram-rose)"
+                stroke="var(--diagram-surface)"
+                strokeWidth={1.6}
+              />
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                Probe Vector ({mode === 'gradient' ? <KatexInline tex="\nabla\phi" /> : <KatexInline tex="\mathbf{F}" />})
+              </span>
+              {mode === 'gradient' && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-700 dark:border-amber-400" />
+                  Unit Direction <KatexInline tex="\hat{\mathbf{u}}" />
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['gradient', 'Gradient'],
+                ['divergence', 'Divergence'],
+                ['curl', 'Curl'],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  mode === m
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="del-x0" className="font-medium text-slate-700 dark:text-slate-200">
+                Probe <KatexInline tex="x_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{x0.toFixed(2)}</span>
+            </div>
+            <input
+              id="del-x0"
+              type="range"
+              min={-1.6}
+              max={1.6}
+              step={0.05}
+              value={x0}
+              onChange={(e) => setX0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="del-y0" className="font-medium text-slate-700 dark:text-slate-200">
+                Probe <KatexInline tex="y_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{y0.toFixed(2)}</span>
+            </div>
+            <input
+              id="del-y0"
+              type="range"
+              min={-1.0}
+              max={1.0}
+              step={0.05}
+              value={y0}
+              onChange={(e) => setY0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          {mode === 'gradient' ? (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="del-dir" className="font-medium text-slate-700 dark:text-slate-200">
+                  Direction <KatexInline tex="\theta" />
+                </label>
+                <span className="font-semibold tabular-nums">{dirDeg}&deg;</span>
+              </div>
+              <input
+                id="del-dir"
+                type="range"
+                min={0}
+                max={355}
+                step={5}
+                value={dirDeg}
+                onChange={(e) => setDirDeg(parseInt(e.target.value, 10))}
+                className="mt-1.5 w-full accent-amber-700 cursor-pointer dark:accent-amber-400"
+              />
+            </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="del-k" className="font-medium text-slate-700 dark:text-slate-200">
+                  Field Scale <KatexInline tex="k" />
+                </label>
+                <span className="font-semibold tabular-nums">{strength.toFixed(2)}</span>
+              </div>
+              <input
+                id="del-k"
+                type="range"
+                min={-1.5}
+                max={1.5}
+                step={0.1}
+                value={strength}
+                onChange={(e) => setStrength(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+              />
+            </div>
+          )}
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Magnitude <KatexInline tex="\|\mathbf{v}\|" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">
+                {Math.hypot(probeVec[0], probeVec[1]).toFixed(3)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Divergence <KatexInline tex="\nabla\cdot\mathbf{F}" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{divVal.toFixed(3)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Curl <KatexInline tex="(\nabla\times\mathbf{F})_z" /></span>
+              <span className="font-semibold text-rose-700 dark:text-rose-400">{curlZ.toFixed(3)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type LineFieldId = 'conservative' | 'nonconservative' | 'vortex';
+
+function LineIntegralsPotentialsVisual() {
+  const [fieldId, setFieldId] = useState<LineFieldId>('conservative');
+  const [bend1, setBend1] = useState(0.55);
+  const [bend2, setBend2] = useState(-0.65);
+
+  const evalF = (x: number, y: number): [number, number] => {
+    if (fieldId === 'conservative') return [2 * x * y + 1, x * x];
+    if (fieldId === 'nonconservative') return [-y, x];
+    const r2 = Math.max(0.02, x * x + y * y);
+    return [-y / r2, x / r2];
+  };
+
+  const integratePath = (bend: number): { work: number; pathPts: Array<[number, number]> } => {
+    const n = 160;
+    let sum = 0;
+    const pts: Array<[number, number]> = [];
+    for (let i = 0; i <= n; i += 1) {
+      const t = i / n;
+      const x = -1.15 + 2.3 * t;
+      const y = bend * Math.sin(Math.PI * t);
+      pts.push([x, y]);
+      if (i > 0) {
+        const tm = (i - 0.5) / n;
+        const xm = -1.15 + 2.3 * tm;
+        const ym = bend * Math.sin(Math.PI * tm);
+        const dx = 2.3 / n;
+        const dy = (bend * Math.PI * Math.cos(Math.PI * tm)) / n;
+        const [fx, fy] = evalF(xm, ym);
+        sum += fx * dx + fy * dy;
+      }
+    }
+    return { work: sum, pathPts: pts };
+  };
+
+  const res1 = useMemo(() => integratePath(bend1), [fieldId, bend1]);
+  const res2 = useMemo(() => integratePath(bend2), [fieldId, bend2]);
+  const loopCirculation = res2.work - res1.work;
+
+  const w = 640;
+  const h = 290;
+  const cx = 320;
+  const cy = 148;
+  const sc = 98;
+  const sx = (x: number) => cx + x * sc;
+  const sy = (y: number) => cy - y * sc;
+
+  const toSvgPath = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'} ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`)
+      .join(' ');
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Line Integrals, Path Independence &amp; Punctured Domains
+          </p>
+          <span
+            className={`text-[13px] font-semibold tabular-nums ${
+              Math.abs(loopCirculation) < 1e-3
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-amber-700 dark:text-amber-400'
+            }`}
+          >
+            {Math.abs(loopCirculation) < 1e-3 ? 'W(C1) = W(C2)' : `Loop ΔW = ${loopCirculation.toFixed(3)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              fieldId === 'conservative'
+                ? String.raw`\mathbf{F} = (2xy + 1,\, x^2) = \nabla(x^2 y + x), \qquad \nabla\times\mathbf{F} = \mathbf{0} \text{ on } \mathbb{R}^2`
+                : fieldId === 'nonconservative'
+                ? String.raw`\mathbf{F} = (-y,\, x), \qquad (\nabla\times\mathbf{F})_z = 2 \neq 0`
+                : String.raw`\mathbf{F} = \dfrac{(-y,\, x)}{x^2 + y^2}, \qquad \nabla\times\mathbf{F} = \mathbf{0} \text{ for } r > 0,\;\; \oint \mathbf{F}\cdot d\mathbf{r} = \pm 2\pi \text{ if } (0,0) \text{ enclosed}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Two paths connecting points A and B inside a vector field"
+              className="h-auto w-full select-none"
+            >
+              <line x1={30} y1={cy} x2={w - 30} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              <line x1={cx} y1={14} x2={cx} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+              {fieldId === 'vortex' && (
+                <>
+                  <circle cx={cx} cy={cy} r={8} fill="var(--diagram-rose)" fillOpacity={0.2} stroke="var(--diagram-rose)" strokeWidth={1.8} />
+                  <text x={cx + 12} y={cy - 10} fill="var(--diagram-rose)" fontSize={11} fontWeight={600}>
+                    singularity (0,0)
+                  </text>
+                </>
+              )}
+
+              <path d={toSvgPath(res1.pathPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+              <path d={toSvgPath(res2.pathPts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.5} strokeDasharray="6 4" />
+
+              <circle cx={sx(-1.15)} cy={sy(0)} r={5.5} fill="var(--diagram-amber)" stroke="var(--diagram-surface)" strokeWidth={1.6} />
+              <circle cx={sx(1.15)} cy={sy(0)} r={5.5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.6} />
+              <text x={sx(-1.15) - 16} y={sy(0) + 18} fill="var(--diagram-amber)" fontSize={12} fontWeight={700}>A</text>
+              <text x={sx(1.15) + 8} y={sy(0) + 18} fill="var(--diagram-rose)" fontSize={12} fontWeight={700}>B</text>
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
+                Path <KatexInline tex="C_1" />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-emerald-700 dark:border-emerald-400" />
+                Path <KatexInline tex="C_2" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['conservative', 'Conservative (Simply Connected)'],
+                ['nonconservative', 'Non-Conservative (Curl ≠ 0)'],
+                ['vortex', 'Punctured Vortex (Hole at Origin)'],
+              ] as const
+            ).map(([fid, label]) => (
+              <button
+                key={fid}
+                type="button"
+                onClick={() => setFieldId(fid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  fieldId === fid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="line-b1" className="font-medium text-slate-700 dark:text-slate-200">
+                Arc <KatexInline tex="C_1" /> Bend
+              </label>
+              <span className="font-semibold tabular-nums">{bend1.toFixed(2)}</span>
+            </div>
+            <input
+              id="line-b1"
+              type="range"
+              min={-1.25}
+              max={1.25}
+              step={0.05}
+              value={bend1}
+              onChange={(e) => setBend1(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="line-b2" className="font-medium text-slate-700 dark:text-slate-200">
+                Arc <KatexInline tex="C_2" /> Bend
+              </label>
+              <span className="font-semibold tabular-nums">{bend2.toFixed(2)}</span>
+            </div>
+            <input
+              id="line-b2"
+              type="range"
+              min={-1.25}
+              max={1.25}
+              step={0.05}
+              value={bend2}
+              onChange={(e) => setBend2(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Work <KatexInline tex="\int_{C_1} \mathbf{F}\cdot d\mathbf{r}" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{res1.work.toFixed(4)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Work <KatexInline tex="\int_{C_2} \mathbf{F}\cdot d\mathbf{r}" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{res2.work.toFixed(4)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Difference <KatexInline tex="W_2 - W_1" /></span>
+              <span className="font-semibold text-amber-700 dark:text-amber-400">{loopCirculation.toFixed(4)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type IntegralTheoremId = 'greens' | 'gauss' | 'stokes';
+
+function GreensGaussStokesVisual() {
+  const [theorem, setTheorem] = useState<IntegralTheoremId>('greens');
+  const [radius, setRadius] = useState(1.1);
+  const [coeffK, setCoeffK] = useState(1.2);
+  const [domeH, setDomeH] = useState(1.05);
+
+  const greenCirc = Math.PI * radius * radius * (coeffK + 1);
+  const gaussFlux = 4 * Math.PI * coeffK * Math.pow(radius, 3);
+  const stokesVal = 2 * coeffK * Math.PI * radius * radius;
+
+  const w = 640;
+  const h = 290;
+  const cx = 320;
+  const cy = 152;
+  const rPx = radius * 78;
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {theorem === 'greens'
+              ? "Green's Theorem (2D Circulation vs Curl)"
+              : theorem === 'gauss'
+              ? "Gauss's Divergence Theorem (3D Flux vs Volume Source)"
+              : "Stokes' Theorem (Surface-Cap Invariance)"}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            LHS = RHS ={' '}
+            {theorem === 'greens'
+              ? greenCirc.toFixed(3)
+              : theorem === 'gauss'
+              ? gaussFlux.toFixed(3)
+              : stokesVal.toFixed(3)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              theorem === 'greens'
+                ? String.raw`\mathbf{F}=(-y,kx): \quad \oint_{\partial D} \mathbf{F}\cdot d\mathbf{r} = \iint_D (Q_x - P_y)\,dA = (k+1)\pi R^2`
+                : theorem === 'gauss'
+                ? String.raw`\mathbf{F}=k\mathbf{r}: \quad \oiint_{\partial V} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iiint_V (\nabla\cdot\mathbf{F})\,dV = 4\pi k R^3`
+                : String.raw`\mathbf{F}=k(-y,x,z^2): \quad \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma = 2k\pi R^2`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Geometric diagram illustrating Green's, Gauss's Divergence, or Stokes' Theorem"
+              className="h-auto w-full select-none"
+            >
+              {theorem === 'greens' && (
+                <>
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={rPx}
+                    fill="var(--diagram-blue)"
+                    fillOpacity={0.14}
+                    stroke="var(--diagram-emerald)"
+                    strokeWidth={2.6}
+                  />
+                  {[-0.45, 0.45].flatMap((ox) =>
+                    [-0.45, 0.45].map((oy) => (
+                      <circle
+                        key={`${ox}-${oy}`}
+                        cx={cx + ox * rPx}
+                        cy={cy + oy * rPx}
+                        r={rPx * 0.24}
+                        fill="none"
+                        stroke="var(--diagram-blue)"
+                        strokeWidth={1.5}
+                        strokeDasharray="4 3"
+                      />
+                    ))
+                  )}
+                  <text x={cx} y={cy - rPx - 10} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={12} fontWeight={600}>
+                    CCW Boundary ∂D (R = {radius.toFixed(2)})
+                  </text>
+                </>
+              )}
+
+              {theorem === 'gauss' && (
+                <>
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={rPx}
+                    fill="var(--diagram-blue)"
+                    fillOpacity={0.14}
+                    stroke="var(--diagram-blue)"
+                    strokeWidth={2.2}
+                  />
+                  <ellipse
+                    cx={cx}
+                    cy={cy}
+                    rx={rPx}
+                    ry={rPx * 0.34}
+                    fill="none"
+                    stroke="var(--diagram-blue)"
+                    strokeWidth={1.3}
+                    strokeDasharray="4 3"
+                  />
+                  {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    const x1 = cx + Math.cos(rad) * rPx;
+                    const y1 = cy - Math.sin(rad) * rPx;
+                    const len = 18 + coeffK * 14;
+                    const x2 = cx + Math.cos(rad) * (rPx + len);
+                    const y2 = cy - Math.sin(rad) * (rPx + len);
+                    return (
+                      <g key={deg}>
+                        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--diagram-emerald)" strokeWidth={2.2} />
+                        <circle cx={x2} cy={y2} r={3.2} fill="var(--diagram-emerald)" />
+                      </g>
+                    );
+                  })}
+                </>
+              )}
+
+              {theorem === 'stokes' && (
+                <>
+                  {/* Base loop */}
+                  <ellipse
+                    cx={cx}
+                    cy={cy + 44}
+                    rx={rPx}
+                    ry={rPx * 0.32}
+                    fill="var(--diagram-emerald)"
+                    fillOpacity={0.12}
+                    stroke="var(--diagram-emerald)"
+                    strokeWidth={2.5}
+                  />
+                  {/* Adjustable cap S */}
+                  <path
+                    d={`M ${cx - rPx} ${cy + 44} Q ${cx} ${cy + 44 - domeH * 115} ${cx + rPx} ${cy + 44}`}
+                    fill="var(--diagram-blue)"
+                    fillOpacity={0.16}
+                    stroke="var(--diagram-blue)"
+                    strokeWidth={2.4}
+                  />
+                  <line
+                    x1={cx}
+                    y1={cy + 44 - domeH * 57}
+                    x2={cx}
+                    y2={cy + 44 - domeH * 57 - 36}
+                    stroke="var(--diagram-rose)"
+                    strokeWidth={2.2}
+                  />
+                  <circle cx={cx} cy={cy + 44 - domeH * 57 - 36} r={3.5} fill="var(--diagram-rose)" />
+                  <text x={cx + 8} y={cy + 44 - domeH * 57 - 26} fill="var(--diagram-rose)" fontSize={12} fontWeight={600}>
+                    n
+                  </text>
+                  <text x={cx} y={cy + 44 + rPx * 0.32 + 20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={12} fontWeight={600}>
+                    Shared Loop ∂S (Circulation Fixed)
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['greens', "Green's"],
+                ['gauss', 'Gauss'],
+                ['stokes', "Stokes'"],
+              ] as const
+            ).map(([t, label]) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTheorem(t)}
+                className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  theorem === t
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="thm-r" className="font-medium text-slate-700 dark:text-slate-200">
+                Radius <KatexInline tex="R" />
+              </label>
+              <span className="font-semibold tabular-nums">{radius.toFixed(2)}</span>
+            </div>
+            <input
+              id="thm-r"
+              type="range"
+              min={0.5}
+              max={1.45}
+              step={0.05}
+              value={radius}
+              onChange={(e) => setRadius(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="thm-k" className="font-medium text-slate-700 dark:text-slate-200">
+                Field Coupling <KatexInline tex="k" />
+              </label>
+              <span className="font-semibold tabular-nums">{coeffK.toFixed(2)}</span>
+            </div>
+            <input
+              id="thm-k"
+              type="range"
+              min={0.3}
+              max={2.2}
+              step={0.1}
+              value={coeffK}
+              onChange={(e) => setCoeffK(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          {theorem === 'stokes' && (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="thm-h" className="font-medium text-slate-700 dark:text-slate-200">
+                  Dome Height <KatexInline tex="h" />
+                </label>
+                <span className="font-semibold tabular-nums">{domeH.toFixed(2)}</span>
+              </div>
+              <input
+                id="thm-h"
+                type="range"
+                min={0.0}
+                max={1.8}
+                step={0.05}
+                value={domeH}
+                onChange={(e) => setDomeH(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-rose-700 cursor-pointer dark:accent-rose-400"
+              />
+            </div>
+          )}
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Boundary Integral</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                {(theorem === 'greens' ? greenCirc : theorem === 'gauss' ? gaussFlux : stokesVal).toFixed(4)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Interior Integral</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">
+                {(theorem === 'greens' ? greenCirc : theorem === 'gauss' ? gaussFlux : stokesVal).toFixed(4)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type CurvCoordMode = 'cylindrical' | 'spherical';
+
+function CurvilinearDelOperatorsVisual() {
+  const [coordMode, setCoordMode] = useState<CurvCoordMode>('spherical');
+  const [rVal, setRVal] = useState(1.25);
+  const [thetaDeg, setThetaDeg] = useState(52);
+  const [phiDeg, setPhiDeg] = useState(38);
+
+  const th = (thetaDeg * Math.PI) / 180;
+  const ph = (phiDeg * Math.PI) / 180;
+
+  const data = useMemo(() => {
+    const proj = (v: readonly [number, number, number]): [number, number] => [
+      310 + (v[0] - 0.52 * v[1]) * 66,
+      152 - (v[2] - 0.34 * v[1]) * 66,
+    ];
+    if (coordMode === 'cylindrical') {
+      const p: [number, number, number] = [rVal * Math.cos(ph), rVal * Math.sin(ph), 0.7];
+      const er: [number, number, number] = [Math.cos(ph), Math.sin(ph), 0];
+      const eth: [number, number, number] = [-Math.sin(ph), Math.cos(ph), 0];
+      const ez: [number, number, number] = [0, 0, 1];
+      return {
+        h1: 1,
+        h2: rVal,
+        h3: 1,
+        jac: rVal,
+        p,
+        e1: er,
+        e2: eth,
+        e3: ez,
+        proj,
+      };
+    }
+    const p: [number, number, number] = [
+      rVal * Math.sin(th) * Math.cos(ph),
+      rVal * Math.sin(th) * Math.sin(ph),
+      rVal * Math.cos(th),
+    ];
+    const er: [number, number, number] = [
+      Math.sin(th) * Math.cos(ph),
+      Math.sin(th) * Math.sin(ph),
+      Math.cos(th),
+    ];
+    const eth: [number, number, number] = [
+      Math.cos(th) * Math.cos(ph),
+      Math.cos(th) * Math.sin(ph),
+      -Math.sin(th),
+    ];
+    const eph: [number, number, number] = [-Math.sin(ph), Math.cos(ph), 0];
+    return {
+      h1: 1,
+      h2: rVal,
+      h3: rVal * Math.sin(th),
+      jac: rVal * rVal * Math.sin(th),
+      p,
+      e1: er,
+      e2: eth,
+      e3: eph,
+      proj,
+    };
+  }, [coordMode, rVal, th, ph]);
+
+  const w = 640;
+  const h = 290;
+  const oPt = data.proj([0, 0, 0]);
+  const pPt = data.proj(data.p);
+  const addScaled = (
+    a: readonly [number, number, number],
+    b: readonly [number, number, number],
+    k: number
+  ): [number, number, number] => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+  const e1Pt = data.proj(addScaled(data.p, data.e1, 0.55));
+  const e2Pt = data.proj(addScaled(data.p, data.e2, 0.55));
+  const e3Pt = data.proj(addScaled(data.p, data.e3, 0.55));
+  const xAx = data.proj([1.65, 0, 0]);
+  const yAx = data.proj([0, 1.65, 0]);
+  const zAx = data.proj([0, 0, 1.45]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Orthogonal Curvilinear Scale Factors &amp; Moving Basis
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            h1 h2 h3 = {data.jac.toFixed(3)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              coordMode === 'cylindrical'
+                ? String.raw`(h_r, h_\theta, h_z) = (1,\, r,\, 1), \qquad \nabla^2\psi = \dfrac{1}{r}\partial_r(r\partial_r\psi) + \dfrac{1}{r^2}\partial_\theta^2\psi + \partial_z^2\psi`
+                : String.raw`(h_r, h_\theta, h_\phi) = (1,\, r,\, r\sin\theta), \qquad dV = r^2\sin\theta\,dr\,d\theta\,d\phi`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Moving orthonormal curvilinear basis vectors at point r"
+              className="h-auto w-full select-none"
+            >
+              {/* Cartesian axes */}
+              <line x1={oPt[0]} y1={oPt[1]} x2={xAx[0]} y2={xAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+              <line x1={oPt[0]} y1={oPt[1]} x2={yAx[0]} y2={yAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+              <line x1={oPt[0]} y1={oPt[1]} x2={zAx[0]} y2={zAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+              <text x={xAx[0] + 6} y={xAx[1]} fill="var(--diagram-muted)" fontSize={11}>x</text>
+              <text x={yAx[0] - 12} y={yAx[1]} fill="var(--diagram-muted)" fontSize={11}>y</text>
+              <text x={zAx[0] + 6} y={zAx[1]} fill="var(--diagram-muted)" fontSize={11}>z</text>
+
+              {/* Position vector r */}
+              <line x1={oPt[0]} y1={oPt[1]} x2={pPt[0]} y2={pPt[1]} stroke="var(--diagram-muted)" strokeWidth={1.6} strokeDasharray="4 3" />
+
+              {/* Rotating triad */}
+              <line x1={pPt[0]} y1={pPt[1]} x2={e1Pt[0]} y2={e1Pt[1]} stroke="var(--diagram-blue)" strokeWidth={2.6} />
+              <line x1={pPt[0]} y1={pPt[1]} x2={e2Pt[0]} y2={e2Pt[1]} stroke="var(--diagram-emerald)" strokeWidth={2.6} />
+              <line x1={pPt[0]} y1={pPt[1]} x2={e3Pt[0]} y2={e3Pt[1]} stroke="var(--diagram-rose)" strokeWidth={2.6} />
+
+              <text x={e1Pt[0] + 6} y={e1Pt[1]} fill="var(--diagram-blue)" fontSize={12} fontWeight={700}>e_r</text>
+              <text x={e2Pt[0] + 6} y={e2Pt[1]} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>
+                {coordMode === 'cylindrical' ? 'e_θ' : 'e_θ'}
+              </text>
+              <text x={e3Pt[0] + 6} y={e3Pt[1]} fill="var(--diagram-rose)" fontSize={12} fontWeight={700}>
+                {coordMode === 'cylindrical' ? 'e_z' : 'e_φ'}
+              </text>
+
+              <circle cx={pPt[0]} cy={pPt[1]} r={5.5} fill="var(--diagram-amber)" stroke="var(--diagram-surface)" strokeWidth={1.6} />
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['spherical', 'Spherical'],
+                ['cylindrical', 'Cylindrical'],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setCoordMode(m)}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  coordMode === m
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="curv-r" className="font-medium text-slate-700 dark:text-slate-200">
+                Radius <KatexInline tex="r" />
+              </label>
+              <span className="font-semibold tabular-nums">{rVal.toFixed(2)}</span>
+            </div>
+            <input
+              id="curv-r"
+              type="range"
+              min={0.5}
+              max={1.6}
+              step={0.05}
+              value={rVal}
+              onChange={(e) => setRVal(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          {coordMode === 'spherical' && (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="curv-th" className="font-medium text-slate-700 dark:text-slate-200">
+                  Colatitude <KatexInline tex="\theta" />
+                </label>
+                <span className="font-semibold tabular-nums">{thetaDeg}&deg;</span>
+              </div>
+              <input
+                id="curv-th"
+                type="range"
+                min={10}
+                max={170}
+                step={2}
+                value={thetaDeg}
+                onChange={(e) => setThetaDeg(parseInt(e.target.value, 10))}
+                className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+              />
+            </div>
+          )}
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="curv-ph" className="font-medium text-slate-700 dark:text-slate-200">
+                Azimuth <KatexInline tex={coordMode === 'spherical' ? '\\phi' : '\\theta'} />
+              </label>
+              <span className="font-semibold tabular-nums">{phiDeg}&deg;</span>
+            </div>
+            <input
+              id="curv-ph"
+              type="range"
+              min={0}
+              max={350}
+              step={5}
+              value={phiDeg}
+              onChange={(e) => setPhiDeg(parseInt(e.target.value, 10))}
+              className="mt-1.5 w-full accent-rose-700 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Scale factors <KatexInline tex="(h_1, h_2, h_3)" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">
+                (1.00, {data.h2.toFixed(2)}, {data.h3.toFixed(2)})
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Volume factor <KatexInline tex="h_1 h_2 h_3" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{data.jac.toFixed(3)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type FourierWavePreset = 'square' | 'sawtooth' | 'triangle';
+
+function FourierPartialSumsVisual() {
+  const [wave, setWave] = useState<FourierWavePreset>('square');
+  const [numHarmonics, setNumHarmonics] = useState(5);
+  const [periodScale, setPeriodScale] = useState(1.0);
+
+  const L = Math.PI * periodScale;
+
+  const { exactPts, approxPts, harmonics, rmsError } = useMemo(() => {
+    const evalExact = (x: number): number => {
+      const u = ((((x + L) % (2 * L)) + 2 * L) % (2 * L)) - L;
+      if (wave === 'square') return u >= 0 ? 1 : -1;
+      if (wave === 'sawtooth') return u / L;
+      return 1 - (2 * Math.abs(u)) / L;
+    };
+
+    const coeffs: Array<{ n: number; amp: number; kind: 'cos' | 'sin' }> = [];
+    for (let n = 1; n <= Math.max(numHarmonics, 8); n += 1) {
+      if (wave === 'square') {
+        coeffs.push({ n, amp: n % 2 === 1 ? 4 / (n * Math.PI) : 0, kind: 'sin' });
+      } else if (wave === 'sawtooth') {
+        coeffs.push({ n, amp: (2 * (n % 2 === 1 ? 1 : -1)) / (n * Math.PI), kind: 'sin' });
+      } else {
+        coeffs.push({ n, amp: n % 2 === 1 ? 8 / (Math.PI * Math.PI * n * n) : 0, kind: 'cos' });
+      }
+    }
+
+    const evalApprox = (x: number): number => {
+      let s = 0;
+      for (let n = 1; n <= numHarmonics; n += 1) {
+        const c = coeffs[n - 1];
+        if (!c || c.amp === 0) continue;
+        const arg = (n * Math.PI * x) / L;
+        s += c.kind === 'sin' ? c.amp * Math.sin(arg) : c.amp * Math.cos(arg);
+      }
+      return s;
+    };
+
+    const samples = 240;
+    const xMin = -1.25 * L;
+    const xMax = 1.25 * L;
+    const exPts: Array<[number, number]> = [];
+    const apPts: Array<[number, number]> = [];
+    let errSq = 0;
+    for (let i = 0; i <= samples; i += 1) {
+      const x = xMin + ((xMax - xMin) * i) / samples;
+      const fx = evalExact(x);
+      const sx = evalApprox(x);
+      exPts.push([x, fx]);
+      apPts.push([x, sx]);
+      errSq += (fx - sx) * (fx - sx);
+    }
+    return {
+      exactPts: exPts,
+      approxPts: apPts,
+      harmonics: coeffs.slice(0, 8),
+      rmsError: Math.sqrt(errSq / (samples + 1)),
+    };
+  }, [wave, numHarmonics, L]);
+
+  const w = 640;
+  const h = 290;
+  const padL = 44;
+  const padR = 20;
+  const padT = 22;
+  const padB = 34;
+  const xMin = -1.25 * L;
+  const xMax = 1.25 * L;
+  const yMin = -1.45;
+  const yMax = 1.45;
+  const sx = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * (w - padL - padR);
+  const sy = (y: number) => padT + ((yMax - y) / (yMax - yMin)) * (h - padT - padB);
+
+  const toPath = (pts: Array<[number, number]>, breakJumps = false) =>
+    pts
+      .map(([x, y], idx) => {
+        if (idx === 0) return `M ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
+        const prevY = pts[idx - 1][1];
+        const cmd = breakJumps && Math.abs(y - prevY) > 0.9 ? 'M' : 'L';
+        return `${cmd} ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
+      })
+      .join(' ');
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Trigonometric Fourier Partial Sums <KatexInline tex="S_N(x)" />
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            RMS Error = {rmsError.toFixed(4)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              wave === 'square'
+                ? String.raw`S_N(x) = \dfrac{4}{\pi}\sum_{k=0}^{\lfloor(N-1)/2\rfloor}\dfrac{\sin\!\bigl((2k+1)\pi x/L\bigr)}{2k+1}`
+                : wave === 'sawtooth'
+                ? String.raw`S_N(x) = \dfrac{2}{\pi}\sum_{n=1}^{N}\dfrac{(-1)^{n+1}}{n}\sin\!\left(\dfrac{n\pi x}{L}\right)`
+                : String.raw`S_N(x) = \dfrac{8}{\pi^2}\sum_{k=0}^{\lfloor(N-1)/2\rfloor}\dfrac{\cos\!\bigl((2k+1)\pi x/L\bigr)}{(2k+1)^2}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Target periodic waveform and Fourier partial sum S_N(x)"
+              className="h-auto w-full select-none"
+            >
+              <line x1={padL} y1={sy(0)} x2={w - padR} y2={sy(0)} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              <line x1={sx(0)} y1={padT} x2={sx(0)} y2={h - padB} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              {[-L, L].map((xv) => (
+                <line
+                  key={xv}
+                  x1={sx(xv)}
+                  y1={padT}
+                  x2={sx(xv)}
+                  y2={h - padB}
+                  stroke="var(--diagram-faint)"
+                  strokeWidth={1.1}
+                  strokeDasharray="4 4"
+                />
+              ))}
+
+              <path d={toPath(exactPts, wave !== 'triangle')} fill="none" stroke="var(--diagram-muted)" strokeWidth={1.8} strokeDasharray="5 4" />
+              <path d={toPath(approxPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+
+              <text x={sx(-L)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>-L</text>
+              <text x={sx(0)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>0</text>
+              <text x={sx(L)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>+L</text>
+              <text x={padL - 8} y={sy(1) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>+1</text>
+              <text x={padL - 8} y={sy(-1) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>-1</text>
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-slate-500" />
+                Target <KatexInline tex="f(x)" />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
+                Partial Sum <KatexInline tex="S_N(x)" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['square', 'Square'],
+                ['sawtooth', 'Sawtooth'],
+                ['triangle', 'Triangle'],
+              ] as const
+            ).map(([wid, label]) => (
+              <button
+                key={wid}
+                type="button"
+                onClick={() => setWave(wid)}
+                className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  wave === wid
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="fourier-n" className="font-medium text-slate-700 dark:text-slate-200">
+                Harmonics <KatexInline tex="N" />
+              </label>
+              <span className="font-semibold tabular-nums">{numHarmonics}</span>
+            </div>
+            <input
+              id="fourier-n"
+              type="range"
+              min={1}
+              max={25}
+              step={1}
+              value={numHarmonics}
+              onChange={(e) => setNumHarmonics(parseInt(e.target.value, 10))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="fourier-l" className="font-medium text-slate-700 dark:text-slate-200">
+                Half-Period <KatexInline tex="L/\pi" />
+              </label>
+              <span className="font-semibold tabular-nums">{periodScale.toFixed(2)}</span>
+            </div>
+            <input
+              id="fourier-l"
+              type="range"
+              min={0.6}
+              max={1.5}
+              step={0.05}
+              value={periodScale}
+              onChange={(e) => setPeriodScale(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <p className="font-semibold text-slate-700 dark:text-slate-200">First 8 Harmonic Amplitudes</p>
+            <div className="grid grid-cols-4 gap-1.5 pt-1">
+              {harmonics.map((hm) => (
+                <div key={hm.n} className="rounded bg-white px-2 py-1 text-center dark:bg-slate-900">
+                  <div className="text-[10.5px] text-slate-500 dark:text-slate-400">n={hm.n}</div>
+                  <div className={`font-semibold ${hm.n <= numHarmonics ? 'text-blue-700 dark:text-blue-400' : 'text-slate-400'}`}>
+                    {Math.abs(hm.amp).toFixed(2)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type SymmetryExtMode = 'half-sine' | 'half-cosine' | 'gibbs-zoom';
+
+function FourierSymmetryGibbsVisual() {
+  const [extMode, setExtMode] = useState<SymmetryExtMode>('half-sine');
+  const [nTerms, setNTerms] = useState(9);
+
+  const { exactPts, seriesPts, maxOvershootPct, decayExponent } = useMemo(() => {
+    const L = Math.PI;
+    const evalBaseRamp = (x: number): number => {
+      if (extMode === 'gibbs-zoom') {
+        return x >= 0 ? 1 : -1;
+      }
+      if (extMode === 'half-sine') {
+        const u = ((((x + L) % (2 * L)) + 2 * L) % (2 * L)) - L;
+        return u / L;
+      }
+      const u = ((((x + L) % (2 * L)) + 2 * L) % (2 * L)) - L;
+      return Math.abs(u) / L;
+    };
+
+    const evalSeries = (x: number): number => {
+      if (extMode === 'gibbs-zoom') {
+        let s = 0;
+        for (let k = 0; k < nTerms; k += 1) {
+          const m = 2 * k + 1;
+          s += (4 / (m * Math.PI)) * Math.sin(m * x);
+        }
+        return s;
+      }
+      if (extMode === 'half-sine') {
+        let s = 0;
+        for (let n = 1; n <= nTerms; n += 1) {
+          s += ((2 * (n % 2 === 1 ? 1 : -1)) / (n * Math.PI)) * Math.sin(n * x);
+        }
+        return s;
+      }
+      let s = 0.5;
+      for (let n = 1; n <= nTerms; n += 1) {
+        if (n % 2 === 1) {
+          s += (-4 / (Math.PI * Math.PI * n * n)) * Math.cos(n * x);
+        }
+      }
+      return s;
+    };
+
+    const xMin = extMode === 'gibbs-zoom' ? -1.1 : -Math.PI;
+    const xMax = extMode === 'gibbs-zoom' ? 1.1 : Math.PI;
+    const samples = 240;
+    const ex: Array<[number, number]> = [];
+    const sr: Array<[number, number]> = [];
+    let peak = 0;
+    for (let i = 0; i <= samples; i += 1) {
+      const x = xMin + ((xMax - xMin) * i) / samples;
+      const fx = evalBaseRamp(x);
+      const sx = evalSeries(x);
+      ex.push([x, fx]);
+      sr.push([x, sx]);
+      if (extMode === 'gibbs-zoom' && x > 0) peak = Math.max(peak, sx);
+      if (extMode === 'half-sine' && x > 0 && x < Math.PI) peak = Math.max(peak, sx);
+    }
+    const overshoot =
+      extMode === 'gibbs-zoom'
+        ? Math.max(0, ((peak - 1) / 2) * 100)
+        : extMode === 'half-sine'
+        ? Math.max(0, ((peak - 1) / 2) * 100)
+        : 0;
+    return {
+      exactPts: ex,
+      seriesPts: sr,
+      maxOvershootPct: overshoot,
+      decayExponent: extMode === 'half-cosine' ? 'O(1/n^2)' : 'O(1/n)',
+    };
+  }, [extMode, nTerms]);
+
+  const w = 640;
+  const h = 290;
+  const padL = 44;
+  const padR = 20;
+  const padT = 22;
+  const padB = 34;
+  const xMin = extMode === 'gibbs-zoom' ? -1.1 : -Math.PI;
+  const xMax = extMode === 'gibbs-zoom' ? 1.1 : Math.PI;
+  const yMin = extMode === 'half-cosine' ? -0.15 : -1.35;
+  const yMax = extMode === 'half-cosine' ? 1.25 : 1.35;
+  const sx = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * (w - padL - padR);
+  const sy = (y: number) => padT + ((yMax - y) / (yMax - yMin)) * (h - padT - padB);
+
+  const toPath = (pts: Array<[number, number]>, breakJumps = false) =>
+    pts
+      .map(([x, y], idx) => {
+        if (idx === 0) return `M ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
+        const prevY = pts[idx - 1][1];
+        const cmd = breakJumps && Math.abs(y - prevY) > 0.7 ? 'M' : 'L';
+        return `${cmd} ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
+      })
+      .join(' ');
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Half-Range Extensions &amp; Gibbs Overshoot
+          </p>
+          <span className="text-[13px] font-semibold text-amber-700 tabular-nums dark:text-amber-400">
+            {extMode === 'half-cosine'
+              ? `Continuous (0% overshoot) · ${decayExponent}`
+              : `Overshoot ≈ ${maxOvershootPct.toFixed(2)}% of jump · ${decayExponent}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              extMode === 'half-sine'
+                ? String.raw`\text{Odd Extension of } f(x) = x/\pi \text{ on } [0,\pi] \implies \text{jump at } x = \pm\pi, \;\; b_n = O(1/n)`
+                : extMode === 'half-cosine'
+                ? String.raw`\text{Even Extension of } f(x) = x/\pi \text{ on } [0,\pi] \implies |x|/\pi \text{ (continuous corners)}, \;\; a_n = O(1/n^2)`
+                : String.raw`\text{Gibbs Peak near Jump } x=0^+: \; S_N(\pi/2N) \to \dfrac{2}{\pi}\operatorname{Si}(\pi) \approx 1.179 \;\; (\approx 8.95\% \text{ of jump})`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Half-range Fourier sine/cosine extensions and Gibbs overshoot near discontinuities"
+              className="h-auto w-full select-none"
+            >
+              <line x1={padL} y1={sy(0)} x2={w - padR} y2={sy(0)} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              <line x1={sx(0)} y1={padT} x2={sx(0)} y2={h - padB} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+              {extMode !== 'gibbs-zoom' && (
+                <rect
+                  x={sx(0)}
+                  y={padT}
+                  width={sx(Math.PI) - sx(0)}
+                  height={h - padT - padB}
+                  fill="var(--diagram-emerald)"
+                  fillOpacity={0.07}
+                />
+              )}
+
+              <path d={toPath(exactPts, extMode !== 'half-cosine')} fill="none" stroke="var(--diagram-muted)" strokeWidth={1.8} strokeDasharray="5 4" />
+              <path d={toPath(seriesPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+
+              {/* Dirichlet midpoint marker at x = 0 */}
+              {extMode === 'gibbs-zoom' && (
+                <>
+                  <circle cx={sx(0)} cy={sy(0)} r={4.5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+                  <line x1={padL} y1={sy(1.17898)} x2={w - padR} y2={sy(1.17898)} stroke="var(--diagram-amber)" strokeWidth={1.2} strokeDasharray="4 4" />
+                  <text x={w - padR - 4} y={sy(1.17898) - 5} textAnchor="end" fill="var(--diagram-amber)" fontSize={11} fontWeight={600}>
+                    Gibbs limit 1.179
+                  </text>
+                </>
+              )}
+
+              <text x={sx(0)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>0</text>
+              <text x={padL - 8} y={sy(1) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>+1</text>
+              <text x={padL - 8} y={sy(0) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>0</text>
+              {extMode !== 'half-cosine' && (
+                <text x={padL - 8} y={sy(-1) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>-1</text>
+              )}
+              {extMode !== 'gibbs-zoom' && (
+                <>
+                  <text x={sx(-Math.PI)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>-L</text>
+                  <text x={sx(Math.PI)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>+L</text>
+                  <text x={sx(Math.PI / 2)} y={padT + 14} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11} fontWeight={600}>
+                    Physical Domain [0, L]
+                  </text>
+                  <text x={sx(-Math.PI / 2)} y={padT + 14} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    {extMode === 'half-sine' ? 'Odd Extension' : 'Even Extension'}
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['half-sine', 'Odd Half-Range (Sine)'],
+                ['half-cosine', 'Even Half-Range (Cosine)'],
+                ['gibbs-zoom', 'Gibbs Jump Zoom (x = 0)'],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setExtMode(m)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  extMode === m
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="gibbs-n" className="font-medium text-slate-700 dark:text-slate-200">
+                Harmonic Terms <KatexInline tex="N" />
+              </label>
+              <span className="font-semibold tabular-nums">{nTerms}</span>
+            </div>
+            <input
+              id="gibbs-n"
+              type="range"
+              min={1}
+              max={35}
+              step={1}
+              value={nTerms}
+              onChange={(e) => setNTerms(parseInt(e.target.value, 10))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
+            <div className="flex items-center justify-between">
+              <span>Boundary at 0, L</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">
+                {extMode === 'half-cosine' ? "f'(0)=f'(L)=0" : 'f(0)=f(L)=0'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Decay Rate</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                {extMode === 'half-cosine' ? '1 / n² (fast)' : '1 / n (slow)'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type ComplexSignalId = 'pulse' | 'exponential' | 'cosine';
+
+function FourierComplexParsevalVisual() {
+  const [sigId, setSigId] = useState<ComplexSignalId>('pulse');
+  const [cutoffN, setCutoffN] = useState(5);
+  const [shiftX0, setShiftX0] = useState(0);
+
+  const { spectrum, totalEnergy, capturedEnergy, pctCaptured } = useMemo(() => {
+    const computeCn = (n: number): { re: number; im: number } => {
+      if (sigId === 'pulse') {
+        const c0 = n === 0 ? 0.5 : Math.sin((n * Math.PI) / 2) / (n * Math.PI);
+        const phase = -n * shiftX0;
+        return { re: c0 * Math.cos(phase), im: c0 * Math.sin(phase) };
+      }
+      if (sigId === 'exponential') {
+        // f(x) = e^{-|x|} on [-pi, pi]
+        const denom = 1 + n * n;
+        const c0 = ((1 - Math.exp(-Math.PI) * (n % 2 === 0 ? 1 : -1)) / (Math.PI * denom));
+        const phase = -n * shiftX0;
+        return { re: c0 * Math.cos(phase), im: c0 * Math.sin(phase) };
+      }
+      const c0 = Math.abs(n) === 2 ? 0.5 : Math.abs(n) === 1 ? 0.25 : 0;
+      const phase = -n * shiftX0;
+      return { re: c0 * Math.cos(phase), im: c0 * Math.sin(phase) };
+    };
+
+    const items: Array<{ n: number; mag: number; phase: number }> = [];
+    let cap = 0;
+    for (let n = -8; n <= 8; n += 1) {
+      const { re, im } = computeCn(n);
+      const mag = Math.hypot(re, im);
+      const phase = Math.atan2(im, re);
+      items.push({ n, mag, phase });
+      if (Math.abs(n) <= cutoffN) cap += mag * mag;
+    }
+
+    let fullEnergy = 0;
+    if (sigId === 'pulse') {
+      fullEnergy = 0.5;
+    } else if (sigId === 'exponential') {
+      fullEnergy = (1 - Math.exp(-2 * Math.PI)) / (2 * Math.PI);
+    } else {
+      fullEnergy = 2 * (0.25 * 0.25 + 0.5 * 0.5);
+    }
+    const pct = fullEnergy > 0 ? Math.min(100, (cap / fullEnergy) * 100) : 100;
+    return { spectrum: items, totalEnergy: fullEnergy, capturedEnergy: cap, pctCaptured: pct };
+  }, [sigId, cutoffN, shiftX0]);
+
+  const w = 640;
+  const h = 285;
+  const padL = 46;
+  const padR = 24;
+  const padT = 26;
+  const padB = 40;
+  const barStep = (w - padL - padR) / 17;
+  const maxMag = Math.max(...spectrum.map((s) => s.mag), 0.55);
+  const baseLine = h - padB;
+  const plotH = baseLine - padT;
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Two-Sided Complex Spectrum <KatexInline tex="|c_n|" /> &amp; Parseval Power
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            Captured Power = {pctCaptured.toFixed(1)}%
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`f(x - x_0) = \sum_{n=-\infty}^{\infty} \bigl(c_n e^{-i n x_0}\bigr)e^{i n x}, \qquad \dfrac{1}{2\pi}\int_{-\pi}^{\pi} |f(x)|^2\,dx = \sum_{n=-\infty}^{\infty} |c_n|^2`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Two-sided Fourier magnitude spectrum for modes n = -8 to +8"
+              className="h-auto w-full select-none"
+            >
+              <line x1={padL} y1={baseLine} x2={w - padR} y2={baseLine} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+              <line x1={padL + 8.5 * barStep} y1={padT} x2={padL + 8.5 * barStep} y2={baseLine} stroke="var(--diagram-faint)" strokeWidth={1.1} strokeDasharray="4 4" />
+
+              {spectrum.map((item, idx) => {
+                const bx = padL + idx * barStep + barStep * 0.2;
+                const bw = barStep * 0.6;
+                const bh = (item.mag / maxMag) * (plotH - 12);
+                const active = Math.abs(item.n) <= cutoffN;
+                return (
+                  <g key={item.n}>
+                    <rect
+                      x={bx}
+                      y={baseLine - bh}
+                      width={bw}
+                      height={Math.max(2, bh)}
+                      rx={2}
+                      fill={active ? 'var(--diagram-blue)' : 'var(--diagram-faint)'}
+                      fillOpacity={active ? 0.85 : 0.45}
+                    />
+                    <text
+                      x={bx + bw / 2}
+                      y={baseLine + 14}
+                      textAnchor="middle"
+                      fill={active ? 'var(--diagram-blue)' : 'var(--diagram-muted)'}
+                      fontSize={10.5}
+                      fontWeight={active ? 700 : 400}
+                    >
+                      {item.n}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <text x={w / 2} y={h - 6} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                Mode index n (Conjugate symmetry: |c₋ₙ| = |cₙ| for real signals)
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['pulse', 'Boxcar Pulse (50% Duty)'],
+                ['exponential', 'Symmetric Exponential'],
+                ['cosine', 'Dual-Mode Beat cos(x)/2 + cos(2x)'],
+              ] as const
+            ).map(([sid, label]) => (
+              <button
+                key={sid}
+                type="button"
+                onClick={() => setSigId(sid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  sigId === sid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+                {sid === 'exponential' && (
+                  <>
+                    {' '}
+                    <KatexInline tex="e^{-|x|}" />
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="parseval-n" className="font-medium text-slate-700 dark:text-slate-200">
+                Bandwidth Cutoff <KatexInline tex="|n| \le N" />
+              </label>
+              <span className="font-semibold tabular-nums">{cutoffN}</span>
+            </div>
+            <input
+              id="parseval-n"
+              type="range"
+              min={0}
+              max={8}
+              step={1}
+              value={cutoffN}
+              onChange={(e) => setCutoffN(parseInt(e.target.value, 10))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="parseval-shift" className="font-medium text-slate-700 dark:text-slate-200">
+                Spatial Shift <KatexInline tex="x_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{shiftX0.toFixed(2)} rad</span>
+            </div>
+            <input
+              id="parseval-shift"
+              type="range"
+              min={-1.5}
+              max={1.5}
+              step={0.1}
+              value={shiftX0}
+              onChange={(e) => setShiftX0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Sum <KatexInline tex="\sum_{-N}^N |c_n|^2" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{capturedEnergy.toFixed(4)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Exact Mean Power</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{totalEnergy.toFixed(4)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type FTTransformPreset = 'gaussian' | 'fid-lorentzian' | 'boxcar-sinc';
+
+function FourierTransformPairsVisual() {
+  const [preset, setPreset] = useState<FTTransformPreset>('fid-lorentzian');
+  const [decayA, setDecayA] = useState(0.8);
+  const [omega0, setOmega0] = useState(2.8);
+
+  const { timePts, freqPts, fwhm } = useMemo(() => {
+    const tPts: Array<[number, number]> = [];
+    const fPts: Array<[number, number]> = [];
+    const n = 200;
+
+    if (preset === 'gaussian') {
+      for (let i = 0; i <= n; i += 1) {
+        const t = -3.6 + (7.2 * i) / n;
+        tPts.push([t, Math.exp(-decayA * t * t)]);
+        const w = -6 + (12 * i) / n;
+        const gHat = Math.sqrt(Math.PI / decayA) * Math.exp(-(w * w) / (4 * decayA));
+        fPts.push([w, gHat]);
+      }
+      return {
+        timePts: tPts,
+        freqPts: fPts,
+        fwhm: 4 * Math.sqrt(decayA * Math.LN2),
+      };
+    }
+
+    if (preset === 'fid-lorentzian') {
+      for (let i = 0; i <= n; i += 1) {
+        const t = -0.4 + (4.4 * i) / n;
+        const val = t >= 0 ? Math.exp(-decayA * t) * Math.cos(omega0 * t) : 0;
+        tPts.push([t, val]);
+        const w = -6 + (12 * i) / n;
+        // Real absorption part of 1/(a + i(w - w0)) + 1/(a + i(w + w0))
+        const absPlus = decayA / (decayA * decayA + Math.pow(w - omega0, 2));
+        const absMinus = decayA / (decayA * decayA + Math.pow(w + omega0, 2));
+        fPts.push([w, 0.5 * (absPlus + absMinus)]);
+      }
+      return {
+        timePts: tPts,
+        freqPts: fPts,
+        fwhm: 2 * decayA,
+      };
+    }
+
+    // boxcar-sinc: rect of half-width T = 1 / decayA
+    const halfT = Math.min(2.6, 1.4 / decayA);
+    for (let i = 0; i <= n; i += 1) {
+      const t = -3.2 + (6.4 * i) / n;
+      tPts.push([t, Math.abs(t) <= halfT ? 1 : 0]);
+      const w = -6 + (12 * i) / n;
+      const val = Math.abs(w) < 1e-4 ? 2 * halfT : (2 * Math.sin(w * halfT)) / w;
+      fPts.push([w, val]);
+    }
+    return {
+      timePts: tPts,
+      freqPts: fPts,
+      fwhm: (3.79 / halfT),
+    };
+  }, [preset, decayA, omega0]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 320;
+
+  const mapBox = (pts: Array<[number, number]>, x0: number, x1: number, yMin: number, yMax: number) => {
+    const txMin = pts[0][0];
+    const txMax = pts[pts.length - 1][0];
+    return pts
+      .map(([xv, yv], i) => {
+        const px = x0 + ((xv - txMin) / (txMax - txMin)) * (x1 - x0);
+        const py = 30 + ((yMax - yv) / (yMax - yMin)) * (h - 68);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+  };
+
+  const maxFreqY = Math.max(...freqPts.map((p) => p[1]), 1.2);
+  const minFreqY = Math.min(...freqPts.map((p) => p[1]), -0.15);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Time-Domain Signal vs. Continuous Fourier Spectrum
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            Linewidth Δω ≈ {fwhm.toFixed(2)} rad/s
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'fid-lorentzian'
+                ? String.raw`\mathcal{F}\!\bigl\{u(t)e^{-a t}\cos(\omega_0 t)\bigr\} \;\xrightarrow{\;\mathrm{Re}\;}\; \text{Lorentzian NMR Peaks at } \pm\omega_0 \text{ (FWHM} = 2a\text{)}`
+                : preset === 'gaussian'
+                ? String.raw`e^{-a t^2} \;\xleftrightarrow{\;\mathcal{F}\;}\; \sqrt{\dfrac{\pi}{a}}\,e^{-\omega^2 / (4a)} \qquad (\text{narrow time} \iff \text{wide spectrum})`
+                : String.raw`\Pi(t/2T) \;\xleftrightarrow{\;\mathcal{F}\;}\; 2T\,\operatorname{sinc}(\omega T) = \dfrac{2\sin(\omega T)}{\omega}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Dual panel showing time-domain signal f(t) and frequency-domain Fourier transform"
+              className="h-auto w-full select-none"
+            >
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={155} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Time Domain f(t)
+              </text>
+              <text x={485} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Frequency Domain Re F(ω)
+              </text>
+
+              <line x1={22} y1={30 + ((1.15 - 0) / (1.15 - (-1.1))) * (h - 68)} x2={midX - 18} y2={30 + ((1.15 - 0) / (1.15 - (-1.1))) * (h - 68)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={midX + 18} y1={30 + ((maxFreqY * 1.1 - 0) / (maxFreqY * 1.1 - (minFreqY - 0.1))) * (h - 68)} x2={w - 20} y2={30 + ((maxFreqY * 1.1 - 0) / (maxFreqY * 1.1 - (minFreqY - 0.1))) * (h - 68)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line
+                x1={22 + ((0 - timePts[0][0]) / (timePts[timePts.length - 1][0] - timePts[0][0])) * (midX - 40)}
+                y1={28}
+                x2={22 + ((0 - timePts[0][0]) / (timePts[timePts.length - 1][0] - timePts[0][0])) * (midX - 40)}
+                y2={h - 28}
+                stroke="var(--diagram-faint)"
+                strokeWidth={1}
+                strokeDasharray="3 3"
+              />
+              <line x1={(midX + 18 + w - 20) / 2} y1={28} x2={(midX + 18 + w - 20) / 2} y2={h - 28} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="3 3" />
+              <path d={mapBox(timePts, 22, midX - 18, -1.1, 1.15)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.3} />
+              <path d={mapBox(freqPts, midX + 18, w - 20, minFreqY - 0.1, maxFreqY * 1.1)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.3} />
+
+              <text x={155} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t</text>
+              <text x={485} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>ω</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['fid-lorentzian', 'Damped FID ↔ Lorentzian (NMR)'],
+                ['gaussian', 'Gaussian ↔ Gaussian'],
+                ['boxcar-sinc', 'Rect Pulse ↔ Sinc Spectrum'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ft-decay" className="font-medium text-slate-700 dark:text-slate-200">
+                {preset === 'fid-lorentzian' ? 'Relaxation Rate a' : preset === 'gaussian' ? 'Compression a' : 'Inverse Width a'}
+              </label>
+              <span className="font-semibold tabular-nums">{decayA.toFixed(2)}</span>
+            </div>
+            <input
+              id="ft-decay"
+              type="range"
+              min={0.3}
+              max={2.0}
+              step={0.05}
+              value={decayA}
+              onChange={(e) => setDecayA(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          {preset === 'fid-lorentzian' && (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="ft-w0" className="font-medium text-slate-700 dark:text-slate-200">
+                  Resonance <KatexInline tex="\omega_0" />
+                </label>
+                <span className="font-semibold tabular-nums">{omega0.toFixed(2)} rad/s</span>
+              </div>
+              <input
+                id="ft-w0"
+                type="range"
+                min={0.5}
+                max={4.5}
+                step={0.1}
+                value={omega0}
+                onChange={(e) => setOmega0(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type ConvUncMode = 'uncertainty' | 'convolution';
+
+function FourierConvolutionUncertaintyVisual() {
+  const [mode, setMode] = useState<ConvUncMode>('uncertainty');
+  const [sigmaX, setSigmaX] = useState(0.85);
+  const [convWidth, setConvWidth] = useState(0.9);
+
+  const sigmaP = 0.5 / sigmaX;
+
+  const { leftPts, rightPts } = useMemo(() => {
+    const n = 180;
+    const lPts: Array<[number, number]> = [];
+    const rPts: Array<[number, number]> = [];
+
+    if (mode === 'uncertainty') {
+      for (let i = 0; i <= n; i += 1) {
+        const x = -3.4 + (6.8 * i) / n;
+        const probX = (1 / (Math.sqrt(2 * Math.PI) * sigmaX)) * Math.exp(-(x * x) / (2 * sigmaX * sigmaX));
+        lPts.push([x, probX]);
+
+        const p = -3.4 + (6.8 * i) / n;
+        const probP = (1 / (Math.sqrt(2 * Math.PI) * sigmaP)) * Math.exp(-(p * p) / (2 * sigmaP * sigmaP));
+        rPts.push([p, probP]);
+      }
+      return { leftPts: lPts, rightPts: rPts };
+    }
+
+    // Convolution: Rect[-1, 1] * Rect[-convWidth, convWidth] / (2*convWidth)
+    const a = 1.0;
+    const b = convWidth;
+    for (let i = 0; i <= n; i += 1) {
+      const t = -2.6 + (5.2 * i) / n;
+      lPts.push([t, Math.abs(t) <= a ? 1 : 0]);
+      // Normalized box kernel smoothed output
+      const lo = Math.max(-a, t - b);
+      const hi = Math.min(a, t + b);
+      const conv = hi > lo ? (hi - lo) / (2 * b) : 0;
+      rPts.push([t, conv]);
+    }
+    return { leftPts: lPts, rightPts: rPts };
+  }, [mode, sigmaX, sigmaP, convWidth]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 320;
+  const maxY = mode === 'uncertainty' ? Math.max(1.05, ...leftPts.map((p) => p[1]), ...rightPts.map((p) => p[1])) : 1.25;
+
+  const mapPanel = (pts: Array<[number, number]>, x0: number, x1: number) => {
+    const xMin = pts[0][0];
+    const xMax = pts[pts.length - 1][0];
+    return pts
+      .map(([xv, yv], i) => {
+        const px = x0 + ((xv - xMin) / (xMax - xMin)) * (x1 - x0);
+        const py = 32 + ((maxY - yv) / maxY) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+  };
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'uncertainty'
+              ? 'Fourier Duality & Heisenberg Uncertainty (ħ = 1)'
+              : 'Slit-Function Convolution Broadening'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'uncertainty'
+              ? `Δx · Δp = ${(sigmaX * sigmaP).toFixed(2)} = ħ/2`
+              : `Output Base Half-Width = ${(1 + convWidth).toFixed(2)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'uncertainty'
+                ? String.raw`\Delta x\,\Delta p \ge \dfrac{\hbar}{2}, \qquad \sigma_p = \dfrac{\hbar}{2\sigma_x} \;\; (\text{minimum uncertainty for Gaussians})`
+                : String.raw`(f * g)(t) = \int_{-\infty}^{\infty} f(\tau)g(t-\tau)\,d\tau \;\xleftrightarrow{\;\mathcal{F}\;}\; \hat{f}(\omega)\,\hat{g}(\omega)`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Position vs momentum probability distributions or convolution broadening"
+              className="h-auto w-full select-none"
+            >
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <line x1={22} y1={h - 38} x2={midX - 18} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={midX + 18} y1={h - 38} x2={w - 22} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={(22 + midX - 18) / 2} y1={28} x2={(22 + midX - 18) / 2} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="3 3" />
+              <line x1={(midX + 18 + w - 22) / 2} y1={28} x2={(midX + 18 + w - 22) / 2} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="3 3" />
+
+              <text x={155} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                {mode === 'uncertainty' ? 'Position |ψ(x)|²' : 'Raw Spectrum f(t)'}
+              </text>
+              <text x={485} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                {mode === 'uncertainty' ? 'Momentum |φ(p)|²' : 'Convolved (f * g)(t)'}
+              </text>
+
+              <path d={mapPanel(leftPts, 22, midX - 18)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+              <path d={mapPanel(rightPts, midX + 18, w - 22)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+
+              <text x={155} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                {mode === 'uncertainty' ? `x (Δx = ${sigmaX.toFixed(2)})` : 't (box width = 2.00)'}
+              </text>
+              <text x={485} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                {mode === 'uncertainty' ? `p (Δp = ${sigmaP.toFixed(2)})` : `t (slit half-width = ${convWidth.toFixed(2)})`}
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            {(
+              [
+                ['uncertainty', 'Uncertainty'],
+                ['convolution', 'Convolution'],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  mode === m
+                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {mode === 'uncertainty' ? (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="unc-sx" className="font-medium text-slate-700 dark:text-slate-200">
+                  Position Spread <KatexInline tex="\Delta x" />
+                </label>
+                <span className="font-semibold tabular-nums">{sigmaX.toFixed(2)}</span>
+              </div>
+              <input
+                id="unc-sx"
+                type="range"
+                min={0.35}
+                max={1.7}
+                step={0.05}
+                value={sigmaX}
+                onChange={(e) => setSigmaX(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+              />
+            </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="conv-b" className="font-medium text-slate-700 dark:text-slate-200">
+                  Slit Kernel Half-Width <KatexInline tex="b" />
+                </label>
+                <span className="font-semibold tabular-nums">{convWidth.toFixed(2)}</span>
+              </div>
+              <input
+                id="conv-b"
+                type="range"
+                min={0.2}
+                max={1.4}
+                step={0.05}
+                value={convWidth}
+                onChange={(e) => setConvWidth(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+              />
+            </div>
+          )}
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>{mode === 'uncertainty' ? 'Position Δx' : 'Signal Half-Width'}</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">
+                {mode === 'uncertainty' ? sigmaX.toFixed(3) : '1.000'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>{mode === 'uncertainty' ? 'Momentum Δp' : 'Total Support Half-Width'}</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                {mode === 'uncertainty' ? sigmaP.toFixed(3) : (1 + convWidth).toFixed(3)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type OdeSlopePreset = 'consecutive' | 'logistic' | 'integrating';
+
+function OdeSlopeIntegratingVisual() {
+  const [preset, setPreset] = useState<OdeSlopePreset>('consecutive');
+  const [rateK1, setRateK1] = useState(1.1);
+  const [rateK2, setRateK2] = useState(0.75);
+  const [y0, setY0] = useState(0.2);
+
+  const { fieldSegs, exactPts, eulerPts, peakTime, peakVal, endVal } = useMemo(() => {
+    const tMax = 6.0;
+    const slope = (t: number, y: number): number => {
+      if (preset === 'consecutive') return rateK1 * Math.exp(-rateK1 * t) - rateK2 * y;
+      if (preset === 'logistic') return rateK1 * y * (1 - y);
+      return rateK1 - (2 / (t + 1)) * y;
+    };
+
+    const evalExact = (t: number): number => {
+      if (preset === 'consecutive') {
+        if (Math.abs(rateK2 - rateK1) < 1e-3) {
+          return (y0 + rateK1 * t) * Math.exp(-rateK1 * t);
+        }
+        return (
+          y0 * Math.exp(-rateK2 * t) +
+          (rateK1 / (rateK2 - rateK1)) * (Math.exp(-rateK1 * t) - Math.exp(-rateK2 * t))
+        );
+      }
+      if (preset === 'logistic') {
+        if (y0 <= 1e-6) return 0;
+        return y0 / (y0 + (1 - y0) * Math.exp(-rateK1 * t));
+      }
+      return (rateK1 / 3) * (t + 1) + (y0 - rateK1 / 3) / Math.pow(t + 1, 2);
+    };
+
+    const yLimit =
+      preset === 'integrating'
+        ? Math.max(2.5, Math.ceil(((rateK1 * 7) / 3 + 0.4) * 2) / 2)
+        : 1.35;
+    const segs: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    for (let it = 0; it <= 12; it += 1) {
+      const t = 0.25 + (it * (tMax - 0.5)) / 12;
+      for (let iy = 0; iy <= 8; iy += 1) {
+        const y = 0.08 + (iy * (yLimit - 0.16)) / 8;
+        const m = slope(t, y);
+        const dt = 0.16;
+        const dy = m * dt;
+        const norm = Math.hypot(dt, dy * (tMax / yLimit) * 0.45);
+        const scale = 0.17 / Math.max(0.15, norm);
+        segs.push({
+          x1: t - dt * scale,
+          y1: y - dy * scale,
+          x2: t + dt * scale,
+          y2: y + dy * scale,
+        });
+      }
+    }
+
+    const ex: Array<[number, number]> = [];
+    let pVal = y0;
+    let pTime = 0;
+    for (let i = 0; i <= 160; i += 1) {
+      const t = (tMax * i) / 160;
+      const val = evalExact(t);
+      ex.push([t, val]);
+      if (val > pVal) {
+        pVal = val;
+        pTime = t;
+      }
+    }
+
+    const eu: Array<[number, number]> = [[0, y0]];
+    const hStep = 0.5;
+    let curY = y0;
+    for (let step = 0; step < 12; step += 1) {
+      const t = step * hStep;
+      curY += hStep * slope(t, curY);
+      eu.push([t + hStep, curY]);
+    }
+
+    return {
+      fieldSegs: segs,
+      exactPts: ex,
+      eulerPts: eu,
+      peakTime: pTime,
+      peakVal: pVal,
+      endVal: evalExact(tMax),
+    };
+  }, [preset, rateK1, rateK2, y0]);
+
+  const w = 640;
+  const h = 290;
+  const padL = 46;
+  const padR = 20;
+  const padT = 22;
+  const padB = 34;
+  const tMax = 6.0;
+  const yMax =
+    preset === 'integrating'
+      ? Math.max(2.5, Math.ceil(((rateK1 * 7) / 3 + 0.4) * 2) / 2)
+      : 1.35;
+  const sx = (t: number) => padL + (t / tMax) * (w - padL - padR);
+  const sy = (y: number) => padT + ((yMax - y) / (yMax + 0.05)) * (h - padT - padB);
+
+  const toPath = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, y], i) => `${i === 0 ? 'M' : 'L'} ${sx(t).toFixed(1)} ${sy(y).toFixed(1)}`)
+      .join(' ');
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Slope Field &amp; Integrating-Factor Trajectory
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {preset === 'consecutive'
+              ? `Peak [B] = ${peakVal.toFixed(3)} at t = ${peakTime.toFixed(2)}`
+              : `y(6.0) = ${endVal.toFixed(3)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'consecutive'
+                ? String.raw`\dfrac{dy}{dt} + k_2 y = k_1 e^{-k_1 t}, \qquad \mu(t) = e^{k_2 t} \implies y(t) = y_0 e^{-k_2 t} + \dfrac{k_1}{k_2 - k_1}\bigl(e^{-k_1 t} - e^{-k_2 t}\bigr)`
+                : preset === 'logistic'
+                ? String.raw`\dfrac{dy}{dt} = k y(1 - y) \implies y(t) = \dfrac{y_0}{y_0 + (1 - y_0)e^{-kt}}`
+                : String.raw`\dfrac{dy}{dt} + \dfrac{2}{t+1}y = a, \qquad \mu(t) = (t+1)^2 \implies \dfrac{d}{dt}\bigl[(t+1)^2 y\bigr] = a(t+1)^2`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Direction slope field with exact solution curve and Euler polygonal approximation"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ode1-plot-clip">
+                  <rect x={padL} y={padT} width={w - padL - padR} height={h - padT - padB} />
+                </clipPath>
+              </defs>
+              <line x1={padL} y1={sy(0)} x2={w - padR} y2={sy(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+              <line x1={sx(0)} y1={padT} x2={sx(0)} y2={h - padB} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+
+              <g clipPath="url(#ode1-plot-clip)">
+                {fieldSegs.map((seg, idx) => (
+                  <line
+                    key={idx}
+                    x1={sx(seg.x1)}
+                    y1={sy(seg.y1)}
+                    x2={sx(seg.x2)}
+                    y2={sy(seg.y2)}
+                    stroke="var(--diagram-muted)"
+                    strokeOpacity={0.45}
+                    strokeWidth={1.2}
+                    strokeLinecap="round"
+                  />
+                ))}
+
+                <path d={toPath(eulerPts)} fill="none" stroke="var(--diagram-amber)" strokeWidth={1.8} strokeDasharray="4 4" />
+                <path d={toPath(exactPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
+              </g>
+              <circle cx={sx(0)} cy={sy(y0)} r={4.5} fill="var(--diagram-emerald)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+
+              <text x={sx(0)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>0</text>
+              <text x={sx(3)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t = 3</text>
+              <text x={sx(6)} y={h - 12} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t = 6</text>
+              <text x={padL - 8} y={sy(0) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>0</text>
+              <text x={padL - 8} y={sy(1) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>1.0</text>
+              {preset === 'integrating' && (
+                <text x={padL - 8} y={padT + 10} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>
+                  {yMax.toFixed(1)}
+                </text>
+              )}
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
+                Exact <KatexInline tex="y(t)" />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
+                Euler Step (<KatexInline tex="h = 0.5" />)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['consecutive', 'Consecutive Kinetics A → B → C'],
+                ['logistic', 'Logistic Growth / Autocatalysis'],
+                ['integrating', 'Linear Factor μ(t) = (t + 1)²'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode1-y0" className="font-medium text-slate-700 dark:text-slate-200">
+                Initial Value <KatexInline tex="y(0)" />
+              </label>
+              <span className="font-semibold tabular-nums">{y0.toFixed(2)}</span>
+            </div>
+            <input
+              id="ode1-y0"
+              type="range"
+              min={0}
+              max={1.2}
+              step={0.05}
+              value={y0}
+              onChange={(e) => setY0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode1-k1" className="font-medium text-slate-700 dark:text-slate-200">
+                {preset === 'consecutive' ? (
+                  <>Rate <KatexInline tex="k_1" /></>
+                ) : preset === 'logistic' ? (
+                  <>Growth <KatexInline tex="k" /></>
+                ) : (
+                  <>Forcing <KatexInline tex="a" /></>
+                )}
+              </label>
+              <span className="font-semibold tabular-nums">{rateK1.toFixed(2)}</span>
+            </div>
+            <input
+              id="ode1-k1"
+              type="range"
+              min={0.2}
+              max={2.0}
+              step={0.05}
+              value={rateK1}
+              onChange={(e) => setRateK1(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          {preset === 'consecutive' && (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="ode1-k2" className="font-medium text-slate-700 dark:text-slate-200">
+                  Decay Rate <KatexInline tex="k_2" />
+                </label>
+                <span className="font-semibold tabular-nums">{rateK2.toFixed(2)}</span>
+              </div>
+              <input
+                id="ode1-k2"
+                type="range"
+                min={0.2}
+                max={2.0}
+                step={0.05}
+                value={rateK2}
+                onChange={(e) => setRateK2(parseFloat(e.target.value))}
+                className="mt-1.5 w-full accent-amber-600 cursor-pointer dark:accent-amber-400"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OdeDampingPhaseVisual() {
+  const [zeta, setZeta] = useState(0.25);
+  const [omega0, setOmega0] = useState(1.6);
+
+  const regime =
+    zeta < 0.005
+      ? 'Undamped'
+      : zeta < 0.995
+      ? 'Underdamped'
+      : zeta <= 1.005
+      ? 'Critically Damped'
+      : 'Overdamped';
+
+  const { timePts, envPos, envNeg, phasePts, rootsTex } = useMemo(() => {
+    const evalState = (t: number): { y: number; yp: number } => {
+      if (zeta < 0.995) {
+        const sq = Math.sqrt(1 - zeta * zeta);
+        const wd = omega0 * sq;
+        const env = Math.exp(-zeta * omega0 * t);
+        const y = env * (Math.cos(wd * t) + (zeta / sq) * Math.sin(wd * t));
+        const yp = -(omega0 / sq) * env * Math.sin(wd * t);
+        return { y, yp };
+      }
+      if (zeta <= 1.005) {
+        const env = Math.exp(-omega0 * t);
+        return { y: (1 + omega0 * t) * env, yp: -omega0 * omega0 * t * env };
+      }
+      const g = omega0 * Math.sqrt(zeta * zeta - 1);
+      const r1 = -zeta * omega0 + g;
+      const r2 = -zeta * omega0 - g;
+      const y = (r1 * Math.exp(r2 * t) - r2 * Math.exp(r1 * t)) / (r1 - r2);
+      const yp = (r1 * r2 * (Math.exp(r2 * t) - Math.exp(r1 * t))) / (r1 - r2);
+      return { y, yp };
+    };
+
+    const tPts: Array<[number, number]> = [];
+    const ePos: Array<[number, number]> = [];
+    const eNeg: Array<[number, number]> = [];
+    const pPts: Array<[number, number]> = [];
+    const n = 220;
+    const tMax = 10;
+    for (let i = 0; i <= n; i += 1) {
+      const t = (tMax * i) / n;
+      const st = evalState(t);
+      tPts.push([t, st.y]);
+      pPts.push([st.y, st.yp / omega0]);
+      if (zeta < 0.995) {
+        const amp = Math.exp(-zeta * omega0 * t) / Math.sqrt(1 - zeta * zeta);
+        ePos.push([t, amp]);
+        eNeg.push([t, -amp]);
+      }
+    }
+
+    let rTex = '';
+    if (zeta < 0.995) {
+      const re = -zeta * omega0;
+      const im = omega0 * Math.sqrt(1 - zeta * zeta);
+      rTex = `r = ${re.toFixed(2)} \\pm ${im.toFixed(2)}i`;
+    } else if (zeta <= 1.005) {
+      rTex = `r_1 = r_2 = ${(-omega0).toFixed(2)}`;
+    } else {
+      const g = omega0 * Math.sqrt(zeta * zeta - 1);
+      rTex = `r_1 = ${(-zeta * omega0 + g).toFixed(2)}, \\; r_2 = ${(-zeta * omega0 - g).toFixed(2)}`;
+    }
+
+    return { timePts: tPts, envPos: ePos, envNeg: eNeg, phasePts: pPts, rootsTex: rTex };
+  }, [zeta, omega0]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 335;
+
+  const mapTime = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, y], i) => {
+        const px = 34 + (t / 10) * (midX - 54);
+        const py = 32 + ((1.25 - y) / 2.5) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mapPhase = (pts: Array<[number, number]>) =>
+    pts
+      .map(([y, v], i) => {
+        const cx = (midX + 24 + w - 22) / 2;
+        const cy = (32 + h - 38) / 2;
+        const rad = 98;
+        const px = cx + y * rad;
+        const py = cy - v * rad;
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const cx = (midX + 24 + w - 22) / 2;
+  const cy = (32 + h - 38) / 2;
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Damped Harmonic Oscillator &amp; Phase Portrait
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            Regime: {regime}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`y'' + 2\zeta\omega_0 y' + \omega_0^2 y = 0, \qquad ${rootsTex}`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Time response y(t) and phase-plane trajectory (y, y'/omega0) of a damped linear oscillator"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ode2-time-clip">
+                  <rect x={34} y={28} width={midX - 54} height={h - 62} />
+                </clipPath>
+              </defs>
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={175} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Time Response y(t)
+              </text>
+              <text x={cx} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Phase Plane (y, y&apos;/ω₀)
+              </text>
+
+              <line x1={34} y1={32 + (1.25 / 2.5) * (h - 70)} x2={midX - 20} y2={32 + (1.25 / 2.5) * (h - 70)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={34} y1={30} x2={34} y2={h - 36} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <text x={28} y={32 + (0.25 / 2.5) * (h - 70) + 3} textAnchor="end" fill="var(--diagram-muted)" fontSize={10}>+1</text>
+              <text x={28} y={32 + (2.25 / 2.5) * (h - 70) + 3} textAnchor="end" fill="var(--diagram-muted)" fontSize={10}>-1</text>
+              <g clipPath="url(#ode2-time-clip)">
+                {envPos.length > 0 && (
+                  <>
+                    <path d={mapTime(envPos)} fill="none" stroke="var(--diagram-amber)" strokeWidth={1.2} strokeDasharray="4 4" />
+                    <path d={mapTime(envNeg)} fill="none" stroke="var(--diagram-amber)" strokeWidth={1.2} strokeDasharray="4 4" />
+                  </>
+                )}
+                <path d={mapTime(timePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+              </g>
+
+              <line x1={midX + 24} y1={cy} x2={w - 22} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={cx} y1={34} x2={cx} y2={h - 34} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <path d={mapPhase(phasePts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.3} />
+              <circle cx={cx + 98} cy={cy} r={4} fill="var(--diagram-blue)" />
+              <circle cx={cx} cy={cy} r={3.5} fill="var(--diagram-rose)" />
+
+              <text x={175} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t ∈ [0, 10]</text>
+              <text x={cx} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>y (starts at y = 1)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5">
+            {(
+              [
+                [0.0, 'Undamped (ζ=0)'],
+                [0.2, 'Underdamped'],
+                [1.0, 'Critical (ζ=1)'],
+                [1.6, 'Overdamped'],
+              ] as const
+            ).map(([zVal, label]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => setZeta(zVal)}
+                className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  Math.abs(zeta - zVal) < 0.02
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode2-zeta" className="font-medium text-slate-700 dark:text-slate-200">
+                Damping Ratio <KatexInline tex="\zeta" />
+              </label>
+              <span className="font-semibold tabular-nums">{zeta.toFixed(2)}</span>
+            </div>
+            <input
+              id="ode2-zeta"
+              type="range"
+              min={0}
+              max={2.0}
+              step={0.05}
+              value={zeta}
+              onChange={(e) => setZeta(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode2-w0" className="font-medium text-slate-700 dark:text-slate-200">
+                Natural Frequency <KatexInline tex="\omega_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{omega0.toFixed(2)} rad/s</span>
+            </div>
+            <input
+              id="ode2-w0"
+              type="range"
+              min={0.8}
+              max={2.8}
+              step={0.1}
+              value={omega0}
+              onChange={(e) => setOmega0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OdeDrivenResonanceVisual() {
+  const [freqRatio, setFreqRatio] = useState(0.95);
+  const [zeta, setZeta] = useState(0.12);
+
+  const w0 = 2.0;
+  const wDrive = freqRatio * w0;
+
+  const { gainPts, currentGain, timePts, maxAbsTime, qFactor, phaseDeg } = useMemo(() => {
+    const gPts: Array<[number, number]> = [];
+    const gainFn = (r: number, z: number): number => {
+      const denom = Math.hypot(1 - r * r, 2 * z * r);
+      return denom < 1e-4 ? 12 : Math.min(12, 1 / denom);
+    };
+    for (let i = 0; i <= 140; i += 1) {
+      const r = (2.4 * i) / 140;
+      gPts.push([r, gainFn(r, zeta)]);
+    }
+
+    // Integrate y'' + 2*zeta*w0*y' + w0^2*y = w0^2 * cos(wDrive*t), y(0)=y'(0)=0 via RK4
+    const tMax = 14;
+    const steps = 280;
+    const dt = tMax / steps;
+    let y = 0;
+    let v = 0;
+    const tPts: Array<[number, number]> = [[0, 0]];
+    let mAbs = 1.0;
+
+    const deriv = (t: number, ys: number, vs: number): [number, number] => [
+      vs,
+      w0 * w0 * Math.cos(wDrive * t) - 2 * zeta * w0 * vs - w0 * w0 * ys,
+    ];
+
+    for (let s = 0; s < steps; s += 1) {
+      const t = s * dt;
+      const [k1y, k1v] = deriv(t, y, v);
+      const [k2y, k2v] = deriv(t + 0.5 * dt, y + 0.5 * dt * k1y, v + 0.5 * dt * k1v);
+      const [k3y, k3v] = deriv(t + 0.5 * dt, y + 0.5 * dt * k2y, v + 0.5 * dt * k2v);
+      const [k4y, k4v] = deriv(t + dt, y + dt * k3y, v + dt * k3v);
+      y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+      v += (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+      tPts.push([t + dt, y]);
+      mAbs = Math.max(mAbs, Math.abs(y));
+    }
+
+    const phi = Math.atan2(2 * zeta * freqRatio, 1 - freqRatio * freqRatio);
+    return {
+      gainPts: gPts,
+      currentGain: gainFn(freqRatio, zeta),
+      timePts: tPts,
+      maxAbsTime: mAbs,
+      qFactor: zeta > 0.005 ? 1 / (2 * zeta) : Infinity,
+      phaseDeg: (phi * 180) / Math.PI,
+    };
+  }, [freqRatio, zeta, wDrive]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 300;
+  const maxGainY = Math.max(3.5, Math.min(8, ...gainPts.map((p) => p[1])));
+
+  const mapGain = (pts: Array<[number, number]>) =>
+    pts
+      .map(([r, g], i) => {
+        const px = 34 + (r / 2.4) * (midX - 54);
+        const py = 34 + ((maxGainY - Math.min(maxGainY, g)) / maxGainY) * (h - 72);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mapTime = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, y], i) => {
+        const px = midX + 24 + (t / 14) * (w - midX - 44);
+        const py = 34 + ((maxAbsTime - y) / (2 * maxAbsTime)) * (h - 72);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const curPx = 34 + (freqRatio / 2.4) * (midX - 54);
+  const curPy = 34 + ((maxGainY - Math.min(maxGainY, currentGain)) / maxGainY) * (h - 72);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Driven Resonance Curve &amp; Transient/Steady Response
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {Number.isFinite(qFactor) ? `Q = ${qFactor.toFixed(1)} · Phase Lag ${phaseDeg.toFixed(0)}°` : 'Undamped Resonance (Q = ∞)'}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`y'' + 2\zeta\omega_0 y' + \omega_0^2 y = \omega_0^2\cos(\omega t), \qquad M(\omega/\omega_0) = \dfrac{1}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Resonance magnification curve M(omega/omega0) and driven oscillator response y(t)"
+              className="h-auto w-full select-none"
+            >
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={155} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Resonance Gain M(ω/ω₀)
+              </text>
+              <text x={(midX + w) / 2} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Driven Trajectory y(t)
+              </text>
+
+              {/* Left panel: resonance */}
+              <line x1={34} y1={h - 38} x2={midX - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={34 + (1 / 2.4) * (midX - 54)} y1={32} x2={34 + (1 / 2.4) * (midX - 54)} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="4 4" />
+              <path d={mapGain(gainPts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+              <circle cx={curPx} cy={curPy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+
+              {/* Right panel: y(t) */}
+              <line x1={midX + 24} y1={34 + 0.5 * (h - 72)} x2={w - 20} y2={34 + 0.5 * (h - 72)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <path d={mapTime(timePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.2} />
+
+              <text x={34 + (1 / 2.4) * (midX - 54)} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>ω/ω₀ = 1</text>
+              <text x={(midX + w) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t ∈ [0, 14]</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setFreqRatio(1.0);
+                setZeta(0.0);
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Pure Resonance
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFreqRatio(0.86);
+                setZeta(0.0);
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Near-Resonance Beats
+            </button>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode3-ratio" className="font-medium text-slate-700 dark:text-slate-200">
+                Frequency Ratio <KatexInline tex="\omega/\omega_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{freqRatio.toFixed(2)}</span>
+            </div>
+            <input
+              id="ode3-ratio"
+              type="range"
+              min={0.2}
+              max={2.2}
+              step={0.02}
+              value={freqRatio}
+              onChange={(e) => setFreqRatio(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ode3-zeta" className="font-medium text-slate-700 dark:text-slate-200">
+                Damping Ratio <KatexInline tex="\zeta" />
+              </label>
+              <span className="font-semibold tabular-nums">{zeta.toFixed(2)}</span>
+            </div>
+            <input
+              id="ode3-zeta"
+              type="range"
+              min={0}
+              max={0.6}
+              step={0.02}
+              value={zeta}
+              onChange={(e) => setZeta(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Steady Gain <KatexInline tex="M" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                {zeta === 0 && Math.abs(freqRatio - 1) < 0.01 ? 'Unbounded' : currentGain.toFixed(2)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Peak Plot Scale</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">±{maxAbsTime.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type LaplaceForcingMode = 'impulse' | 'step' | 'delayed-kick';
+
+function OdeLaplacePolesVisual() {
+  const [forcing, setForcing] = useState<LaplaceForcingMode>('impulse');
+  const [decayA, setDecayA] = useState(0.5);
+  const [omega0, setOmega0] = useState(1.8);
+
+  const { poles, timePts, yMin, yMax, stabilityText } = useMemo(() => {
+    const disc = decayA * decayA - omega0 * omega0;
+    const poleList: Array<{ re: number; im: number }> = [];
+    if (disc >= 0) {
+      const s = Math.sqrt(disc);
+      poleList.push({ re: -decayA + s, im: 0 }, { re: -decayA - s, im: 0 });
+    } else {
+      const s = Math.sqrt(-disc);
+      poleList.push({ re: -decayA, im: s }, { re: -decayA, im: -s });
+    }
+
+    const evalImpulse = (t: number): number => {
+      if (t < 0) return 0;
+      if (Math.abs(disc) < 1e-4) {
+        return t * Math.exp(-decayA * t);
+      }
+      if (disc < 0) {
+        const wd = Math.sqrt(-disc);
+        return (Math.exp(-decayA * t) * Math.sin(wd * t)) / wd;
+      }
+      const s = Math.sqrt(disc);
+      return (Math.exp((-decayA + s) * t) - Math.exp((-decayA - s) * t)) / (2 * s);
+    };
+
+    const evalStep = (t: number): number => {
+      if (t < 0) return 0;
+      if (Math.abs(disc) < 1e-4) {
+        return 1 - (1 + decayA * t) * Math.exp(-decayA * t);
+      }
+      if (disc < 0) {
+        const wd = Math.sqrt(-disc);
+        return 1 - Math.exp(-decayA * t) * (Math.cos(wd * t) + (decayA / wd) * Math.sin(wd * t));
+      }
+      const s = Math.sqrt(disc);
+      const r1 = -decayA + s;
+      const r2 = -decayA - s;
+      return 1 + (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r1 - r2);
+    };
+
+    const pts: Array<[number, number]> = [];
+    let lo = -0.25;
+    let hi = 0.7;
+    const tMax = 8.0;
+    for (let i = 0; i <= 200; i += 1) {
+      const t = (tMax * i) / 200;
+      let y = 0;
+      if (forcing === 'impulse') {
+        y = evalImpulse(t);
+      } else if (forcing === 'step') {
+        y = evalStep(t);
+      } else {
+        y = evalImpulse(t) + (t >= 2.5 ? 0.7 * evalImpulse(t - 2.5) : 0);
+      }
+      const clamped = Math.max(-3.5, Math.min(3.5, y));
+      pts.push([t, clamped]);
+      lo = Math.min(lo, clamped);
+      hi = Math.max(hi, clamped);
+    }
+
+    const stab =
+      decayA > 0.02 ? 'Stable (LHP Poles)' : decayA < -0.02 ? 'Unstable (RHP Poles)' : 'Marginally Stable (jω Axis)';
+
+    return { poles: poleList, timePts: pts, yMin: lo, yMax: hi, stabilityText: stab };
+  }, [forcing, decayA, omega0]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 270;
+
+  // s-plane bounds: re in [-2.6, 1.4], im in [-3.0, 3.0]
+  const spX = (re: number) => 24 + ((re - (-2.6)) / 4.0) * (midX - 46);
+  const spY = (im: number) => 34 + ((3.0 - im) / 6.0) * (h - 72);
+
+  const mapTime = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, y], i) => {
+        const px = midX + 24 + (t / 8.0) * (w - midX - 44);
+        const py = 34 + ((yMax - y) / Math.max(0.5, yMax - yMin)) * (h - 72);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const zeroPy = 34 + ((yMax - 0) / Math.max(0.5, yMax - yMin)) * (h - 72);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Complex <KatexInline tex="s" />-Plane Poles vs. Time Response
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {stabilityText}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              forcing === 'impulse'
+                ? String.raw`Y(s) = \dfrac{1}{s^2 + 2as + \omega_0^2} \;\xleftrightarrow{\;\mathcal{L}^{-1}\;}\; h(t) \qquad (\text{poles } s = -a \pm \sqrt{a^2 - \omega_0^2})`
+                : forcing === 'step'
+                ? String.raw`Y(s) = \dfrac{\omega_0^2}{s\,(s^2 + 2as + \omega_0^2)} \;\xleftrightarrow{\;\mathcal{L}^{-1}\;}\; y_{\text{step}}(t)`
+                : String.raw`Y(s) = \dfrac{1 + 0.7\,e^{-2.5s}}{s^2 + 2as + \omega_0^2} \;\xleftrightarrow{\;\mathcal{L}^{-1}\;}\; h(t) + 0.7\,u_{2.5}(t)h(t - 2.5)`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Complex s-plane pole locations and corresponding Laplace inverse time response"
+              className="h-auto w-full select-none"
+            >
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={midX / 2} y={20} textAnchor="middle" fill="var(--diagram-rose)" fontSize={11.5} fontWeight={700}>
+                Complex s-Plane Poles
+              </text>
+              <text x={(midX + w) / 2} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Time Response y(t)
+              </text>
+
+              {/* LHP shaded */}
+              <rect x={24} y={34} width={spX(0) - 24} height={h - 72} fill="var(--diagram-emerald)" fillOpacity={0.07} />
+              <line x1={24} y1={spY(0)} x2={midX - 22} y2={spY(0)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={spX(0)} y1={34} x2={spX(0)} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1.3} strokeDasharray="4 4" />
+
+              {poles.map((p, idx) => {
+                const px = Math.max(28, Math.min(midX - 26, spX(p.re)));
+                const py = Math.max(38, Math.min(h - 42, spY(p.im)));
+                return (
+                  <g key={idx}>
+                    <line x1={px - 5} y1={py - 5} x2={px + 5} y2={py + 5} stroke="var(--diagram-rose)" strokeWidth={2.4} />
+                    <line x1={px - 5} y1={py + 5} x2={px + 5} y2={py - 5} stroke="var(--diagram-rose)" strokeWidth={2.4} />
+                  </g>
+                );
+              })}
+
+              {/* Time plot */}
+              <line x1={midX + 24} y1={zeroPy} x2={w - 20} y2={zeroPy} stroke="var(--diagram-faint)" strokeWidth={1} />
+              {forcing === 'delayed-kick' && (
+                <line
+                  x1={midX + 24 + (2.5 / 8.0) * (w - midX - 44)}
+                  y1={34}
+                  x2={midX + 24 + (2.5 / 8.0) * (w - midX - 44)}
+                  y2={h - 38}
+                  stroke="var(--diagram-amber)"
+                  strokeWidth={1.2}
+                  strokeDasharray="4 4"
+                />
+              )}
+              <path d={mapTime(timePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+
+              <text x={spX(0)} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>Re(s) = 0</text>
+              <text x={(midX + w) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t ∈ [0, 8]</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['impulse', 'Dirac Impulse δ(t)'],
+                ['step', 'Unit Step u(t)'],
+                ['delayed-kick', 'Delayed Second Kick (t = 2.5)'],
+              ] as const
+            ).map(([fid, label]) => (
+              <button
+                key={fid}
+                type="button"
+                onClick={() => setForcing(fid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  forcing === fid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="lap-a" className="font-medium text-slate-700 dark:text-slate-200">
+                Decay Parameter <KatexInline tex="a" />
+              </label>
+              <span className="font-semibold tabular-nums">{decayA.toFixed(2)}</span>
+            </div>
+            <input
+              id="lap-a"
+              type="range"
+              min={-0.25}
+              max={2.2}
+              step={0.05}
+              value={decayA}
+              onChange={(e) => setDecayA(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="lap-w0" className="font-medium text-slate-700 dark:text-slate-200">
+                Natural Frequency <KatexInline tex="\omega_0" />
+              </label>
+              <span className="font-semibold tabular-nums">{omega0.toFixed(2)}</span>
+            </div>
+            <input
+              id="lap-w0"
+              type="range"
+              min={0.8}
+              max={2.6}
+              step={0.1}
+              value={omega0}
+              onChange={(e) => setOmega0(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type SystemPresetId = 'kinetics' | 'spiral' | 'saddle' | 'center';
+
+function OdeSystemsPhasePlaneVisual() {
+  const [preset, setPreset] = useState<SystemPresetId>('kinetics');
+  const [initX, setInitX] = useState(1.9);
+  const [initY, setInitY] = useState(-0.7);
+
+  const matrix = useMemo(() => {
+    if (preset === 'kinetics') return { a11: -0.9, a12: 0.35, a21: 0.7, a22: -1.1 };
+    if (preset === 'spiral') return { a11: -0.25, a12: 1.4, a21: -1.5, a22: -0.35 };
+    if (preset === 'saddle') return { a11: 0.75, a12: 0.55, a21: 0.55, a22: -0.75 };
+    return { a11: 0.0, a12: 1.4, a21: -1.4, a22: 0.0 };
+  }, [preset]);
+
+  const { arrows, trajectories, eigLines, trace, det, disc, classification, eigenTex } = useMemo(() => {
+    const { a11, a12, a21, a22 } = matrix;
+    const tr = a11 + a22;
+    const dtVal = a11 * a22 - a12 * a21;
+    const dc = tr * tr - 4 * dtVal;
+
+    let cls = '';
+    if (dtVal < -1e-4) cls = 'Saddle Point (Unstable)';
+    else if (Math.abs(tr) < 1e-4 && dtVal > 1e-4) cls = 'Center (Neutrally Stable)';
+    else if (dc < -1e-4) cls = tr < 0 ? 'Stable Spiral Sink' : 'Unstable Spiral Source';
+    else cls = tr < 0 ? 'Stable Node' : 'Unstable Node';
+
+    let eTex = '';
+    const eLines: Array<[number, number, number, number]> = [];
+    if (dc >= 0) {
+      const sq = Math.sqrt(dc);
+      const l1 = 0.5 * (tr + sq);
+      const l2 = 0.5 * (tr - sq);
+      eTex = `\\lambda_1 = ${l1.toFixed(2)}, \\; \\lambda_2 = ${l2.toFixed(2)}`;
+      for (const lam of [l1, l2]) {
+        const vx = Math.abs(a12) > 1e-3 ? a12 : lam - a22;
+        const vy = Math.abs(a12) > 1e-3 ? lam - a11 : a21;
+        const nrm = Math.hypot(vx, vy) || 1;
+        eLines.push([(-2.4 * vx) / nrm, (-2.4 * vy) / nrm, (2.4 * vx) / nrm, (2.4 * vy) / nrm]);
+      }
+    } else {
+      const re = 0.5 * tr;
+      const im = 0.5 * Math.sqrt(-dc);
+      eTex = `\\lambda = ${re.toFixed(2)} \\pm ${im.toFixed(2)}i`;
+    }
+
+    const arr: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    for (let ix = -4; ix <= 4; ix += 1) {
+      for (let iy = -4; iy <= 4; iy += 1) {
+        if (ix === 0 && iy === 0) continue;
+        const x = ix * 0.55;
+        const y = iy * 0.55;
+        const dx = a11 * x + a12 * y;
+        const dy = a21 * x + a22 * y;
+        const mag = Math.hypot(dx, dy);
+        if (mag > 1e-4) {
+          const len = 0.22;
+          arr.push({
+            x1: x - (dx / mag) * (len * 0.4),
+            y1: y - (dy / mag) * (len * 0.4),
+            x2: x + (dx / mag) * (len * 0.6),
+            y2: y + (dy / mag) * (len * 0.6),
+          });
+        }
+      }
+    }
+
+    const integrate = (x0: number, y0: number): Array<[number, number]> => {
+      const pts: Array<[number, number]> = [[x0, y0]];
+      let x = x0;
+      let y = y0;
+      const step = 0.04;
+      for (let i = 0; i < 160; i += 1) {
+        const k1x = a11 * x + a12 * y;
+        const k1y = a21 * x + a22 * y;
+        const k2x = a11 * (x + 0.5 * step * k1x) + a12 * (y + 0.5 * step * k1y);
+        const k2y = a21 * (x + 0.5 * step * k1x) + a22 * (y + 0.5 * step * k1y);
+        const k3x = a11 * (x + 0.5 * step * k2x) + a12 * (y + 0.5 * step * k2y);
+        const k3y = a21 * (x + 0.5 * step * k2x) + a22 * (y + 0.5 * step * k2y);
+        const k4x = a11 * (x + step * k3x) + a12 * (y + step * k3y);
+        const k4y = a21 * (x + step * k3x) + a22 * (y + step * k3y);
+        x += (step / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+        y += (step / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+        if (Math.abs(x) > 2.8 || Math.abs(y) > 2.8) break;
+        pts.push([x, y]);
+      }
+      return pts;
+    };
+
+    const seeds: Array<[number, number]> = [
+      [-1.9, 1.5],
+      [1.8, 1.7],
+      [-1.7, -1.6],
+      [0.4, 2.0],
+      [initX, initY],
+    ];
+
+    return {
+      arrows: arr,
+      trajectories: seeds.map(([x, y]) => integrate(x, y)),
+      eigLines: eLines,
+      trace: tr,
+      det: dtVal,
+      disc: dc,
+      classification: cls,
+      eigenTex: eTex,
+    };
+  }, [matrix, initX, initY]);
+
+  const w = 640;
+  const h = 290;
+  const cx = 320;
+  const cy = 145;
+  const scale = 50;
+  const px = (x: number) => cx + x * scale;
+  const py = (y: number) => cy - y * scale;
+
+  const toPath = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${px(x).toFixed(1)} ${py(y).toFixed(1)}`)
+      .join(' ');
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Linear System <KatexInline tex="\mathbf{x}' = A\mathbf{x}" /> Phase Portrait
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {classification}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`A = \begin{pmatrix} ${matrix.a11.toFixed(2)} & ${matrix.a12.toFixed(2)} \\ ${matrix.a21.toFixed(2)} & ${matrix.a22.toFixed(2)} \end{pmatrix}, \qquad ${eigenTex}`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="2D linear ODE vector field, invariant eigendirections, and solution trajectories"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ode5-phase-clip">
+                  <rect x={cx - 145} y={16} width={290} height={h - 32} />
+                </clipPath>
+              </defs>
+              <line x1={cx - 140} y1={cy} x2={cx + 140} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+              <line x1={cx} y1={16} x2={cx} y2={h - 16} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+              <g clipPath="url(#ode5-phase-clip)">
+                {eigLines.map(([x1, y1, x2, y2], idx) => (
+                  <line
+                    key={idx}
+                    x1={px(x1)}
+                    y1={py(y1)}
+                    x2={px(x2)}
+                    y2={py(y2)}
+                    stroke="var(--diagram-amber)"
+                    strokeWidth={1.3}
+                    strokeDasharray="5 4"
+                    strokeOpacity={0.75}
+                  />
+                ))}
+
+                {arrows.map((a, idx) => (
+                  <line
+                    key={idx}
+                    x1={px(a.x1)}
+                    y1={py(a.y1)}
+                    x2={px(a.x2)}
+                    y2={py(a.y2)}
+                    stroke="var(--diagram-muted)"
+                    strokeOpacity={0.45}
+                    strokeWidth={1.2}
+                  />
+                ))}
+
+                {trajectories.slice(0, 4).map((trj, idx) => (
+                  <path key={idx} d={toPath(trj)} fill="none" stroke="var(--diagram-emerald)" strokeOpacity={0.55} strokeWidth={1.7} />
+                ))}
+
+                <path d={toPath(trajectories[4])} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.7} />
+              </g>
+              <circle cx={px(initX)} cy={py(initY)} r={5} fill="var(--diagram-blue)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+              <circle cx={cx} cy={cy} r={3.5} fill="var(--diagram-rose)" />
+
+              <text x={cx + 132} y={cy - 6} textAnchor="end" fill="var(--diagram-muted)" fontSize={11}>x₁</text>
+              <text x={cx + 8} y={24} fill="var(--diagram-muted)" fontSize={11}>x₂</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-1.5">
+            {(
+              [
+                ['kinetics', 'Kinetics Node'],
+                ['spiral', 'Spiral Sink'],
+                ['saddle', 'Saddle Point'],
+                ['center', 'Closed Center'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="sys-x0" className="font-medium text-slate-700 dark:text-slate-200">
+                Start <KatexInline tex="x_1(0)" />
+              </label>
+              <span className="font-semibold tabular-nums">{initX.toFixed(2)}</span>
+            </div>
+            <input
+              id="sys-x0"
+              type="range"
+              min={-2.2}
+              max={2.2}
+              step={0.1}
+              value={initX}
+              onChange={(e) => setInitX(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="sys-y0" className="font-medium text-slate-700 dark:text-slate-200">
+                Start <KatexInline tex="x_2(0)" />
+              </label>
+              <span className="font-semibold tabular-nums">{initY.toFixed(2)}</span>
+            </div>
+            <input
+              id="sys-y0"
+              type="range"
+              min={-2.2}
+              max={2.2}
+              step={0.1}
+              value={initY}
+              onChange={(e) => setInitY(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Trace <KatexInline tex="\tau" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{trace.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Determinant <KatexInline tex="\Delta" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{det.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Discriminant <KatexInline tex="\tau^2 - 4\Delta" /></span>
+              <span className="font-semibold text-amber-700 dark:text-amber-400">{disc.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type RkPresetId = 'decay' | 'logistic' | 'oscillatory';
+
+function OdeRungeKuttaVisual() {
+  const [preset, setPreset] = useState<RkPresetId>('decay');
+  const [stepSize, setStepSize] = useState(0.4);
+  const [showEuler, setShowEuler] = useState(true);
+  const [showRk2, setShowRk2] = useState(true);
+  const [showRk4, setShowRk4] = useState(true);
+
+  const {
+    tMax,
+    yMin,
+    yMax,
+    exactPts,
+    eulerPts,
+    rk2Pts,
+    rk4Pts,
+    errEuler,
+    errRk2,
+    errRk4,
+    convEuler,
+    convRk2,
+    convRk4,
+    eulerUnstable,
+  } = useMemo(() => {
+    const cfg =
+      preset === 'decay'
+        ? {
+            tMax: 3.0,
+            y0: 1.0,
+            yMin: -0.6,
+            yMax: 1.25,
+            f: (_t: number, y: number) => -3.0 * y,
+            exact: (t: number) => Math.exp(-3.0 * t),
+          }
+        : preset === 'logistic'
+        ? {
+            tMax: 4.0,
+            y0: 0.1,
+            yMin: -0.05,
+            yMax: 1.15,
+            f: (_t: number, y: number) => 1.8 * y * (1 - y),
+            exact: (t: number) => 0.1 / (0.1 + 0.9 * Math.exp(-1.8 * t)),
+          }
+        : {
+            tMax: 6.0,
+            y0: 0.2,
+            yMin: -0.55,
+            yMax: 0.65,
+            f: (t: number, y: number) => Math.cos(2.5 * t) - 0.4 * y,
+            exact: (t: number) => {
+              const a = 0.4;
+              const om = 2.5;
+              const denom = a * a + om * om;
+              const A = a / denom;
+              const B = om / denom;
+              return (0.2 - A) * Math.exp(-a * t) + A * Math.cos(om * t) + B * Math.sin(om * t);
+            },
+          };
+
+    const runMethod = (method: 'euler' | 'rk2' | 'rk4', h: number) => {
+      const nSteps = Math.max(1, Math.round(cfg.tMax / h));
+      const dt = cfg.tMax / nSteps;
+      const pts: Array<[number, number]> = [[0, cfg.y0]];
+      let y = cfg.y0;
+      let maxErr = 0;
+      for (let i = 0; i < nSteps; i += 1) {
+        const t = i * dt;
+        if (method === 'euler') {
+          y += dt * cfg.f(t, y);
+        } else if (method === 'rk2') {
+          const k1 = cfg.f(t, y);
+          const k2 = cfg.f(t + 0.5 * dt, y + 0.5 * dt * k1);
+          y += dt * k2;
+        } else {
+          const k1 = cfg.f(t, y);
+          const k2 = cfg.f(t + 0.5 * dt, y + 0.5 * dt * k1);
+          const k3 = cfg.f(t + 0.5 * dt, y + 0.5 * dt * k2);
+          const k4 = cfg.f(t + dt, y + dt * k3);
+          y += (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+        }
+        const tNext = t + dt;
+        const clamped = Math.max(-50, Math.min(50, y));
+        pts.push([tNext, clamped]);
+        maxErr = Math.max(maxErr, Math.abs(y - cfg.exact(tNext)));
+      }
+      return { pts, maxErr };
+    };
+
+    const ex: Array<[number, number]> = [];
+    for (let i = 0; i <= 180; i += 1) {
+      const t = (cfg.tMax * i) / 180;
+      ex.push([t, cfg.exact(t)]);
+    }
+
+    const eu = runMethod('euler', stepSize);
+    const r2 = runMethod('rk2', stepSize);
+    const r4 = runMethod('rk4', stepSize);
+
+    const hSamples = [0.05, 0.1, 0.2, 0.3, 0.4, 0.6];
+    const cE: Array<[number, number]> = [];
+    const c2: Array<[number, number]> = [];
+    const c4: Array<[number, number]> = [];
+    for (const hs of hSamples) {
+      const lx = Math.log10(hs);
+      cE.push([lx, Math.log10(Math.max(1e-11, Math.min(10, runMethod('euler', hs).maxErr)))]);
+      c2.push([lx, Math.log10(Math.max(1e-11, Math.min(10, runMethod('rk2', hs).maxErr)))]);
+      c4.push([lx, Math.log10(Math.max(1e-11, Math.min(10, runMethod('rk4', hs).maxErr)))]);
+    }
+
+    return {
+      tMax: cfg.tMax,
+      yMin: cfg.yMin,
+      yMax: cfg.yMax,
+      exactPts: ex,
+      eulerPts: eu.pts,
+      rk2Pts: r2.pts,
+      rk4Pts: r4.pts,
+      errEuler: eu.maxErr,
+      errRk2: r2.maxErr,
+      errRk4: r4.maxErr,
+      convEuler: cE,
+      convRk2: c2,
+      convRk4: c4,
+      eulerUnstable: preset === 'decay' && stepSize > 2 / 3 + 1e-4,
+    };
+  }, [preset, stepSize]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 365;
+
+  const mapTraj = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, y], i) => {
+        const px = 38 + (t / tMax) * (midX - 58);
+        const py = 32 + ((yMax - y) / (yMax - yMin)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const trajPt = (t: number, y: number): [number, number] => [
+    38 + (t / tMax) * (midX - 58),
+    32 + ((yMax - y) / (yMax - yMin)) * (h - 70),
+  ];
+
+  // Log-log plot bounds: log10(h) in [-1.35, -0.15], log10(err) in [-10.5, 1.0]
+  const mapLog = (pts: Array<[number, number]>) =>
+    pts
+      .map(([lx, ly], i) => {
+        const px = midX + 36 + ((lx - -1.35) / 1.2) * (w - midX - 56);
+        const py = 32 + ((1.0 - ly) / 11.5) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const curLogX =
+    midX + 36 + ((Math.log10(Math.max(0.05, Math.min(0.7, stepSize))) - -1.35) / 1.2) * (w - midX - 56);
+  const zeroY = 32 + ((yMax - 0) / (yMax - yMin)) * (h - 70);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Euler vs. RK2 vs. Classical RK4 Convergence
+          </p>
+          <span
+            className={`text-[13px] font-semibold tabular-nums ${
+              eulerUnstable ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'
+            }`}
+          >
+            {eulerUnstable ? 'Euler Unstable (h > 2/3)' : `Step Size h = ${stepSize.toFixed(2)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'decay'
+                ? String.raw`y' = -3y, \; y(0) = 1 \implies y(t) = e^{-3t} \qquad (\text{Euler stable iff } h \le 2/3)`
+                : preset === 'logistic'
+                ? String.raw`y' = 1.8\,y(1 - y), \; y(0) = 0.1 \qquad (\text{RK4: } y_{n+1} = y_n + \tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4))`
+                : String.raw`y' = \cos(2.5t) - 0.4y, \; y(0) = 0.2 \qquad (\text{Global errors: } O(h), \; O(h^2), \; O(h^4))`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Comparison of exact solution with Euler, RK2 midpoint, and RK4 trajectories and log-log global error scaling"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ode6-traj-clip">
+                  <rect x={38} y={30} width={midX - 58} height={h - 66} />
+                </clipPath>
+                <clipPath id="ode6-err-clip">
+                  <rect x={midX + 36} y={30} width={w - midX - 56} height={h - 66} />
+                </clipPath>
+              </defs>
+
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={200} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Numerical Trajectories y(t)
+              </text>
+              <text x={(midX + w + 16) / 2} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Log-Log Global Error
+              </text>
+
+              {/* Left panel: trajectories */}
+              <line x1={38} y1={zeroY} x2={midX - 20} y2={zeroY} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={38} y1={30} x2={38} y2={h - 36} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <text x={32} y={zeroY + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={10}>0</text>
+              <text x={32} y={32 + ((yMax - 1) / (yMax - yMin)) * (h - 70) + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={10}>
+                {preset === 'oscillatory' ? '' : '1.0'}
+              </text>
+
+              <g clipPath="url(#ode6-traj-clip)">
+                <path d={mapTraj(exactPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+                {showEuler && (
+                  <>
+                    <path d={mapTraj(eulerPts)} fill="none" stroke="var(--diagram-rose)" strokeWidth={1.8} strokeDasharray="4 4" />
+                    {eulerPts.map(([t, y], i) => {
+                      const [cxp, cyp] = trajPt(t, y);
+                      return <circle key={`eu-${i}`} cx={cxp} cy={cyp} r={2.7} fill="var(--diagram-rose)" />;
+                    })}
+                  </>
+                )}
+                {showRk2 && (
+                  <path d={mapTraj(rk2Pts)} fill="none" stroke="var(--diagram-amber)" strokeWidth={1.9} strokeDasharray="6 3" />
+                )}
+                {showRk4 && (
+                  <>
+                    <path d={mapTraj(rk4Pts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.1} />
+                    {rk4Pts.map(([t, y], i) => {
+                      const [cxp, cyp] = trajPt(t, y);
+                      return <circle key={`r4-${i}`} cx={cxp} cy={cyp} r={2.8} fill="var(--diagram-emerald)" />;
+                    })}
+                  </>
+                )}
+              </g>
+
+              {/* Right panel: log-log convergence */}
+              <line x1={midX + 36} y1={h - 38} x2={w - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={midX + 36} y1={32} x2={midX + 36} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              {[-2, -6, -10].map((exp) => {
+                const py = 32 + ((1.0 - exp) / 11.5) * (h - 70);
+                return (
+                  <g key={exp}>
+                    <line x1={midX + 36} y1={py} x2={w - 20} y2={py} stroke="var(--diagram-faint)" strokeOpacity={0.5} strokeDasharray="2 3" />
+                    <text x={midX + 32} y={py + 3} textAnchor="end" fill="var(--diagram-muted)" fontSize={9.5}>
+                      10<tspan dy="-4" fontSize={7.5}>{exp}</tspan>
+                    </text>
+                  </g>
+                );
+              })}
+
+              <g clipPath="url(#ode6-err-clip)">
+                <line x1={curLogX} y1={32} x2={curLogX} y2={h - 38} stroke="var(--diagram-muted)" strokeWidth={1.1} strokeDasharray="3 3" />
+                <path d={mapLog(convEuler)} fill="none" stroke="var(--diagram-rose)" strokeWidth={2} />
+                <path d={mapLog(convRk2)} fill="none" stroke="var(--diagram-amber)" strokeWidth={2} />
+                <path d={mapLog(convRk4)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.2} />
+              </g>
+
+              <text x={200} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t ∈ [0, {tMax}]</text>
+              <text x={(midX + w + 16) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>log₁₀(h) (slopes 1, 2, 4)</text>
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
+                Exact
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-rose-600" />
+                Euler (<KatexInline tex="O(h)" />)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600" />
+                RK2 (<KatexInline tex="O(h^2)" />)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                RK4 (<KatexInline tex="O(h^4)" />)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['decay', "Stiff Linear Decay (y' = −3y)"],
+                ['logistic', 'Logistic Autocatalysis'],
+                ['oscillatory', "Driven Cosine (y' = cos 2.5t − 0.4y)"],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="rk-h" className="font-medium text-slate-700 dark:text-slate-200">
+                Step Size <KatexInline tex="h" />
+              </label>
+              <span className="font-semibold tabular-nums">{stepSize.toFixed(2)}</span>
+            </div>
+            <input
+              id="rk-h"
+              type="range"
+              min={0.1}
+              max={0.85}
+              step={0.05}
+              value={stepSize}
+              onChange={(e) => setStepSize(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowEuler((v) => !v)}
+              className={`rounded-lg border px-2 py-1.5 text-xs font-semibold cursor-pointer ${
+                showEuler
+                  ? 'border-rose-500 bg-rose-50 text-rose-900 dark:border-rose-500 dark:bg-rose-950/50 dark:text-rose-200'
+                  : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
+              }`}
+            >
+              Euler
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowRk2((v) => !v)}
+              className={`rounded-lg border px-2 py-1.5 text-xs font-semibold cursor-pointer ${
+                showRk2
+                  ? 'border-amber-500 bg-amber-50 text-amber-900 dark:border-amber-500 dark:bg-amber-950/50 dark:text-amber-200'
+                  : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
+              }`}
+            >
+              RK2
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowRk4((v) => !v)}
+              className={`rounded-lg border px-2 py-1.5 text-xs font-semibold cursor-pointer ${
+                showRk4
+                  ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200'
+                  : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
+              }`}
+            >
+              RK4
+            </button>
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Euler Max Error</span>
+              <span className="font-semibold text-rose-700 dark:text-rose-400">{errEuler.toExponential(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>RK2 Max Error</span>
+              <span className="font-semibold text-amber-700 dark:text-amber-400">{errRk2.toExponential(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>RK4 Max Error</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{errRk4.toExponential(2)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type VarElPresetId = 'shortest' | 'brachistochrone' | 'catenoid';
+
+function VarEulerLagrangeVisual() {
+  const [preset, setPreset] = useState<VarElPresetId>('brachistochrone');
+  const [eps, setEps] = useState(0.35);
+
+  const {
+    xMin,
+    xMax,
+    yMin,
+    yMax,
+    extPts,
+    trialPts,
+    jCurvePts,
+    jExtremal,
+    jTrial,
+    jMinPlot,
+    jMaxPlot,
+    invertY,
+  } = useMemo(() => {
+    const integrateTrap = (xs: number[], fn: (i: number) => number) => {
+      let sum = 0;
+      for (let i = 0; i < xs.length - 1; i += 1) {
+        sum += 0.5 * (fn(i) + fn(i + 1)) * (xs[i + 1] - xs[i]);
+      }
+      return sum;
+    };
+
+    // Solve cycloid (0,0) -> (1,1) downward: th1 = 2.412011144, R = 0.572917038
+    const th1 = 2.4120111439135252;
+    const R = 1 / (1 - Math.cos(th1));
+    const evalCycloidY = (xTarget: number): number => {
+      if (xTarget <= 0) return 0;
+      if (xTarget >= 1) return 1;
+      let lo = 0;
+      let hi = th1;
+      for (let iter = 0; iter < 32; iter += 1) {
+        const m = 0.5 * (lo + hi);
+        if (R * (m - Math.sin(m)) < xTarget) lo = m;
+        else hi = m;
+      }
+      const th = 0.5 * (lo + hi);
+      return R * (1 - Math.cos(th));
+    };
+
+    const n = 120;
+    const xs: number[] = [];
+    const xA = preset === 'catenoid' ? -1 : 0;
+    const xB = 1;
+    for (let i = 0; i <= n; i += 1) {
+      xs.push(xA + ((xB - xA) * i) / n);
+    }
+
+    const evalExtremal = (x: number): number => {
+      if (preset === 'shortest') return x;
+      if (preset === 'brachistochrone') return evalCycloidY(x);
+      return Math.cosh(x);
+    };
+
+    const evalPerturb = (x: number): number => {
+      if (preset === 'catenoid') return Math.cos(0.5 * Math.PI * x);
+      return Math.sin(Math.PI * x);
+    };
+
+    const evalFunctional = (eVal: number): { pts: Array<[number, number]>; J: number } => {
+      const pts: Array<[number, number]> = xs.map((x) => {
+        const raw = evalExtremal(x) + eVal * evalPerturb(x);
+        const safeY =
+          preset === 'brachistochrone'
+            ? x <= 0
+              ? 0
+              : Math.max(0.002, raw)
+            : preset === 'catenoid'
+            ? Math.max(0.2, raw)
+            : raw;
+        return [x, safeY];
+      });
+      if (preset === 'brachistochrone') {
+        const m = 160;
+        let J = 0;
+        for (let i = 0; i < m; i += 1) {
+          const u0 = i / m;
+          const u1 = (i + 1) / m;
+          const x0 = u0 * u0 * u0;
+          const x1 = u1 * u1 * u1;
+          const y0 = x0 <= 0 ? 0 : Math.max(0, evalCycloidY(x0) + eVal * evalPerturb(x0));
+          const y1 = Math.max(0, evalCycloidY(x1) + eVal * evalPerturb(x1));
+          const ds = Math.hypot(x1 - x0, y1 - y0);
+          const denom = 0.5 * (Math.sqrt(y0) + Math.sqrt(y1));
+          if (denom > 1e-12) {
+            J += ds / denom;
+          }
+        }
+        return { pts, J };
+      }
+      const J = integrateTrap(xs, (i) => {
+        const i0 = Math.max(0, i - 1);
+        const i1 = Math.min(n, i + 1);
+        const yp = (pts[i1][1] - pts[i0][1]) / (xs[i1] - xs[i0]);
+        const yv = pts[i][1];
+        if (preset === 'shortest') return Math.hypot(1, yp);
+        return yv * Math.hypot(1, yp);
+      });
+      return { pts, J };
+    };
+
+    const ext = evalFunctional(0);
+    const tri = evalFunctional(eps);
+    const jSweep: Array<[number, number]> = [];
+    let jLo = Infinity;
+    let jHi = -Infinity;
+    for (let k = -24; k <= 24; k += 1) {
+      const ev = (0.5 * k) / 24;
+      const val = evalFunctional(ev).J;
+      jSweep.push([ev, val]);
+      jLo = Math.min(jLo, val);
+      jHi = Math.max(jHi, val);
+    }
+
+    return {
+      xMin: xA,
+      xMax: xB,
+      yMin: preset === 'catenoid' ? 0.4 : -0.2,
+      yMax: preset === 'catenoid' ? 2.15 : 1.35,
+      extPts: ext.pts,
+      trialPts: tri.pts,
+      jCurvePts: jSweep,
+      jExtremal: ext.J,
+      jTrial: tri.J,
+      jMinPlot: jLo - 0.08 * Math.max(0.05, jHi - jLo),
+      jMaxPlot: jHi + 0.08 * Math.max(0.05, jHi - jLo),
+      invertY: preset === 'brachistochrone',
+    };
+  }, [preset, eps]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 335;
+
+  const mapCurve = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, y], i) => {
+        const px = 38 + ((x - xMin) / (xMax - xMin)) * (midX - 58);
+        const py = invertY
+          ? 32 + ((y - yMin) / (yMax - yMin)) * (h - 70)
+          : 32 + ((yMax - y) / (yMax - yMin)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mapJ = (pts: Array<[number, number]>) =>
+    pts
+      .map(([ev, val], i) => {
+        const px = midX + 34 + ((ev - -0.5) / 1.0) * (w - midX - 54);
+        const py = 32 + ((jMaxPlot - val) / Math.max(0.02, jMaxPlot - jMinPlot)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const curJx = midX + 34 + ((eps - -0.5) / 1.0) * (w - midX - 54);
+  const curJy = 32 + ((jMaxPlot - jTrial) / Math.max(0.02, jMaxPlot - jMinPlot)) * (h - 70);
+  const minJx = midX + 34 + (0.5) * (w - midX - 54);
+  const minJy = 32 + ((jMaxPlot - jExtremal) / Math.max(0.02, jMaxPlot - jMinPlot)) * (h - 70);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Extremal Curve vs. First Variation <KatexInline tex="\delta J = 0" />
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            J(ε) − J(0) = {jTrial - jExtremal >= -5e-5 ? `+${Math.max(0, jTrial - jExtremal).toFixed(4)}` : (jTrial - jExtremal).toFixed(4)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'shortest'
+                ? String.raw`J[y] = \int_0^1 \sqrt{1 + (y')^2}\,dx, \qquad y_*(x) = x`
+                : preset === 'brachistochrone'
+                ? String.raw`T[y] = \int_0^1 \sqrt{\dfrac{1 + (y')^2}{y}}\,dx \quad (\text{cycloid minimizes descent time})`
+                : String.raw`A[y] = \int_{-1}^{1} y\sqrt{1 + (y')^2}\,dx, \qquad y_*(x) = \cosh x`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Euler-Lagrange stationary extremal curve versus perturbed trial curve and resulting functional minimum J(epsilon)"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="var1-curve-clip">
+                  <rect x={36} y={30} width={midX - 54} height={h - 66} />
+                </clipPath>
+              </defs>
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={185} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Extremal y*(x) vs. Trial y(x) + εη(x)
+              </text>
+              <text x={(midX + w + 12) / 2} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Functional J(ε)
+              </text>
+
+              <line x1={38} y1={h - 38} x2={midX - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={38} y1={32} x2={38} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <g clipPath="url(#var1-curve-clip)">
+                <path d={mapCurve(extPts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.6} />
+                <path d={mapCurve(trialPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.1} strokeDasharray="5 4" />
+              </g>
+
+              <line x1={midX + 34} y1={h - 38} x2={w - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={minJx} y1={32} x2={minJx} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="4 4" />
+              <path d={mapJ(jCurvePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.3} />
+              <circle cx={minJx} cy={minJy} r={4} fill="var(--diagram-emerald)" />
+              <circle cx={curJx} cy={curJy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+
+              <text x={185} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                x ∈ [{xMin}, {xMax}] {invertY ? '(y downward)' : ''}
+              </text>
+              <text x={(midX + w + 12) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                Perturbation ε ∈ [−0.5, 0.5]
+              </text>
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                Extremal <KatexInline tex="y_*(x)" />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-blue-700 dark:border-blue-400" />
+                Perturbed <KatexInline tex="y_* + \varepsilon\eta" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['brachistochrone', 'Brachistochrone Descent (Cycloid)'],
+                ['shortest', 'Shortest Planar Path (Line)'],
+                ['catenoid', 'Minimum Surface of Revolution (Catenoid)'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="var1-eps" className="font-medium text-slate-700 dark:text-slate-200">
+                Variation Amplitude <KatexInline tex="\varepsilon" />
+              </label>
+              <span className="font-semibold tabular-nums">{eps.toFixed(2)}</span>
+            </div>
+            <input
+              id="var1-eps"
+              type="range"
+              min={-0.5}
+              max={0.5}
+              step={0.05}
+              value={eps}
+              onChange={(e) => setEps(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Extremal <KatexInline tex="J(0)" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{jExtremal.toFixed(4)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Trial <KatexInline tex="J(\varepsilon)" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{jTrial.toFixed(4)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type IsoPresetId = 'dido' | 'catenary';
+
+function VarIsoperimetricVisual() {
+  const [preset, setPreset] = useState<IsoPresetId>('dido');
+  const [shapeGamma, setShapeGamma] = useState(0.5);
+
+  const { optPts, trialPts, sweepPts, optMetric, trialMetric, fixedLength, minG, maxG } = useMemo(() => {
+    const n = 120;
+    const xs: number[] = [];
+    for (let i = 0; i <= n; i += 1) {
+      xs.push(-1 + (2 * i) / n);
+    }
+
+    const arcLength = (ys: number[]) => {
+      let len = 0;
+      for (let i = 0; i < xs.length - 1; i += 1) {
+        len += Math.hypot(xs[i + 1] - xs[i], ys[i + 1] - ys[i]);
+      }
+      return len;
+    };
+
+    const evalDido = (gamma: number) => {
+      const targetL = Math.PI;
+      const shape = (x: number, amp: number) => amp * Math.pow(Math.max(0, 1 - x * x), gamma);
+      let lo = 0.05;
+      let hi = 2.6;
+      for (let it = 0; it < 28; it += 1) {
+        const m = 0.5 * (lo + hi);
+        const ys = xs.map((x) => shape(x, m));
+        if (arcLength(ys) < targetL) lo = m;
+        else hi = m;
+      }
+      const amp = 0.5 * (lo + hi);
+      const pts: Array<[number, number]> = xs.map((x) => [x, shape(x, amp)]);
+      let area = 0;
+      for (let i = 0; i < xs.length - 1; i += 1) {
+        area += 0.5 * (pts[i][1] + pts[i + 1][1]) * (xs[i + 1] - xs[i]);
+      }
+      return { pts, metric: area, len: arcLength(pts.map((p) => p[1])) };
+    };
+
+    const evalCatenary = (gamma: number) => {
+      const targetL = 2.6;
+      const shape = (x: number, sag: number) => 1.0 - sag * (1 - Math.pow(Math.abs(x), gamma));
+      let lo = 0.05;
+      let hi = 2.0;
+      for (let it = 0; it < 28; it += 1) {
+        const m = 0.5 * (lo + hi);
+        const ys = xs.map((x) => shape(x, m));
+        if (arcLength(ys) < targetL) lo = m;
+        else hi = m;
+      }
+      const sag = 0.5 * (lo + hi);
+      const pts: Array<[number, number]> = xs.map((x) => [x, shape(x, sag)]);
+      let potU = 0;
+      for (let i = 0; i < xs.length - 1; i += 1) {
+        const ds = Math.hypot(xs[i + 1] - xs[i], pts[i + 1][1] - pts[i][1]);
+        potU += 0.5 * (pts[i][1] + pts[i + 1][1]) * ds;
+      }
+      return { pts, metric: potU, len: arcLength(pts.map((p) => p[1])) };
+    };
+
+    // Exact catenary for L = 2.6 on [-1, 1]: 2/a * sinh(a) = 2.6 => a = 1.24689
+    const exactCatenaryPts = (): { pts: Array<[number, number]>; metric: number } => {
+      let lo = 0.2;
+      let hi = 3.0;
+      for (let it = 0; it < 36; it += 1) {
+        const a = 0.5 * (lo + hi);
+        if ((2 / a) * Math.sinh(a) < 2.6) lo = a;
+        else hi = a;
+      }
+      const a = 0.5 * (lo + hi);
+      const cOffset = 1.0 - Math.cosh(a) / a;
+      const pts: Array<[number, number]> = xs.map((x) => [x, Math.cosh(a * x) / a + cOffset]);
+      let potU = 0;
+      for (let i = 0; i < xs.length - 1; i += 1) {
+        const ds = Math.hypot(xs[i + 1] - xs[i], pts[i + 1][1] - pts[i][1]);
+        potU += 0.5 * (pts[i][1] + pts[i + 1][1]) * ds;
+      }
+      return { pts, metric: potU };
+    };
+
+    const gMin = 0.25;
+    const gMax = 2.5;
+    const sPts: Array<[number, number]> = [];
+    for (let k = 0; k <= 24; k += 1) {
+      const g = gMin + ((gMax - gMin) * k) / 24;
+      sPts.push([g, preset === 'dido' ? evalDido(g).metric : evalCatenary(g).metric]);
+    }
+
+    if (preset === 'dido') {
+      const opt = evalDido(0.5);
+      const tri = evalDido(shapeGamma);
+      return {
+        optPts: opt.pts,
+        trialPts: tri.pts,
+        sweepPts: sPts,
+        optMetric: opt.metric,
+        trialMetric: tri.metric,
+        fixedLength: tri.len,
+        minG: gMin,
+        maxG: gMax,
+      };
+    }
+
+    const opt = exactCatenaryPts();
+    const tri = evalCatenary(shapeGamma);
+    return {
+      optPts: opt.pts,
+      trialPts: tri.pts,
+      sweepPts: sPts,
+      optMetric: opt.metric,
+      trialMetric: tri.metric,
+      fixedLength: tri.len,
+      minG: gMin,
+      maxG: gMax,
+    };
+  }, [preset, shapeGamma]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 335;
+
+  const yLo = preset === 'dido' ? -0.1 : -0.15;
+  const yHi = preset === 'dido' ? 1.45 : 1.2;
+
+  const mapShape = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, y], i) => {
+        const px = 38 + ((x - -1) / 2) * (midX - 58);
+        const py = 32 + ((yHi - y) / (yHi - yLo)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mVals = sweepPts.map((p) => p[1]);
+  const mLo = Math.min(...mVals, optMetric) - 0.05;
+  const mHi = Math.max(...mVals, optMetric) + 0.05;
+
+  const mapSweep = (pts: Array<[number, number]>) =>
+    pts
+      .map(([g, m], i) => {
+        const px = midX + 34 + ((g - minG) / (maxG - minG)) * (w - midX - 54);
+        const py = 32 + ((mHi - m) / Math.max(0.05, mHi - mLo)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const curPx = midX + 34 + ((shapeGamma - minG) / (maxG - minG)) * (w - midX - 54);
+  const curPy = 32 + ((mHi - trialMetric) / Math.max(0.05, mHi - mLo)) * (h - 70);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Isoperimetric Constraint (<KatexInline tex={`L = ${fixedLength.toFixed(3)}`} /> Fixed)
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {preset === 'dido'
+              ? `Area A = ${trialMetric.toFixed(4)} (max ${optMetric.toFixed(4)})`
+              : `Potential U = ${trialMetric.toFixed(4)} (min ${optMetric.toFixed(4)})`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'dido'
+                ? String.raw`\max \int_{-1}^1 y\,dx \quad \text{subject to } \int_{-1}^1 \sqrt{1+y'^2}\,dx = \pi \implies \text{semicircle } y_* = \sqrt{1 - x^2}`
+                : String.raw`\min \int_{-1}^1 y\sqrt{1+y'^2}\,dx \quad \text{subject to } L = 2.60 \implies \text{catenary } y_*(x) = a^{-1}\cosh(ax) + c`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Fixed arc-length curve compared to optimal isoperimetric solution and objective curve"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="var2-left-clip">
+                  <rect x={36} y={26} width={midX - 54} height={h - 60} />
+                </clipPath>
+                <clipPath id="var2-right-clip">
+                  <rect x={midX + 30} y={26} width={w - midX - 46} height={h - 60} />
+                </clipPath>
+              </defs>
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={185} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Optimal vs. Trial Curve (Same L)
+              </text>
+              <text x={(midX + w + 12) / 2} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                {preset === 'dido' ? 'Enclosed Area A(γ)' : 'Potential U(γ)'}
+              </text>
+
+              <line x1={38} y1={32 + (yHi / (yHi - yLo)) * (h - 70)} x2={midX - 20} y2={32 + (yHi / (yHi - yLo)) * (h - 70)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <g clipPath="url(#var2-left-clip)">
+                <path d={mapShape(optPts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.6} />
+                <path d={mapShape(trialPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.2} strokeDasharray="5 4" />
+              </g>
+
+              <line x1={midX + 34} y1={h - 38} x2={w - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <g clipPath="url(#var2-right-clip)">
+                <path d={mapSweep(sweepPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.2} />
+                <circle cx={curPx} cy={curPy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+              </g>
+
+              <text x={185} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>x ∈ [−1, 1]</text>
+              <text x={(midX + w + 12) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>Shape Exponent γ</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setPreset('dido');
+                setShapeGamma(0.5);
+              }}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'dido'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Dido&apos;s Isoperimetric Area (L = π)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPreset('catenary');
+                setShapeGamma(2.0);
+              }}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'catenary'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Heavy Hanging Catenary (L = 2.6)
+            </button>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="iso-gamma" className="font-medium text-slate-700 dark:text-slate-200">
+                Shape Exponent <KatexInline tex="\gamma" />
+              </label>
+              <span className="font-semibold tabular-nums">{shapeGamma.toFixed(2)}</span>
+            </div>
+            <input
+              id="iso-gamma"
+              type="range"
+              min={0.25}
+              max={2.5}
+              step={0.05}
+              value={shapeGamma}
+              onChange={(e) => setShapeGamma(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type HamPresetId = 'harmonic' | 'gravity';
+
+function VarHamiltonLagrangeVisual() {
+  const [preset, setPreset] = useState<HamPresetId>('harmonic');
+  const [eps, setEps] = useState(0.5);
+
+  const { tMax, yMin, yMax, truePts, trialPts, actionCurve, sTrue, sTrial, sMin, sMax } = useMemo(() => {
+    const T = preset === 'harmonic' ? 0.5 * Math.PI : 2.0;
+    const n = 120;
+    const ts: number[] = [];
+    for (let i = 0; i <= n; i += 1) ts.push((T * i) / n);
+
+    const qTrue = (t: number) => (preset === 'harmonic' ? Math.sin(t) : t * (2 - t));
+    const evalS = (eVal: number) => {
+      const pts: Array<[number, number]> = ts.map((t) => [t, qTrue(t) + eVal * Math.sin((Math.PI * t) / T)]);
+      let act = 0;
+      for (let i = 0; i < ts.length - 1; i += 1) {
+        const dt = ts[i + 1] - ts[i];
+        const q = 0.5 * (pts[i][1] + pts[i + 1][1]);
+        const qd = (pts[i + 1][1] - pts[i][1]) / dt;
+        const L = preset === 'harmonic' ? 0.5 * qd * qd - 0.5 * q * q : 0.5 * qd * qd - 2.0 * q;
+        act += L * dt;
+      }
+      return { pts, act };
+    };
+
+    const tr = evalS(0);
+    const tri = evalS(eps);
+    const sweep: Array<[number, number]> = [];
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let k = -24; k <= 24; k += 1) {
+      const ev = (0.8 * k) / 24;
+      const sVal = evalS(ev).act;
+      sweep.push([ev, sVal]);
+      lo = Math.min(lo, sVal);
+      hi = Math.max(hi, sVal);
+    }
+
+    return {
+      tMax: T,
+      yMin: preset === 'harmonic' ? -0.45 : -0.4,
+      yMax: preset === 'harmonic' ? 1.65 : 1.9,
+      truePts: tr.pts,
+      trialPts: tri.pts,
+      actionCurve: sweep,
+      sTrue: tr.act,
+      sTrial: tri.act,
+      sMin: lo - 0.08 * Math.max(0.1, hi - lo),
+      sMax: hi + 0.08 * Math.max(0.1, hi - lo),
+    };
+  }, [preset, eps]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 335;
+
+  const mapQ = (pts: Array<[number, number]>) =>
+    pts
+      .map(([t, q], i) => {
+        const px = 38 + (t / tMax) * (midX - 58);
+        const py = 32 + ((yMax - q) / (yMax - yMin)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mapS = (pts: Array<[number, number]>) =>
+    pts
+      .map(([ev, s], i) => {
+        const px = midX + 34 + ((ev - -0.8) / 1.6) * (w - midX - 54);
+        const py = 32 + ((sMax - s) / Math.max(0.05, sMax - sMin)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const curSx = midX + 34 + ((eps - -0.8) / 1.6) * (w - midX - 54);
+  const curSy = 32 + ((sMax - sTrial) / Math.max(0.05, sMax - sMin)) * (h - 70);
+  const minSx = midX + 34 + 0.5 * (w - midX - 54);
+  const minSy = 32 + ((sMax - sTrue) / Math.max(0.05, sMax - sMin)) * (h - 70);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Hamilton&apos;s Stationary Action <KatexInline tex="\delta S = 0" />
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            S(ε) = {sTrial.toFixed(3)} (S* = {sTrue.toFixed(3)})
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'harmonic'
+                ? String.raw`S[q] = \int_0^{\pi/2} \left(\tfrac{1}{2}\dot{q}^2 - \tfrac{1}{2}q^2\right)dt, \qquad q_*(t) = \sin t`
+                : String.raw`S[q] = \int_0^2 \left(\tfrac{1}{2}\dot{q}^2 - g\,q\right)dt, \qquad q_*(t) = t(2 - t) \quad (g = 2)`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Physical Lagrangian path versus virtual varied path and action integral S(epsilon)"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="var3-left-clip">
+                  <rect x={36} y={26} width={midX - 54} height={h - 60} />
+                </clipPath>
+                <clipPath id="var3-right-clip">
+                  <rect x={midX + 30} y={26} width={w - midX - 46} height={h - 60} />
+                </clipPath>
+              </defs>
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={185} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                True Path q*(t) vs. Virtual Path
+              </text>
+              <text x={(midX + w + 12) / 2} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                Action Integral S(ε)
+              </text>
+
+              <line x1={38} y1={32 + (yMax / (yMax - yMin)) * (h - 70)} x2={midX - 20} y2={32 + (yMax / (yMax - yMin)) * (h - 70)} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <g clipPath="url(#var3-left-clip)">
+                <path d={mapQ(truePts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.6} />
+                <path d={mapQ(trialPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.1} strokeDasharray="5 4" />
+              </g>
+
+              <line x1={midX + 34} y1={h - 38} x2={w - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <line x1={minSx} y1={32} x2={minSx} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="4 4" />
+              <g clipPath="url(#var3-right-clip)">
+                <path d={mapS(actionCurve)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.3} />
+                <circle cx={minSx} cy={minSy} r={4} fill="var(--diagram-emerald)" />
+                <circle cx={curSx} cy={curSy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+              </g>
+
+              <text x={185} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>t ∈ [0, {tMax.toFixed(2)}]</text>
+              <text x={(midX + w + 12) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>Path Variation ε</text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPreset('harmonic')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'harmonic'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Harmonic Oscillator (sin t)
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreset('gravity')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'gravity'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Ballistic Trajectory Under Gravity
+            </button>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ham-eps" className="font-medium text-slate-700 dark:text-slate-200">
+                Virtual Perturbation <KatexInline tex="\varepsilon" />
+              </label>
+              <span className="font-semibold tabular-nums">{eps.toFixed(2)}</span>
+            </div>
+            <input
+              id="ham-eps"
+              type="range"
+              min={-0.8}
+              max={0.8}
+              step={0.05}
+              value={eps}
+              onChange={(e) => setEps(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type RitzPresetId = 'harmonic' | 'helium' | 'anharmonic';
+
+function VarRayleighRitzVisual() {
+  const [preset, setPreset] = useState<RitzPresetId>('helium');
+  const [alpha, setAlpha] = useState(1.69);
+
+  const selectPreset = (pid: RitzPresetId) => {
+    setPreset(pid);
+    if (pid === 'helium') setAlpha(1.69);
+    else if (pid === 'harmonic') setAlpha(0.5);
+    else setAlpha(0.72);
+  };
+
+  const {
+    aMin,
+    aMax,
+    eExact,
+    eTrial,
+    eOpt,
+    aOpt,
+    densityPts,
+    refDensityPts,
+    energyCurvePts,
+    ePlotMin,
+    ePlotMax,
+  } = useMemo(() => {
+    const cfg =
+      preset === 'helium'
+        ? {
+            aMin: 0.9,
+            aMax: 2.5,
+            eExact: -2.9037,
+            aOpt: 27 / 16,
+            evalE: (a: number) => a * a - (27 / 8) * a,
+            xMin: 0,
+            xMax: 3.6,
+            evalPsi: (x: number, a: number) => 4 * a * a * a * x * x * Math.exp(-2 * a * x),
+            refA: 2.0,
+          }
+        : preset === 'harmonic'
+        ? {
+            aMin: 0.18,
+            aMax: 1.4,
+            eExact: 0.5,
+            aOpt: 0.5,
+            evalE: (a: number) => 0.5 * a + 1 / (8 * a),
+            xMin: -3.2,
+            xMax: 3.2,
+            evalPsi: (x: number, a: number) => Math.sqrt((2 * a) / Math.PI) * Math.exp(-2 * a * x * x),
+            refA: 0.5,
+          }
+        : {
+            aMin: 0.25,
+            aMax: 1.6,
+            eExact: 0.53018,
+            aOpt: Math.pow(3 / 8, 1 / 3),
+            evalE: (a: number) => 0.5 * a + 3 / (32 * a * a),
+            xMin: -2.8,
+            xMax: 2.8,
+            evalPsi: (x: number, a: number) => Math.sqrt((2 * a) / Math.PI) * Math.exp(-2 * a * x * x),
+            refA: Math.pow(3 / 8, 1 / 3),
+          };
+
+    const aClamped = Math.max(cfg.aMin, Math.min(cfg.aMax, alpha));
+    const dPts: Array<[number, number]> = [];
+    const rPts: Array<[number, number]> = [];
+    for (let i = 0; i <= 140; i += 1) {
+      const x = cfg.xMin + ((cfg.xMax - cfg.xMin) * i) / 140;
+      dPts.push([x, cfg.evalPsi(x, aClamped)]);
+      rPts.push([x, cfg.evalPsi(x, cfg.refA)]);
+    }
+
+    const ePts: Array<[number, number]> = [];
+    let lo = cfg.eExact;
+    let hi = -Infinity;
+    for (let i = 0; i <= 100; i += 1) {
+      const a = cfg.aMin + ((cfg.aMax - cfg.aMin) * i) / 100;
+      const ev = cfg.evalE(a);
+      ePts.push([a, ev]);
+      lo = Math.min(lo, ev);
+      hi = Math.max(hi, ev);
+    }
+
+    const pad = 0.1 * Math.max(0.2, hi - lo);
+    return {
+      aMin: cfg.aMin,
+      aMax: cfg.aMax,
+      eExact: cfg.eExact,
+      eTrial: cfg.evalE(aClamped),
+      eOpt: cfg.evalE(cfg.aOpt),
+      aOpt: cfg.aOpt,
+      densityPts: dPts,
+      refDensityPts: rPts,
+      energyCurvePts: ePts,
+      ePlotMin: lo - pad,
+      ePlotMax: hi + pad,
+    };
+  }, [preset, alpha]);
+
+  const w = 640;
+  const h = 290;
+  const midX = 325;
+
+  const dMax = Math.max(1.0, ...densityPts.map((p) => p[1]), ...refDensityPts.map((p) => p[1]));
+  const xLo = densityPts[0][0];
+  const xHi = densityPts[densityPts.length - 1][0];
+
+  const mapDensity = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, d], i) => {
+        const px = 34 + ((x - xLo) / (xHi - xLo)) * (midX - 52);
+        const py = 32 + ((dMax * 1.08 - d) / (dMax * 1.08)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const mapE = (pts: Array<[number, number]>) =>
+    pts
+      .map(([a, ev], i) => {
+        const px = midX + 36 + ((a - aMin) / (aMax - aMin)) * (w - midX - 56);
+        const py = 32 + ((ePlotMax - ev) / (ePlotMax - ePlotMin)) * (h - 70);
+        return `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+      })
+      .join(' ');
+
+  const aCur = Math.max(aMin, Math.min(aMax, alpha));
+  const curEx = midX + 36 + ((aCur - aMin) / (aMax - aMin)) * (w - midX - 56);
+  const curEy = 32 + ((ePlotMax - eTrial) / (ePlotMax - ePlotMin)) * (h - 70);
+  const exactEy = 32 + ((ePlotMax - eExact) / (ePlotMax - ePlotMin)) * (h - 70);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Quantum Variational Bound <KatexInline tex="E(\alpha) \ge E_0" />
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            E(α) = {eTrial.toFixed(4)} ≥ E₀ = {eExact.toFixed(4)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'helium'
+                ? String.raw`\text{Helium } 1s^2:\; E(\alpha) = \alpha^2 - \dfrac{27}{8}\alpha \quad (\alpha_* = 27/16 \approx 1.688)`
+                : preset === 'harmonic'
+                ? String.raw`\text{Harmonic } V = \tfrac{1}{2}x^2:\; E(\alpha) = \dfrac{\alpha}{2} + \dfrac{1}{8\alpha} \quad (\alpha_* = 0.50)`
+                : String.raw`\text{Quartic } V = \tfrac{1}{2}x^4:\; E(\alpha) = \dfrac{\alpha}{2} + \dfrac{3}{32\alpha^2} \quad (\alpha_* \approx 0.721)`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Trial quantum probability density and variational energy curve E(alpha) bounded above exact ground state E0"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="var4-left-clip">
+                  <rect x={32} y={26} width={midX - 48} height={h - 60} />
+                </clipPath>
+                <clipPath id="var4-right-clip">
+                  <rect x={midX + 32} y={26} width={w - midX - 48} height={h - 60} />
+                </clipPath>
+              </defs>
+              <line x1={midX} y1={14} x2={midX} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+              <text x={180} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                {preset === 'helium' ? 'Radial Density P(r) = r²|R(r)|²' : 'Trial Density |ψ(x)|²'}
+              </text>
+              <text x={(midX + w + 12) / 2} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                Variational Energy E(α)
+              </text>
+
+              <line x1={34} y1={h - 38} x2={midX - 18} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
+              <g clipPath="url(#var4-left-clip)">
+                <path d={mapDensity(refDensityPts)} fill="none" stroke="var(--diagram-muted)" strokeWidth={1.5} strokeDasharray="4 4" />
+                <path d={mapDensity(densityPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+              </g>
+
+              <line x1={midX + 36} y1={exactEy} x2={w - 20} y2={exactEy} stroke="var(--diagram-emerald)" strokeWidth={1.4} strokeDasharray="5 4" />
+              <g clipPath="url(#var4-right-clip)">
+                <path d={mapE(energyCurvePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.3} />
+                <circle cx={curEx} cy={curEy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
+              </g>
+
+              <text x={180} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                {preset === 'helium' ? 'r (Bohr radii)' : 'Position x'}
+              </text>
+              <text x={(midX + w + 12) / 2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                Trial Exponent α (opt {aOpt.toFixed(2)})
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['helium', 'Helium 1s² Nuclear Screening'],
+                ['harmonic', '1D Quantum Harmonic Oscillator'],
+                ['anharmonic', '1D Quartic Anharmonic Oscillator'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => selectPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ritz-alpha" className="font-medium text-slate-700 dark:text-slate-200">
+                Trial Exponent <KatexInline tex="\alpha" />
+              </label>
+              <span className="font-semibold tabular-nums">{aCur.toFixed(2)}</span>
+            </div>
+            <input
+              id="ritz-alpha"
+              type="range"
+              min={aMin}
+              max={aMax}
+              step={0.02}
+              value={aCur}
+              onChange={(e) => setAlpha(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400"
+            />
+          </div>
+
+          <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[12.5px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Optimal Bound <KatexInline tex="E(\alpha_*)" /></span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">{eOpt.toFixed(4)}</span>
+            </div>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Exact Ground <KatexInline tex="E_0" /></span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">{eExact.toFixed(4)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type TensorIndexMode = 'sym-split' | 'bac-cab';
+
+function TensorIndexNotationVisual() {
+  const [mode, setMode] = useState<TensorIndexMode>('sym-split');
+  const [t12, setT12] = useState(0.9);
+  const [t21, setT21] = useState(-0.5);
+  const [t11, setT11] = useState(0.8);
+  const [angleB, setAngleB] = useState(25);
+  const [angleC, setAngleC] = useState(110);
+
+  const s12 = 0.5 * (t12 + t21);
+  const a12 = 0.5 * (t12 - t21);
+  const t22 = 0.4;
+  const contraction = t11 * 0 + t22 * 0 + s12 * a12 + s12 * -a12;
+
+  const w = 640;
+  const h = 292;
+  const cx1 = 165;
+  const cy1 = 152;
+  const sc1 = 56;
+  const cx2 = 475;
+  const cy2 = 152;
+
+  const sampleDirs = useMemo(() => {
+    const dirs: Array<{ ux: number; uy: number }> = [];
+    for (let k = 0; k < 12; k += 1) {
+      const ang = (2 * Math.PI * k) / 12;
+      dirs.push({ ux: Math.cos(ang), uy: Math.sin(ang) });
+    }
+    return dirs;
+  }, []);
+
+  const radB = (angleB * Math.PI) / 180;
+  const radC = (angleC * Math.PI) / 180;
+  const aVec = [1.0, 0.2, 0.4];
+  const bVec = [Math.cos(radB), Math.sin(radB), 0.3];
+  const cVec = [Math.cos(radC), Math.sin(radC), -0.25];
+  const dotAC = aVec[0] * cVec[0] + aVec[1] * cVec[1] + aVec[2] * cVec[2];
+  const dotAB = aVec[0] * bVec[0] + aVec[1] * bVec[1] + aVec[2] * bVec[2];
+  const bacCab = [
+    dotAC * bVec[0] - dotAB * cVec[0],
+    dotAC * bVec[1] - dotAB * cVec[1],
+    dotAC * bVec[2] - dotAB * cVec[2],
+  ];
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Diagram · {mode === 'sym-split' ? 'Symmetric / Antisymmetric Split & Contraction' : 'Epsilon–Delta BAC-CAB Identity'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'sym-split'
+              ? `Sᵢⱼ Aᵢⱼ = ${contraction.toFixed(4)}`
+              : `|a×(b×c)| = ${Math.hypot(bacCab[0], bacCab[1], bacCab[2]).toFixed(3)}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'sym-split'
+                ? String.raw`T_{ij} = \underbrace{\begin{pmatrix} ${t11.toFixed(2)} & ${s12.toFixed(2)} \\ ${s12.toFixed(2)} & ${t22.toFixed(2)} \end{pmatrix}}_{S_{(ij)}} + \underbrace{\begin{pmatrix} 0 & ${a12.toFixed(2)} \\ ${(-a12).toFixed(2)} & 0 \end{pmatrix}}_{A_{[ij]}}, \qquad S_{ij}A_{ij} = 0`
+                : String.raw`\varepsilon_{ijk}\varepsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km} \implies \mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (${dotAC.toFixed(2)})\mathbf{b} - (${dotAB.toFixed(2)})\mathbf{c}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Tensor symmetric versus antisymmetric vector field decomposition or epsilon-delta vector triple product"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ten1-left-clip">
+                  <rect x={24} y={26} width={282} height={h - 52} />
+                </clipPath>
+                <clipPath id="ten1-right-clip">
+                  <rect x={334} y={26} width={282} height={h - 52} />
+                </clipPath>
+              </defs>
+              <line x1={320} y1={14} x2={320} y2={h - 14} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+
+              {mode === 'sym-split' ? (
+                <>
+                  <text x={cx1} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                    Symmetric Part S·u (Pure Strain)
+                  </text>
+                  <text x={cx2} y={20} textAnchor="middle" fill="var(--diagram-amber)" fontSize={11.5} fontWeight={700}>
+                    Antisymmetric Part A·u (Pure Spin)
+                  </text>
+                  <g clipPath="url(#ten1-left-clip)">
+                    <circle cx={cx1} cy={cy1} r={sc1} fill="none" stroke="var(--diagram-faint)" strokeWidth={1.2} strokeDasharray="4 4" />
+                    {sampleDirs.map(({ ux, uy }, idx) => {
+                      const bx = cx1 + ux * sc1;
+                      const by = cy1 - uy * sc1;
+                      const sx = t11 * ux + s12 * uy;
+                      const sy = s12 * ux + t22 * uy;
+                      return (
+                        <g key={`sym-${idx}`}>
+                          <circle cx={bx} cy={by} r={2.3} fill="var(--diagram-muted)" />
+                          <line x1={bx} y1={by} x2={bx + sx * 24} y2={by - sy * 24} stroke="var(--diagram-emerald)" strokeWidth={2} />
+                        </g>
+                      );
+                    })}
+                  </g>
+                  <g clipPath="url(#ten1-right-clip)">
+                    <circle cx={cx2} cy={cy2} r={sc1} fill="none" stroke="var(--diagram-faint)" strokeWidth={1.2} strokeDasharray="4 4" />
+                    {sampleDirs.map(({ ux, uy }, idx) => {
+                      const bx = cx2 + ux * sc1;
+                      const by = cy2 - uy * sc1;
+                      const ax = a12 * uy;
+                      const ay = -a12 * ux;
+                      return (
+                        <g key={`asym-${idx}`}>
+                          <circle cx={bx} cy={by} r={2.3} fill="var(--diagram-muted)" />
+                          <line x1={bx} y1={by} x2={bx + ax * 28} y2={by - ay * 28} stroke="var(--diagram-amber)" strokeWidth={2} />
+                        </g>
+                      );
+                    })}
+                  </g>
+                  <text x={cx1} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    S = Sᵀ stretches along principal axes
+                  </text>
+                  <text x={cx2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    A = −Aᵀ rotates tangentially (vorticity ω = {(-a12).toFixed(2)})
+                  </text>
+                </>
+              ) : (
+                <>
+                  <text x={cx1} y={20} textAnchor="middle" fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                    Input Plane Vectors (b, c) &amp; Probe a
+                  </text>
+                  <text x={cx2} y={20} textAnchor="middle" fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                    Resultant a×(b×c) in span(b, c)
+                  </text>
+                  <g clipPath="url(#ten1-left-clip)">
+                    <line x1={cx1 - 110} y1={cy1} x2={cx1 + 110} y2={cy1} stroke="var(--diagram-faint)" strokeWidth={1} />
+                    <line x1={cx1} y1={cy1 - 95} x2={cx1} y2={cy1 + 95} stroke="var(--diagram-faint)" strokeWidth={1} />
+                    <line x1={cx1} y1={cy1} x2={cx1 + aVec[0] * 78} y2={cy1 - aVec[1] * 78} stroke="var(--diagram-rose)" strokeWidth={2.4} />
+                    <line x1={cx1} y1={cy1} x2={cx1 + bVec[0] * 86} y2={cy1 - bVec[1] * 86} stroke="var(--diagram-blue)" strokeWidth={2.4} />
+                    <line x1={cx1} y1={cy1} x2={cx1 + cVec[0] * 86} y2={cy1 - cVec[1] * 86} stroke="var(--diagram-amber)" strokeWidth={2.4} />
+                    <text x={cx1 + aVec[0] * 84} y={cy1 - aVec[1] * 84 - 4} fill="var(--diagram-rose)" fontSize={11} fontWeight={700}>a</text>
+                    <text x={cx1 + bVec[0] * 92} y={cy1 - bVec[1] * 92 - 4} fill="var(--diagram-blue)" fontSize={11} fontWeight={700}>b</text>
+                    <text x={cx1 + cVec[0] * 92} y={cy1 - cVec[1] * 92 - 4} fill="var(--diagram-amber)" fontSize={11} fontWeight={700}>c</text>
+                  </g>
+                  <g clipPath="url(#ten1-right-clip)">
+                    <line x1={cx2 - 110} y1={cy2} x2={cx2 + 110} y2={cy2} stroke="var(--diagram-faint)" strokeWidth={1} />
+                    <line x1={cx2} y1={cy2 - 95} x2={cx2} y2={cy2 + 95} stroke="var(--diagram-faint)" strokeWidth={1} />
+                    <line x1={cx2} y1={cy2} x2={cx2 + dotAC * bVec[0] * 72} y2={cy2 - dotAC * bVec[1] * 72} stroke="var(--diagram-blue)" strokeWidth={1.8} strokeDasharray="4 4" />
+                    <line x1={cx2} y1={cy2} x2={cx2 - dotAB * cVec[0] * 72} y2={cy2 + dotAB * cVec[1] * 72} stroke="var(--diagram-amber)" strokeWidth={1.8} strokeDasharray="4 4" />
+                    <line x1={cx2} y1={cy2} x2={cx2 + bacCab[0] * 72} y2={cy2 - bacCab[1] * 72} stroke="var(--diagram-emerald)" strokeWidth={2.8} />
+                    <text x={cx2 + bacCab[0] * 78} y={cy2 - bacCab[1] * 78 - 6} fill="var(--diagram-emerald)" fontSize={11} fontWeight={700}>
+                      a×(b×c)
+                    </text>
+                  </g>
+                  <text x={cx1} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    (b·a) = {dotAB.toFixed(2)}, (c·a) = {dotAC.toFixed(2)}
+                  </text>
+                  <text x={cx2} y={h - 10} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    XY projection of (a·c)b − (a·b)c
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMode('sym-split')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'sym-split'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Symmetric + Antisymmetric Split
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('bac-cab')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'bac-cab'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Epsilon–Delta BAC-CAB Explorer
+            </button>
+          </div>
+
+          {mode === 'sym-split' ? (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten1-t11" className="font-medium text-slate-700 dark:text-slate-200">
+                    Diagonal Stretch <KatexInline tex="T_{11}" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{t11.toFixed(2)}</span>
+                </div>
+                <input id="ten1-t11" type="range" min={-1.2} max={1.5} step={0.1} value={t11} onChange={(e) => setT11(parseFloat(e.target.value))} className="mt-1 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten1-t12" className="font-medium text-slate-700 dark:text-slate-200">
+                    Off-Diagonal <KatexInline tex="T_{12}" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{t12.toFixed(2)}</span>
+                </div>
+                <input id="ten1-t12" type="range" min={-1.2} max={1.2} step={0.1} value={t12} onChange={(e) => setT12(parseFloat(e.target.value))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten1-t21" className="font-medium text-slate-700 dark:text-slate-200">
+                    Off-Diagonal <KatexInline tex="T_{21}" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{t21.toFixed(2)}</span>
+                </div>
+                <input id="ten1-t21" type="range" min={-1.2} max={1.2} step={0.1} value={t21} onChange={(e) => setT21(parseFloat(e.target.value))} className="mt-1 w-full accent-amber-600 cursor-pointer dark:accent-amber-400" />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten1-angb" className="font-medium text-slate-700 dark:text-slate-200">
+                    Angle of <KatexInline tex="\mathbf{b}" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{angleB}&deg;</span>
+                </div>
+                <input id="ten1-angb" type="range" min={0} max={180} step={5} value={angleB} onChange={(e) => setAngleB(parseInt(e.target.value, 10))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten1-angc" className="font-medium text-slate-700 dark:text-slate-200">
+                    Angle of <KatexInline tex="\mathbf{c}" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{angleC}&deg;</span>
+                </div>
+                <input id="ten1-angc" type="range" min={0} max={180} step={5} value={angleC} onChange={(e) => setAngleC(parseInt(e.target.value, 10))} className="mt-1 w-full accent-amber-600 cursor-pointer dark:accent-amber-400" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type CartTensorPreset = 'polarizability' | 'inertia' | 'diffusion';
+
+function TensorCartesianTransformVisual() {
+  const [preset, setPreset] = useState<CartTensorPreset>('polarizability');
+  const [thetaDeg, setThetaDeg] = useState(30);
+
+  const base = useMemo(() => {
+    if (preset === 'polarizability') {
+      return { t11: 2.2, t12: 0.6, t22: 1.0, label: 'Polarizability α' };
+    }
+    if (preset === 'inertia') {
+      return { t11: 2.6, t12: -0.7, t22: 1.2, label: 'Inertia Tensor I' };
+    }
+    return { t11: 1.8, t12: 0.45, t22: 0.9, label: 'Diffusion D' };
+  }, [preset]);
+
+  const th = (thetaDeg * Math.PI) / 180;
+  const c = Math.cos(th);
+  const s = Math.sin(th);
+  // T' = R T R^T for rotated frame x' = R x
+  const tp11 = c * c * base.t11 + 2 * c * s * base.t12 + s * s * base.t22;
+  const tp22 = s * s * base.t11 - 2 * c * s * base.t12 + c * c * base.t22;
+  const tp12 = (base.t22 - base.t11) * c * s + (c * c - s * s) * base.t12;
+
+  const tr = base.t11 + base.t22;
+  const det = base.t11 * base.t22 - base.t12 * base.t12;
+  const principalAng = 0.5 * Math.atan2(2 * base.t12, base.t11 - base.t22);
+
+  // Representation quadric u^T T u = 1 => radius r(phi) = 1 / sqrt(t11 cos^2 + 2 t12 cos sin + t22 sin^2)
+  const w = 640;
+  const h = 290;
+  const cx = 310;
+  const cy = 148;
+  const pxScale = 128;
+
+  const ellipsePath = useMemo(() => {
+    const pts: string[] = [];
+    for (let k = 0; k <= 120; k += 1) {
+      const phi = (2 * Math.PI * k) / 120;
+      const cp = Math.cos(phi);
+      const sp = Math.sin(phi);
+      const qf = base.t11 * cp * cp + 2 * base.t12 * cp * sp + base.t22 * sp * sp;
+      const r = 1 / Math.sqrt(Math.max(0.1, qf));
+      const px = cx + r * cp * pxScale;
+      const py = cy - r * sp * pxScale;
+      pts.push(`${k === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+    }
+    return pts.join(' ') + ' Z';
+  }, [base]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Cartesian Rotation <KatexInline tex="T'_{ij} = R_{ik}R_{jl}T_{kl}" />
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            Tr(T&apos;) = {tr.toFixed(2)}, det(T&apos;) = {det.toFixed(2)} (Invariant)
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`T'(${thetaDeg}^\circ) = \begin{pmatrix} ${tp11.toFixed(2)} & ${tp12.toFixed(2)} \\ ${tp12.toFixed(2)} & ${tp22.toFixed(2)} \end{pmatrix}, \qquad T_{\text{lab}} = \begin{pmatrix} ${base.t11.toFixed(2)} & ${base.t12.toFixed(2)} \\ ${base.t12.toFixed(2)} & ${base.t22.toFixed(2)} \end{pmatrix}`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Tensor representation quadric ellipse fixed in space while rotated coordinate axes x-prime and y-prime rotate"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ten2-clip">
+                  <rect x={20} y={16} width={w - 40} height={h - 36} />
+                </clipPath>
+              </defs>
+              <g clipPath="url(#ten2-clip)">
+                {/* Lab Axes */}
+                <line x1={60} y1={cy} x2={560} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+                <line x1={cx} y1={22} x2={cx} y2={h - 22} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+
+                {/* Principal Axes */}
+                <line
+                  x1={cx - 140 * Math.cos(principalAng)}
+                  y1={cy + 140 * Math.sin(principalAng)}
+                  x2={cx + 140 * Math.cos(principalAng)}
+                  y2={cy - 140 * Math.sin(principalAng)}
+                  stroke="var(--diagram-amber)"
+                  strokeWidth={1.5}
+                  strokeDasharray="3 4"
+                />
+                <line
+                  x1={cx + 140 * Math.sin(principalAng)}
+                  y1={cy + 140 * Math.cos(principalAng)}
+                  x2={cx - 140 * Math.sin(principalAng)}
+                  y2={cy - 140 * Math.cos(principalAng)}
+                  stroke="var(--diagram-amber)"
+                  strokeWidth={1.5}
+                  strokeDasharray="3 4"
+                />
+
+                {/* Fixed Representation Quadric */}
+                <path d={ellipsePath} fill="var(--diagram-emerald)" fillOpacity={0.08} stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+
+                {/* Rotated Coordinate Frame */}
+                <line x1={cx - 145 * c} y1={cy + 145 * s} x2={cx + 145 * c} y2={cy - 145 * s} stroke="var(--diagram-blue)" strokeWidth={2.1} strokeDasharray="6 4" />
+                <line x1={cx + 125 * s} y1={cy + 125 * c} x2={cx - 125 * s} y2={cy - 125 * c} stroke="var(--diagram-rose)" strokeWidth={2.1} strokeDasharray="6 4" />
+                <text x={cx + 150 * c} y={cy - 150 * s} fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>x&apos;</text>
+                <text x={cx - 130 * s} y={cy - 130 * c} fill="var(--diagram-rose)" fontSize={11.5} fontWeight={700}>y&apos;</text>
+              </g>
+              <text x={cx} y={h - 6} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                Quadric ellipsoid uᵀTu = 1 is geometrically fixed while components T&apos;ᵢⱼ rotate with (x&apos;, y&apos;)
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            {(
+              [
+                ['polarizability', 'Molecular Polarizability αᵢⱼ'],
+                ['inertia', 'Moment of Inertia Tensor Iᵢⱼ'],
+                ['diffusion', 'Anisotropic Diffusion Dᵢⱼ'],
+              ] as const
+            ).map(([pid, label]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPreset(pid)}
+                className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  preset === pid
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ten2-theta" className="font-medium text-slate-700 dark:text-slate-200">
+                Frame Rotation <KatexInline tex="\theta" />
+              </label>
+              <span className="font-semibold tabular-nums">{thetaDeg}&deg;</span>
+            </div>
+            <input
+              id="ten2-theta"
+              type="range"
+              min={0}
+              max={180}
+              step={2}
+              value={thetaDeg}
+              onChange={(e) => setThetaDeg(parseInt(e.target.value, 10))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                let deg = Math.round((principalAng * 180) / Math.PI);
+                if (deg < 0) deg += 180;
+                setThetaDeg(deg);
+              }}
+              className="mt-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[12px] font-medium text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              Snap to Principal Axes (<KatexInline tex="T'_{12} = 0" />)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TensorGeneralMetricVisual() {
+  const [gammaDeg, setGammaDeg] = useState(60);
+  const [lenB, setLenB] = useState(1.2);
+  const [vecAngDeg, setVecAngDeg] = useState(32);
+
+  const gRad = (gammaDeg * Math.PI) / 180;
+  const vRad = (vecAngDeg * Math.PI) / 180;
+  const e1 = [1.0, 0.0];
+  const e2 = [lenB * Math.cos(gRad), lenB * Math.sin(gRad)];
+
+  // Metric g_ij = e_i . e_j
+  const g11 = 1.0;
+  const g12 = lenB * Math.cos(gRad);
+  const g22 = lenB * lenB;
+  const detG = g11 * g22 - g12 * g12;
+  const gi11 = g22 / detG;
+  const gi12 = -g12 / detG;
+  const gi22 = g11 / detG;
+
+  // Dual reciprocal basis e^1, e^2
+  const eu1 = [gi11 * e1[0] + gi12 * e2[0], gi11 * e1[1] + gi12 * e2[1]];
+  const eu2 = [gi12 * e1[0] + gi22 * e2[0], gi12 * e1[1] + gi22 * e2[1]];
+
+  const vx = 1.25 * Math.cos(vRad);
+  const vy = 1.25 * Math.sin(vRad);
+  // Covariant components v_i = v . e_i
+  const vSub1 = vx * e1[0] + vy * e1[1];
+  const vSub2 = vx * e2[0] + vy * e2[1];
+  // Contravariant components v^i = v . e^i
+  const vSup1 = vx * eu1[0] + vy * eu1[1];
+  const vSup2 = vx * eu2[0] + vy * eu2[1];
+  const normSq = vSub1 * vSup1 + vSub2 * vSup2;
+
+  const w = 640;
+  const h = 294;
+  const cx = 215;
+  const cy = 205;
+  const sc = 96;
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Diagram · Covariant (<KatexInline tex="\mathbf{e}_i" />) vs. Reciprocal Dual (<KatexInline tex="\mathbf{e}^i" />) Basis
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            ‖v‖² = vᵢ vⁱ = {normSq.toFixed(4)}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={String.raw`g_{ij} = \begin{pmatrix} ${g11.toFixed(2)} & ${g12.toFixed(2)} \\ ${g12.toFixed(2)} & ${g22.toFixed(2)} \end{pmatrix}, \quad v^i = (${vSup1.toFixed(2)}, ${vSup2.toFixed(2)}), \quad v_i = (${vSub1.toFixed(2)}, ${vSub2.toFixed(2)})`}
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Skewed lattice covariant basis e1 e2 versus dual contravariant basis e-upper-1 e-upper-2 and parallelogram projections of vector v"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ten3-clip">
+                  <rect x={16} y={14} width={w - 32} height={h - 32} />
+                </clipPath>
+              </defs>
+              <g clipPath="url(#ten3-clip)">
+                {/* Parallelogram contravariant decomposition lines */}
+                <line x1={cx + vSup1 * e1[0] * sc} y1={cy - vSup1 * e1[1] * sc} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-emerald)" strokeWidth={1.4} strokeDasharray="4 4" />
+                <line x1={cx + vSup2 * e2[0] * sc} y1={cy - vSup2 * e2[1] * sc} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-emerald)" strokeWidth={1.4} strokeDasharray="4 4" />
+
+                {/* Covariant basis e1, e2 */}
+                <line x1={cx} y1={cy} x2={cx + e1[0] * sc} y2={cy - e1[1] * sc} stroke="var(--diagram-emerald)" strokeWidth={2.5} />
+                <line x1={cx} y1={cy} x2={cx + e2[0] * sc} y2={cy - e2[1] * sc} stroke="var(--diagram-emerald)" strokeWidth={2.5} />
+                <text x={cx + e1[0] * sc + 8} y={cy - e1[1] * sc + 14} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>e₁</text>
+                <text x={cx + e2[0] * sc - 16} y={cy - e2[1] * sc - 6} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>e₂</text>
+
+                {/* Dual contravariant basis e^1, e^2 */}
+                <line x1={cx} y1={cy} x2={cx + eu1[0] * sc} y2={cy - eu1[1] * sc} stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="5 3" />
+                <line x1={cx} y1={cy} x2={cx + eu2[0] * sc} y2={cy - eu2[1] * sc} stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="5 3" />
+                <text x={cx + eu1[0] * sc + 6} y={cy - eu1[1] * sc + 4} fill="var(--diagram-amber)" fontSize={12} fontWeight={700}>e¹ (⊥ e₂)</text>
+                <text x={cx + eu2[0] * sc - 26} y={cy - eu2[1] * sc - 8} fill="var(--diagram-amber)" fontSize={12} fontWeight={700}>e² (⊥ e₁)</text>
+
+                {/* Probe Vector v */}
+                <line x1={cx} y1={cy} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-blue)" strokeWidth={2.8} />
+                <circle cx={cx + vx * sc} cy={cy - vy * sc} r={4.2} fill="var(--diagram-blue)" />
+                <text x={cx + vx * sc + 10} y={cy - vy * sc - 6} fill="var(--diagram-blue)" fontSize={12.5} fontWeight={700}>v</text>
+              </g>
+              <text x={w / 2} y={h - 6} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                Parallelogram rule gives vⁱ; orthogonal dot projections onto eᵢ give vᵢ = gᵢⱼvʲ
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ten3-gamma" className="font-medium text-slate-700 dark:text-slate-200">
+                Cell Skew Angle <KatexInline tex="\gamma" />
+              </label>
+              <span className="font-semibold tabular-nums">{gammaDeg}&deg;</span>
+            </div>
+            <input id="ten3-gamma" type="range" min={40} max={140} step={2} value={gammaDeg} onChange={(e) => setGammaDeg(parseInt(e.target.value, 10))} className="mt-1 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400" />
+          </div>
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ten3-lenb" className="font-medium text-slate-700 dark:text-slate-200">
+                Basis Length <KatexInline tex="|\mathbf{e}_2|" />
+              </label>
+              <span className="font-semibold tabular-nums">{lenB.toFixed(2)}</span>
+            </div>
+            <input id="ten3-lenb" type="range" min={0.6} max={1.5} step={0.05} value={lenB} onChange={(e) => setLenB(parseFloat(e.target.value))} className="mt-1 w-full accent-amber-600 cursor-pointer dark:accent-amber-400" />
+          </div>
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="ten3-vang" className="font-medium text-slate-700 dark:text-slate-200">
+                Probe Vector Angle
+              </label>
+              <span className="font-semibold tabular-nums">{vecAngDeg}&deg;</span>
+            </div>
+            <input id="ten3-vang" type="range" min={0} max={120} step={2} value={vecAngDeg} onChange={(e) => setVecAngDeg(parseInt(e.target.value, 10))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type CovPresetId = 'polar' | 'sphere';
+
+function TensorCovariantDerivativeVisual() {
+  const [preset, setPreset] = useState<CovPresetId>('polar');
+  const [thetaDeg, setThetaDeg] = useState(45);
+  const [radiusR, setRadiusR] = useState(1.4);
+  const [latDeg, setLatDeg] = useState(40);
+  const [sweepPhiDeg, setSweepPhiDeg] = useState(180);
+
+  const th = (thetaDeg * Math.PI) / 180;
+  // Constant planar vector v = (1, 0) in polar coords: v^r = cos th, v^th = -sin th / r
+  const vr = Math.cos(th);
+  const vth = -Math.sin(th) / radiusR;
+  const gammaRtt = -radiusR;
+  const covDeriv = -Math.sin(th) + gammaRtt * vth; // d(v^r)/dth + Gamma^r_{th,th} v^th -> wait: 0 + 0 = 0! Actually d_th v^r + Gamma^r_{th,th} v^th = -sin(th) + (-r)(-sin(th)/r) = 0!
+  const latRad = (latDeg * Math.PI) / 180;
+  const holonomyRad = ((sweepPhiDeg * Math.PI) / 180) * (1 - Math.cos(latRad));
+  const holonomyDeg = (holonomyRad * 180) / Math.PI;
+
+  const w = 640;
+  const h = 290;
+  const cx = 295;
+  const cy = 148;
+  const pxR = radiusR * 46;
+  const ptX = cx + pxR * Math.cos(th);
+  const ptY = cy - pxR * Math.sin(th);
+
+  // Spherical orthographic projection from 22 deg elevation
+  const spR = 98;
+  const tilt = (22 * Math.PI) / 180;
+  const projSphere = (theta: number, phi: number): [number, number] => {
+    const x3 = Math.sin(theta) * Math.cos(phi);
+    const y3 = Math.sin(theta) * Math.sin(phi);
+    const z3 = Math.cos(theta);
+    const yp = y3 * Math.sin(tilt) + z3 * Math.cos(tilt);
+    return [cx + spR * x3, cy - spR * yp];
+  };
+
+  const latPath = useMemo(() => {
+    const pts: string[] = [];
+    const maxP = (sweepPhiDeg * Math.PI) / 180;
+    for (let k = 0; k <= 64; k += 1) {
+      const p = (maxP * k) / 64;
+      const [sx, sy] = projSphere(latRad, p);
+      pts.push(`${k === 0 ? 'M' : 'L'} ${sx.toFixed(1)} ${sy.toFixed(1)}`);
+    }
+    return pts.join(' ');
+  }, [latRad, sweepPhiDeg]);
+
+  const [sStartX, sStartY] = projSphere(latRad, 0);
+  const [sEndX, sEndY] = projSphere(latRad, (sweepPhiDeg * Math.PI) / 180);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Diagram · {preset === 'polar' ? 'Polar Covariant Transport & Christoffel Cancellation' : 'Curved-Sphere Parallel Transport Holonomy'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {preset === 'polar'
+              ? `∇_θ vʳ = ${covDeriv.toFixed(4)} (Exact Zero)`
+              : `Holonomy Δα = ${holonomyDeg.toFixed(1)}°`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              preset === 'polar'
+                ? String.raw`\partial_\theta v^r = ${(-Math.sin(th)).toFixed(2)}, \quad \Gamma^r_{\theta\theta}v^\theta = ${(-radiusR * vth).toFixed(2)} \implies \nabla_\theta v^r = 0`
+                : String.raw`\text{Sphere } S^2 \; (K = 1/R^2): \quad \Delta\alpha = \Delta\phi(1 - \cos\theta_0) = ${holonomyDeg.toFixed(1)}^\circ`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Covariant derivative cancellation in plane polar coordinates or parallel transport holonomy angle on a sphere"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="ten4-clip">
+                  <rect x={20} y={14} width={w - 40} height={h - 32} />
+                </clipPath>
+              </defs>
+              <g clipPath="url(#ten4-clip)">
+                {preset === 'polar' ? (
+                  <>
+                    <line x1={80} y1={cy} x2={520} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+                    <line x1={cx} y1={24} x2={cx} y2={h - 28} stroke="var(--diagram-faint)" strokeWidth={1.1} />
+                    <circle cx={cx} cy={cy} r={pxR} fill="none" stroke="var(--diagram-faint)" strokeWidth={1.3} strokeDasharray="4 4" />
+                    <line x1={cx} y1={cy} x2={ptX} y2={ptY} stroke="var(--diagram-faint)" strokeWidth={1.3} />
+
+                    {/* Local polar basis at (r, theta) */}
+                    <line x1={ptX} y1={ptY} x2={ptX + 44 * Math.cos(th)} y2={ptY - 44 * Math.sin(th)} stroke="var(--diagram-emerald)" strokeWidth={2.2} />
+                    <line x1={ptX} y1={ptY} x2={ptX - 44 * Math.sin(th)} y2={ptY - 44 * Math.cos(th)} stroke="var(--diagram-amber)" strokeWidth={2.2} />
+                    <text x={ptX + 48 * Math.cos(th)} y={ptY - 48 * Math.sin(th)} fill="var(--diagram-emerald)" fontSize={11} fontWeight={700}>ê_r</text>
+                    <text x={ptX - 48 * Math.sin(th)} y={ptY - 48 * Math.cos(th)} fill="var(--diagram-amber)" fontSize={11} fontWeight={700}>ê_θ</text>
+
+                    {/* Constant transported vector v = (1, 0) */}
+                    <line x1={ptX} y1={ptY} x2={ptX + 68} y2={ptY} stroke="var(--diagram-blue)" strokeWidth={2.8} />
+                    <circle cx={ptX} cy={ptY} r={4} fill="var(--diagram-rose)" />
+                    <text x={ptX + 74} y={ptY + 4} fill="var(--diagram-blue)" fontSize={12} fontWeight={700}>v (constant)</text>
+                  </>
+                ) : (
+                  <>
+                    <circle cx={cx} cy={cy} r={spR} fill="var(--diagram-blue)" fillOpacity={0.05} stroke="var(--diagram-ink-soft)" strokeWidth={1.6} />
+                    <ellipse cx={cx} cy={cy} rx={spR} ry={spR * Math.sin(tilt)} fill="none" stroke="var(--diagram-faint)" strokeWidth={1.1} strokeDasharray="4 4" />
+                    <path d={latPath} fill="none" stroke="var(--diagram-amber)" strokeWidth={2.5} />
+                    <circle cx={sStartX} cy={sStartY} r={4} fill="var(--diagram-emerald)" />
+                    <circle cx={sEndX} cy={sEndY} r={4.5} fill="var(--diagram-rose)" />
+
+                    {/* Initial tangent arrow at phi = 0 */}
+                    <line x1={sStartX} y1={sStartY} x2={sStartX} y2={sStartY - 42} stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+                    {/* Rotated parallel-transported vector */}
+                    <line
+                      x1={sEndX}
+                      y1={sEndY}
+                      x2={sEndX + 42 * Math.sin(holonomyRad)}
+                      y2={sEndY - 42 * Math.cos(holonomyRad)}
+                      stroke="var(--diagram-blue)"
+                      strokeWidth={2.6}
+                    />
+                  </>
+                )}
+              </g>
+              <text x={w / 2} y={h - 6} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                {preset === 'polar'
+                  ? `vʳ = ${vr.toFixed(2)}, v^θ = ${vth.toFixed(2)} rotate only because the basis (ê_r, ê_θ) turns`
+                  : 'Curved surface holonomy Δα equals enclosed Gaussian curvature K · Area'}
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPreset('polar')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'polar'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Flat-Plane Polar Covariant Derivative
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreset('sphere')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                preset === 'sphere'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Curved Sphere S² Holonomy Loop
+            </button>
+          </div>
+
+          {preset === 'polar' ? (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten4-th" className="font-medium text-slate-700 dark:text-slate-200">
+                    Azimuth <KatexInline tex="\theta" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{thetaDeg}&deg;</span>
+                </div>
+                <input id="ten4-th" type="range" min={0} max={360} step={5} value={thetaDeg} onChange={(e) => setThetaDeg(parseInt(e.target.value, 10))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten4-rad" className="font-medium text-slate-700 dark:text-slate-200">
+                    Radius <KatexInline tex="r" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{radiusR.toFixed(2)}</span>
+                </div>
+                <input id="ten4-rad" type="range" min={0.6} max={2.1} step={0.05} value={radiusR} onChange={(e) => setRadiusR(parseFloat(e.target.value))} className="mt-1 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400" />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten4-lat" className="font-medium text-slate-700 dark:text-slate-200">
+                    Colatitude <KatexInline tex="\theta_0" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{latDeg}&deg;</span>
+                </div>
+                <input id="ten4-lat" type="range" min={15} max={85} step={5} value={latDeg} onChange={(e) => setLatDeg(parseInt(e.target.value, 10))} className="mt-1 w-full accent-amber-600 cursor-pointer dark:accent-amber-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="ten4-dphi" className="font-medium text-slate-700 dark:text-slate-200">
+                    Transport Sweep <KatexInline tex="\Delta\phi" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{sweepPhiDeg}&deg;</span>
+                </div>
+                <input id="ten4-dphi" type="range" min={0} max={360} step={10} value={sweepPhiDeg} onChange={(e) => setSweepPhiDeg(parseInt(e.target.value, 10))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Chapter 12: Special Functions Visualizers ----------
+
+function gammaLanczos(z: number): number {
+  if (z <= 0 && Math.abs(z - Math.round(z)) < 1e-6) return NaN;
+  if (z < 0.5) {
+    const s = Math.sin(Math.PI * z);
+    if (Math.abs(s) < 1e-9) return NaN;
+    return Math.PI / (s * gammaLanczos(1 - z));
+  }
+  const p = [
+    0.99999999999980993,
+    676.5203681218851,
+    -1259.1392167224028,
+    771.32342877765313,
+    -176.61502916214059,
+    12.507343278686905,
+    -0.13857109526572012,
+    9.9843695780195716e-6,
+    1.5056327351493116e-7,
+  ];
+  const zm = z - 1;
+  let x = p[0];
+  for (let i = 1; i < p.length; i += 1) {
+    x += p[i] / (zm + i);
+  }
+  const t = zm + 7.5;
+  return Math.sqrt(2 * Math.PI) * Math.pow(t, zm + 0.5) * Math.exp(-t) * x;
+}
+
+function erfApprox(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const poly =
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+      0.254829592) *
+      t);
+  return sign * (1 - poly * Math.exp(-ax * ax));
+}
+
+function ellipticKE(k: number): { K: number; E: number } {
+  const kk = Math.min(0.9995, Math.max(0, k));
+  let a = 1;
+  let b = Math.sqrt(1 - kk * kk);
+  let sumC = 0.5 * kk * kk;
+  let pow2 = 1;
+  for (let n = 0; n < 8; n += 1) {
+    const aNext = 0.5 * (a + b);
+    const bNext = Math.sqrt(a * b);
+    const cNext = 0.5 * (a - b);
+    pow2 *= 2;
+    sumC += pow2 * cNext * cNext;
+    a = aNext;
+    b = bNext;
+    if (Math.abs(a - b) < 1e-12) break;
+  }
+  const K = Math.PI / (2 * a);
+  const E = K * (1 - sumC);
+  return { K, E };
+}
+
+function lowerGammaSimp(s: number, x: number): number {
+  if (x <= 0) return 0;
+  // Substitution t = u^(1/s) removes t=0 singularity for all s > 0
+  const uMax = Math.pow(x, s);
+  const steps = 64;
+  const h = uMax / steps;
+  let total = 0;
+  for (let i = 0; i <= steps; i += 1) {
+    const u = i * h;
+    const t = i === 0 ? 0 : Math.pow(u, 1 / s);
+    const val = Math.exp(-t);
+    const w = i === 0 || i === steps ? 1 : i % 2 === 1 ? 4 : 2;
+    total += w * val;
+  }
+  return (h / (3 * s)) * total;
+}
+
+type GammaVisualMode = 'continuation' | 'integrand';
+
+function SpecGammaFactorialVisual() {
+  const [mode, setMode] = useState<GammaVisualMode>('continuation');
+  const [pVal, setPVal] = useState(3.5);
+
+  const gammaP = gammaLanczos(pVal);
+  const gammaPrev = gammaLanczos(pVal - 1);
+
+  const w = 640;
+  const h = 290;
+  const padL = 52;
+  const padR = 22;
+  const padT = 22;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const contPaths = useMemo(() => {
+    const xMin = -3.6;
+    const xMax = 4.4;
+    const yMin = -6;
+    const yMax = 10;
+    const mapX = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+    const mapY = (y: number) => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+    // Split curve across poles at -3, -2, -1, 0
+    const segments: Array<[number, number]> = [
+      [-3.55, -3.03],
+      [-2.97, -2.03],
+      [-1.97, -1.03],
+      [-0.97, -0.04],
+      [0.08, 4.35],
+    ];
+    const paths = segments.map(([a, b]) => {
+      const pts: string[] = [];
+      const steps = 70;
+      for (let i = 0; i <= steps; i += 1) {
+        const x = a + ((b - a) * i) / steps;
+        const y = gammaLanczos(x);
+        if (!Number.isFinite(y) || y < yMin - 1 || y > yMax + 1) continue;
+        const cmd = pts.length === 0 ? 'M' : 'L';
+        pts.push(`${cmd} ${mapX(x).toFixed(1)} ${mapY(y).toFixed(1)}`);
+      }
+      return pts.join(' ');
+    });
+    return { paths, mapX, mapY, xMin, xMax, yMin, yMax };
+  }, [plotW, plotH]);
+
+  const intData = useMemo(() => {
+    const tMax = 12;
+    const peakT = Math.max(0.001, pVal - 1);
+    const peakVal =
+      pVal <= 1 ? 2.2 : Math.pow(peakT, pVal - 1) * Math.exp(-peakT);
+    const yMax = Math.max(0.5, peakVal * 1.18);
+    const mapX = (t: number) => padL + (t / tMax) * plotW;
+    const mapY = (y: number) => padT + ((yMax - y) / yMax) * plotH;
+    const pts: string[] = [];
+    const areaPts: string[] = [`M ${mapX(0).toFixed(1)} ${mapY(0).toFixed(1)}`];
+    const steps = 120;
+    for (let i = 0; i <= steps; i += 1) {
+      const t = (tMax * i) / steps;
+      const val =
+        t === 0
+          ? pVal > 1
+            ? 0
+            : pVal === 1
+            ? 1
+            : yMax
+          : Math.min(yMax * 1.1, Math.pow(t, pVal - 1) * Math.exp(-t));
+      const sx = mapX(t).toFixed(1);
+      const sy = mapY(val).toFixed(1);
+      pts.push(`${i === 0 ? 'M' : 'L'} ${sx} ${sy}`);
+      areaPts.push(`L ${sx} ${sy}`);
+    }
+    areaPts.push(`L ${mapX(tMax).toFixed(1)} ${mapY(0).toFixed(1)} Z`);
+    return { linePath: pts.join(' '), areaPath: areaPts.join(' '), mapX, mapY, peakT, yMax };
+  }, [pVal, plotW, plotH]);
+
+  const factorialPts = [
+    { x: 0.5, y: Math.sqrt(Math.PI), label: 'Γ(½)=√π' },
+    { x: 1, y: 1, label: '0!' },
+    { x: 2, y: 1, label: '1!' },
+    { x: 3, y: 2, label: '2!' },
+    { x: 4, y: 6, label: '3!' },
+  ];
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'continuation'
+              ? 'Analytic Continuation & Factorial Poles'
+              : 'Euler Integral Area tᵖ⁻¹e⁻ᵗ'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            Γ({pVal.toFixed(2)}) = {Number.isFinite(gammaP) ? gammaP.toFixed(4) : '∞'}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              Number.isFinite(gammaP) && Number.isFinite(gammaPrev)
+                ? String.raw`\Gamma(${pVal.toFixed(2)}) = ${(pVal - 1).toFixed(2)}\,\Gamma(${(pVal - 1).toFixed(2)}) = ${gammaP.toFixed(4)} \qquad \left(\Gamma\!\left(\tfrac{1}{2}\right) = \sqrt{\pi} \approx 1.7725\right)`
+                : String.raw`\Gamma(n) = (n-1)! \text{ for } n \in \mathbb{Z}_{>0}, \quad \text{simple poles at } 0, -1, -2, \dots`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Gamma function analytic continuation with poles or Euler integral integrand curve"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="sp1-clip">
+                  <rect x={padL} y={padT} width={plotW} height={plotH} />
+                </clipPath>
+              </defs>
+
+              {mode === 'continuation' ? (
+                <>
+                  <line
+                    x1={padL}
+                    y1={contPaths.mapY(0)}
+                    x2={w - padR}
+                    y2={contPaths.mapY(0)}
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1.2}
+                  />
+                  <line
+                    x1={contPaths.mapX(0)}
+                    y1={padT}
+                    x2={contPaths.mapX(0)}
+                    y2={h - padB}
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1.2}
+                  />
+                  <g clipPath="url(#sp1-clip)">
+                    {[-3, -2, -1, 0].map((pole) => (
+                      <line
+                        key={`pole-${pole}`}
+                        x1={contPaths.mapX(pole)}
+                        y1={padT}
+                        x2={contPaths.mapX(pole)}
+                        y2={h - padB}
+                        stroke="var(--diagram-rose)"
+                        strokeWidth={1.1}
+                        strokeDasharray="4 4"
+                      />
+                    ))}
+                    {contPaths.paths.map((d, idx) => (
+                      <path
+                        key={`gseg-${idx}`}
+                        d={d}
+                        fill="none"
+                        stroke="var(--diagram-blue)"
+                        strokeWidth={2.5}
+                      />
+                    ))}
+                    {factorialPts.map((pt) => (
+                      <g key={pt.label}>
+                        <circle
+                          cx={contPaths.mapX(pt.x)}
+                          cy={contPaths.mapY(pt.y)}
+                          r={4}
+                          fill="var(--diagram-emerald)"
+                        />
+                        <text
+                          x={contPaths.mapX(pt.x) + 5}
+                          y={contPaths.mapY(pt.y) - 6}
+                          fill="var(--diagram-emerald)"
+                          fontSize={10.5}
+                          fontWeight={700}
+                        >
+                          {pt.label}
+                        </text>
+                      </g>
+                    ))}
+                    {pVal >= -3.5 &&
+                      pVal <= 4.3 &&
+                      Number.isFinite(gammaP) &&
+                      gammaP >= -6 &&
+                      gammaP <= 10 && (
+                        <circle
+                          cx={contPaths.mapX(pVal)}
+                          cy={contPaths.mapY(gammaP)}
+                          r={5}
+                          fill="var(--diagram-amber)"
+                        />
+                      )}
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Simple poles at non-positive integers (dashed); factorial integers highlighted in green
+                  </text>
+                </>
+              ) : (
+                <>
+                  <line
+                    x1={padL}
+                    y1={intData.mapY(0)}
+                    x2={w - padR}
+                    y2={intData.mapY(0)}
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1.2}
+                  />
+                  <line
+                    x1={intData.mapX(0)}
+                    y1={padT}
+                    x2={intData.mapX(0)}
+                    y2={h - padB}
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1.2}
+                  />
+                  <g clipPath="url(#sp1-clip)">
+                    <path d={intData.areaPath} fill="var(--diagram-blue)" fillOpacity={0.14} />
+                    <path d={intData.linePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+                    {pVal > 1 && (
+                      <>
+                        <line
+                          x1={intData.mapX(intData.peakT)}
+                          y1={padT}
+                          x2={intData.mapX(intData.peakT)}
+                          y2={intData.mapY(0)}
+                          stroke="var(--diagram-amber)"
+                          strokeWidth={1.4}
+                          strokeDasharray="4 4"
+                        />
+                        <text
+                          x={intData.mapX(intData.peakT) + 6}
+                          y={padT + 14}
+                          fill="var(--diagram-amber)"
+                          fontSize={11}
+                          fontWeight={700}
+                        >
+                          Peak t = p − 1 = {(pVal - 1).toFixed(2)}
+                        </text>
+                      </>
+                    )}
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Shaded area under t^(p−1)e^(−t) equals Γ({pVal.toFixed(2)}) ={' '}
+                    {Number.isFinite(gammaP) ? gammaP.toFixed(3) : '∞'}
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('continuation');
+                if (pVal < 0.5) setPVal(2.5);
+              }}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'continuation'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Analytic Continuation Curve Γ(x)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('integrand');
+                if (pVal < 0.5) setPVal(3.0);
+              }}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'integrand'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Integrand Area tᵖ⁻¹e⁻ᵗ (p &gt; 0)
+            </button>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="sp1-p" className="font-medium text-slate-700 dark:text-slate-200">
+                Parameter <KatexInline tex="p" />
+              </label>
+              <span className="font-semibold tabular-nums">{pVal.toFixed(2)}</span>
+            </div>
+            <input
+              id="sp1-p"
+              type="range"
+              min={mode === 'continuation' ? -2.5 : 0.4}
+              max={4.2}
+              step={0.1}
+              value={pVal}
+              onChange={(e) => setPVal(parseFloat(e.target.value))}
+              className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+            />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {[0.5, 1.5, 2.5, 3.5].map((preset) => (
+                <button
+                  key={`gp-${preset}`}
+                  type="button"
+                  onClick={() => setPVal(preset)}
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11.5px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  p = {preset}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type BetaEllipticMode = 'beta' | 'elliptic';
+
+function SpecBetaEllipticVisual() {
+  const [mode, setMode] = useState<BetaEllipticMode>('beta');
+  const [pParam, setPParam] = useState(2.5);
+  const [qParam, setQParam] = useState(3.5);
+  const [ampDeg, setAmpDeg] = useState(90);
+
+  const betaVal =
+    (gammaLanczos(pParam) * gammaLanczos(qParam)) / gammaLanczos(pParam + qParam);
+  const kMod = Math.sin(((ampDeg * Math.PI) / 180) * 0.5);
+  const { K, E } = ellipticKE(kMod);
+  const periodRatio = (2 / Math.PI) * K;
+
+  const w = 640;
+  const h = 290;
+  const padL = 52;
+  const padR = 22;
+  const padT = 22;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const betaCurve = useMemo(() => {
+    const steps = 110;
+    const vals: Array<{ x: number; y: number }> = [];
+    let maxY = 0.6;
+    for (let i = 0; i <= steps; i += 1) {
+      const x = 0.008 + (0.984 * i) / steps;
+      const pdf =
+        (Math.pow(x, pParam - 1) * Math.pow(1 - x, qParam - 1)) / betaVal;
+      const clamped = Math.min(6, pdf);
+      vals.push({ x, y: clamped });
+      if (clamped > maxY) maxY = clamped;
+    }
+    const yCeil = maxY * 1.15;
+    const mapX = (x: number) => padL + x * plotW;
+    const mapY = (y: number) => padT + ((yCeil - y) / yCeil) * plotH;
+    const pts = vals.map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${mapX(pt.x).toFixed(1)} ${mapY(pt.y).toFixed(1)}`);
+    const areaPts = [
+      `M ${mapX(vals[0].x).toFixed(1)} ${mapY(0).toFixed(1)}`,
+      ...vals.map((pt) => `L ${mapX(pt.x).toFixed(1)} ${mapY(pt.y).toFixed(1)}`),
+      `L ${mapX(vals[vals.length - 1].x).toFixed(1)} ${mapY(0).toFixed(1)} Z`,
+    ];
+    return { linePath: pts.join(' '), areaPath: areaPts.join(' '), mapX, mapY };
+  }, [pParam, qParam, betaVal, plotW, plotH]);
+
+  const ellipCurves = useMemo(() => {
+    const steps = 90;
+    const maxY = 3.2;
+    const mapX = (phi: number) => padL + (phi / (0.5 * Math.PI)) * plotW;
+    const mapY = (y: number) => padT + ((maxY - y) / maxY) * plotH;
+    const kPts: string[] = [];
+    const ePts: string[] = [];
+    for (let i = 0; i <= steps; i += 1) {
+      const phi = (0.5 * Math.PI * i) / steps;
+      const rad = Math.sqrt(Math.max(0.05, 1 - kMod * kMod * Math.sin(phi) * Math.sin(phi)));
+      kPts.push(`${i === 0 ? 'M' : 'L'} ${mapX(phi).toFixed(1)} ${mapY(Math.min(maxY, 1 / rad)).toFixed(1)}`);
+      ePts.push(`${i === 0 ? 'M' : 'L'} ${mapX(phi).toFixed(1)} ${mapY(rad).toFixed(1)}`);
+    }
+    return { kPath: kPts.join(' '), ePath: ePts.join(' '), mapX, mapY };
+  }, [kMod, plotW, plotH]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'beta'
+              ? 'Normalized Beta Distribution & Euler Beta B(p, q)'
+              : 'Complete Elliptic Integrals K(k), E(k) & Nonlinear Pendulum'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'beta'
+              ? `B(${pParam.toFixed(1)}, ${qParam.toFixed(1)}) = ${betaVal.toFixed(4)}`
+              : `T / T₀ = ${periodRatio.toFixed(4)} (+${((periodRatio - 1) * 100).toFixed(1)}%)`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'beta'
+                ? String.raw`B(p,q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)} = ${betaVal.toFixed(4)}, \qquad \mu = \frac{p}{p+q} = ${(pParam / (pParam + qParam)).toFixed(3)}`
+                : String.raw`k = \sin(\theta_0/2) = ${kMod.toFixed(3)} \implies K(k) = ${K.toFixed(4)}, \quad E(k) = ${E.toFixed(4)}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Beta probability density curve or elliptic integral integrands K and E"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="sp2-clip">
+                  <rect x={padL} y={padT} width={plotW} height={plotH} />
+                </clipPath>
+              </defs>
+
+              {mode === 'beta' ? (
+                <>
+                  <line x1={padL} y1={betaCurve.mapY(0)} x2={w - padR} y2={betaCurve.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <g clipPath="url(#sp2-clip)">
+                    <path d={betaCurve.areaPath} fill="var(--diagram-blue)" fillOpacity={0.14} />
+                    <path d={betaCurve.linePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+                    <line
+                      x1={betaCurve.mapX(pParam / (pParam + qParam))}
+                      y1={padT}
+                      x2={betaCurve.mapX(pParam / (pParam + qParam))}
+                      y2={betaCurve.mapY(0)}
+                      stroke="var(--diagram-emerald)"
+                      strokeWidth={1.5}
+                      strokeDasharray="4 4"
+                    />
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Normalized Beta density x^(p−1)(1−x)^(q−1)/B(p,q) on [0, 1] with mean μ = p/(p+q)
+                  </text>
+                </>
+              ) : (
+                <>
+                  <line x1={padL} y1={ellipCurves.mapY(0)} x2={w - padR} y2={ellipCurves.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <line x1={padL} y1={ellipCurves.mapY(1)} x2={w - padR} y2={ellipCurves.mapY(1)} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="3 4" />
+                  <g clipPath="url(#sp2-clip)">
+                    <path d={ellipCurves.kPath} fill="none" stroke="var(--diagram-rose)" strokeWidth={2.4} />
+                    <path d={ellipCurves.ePath} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+                    <text x={padL + plotW - 145} y={padT + 18} fill="var(--diagram-rose)" fontSize={11.5} fontWeight={700}>
+                      K integrand: (1 − k²sin²φ)^(-½)
+                    </text>
+                    <text x={padL + plotW - 145} y={ellipCurves.mapY(0.55)} fill="var(--diagram-emerald)" fontSize={11.5} fontWeight={700}>
+                      E integrand: (1 − k²sin²φ)^(+½)
+                    </text>
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Integrands over φ ∈ [0, π/2] for amplitude θ₀ = {ampDeg}° (k = {kMod.toFixed(3)})
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMode('beta')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'beta'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Euler Beta Function B(p, q)
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('elliptic')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'elliptic'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Complete Elliptic K(k) &amp; E(k)
+            </button>
+          </div>
+
+          {mode === 'beta' ? (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp2-p" className="font-medium text-slate-700 dark:text-slate-200">
+                    Exponent <KatexInline tex="p" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{pParam.toFixed(1)}</span>
+                </div>
+                <input id="sp2-p" type="range" min={0.6} max={5.0} step={0.2} value={pParam} onChange={(e) => setPParam(parseFloat(e.target.value))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp2-q" className="font-medium text-slate-700 dark:text-slate-200">
+                    Exponent <KatexInline tex="q" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{qParam.toFixed(1)}</span>
+                </div>
+                <input id="sp2-q" type="range" min={0.6} max={5.0} step={0.2} value={qParam} onChange={(e) => setQParam(parseFloat(e.target.value))} className="mt-1 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400" />
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="sp2-amp" className="font-medium text-slate-700 dark:text-slate-200">
+                  Pendulum Swing <KatexInline tex="\theta_0" />
+                </label>
+                <span className="font-semibold tabular-nums">{ampDeg}&deg;</span>
+              </div>
+              <input id="sp2-amp" type="range" min={5} max={165} step={5} value={ampDeg} onChange={(e) => setAmpDeg(parseInt(e.target.value, 10))} className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400" />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type ErfMode = 'erf-diffusion' | 'incomplete-gamma';
+
+function SpecErfIncompleteVisual() {
+  const [mode, setMode] = useState<ErfMode>('erf-diffusion');
+  const [probeX, setProbeX] = useState(1.1);
+  const [diffDt, setDiffDt] = useState(0.5);
+  const [sOrder, setSOrder] = useState(2.5);
+  const [cutX, setCutX] = useState(2.2);
+
+  const erfVal = erfApprox(probeX);
+  const erfcVal = 1 - erfVal;
+
+  const gammaTotal = gammaLanczos(sOrder);
+  const gammaLow = lowerGammaSimp(sOrder, cutX);
+  const gammaUp = Math.max(0, gammaTotal - gammaLow);
+
+  const w = 640;
+  const h = 290;
+  const padL = 52;
+  const padR = 22;
+  const padT = 22;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const erfPaths = useMemo(() => {
+    const xMax = 3.0;
+    const mapX = (x: number) => padL + (x / xMax) * plotW;
+    const mapY = (y: number) => padT + ((1.1 - y) / 1.15) * plotH;
+    const erfP: string[] = [];
+    const erfcP: string[] = [];
+    const cP: string[] = [];
+    const sigma = 2 * Math.sqrt(diffDt);
+    for (let i = 0; i <= 100; i += 1) {
+      const x = (xMax * i) / 100;
+      const e = erfApprox(x);
+      erfP.push(`${i === 0 ? 'M' : 'L'} ${mapX(x).toFixed(1)} ${mapY(e).toFixed(1)}`);
+      erfcP.push(`${i === 0 ? 'M' : 'L'} ${mapX(x).toFixed(1)} ${mapY(1 - e).toFixed(1)}`);
+      cP.push(`${i === 0 ? 'M' : 'L'} ${mapX(x).toFixed(1)} ${mapY(1 - erfApprox(x / sigma)).toFixed(1)}`);
+    }
+    return { erfP: erfP.join(' '), erfcP: erfcP.join(' '), cP: cP.join(' '), mapX, mapY };
+  }, [diffDt, plotW, plotH]);
+
+  const incData = useMemo(() => {
+    const tMax = 10;
+    const peakT = Math.max(0.01, sOrder - 1);
+    const peakVal = sOrder <= 1 ? 1.8 : Math.pow(peakT, sOrder - 1) * Math.exp(-peakT);
+    const yMax = Math.max(0.4, peakVal * 1.18);
+    const mapX = (t: number) => padL + (t / tMax) * plotW;
+    const mapY = (y: number) => padT + ((yMax - y) / yMax) * plotH;
+
+    const linePts: string[] = [];
+    const lowArea: string[] = [`M ${mapX(0).toFixed(1)} ${mapY(0).toFixed(1)}`];
+    const upArea: string[] = [`M ${mapX(cutX).toFixed(1)} ${mapY(0).toFixed(1)}`];
+
+    for (let i = 0; i <= 120; i += 1) {
+      const t = (tMax * i) / 120;
+      const v = t === 0 ? (sOrder > 1 ? 0 : yMax) : Math.min(yMax * 1.05, Math.pow(t, sOrder - 1) * Math.exp(-t));
+      const sx = mapX(t).toFixed(1);
+      const sy = mapY(v).toFixed(1);
+      linePts.push(`${i === 0 ? 'M' : 'L'} ${sx} ${sy}`);
+      if (t <= cutX) {
+        lowArea.push(`L ${sx} ${sy}`);
+      }
+      if (t >= cutX) {
+        upArea.push(`L ${sx} ${sy}`);
+      }
+    }
+    const cutVal = Math.min(yMax * 1.05, Math.pow(cutX, sOrder - 1) * Math.exp(-cutX));
+    lowArea.push(`L ${mapX(cutX).toFixed(1)} ${mapY(cutVal).toFixed(1)}`, `L ${mapX(cutX).toFixed(1)} ${mapY(0).toFixed(1)} Z`);
+    upArea.push(`L ${mapX(tMax).toFixed(1)} ${mapY(0).toFixed(1)} Z`);
+    return { linePath: linePts.join(' '), lowArea: lowArea.join(' '), upArea: upArea.join(' '), mapX, mapY };
+  }, [sOrder, cutX, plotW, plotH]);
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'erf-diffusion'
+              ? 'Error Function erf(x), erfc(x) & Fickian Diffusion'
+              : 'Lower γ(s, x) vs. Upper Tail Γ(s, x)'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'erf-diffusion'
+              ? `erf(${probeX.toFixed(2)}) = ${erfVal.toFixed(4)} | erfc = ${erfcVal.toFixed(4)}`
+              : `Tail Γ(s,x)/Γ(s) = ${((gammaUp / gammaTotal) * 100).toFixed(1)}%`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'erf-diffusion'
+                ? String.raw`\operatorname{erf}(${probeX.toFixed(2)}) + \operatorname{erfc}(${probeX.toFixed(2)}) = 1, \qquad c(x,t)/c_0 = \operatorname{erfc}\!\left(\frac{x}{\sqrt{4Dt}}\right)`
+                : String.raw`\gamma(${sOrder.toFixed(1)}, ${cutX.toFixed(1)}) = ${gammaLow.toFixed(3)}, \quad \Gamma(${sOrder.toFixed(1)}, ${cutX.toFixed(1)}) = ${gammaUp.toFixed(3)} \quad (\text{Sum } = ${gammaTotal.toFixed(3)})`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Error function curves or incomplete Gamma split into lower and upper shaded integrals"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="sp3-clip">
+                  <rect x={padL} y={padT} width={plotW} height={plotH} />
+                </clipPath>
+              </defs>
+
+              {mode === 'erf-diffusion' ? (
+                <>
+                  <line x1={padL} y1={erfPaths.mapY(0)} x2={w - padR} y2={erfPaths.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <line x1={padL} y1={erfPaths.mapY(1)} x2={w - padR} y2={erfPaths.mapY(1)} stroke="var(--diagram-faint)" strokeWidth={1.1} strokeDasharray="4 4" />
+                  <g clipPath="url(#sp3-clip)">
+                    <path d={erfPaths.erfP} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+                    <path d={erfPaths.erfcP} fill="none" stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="5 4" />
+                    <path d={erfPaths.cP} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.4} />
+                    <circle cx={erfPaths.mapX(probeX)} cy={erfPaths.mapY(erfVal)} r={4.5} fill="var(--diagram-blue)" />
+                    <circle cx={erfPaths.mapX(probeX)} cy={erfPaths.mapY(erfcVal)} r={4.5} fill="var(--diagram-amber)" />
+                    <text x={padL + 12} y={erfPaths.mapY(1) - 6} fill="var(--diagram-blue)" fontSize={11} fontWeight={700}>erf(x) → 1</text>
+                    <text x={w - padR - 140} y={padT + 20} fill="var(--diagram-emerald)" fontSize={11} fontWeight={700}>c(x,t)/c₀ = erfc(x/√(4Dt))</text>
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Fick diffusion front (green) broadens as Dt increases while erf + erfc = 1
+                  </text>
+                </>
+              ) : (
+                <>
+                  <line x1={padL} y1={incData.mapY(0)} x2={w - padR} y2={incData.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <g clipPath="url(#sp3-clip)">
+                    <path d={incData.lowArea} fill="var(--diagram-blue)" fillOpacity={0.22} />
+                    <path d={incData.upArea} fill="var(--diagram-amber)" fillOpacity={0.28} />
+                    <path d={incData.linePath} fill="none" stroke="var(--diagram-ink)" strokeWidth={2.3} />
+                    <line x1={incData.mapX(cutX)} y1={padT} x2={incData.mapX(cutX)} y2={incData.mapY(0)} stroke="var(--diagram-rose)" strokeWidth={1.7} strokeDasharray="4 3" />
+                    <text x={incData.mapX(cutX) + 6} y={padT + 16} fill="var(--diagram-rose)" fontSize={11} fontWeight={700}>
+                      Cutoff x = {cutX.toFixed(1)}
+                    </text>
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Lower γ(s, x) (blue) + Upper tail Γ(s, x) (amber) = Γ(s)
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMode('erf-diffusion')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'erf-diffusion'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Error Function &amp; Fick Diffusion
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('incomplete-gamma')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'incomplete-gamma'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Incomplete Gamma Split γ(s, x) + Γ(s, x)
+            </button>
+          </div>
+
+          {mode === 'erf-diffusion' ? (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp3-x" className="font-medium text-slate-700 dark:text-slate-200">
+                    Probe <KatexInline tex="x" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{probeX.toFixed(2)}</span>
+                </div>
+                <input id="sp3-x" type="range" min={0} max={2.8} step={0.05} value={probeX} onChange={(e) => setProbeX(parseFloat(e.target.value))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp3-dt" className="font-medium text-slate-700 dark:text-slate-200">
+                    Diffusion Progress <KatexInline tex="Dt" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{diffDt.toFixed(2)}</span>
+                </div>
+                <input id="sp3-dt" type="range" min={0.08} max={1.5} step={0.04} value={diffDt} onChange={(e) => setDiffDt(parseFloat(e.target.value))} className="mt-1 w-full accent-emerald-700 cursor-pointer dark:accent-emerald-400" />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp3-s" className="font-medium text-slate-700 dark:text-slate-200">
+                    Order <KatexInline tex="s" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{sOrder.toFixed(1)}</span>
+                </div>
+                <input id="sp3-s" type="range" min={1.0} max={4.5} step={0.25} value={sOrder} onChange={(e) => setSOrder(parseFloat(e.target.value))} className="mt-1 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="sp3-cut" className="font-medium text-slate-700 dark:text-slate-200">
+                    Threshold <KatexInline tex="x" />
+                  </label>
+                  <span className="font-semibold tabular-nums">{cutX.toFixed(1)}</span>
+                </div>
+                <input id="sp3-cut" type="range" min={0.2} max={7.0} step={0.2} value={cutX} onChange={(e) => setCutX(parseFloat(e.target.value))} className="mt-1 w-full accent-amber-600 cursor-pointer dark:accent-amber-400" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type StirlingMode = 'laplace' | 'bose-fermi';
+
+function SpecStirlingLaplaceVisual() {
+  const [mode, setMode] = useState<StirlingMode>('laplace');
+  const [nVal, setNVal] = useState(8);
+  const [sOrder, setSOrder] = useState(4);
+
+  const lnExact = Math.log(gammaLanczos(nVal + 1));
+  const lnCrude = nVal * Math.log(nVal) - nVal;
+  const lnStirling = lnCrude + 0.5 * Math.log(2 * Math.PI * nVal);
+  const relErrPct = (Math.abs(lnExact - lnStirling) / Math.max(1e-9, lnExact)) * 100;
+
+  const w = 640;
+  const h = 290;
+  const padL = 52;
+  const padR = 22;
+  const padT = 22;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const laplacePaths = useMemo(() => {
+    const tMin = Math.max(0.01, nVal - 3.8 * Math.sqrt(nVal));
+    const tMax = nVal + 3.8 * Math.sqrt(nVal);
+    const mapX = (t: number) => padL + ((t - tMin) / (tMax - tMin)) * plotW;
+    const mapY = (y: number) => padT + ((1.12 - y) / 1.16) * plotH;
+    const exactPts: string[] = [];
+    const gaussPts: string[] = [];
+    for (let i = 0; i <= 110; i += 1) {
+      const t = tMin + ((tMax - tMin) * i) / 110;
+      const logRatio = nVal * Math.log(t / nVal) - (t - nVal);
+      const exactY = Math.exp(logRatio);
+      const gaussY = Math.exp(-((t - nVal) * (t - nVal)) / (2 * nVal));
+      exactPts.push(`${i === 0 ? 'M' : 'L'} ${mapX(t).toFixed(1)} ${mapY(exactY).toFixed(1)}`);
+      gaussPts.push(`${i === 0 ? 'M' : 'L'} ${mapX(t).toFixed(1)} ${mapY(gaussY).toFixed(1)}`);
+    }
+    return { exactPath: exactPts.join(' '), gaussPath: gaussPts.join(' '), mapX, mapY };
+  }, [nVal, plotW, plotH]);
+
+  const planckPaths = useMemo(() => {
+    const xMax = 10;
+    const steps = 110;
+    const boseVals: number[] = [];
+    const fermiVals: number[] = [];
+    let maxY = 0.5;
+    for (let i = 0; i <= steps; i += 1) {
+      const x = 0.05 + ((xMax - 0.05) * i) / steps;
+      const b = Math.pow(x, sOrder - 1) / (Math.exp(x) - 1);
+      const f = Math.pow(x, sOrder - 1) / (Math.exp(x) + 1);
+      boseVals.push(b);
+      fermiVals.push(f);
+      if (b > maxY) maxY = b;
+    }
+    const yCeil = maxY * 1.15;
+    const mapX = (i: number) => padL + (i / steps) * plotW;
+    const mapY = (y: number) => padT + ((yCeil - y) / yCeil) * plotH;
+    const bPath = boseVals.map((v, i) => `${i === 0 ? 'M' : 'L'} ${mapX(i).toFixed(1)} ${mapY(v).toFixed(1)}`).join(' ');
+    const fPath = fermiVals.map((v, i) => `${i === 0 ? 'M' : 'L'} ${mapX(i).toFixed(1)} ${mapY(v).toFixed(1)}`).join(' ');
+    return { bPath, fPath, mapY };
+  }, [sOrder, plotW, plotH]);
+
+  const zetaValues: Record<number, string> = {
+    2: String.raw`\Gamma(2)\zeta(2) = \frac{\pi^2}{6} \approx 1.6449`,
+    3: String.raw`\Gamma(3)\zeta(3) = 2\zeta(3) \approx 2.4041`,
+    4: String.raw`\Gamma(4)\zeta(4) = \frac{\pi^4}{15} \approx 6.4939`,
+    5: String.raw`\Gamma(5)\zeta(5) = 24\zeta(5) \approx 24.886`,
+  };
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph ·{' '}
+            {mode === 'laplace'
+              ? "Laplace's Gaussian Peak & Stirling Approximation"
+              : 'Bose–Einstein & Fermi–Dirac Integrals'}
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'laplace'
+              ? `ln(${nVal}!) = ${lnExact.toFixed(3)} | Stirling err = ${relErrPct.toFixed(3)}%`
+              : `Order s = ${sOrder}`}
+          </span>
+        </div>
+        <div className="mt-1.5 flex min-h-[2.75rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline
+            tex={
+              mode === 'laplace'
+                ? String.raw`\ln(${nVal}!) = ${lnExact.toFixed(3)}, \quad N\ln N - N = ${lnCrude.toFixed(3)}, \quad + \tfrac{1}{2}\ln(2\pi N) = ${lnStirling.toFixed(3)}`
+                : String.raw`\int_0^\infty \frac{x^{${sOrder - 1}}}{e^x - 1}\,dx = ${zetaValues[sOrder]}`
+            }
+            className="katex-wrap"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              role="img"
+              aria-label="Laplace Gaussian saddle approximation to the factorial integral or Bose and Fermi integrands"
+              className="h-auto w-full select-none"
+            >
+              <defs>
+                <clipPath id="sp4-clip">
+                  <rect x={padL} y={padT} width={plotW} height={plotH} />
+                </clipPath>
+              </defs>
+
+              {mode === 'laplace' ? (
+                <>
+                  <line x1={padL} y1={laplacePaths.mapY(0)} x2={w - padR} y2={laplacePaths.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <g clipPath="url(#sp4-clip)">
+                    <path d={laplacePaths.exactPath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
+                    <path d={laplacePaths.gaussPath} fill="none" stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="6 4" />
+                    <line x1={laplacePaths.mapX(nVal)} y1={padT} x2={laplacePaths.mapX(nVal)} y2={laplacePaths.mapY(0)} stroke="var(--diagram-emerald)" strokeWidth={1.3} strokeDasharray="3 4" />
+                    <text x={laplacePaths.mapX(nVal) + 8} y={padT + 18} fill="var(--diagram-blue)" fontSize={11} fontWeight={700}>Exact (t/N)^N e^(-(t-N))</text>
+                    <text x={laplacePaths.mapX(nVal) + 8} y={padT + 34} fill="var(--diagram-amber)" fontSize={11} fontWeight={700}>Gaussian e^(-(t-N)²/2N)</text>
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    As N grows, the skewed Gamma integrand sharpens into a symmetric Gaussian around t = N
+                  </text>
+                </>
+              ) : (
+                <>
+                  <line x1={padL} y1={planckPaths.mapY(0)} x2={w - padR} y2={planckPaths.mapY(0)} stroke="var(--diagram-faint)" strokeWidth={1.2} />
+                  <g clipPath="url(#sp4-clip)">
+                    <path d={planckPaths.bPath} fill="none" stroke="var(--diagram-rose)" strokeWidth={2.5} />
+                    <path d={planckPaths.fPath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.5} />
+                    <text x={w - padR - 140} y={padT + 20} fill="var(--diagram-rose)" fontSize={11.5} fontWeight={700}>
+                      Bose: x^(s−1) / (e^x − 1)
+                    </text>
+                    <text x={w - padR - 140} y={padT + 38} fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>
+                      Fermi: x^(s−1) / (e^x + 1)
+                    </text>
+                  </g>
+                  <text x={w / 2} y={h - 8} textAnchor="middle" fill="var(--diagram-muted)" fontSize={11}>
+                    Bose ratio to Fermi integral equals 1 / (1 − 2^(1−s)) = Γ(s)ζ(s) / [(1−2^(1−s))Γ(s)ζ(s)]
+                  </text>
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMode('laplace')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'laplace'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Laplace Peak &amp; Stirling ln(N!)
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('bose-fermi')}
+              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'bose-fermi'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
+            >
+              Bose &amp; Fermi Polylog Integrals
+            </button>
+          </div>
+
+          {mode === 'laplace' ? (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="sp4-n" className="font-medium text-slate-700 dark:text-slate-200">
+                  Integer <KatexInline tex="N" />
+                </label>
+                <span className="font-semibold tabular-nums">{nVal}</span>
+              </div>
+              <input id="sp4-n" type="range" min={2} max={40} step={1} value={nVal} onChange={(e) => setNVal(parseInt(e.target.value, 10))} className="mt-1.5 w-full accent-blue-700 cursor-pointer dark:accent-blue-400" />
+            </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between text-[13px]">
+                <label htmlFor="sp4-s" className="font-medium text-slate-700 dark:text-slate-200">
+                  Integer Order <KatexInline tex="s" />
+                </label>
+                <span className="font-semibold tabular-nums">{sOrder}</span>
+              </div>
+              <input id="sp4-s" type="range" min={2} max={5} step={1} value={sOrder} onChange={(e) => setSOrder(parseInt(e.target.value, 10))} className="mt-1.5 w-full accent-rose-600 cursor-pointer dark:accent-rose-400" />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MathFoundationVisuals({ visualId }: MathFoundationVisualsProps) {
   if (visualId === 'argand-conjugate-geometry') {
     return <ArgandConjugateVisual />;
@@ -10001,6 +17180,90 @@ export function MathFoundationVisuals({ visualId }: MathFoundationVisualsProps) 
   }
   if (visualId === 'parametric-surface-area') {
     return <ParametricSurfaceAreaVisual />;
+  }
+  if (visualId === 'vector-triple-frenet') {
+    return <VectorTripleFrenetVisual />;
+  }
+  if (visualId === 'grad-div-curl-fields') {
+    return <GradDivCurlVisual />;
+  }
+  if (visualId === 'line-integrals-potentials') {
+    return <LineIntegralsPotentialsVisual />;
+  }
+  if (visualId === 'greens-gauss-stokes') {
+    return <GreensGaussStokesVisual />;
+  }
+  if (visualId === 'curvilinear-del-operators') {
+    return <CurvilinearDelOperatorsVisual />;
+  }
+  if (visualId === 'fourier-partial-sums') {
+    return <FourierPartialSumsVisual />;
+  }
+  if (visualId === 'fourier-symmetry-gibbs') {
+    return <FourierSymmetryGibbsVisual />;
+  }
+  if (visualId === 'fourier-complex-parseval') {
+    return <FourierComplexParsevalVisual />;
+  }
+  if (visualId === 'fourier-transform-pairs') {
+    return <FourierTransformPairsVisual />;
+  }
+  if (visualId === 'fourier-convolution-uncertainty') {
+    return <FourierConvolutionUncertaintyVisual />;
+  }
+  if (visualId === 'ode-slope-integrating') {
+    return <OdeSlopeIntegratingVisual />;
+  }
+  if (visualId === 'ode-damping-phase') {
+    return <OdeDampingPhaseVisual />;
+  }
+  if (visualId === 'ode-driven-resonance') {
+    return <OdeDrivenResonanceVisual />;
+  }
+  if (visualId === 'ode-laplace-poles') {
+    return <OdeLaplacePolesVisual />;
+  }
+  if (visualId === 'ode-systems-phase-plane') {
+    return <OdeSystemsPhasePlaneVisual />;
+  }
+  if (visualId === 'ode-runge-kutta') {
+    return <OdeRungeKuttaVisual />;
+  }
+  if (visualId === 'var-euler-lagrange') {
+    return <VarEulerLagrangeVisual />;
+  }
+  if (visualId === 'var-isoperimetric') {
+    return <VarIsoperimetricVisual />;
+  }
+  if (visualId === 'var-hamilton-lagrange') {
+    return <VarHamiltonLagrangeVisual />;
+  }
+  if (visualId === 'var-rayleigh-ritz') {
+    return <VarRayleighRitzVisual />;
+  }
+  if (visualId === 'tensor-index-notation') {
+    return <TensorIndexNotationVisual />;
+  }
+  if (visualId === 'tensor-cartesian-transform') {
+    return <TensorCartesianTransformVisual />;
+  }
+  if (visualId === 'tensor-general-metric') {
+    return <TensorGeneralMetricVisual />;
+  }
+  if (visualId === 'tensor-covariant-derivative') {
+    return <TensorCovariantDerivativeVisual />;
+  }
+  if (visualId === 'spec-gamma-factorial') {
+    return <SpecGammaFactorialVisual />;
+  }
+  if (visualId === 'spec-beta-elliptic') {
+    return <SpecBetaEllipticVisual />;
+  }
+  if (visualId === 'spec-erf-incomplete') {
+    return <SpecErfIncompleteVisual />;
+  }
+  if (visualId === 'spec-stirling-laplace') {
+    return <SpecStirlingLaplaceVisual />;
   }
   if (visualId === 'taylor-series-approximation') {
     return <TaylorApproximationVisual />;

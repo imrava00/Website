@@ -25,7 +25,35 @@ export type SectionVisualId =
   | 'double-integral-fubini'
   | 'triple-centroid-inertia'
   | 'curvilinear-multiple-integrals'
-  | 'parametric-surface-area';
+  | 'parametric-surface-area'
+  | 'vector-triple-frenet'
+  | 'grad-div-curl-fields'
+  | 'line-integrals-potentials'
+  | 'greens-gauss-stokes'
+  | 'curvilinear-del-operators'
+  | 'fourier-partial-sums'
+  | 'fourier-symmetry-gibbs'
+  | 'fourier-complex-parseval'
+  | 'fourier-transform-pairs'
+  | 'fourier-convolution-uncertainty'
+  | 'ode-slope-integrating'
+  | 'ode-damping-phase'
+  | 'ode-driven-resonance'
+  | 'ode-laplace-poles'
+  | 'ode-systems-phase-plane'
+  | 'ode-runge-kutta'
+  | 'var-euler-lagrange'
+  | 'var-isoperimetric'
+  | 'var-hamilton-lagrange'
+  | 'var-rayleigh-ritz'
+  | 'tensor-index-notation'
+  | 'tensor-cartesian-transform'
+  | 'tensor-general-metric'
+  | 'tensor-covariant-derivative'
+  | 'spec-gamma-factorial'
+  | 'spec-beta-elliptic'
+  | 'spec-erf-incomplete'
+  | 'spec-stirling-laplace';
 
 export interface WorkedExampleItem {
   id: string;
@@ -5466,9 +5494,9 @@ because $\sin u \sin 2u = \frac{1}{2}(\cos u - \cos 3u)$ vanishes identically wh
           String.raw`Evaluate moments of inertia $I_z = \iiint_V (x^2 + y^2)\rho\,dV$, and apply Steiner's parallel-axis theorem and the perpendicular-axis theorem.`,
           String.raw`Connect moments of inertia and reduced mass directly to molecular rotational constants $B = \dfrac{h}{8\pi^2 c I}$ and rigid-rotor energy levels.`,
         ],
-        overviewTex: String.raw`Moving from two dimensions to three dimensions replaces area elements $dA = dx\,dy$ with the Cartesian volume element $dV = dx\,dy\,dz$. Sections 5.2 and 5.3, triple integrals evaluate 3D volumes, total mass or electron charge from variable density $\rho(x, y, z)$, centers of mass, and **moments of inertia**.
+        overviewTex: String.raw`Moving from two dimensions to three dimensions replaces area elements $dA = dx\,dy$ with the Cartesian volume element $dV = dx\,dy\,dz$. Extending iterated integration into three dimensions, triple integrals evaluate 3D volumes, total mass or electron charge from variable density $\rho(x, y, z)$, centers of mass, and **moments of inertia**.
 
-In physical chemistry and spectroscopy, rotational energy spacings $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ and microwave rotational constants $B = \dfrac{h}{8\pi^2 c I}$ depend inversely on the principal moments of inertia $I_a, I_b, I_c$. Using moment-of-inertia integrals together with the parallel-axis theorem and perpendicular-axis theorem provides a clean way to find rotational inertia parameters for both continuous rigid bodies and discrete polyatomic molecules.`,
+In physical chemistry and spectroscopy, rotational energy spacings $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ and microwave rotational constants $B = \dfrac{h}{8\pi^2 c I}$ depend inversely on the principal moments of inertia $I_a, I_b, I_c$. Using moment-of-inertia integrals together with the **parallel-axis theorem** and **perpendicular-axis theorem** provides a clean way to find rotational inertia parameters for both continuous rigid bodies and discrete polyatomic molecules.`,
         lectureBlocks: [
           {
             id: '6-2-triple-projection',
@@ -5683,7 +5711,7 @@ Since rotational constants satisfy $B \propto \dfrac{1}{I_x}$ and $C \propto \df
           String.raw`Set up cylindrical ($dV = r\,dr\,d\theta\,dz$) and spherical ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$) integrals cleanly using physics conventions.`,
           String.raw`Normalize 3D hydrogenic atomic orbitals and the Maxwell-Boltzmann speed distribution via spherical shell integration.`,
         ],
-        overviewTex: String.raw`Cartesian boxes rarely match atomic, molecular, or statistical geometry. Changing coordinates transforms curved boundaries into simple rectangles or boxes while introducing the local **Jacobian stretching factor** $\vert{}\det J\vert{}$ inside the integrand..
+        overviewTex: String.raw`Cartesian boxes rarely match atomic, molecular, or statistical geometry. Changing coordinates transforms curved boundaries into simple rectangles or boxes while introducing the local **Jacobian stretching factor** $|\det J|$ inside the integrand.
 
 This section covers the three indispensable curvilinear coordinate systems of chemistry and physics: **polar** ($dA = r\,dr\,d\theta$, which unlocks the Gaussian integral trick), **cylindrical** ($dV = r\,dr\,d\theta\,dz$), and **spherical** ($dV = r^2\sin\theta\,dr\,d\theta\,d\phi$, which separates radial wavefunctions $R_{nl}(r)$ from spherical harmonics $Y_l^m(\theta, \phi)$ and converts 3D Maxwell-Boltzmann velocity vectors into molecular speeds).`,
         lectureBlocks: [
@@ -5699,7 +5727,7 @@ In three dimensions, $\iiint_V f(x, y, z)\,dx\,dy\,dz = \iiint_{V^*} f(\mathbf{r
             heading: 'Polar Coordinates, Cylindrical Coordinates, and the Gaussian Integral',
             bodyTex: String.raw`For **2D polar coordinates** ($x = r\cos\theta$, $y = r\sin\theta$) and **3D cylindrical coordinates** ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$), the Jacobian determinant is $r \ge 0$, yielding:
 $$dA = r\,dr\,d\theta, \qquad dV = r\,dr\,d\theta\,dz \qquad \bigl(r^2 = x^2 + y^2\bigr).$$
-A canonical application of polar coordinate substitution is evaluating the **Gaussian integral** $I = \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx$ ($\alpha > 0$) by squaring it into a separable 2D integral over $\mathbb{R}^2$:
+A canonical application of polar coordinate substitution is evaluating the **Gaussian integral** $I = \int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx$ ($\alpha > 0$) by squaring it into a separable 2D integral over $\mathbb{R}^2$ and switching to polar coordinates:
 $$I^2 = \left(\int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx\right)\left(\int_{-\infty}^{\infty} e^{-\alpha y^2}\,dy\right) = \int_0^{2\pi} \int_0^\infty e^{-\alpha r^2}\,r\,dr\,d\theta = 2\pi \left[-\dfrac{e^{-\alpha r^2}}{2\alpha}\right]_0^\infty = \dfrac{\pi}{\alpha},$$
 which yields $\int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{\alpha}}$ immediately, even though $e^{-\alpha x^2}$ has no elementary antiderivative in 1D!`,
           },
@@ -5887,7 +5915,7 @@ showing that nearly $95\%$ of the $2s$ electron density resides beyond the radia
           String.raw`Evaluate surface areas, curved shell masses/centroids, and scalar surface integrals $\iint_S g(x, y, z)\,d\sigma$.`,
           String.raw`Connect scalar surface elements $d\sigma$ directly to oriented vector flux $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma$ for Chapter 7.`,
         ],
-        overviewTex: String.raw`In single-variable calculus, arc length $ds = \sqrt{1 + (y')^2}\,dx$ stretches a horizontal increment $dx$ along a slanted tangent line. Surface integrals generalize arc length to curved two-dimensional surfaces $S \subset \mathbb{R}^3$: a flat coordinate cell $du\,dv$ maps onto a tilted tangent parallelogram of area $d\sigma = \Vert{}\mathbf{r}_u \times \mathbf{r}_v\Vert{}\,du\,dv$..
+        overviewTex: String.raw`In single-variable calculus, arc length $ds = \sqrt{1 + (y')^2}\,dx$ stretches a horizontal increment $dx$ along a slanted tangent line. Surface integrals generalize arc length to curved two-dimensional surfaces $S \subset \mathbb{R}^3$: a flat coordinate cell $du\,dv$ maps onto a tilted tangent parallelogram of area $d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv$.
 
 Understanding how $d\sigma$ stretches a shadow area $dx\,dy$ by $\sec\gamma = \sqrt{1 + z_x^2 + z_y^2}$ lets us integrate surface charge densities, interfacial free energies on curved droplets, and spherical shell moments of inertia, while building the exact geometric foundation for flux, Gauss's theorem, and Stokes' theorem in Chapter 7.`,
         lectureBlocks: [
@@ -6048,32 +6076,1076 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 7,
     title: 'Vector Analysis',
-    subtitle: 'Gradient, divergence, curl, conservative fields, and Stokes / Gauss theorems.',
+    subtitle: 'Triple products, space-curve kinematics, del operators, conservative potentials, integral theorems, and orthogonal curvilinear coordinates.',
     sections: [
       {
         id: '7-1',
         chapterNumber: 7,
         sectionCode: '7.1',
-        title: 'Gradient, Divergence, Curl, and Conservative Potentials',
-        status: 'planned',
-        estimatedMinutes: 35,
-        prerequisites: ['5-1', '6-3', '6-4'],
+        title: 'Triple Products, Space Curves, and Frenet–Serret Kinematics',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['3-3', '4-1'],
+        chemistryConnections: [
+          {
+            pageId: 'molecular-geometry',
+            label: 'Molecular Geometry & VSEPR',
+            context: 'Crystal unit-cell volumes via scalar triple products, reciprocal lattice vectors, and molecular dihedral chirality.',
+          },
+          {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Intrinsic reaction coordinate (IRC) curvature and centripetal kinetic-energy coupling during barrier crossing.',
+          },
+        ],
         learningObjectives: [
-          String.raw`Interpret $\nabla\phi$, $\nabla\cdot\mathbf{F}$, and $\nabla\times\mathbf{F}$ physically in electrostatic and fluid fields.`,
-          String.raw`Verify path independence via $\nabla\times\mathbf{F} = \mathbf{0}$ and construct scalar potentials $U(\mathbf{r})$.`,
+          String.raw`Compute scalar triple products $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})$ to determine signed parallelepiped volumes, coplanarity, and crystal unit-cell / reciprocal lattice vectors.`,
+          String.raw`Apply the vector triple product identity (BAC-CAB rule) $\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$ and Lagrange's identity to vector algebra.`,
+          String.raw`Differentiate vector-valued curves $\mathbf{r}(t)$ to obtain velocity, arc length $ds = \|\mathbf{r}'(t)\|\,dt$, and the orthonormal Frenet–Serret triad $(\mathbf{T}, \mathbf{N}, \mathbf{B})$.`,
+          String.raw`Decompose acceleration into tangential and normal curvature components $\mathbf{a} = \dot{v}\mathbf{T} + \kappa v^2\mathbf{N}$ along curved molecular trajectories.`,
+        ],
+        overviewTex: String.raw`Before differentiating vector fields in space, we must master the three-dimensional algebra of triple vector products and the calculus of curves parameterized by time or arc length. The **scalar triple product** $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})$ measures signed three-dimensional volume, providing the exact foundation for crystal unit-cell volumes and **reciprocal lattice vectors** in X-ray diffraction, while the **BAC-CAB vector triple product rule** powers both rigid-body angular momentum and the vector Laplacian identities of electromagnetism.
+
+In kinematics and reaction-path theory, a trajectory $\mathbf{r}(t)$ carries its own moving local frame: the **unit tangent** $\mathbf{T}$, **principal normal** $\mathbf{N}$, and **binormal** $\mathbf{B}$, governed by **curvature** $\kappa$ and **torsion** $\tau$. Decomposing acceleration along $\mathbf{T}$ and $\mathbf{N}$ explains both planetary/cyclotron orbits and why tunneling and vibrational energy transfer spike along sharply curved reaction paths.`,
+        lectureBlocks: [
+          {
+            id: '7-1-triple-products',
+            heading: 'Scalar & Vector Triple Products and Reciprocal Lattice Geometry',
+            bodyTex: String.raw`For any three vectors $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3$, the **scalar triple product** combines a dot product and cross product into a single determinant equal to the **signed volume** of the parallelepiped spanned by the three edges:
+$$[\mathbf{A}, \mathbf{B}, \mathbf{C}] = \mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \det\begin{bmatrix} A_x & A_y & A_z \\ B_x & B_y & B_z \\ C_x & C_y & C_z \end{bmatrix}.$$
+Cyclic row permutations preserve the determinant, giving $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \mathbf{B}\cdot(\mathbf{C}\times\mathbf{A}) = \mathbf{C}\cdot(\mathbf{A}\times\mathbf{B})$, whereas swapping two vectors reverses sign. Three vectors are coplanar (linearly dependent) if and only if $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = 0$.
+
+When two cross products are nested, the **vector triple product** obeys the indispensable **BAC-CAB identity**:
+$$\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B}).$$
+Notice immediately that $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})$ lies in the plane spanned by $\mathbf{B}$ and $\mathbf{C}$ (perpendicular to $\mathbf{B}\times\mathbf{C}$), and that the cross product is **non-associative**: $(\mathbf{A}\times\mathbf{B})\times\mathbf{C} \neq \mathbf{A}\times(\mathbf{B}\times\mathbf{C})$ in general. Combining scalar and vector triple products produces **Lagrange's identity**:
+$$(\mathbf{A}\times\mathbf{B})\cdot(\mathbf{C}\times\mathbf{D}) = (\mathbf{A}\cdot\mathbf{C})(\mathbf{B}\cdot\mathbf{D}) - (\mathbf{A}\cdot\mathbf{D})(\mathbf{B}\cdot\mathbf{C}).$$
+
+**Chemistry Link (Crystallography):** For primitive crystal lattice vectors $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ with unit-cell volume $V_{\mathrm{cell}} = |\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)|$, the **reciprocal lattice vectors** governing Bragg X-ray diffraction peaks are defined via cross and scalar triple products:
+$$\mathbf{b}_1 = \dfrac{2\pi}{V_{\mathrm{cell}}}(\mathbf{a}_2\times\mathbf{a}_3), \qquad \mathbf{b}_2 = \dfrac{2\pi}{V_{\mathrm{cell}}}(\mathbf{a}_3\times\mathbf{a}_1), \qquad \mathbf{b}_3 = \dfrac{2\pi}{V_{\mathrm{cell}}}(\mathbf{a}_1\times\mathbf{a}_2),$$
+automatically guaranteeing the crystallographic biorthogonality relation $\mathbf{a}_i\cdot\mathbf{b}_j = 2\pi\delta_{ij}$.`,
+          },
+          {
+            id: '7-1-vector-derivatives',
+            heading: 'Differentiating Vector Curves, Arc Length, and Constant-Magnitude Orthogonality',
+            bodyTex: String.raw`A smooth space curve $\mathbf{r}(t) = \bigl(x(t), y(t), z(t)\bigr)$ has velocity $\mathbf{v}(t) = \mathbf{r}'(t)$, speed $v(t) = \|\mathbf{v}(t)\| = \dfrac{ds}{dt}$, and acceleration $\mathbf{a}(t) = \mathbf{r}''(t)$. Arc length from $t_0$ to $t$ accumulates as:
+$$s(t) = \int_{t_0}^{t} \|\mathbf{r}'(\tau)\|\,d\tau \qquad \Longleftrightarrow \qquad ds = \|\mathbf{r}'(t)\|\,dt.$$
+Vector differentiation obeys standard product rules (preserving factor order in cross products):
+$$\dfrac{d}{dt}(\mathbf{u}\cdot\mathbf{v}) = \mathbf{u}'\cdot\mathbf{v} + \mathbf{u}\cdot\mathbf{v}', \qquad \dfrac{d}{dt}(\mathbf{u}\times\mathbf{v}) = \mathbf{u}'\times\mathbf{v} + \mathbf{u}\times\mathbf{v}'.$$
+A fundamental geometric corollary follows whenever $\|\mathbf{u}(t)\| = c$ is constant (for example, any unit vector or a fixed-length bond rotating in space): differentiating $\mathbf{u}\cdot\mathbf{u} = c^2$ yields $2\mathbf{u}\cdot\mathbf{u}' = 0$, proving that $\mathbf{u}'(t)$ is always **orthogonal** to $\mathbf{u}(t)$.`,
+          },
+          {
+            id: '7-1-frenet-serret',
+            heading: 'Frenet–Serret Frame (T, N, B), Curvature, and Trajectory Acceleration',
+            bodyTex: String.raw`Reparameterizing a curve by arc length $s$ generates a right-handed moving orthonormal triad at every non-inflection point ($\mathbf{r}' \times \mathbf{r}'' \neq \mathbf{0}$):
+\begin{align*}
+\text{Unit Tangent:} \qquad \mathbf{T}(t) &= \dfrac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = \dfrac{d\mathbf{r}}{ds}, \\
+\text{Principal Normal:} \qquad \mathbf{N}(t) &= \dfrac{\mathbf{T}'(t)}{\|\mathbf{T}'(t)\|}, \\
+\text{Binormal:} \qquad \mathbf{B}(t) &= \mathbf{T}(t)\times\mathbf{N}(t).
+\end{align*}
+Because $\|\mathbf{T}\| = 1$, $\mathbf{T}'$ is automatically perpendicular to $\mathbf{T}$. The **curvature** $\kappa = \left\|\dfrac{d\mathbf{T}}{ds}\right\| = \dfrac{1}{\rho}$ measures how rapidly the curve bends away from its tangent line ($\rho$ is the radius of the osculating circle), while **torsion** $\tau$ measures how rapidly the osculating plane twists out of 2D planarity:
+$$\kappa = \dfrac{\|\mathbf{r}' \times \mathbf{r}''\|}{\|\mathbf{r}'\|^3}, \qquad \tau = \dfrac{(\mathbf{r}' \times \mathbf{r}'')\cdot\mathbf{r}'''}{\|\mathbf{r}' \times \mathbf{r}''\|^2}.$$
+Their arc-length derivatives form the closed skew-symmetric **Frenet–Serret system**:
+$$\dfrac{d\mathbf{T}}{ds} = \kappa\mathbf{N}, \qquad \dfrac{d\mathbf{N}}{ds} = -\kappa\mathbf{T} + \tau\mathbf{B}, \qquad \dfrac{d\mathbf{B}}{ds} = -\tau\mathbf{N}.$$
+Differentiating $\mathbf{v} = v\mathbf{T}$ with respect to time $t$ via $\dfrac{d\mathbf{T}}{dt} = \dfrac{d\mathbf{T}}{ds}\dfrac{ds}{dt} = \kappa v \mathbf{N}$ splits acceleration cleanly into speed-change ($a_T$) and centripetal-bending ($a_N$) components:
+$$\mathbf{a}(t) = \dfrac{dv}{dt}\,\mathbf{T} + \kappa v^2\,\mathbf{N}, \qquad (\text{zero binormal component!}).$$
+In chemical dynamics, large reaction-path curvature $\kappa(s)$ couples translational progress along the intrinsic reaction coordinate to transverse vibrations, causing corner-cutting quantum tunneling across narrow activation barriers.`,
+          },
+        ],
+        visualId: 'vector-triple-frenet',
+        workedExamples: [
+          {
+            id: 'ex-7-1-1',
+            number: 'Example 7.1.1',
+            title: String.raw`Proving Reciprocal Lattice Biorthogonality and Volume via Triple Products`,
+            promptTex: String.raw`Given non-coplanar primitive lattice vectors $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ with $V = \mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3) \neq 0$ and reciprocal basis $\mathbf{b}_1 = \dfrac{2\pi}{V}(\mathbf{a}_2\times\mathbf{a}_3)$, $\mathbf{b}_2 = \dfrac{2\pi}{V}(\mathbf{a}_3\times\mathbf{a}_1)$, $\mathbf{b}_3 = \dfrac{2\pi}{V}(\mathbf{a}_1\times\mathbf{a}_2)$, prove that:
+(a) $\mathbf{a}_i\cdot\mathbf{b}_j = 2\pi\delta_{ij}$;
+(b) the reciprocal unit-cell volume satisfies $V^* = \mathbf{b}_1\cdot(\mathbf{b}_2\times\mathbf{b}_3) = \dfrac{(2\pi)^3}{V}$.`,
+            stepsNote: String.raw`In (b), apply the BAC-CAB identity to $(\mathbf{a}_3\times\mathbf{a}_1)\times(\mathbf{a}_1\times\mathbf{a}_2)$ by treating $\mathbf{a}_3\times\mathbf{a}_1$ as the single vector $\mathbf{A}$.`,
+            solutionTex: String.raw`\textbf{Part (a): Biorthogonality.}
+For $i = j = 1$, $\mathbf{a}_1\cdot\mathbf{b}_1 = \dfrac{2\pi}{V}\,\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3) = \dfrac{2\pi V}{V} = 2\pi$ (and similarly for $i=j=2,3$ by cyclic permutation). When $i \neq j$, two arguments in the scalar triple product coincide, such as $\mathbf{a}_2\cdot\mathbf{b}_1 = \dfrac{2\pi}{V}\mathbf{a}_2\cdot(\mathbf{a}_2\times\mathbf{a}_3) = 0$. Hence $\mathbf{a}_i\cdot\mathbf{b}_j = 2\pi\delta_{ij}$.
+
+\textbf{Part (b): Reciprocal unit-cell volume.}
+Let $\mathbf{A} = \mathbf{a}_3\times\mathbf{a}_1$. By the BAC-CAB rule on $\mathbf{A}\times(\mathbf{a}_1\times\mathbf{a}_2)$:
+$$\mathbf{A}\times(\mathbf{a}_1\times\mathbf{a}_2) = \mathbf{a}_1(\mathbf{A}\cdot\mathbf{a}_2) - \mathbf{a}_2(\mathbf{A}\cdot\mathbf{a}_1).$$
+Since $\mathbf{A}\cdot\mathbf{a}_1 = (\mathbf{a}_3\times\mathbf{a}_1)\cdot\mathbf{a}_1 = 0$ and $\mathbf{A}\cdot\mathbf{a}_2 = \mathbf{a}_2\cdot(\mathbf{a}_3\times\mathbf{a}_1) = V$, this collapses to $V\mathbf{a}_1$. Therefore:
+$$\mathbf{b}_2\times\mathbf{b}_3 = \dfrac{(2\pi)^2}{V^2}(V\mathbf{a}_1) = \dfrac{(2\pi)^2}{V}\mathbf{a}_1,$$
+and dotting with $\mathbf{b}_1$ gives:
+$$V^* = \mathbf{b}_1\cdot(\mathbf{b}_2\times\mathbf{b}_3) = \dfrac{(2\pi)^2}{V}(\mathbf{b}_1\cdot\mathbf{a}_1) = \dfrac{(2\pi)^3}{V}.$$`,
+          },
+          {
+            id: 'ex-7-1-2',
+            number: 'Example 7.1.2',
+            title: String.raw`Frenet–Serret Frame, Curvature, and Torsion of a Circular Helix`,
+            promptTex: String.raw`For the circular helix $\mathbf{r}(t) = (a\cos t,\, a\sin t,\, b t)$ ($a > 0$, $b \neq 0$, modeling an $\alpha$-helical polypeptide backbone or charged ion cyclotron path), compute the arc length $s(t)$ from $t=0$, the orthonormal frame $(\mathbf{T}, \mathbf{N}, \mathbf{B})$, the curvature $\kappa$, and the torsion $\tau$.`,
+            solutionTex: String.raw`\textbf{Step 1: Velocity, speed, and tangent $\mathbf{T}$.}
+$$\mathbf{r}'(t) = (-a\sin t,\, a\cos t,\, b), \qquad v = \|\mathbf{r}'(t)\| = \sqrt{a^2 + b^2}.$$
+Because speed is constant, arc length is $s(t) = t\sqrt{a^2 + b^2}$, and:
+$$\mathbf{T}(t) = \dfrac{1}{\sqrt{a^2 + b^2}}(-a\sin t,\, a\cos t,\, b).$$
+
+\textbf{Step 2: Principal normal $\mathbf{N}$ and curvature $\kappa$.}
+Differentiating $\mathbf{T}(t)$ gives $\mathbf{T}'(t) = \dfrac{1}{\sqrt{a^2 + b^2}}(-a\cos t,\, -a\sin t,\, 0)$ with norm $\|\mathbf{T}'\| = \dfrac{a}{\sqrt{a^2 + b^2}}$, so:
+$$\mathbf{N}(t) = (-\cos t,\, -\sin t,\, 0) \qquad \text{(pointing radially inward toward the helix axis!)}$$
+$$\kappa = \dfrac{\|\mathbf{T}'(t)\|}{v} = \dfrac{a}{a^2 + b^2}.$$
+
+\textbf{Step 3: Binormal $\mathbf{B}$ and torsion $\tau$.}
+$$\mathbf{B}(t) = \mathbf{T}\times\mathbf{N} = \dfrac{1}{\sqrt{a^2 + b^2}}\det\begin{bmatrix}\hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ -a\sin t & a\cos t & b \\ -\cos t & -\sin t & 0\end{bmatrix} = \dfrac{(b\sin t,\, -b\cos t,\, a)}{\sqrt{a^2 + b^2}}.$$
+With $\mathbf{r}'' = (-a\cos t, -a\sin t, 0)$ and $\mathbf{r}''' = (a\sin t, -a\cos t, 0)$, $\mathbf{r}'\times\mathbf{r}'' = (ab\sin t, -ab\cos t, a^2)$ has squared norm $a^2(a^2 + b^2)$, and $(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}''' = a^2 b(\sin^2 t + \cos^2 t) = a^2 b$, yielding constant torsion:
+$$\tau = \dfrac{a^2 b}{a^2(a^2 + b^2)} = \dfrac{b}{a^2 + b^2}.$$`,
+          },
+          {
+            id: 'ex-7-1-3',
+            number: 'Example 7.1.3',
+            title: String.raw`Tangential and Normal Acceleration Decomposition`,
+            promptTex: String.raw`A particle traces $\mathbf{r}(t) = \left(t,\, \dfrac{1}{2}t^2,\, \dfrac{1}{3}t^3\right)$ (a twisted cubic). At $t = 1$, find the velocity $\mathbf{v}$, speed $v$, tangential acceleration $a_T$, normal acceleration $a_N$, and curvature $\kappa$.`,
+            solutionTex: String.raw`\textbf{Step 1: Differentiate $\mathbf{r}(t)$ twice and evaluate at $t = 1$.}
+$$\mathbf{v}(t) = \mathbf{r}'(t) = (1, t, t^2) \implies \mathbf{v}(1) = (1, 1, 1), \qquad v(1) = \sqrt{1 + 1 + 1} = \sqrt{3}.$$
+$$\mathbf{a}(t) = \mathbf{r}''(t) = (0, 1, 2t) \implies \mathbf{a}(1) = (0, 1, 2).$$
+
+\textbf{Step 2: Project $\mathbf{a}$ onto $\mathbf{T} = \mathbf{v}/v$ to isolate $a_T$ and $a_N$.}
+$$a_T = \dfrac{\mathbf{v}(1)\cdot\mathbf{a}(1)}{v(1)} = \dfrac{0 + 1 + 2}{\sqrt{3}} = \sqrt{3}.$$
+By orthogonality $\mathbf{a} = a_T\mathbf{T} + a_N\mathbf{N}$ with $\|\mathbf{a}(1)\|^2 = 0 + 1 + 4 = 5$:
+$$a_N = \sqrt{\|\mathbf{a}(1)\|^2 - a_T^2} = \sqrt{5 - 3} = \sqrt{2}.$$
+(Alternatively, $\mathbf{v}(1)\times\mathbf{a}(1) = (1, -2, 1)$ has norm $\sqrt{6}$, giving $a_N = \|\mathbf{v}\times\mathbf{a}\|/v = \sqrt{6}/\sqrt{3} = \sqrt{2}$.)
+
+\textbf{Step 3: Extract curvature $\kappa$.}
+Using $a_N = \kappa v^2$:
+$$\kappa(1) = \dfrac{a_N}{v(1)^2} = \dfrac{\sqrt{2}}{3}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-7-1-1',
+            number: '7.1.1',
+            title: String.raw`Chiral Tetrahedral Volume & Coplanarity Test`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Four atoms sit at $\mathbf{P}_0 = (0, 0, 0)$, $\mathbf{P}_1 = (1, 1, 0)$, $\mathbf{P}_2 = (0, 1, 1)$, and $\mathbf{P}_3 = (2, 0, c)$.
+(a) Compute the signed parallelepiped volume $\mathbf{P}_1\cdot(\mathbf{P}_2\times\mathbf{P}_3)$ and the tetrahedral volume $V_{\mathrm{tet}} = \frac{1}{6}|\mathbf{P}_1\cdot(\mathbf{P}_2\times\mathbf{P}_3)|$.
+(b) Determine the value of $c$ for which all four atoms become coplanar (achiral planar configuration).`,
+            hintTex: String.raw`Evaluate the $3\times 3$ determinant with rows $\mathbf{P}_1, \mathbf{P}_2, \mathbf{P}_3$ and set it equal to zero for coplanarity.`,
+            solutionTex: String.raw`\textbf{Part (a):}
+$$\mathbf{P}_1\cdot(\mathbf{P}_2\times\mathbf{P}_3) = \det\begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 2 & 0 & c \end{bmatrix} = 1(c - 0) - 1(0 - 2) + 0 = c + 2.$$
+Hence $V_{\mathrm{tet}} = \dfrac{|c + 2|}{6}$.
+
+\textbf{Part (b):} The four points are coplanar when the signed volume vanishes: $c + 2 = 0 \implies c = -2$.`,
+          },
+          {
+            id: 'prob-7-1-2',
+            number: '7.1.2',
+            title: String.raw`Jacobi Identity via BAC-CAB Expansion`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Using the BAC-CAB identity $\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$, prove the **Jacobi identity** for any three vectors $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3$:
+$$\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) + \mathbf{B}\times(\mathbf{C}\times\mathbf{A}) + \mathbf{C}\times(\mathbf{A}\times\mathbf{B}) = \mathbf{0}.$$`,
+            hintTex: String.raw`Expand each of the three cyclic triple products with BAC-CAB and sum all six terms.`,
+            solutionTex: String.raw`Applying BAC-CAB cyclically to all three terms gives:
+\begin{align*}
+\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) &= \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B}), \\
+\mathbf{B}\times(\mathbf{C}\times\mathbf{A}) &= \mathbf{C}(\mathbf{B}\cdot\mathbf{A}) - \mathbf{A}(\mathbf{B}\cdot\mathbf{C}), \\
+\mathbf{C}\times(\mathbf{A}\times\mathbf{B}) &= \mathbf{A}(\mathbf{C}\cdot\mathbf{B}) - \mathbf{B}(\mathbf{C}\cdot\mathbf{A}).
+\end{align*}
+Since the dot product is symmetric ($\mathbf{A}\cdot\mathbf{B} = \mathbf{B}\cdot\mathbf{A}$), adding the three equations cancels every $\mathbf{A}, \mathbf{B}, \mathbf{C}$ pair identically, leaving $\mathbf{0}$.`,
+          },
+          {
+            id: 'prob-7-1-3',
+            number: '7.1.3',
+            title: String.raw`Magnetic Cyclotron Orbit and Curvature`,
+            difficulty: 'Standard',
+            promptTex: String.raw`In mass spectrometry (FT-ICR), an ion of mass $m$ and charge $q > 0$ moves in a uniform magnetic field $\mathbf{B} = B_0\hat{\mathbf{k}}$ obeying $m\dfrac{d\mathbf{v}}{dt} = q(\mathbf{v}\times\mathbf{B})$. Starting from $\mathbf{v}(0) = v_0\hat{\mathbf{i}}$ at the origin:
+(a) Prove that speed $\|\mathbf{v}(t)\|$ is conserved ($a_T = 0$).
+(b) Equate the Lorentz force magnitude to centripetal $m\kappa v_0^2$ to deduce the cyclotron radius $\rho = 1/\kappa = \dfrac{m v_0}{q B_0}$.`,
+            solutionTex: String.raw`\textbf{Part (a):} Take the dot product of the equation of motion with $\mathbf{v}$:
+$$\dfrac{1}{2}m\dfrac{d}{dt}(\mathbf{v}\cdot\mathbf{v}) = m\mathbf{v}\cdot\dfrac{d\mathbf{v}}{dt} = q\,\mathbf{v}\cdot(\mathbf{v}\times\mathbf{B}) = 0,$$
+because $\mathbf{v}\times\mathbf{B}$ is strictly orthogonal to $\mathbf{v}$. Hence $\|\mathbf{v}(t)\| = v_0$ is constant and $a_T = \dot{v} = 0$.
+
+\textbf{Part (b):} Since $a_T = 0$, the full acceleration is purely normal: $\|\mathbf{a}\| = a_N = \kappa v_0^2$. Because $\mathbf{v}$ lies in the $xy$-plane perpendicular to $\mathbf{B} = B_0\hat{\mathbf{k}}$, the Lorentz acceleration magnitude is $\dfrac{q}{m}v_0 B_0$. Equating $\kappa v_0^2 = \dfrac{q v_0 B_0}{m}$ yields $\kappa = \dfrac{q B_0}{m v_0}$, so the cyclotron radius is $\rho = \dfrac{1}{\kappa} = \dfrac{m v_0}{q B_0}$.`,
+          },
+          {
+            id: 'prob-7-1-4',
+            number: '7.1.4',
+            title: String.raw`Curvature Peak Along a Hyperbolic Tangent Barrier Path`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`A simplified 2D reaction path in mass-weighted coordinates follows $y(x) = \tanh x$ ($\mathbf{r}(x) = (x, \tanh x)$). Find an explicit formula for the curvature $\kappa(x)$ and locate the values of $x$ where $\kappa(x)$ attains its maximum magnitude (strongest corner-cutting coupling).`,
+            solutionTex: String.raw`For a plane graph $y = f(x)$, $\mathbf{r}' = (1, f')$ and $\mathbf{r}'' = (0, f'')$, giving $\kappa(x) = \dfrac{|f''(x)|}{\bigl[1 + (f'(x))^2\bigr]^{3/2}}$.
+Here $f'(x) = \operatorname{sech}^2 x$ and $f''(x) = -2\operatorname{sech}^2 x \tanh x$, so:
+$$\kappa(x) = \dfrac{2\operatorname{sech}^2 x |\tanh x|}{\bigl(1 + \operatorname{sech}^4 x\bigr)^{3/2}}.$$
+Let $u = \operatorname{sech}^2 x \in (0, 1]$, so $\tanh^2 x = 1 - u$. Maximizing $\kappa^2(u) = \dfrac{4u^2(1 - u)}{(1 + u^2)^3}$ by logarithmic differentiation:
+$$\dfrac{d}{du}\ln\kappa^2 = \dfrac{2}{u} - \dfrac{1}{1 - u} - \dfrac{6u}{1 + u^2} = 0 \implies (2 - 3u)(1 + u^2) - 6u^2(1 - u) = 0,$$
+which simplifies to the cubic $3u^3 - 4u^2 - 3u + 2 = 0$. Since $p(0) = 2 > 0$ and $p(1) = -2 < 0$, there is a unique critical root in $(0, 1)$ at $u \approx 0.4737$, giving $\operatorname{sech}^2 x \approx 0.4737$ and $|x| = \operatorname{arccosh}(1/\sqrt{u}) \approx 0.919$. Thus curvature vanishes at the barrier saddle ($x = 0$, inflection point) and peaks symmetrically at the entry and exit bends $|x| \approx 0.919$ ($\kappa_{\max} \approx 0.507$).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Scalar Triple Product & Volume',
+            formulaTex: String.raw`\displaystyle \mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \det[\mathbf{A}\;\mathbf{B}\;\mathbf{C}] = \mathbf{B}\cdot(\mathbf{C}\times\mathbf{A})`,
+            conditionNote: String.raw`Absolute value equals parallelepiped volume; zero iff coplanar`,
+          },
+          {
+            name: 'BAC-CAB Vector Triple Product',
+            formulaTex: String.raw`\displaystyle \mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})`,
+            conditionNote: String.raw`Used in reciprocal lattices, angular momentum, and $\nabla\times(\nabla\times\mathbf{F})$`,
+          },
+          {
+            name: 'Lagrange Cross-Dot Identity',
+            formulaTex: String.raw`\displaystyle (\mathbf{A}\times\mathbf{B})\cdot(\mathbf{C}\times\mathbf{D}) = (\mathbf{A}\cdot\mathbf{C})(\mathbf{B}\cdot\mathbf{D}) - (\mathbf{A}\cdot\mathbf{D})(\mathbf{B}\cdot\mathbf{C})`,
+            conditionNote: String.raw`Reduces to $\|\mathbf{A}\times\mathbf{B}\|^2 = \|\mathbf{A}\|^2\|\mathbf{B}\|^2 - (\mathbf{A}\cdot\mathbf{B})^2$`,
+          },
+          {
+            name: 'Curvature, Torsion & Acceleration',
+            formulaTex: String.raw`\displaystyle \kappa = \dfrac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}, \qquad \tau = \dfrac{(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}'''}{\|\mathbf{r}'\times\mathbf{r}''\|^2}, \qquad \mathbf{a} = \dot{v}\mathbf{T} + \kappa v^2\mathbf{N}`,
+            conditionNote: String.raw`$\mathbf{T} = \mathbf{r}'/\|\mathbf{r}'\|$, $\mathbf{N} = \mathbf{T}'/\|\mathbf{T}'\|$, $\mathbf{B} = \mathbf{T}\times\mathbf{N}$`,
+          },
+          {
+            name: 'Frenet–Serret Equations',
+            formulaTex: String.raw`\displaystyle \dfrac{d\mathbf{T}}{ds} = \kappa\mathbf{N}, \qquad \dfrac{d\mathbf{N}}{ds} = -\kappa\mathbf{T} + \tau\mathbf{B}, \qquad \dfrac{d\mathbf{B}}{ds} = -\tau\mathbf{N}`,
+            conditionNote: String.raw`Skew-symmetric evolution of the orthonormal frame along arc length $s$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Assuming the cross product is associative and writing $(\mathbf{A}\times\mathbf{B})\times\mathbf{C} = \mathbf{A}\times(\mathbf{B}\times\mathbf{C})$ instead of applying BAC-CAB carefully.`,
+          String.raw`Evaluating curvature as $\kappa = \|\mathbf{T}'(t)\|$ without dividing by speed $\|\mathbf{r}'(t)\|$ when the curve is not parameterized by arc length $s$.`,
+          String.raw`Forgetting that the binormal component $\mathbf{a}\cdot\mathbf{B}$ of acceleration is always zero: acceleration lies strictly inside the osculating plane spanned by $\mathbf{T}$ and $\mathbf{N}$.`,
         ],
       },
       {
         id: '7-2',
         chapterNumber: 7,
         sectionCode: '7.2',
-        title: "Green's, Divergence (Gauss), and Stokes' Theorems",
-        status: 'planned',
-        estimatedMinutes: 35,
-        prerequisites: ['7-1'],
+        title: 'Gradient, Divergence, Curl, and Differential Del Identities',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['5-1', '7-1'],
+        chemistryConnections: [
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Potential & Anharmonic Vibrations',
+            context: 'Restoring forces F = -grad V and steepest-descent optimization on potential energy surfaces.',
+          },
+          {
+            pageId: 'gas-laws',
+            label: 'Gas Laws & Transport Phenomena',
+            context: "Fick's First Law J = -D grad c and the local mass continuity equation dc/dt + div J = 0.",
+          },
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Kinetic energy Laplacian operator -(hbar^2 / 2m) laplacian psi and quantum probability flux.',
+          },
+        ],
         learningObjectives: [
-          'Convert flux integrals over closed surfaces into volume integrals of divergence.',
-          'Connect circulation line integrals around closed loops to surface flux of curl.',
+          String.raw`Compute directional derivatives $D_{\hat{\mathbf{u}}}\phi = \nabla\phi\cdot\hat{\mathbf{u}}$, normals to level surfaces, and tangent planes using the gradient vector $\nabla\phi$.`,
+          String.raw`Evaluate divergence $\nabla\cdot\mathbf{F}$ and curl $\nabla\times\mathbf{F}$ in Cartesian coordinates and interpret them physically as flux-source density and local vorticity.`,
+          String.raw`Derive transport equations such as $\dfrac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J} = 0$ and Fick's diffusion law $\dfrac{\partial c}{\partial t} = D\nabla^2 c$.`,
+          String.raw`Prove and apply second-order del identities, including $\nabla\times(\nabla\phi) = \mathbf{0}$, $\nabla\cdot(\nabla\times\mathbf{F}) = 0$, and $\nabla\times(\nabla\times\mathbf{F}) = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F}$.`,
+        ],
+        overviewTex: String.raw`Physical laws in chemistry and physics act on **fields**: scalar fields such as electrostatic potential $\phi(\mathbf{r})$, concentration $c(\mathbf{r}, t)$, and electron density $\rho(\mathbf{r})$, paired with vector fields such as force $\mathbf{F}(\mathbf{r}) = -\nabla V$, diffusion flux $\mathbf{J}(\mathbf{r})$, and electromagnetic fields $(\mathbf{E}, \mathbf{B})$.
+
+Three fundamental first-order differential operations built from the vector operator $\nabla = \hat{\mathbf{i}}\dfrac{\partial}{\partial x} + \hat{\mathbf{j}}\dfrac{\partial}{\partial y} + \hat{\mathbf{k}}\dfrac{\partial}{\partial z}$ govern all local field behavior: the **gradient** $\nabla\phi$ (pointing steeply uphill and normal to equipotentials), the **divergence** $\nabla\cdot\mathbf{F}$ (measuring net outflow from a point source), and the **curl** $\nabla\times\mathbf{F}$ (measuring microscopic swirl or vorticity). Combining them yields the **Laplacian** $\nabla^2\phi$ and the exact differential identities behind Maxwell's equations, fluid conservation, and the Schrödinger equation.`,
+        lectureBlocks: [
+          {
+            id: '7-2-grad-directional',
+            heading: 'Scalar Fields, Directional Derivatives, and Geometry of the Gradient',
+            bodyTex: String.raw`Let $\phi(x, y, z)$ be a differentiable scalar field. Its **gradient** is the vector field $\nabla\phi = \left(\dfrac{\partial\phi}{\partial x},\, \dfrac{\partial\phi}{\partial y},\, \dfrac{\partial\phi}{\partial z}\right)$. Moving along a unit direction $\hat{\mathbf{u}}$ ($\|\hat{\mathbf{u}}\| = 1$) gives the **directional derivative**:
+$$D_{\hat{\mathbf{u}}}\phi(\mathbf{r}) = \left.\dfrac{d}{ds}\phi(\mathbf{r} + s\hat{\mathbf{u}})\right|_{s=0} = \nabla\phi(\mathbf{r})\cdot\hat{\mathbf{u}} = \|\nabla\phi(\mathbf{r})\|\cos\theta.$$
+Three decisive geometric properties follow immediately:
+\begin{enumerate}
+  \item \textbf{Steepest Ascent:} $D_{\hat{\mathbf{u}}}\phi$ is maximized when $\theta = 0$ ($\hat{\mathbf{u}} = \nabla\phi/\|\nabla\phi\|$), with maximum rate $\|\nabla\phi\|$, and minimized (steepest descent, $-\nabla V$) along $-\nabla\phi$.
+  \item \textbf{Orthogonality to Level Surfaces:} Along any curve $\mathbf{r}(t)$ confined to an equipotential surface $\phi(\mathbf{r}(t)) = c$, differentiating gives $\nabla\phi\cdot\mathbf{r}'(t) = 0$. Hence $\nabla\phi(\mathbf{r}_0)$ is **strictly normal** to the level surface through $\mathbf{r}_0$.
+  \item \textbf{Tangent Plane Equation:} Whenever $\nabla\phi(\mathbf{r}_0) \neq \mathbf{0}$, the tangent plane to $\phi(\mathbf{r}) = c$ at $\mathbf{r}_0$ is $\nabla\phi(\mathbf{r}_0)\cdot(\mathbf{r} - \mathbf{r}_0) = 0$.
+\end{enumerate}`,
+          },
+          {
+            id: '7-2-div-curl-transport',
+            heading: 'Divergence, Curl, and Chemical Transport Conservation',
+            bodyTex: String.raw`For a differentiable vector field $\mathbf{F} = (F_x, F_y, F_z)$, the **divergence** (a scalar) and **curl** (a vector) are defined by acting $\nabla$ as a differential vector:
+$$\nabla\cdot\mathbf{F} = \dfrac{\partial F_x}{\partial x} + \dfrac{\partial F_y}{\partial y} + \dfrac{\partial F_z}{\partial z}, \qquad \nabla\times\mathbf{F} = \det\begin{bmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ F_x & F_y & F_z \end{bmatrix}.$$
+Physically, $\nabla\cdot\mathbf{F}$ measures the net outward flux density per unit volume: $\nabla\cdot\mathbf{F} > 0$ marks a local **source** (positive electric charge in $\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$), $\nabla\cdot\mathbf{F} < 0$ marks a **sink**, and $\nabla\cdot\mathbf{F} = 0$ defines a **solenoidal (incompressible)** field (such as $\nabla\cdot\mathbf{B} = 0$). Conservation of chemical species with molar concentration $c(\mathbf{r}, t)$ and molar flux $\mathbf{J}(\mathbf{r}, t)$ obeys the **continuity equation**, which pairs with **Fick's First Law** ($\mathbf{J} = -D\nabla c$) to produce **Fick's Second Law of Diffusion**:
+$$\dfrac{\partial c}{\partial t} + \nabla\cdot\mathbf{J} = 0 \qquad \xRightarrow{\mathbf{J} = -D\nabla c} \qquad \dfrac{\partial c}{\partial t} = \nabla\cdot(D\nabla c) = D\nabla^2 c \quad (\text{constant } D).$$
+Meanwhile, $\nabla\times\mathbf{F}$ measures local microscopic rotation: for rigid-body rotation $\mathbf{v} = \boldsymbol{\omega}\times\mathbf{r}$, direct evaluation gives $\nabla\times\mathbf{v} = 2\boldsymbol{\omega}$. Fields with $\nabla\times\mathbf{F} = \mathbf{0}$ are called **irrotational**.`,
+          },
+          {
+            id: '7-2-laplacian-identities',
+            heading: 'Product Rules, the Laplacian, and Fundamental Del Identities',
+            bodyTex: String.raw`Because $\nabla$ is simultaneously a vector and a first-order derivative, it obeys **both** vector algebra and the product rule. Differentiating one factor at a time yields:
+\begin{align*}
+\nabla(\phi\psi) &= \psi\nabla\phi + \phi\nabla\psi, \\
+\nabla\cdot(\phi\mathbf{F}) &= (\nabla\phi)\cdot\mathbf{F} + \phi(\nabla\cdot\mathbf{F}), \\
+\nabla\times(\phi\mathbf{F}) &= (\nabla\phi)\times\mathbf{F} + \phi(\nabla\times\mathbf{F}), \\
+\nabla\cdot(\mathbf{F}\times\mathbf{G}) &= \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G}).
+\end{align*}
+Two universal second-order **zero identities** hold for every $C^2$ field by Clairaut's equality of mixed partial derivatives ($\partial_x \partial_y = \partial_y \partial_x$):
+$$\nabla\times(\nabla\phi) \equiv \mathbf{0} \quad (\text{curl of a gradient is zero}), \qquad \nabla\cdot(\nabla\times\mathbf{F}) \equiv 0 \quad (\text{div of a curl is zero}).$$
+The scalar **Laplacian** $\nabla^2\phi = \nabla\cdot(\nabla\phi) = \dfrac{\partial^2\phi}{\partial x^2} + \dfrac{\partial^2\phi}{\partial y^2} + \dfrac{\partial^2\phi}{\partial z^2}$ governs electrostatic Poisson equations, diffusion, and quantum kinetic energy $-\dfrac{\hbar^2}{2m}\nabla^2\psi$. Applying the BAC-CAB identity carefully to $\nabla\times(\nabla\times\mathbf{F})$ yields the **curl-of-curl identity**:
+$$\nabla\times(\nabla\times\mathbf{F}) = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F},$$
+where in Cartesian coordinates $\nabla^2\mathbf{F} = (\nabla^2 F_x)\hat{\mathbf{i}} + (\nabla^2 F_y)\hat{\mathbf{j}} + (\nabla^2 F_z)\hat{\mathbf{k}}$.`,
+          },
+        ],
+        visualId: 'grad-div-curl-fields',
+        workedExamples: [
+          {
+            id: 'ex-7-2-1',
+            number: 'Example 7.2.1',
+            title: String.raw`Directional Derivative, Maximum Ascent, and Tangent Plane`,
+            promptTex: String.raw`Consider the scalar potential field $\phi(x, y, z) = x^2 y - y z^3$ at the point $P_0 = (1, 2, -1)$.
+(a) Find the directional derivative $D_{\hat{\mathbf{u}}}\phi$ at $P_0$ in the direction of $\mathbf{v} = (2, -1, 2)$.
+(b) What is the maximum rate of increase of $\phi$ at $P_0$, and in what unit direction does it occur?
+(c) Write the equation of the tangent plane to the level surface $\phi(x, y, z) = 4$ at $P_0$.`,
+            stepsNote: String.raw`Always normalize $\mathbf{v}$ to a unit vector $\hat{\mathbf{u}} = \mathbf{v}/\|\mathbf{v}\|$ before taking the dot product $\nabla\phi\cdot\hat{\mathbf{u}}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $\nabla\phi(P_0)$.}
+$$\nabla\phi(x, y, z) = (2xy,\, x^2 - z^3,\, -3yz^2) \implies \nabla\phi(1, 2, -1) = (4,\, 1 - (-1),\, -6) = (4, 2, -6).$$
+Note $\phi(1, 2, -1) = 1(2) - 2(-1) = 4$, confirming $P_0$ lies on the level surface.
+
+\textbf{Part (a): Directional derivative along $\mathbf{v}$.}
+Normalize $\mathbf{v} = (2, -1, 2)$: $\|\mathbf{v}\| = \sqrt{4 + 1 + 4} = 3$, so $\hat{\mathbf{u}} = \left(\dfrac{2}{3}, -\dfrac{1}{3}, \dfrac{2}{3}\right)$.
+$$D_{\hat{\mathbf{u}}}\phi(P_0) = (4, 2, -6)\cdot\left(\dfrac{2}{3}, -\dfrac{1}{3}, \dfrac{2}{3}\right) = \dfrac{8 - 2 - 12}{3} = -2.$$
+
+\textbf{Part (b): Maximum ascent.}
+The maximum rate of increase equals $\|\nabla\phi(P_0)\| = \sqrt{16 + 4 + 36} = \sqrt{56} = 2\sqrt{14}$, occurring in the unit direction $\dfrac{\nabla\phi}{\|\nabla\phi\|} = \dfrac{1}{\sqrt{14}}(2, 1, -3)$.
+
+\textbf{Part (c): Tangent plane.}
+Using $\nabla\phi(P_0)\cdot(\mathbf{r} - \mathbf{r}_0) = 0$:
+$$4(x - 1) + 2(y - 2) - 6(z + 1) = 0 \implies 2x + y - 3z = 7.$$`,
+          },
+          {
+            id: 'ex-7-2-2',
+            number: 'Example 7.2.2',
+            title: String.raw`Radial Power-Law Fields $\mathbf{r}/r^n$: Divergence, Curl, and Electrostatics`,
+            promptTex: String.raw`Let $\mathbf{r} = (x, y, z)$ with $r = \|\mathbf{r}\| = \sqrt{x^2 + y^2 + z^2} > 0$. Compute $\nabla r$, $\nabla\cdot(r^{-n}\mathbf{r})$, and $\nabla\times(r^{-n}\mathbf{r})$ for any real exponent $n$. Interpret the special exponent $n = 3$ (Coulomb inverse-square electric field).`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $\nabla r$.}
+$$\dfrac{\partial r}{\partial x} = \dfrac{x}{r} \implies \nabla r = \dfrac{\mathbf{r}}{r} = \hat{\mathbf{r}}, \qquad \nabla(r^{-n}) = -n r^{-n-1}\nabla r = -n r^{-n-2}\mathbf{r}.$$
+
+\textbf{Step 2: Divergence via the product rule $\nabla\cdot(\phi\mathbf{r}) = (\nabla\phi)\cdot\mathbf{r} + \phi(\nabla\cdot\mathbf{r})$.}
+Since $\nabla\cdot\mathbf{r} = 1 + 1 + 1 = 3$ and $\mathbf{r}\cdot\mathbf{r} = r^2$:
+$$\nabla\cdot(r^{-n}\mathbf{r}) = \bigl(-n r^{-n-2}\mathbf{r}\bigr)\cdot\mathbf{r} + 3r^{-n} = (3 - n)r^{-n}.$$
+For the **Coulomb field** ($n = 3$, $\mathbf{E} \propto \mathbf{r}/r^3 = \hat{\mathbf{r}}/r^2$), we get $\nabla\cdot(\mathbf{r}/r^3) = (3 - 3)r^{-3} = 0$ everywhere away from the point charge at $r = 0$!
+
+\textbf{Step 3: Curl via $\nabla\times(\phi\mathbf{r}) = (\nabla\phi)\times\mathbf{r} + \phi(\nabla\times\mathbf{r})$.}
+Because $\nabla\phi = -n r^{-n-2}\mathbf{r}$ is parallel to $\mathbf{r}$ ($\mathbf{r}\times\mathbf{r} = \mathbf{0}$) and $\nabla\times\mathbf{r} = \mathbf{0}$:
+$$\nabla\times(r^{-n}\mathbf{r}) = \mathbf{0} \qquad \text{for every } n \in \mathbb{R} \quad (r > 0).$$`,
+          },
+          {
+            id: 'ex-7-2-3',
+            number: 'Example 7.2.3',
+            title: String.raw`Deriving the Electromagnetic Wave Equation via Curl of Curl`,
+            promptTex: String.raw`In charge-free, current-free vacuum ($\rho = 0$, $\mathbf{J} = \mathbf{0}$), Maxwell's equations give $\nabla\cdot\mathbf{E} = 0$, $\nabla\times\mathbf{E} = -\dfrac{\partial\mathbf{B}}{\partial t}$, and $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\dfrac{\partial\mathbf{E}}{\partial t}$. Use the curl-of-curl identity $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ to prove that light satisfies the 3D wave equation $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\dfrac{\partial^2\mathbf{E}}{\partial t^2}$.`,
+            solutionTex: String.raw`Take the curl of Faraday's law $\nabla\times\mathbf{E} = -\dfrac{\partial\mathbf{B}}{\partial t}$ and commute spatial curl with $\dfrac{\partial}{\partial t}$:
+$$\nabla\times(\nabla\times\mathbf{E}) = -\dfrac{\partial}{\partial t}(\nabla\times\mathbf{B}) = -\mu_0\varepsilon_0\dfrac{\partial^2\mathbf{E}}{\partial t^2}.$$
+Meanwhile, by the vector Laplacian identity and $\nabla\cdot\mathbf{E} = 0$:
+$$\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E} = -\nabla^2\mathbf{E}.$$
+Equating both expressions gives $-\nabla^2\mathbf{E} = -\mu_0\varepsilon_0\dfrac{\partial^2\mathbf{E}}{\partial t^2}$, hence:
+$$\nabla^2\mathbf{E} = \dfrac{1}{c^2}\dfrac{\partial^2\mathbf{E}}{\partial t^2} \qquad \left(c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}}\right).$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-7-2-1',
+            number: '7.2.1',
+            title: String.raw`Computing Divergence, Curl, and Laplacian Explicitly`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`For the vector field $\mathbf{F}(x, y, z) = (x^2 z,\, -2 y^3 z^2,\, x y^2 z)$ and scalar field $\psi(x, y, z) = e^{-x}\cos y + z^2$, compute $\nabla\cdot\mathbf{F}$, $\nabla\times\mathbf{F}$, and $\nabla^2\psi$ at $(0, 0, 1)$.`,
+            hintTex: String.raw`Evaluate partial derivatives symbolically first, then substitute $(0, 0, 1)$ at the end.`,
+            solutionTex: String.raw`\textbf{Divergence:} $\nabla\cdot\mathbf{F} = 2xz - 6y^2 z^2 + xy^2 \implies (\nabla\cdot\mathbf{F})(0, 0, 1) = 0$.
+
+\textbf{Curl:}
+$$\nabla\times\mathbf{F} = \Bigl(2xyz - (-4y^3 z),\; x^2 - y^2 z,\; 0 - 0\Bigr) = (2xyz + 4y^3 z,\; x^2 - y^2 z,\; 0),$$
+which also evaluates to $(0, 0, 0)$ at $(0, 0, 1)$.
+
+\textbf{Laplacian:} $\psi_{xx} = e^{-x}\cos y$, $\psi_{yy} = -e^{-x}\cos y$, $\psi_{zz} = 2$, so $\nabla^2\psi = 2$ identically everywhere (including $(0, 0, 1)$).`,
+          },
+          {
+            id: 'prob-7-2-2',
+            number: '7.2.2',
+            title: String.raw`Proving the Divergence of a Cross Product Identity`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Prove that for any differentiable vector fields $\mathbf{F}, \mathbf{G}$,
+$$\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$$
+by expanding the $x$-component derivative and grouping terms cleanly.`,
+            solutionTex: String.raw`Write $(\mathbf{F}\times\mathbf{G})_x = F_y G_z - F_z G_y$ and apply the product rule:
+$$\partial_x(F_y G_z - F_z G_y) = (\partial_x F_y)G_z - (\partial_x F_z)G_y + F_y(\partial_x G_z) - F_z(\partial_x G_y).$$
+Writing the cyclic $y$- and $z$-components similarly and summing $\partial_x(\cdot)_x + \partial_y(\cdot)_y + \partial_z(\cdot)_z$:
+- Collecting coefficients of $G_x, G_y, G_z$ yields $G_x(\partial_y F_z - \partial_z F_y) + G_y(\partial_z F_x - \partial_x F_z) + G_z(\partial_x F_y - \partial_y F_x) = \mathbf{G}\cdot(\nabla\times\mathbf{F})$.
+- Collecting coefficients of $F_x, F_y, F_z$ yields $-\mathbf{F}\cdot(\nabla\times\mathbf{G})$.
+Adding them yields $\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$.`,
+          },
+          {
+            id: 'prob-7-2-3',
+            number: '7.2.3',
+            title: String.raw`Angle Between Two Intersecting Equipotential Surfaces`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the cosine of the acute angle of intersection between the sphere $x^2 + y^2 + z^2 = 14$ and the paraboloid $z = x^2 + y^2 - 2$ at the point $(1, 2, 3)$.`,
+            hintTex: String.raw`The angle between two surfaces equals the angle between their normal vectors $\nabla F_1$ and $\nabla F_2$ at the intersection point.`,
+            solutionTex: String.raw`Define $F_1 = x^2 + y^2 + z^2$ and $F_2 = x^2 + y^2 - z$:
+$$\nabla F_1(1, 2, 3) = (2x, 2y, 2z)\big|_{(1,2,3)} = (2, 4, 6), \qquad \nabla F_2(1, 2, 3) = (2x, 2y, -1)\big|_{(1,2,3)} = (2, 4, -1).$$
+Compute dot product and norms:
+$$\nabla F_1 \cdot \nabla F_2 = 4 + 16 - 6 = 14, \qquad \|\nabla F_1\| = \sqrt{4 + 16 + 36} = \sqrt{56}, \qquad \|\nabla F_2\| = \sqrt{4 + 16 + 1} = \sqrt{21}.$$
+Hence $\cos\theta = \dfrac{14}{\sqrt{56 \cdot 21}} = \dfrac{14}{\sqrt{7^2 \cdot 8 \cdot 3}} = \dfrac{14}{7\sqrt{24}} = \dfrac{1}{\sqrt{6}}$.`,
+          },
+          {
+            id: 'prob-7-2-4',
+            number: '7.2.4',
+            title: String.raw`Harmonic Radial Potentials ($\nabla^2 r^{-1} = 0$) and Debye–Hückel Screening`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`For a spherically symmetric function $f(r)$ ($r > 0$), prove by Cartesian differentiation that $\nabla^2 f(r) = f''(r) + \dfrac{2}{r}f'(r)$. Use this to verify that the Coulomb potential $\phi(r) = \dfrac{q}{4\pi\varepsilon_0 r}$ is harmonic ($\nabla^2\phi = 0$ for $r > 0$), whereas the Debye–Hückel ionic-atmosphere potential $\phi_{\mathrm{DH}}(r) = \dfrac{q}{4\pi\varepsilon_0 r}e^{-\kappa_D r}$ satisfies the screened Poisson equation $\nabla^2\phi_{\mathrm{DH}} = \kappa_D^2\phi_{\mathrm{DH}}$.`,
+            solutionTex: String.raw`Using $\nabla f(r) = f'(r)\dfrac{\mathbf{r}}{r}$ and Example 7.2.2 ($\nabla\cdot(g(r)\mathbf{r}) = r g'(r) + 3 g(r)$ with $g(r) = f'(r)/r$):
+$$\nabla^2 f(r) = \nabla\cdot\left(\dfrac{f'(r)}{r}\mathbf{r}\right) = r\dfrac{r f''(r) - f'(r)}{r^2} + 3\dfrac{f'(r)}{r} = f''(r) + \dfrac{2}{r}f'(r) = \dfrac{1}{r}\dfrac{d^2}{dr^2}\bigl(r f(r)\bigr).$$
+Equivalently, using $\dfrac{d^2}{dr^2}(rf) = r f'' + 2f'$, we have the radial Laplacian shortcut $\nabla^2 f(r) = \dfrac{1}{r}(rf)''$:
+- For Coulomb $f(r) = C/r$, $rf(r) = C$ is constant, so $(rf)'' = 0 \implies \nabla^2(1/r) = 0$ for $r > 0$.
+- For Debye–Hückel $f(r) = C\dfrac{e^{-\kappa_D r}}{r}$, $rf(r) = C e^{-\kappa_D r}$, so $(rf)'' = \kappa_D^2 C e^{-\kappa_D r}$, giving $\nabla^2\phi_{\mathrm{DH}} = \dfrac{\kappa_D^2 C e^{-\kappa_D r}}{r} = \kappa_D^2\phi_{\mathrm{DH}}$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Gradient & Directional Derivative',
+            formulaTex: String.raw`\displaystyle D_{\hat{\mathbf{u}}}\phi = \nabla\phi\cdot\hat{\mathbf{u}}, \qquad \nabla\phi \perp \{\phi = c\}`,
+            conditionNote: String.raw`$\hat{\mathbf{u}}$ must be a unit vector ($\|\hat{\mathbf{u}}\| = 1$); max rate is $\|\nabla\phi\|$`,
+          },
+          {
+            name: 'Divergence & Continuity Equation',
+            formulaTex: String.raw`\displaystyle \nabla\cdot\mathbf{F} = \partial_x F_x + \partial_y F_y + \partial_z F_z, \qquad \dfrac{\partial c}{\partial t} + \nabla\cdot\mathbf{J} = 0`,
+            conditionNote: String.raw`Pairs with Fick's First Law $\mathbf{J} = -D\nabla c$ to give $\partial_t c = D\nabla^2 c$`,
+          },
+          {
+            name: 'Curl Determinant',
+            formulaTex: String.raw`\displaystyle \nabla\times\mathbf{F} = \det\begin{bmatrix}\hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ F_x & F_y & F_z\end{bmatrix}`,
+            conditionNote: String.raw`Vanishes everywhere for irrotational fields; equals $2\boldsymbol{\omega}$ for rigid rotation`,
+          },
+          {
+            name: 'Second-Order Del Identities',
+            formulaTex: String.raw`\displaystyle \nabla\times(\nabla\phi) = \mathbf{0}, \qquad \nabla\cdot(\nabla\times\mathbf{F}) = 0, \qquad \nabla\times(\nabla\times\mathbf{F}) = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F}`,
+            conditionNote: String.raw`Requires $C^2$ continuous mixed partial derivatives`,
+          },
+          {
+            name: 'Product Rule for Div of Cross Product',
+            formulaTex: String.raw`\displaystyle \nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})`,
+            conditionNote: String.raw`Crucial for Poynting electromagnetic energy flux $\mathbf{E}\times\mathbf{B}$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Computing the directional derivative by dotting $\nabla\phi\cdot\mathbf{v}$ without dividing $\mathbf{v}$ by $\|\mathbf{v}\|$.`,
+          String.raw`Evaluating the derivative $\nabla\cdot(\phi\mathbf{F})$ as $\phi(\nabla\cdot\mathbf{F})$ and forgetting the product-rule term $(\nabla\phi)\cdot\mathbf{F}$.`,
+          String.raw`Treating $\nabla\cdot\mathbf{F}$ as a vector or $\nabla\times\mathbf{F}$ as a scalar (divergence is scalar; gradient and curl are vectors).`,
+          String.raw`Forgetting the minus sign in $\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$.`,
+        ],
+      },
+      {
+        id: '7-3',
+        chapterNumber: 7,
+        sectionCode: '7.3',
+        title: 'Line Integrals, Conservative Fields, and Scalar & Vector Potentials',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['7-2', '4-2', '5-1'],
+        chemistryConnections: [
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Exact state differentials dU, dH, dG (closed-cycle integral zero) versus path-dependent heat and work.',
+          },
+          {
+            pageId: 'galvanic-cell',
+            label: 'Galvanic Cells & Electrochemistry',
+            context: 'Electrostatic potential work Delta V = -integral E . dr along ionic transport paths.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Parameterize smooth and piecewise curves to evaluate scalar line integrals $\int_C f\,ds$ and vector work integrals $\int_C \mathbf{F}\cdot d\mathbf{r}$.`,
+          String.raw`Apply the Fundamental Theorem for Line Integrals $\int_A^B \nabla\phi\cdot d\mathbf{r} = \phi(B) - \phi(A)$ to evaluate conservative work in one step.`,
+          String.raw`Test vector fields on simply connected domains via $\nabla\times\mathbf{F} = \mathbf{0}$, recognize punctured-domain exceptions, and construct scalar potentials $\phi(x,y,z)$.`,
+          String.raw`Construct vector potentials $\mathbf{A}$ satisfying $\mathbf{B} = \nabla\times\mathbf{A}$ for divergence-free fields ($\nabla\cdot\mathbf{B} = 0$) and understand gauge invariance $\mathbf{A} \to \mathbf{A} + \nabla\chi$.`,
+        ],
+        overviewTex: String.raw`In thermodynamics and mechanics, some integrals depend intimately on the **path** taken (such as friction or reversible $P\,dV$ work around a Carnot cycle), while others depend **exclusively on the initial and final endpoints** (such as changes in internal energy $\Delta U$, Gibbs free energy $\Delta G$, or electrostatic potential energy $\Delta V$).
+
+Section 7.3 formalizes both **scalar** and **vector line integrals** $\int_C \mathbf{F}\cdot d\mathbf{r}$, establishes the exact equivalence between path independence, vanishing closed-loop circulation, conservative potential gradients $\mathbf{F} = -\nabla U$, and the curl condition $\nabla\times\mathbf{F} = \mathbf{0}$ on simply connected domains, and explores both topological holes (the punctured vortex trap) and **vector potentials** $\mathbf{B} = \nabla\times\mathbf{A}$ used in NMR magnetic shielding.`,
+        lectureBlocks: [
+          {
+            id: '7-3-line-integrals',
+            heading: 'Scalar Arc-Length Integrals and Vector Work / Circulation Integrals',
+            bodyTex: String.raw`Given a piecewise smooth curve $C$ parameterized by $\mathbf{r}(t) = \bigl(x(t), y(t), z(t)\bigr)$ for $a \le t \le b$, we define two distinct line integrals:
+\begin{enumerate}
+  \item \textbf{Scalar Line Integral (orientation-independent):} Accumulates a scalar density $f$ (such as mass per unit length) against differential arc length $ds = \|\mathbf{r}'(t)\|\,dt$:
+  $$\int_C f(x, y, z)\,ds = \int_a^b f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt.$$
+  \item \textbf{Vector Work / Circulation Integral (orientation-dependent):} Projects a vector field $\mathbf{F} = (P, Q, R)$ onto the tangent displacement $d\mathbf{r} = \mathbf{T}\,ds = \mathbf{r}'(t)\,dt$:
+  $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C (P\,dx + Q\,dy + R\,dz) = \int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt.$$
+\end{enumerate}
+Reversing the direction of traversal along $C$ leaves $\int_C f\,ds$ unchanged, but flips the sign of vector work: $\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}$. A line integral over a closed loop ($A = B$) is denoted $\oint_C \mathbf{F}\cdot d\mathbf{r}$ and called the **circulation** of $\mathbf{F}$ around $C$.`,
+          },
+          {
+            id: '7-3-conservative-topology',
+            heading: 'Conservative Fields, Potential Reconstruction, and Topological Holes',
+            bodyTex: String.raw`By the multivariable chain rule, $\dfrac{d}{dt}\phi(\mathbf{r}(t)) = \nabla\phi(\mathbf{r}(t))\cdot\mathbf{r}'(t)$. Integrating from $t = a$ to $t = b$ immediately gives the **Fundamental Theorem for Line Integrals**:
+$$\int_C \nabla\phi\cdot d\mathbf{r} = \phi\bigl(\mathbf{r}(b)\bigr) - \phi\bigl(\mathbf{r}(a)\bigr).$$
+
+\begin{theorem}[Characterization of Conservative Fields]
+Let $\mathbf{F}$ be a $C^1$ vector field on an open, connected domain $\Omega \subseteq \mathbb{R}^3$. The first three conditions are always equivalent:
+\begin{enumerate}
+  \item $\mathbf{F} = \nabla\phi$ (or $-\nabla U$) for a scalar potential $\phi$ on $\Omega$;
+  \item $\int_C \mathbf{F}\cdot d\mathbf{r}$ is independent of path between any two points in $\Omega$;
+  \item $\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$ for every closed loop $C \subset \Omega$.
+\end{enumerate}
+Moreover, if $\Omega$ is **simply connected** (every closed loop can shrink continuously to a point inside $\Omega$ without snagging a hole), these three conditions are equivalent to the local **curl test**:
+$$\nabla\times\mathbf{F} = \mathbf{0} \quad \text{everywhere in } \Omega.$$
+\end{theorem}
+
+**Crucial Topology Warning:** On the punctured plane $\Omega = \mathbb{R}^2 \setminus \{(0, 0)\}$ (not simply connected), the vortex field $\mathbf{F} = \dfrac{-y\hat{\mathbf{i}} + x\hat{\mathbf{j}}}{x^2 + y^2}$ satisfies $\nabla\times\mathbf{F} = \mathbf{0}$ everywhere in $\Omega$, yet $\oint_{x^2+y^2=1} \mathbf{F}\cdot d\mathbf{r} = 2\pi \neq 0$ because the loop winds around the excluded singularity at the origin! Always verify domain connectivity alongside $\nabla\times\mathbf{F} = \mathbf{0}$.`,
+          },
+          {
+            id: '7-3-potentials-gauge',
+            heading: 'Reconstructing Scalar Potentials & Magnetic Vector Potentials',
+            bodyTex: String.raw`Once $\nabla\times\mathbf{F} = \mathbf{0}$ holds on a simply connected region (matching the exact differential criterion $\partial_y P = \partial_x Q$, etc., from Section 5.1), we reconstruct $\phi(x, y, z)$ by integrating sequentially:
+$$\phi(x, y, z) = \int P(x, y, z)\,dx + g(y, z),$$
+then differentiating $\partial_y \phi = Q$ to pin down $g(y, z)$ up to $h(z)$, and finally differentiating $\partial_z \phi = R$ to determine $h(z)$ up to an additive constant $C$.
+
+Conversely, when a vector field is **solenoidal** ($\nabla\cdot\mathbf{B} = 0$) on a star-shaped domain, it can be written as the curl of a **vector potential** $\mathbf{B} = \nabla\times\mathbf{A}$. Because $\nabla\times(\nabla\chi) \equiv \mathbf{0}$, $\mathbf{A}$ is never unique: replacing $\mathbf{A}' = \mathbf{A} + \nabla\chi$ for any smooth scalar gauge function $\chi$ leaves the physical magnetic field $\mathbf{B}$ strictly unchanged (**gauge invariance**, exploited in quantum chemistry via Gauge-Including Atomic Orbitals for NMR chemical shift calculations).`,
+          },
+        ],
+        visualId: 'line-integrals-potentials',
+        workedExamples: [
+          {
+            id: 'ex-7-3-1',
+            number: 'Example 7.3.1',
+            title: String.raw`Path Dependence vs. Conservative Potential Reconstruction`,
+            promptTex: String.raw`(a) Evaluate $\displaystyle \int_C \bigl(y^2\,dx + 2xy\,dy + 3z^2\,dz\bigr)$ from $A = (1, 0, 0)$ to $B = (2, 1, 2)$ by first testing whether $\mathbf{F} = (y^2, 2xy, 3z^2)$ is conservative and finding $\phi(x, y, z)$.
+(b) Contrast this with $\displaystyle \int_C (-y\,dx + x\,dy)$ from $(1, 0)$ to $(0, 1)$ along the straight segment versus the quarter unit circle.`,
+            stepsNote: String.raw`Always run $\nabla\times\mathbf{F}$ before parameterizing complicated paths; if $\nabla\times\mathbf{F} = \mathbf{0}$ on $\mathbb{R}^3$, finding $\phi$ saves pages of algebra.`,
+            solutionTex: String.raw`\textbf{Part (a): Conservative test and potential recovery.}
+Check $\nabla\times\mathbf{F}$:
+$$\nabla\times\mathbf{F} = (0 - 0,\; 0 - 0,\; 2y - 2y) = \mathbf{0} \quad \text{on all of } \mathbb{R}^3.$$
+Since $\mathbb{R}^3$ is simply connected, $\mathbf{F} = \nabla\phi$. Integrate $\phi_x = y^2$:
+$$\phi(x, y, z) = x y^2 + g(y, z).$$
+Differentiate in $y$: $\phi_y = 2xy + g_y = 2xy \implies g_y = 0 \implies g = h(z)$. Differentiate in $z$: $\phi_z = h'(z) = 3z^2 \implies h(z) = z^3$. Thus $\phi(x, y, z) = x y^2 + z^3$, and:
+$$\int_A^B \mathbf{F}\cdot d\mathbf{r} = \phi(2, 1, 2) - \phi(1, 0, 0) = (2\cdot 1^2 + 2^3) - 0 = 10.$$
+
+\textbf{Part (b): Path-dependent field.}
+Here $(\nabla\times\mathbf{F})_z = 1 - (-1) = 2 \neq 0$, so the integral depends on path:
+- Straight line $(1-t, t)$, $0 \le t \le 1$: $-t(-dt) + (1-t)dt = dt \implies \int_0^1 1\,dt = 1$.
+- Quarter circle $(\cos t, \sin t)$, $0 \le t \le \pi/2$: $(-\sin t)(-\sin t)dt + (\cos t)(\cos t)dt = dt \implies \int_0^{\pi/2} 1\,dt = \dfrac{\pi}{2} \neq 1$.`,
+          },
+          {
+            id: 'ex-7-3-2',
+            number: 'Example 7.3.2',
+            title: String.raw`The Punctured Vortex Trap ($\nabla\times\mathbf{F} = \mathbf{0}$ Yet Circulation $= 2\pi$)`,
+            promptTex: String.raw`Consider $\mathbf{F}(x, y) = \left(-\dfrac{y}{x^2 + y^2},\; \dfrac{x}{x^2 + y^2},\; 0\right)$ on $\Omega = \mathbb{R}^3 \setminus \{x = y = 0\}$. Show that $\nabla\times\mathbf{F} = \mathbf{0}$ everywhere on $\Omega$, yet evaluate $\displaystyle \oint_C \mathbf{F}\cdot d\mathbf{r}$ counter-clockwise around any circle $x^2 + y^2 = a^2$ ($a > 0$) to prove $\mathbf{F}$ has no global single-valued potential on $\Omega$.`,
+            solutionTex: String.raw`\textbf{Step 1: Verify $\nabla\times\mathbf{F} = \mathbf{0}$ away from the $z$-axis.}
+For $x^2 + y^2 > 0$:
+$$\dfrac{\partial Q}{\partial x} = \dfrac{(x^2 + y^2)(1) - x(2x)}{(x^2 + y^2)^2} = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad \dfrac{\partial P}{\partial y} = \dfrac{-(x^2 + y^2)(1) + y(2y)}{(x^2 + y^2)^2} = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}.$$
+Hence $(\nabla\times\mathbf{F})_z = Q_x - P_y = 0$ identically everywhere in $\Omega$.
+
+\textbf{Step 2: Evaluate the closed-loop integral around $r = a$.}
+Parameterize $C$ as $\mathbf{r}(\theta) = (a\cos\theta, a\sin\theta, 0)$ for $0 \le \theta \le 2\pi$, so $\mathbf{r}'(\theta) = (-a\sin\theta, a\cos\theta, 0)$ and $x^2 + y^2 = a^2$:
+$$\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \left(-\dfrac{\sin\theta}{a},\, \dfrac{\cos\theta}{a},\, 0\right)\cdot(-a\sin\theta,\, a\cos\theta,\, 0)\,d\theta = \int_0^{2\pi} (\sin^2\theta + \cos^2\theta)\,d\theta = 2\pi \neq 0.$$
+Locally $\mathbf{F} = \nabla\theta$ (polar angle!), which jumps by $2\pi$ upon circling the origin, preventing any continuous single-valued potential on $\Omega$.`,
+          },
+          {
+            id: 'ex-7-3-3',
+            number: 'Example 7.3.3',
+            title: String.raw`Constructing a Magnetic Vector Potential and Verifying Gauge Freedom`,
+            promptTex: String.raw`For a uniform static NMR magnetic field $\mathbf{B} = B_0\hat{\mathbf{k}}$, verify that both the Landau gauge $\mathbf{A}_1 = -B_0 y\hat{\mathbf{i}}$ and the symmetric gauge $\mathbf{A}_2 = \dfrac{1}{2}\mathbf{B}\times\mathbf{r} = \dfrac{B_0}{2}(-y\hat{\mathbf{i}} + x\hat{\mathbf{j}})$ satisfy $\nabla\times\mathbf{A} = \mathbf{B}$, and find the explicit scalar gauge function $\chi(x, y)$ linking $\mathbf{A}_2 = \mathbf{A}_1 + \nabla\chi$.`,
+            solutionTex: String.raw`\textbf{Step 1: Verify curls.}
+$$\nabla\times\mathbf{A}_1 = \det\begin{bmatrix}\hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ \partial_x & \partial_y & \partial_z \\ -B_0 y & 0 & 0\end{bmatrix} = \bigl(0 - (-B_0)\bigr)\hat{\mathbf{k}} = B_0\hat{\mathbf{k}}.$$
+$$\nabla\times\mathbf{A}_2 = \left(0,\; 0,\; \dfrac{\partial}{\partial x}\left(\dfrac{B_0 x}{2}\right) - \dfrac{\partial}{\partial y}\left(-\dfrac{B_0 y}{2}\right)\right) = \left(\dfrac{B_0}{2} + \dfrac{B_0}{2}\right)\hat{\mathbf{k}} = B_0\hat{\mathbf{k}}.$$
+
+\textbf{Step 2: Find the gauge transformation $\chi$.}
+Compute the difference:
+$$\mathbf{A}_2 - \mathbf{A}_1 = \left(\dfrac{B_0}{2}y,\, \dfrac{B_0}{2}x,\, 0\right) = \nabla\left(\dfrac{B_0}{2}x y\right).$$
+Therefore $\chi(x, y) = \dfrac{B_0}{2}x y$ generates the gauge transformation between the two vector potentials.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-7-3-1',
+            number: '7.3.1',
+            title: String.raw`Scalar Arc-Length Integral Over a Helix`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`A thin polymer filament follows $\mathbf{r}(t) = (\cos t,\, \sin t,\, t)$ for $0 \le t \le 2\pi$ with linear mass density $\lambda(x, y, z) = z$. Compute its total mass $M = \displaystyle\int_C \lambda\,ds$.`,
+            hintTex: String.raw`Compute $ds = \|\mathbf{r}'(t)\|\,dt = \sqrt{2}\,dt$ and substitute $z = t$.`,
+            solutionTex: String.raw`With $\mathbf{r}'(t) = (-\sin t, \cos t, 1)$, we get $ds = \sqrt{\sin^2 t + \cos^2 t + 1}\,dt = \sqrt{2}\,dt$:
+$$M = \int_0^{2\pi} t\sqrt{2}\,dt = \sqrt{2}\left[\dfrac{t^2}{2}\right]_0^{2\pi} = 2\sqrt{2}\,\pi^2.$$`,
+          },
+          {
+            id: 'prob-7-3-2',
+            number: '7.3.2',
+            title: String.raw`Conservative Potential Recovery with Exponential & Trig Terms`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Show that $\mathbf{F}(x, y, z) = \bigl(e^x\sin y + y z,\, e^x\cos y + x z,\, x y + 2z\bigr)$ is conservative on $\mathbb{R}^3$, find a scalar potential $\phi$ with $\phi(0, 0, 0) = 0$, and evaluate $\displaystyle \int_{(0,0,0)}^{(1, \pi/2, 3)} \mathbf{F}\cdot d\mathbf{r}$.`,
+            solutionTex: String.raw`Checking curl components:
+- $R_y - Q_z = x - x = 0$;
+- $P_z - R_x = y - y = 0$;
+- $Q_x - P_y = e^x\cos y + z - (e^x\cos y + z) = 0$.
+Integrating $P = e^x\sin y + yz$ in $x$: $\phi = e^x\sin y + xyz + g(y, z)$.
+Since $\phi_y = e^x\cos y + xz + g_y = Q$, $g_y = 0$; since $\phi_z = xy + h'(z) = R = xy + 2z$, $h(z) = z^2$. With $\phi(0,0,0) = 0$:
+$$\phi(x, y, z) = e^x\sin y + x y z + z^2 \implies \int_{(0,0,0)}^{(1,\pi/2,3)} \mathbf{F}\cdot d\mathbf{r} = e^1(1) + \dfrac{3\pi}{2} + 9 = e + \dfrac{3\pi}{2} + 9.$$`,
+          },
+          {
+            id: 'prob-7-3-3',
+            number: '7.3.3',
+            title: String.raw`Exactness Parameter in a 3D Differential Form`,
+            difficulty: 'Standard',
+            promptTex: String.raw`For what constant values of $a$ and $b$ is the differential form $(2x y + a z^3)\,dx + (x^2 + 3z)\,dy + (b x z^2 + 3y)\,dz$ exact on $\mathbb{R}^3$? Find the potential function $\phi(x, y, z)$ for those parameters.`,
+            solutionTex: String.raw`Requiring $\nabla\times\mathbf{F} = \mathbf{0}$:
+- $R_y - Q_z = 3 - 3 = 0$ (satisfied automatically);
+- $Q_x - P_y = 2x - 2x = 0$ (satisfied automatically);
+- $P_z - R_x = 3a z^2 - b z^2 = 0 \implies b = 3a$ (for any real $a$).
+With $b = 3a$, integrating gives $\phi(x, y, z) = x^2 y + a x z^3 + 3 y z + C$.`,
+          },
+          {
+            id: 'prob-7-3-4',
+            number: '7.3.4',
+            title: String.raw`Work Along an Oriented Piecewise Triangle`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate the closed circulation $\displaystyle\oint_C (x y\,dx + x^2\,dy)$ counter-clockwise around the triangle with vertices $(0, 0) \to (1, 0) \to (1, 2) \to (0, 0)$ by direct piecewise parameterization.`,
+            solutionTex: String.raw`Split $C$ into three directed segments:
+1. $C_1$: $(t, 0)$, $0 \le t \le 1$, $dy = 0 \implies \int_0^1 0\,dt = 0$.
+2. $C_2$: $(1, t)$, $0 \le t \le 2$, $dx = 0 \implies \int_0^2 1^2\,dt = 2$.
+3. $C_3$: $(1-t, 2-2t)$, $0 \le t \le 1$ ($dx = -dt$, $dy = -2\,dt$):
+$$\int_0^1 \Bigl[(1-t)(2-2t)(-1) + (1-t)^2(-2)\Bigr]\,dt = -4\int_0^1 (1 - t)^2\,dt = -\dfrac{4}{3}.$$
+Summing the three segments gives $\oint_C \mathbf{F}\cdot d\mathbf{r} = 0 + 2 - \dfrac{4}{3} = \dfrac{2}{3}$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Scalar & Vector Line Integrals',
+            formulaTex: String.raw`\displaystyle \int_C f\,ds = \int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt, \qquad \int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt`,
+            conditionNote: String.raw`Reversing path $C \to -C$ preserves $\int f\,ds$ but negates $\int \mathbf{F}\cdot d\mathbf{r}$`,
+          },
+          {
+            name: 'Fundamental Theorem for Line Integrals',
+            formulaTex: String.raw`\displaystyle \int_A^B \nabla\phi\cdot d\mathbf{r} = \phi(B) - \phi(A), \qquad \oint_C \nabla\phi\cdot d\mathbf{r} = 0`,
+            conditionNote: String.raw`Holds for any piecewise smooth curve inside the domain of $\phi$`,
+          },
+          {
+            name: 'Conservative Curl Criterion',
+            formulaTex: String.raw`\displaystyle \mathbf{F} = \nabla\phi \iff \nabla\times\mathbf{F} = \mathbf{0} \quad (\text{on simply connected } \Omega)`,
+            conditionNote: String.raw`Beware punctured domains where $\nabla\times\mathbf{F}=\mathbf{0}$ yet $\oint \mathbf{F}\cdot d\mathbf{r} \neq 0$`,
+          },
+          {
+            name: 'Vector Potential & Gauge Freedom',
+            formulaTex: String.raw`\displaystyle \nabla\cdot\mathbf{B} = 0 \implies \mathbf{B} = \nabla\times\mathbf{A}, \qquad \mathbf{A}' = \mathbf{A} + \nabla\chi`,
+            conditionNote: String.raw`Every gradient shift $\nabla\chi$ leaves $\nabla\times\mathbf{A}' = \mathbf{B}$ invariant`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Concluding a field is conservative everywhere just because $\nabla\times\mathbf{F} = \mathbf{0}$ away from a point or line singularity (always check if closed loops enclose holes!).`,
+          String.raw`Integrating $P\,dx$, $Q\,dy$, $R\,dz$ separately and blindly summing all three antiderivatives instead of merging shared mixed terms ($x^2 y$, etc.) once.`,
+          String.raw`Evaluating $\int_C f\,ds$ by dropping $\|\mathbf{r}'(t)\|$ and integrating $f(\mathbf{r}(t))\,dt$ directly.`,
+          String.raw`Forgetting to reverse the sign when parameterizing a return segment from $(1, 2)$ back to $(0, 0)$.`,
+        ],
+      },
+      {
+        id: '7-4',
+        chapterNumber: 7,
+        sectionCode: '7.4',
+        title: "Green's, Divergence (Gauss'), and Stokes' Integral Theorems",
+        status: 'published',
+        estimatedMinutes: 45,
+        prerequisites: ['7-3', '6-1', '6-4'],
+        chemistryConnections: [
+          {
+            pageId: 'galvanic-cell',
+            label: 'Galvanic Cells & Electrochemistry',
+            context: "Gauss's law div E = rho/eps_0 and Poisson–Boltzmann electrostatic screening in electrolyte double layers.",
+          },
+          {
+            pageId: 'pourbaix-diagram',
+            label: 'Pourbaix & Corrosion Diagrams',
+            context: 'Interfacial potential-flux balances and steady-state Laplace/Poisson boundary problems.',
+          },
+          {
+            pageId: 'cyclic-voltammetry',
+            label: 'Cyclic Voltammetry',
+            context: "Deriving Fick's Second Law dc/dt = D laplacian c from Gauss's Divergence Theorem on electrode control volumes.",
+          },
+        ],
+        learningObjectives: [
+          String.raw`Apply both circulation and outward-flux forms of Green's Theorem in the plane, including area computation via $\frac{1}{2}\oint (x\,dy - y\,dx)$ and multiply connected domains.`,
+          String.raw`Evaluate oriented surface flux integrals $\iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iint_{D_{uv}} \mathbf{F}\cdot(\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv$.`,
+          String.raw`Convert closed-surface flux integrals into volume divergence integrals via Gauss's Divergence Theorem and derive integral/differential forms of Gauss's Law and diffusion conservation.`,
+          String.raw`Convert closed-loop circulation integrals into curl-flux surface integrals via Stokes' Theorem and exploit surface-cap invariance.`,
+        ],
+        overviewTex: String.raw`The Fundamental Theorem of Calculus states that integrating a derivative over an interval $[a, b]$ equals evaluating the function at its endpoints $a$ and $b$. Section 7.4 elevates that single principle across two and three dimensions through the three towering integral theorems of vector calculus: **Green's Theorem** (2D regions bounded by loops), **Gauss's Divergence Theorem** (3D volumes bounded by closed surfaces), and **Stokes' Theorem** (curved 3D surface caps bounded by closed space loops).
+
+Far from being pure calculation shortcuts, these theorems convert integral conservation laws (total enclosed electric charge, net mass conservation, magnetic induction around a circuit) directly into the local partial differential equations ($\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$, $\partial_t c = D\nabla^2 c$, Maxwell's equations) that govern physical chemistry, electrochemistry, and spectroscopy.`,
+        lectureBlocks: [
+          {
+            id: '7-4-greens-theorem',
+            heading: "Green's Theorem in the Plane: Circulation Form, Flux Form, and Area",
+            bodyTex: String.raw`Let $D \subset \mathbb{R}^2$ be a bounded plane region whose piecewise smooth boundary $\partial D$ is oriented **positively** (counter-clockwise on the outer boundary, keeping $D$ on your left).
+
+\begin{theorem}[Green's Theorem (2D Circulation & 2D Flux Forms)]
+For any $C^1$ planar field $\mathbf{F} = (P, Q)$ on an open set containing $D$ and $\partial D$:
+\begin{enumerate}
+  \item \textbf{Circulation / Curl Form:}
+  $$\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right) dA = \iint_D (\nabla\times\mathbf{F})\cdot\hat{\mathbf{k}}\,dA.$$
+  \item \textbf{Outward Flux / Divergence Form} (with outward unit normal $\hat{\mathbf{n}}\,ds = (dy, -dx)$):
+  $$\oint_{\partial D} \mathbf{F}\cdot\hat{\mathbf{n}}\,ds = \oint_{\partial D} (P\,dy - Q\,dx) = \iint_D \left(\dfrac{\partial P}{\partial x} + \dfrac{\partial Q}{\partial y}\right) dA = \iint_D (\nabla\cdot\mathbf{F})\,dA.$$
+\end{enumerate}
+\end{theorem}
+
+Choosing $P = -\frac{1}{2}y$ and $Q = \frac{1}{2}x$ gives $Q_x - P_y = 1$, producing the classic **planimeter area formula** (used to integrate $P\text{--}V$ indicator diagrams and hysteresis loops):
+$$\operatorname{Area}(D) = \dfrac{1}{2}\oint_{\partial D} (x\,dy - y\,dx) = \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx.$$
+If $D$ contains an interior hole $D_{\mathrm{in}}$, orient the outer loop CCW and the inner loop **clockwise** so that the interior $D$ remains on the left of every boundary piece: $\oint_{\partial D_{\mathrm{out}}} - \oint_{\partial D_{\mathrm{in}}} = \iint_D (Q_x - P_y)\,dA$.`,
+          },
+          {
+            id: '7-4-surface-flux-gauss',
+            heading: "Oriented Surface Flux and Gauss's Divergence Theorem",
+            bodyTex: String.raw`For a smooth oriented surface $S$ parameterized by $\mathbf{r}(u, v)$ with unit normal $\hat{\mathbf{n}} = \pm\dfrac{\mathbf{r}_u \times \mathbf{r}_v}{\|\mathbf{r}_u \times \mathbf{r}_v\|}$ and scalar area element $d\sigma = \|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv$ (Section 6.4), the **oriented flux** of $\mathbf{F}$ across $S$ simplifies because the norm $\|\mathbf{r}_u \times \mathbf{r}_v\|$ cancels:
+$$\Phi = \iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \pm\iint_{D_{uv}} \mathbf{F}\bigl(\mathbf{r}(u, v)\bigr)\cdot(\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv.$$
+When $S = \partial V$ is a closed surface enclosing a 3D solid $V$ with outward normal $\hat{\mathbf{n}}$, summing microscopic flux boxes across $V$ cancels all interior faces, leaving **Gauss's Divergence Theorem**:
+$$\oiint_{\partial V} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iiint_V (\nabla\cdot\mathbf{F})\,dV.$$
+Applying this to an arbitrary control volume $V$ turns global **charge conservation** $\dfrac{d}{dt}\iiint_V \rho\,dV = -\oiint_{\partial V}\mathbf{J}\cdot\hat{\mathbf{n}}\,d\sigma$ into $\iiint_V \left(\dfrac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J}\right)dV = 0$; since $V$ is arbitrary, the integrand itself must vanish identically ($\partial_t\rho + \nabla\cdot\mathbf{J} = 0$). Likewise, Gauss's electrostatic flux law $\oiint_{\partial V}\mathbf{E}\cdot\hat{\mathbf{n}}\,d\sigma = \dfrac{1}{\varepsilon_0}\iiint_V \rho\,dV$ reduces directly to $\nabla\cdot\mathbf{E} = \dfrac{\rho}{\varepsilon_0}$.`,
+          },
+          {
+            id: '7-4-stokes-theorem',
+            heading: "Stokes' Theorem, Cap Invariance, and Unification",
+            bodyTex: String.raw`Lifting Green's circulation theorem from a flat $xy$-plane to any curved oriented surface $S \subset \mathbb{R}^3$ bounded by a piecewise smooth closed curve $\partial S$ gives **Stokes' Theorem**:
+$$\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma,$$
+where the boundary traversal $\partial S$ obeys the **right-hand rule** relative to the chosen unit normal $\hat{\mathbf{n}}$ (curling fingers along $\partial S$ aligns your thumb with $\hat{\mathbf{n}}$).
+
+**Surface-Cap Invariance Corollary:** Notice that the left-hand side $\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r}$ depends **only on the boundary loop** $\partial S$, not on which surface $S$ spans it! Therefore, if $S_1$ and $S_2$ share the same oriented boundary $\partial S$, then $\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S}$. Whenever a flux integral asks for $\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S}$ over a messy curved dome, you may freely swap $S$ for the flat disk spanning $\partial S$!`,
+          },
+        ],
+        visualId: 'greens-gauss-stokes',
+        workedExamples: [
+          {
+            id: 'ex-7-4-1',
+            number: 'Example 7.4.1',
+            title: String.raw`Green's Theorem on a Multiply Connected Annulus`,
+            promptTex: String.raw`Let $\mathbf{F} = \left(\dfrac{-y}{x^2 + y^2} + 3y,\; \dfrac{x}{x^2 + y^2} + 5x\right)$ and let $C_{\mathrm{out}}$ be the counter-clockwise ellipse $\dfrac{x^2}{9} + \dfrac{y^2}{4} = 1$ enclosing the origin. Evaluate $\displaystyle\oint_{C_{\mathrm{out}}} \mathbf{F}\cdot d\mathbf{r}$ cleanly by pairing $C_{\mathrm{out}}$ with an inner unit circle $C_{\mathrm{in}}: x^2 + y^2 = 1$ via Green's Theorem.`,
+            stepsNote: String.raw`Because $\mathbf{F}$ blows up at $(0, 0)$, you cannot apply Green's theorem to the whole elliptical disk; instead apply it on the annulus $D$ between $C_{\mathrm{out}}$ and $C_{\mathrm{in}}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $(\nabla\times\mathbf{F})_z$ on the annulus $D$.}
+In Example 7.3.2, the singular vortex part $(-y/r^2, x/r^2)$ has zero curl on $D$. Thus only $(3y, 5x)$ contributes:
+$$\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y} = 5 - 3 = 2 \qquad \text{everywhere on } D.$$
+
+\textbf{Step 2: Apply Green's theorem with CCW orientation on both $C_{\mathrm{out}}$ and $C_{\mathrm{in}}$.}
+$$\oint_{C_{\mathrm{out}}} \mathbf{F}\cdot d\mathbf{r} - \oint_{C_{\mathrm{in}}} \mathbf{F}\cdot d\mathbf{r} = \iint_D 2\,dA = 2\bigl(\operatorname{Area}(E_{3,2}) - \operatorname{Area}(B_1)\bigr) = 2(6\pi - \pi) = 10\pi.$$
+
+\textbf{Step 3: Evaluate the easy inner circle integral.}
+Around $C_{\mathrm{in}}$ ($r = 1$), the vortex part contributes $2\pi$ and the $(3y, 5x)$ part contributes $2\cdot\operatorname{Area}(B_1) = 2\pi$, so $\oint_{C_{\mathrm{in}}} \mathbf{F}\cdot d\mathbf{r} = 4\pi$. Adding yields:
+$$\oint_{C_{\mathrm{out}}} \mathbf{F}\cdot d\mathbf{r} = 10\pi + 4\pi = 14\pi.$$`,
+          },
+          {
+            id: 'ex-7-4-2',
+            number: 'Example 7.4.2',
+            title: String.raw`Gauss's Divergence Theorem Across a Hemisphere + Disk vs. Closed Sphere`,
+            promptTex: String.raw`Let $\mathbf{F}(x, y, z) = (x^3 + y z,\; y^3 - x z,\; z^3 + x y)$. Compute the outward flux $\displaystyle\oiint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma$ across the full closed sphere $S: x^2 + y^2 + z^2 = R^2$, and also compute the upward flux across ONLY the open upper hemisphere $z = \sqrt{R^2 - x^2 - y^2}$ without parameterizing spherical cross products.`,
+            solutionTex: String.raw`\textbf{Step 1: Full closed sphere via Gauss's Divergence Theorem.}
+$$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3r^2.$$
+Integrating over the solid ball $V_R$ in spherical coordinates ($dV = 4\pi r^2\,dr$ for spherically symmetric integrands):
+$$\oiint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iiint_{V_R} 3r^2\,dV = \int_0^R 3r^2 (4\pi r^2)\,dr = 12\pi\left[\dfrac{r^5}{5}\right]_0^R = \dfrac{12\pi}{5}R^5.$$
+
+\textbf{Step 2: Open upper hemisphere $S_+$ by closing the bottom with disk $D_0$.}
+Close the upper hemisphere $S_+$ with the flat bottom disk $D_0$ ($z = 0$, $x^2 + y^2 \le R^2$, whose outward unit normal from the upper half-ball $V_+$ is $\hat{\mathbf{n}} = -\hat{\mathbf{k}}$):
+$$\iint_{D_0} \mathbf{F}\cdot(-\hat{\mathbf{k}})\,dA = \iint_{x^2+y^2\le R^2} -(0 + xy)\,dx\,dy = 0 \quad (\text{by odd parity in } x).$$
+Meanwhile, over the upper half-ball $V_+$, $\iiint_{V_+} 3r^2\,dV = \dfrac{1}{2}\iiint_{V_R} 3r^2\,dV = \dfrac{6\pi}{5}R^5$. Thus:
+$$\iint_{S_+} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iiint_{V_+} (\nabla\cdot\mathbf{F})\,dV - \iint_{D_0} \mathbf{F}\cdot(-\hat{\mathbf{k}})\,dA = \dfrac{6\pi}{5}R^5.$$`,
+          },
+          {
+            id: 'ex-7-4-3',
+            number: 'Example 7.4.3',
+            title: String.raw`Stokes' Theorem and Surface-Cap Replacement on a Paraboloid`,
+            promptTex: String.raw`Let $S$ be the paraboloid cap $z = 4 - x^2 - y^2$ above $z = 0$ oriented with upward unit normal $\hat{\mathbf{n}}$, and let $\mathbf{F} = (z - y,\; x + z^2,\; x^2 y)$. Compute $\displaystyle\iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma$ using Stokes' Theorem and cap invariance.`,
+            solutionTex: String.raw`\textbf{Method 1: Convert directly to the boundary circle $\partial S$ ($z = 0$, $x^2 + y^2 = 4$, CCW).}
+Parameterize $\partial S$ by $\mathbf{r}(t) = (2\cos t, 2\sin t, 0)$ for $0 \le t \le 2\pi$, with $dx = -2\sin t\,dt$, $dy = 2\cos t\,dt$, $dz = 0$, and $z = 0$:
+$$\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \bigl[(-2\sin t)(-2\sin t) + (2\cos t)(2\cos t)\bigr]\,dt = \int_0^{2\pi} 4\,dt = 8\pi.$$
+
+\textbf{Method 2: Cap-invariance check via the flat disk $D: z = 0, x^2+y^2 \le 4$ ($\hat{\mathbf{n}} = \hat{\mathbf{k}}$).}
+Compute only the $z$-component of $\nabla\times\mathbf{F}$:
+$$(\nabla\times\mathbf{F})_z = \dfrac{\partial}{\partial x}(x + z^2) - \dfrac{\partial}{\partial y}(z - y) = 1 - (-1) = 2.$$
+Replacing the paraboloid $S$ with the flat disk $D$ sharing the same boundary $\partial S$:
+$$\iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma = \iint_D (\nabla\times\mathbf{F})\cdot\hat{\mathbf{k}}\,dA = \iint_{x^2+y^2 \le 4} 2\,dA = 2(4\pi) = 8\pi.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-7-4-1',
+            number: '7.4.1',
+            title: String.raw`Area of an Astroid / Ellipse via Green's Planimeter Formula`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Use Green's area formula $A = \dfrac{1}{2}\displaystyle\oint_C (x\,dy - y\,dx)$ to find the area enclosed by the astroid $\mathbf{r}(t) = (a\cos^3 t,\, a\sin^3 t)$ ($0 \le t \le 2\pi$, $a > 0$).`,
+            hintTex: String.raw`Compute $x\,dy - y\,dx$ using $dx = -3a\cos^2 t\sin t\,dt$ and $dy = 3a\sin^2 t\cos t\,dt$, then simplify $\sin^2 t\cos^2 t = \frac{1}{4}\sin^2(2t)$.`,
+            solutionTex: String.raw`Evaluate $x\,dy - y\,dx$:
+$$x\,dy - y\,dx = (a\cos^3 t)(3a\sin^2 t\cos t\,dt) - (a\sin^3 t)(-3a\cos^2 t\sin t\,dt) = 3a^2\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t)\,dt = \dfrac{3a^2}{4}\sin^2(2t)\,dt.$$
+Since the average of $\sin^2(2t)$ over $[0, 2\pi]$ is $\frac{1}{2}$:
+$$A = \dfrac{1}{2}\int_0^{2\pi} \dfrac{3a^2}{4}\sin^2(2t)\,dt = \dfrac{3a^2}{8}\cdot\pi = \dfrac{3}{8}\pi a^2.$$`,
+          },
+          {
+            id: 'prob-7-4-2',
+            number: '7.4.2',
+            title: String.raw`Divergence Theorem on a Closed Cylinder`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate $\displaystyle\oiint_{\partial V} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma$ for $\mathbf{F}(x, y, z) = (x^2 y,\, x y^2,\, z(x^2 + y^2))$ over the entire closed surface of the cylinder $x^2 + y^2 \le R^2$, $0 \le z \le H$ (including top and bottom disks).`,
+            solutionTex: String.raw`Compute $\nabla\cdot\mathbf{F} = 2xy + 2xy + (x^2 + y^2) = 4xy + (x^2 + y^2)$. By Gauss's Divergence Theorem in cylindrical coordinates ($r \in [0, R]$, $\theta \in [0, 2\pi]$, $z \in [0, H]$):
+- Notice $4xy = 4r^2\cos\theta\sin\theta$ integrates to $0$ over $[0, 2\pi]$.
+- The remaining term gives:
+$$\oiint_{\partial V} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \int_0^H \int_0^{2\pi} \int_0^R r^2\cdot r\,dr\,d\theta\,dz = H(2\pi)\dfrac{R^4}{4} = \dfrac{1}{2}\pi H R^4.$$`,
+          },
+          {
+            id: 'prob-7-4-3',
+            number: '7.4.3',
+            title: String.raw`Stokes' Circulation Around a Plane-Cylinder Intersection Ellipse`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Use Stokes' Theorem to evaluate $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r}$ for $\mathbf{F} = (y^2,\, z^2,\, x^2)$ along the closed curve $C$ where the plane $x + y + z = 1$ cuts the cylinder $x^2 + y^2 = 4$, oriented counter-clockwise when viewed from above.`,
+            hintTex: String.raw`Span $C$ with the flat tilted plane disk $S: z = 1 - x - y$ above $x^2 + y^2 \le 4$, where $\mathbf{N}\,dA = (-z_x, -z_y, 1)\,dx\,dy = (1, 1, 1)\,dx\,dy$.`,
+            solutionTex: String.raw`Compute $\nabla\times\mathbf{F} = (-2z, -2x, -2y)$.
+On the planar cap $z = 1 - x - y$ above $D_{xy}: x^2 + y^2 \le 4$, the upward surface-area normal vector is $\hat{\mathbf{n}}\,d\sigma = (1, 1, 1)\,dx\,dy$. Thus:
+$$(\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma = -2(z + x + y)\,dx\,dy = -2(1)\,dx\,dy,$$
+since $x + y + z = 1$ everywhere on the plane $S$! Integrating over $D_{xy}$ (radius $2$) gives:
+$$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_{x^2+y^2\le 4} (-2)\,dx\,dy = -2(4\pi) = -8\pi.$$`,
+          },
+          {
+            id: 'prob-7-4-4',
+            number: '7.4.4',
+            title: String.raw`Gauss's Law for a Uniformly Charged Sphere and Green's First Identity`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`(a) Use Gauss's Divergence Theorem to prove **Green's First Identity**: for smooth scalar fields $u, v$ on a solid $V$,
+$$\iiint_V \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \oiint_{\partial V} u(\nabla v\cdot\hat{\mathbf{n}})\,d\sigma.$$
+(b) Setting $u = v$ when $v = 0$ on $\partial V$ and $\nabla^2 v = 0$ in $V$, prove that Laplace's equation has a **unique solution** (crucial for quantum/electrostatic boundary-value uniqueness).`,
+            solutionTex: String.raw`\textbf{Part (a):} Apply the divergence product rule to $\mathbf{F} = u\nabla v$:
+$$\nabla\cdot(u\nabla v) = \nabla u\cdot\nabla v + u(\nabla\cdot\nabla v) = \nabla u\cdot\nabla v + u\nabla^2 v.$$
+Integrating over $V$ and applying Gauss's Divergence Theorem immediately yields:
+$$\iiint_V \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \oiint_{\partial V} u(\nabla v\cdot\hat{\mathbf{n}})\,d\sigma.$$
+
+\textbf{Part (b):} If two solutions $\phi_1, \phi_2$ satisfy $\nabla^2\phi_i = f$ in $V$ and $\phi_i = g$ on $\partial V$, let $w = \phi_1 - \phi_2$. Then $\nabla^2 w = 0$ in $V$ and $w = 0$ on $\partial V$. Setting $u = v = w$ in Green's First Identity zeroes both $u\nabla^2 v$ and the boundary integral, leaving:
+$$\iiint_V \|\nabla w\|^2\,dV = 0 \implies \nabla w = \mathbf{0} \text{ in } V \implies w = \text{const} = 0 \quad (\text{since } w|_{\partial V} = 0).$$
+Thus $\phi_1 \equiv \phi_2$ identically!`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: "Green's Theorem (Circulation & Flux)",
+            formulaTex: String.raw`\displaystyle \oint_{\partial D} (P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA, \qquad \oint_{\partial D}\mathbf{F}\cdot\hat{\mathbf{n}}\,ds = \iint_D (\nabla\cdot\mathbf{F})\,dA`,
+            conditionNote: String.raw`Requires positive boundary orientation (interior $D$ on the left)`,
+          },
+          {
+            name: 'Oriented Surface Flux Integral',
+            formulaTex: String.raw`\displaystyle \iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \pm\iint_{D_{uv}} \mathbf{F}\cdot(\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv`,
+            conditionNote: String.raw`The norm $\|\mathbf{r}_u \times \mathbf{r}_v\|$ cancels between $\hat{\mathbf{n}}$ and $d\sigma$`,
+          },
+          {
+            name: "Gauss's Divergence Theorem",
+            formulaTex: String.raw`\displaystyle \oiint_{\partial V} \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma = \iiint_V (\nabla\cdot\mathbf{F})\,dV`,
+            conditionNote: String.raw`Closed surface $\partial V$ with outward normal $\hat{\mathbf{n}}$; field must be $C^1$ throughout $V$`,
+          },
+          {
+            name: "Stokes' Theorem",
+            formulaTex: String.raw`\displaystyle \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,d\sigma`,
+            conditionNote: String.raw`Right-hand-rule coupling between $\partial S$ and $\hat{\mathbf{n}}$; invariant across caps sharing $\partial S$`,
+          },
+          {
+            name: "Green's First Identity",
+            formulaTex: String.raw`\displaystyle \iiint_V \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \oiint_{\partial V} u\,\dfrac{\partial v}{\partial n}\,d\sigma`,
+            conditionNote: String.raw`3D integration by parts; proves uniqueness of electrostatic and quantum boundary-value problems`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Applying Gauss's Divergence Theorem to an **open** surface (like an uncapped hemisphere) without first closing it with a flat cap and subtracting the cap flux.`,
+          String.raw`Applying Green's or Gauss's Theorem across a singularity (such as $1/r^2$ at the origin) where $\nabla\cdot\mathbf{F}$ fails to exist everywhere inside $V$.`,
+          String.raw`Confusing the outward flux normal $\mathbf{F}\cdot\hat{\mathbf{n}}\,ds = P\,dy - Q\,dx$ with the tangential circulation form $P\,dx + Q\,dy$ in Green's Theorem.`,
+          String.raw`Forgetting to keep $\|\mathbf{r}_u\times\mathbf{r}_v\|$ out of vector flux $\mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$ (it already cancels against the normal denominator).`,
+        ],
+      },
+      {
+        id: '7-5',
+        chapterNumber: 7,
+        sectionCode: '7.5',
+        title: 'Orthogonal Curvilinear Coordinates: Scale Factors and Laplacian',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['7-2', '6-3', '5-3'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Spherical Laplacian separating radial wavefunctions R_{nl}(r) from angular spherical harmonics Y_l^m.',
+          },
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a Box',
+            context: 'Cylindrical and spherical symmetry reduction of the quantum kinetic energy operator.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Compute Lamé scale factors $h_i = \left\|\dfrac{\partial\mathbf{r}}{\partial q_i}\right\|$ and moving orthonormal basis vectors $\hat{\mathbf{e}}_i$ for any orthogonal curvilinear coordinate system.`,
+          String.raw`Write arc lengths $ds^2 = \sum h_i^2 dq_i^2$, area elements, and volume elements $dV = h_1 h_2 h_3\,dq_1\,dq_2\,dq_3$ directly from scale factors.`,
+          String.raw`Apply the unified curvilinear formulas for $\nabla\psi$, $\nabla\cdot\mathbf{F}$, $\nabla\times\mathbf{F}$, and $\nabla^2\psi$ in cylindrical and spherical coordinates.`,
+          String.raw`Connect the spherical Laplacian $\nabla^2\psi$ directly to the radial-angular separation of the hydrogen atom Schrödinger equation.`,
+        ],
+        overviewTex: String.raw`Real atoms, linear molecules, and cylindrical electrodes do not sit inside Cartesian cubes. Solving Laplace's equation, Fick's diffusion equation, or the quantum mechanical Schrödinger equation $\hat{H}\psi = E\psi$ for a central Coulomb potential $V(r) = -e^2/(4\pi\varepsilon_0 r)$ requires expressing $\nabla\psi$, $\nabla\cdot\mathbf{F}$, $\nabla\times\mathbf{F}$, and especially the **Laplacian** $\nabla^2\psi$ directly in **cylindrical** and **spherical** coordinates.
+
+Rather than memorizing dozens of disconnected coordinate formulas, Section 7.5 derives all four differential operators once and for all from three **Lamé scale factors** $(h_1, h_2, h_3)$ using Gauss's and Stokes' theorems on infinitesimal curvilinear boxes. With $(h_r, h_\theta, h_z) = (1, r, 1)$ and $(h_r, h_\theta, h_\phi) = (1, r, r\sin\theta)$, every curvilinear operator follows immediately.`,
+        lectureBlocks: [
+          {
+            id: '7-5-scale-factors',
+            heading: 'Orthogonal Coordinate Geometry and Lamé Scale Factors',
+            bodyTex: String.raw`Suppose coordinates $(q_1, q_2, q_3)$ parameterize space via $\mathbf{r}(q_1, q_2, q_3)$ such that the three coordinate tangent vectors $\dfrac{\partial\mathbf{r}}{\partial q_i}$ are mutually perpendicular everywhere. Define the **Lamé scale factors** $h_i > 0$ and the local right-handed orthonormal triad $\hat{\mathbf{e}}_i$:
+$$h_i = \left\|\dfrac{\partial\mathbf{r}}{\partial q_i}\right\|, \qquad \hat{\mathbf{e}}_i = \dfrac{1}{h_i}\dfrac{\partial\mathbf{r}}{\partial q_i}, \qquad \hat{\mathbf{e}}_i\cdot\hat{\mathbf{e}}_j = \delta_{ij}, \qquad \hat{\mathbf{e}}_1\times\hat{\mathbf{e}}_2 = \hat{\mathbf{e}}_3.$$
+Because $d\mathbf{r} = h_1 dq_1\,\hat{\mathbf{e}}_1 + h_2 dq_2\,\hat{\mathbf{e}}_2 + h_3 dq_3\,\hat{\mathbf{e}}_3$, an infinitesimal coordinate cell is a rectangular box with side lengths $h_1 dq_1$, $h_2 dq_2$, and $h_3 dq_3$:
+$$ds^2 = h_1^2 dq_1^2 + h_2^2 dq_2^2 + h_3^2 dq_3^2, \qquad dV = h_1 h_2 h_3\,dq_1\,dq_2\,dq_3.$$
+For our two flagship chemistry coordinate systems:
+\begin{itemize}
+  \item \textbf{Cylindrical $(r, \theta, z)$:} $\mathbf{r} = (r\cos\theta,\, r\sin\theta,\, z) \implies (h_r, h_\theta, h_z) = (1,\, r,\, 1)$, $dV = r\,dr\,d\theta\,dz$.
+  \item \textbf{Spherical $(r, \theta, \phi)$:} $\mathbf{r} = (r\sin\theta\cos\phi,\, r\sin\theta\sin\phi,\, r\cos\theta) \implies (h_r, h_\theta, h_\phi) = (1,\, r,\, r\sin\theta)$, $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+\end{itemize}
+Critically, unlike Cartesian $\hat{\mathbf{i}}, \hat{\mathbf{j}}, \hat{\mathbf{k}}$, the unit basis vectors $\hat{\mathbf{e}}_i$ rotate as you move in space ($\partial_\theta \hat{\mathbf{e}}_r = \hat{\mathbf{e}}_\theta$, etc.), which is precisely why extra $r$ and $\sin\theta$ factors appear inside divergence, curl, and Laplacian!`,
+          },
+          {
+            id: '7-5-unified-operators',
+            heading: 'Unified Formulas for Gradient, Divergence, Curl, and Laplacian',
+            bodyTex: String.raw`Applying directional derivatives ($d\psi = \nabla\psi\cdot d\mathbf{r}$), Gauss's Divergence Theorem to the six faces of an infinitesimal $h_1 dq_1 \times h_2 dq_2 \times h_3 dq_3$ box, and Stokes' Theorem to its edges produces four exact universal formulas for any vector field $\mathbf{F} = F_1\hat{\mathbf{e}}_1 + F_2\hat{\mathbf{e}}_2 + F_3\hat{\mathbf{e}}_3$:
+
+\begin{align*}
+\text{Gradient:} \qquad \nabla\psi &= \dfrac{1}{h_1}\dfrac{\partial\psi}{\partial q_1}\hat{\mathbf{e}}_1 + \dfrac{1}{h_2}\dfrac{\partial\psi}{\partial q_2}\hat{\mathbf{e}}_2 + \dfrac{1}{h_3}\dfrac{\partial\psi}{\partial q_3}\hat{\mathbf{e}}_3, \\[6pt]
+\text{Divergence:} \qquad \nabla\cdot\mathbf{F} &= \dfrac{1}{h_1 h_2 h_3}\left[\dfrac{\partial}{\partial q_1}(h_2 h_3 F_1) + \dfrac{\partial}{\partial q_2}(h_3 h_1 F_2) + \dfrac{\partial}{\partial q_3}(h_1 h_2 F_3)\right], \\[6pt]
+\text{Curl:} \qquad \nabla\times\mathbf{F} &= \dfrac{1}{h_1 h_2 h_3}\det\begin{bmatrix} h_1\hat{\mathbf{e}}_1 & h_2\hat{\mathbf{e}}_2 & h_3\hat{\mathbf{e}}_3 \\ \partial_{q_1} & \partial_{q_2} & \partial_{q_3} \\ h_1 F_1 & h_2 F_2 & h_3 F_3 \end{bmatrix}, \\[6pt]
+\text{Laplacian:} \qquad \nabla^2\psi &= \dfrac{1}{h_1 h_2 h_3}\left[\dfrac{\partial}{\partial q_1}\!\left(\dfrac{h_2 h_3}{h_1}\dfrac{\partial\psi}{\partial q_1}\right) + \dfrac{\partial}{\partial q_2}\!\left(\dfrac{h_3 h_1}{h_2}\dfrac{\partial\psi}{\partial q_2}\right) + \dfrac{\partial}{\partial q_3}\!\left(\dfrac{h_1 h_2}{h_3}\dfrac{\partial\psi}{\partial q_3}\right)\right].
+\end{align*}`,
+          },
+          {
+            id: '7-5-spherical-hydrogen',
+            heading: 'Spherical & Cylindrical Operators in Quantum Chemistry',
+            bodyTex: String.raw`Substituting $(h_r, h_\theta, h_z) = (1, r, 1)$ gives the **cylindrical Laplacian**:
+$$\nabla^2\psi = \dfrac{1}{r}\dfrac{\partial}{\partial r}\!\left(r\dfrac{\partial\psi}{\partial r}\right) + \dfrac{1}{r^2}\dfrac{\partial^2\psi}{\partial\theta^2} + \dfrac{\partial^2\psi}{\partial z^2}.$$
+Substituting $(h_r, h_\theta, h_\phi) = (1, r, r\sin\theta)$ with $h_1 h_2 h_3 = r^2\sin\theta$ gives the **spherical gradient and Laplacian**:
+$$\nabla\psi = \dfrac{\partial\psi}{\partial r}\hat{\mathbf{e}}_r + \dfrac{1}{r}\dfrac{\partial\psi}{\partial\theta}\hat{\mathbf{e}}_\theta + \dfrac{1}{r\sin\theta}\dfrac{\partial\psi}{\partial\phi}\hat{\mathbf{e}}_\phi,$$
+$$\nabla^2\psi = \dfrac{1}{r^2}\dfrac{\partial}{\partial r}\!\left(r^2\dfrac{\partial\psi}{\partial r}\right) + \dfrac{1}{r^2\sin\theta}\dfrac{\partial}{\partial\theta}\!\left(\sin\theta\dfrac{\partial\psi}{\partial\theta}\right) + \dfrac{1}{r^2\sin^2\theta}\dfrac{\partial^2\psi}{\partial\phi^2}.$$
+In the **hydrogen atom Schrödinger equation** $-\dfrac{\hbar^2}{2\mu}\nabla^2\psi - \dfrac{e^2}{4\pi\varepsilon_0 r}\psi = E\psi$, the angular portion of $\nabla^2\psi$ equals $-\dfrac{\hat{L}^2}{\hbar^2 r^2}$, where $\hat{L}^2 Y_l^m = \hbar^2 l(l+1) Y_l^m$. That single separation converts the 3D PDE directly into the 1D radial hydrogen orbital equation that quantizes energy levels $E_n$ and generates $s, p, d, f$ atomic orbitals!`,
+          },
+        ],
+        visualId: 'curvilinear-del-operators',
+        workedExamples: [
+          {
+            id: 'ex-7-5-1',
+            number: 'Example 7.5.1',
+            title: String.raw`Deriving Spherical Scale Factors and Basis Orthogonality`,
+            promptTex: String.raw`From $\mathbf{r}(r, \theta, \phi) = (r\sin\theta\cos\phi,\, r\sin\theta\sin\phi,\, r\cos\theta)$, compute $\partial_r\mathbf{r}$, $\partial_\theta\mathbf{r}$, and $\partial_\phi\mathbf{r}$, prove they are mutually orthogonal, extract $(h_r, h_\theta, h_\phi)$, and check $\hat{\mathbf{e}}_r \times \hat{\mathbf{e}}_\theta = \hat{\mathbf{e}}_\phi$.`,
+            solutionTex: String.raw`\textbf{Step 1: Differentiate $\mathbf{r}$ with respect to each coordinate.}
+\begin{align*}
+\dfrac{\partial\mathbf{r}}{\partial r} &= (\sin\theta\cos\phi,\; \sin\theta\sin\phi,\; \cos\theta), \\
+\dfrac{\partial\mathbf{r}}{\partial\theta} &= (r\cos\theta\cos\phi,\; r\cos\theta\sin\phi,\; -r\sin\theta), \\
+\dfrac{\partial\mathbf{r}}{\partial\phi} &= (-r\sin\theta\sin\phi,\; r\sin\theta\cos\phi,\; 0).
+\end{align*}
+
+\textbf{Step 2: Norms (scale factors) and mutual dot products.}
+- $h_r = \sqrt{\sin^2\theta(\cos^2\phi + \sin^2\phi) + \cos^2\theta} = 1$;
+- $h_\theta = r\sqrt{\cos^2\theta(\cos^2\phi + \sin^2\phi) + \sin^2\theta} = r$;
+- $h_\phi = r\sin\theta\sqrt{\sin^2\phi + \cos^2\phi} = r\sin\theta$.
+Checking dot products: $\hat{\mathbf{e}}_r\cdot\hat{\mathbf{e}}_\theta = \sin\theta\cos\theta - \sin\theta\cos\theta = 0$, $\hat{\mathbf{e}}_r\cdot\hat{\mathbf{e}}_\phi = 0$, and $\hat{\mathbf{e}}_\theta\cdot\hat{\mathbf{e}}_\phi = 0$.
+
+\textbf{Step 3: Right-handedness check.}
+$\hat{\mathbf{e}}_r\times\hat{\mathbf{e}}_\theta$ has $x$-component $-\sin^2\theta\sin\phi - \cos^2\theta\sin\phi = -\sin\phi$, $y$-component $\cos^2\theta\cos\phi + \sin^2\theta\cos\phi = \cos\phi$, and $z$-component $\sin\theta\cos\theta\sin\phi\cos\phi - \sin\theta\cos\theta\sin\phi\cos\phi = 0$, matching $\hat{\mathbf{e}}_\phi = (-\sin\phi, \cos\phi, 0)$.`,
+          },
+          {
+            id: 'ex-7-5-2',
+            number: 'Example 7.5.2',
+            title: String.raw`Verifying Hydrogen $2p_z$ and $3d_{z^2}$ Angular Eigenvalues in Spherical Coordinates`,
+            promptTex: String.raw`Using the spherical angular Laplacian operator
+$$\Lambda = \dfrac{1}{\sin\theta}\dfrac{\partial}{\partial\theta}\!\left(\sin\theta\dfrac{\partial}{\partial\theta}\right) + \dfrac{1}{\sin^2\theta}\dfrac{\partial^2}{\partial\phi^2},$$
+prove explicitly that $Y_1^0 \propto \cos\theta$ ($p_z$ orbital) and $Y_2^0 \propto (3\cos^2\theta - 1)$ ($d_{z^2}$ orbital) satisfy $\Lambda Y_l^0 = -l(l+1)Y_l^0$ with $l = 1$ and $l = 2$, respectively.`,
+            stepsNote: String.raw`Notice that $\partial_\phi Y_l^0 = 0$, so only the $\theta$-derivative term acts here.`,
+            solutionTex: String.raw`\textbf{Case 1: $p_z$ angular factor $f_1(\theta) = \cos\theta$.}
+$$\dfrac{\partial f_1}{\partial\theta} = -\sin\theta \implies \Lambda(\cos\theta) = \dfrac{1}{\sin\theta}\dfrac{\partial}{\partial\theta}(-\sin^2\theta) = \dfrac{-2\sin\theta\cos\theta}{\sin\theta} = -2\cos\theta = -1(1+1)f_1.$$
+
+\textbf{Case 2: $d_{z^2}$ angular factor $f_2(\theta) = 3\cos^2\theta - 1$.}
+First differentiate: $\dfrac{\partial f_2}{\partial\theta} = -6\cos\theta\sin\theta$, so $\sin\theta\dfrac{\partial f_2}{\partial\theta} = -6\cos\theta\sin^2\theta$. Differentiating again using the product rule:
+$$\dfrac{\partial}{\partial\theta}\bigl(-6\cos\theta\sin^2\theta\bigr) = 6\sin^3\theta - 12\cos^2\theta\sin\theta = \sin\theta\bigl[6(1 - \cos^2\theta) - 12\cos^2\theta\bigr] = \sin\theta(6 - 18\cos^2\theta).$$
+Dividing by $\sin\theta$ gives:
+$$\Lambda(3\cos^2\theta - 1) = 6 - 18\cos^2\theta = -6(3\cos^2\theta - 1) = -2(2+1)f_2.$$`,
+          },
+          {
+            id: 'ex-7-5-3',
+            number: 'Example 7.5.3',
+            title: String.raw`Divergence and Curl of an Azimuthal Vortex in Cylindrical Coordinates`,
+            promptTex: String.raw`Consider the infinite-wire magnetic field $\mathbf{B}(r, \theta, z) = \dfrac{\mu_0 I}{2\pi r}\hat{\mathbf{e}}_\theta$ ($r > 0$) in cylindrical coordinates $(r, \theta, z)$ with $(h_r, h_\theta, h_z) = (1, r, 1)$. Compute $\nabla\cdot\mathbf{B}$ and $\nabla\times\mathbf{B}$ directly from the curvilinear scale-factor formulas.`,
+            solutionTex: String.raw`Here $B_r = 0$, $B_\theta = \dfrac{\mu_0 I}{2\pi r}$, $B_z = 0$, and $h_1 h_2 h_3 = r$.
+
+\textbf{Divergence:}
+$$\nabla\cdot\mathbf{B} = \dfrac{1}{r}\left[\dfrac{\partial}{\partial r}(r\cdot 0) + \dfrac{\partial}{\partial\theta}\left(1\cdot\dfrac{\mu_0 I}{2\pi r}\right) + \dfrac{\partial}{\partial z}(r\cdot 0)\right] = 0.$$
+
+\textbf{Curl:}
+$$\nabla\times\mathbf{B} = \dfrac{1}{r}\det\begin{bmatrix} \hat{\mathbf{e}}_r & r\hat{\mathbf{e}}_\theta & \hat{\mathbf{e}}_z \\ \partial_r & \partial_\theta & \partial_z \\ 0 & r\cdot\dfrac{\mu_0 I}{2\pi r} & 0 \end{bmatrix} = \dfrac{1}{r}\det\begin{bmatrix} \hat{\mathbf{e}}_r & r\hat{\mathbf{e}}_\theta & \hat{\mathbf{e}}_z \\ \partial_r & \partial_\theta & \partial_z \\ 0 & \dfrac{\mu_0 I}{2\pi} & 0 \end{bmatrix} = \mathbf{0} \quad (r > 0),$$
+because $h_\theta B_\theta = r\cdot\dfrac{\mu_0 I}{2\pi r} = \dfrac{\mu_0 I}{2\pi}$ is constant! This cleanly recovers Example 7.3.2 in cylindrical coordinates.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-7-5-1',
+            number: '7.5.1',
+            title: String.raw`Scale Factors of Parabolic Cylindrical Coordinates`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Parabolic cylindrical coordinates $(u, v, z)$ are defined by $x = \dfrac{1}{2}(u^2 - v^2)$, $y = u v$, $z = z$ ($u > 0$). Prove that the coordinate system is orthogonal, compute the Lamé scale factors $(h_u, h_v, h_z)$, and write the Laplacian $\nabla^2\psi$ in $(u, v, z)$ coordinates.`,
+            hintTex: String.raw`Use $h_u = \|\partial_u\mathbf{r}\| = \sqrt{u^2 + v^2}$ and check $\partial_u\mathbf{r}\cdot\partial_v\mathbf{r} = 0$.`,
+            solutionTex: String.raw`The tangent vectors are $\partial_u\mathbf{r} = (u, v, 0)$, $\partial_v\mathbf{r} = (-v, u, 0)$, $\partial_z\mathbf{r} = (0, 0, 1)$, which are pairwise orthogonal ($\partial_u\mathbf{r}\cdot\partial_v\mathbf{r} = -uv + uv = 0$). Their norms give:
+$$h_u = h_v = \sqrt{u^2 + v^2}, \qquad h_z = 1, \qquad h_u h_v h_z = u^2 + v^2.$$
+Substituting into the general curvilinear Laplacian (noting $h_v h_z / h_u = 1$ and $h_u h_z / h_v = 1$):
+$$\nabla^2\psi = \dfrac{1}{u^2 + v^2}\left(\dfrac{\partial^2\psi}{\partial u^2} + \dfrac{\partial^2\psi}{\partial v^2}\right) + \dfrac{\partial^2\psi}{\partial z^2}.$$`,
+          },
+          {
+            id: 'prob-7-5-2',
+            number: '7.5.2',
+            title: String.raw`Radial Divergence and Curl in Spherical Coordinates`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Given $\mathbf{F} = r^k\hat{\mathbf{e}}_r$ in spherical coordinates $(r, \theta, \phi)$, compute $\nabla\cdot\mathbf{F}$ and $\nabla\times\mathbf{F}$ using $(h_r, h_\theta, h_\phi) = (1, r, r\sin\theta)$, and identify the exponent $k$ for which $\nabla\cdot\mathbf{F} = 0$ ($r > 0$).`,
+            solutionTex: String.raw`With $F_r = r^k$, $F_\theta = F_\phi = 0$, $h_1 h_2 h_3 = r^2\sin\theta$, and $h_2 h_3 = r^2\sin\theta$:
+$$\nabla\cdot\mathbf{F} = \dfrac{1}{r^2\sin\theta}\dfrac{\partial}{\partial r}\bigl(r^2\sin\theta\cdot r^k\bigr) = \dfrac{1}{r^2}\dfrac{d}{dr}(r^{k+2}) = (k + 2)r^{k-1}.$$
+This vanishes for $k = -2$ (the Coulomb inverse-square field $\hat{\mathbf{e}}_r / r^2$!).
+In the curl determinant, only row 3 column 1 ($h_r F_r = r^k$) is nonzero, and since $\partial_\theta(r^k) = \partial_\phi(r^k) = 0$, $\nabla\times\mathbf{F} = \mathbf{0}$ identically.`,
+          },
+          {
+            id: 'prob-7-5-3',
+            number: '7.5.3',
+            title: String.raw`Toroidal / Solenoidal Field Curl in Cylindrical Coordinates`,
+            difficulty: 'Standard',
+            promptTex: String.raw`For the swirl flow $\mathbf{v} = \omega r\,\hat{\mathbf{e}}_\theta$ (rigid rotation at angular velocity $\omega\hat{\mathbf{k}}$), compute $\nabla\cdot\mathbf{v}$ and $\nabla\times\mathbf{v}$ in cylindrical coordinates $(r, \theta, z)$.`,
+            solutionTex: String.raw`Here $v_r = 0$, $v_\theta = \omega r$, $v_z = 0$, and $h_\theta = r$, so $h_\theta v_\theta = \omega r^2$.
+- $\nabla\cdot\mathbf{v} = \dfrac{1}{r}\partial_\theta(\omega r) = 0$.
+- $\nabla\times\mathbf{v} = \dfrac{1}{r}\det\begin{bmatrix}\hat{\mathbf{e}}_r & r\hat{\mathbf{e}}_\theta & \hat{\mathbf{e}}_z \\ \partial_r & \partial_\theta & \partial_z \\ 0 & \omega r^2 & 0\end{bmatrix} = \dfrac{1}{r}\dfrac{\partial}{\partial r}(\omega r^2)\,\hat{\mathbf{e}}_z = 2\omega\,\hat{\mathbf{e}}_z$.`,
+          },
+          {
+            id: 'prob-7-5-4',
+            number: '7.5.4',
+            title: String.raw`Ground-State Hydrogen Atom $1s$ Schrödinger Verification`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Verify using the spherical Laplacian $\nabla^2\psi = \dfrac{1}{r^2}\dfrac{d}{dr}\!\left(r^2\dfrac{d\psi}{dr}\right)$ (for spherically symmetric states) that the hydrogen $1s$ wavefunction $\psi_{1s}(r) = C\,e^{-r/a_0}$ satisfies
+$$-\dfrac{\hbar^2}{2\mu}\nabla^2\psi_{1s} - \dfrac{e^2}{4\pi\varepsilon_0 r}\psi_{1s} = E_1\psi_{1s}$$
+for $r > 0$, provided $a_0 = \dfrac{4\pi\varepsilon_0 \hbar^2}{\mu e^2}$ and $E_1 = -\dfrac{\hbar^2}{2\mu a_0^2}$.`,
+            solutionTex: String.raw`Compute the radial Laplacian of $\psi_{1s}(r) = C e^{-r/a_0}$:
+$$\dfrac{d\psi_{1s}}{dr} = -\dfrac{1}{a_0}\psi_{1s} \implies \dfrac{d}{dr}\left(r^2\dfrac{d\psi_{1s}}{dr}\right) = -\dfrac{1}{a_0}\left(2r - \dfrac{r^2}{a_0}\right)\psi_{1s}.$$
+Dividing by $r^2$ gives:
+$$\nabla^2\psi_{1s} = \left(\dfrac{1}{a_0^2} - \dfrac{2}{a_0 r}\right)\psi_{1s}.$$
+Multiplying by $-\dfrac{\hbar^2}{2\mu}$ and adding the Coulomb potential energy $-\dfrac{e^2}{4\pi\varepsilon_0 r}\psi_{1s}$:
+$$\hat{H}\psi_{1s} = \left[-\dfrac{\hbar^2}{2\mu a_0^2} + \left(\dfrac{\hbar^2}{\mu a_0} - \dfrac{e^2}{4\pi\varepsilon_0}\right)\dfrac{1}{r}\right]\psi_{1s}.$$
+Substituting $a_0 = \dfrac{4\pi\varepsilon_0\hbar^2}{\mu e^2}$ cancels the $1/r$ singularity coefficient identically to zero, leaving $\hat{H}\psi_{1s} = -\dfrac{\hbar^2}{2\mu a_0^2}\psi_{1s} = E_1\psi_{1s}$!`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Lamé Scale Factors & Volume Element',
+            formulaTex: String.raw`\displaystyle h_i = \left\|\dfrac{\partial\mathbf{r}}{\partial q_i}\right\|, \qquad ds^2 = \sum_{i=1}^3 h_i^2\,dq_i^2, \qquad dV = h_1 h_2 h_3\,dq_1\,dq_2\,dq_3`,
+            conditionNote: String.raw`Cylindrical $(1, r, 1)$; Spherical $(1, r, r\sin\theta)$`,
+          },
+          {
+            name: 'Curvilinear Gradient & Divergence',
+            formulaTex: String.raw`\displaystyle \nabla\psi = \sum_{i=1}^3 \dfrac{1}{h_i}\dfrac{\partial\psi}{\partial q_i}\hat{\mathbf{e}}_i, \qquad \nabla\cdot\mathbf{F} = \dfrac{1}{h_1 h_2 h_3}\sum_{\mathrm{cyc}} \dfrac{\partial}{\partial q_1}(h_2 h_3 F_1)`,
+            conditionNote: String.raw`Derived directly from $d\psi = \nabla\psi\cdot d\mathbf{r}$ and Gauss's Divergence Theorem`,
+          },
+          {
+            name: 'Curvilinear Curl Determinant',
+            formulaTex: String.raw`\displaystyle \nabla\times\mathbf{F} = \dfrac{1}{h_1 h_2 h_3}\det\begin{bmatrix} h_1\hat{\mathbf{e}}_1 & h_2\hat{\mathbf{e}}_2 & h_3\hat{\mathbf{e}}_3 \\ \partial_{q_1} & \partial_{q_2} & \partial_{q_3} \\ h_1 F_1 & h_2 F_2 & h_3 F_3 \end{bmatrix}`,
+            conditionNote: String.raw`Be sure $h_i$ multiplies both the top basis row AND the bottom component row`,
+          },
+          {
+            name: 'Spherical Laplacian',
+            formulaTex: String.raw`\displaystyle \nabla^2\psi = \dfrac{1}{r^2}\partial_r(r^2\partial_r\psi) + \dfrac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\psi) + \dfrac{1}{r^2\sin^2\theta}\partial_\phi^2\psi`,
+            conditionNote: String.raw`Separates radial motion from angular spherical harmonics $Y_l^m(\theta, \phi)$`,
+          },
+          {
+            name: 'Cylindrical Laplacian',
+            formulaTex: String.raw`\displaystyle \nabla^2\psi = \dfrac{1}{r}\partial_r(r\partial_r\psi) + \dfrac{1}{r^2}\partial_\theta^2\psi + \partial_z^2\psi`,
+            conditionNote: String.raw`Governs Bessel wavefunctions, coaxial fields, and cylindrical diffusion`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Evaluating the spherical Laplacian as $\partial_r^2\psi + r^{-2}\partial_\theta^2\psi + (r\sin\theta)^{-2}\partial_\phi^2\psi$ without the curvature metric terms $\frac{2}{r}\partial_r\psi$ and $\frac{\cot\theta}{r^2}\partial_\theta\psi$.`,
+          String.raw`Omitting the scale factors $h_i$ inside the bottom row $(h_1 F_1, h_2 F_2, h_3 F_3)$ when taking the curvilinear curl determinant.`,
+          String.raw`Treating $\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_\phi$ as spatially constant unit vectors when differentiating a vector field directly.`,
+          String.raw`Forgetting the $1/r$ and $1/(r\sin\theta)$ denominators in the angular components of $\nabla\psi$ (remember $\nabla\psi$ must have units of field per unit length!).`,
         ],
       },
     ],
@@ -6081,39 +7153,955 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 8,
     title: 'Fourier Series and Transforms',
-    subtitle: 'Harmonic decomposition, Parseval energy identity, and wavepacket transforms.',
+    subtitle: 'Trigonometric orthogonality, symmetry & Gibbs phenomenon, complex spectra, Parseval identity, continuous Fourier transforms, convolution, and uncertainty.',
     sections: [
       {
         id: '8-1',
         chapterNumber: 8,
         sectionCode: '8.1',
-        title: 'Orthogonality, Trigonometric & Complex Fourier Series',
-        status: 'planned',
-        estimatedMinutes: 35,
+        title: 'Periodic Functions, Orthogonal Trigonometric Basis, and Real Fourier Series',
+        status: 'published',
+        estimatedMinutes: 40,
         prerequisites: ['2-2', '4-2'],
         chemistryConnections: [
           {
             pageId: 'particle-box',
             label: 'Particle in a 1D/2D Box',
-            context: 'Expanding arbitrary initial wavefunctions psi(x,0) in sine eigenmodes.',
+            context: 'Orthogonal standing-wave eigenmodes sin(n pi x / L) forming a complete basis for confined quantum wavefunctions.',
+          },
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Potential & Anharmonic Vibrations',
+            context: 'Decomposing periodic anharmonic bond oscillations into fundamental and overtone harmonics.',
           },
         ],
         learningObjectives: [
-          'Exploit sine/cosine orthogonality to project periodic signals into modal amplitudes.',
-          String.raw`Express real Fourier expansions compactly in complex exponential basis $e^{i n \omega x}$.`,
+          String.raw`Use inner-product orthogonality of $\{1, \cos(n\pi x/L), \sin(n\pi x/L)\}$ on $[-L, L]$ to derive Euler–Fourier coefficients $a_0, a_n, b_n$.`,
+          String.raw`Compute real Fourier series on $[-\pi, \pi]$ and arbitrary periodic intervals $[-L, L]$ (or $[0, 2L]$).`,
+          String.raw`Evaluate exact infinite numerical series (such as $\pi/4$ and $\pi^2/6$) by evaluating convergent Fourier expansions at strategic points.`,
+          String.raw`Distinguish when Fourier series may be integrated term by term versus when term-by-term differentiation fails at discontinuities.`,
+        ],
+        overviewTex: String.raw`Whereas Taylor series expand a smooth function locally around a single point $x_0$ using powers $(x - x_0)^n$, **Fourier series** expand a periodic function globally across an entire interval $[-L, L]$ as a superposition of pure harmonics $\cos(n\pi x/L)$ and $\sin(n\pi x/L)$. Even functions with corners, cusps, or discontinuous jumps admit exact Fourier representations!
+
+At the heart of Fourier analysis lies **orthogonality** with respect to the function inner product $\langle f, g \rangle = \int_{-L}^L f(x)g(x)\,dx$: distinct sines and cosines are mutually perpendicular in Hilbert space, allowing us to project out each harmonic amplitude individually with a single integral, just as we extract Cartesian vector components using $\hat{\mathbf{i}}, \hat{\mathbf{j}}, \hat{\mathbf{k}}$.`,
+        lectureBlocks: [
+          {
+            id: '8-1-orthogonality',
+            heading: 'Periodicity and Orthogonality of the Trigonometric Basis',
+            bodyTex: String.raw`A function $f$ is **periodic with period $T = 2L > 0$** if $f(x + 2L) = f(x)$ for all $x$. Whenever $f$ is periodic of period $2L$, its integral over **any** interval of length $2L$ is identical:
+$$\int_{c}^{c + 2L} f(x)\,dx = \int_{-L}^{L} f(x)\,dx \qquad (\text{for every } c \in \mathbb{R}).$$
+Consider the fundamental angular spatial frequency $\omega_n = \dfrac{n\pi}{L}$ ($n = 1, 2, 3, \dots$). Applying trigonometric product-to-sum identities on $[-L, L]$ yields exact **orthogonality relations** for all integers $m, n \ge 1$:
+\begin{align*}
+\int_{-L}^{L} \cos\!\left(\dfrac{m\pi x}{L}\right)\cos\!\left(\dfrac{n\pi x}{L}\right)dx &= L\,\delta_{mn} \qquad \left(\text{and } \int_{-L}^{L} 1^2\,dx = 2L \text{ for } m=n=0\right), \\
+\int_{-L}^{L} \sin\!\left(\dfrac{m\pi x}{L}\right)\sin\!\left(\dfrac{n\pi x}{L}\right)dx &= L\,\delta_{mn}, \\
+\int_{-L}^{L} \cos\!\left(\dfrac{m\pi x}{L}\right)\sin\!\left(\dfrac{n\pi x}{L}\right)dx &= 0 \qquad (\text{including } m = 0).
+\end{align*}`,
+          },
+          {
+            id: '8-1-euler-fourier',
+            heading: 'Euler–Fourier Coefficient Formulas',
+            bodyTex: String.raw`Suppose a $2L$-periodic function $f(x)$ admits a trigonometric Fourier series:
+$$f(x) \sim \dfrac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n\cos\!\left(\dfrac{n\pi x}{L}\right) + b_n\sin\!\left(\dfrac{n\pi x}{L}\right) \right].$$
+Multiplying both sides by $1$, $\cos(m\pi x/L)$, or $\sin(m\pi x/L)$ and integrating over $[-L, L]$ kills every non-matching term by orthogonality, leaving the **Euler–Fourier formulas**:
+$$a_0 = \dfrac{1}{L}\int_{-L}^{L} f(x)\,dx, \qquad a_n = \dfrac{1}{L}\int_{-L}^{L} f(x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx, \qquad b_n = \dfrac{1}{L}\int_{-L}^{L} f(x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx.$$
+Notice the factor of $\dfrac{1}{2}$ in $\dfrac{a_0}{2}$: it ensures the **same** formula $a_n$ with $\frac{1}{L}$ works uniformly for $n = 0$ (since $\cos 0 = 1$), while $\dfrac{a_0}{2} = \dfrac{1}{2L}\int_{-L}^L f(x)\,dx$ equals the exact **DC average value** of $f$ over one period! On $[-\pi, \pi]$, set $L = \pi$ so $\frac{n\pi x}{L} = nx$ and $\frac{1}{L} = \frac{1}{\pi}$.`,
+          },
+          {
+            id: '8-1-calculus-termwise',
+            heading: 'Term-by-Term Integration vs. Differentiation',
+            bodyTex: String.raw`Because integration smooths functions, **term-by-term integration** of any piecewise continuous Fourier series is always valid and actually **improves** convergence speed by a factor of $1/n$:
+$$\int_{x_0}^{x} f(t)\,dt = \dfrac{a_0}{2}(x - x_0) + \sum_{n=1}^{\infty}\int_{x_0}^{x}\left[a_n\cos\!\left(\dfrac{n\pi t}{L}\right) + b_n\sin\!\left(\dfrac{n\pi t}{L}\right)\right]dt.$$
+By contrast, **term-by-term differentiation** multiplies each coefficient by $\pm\dfrac{n\pi}{L}$ and **fails** whenever the periodic extension of $f$ has jump discontinuities! Differentiating a Fourier series term by term is valid only if $f$ is continuous everywhere **including** at the periodic wrap-around $f(-L^+) = f(L^-)$, with $f'$ piecewise smooth.`,
+          },
+        ],
+        visualId: 'fourier-partial-sums',
+        workedExamples: [
+          {
+            id: 'ex-8-1-1',
+            number: 'Example 8.1.1',
+            title: String.raw`Fourier Series of a Square Wave and Leibniz's $\pi/4$ Series`,
+            promptTex: String.raw`Find the Fourier series of the $2\pi$-periodic square wave defined on $(-\pi, \pi)$ by
+$$f(x) = \begin{cases} -1, & -\pi < x < 0, \\ +1, & 0 < x < \pi, \end{cases}$$
+and evaluate the series at $x = \pi/2$ to deduce the exact sum $1 - \dfrac{1}{3} + \dfrac{1}{5} - \dfrac{1}{7} + \cdots$.`,
+            stepsNote: String.raw`Here $L = \pi$. Integrate separately on $(-\pi, 0)$ and $(0, \pi)$ (or exploit odd symmetry).`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $a_0$ and $a_n$.}
+Because $f(-x) = -f(x)$ on $(-\pi, \pi)$ and $\cos(nx)$ is even, the products $f(x)$ and $f(x)\cos(nx)$ are odd on $[-\pi, \pi]$, giving:
+$$a_0 = 0, \qquad a_n = 0 \quad (n \ge 1).$$
+
+\textbf{Step 2: Compute $b_n$.}
+Because $f(x)\sin(nx)$ is even on $[-\pi, \pi]$:
+$$b_n = \dfrac{2}{\pi}\int_0^\pi (1)\sin(nx)\,dx = \dfrac{2}{\pi}\left[-\dfrac{\cos(nx)}{n}\right]_0^\pi = \dfrac{2}{n\pi}\bigl(1 - (-1)^n\bigr) = \begin{cases} \dfrac{4}{n\pi}, & n \text{ odd}, \\ 0, & n \text{ even}. \end{cases}$$
+Writing $n = 2k + 1$ ($k = 0, 1, 2, \dots$):
+$$f(x) = \dfrac{4}{\pi}\sum_{k=0}^{\infty}\dfrac{\sin\bigl((2k+1)x\bigr)}{2k+1} = \dfrac{4}{\pi}\left(\sin x + \dfrac{\sin 3x}{3} + \dfrac{\sin 5x}{5} + \cdots\right).$$
+
+\textbf{Step 3: Evaluate at $x = \pi/2$.}
+Since $f$ is continuous at $x = \pi/2$ with $f(\pi/2) = 1$, and $\sin\!\big((2k+1)\pi/2\big) = (-1)^k$:
+$$1 = \dfrac{4}{\pi}\left(1 - \dfrac{1}{3} + \dfrac{1}{5} - \dfrac{1}{7} + \cdots\right) \implies \sum_{k=0}^{\infty}\dfrac{(-1)^k}{2k+1} = \dfrac{\pi}{4}.$$`,
+          },
+          {
+            id: 'ex-8-1-2',
+            number: 'Example 8.1.2',
+            title: String.raw`Full-Wave Rectified Sine $|\sin x|$ on $[-\pi, \pi]$`,
+            promptTex: String.raw`Find the real Fourier series of $f(x) = |\sin x|$ on $[-\pi, \pi]$ (used in AC rectification and symmetric double-well potentials).`,
+            solutionTex: String.raw`\textbf{Step 1: Parity and $a_0$.}
+$f(-x) = |\sin(-x)| = |\sin x|$ is even, so $b_n = 0$ for all $n \ge 1$. On $[0, \pi]$, $|\sin x| = \sin x$:
+$$a_0 = \dfrac{2}{\pi}\int_0^\pi \sin x\,dx = \dfrac{4}{\pi} \implies \dfrac{a_0}{2} = \dfrac{2}{\pi}.$$
+
+\textbf{Step 2: Compute $a_n$ via product-to-sum.}
+For $n = 1$, $a_1 = \dfrac{2}{\pi}\int_0^\pi \sin x\cos x\,dx = \dfrac{1}{\pi}\int_0^\pi \sin(2x)\,dx = 0$. For $n \ge 2$:
+$$a_n = \dfrac{1}{\pi}\int_0^\pi \Bigl[\sin\bigl((n+1)x\bigr) - \sin\bigl((n-1)x\bigr)\Bigr]dx = \dfrac{1}{\pi}\left[\dfrac{1 - (-1)^{n+1}}{n+1} - \dfrac{1 - (-1)^{n-1}}{n-1}\right].$$
+- When $n$ is odd, $(-1)^{n\pm 1} = 1$, so $a_n = 0$.
+- When $n = 2k$ is even ($k \ge 1$), $1 - (-1)^{2k\pm 1} = 2$, so:
+$$a_{2k} = \dfrac{2}{\pi}\left(\dfrac{1}{2k+1} - \dfrac{1}{2k-1}\right) = -\dfrac{4}{\pi(4k^2 - 1)}.$$
+Therefore:
+$$|\sin x| = \dfrac{2}{\pi} - \dfrac{4}{\pi}\sum_{k=1}^{\infty}\dfrac{\cos(2kx)}{4k^2 - 1}.$$`,
+          },
+          {
+            id: 'ex-8-1-3',
+            number: 'Example 8.1.3',
+            title: String.raw`Arbitrary-Period $[-L, L]$ Sawtooth Wave`,
+            promptTex: String.raw`Compute the Fourier series of the $2L$-periodic linear ramp $f(x) = x$ for $-L < x < L$, and verify its behavior when $L = \pi$ at $x = \pi/2$.`,
+            solutionTex: String.raw`\textbf{Step 1: Odd symmetry kills all cosine terms.}
+Since $f(-x) = -x = -f(x)$, $a_0 = 0$ and $a_n = 0$ for all $n \ge 1$.
+
+\textbf{Step 2: Integrate $b_n$ by parts.}
+$$b_n = \dfrac{2}{L}\int_0^L x\sin\!\left(\dfrac{n\pi x}{L}\right)dx = \dfrac{2}{L}\left[-\dfrac{x L}{n\pi}\cos\!\left(\dfrac{n\pi x}{L}\right) + \dfrac{L^2}{n^2\pi^2}\sin\!\left(\dfrac{n\pi x}{L}\right)\right]_0^L.$$
+Because $\sin(n\pi) = 0$ and $\cos(n\pi) = (-1)^n$:
+$$b_n = \dfrac{2}{L}\left(-\dfrac{L^2(-1)^n}{n\pi}\right) = \dfrac{2L(-1)^{n+1}}{n\pi}.$$
+Hence for $-L < x < L$:
+$$x = \dfrac{2L}{\pi}\sum_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n}\sin\!\left(\dfrac{n\pi x}{L}\right).$$
+Setting $L = \pi$ and $x = \pi/2$ yields $\dfrac{\pi}{2} = 2\left(1 - \dfrac{1}{3} + \dfrac{1}{5} - \cdots\right)$, confirming $\sum \dfrac{(-1)^k}{2k+1} = \dfrac{\pi}{4}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-8-1-1',
+            number: '8.1.1',
+            title: String.raw`Direct Proof of Sine/Cosine Orthogonality`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Using product-to-sum identities, prove that for integers $m, n \ge 1$,
+$$\int_{-L}^{L} \sin\!\left(\dfrac{m\pi x}{L}\right)\sin\!\left(\dfrac{n\pi x}{L}\right)dx = \begin{cases} 0, & m \neq n, \\ L, & m = n. \end{cases}$$`,
+            hintTex: String.raw`Substitute $u = \pi x/L$ and use $2\sin(mu)\sin(nu) = \cos\bigl((m-n)u\bigr) - \cos\bigl((m+n)u\bigr)$.`,
+            solutionTex: String.raw`With $u = \pi x/L$ ($dx = (L/\pi)\,du$):
+$$I = \dfrac{L}{2\pi}\int_{-\pi}^{\pi} \Bigl[\cos\bigl((m-n)u\bigr) - \cos\bigl((m+n)u\bigr)\Bigr]du.$$
+Since $m, n \ge 1$, $m + n \ge 2$ is nonzero, so $\int_{-\pi}^\pi \cos\bigl((m+n)u\bigr)\,du = 0$. If $m \neq n$, then $m - n \neq 0$, so the first integral also vanishes ($I = 0$). If $m = n$, $\cos(0) = 1$, leaving $I = \dfrac{L}{2\pi}(2\pi) = L$.`,
+          },
+          {
+            id: 'prob-8-1-2',
+            number: '8.1.2',
+            title: String.raw`Parabolic Wave $x^2$ and Basel Sum $\zeta(2) = \pi^2/6$`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the Fourier series of $f(x) = x^2$ on $[-\pi, \pi]$ (extended $2\pi$-periodically). Evaluate at $x = \pi$ and $x = 0$ to prove Euler's Basel identity $\displaystyle\sum_{n=1}^{\infty}\dfrac{1}{n^2} = \dfrac{\pi^2}{6}$ and $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n^2} = \dfrac{\pi^2}{12}$.`,
+            solutionTex: String.raw`Because $x^2$ is even, $b_n = 0$. Computing $a_0$ and $a_n$ ($n \ge 1$) via integration by parts twice:
+$$a_0 = \dfrac{2}{\pi}\int_0^\pi x^2\,dx = \dfrac{2\pi^2}{3}, \qquad a_n = \dfrac{2}{\pi}\left[\dfrac{x^2\sin nx}{n} + \dfrac{2x\cos nx}{n^2} - \dfrac{2\sin nx}{n^3}\right]_0^\pi = \dfrac{4(-1)^n}{n^2}.$$
+Thus on $[-\pi, \pi]$:
+$$x^2 = \dfrac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\dfrac{(-1)^n}{n^2}\cos(nx).$$
+Notice $f(-\pi) = f(\pi) = \pi^2$ is continuous! Evaluating at $x = \pi$ gives $\pi^2 = \dfrac{\pi^2}{3} + 4\sum_{n=1}^\infty \dfrac{1}{n^2} \implies \sum_{n=1}^\infty \dfrac{1}{n^2} = \dfrac{\pi^2}{6}$. Evaluating at $x = 0$ gives $0 = \dfrac{\pi^2}{3} + 4\sum_{n=1}^\infty \dfrac{(-1)^n}{n^2} \implies \sum_{n=1}^\infty \dfrac{(-1)^{n-1}}{n^2} = \dfrac{\pi^2}{12}$.`,
+          },
+          {
+            id: 'prob-8-1-3',
+            number: '8.1.3',
+            title: String.raw`Unipolar Step Pulse on $[-2, 2]$`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Compute the Fourier series of the period-$4$ square pulse $f(x) = \begin{cases} 0, & -2 < x < 0, \\ 3, & 0 < x < 2. \end{cases}$`,
+            hintTex: String.raw`Here $L = 2$. Notice $f(x) - \frac{3}{2}$ is odd, so $a_n = 0$ for all $n \ge 1$!`,
+            solutionTex: String.raw`With $L = 2$:
+$$a_0 = \dfrac{1}{2}\int_0^2 3\,dx = 3 \implies \dfrac{a_0}{2} = \dfrac{3}{2}.$$
+$$a_n = \dfrac{1}{2}\int_0^2 3\cos\!\left(\dfrac{n\pi x}{2}\right)dx = \left[\dfrac{3}{n\pi}\sin\!\left(\dfrac{n\pi x}{2}\right)\right]_0^2 = 0.$$
+$$b_n = \dfrac{1}{2}\int_0^2 3\sin\!\left(\dfrac{n\pi x}{2}\right)dx = \dfrac{3}{n\pi}\bigl(1 - (-1)^n\bigr) = \begin{cases} \dfrac{6}{n\pi}, & n \text{ odd}, \\ 0, & n \text{ even}. \end{cases}$$
+Hence $f(x) = \dfrac{3}{2} + \dfrac{6}{\pi}\sum_{k=0}^{\infty}\dfrac{\sin\!\big((2k+1)\pi x/2\big)}{2k+1}$.`,
+          },
+          {
+            id: 'prob-8-1-4',
+            number: '8.1.4',
+            title: String.raw`Periodic Exponential $e^{ax}$ and Term-by-Term Integration`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Compute the Fourier series of $f(x) = e^{ax}$ ($a \neq 0$) on $(-\pi, \pi)$. What value does the series converge to at $x = \pi$?`,
+            solutionTex: String.raw`Compute $a_0 = \dfrac{1}{\pi}\int_{-\pi}^\pi e^{ax}\,dx = \dfrac{2\sinh(a\pi)}{a\pi}$. Using $\int e^{ax}\cos(nx)\,dx = \dfrac{e^{ax}(a\cos nx + n\sin nx)}{a^2 + n^2}$ and $\int e^{ax}\sin(nx)\,dx = \dfrac{e^{ax}(a\sin nx - n\cos nx)}{a^2 + n^2}$:
+$$a_n = \dfrac{2a(-1)^n\sinh(a\pi)}{\pi(a^2 + n^2)}, \qquad b_n = -\dfrac{2n(-1)^n\sinh(a\pi)}{\pi(a^2 + n^2)}.$$
+Therefore:
+$$e^{ax} = \dfrac{\sinh(a\pi)}{\pi}\left[\dfrac{1}{a} + 2\sum_{n=1}^{\infty}\dfrac{(-1)^n}{a^2 + n^2}\bigl(a\cos nx - n\sin nx\bigr)\right] \quad (-\pi < x < \pi).$$
+At $x = \pm\pi$, the periodic extension jumps between $e^{-a\pi}$ and $e^{a\pi}$, so the series converges to the midpoint $\dfrac{e^{a\pi} + e^{-a\pi}}{2} = \cosh(a\pi)$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Real Fourier Series ($2L$-Periodic)',
+            formulaTex: String.raw`\displaystyle f(x) \sim \dfrac{a_0}{2} + \sum_{n=1}^{\infty}\left[a_n\cos\!\left(\dfrac{n\pi x}{L}\right) + b_n\sin\!\left(\dfrac{n\pi x}{L}\right)\right]`,
+            conditionNote: String.raw`Constant term $a_0/2$ equals the mean value of $f$ over $[-L, L]$`,
+          },
+          {
+            name: 'Euler–Fourier Coefficient Integrals',
+            formulaTex: String.raw`\displaystyle a_n = \dfrac{1}{L}\int_{-L}^{L} f(x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx, \qquad b_n = \dfrac{1}{L}\int_{-L}^{L} f(x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx`,
+            conditionNote: String.raw`Formula for $a_n$ holds for $n = 0$ as well as $n \ge 1$`,
+          },
+          {
+            name: 'Trigonometric Orthogonality on $[-L, L]$',
+            formulaTex: String.raw`\displaystyle \int_{-L}^{L} \cos\!\left(\dfrac{m\pi x}{L}\right)\cos\!\left(\dfrac{n\pi x}{L}\right)dx = \int_{-L}^{L} \sin\!\left(\dfrac{m\pi x}{L}\right)\sin\!\left(\dfrac{n\pi x}{L}\right)dx = L\,\delta_{mn} \quad (m,n \ge 1)`,
+            conditionNote: String.raw`All cross integrals between $\cos$ and $\sin$ vanish identically`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Writing the constant term as $a_0$ instead of $\dfrac{a_0}{2}$ while still using $\dfrac{1}{L}\int_{-L}^L f(x)\,dx$ (this doubles the DC offset!).`,
+          String.raw`Forgetting to normalize by $\dfrac{1}{L}$ (or mistakenly using $\dfrac{1}{\pi}$) when the period is $2L \neq 2\pi$.`,
+          String.raw`Differentiating a Fourier series with jump discontinuities term by term and overlooking the missing Dirac delta spikes at the jumps.`,
         ],
       },
       {
         id: '8-2',
         chapterNumber: 8,
         sectionCode: '8.2',
-        title: 'Fourier Transforms, Convolution, and Uncertainty',
-        status: 'planned',
+        title: 'Symmetry, Half-Range Expansions, Convergence, and Gibbs Phenomenon',
+        status: 'published',
         estimatedMinutes: 35,
-        prerequisites: ['8-1', '4-3'],
+        prerequisites: ['8-1'],
+        chemistryConnections: [
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a 1D/2D Box',
+            context: 'Dirichlet zero boundary conditions psi(0) = psi(L) = 0 select a pure half-range sine basis.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Insulated (Neumann zero-flux) vs. fixed-temperature (Dirichlet) boundary extensions in 1D diffusion.',
+          },
+        ],
         learningObjectives: [
-          String.raw`Pass from discrete Fourier series to continuous Fourier integrals as $L \to \infty$.`,
-          'Connect FT NMR free-induction decay and position–momentum wavepackets via Parseval.',
+          String.raw`Exploit even and odd parity to eliminate half the Fourier coefficients immediately and halve the integration interval to $[0, L]$.`,
+          String.raw`Construct both half-range sine (odd extension, Dirichlet boundaries) and half-range cosine (even extension, Neumann boundaries) series for a function defined only on $[0, L]$.`,
+          String.raw`State Dirichlet's pointwise convergence theorem at continuous points and jump discontinuities, and predict coefficient decay ($1/n$ vs. $1/n^2$ vs. $1/n^k$) from boundary regularity.`,
+          String.raw`Explain the Gibbs phenomenon (~8.95% overshoot of the jump height) near step discontinuities.`,
+        ],
+        overviewTex: String.raw`In quantum mechanics and heat/mass transport, physical domains such as a particle-in-a-box $[0, L]$ or a slab of thickness $L$ are **not** defined on $[-L, L]$: they live strictly on $[0, L]$! By extending $f(x)$ from $[0, L]$ to $[-L, L]$ either as an **odd** function (forcing $f(0) = f(L) = 0$) or an **even** function (forcing zero slope $f'(0) = f'(L) = 0$), we tailor a pure sine or pure cosine Fourier series to match physical boundary conditions.
+
+Equally important in computational chemistry and signal processing is knowing **how fast** a Fourier series converges and **what happens at discontinuities**: smooth periodic extensions decay rapidly, whereas any jump in $f$ or its periodic wrap-around triggers slow $O(1/n)$ decay and the persistent ~8.95% **Gibbs ringing overshoot**.`,
+        lectureBlocks: [
+          {
+            id: '8-2-symmetry-halfrange',
+            heading: 'Even/Odd Parity and Half-Range Sine & Cosine Extensions',
+            bodyTex: String.raw`When $f$ is defined on $[-L, L]$:
+\begin{itemize}
+  \item \textbf{Even ($f(-x) = f(x)$):} Every $b_n = 0$, leaving a pure cosine series with $a_n = \dfrac{2}{L}\int_0^L f(x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx$ ($n \ge 0$).
+  \item \textbf{Odd ($f(-x) = -f(x)$):} Every $a_n = 0$ ($n \ge 0$), leaving a pure sine series with $b_n = \dfrac{2}{L}\int_0^L f(x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx$ ($n \ge 1$).
+\end{itemize}
+If $f(x)$ is given **only** on $[0, L]$, we choose its extension on $[-L, 0)$ to match our boundary problem:
+\begin{enumerate}
+  \item \textbf{Half-Range Sine Series (Odd Extension, $2L$-periodic):} Matches homogeneous Dirichlet conditions ($u(0) = u(L) = 0$, particle-in-a-box eigenmodes):
+  $$f(x) \sim \sum_{n=1}^{\infty} b_n\sin\!\left(\dfrac{n\pi x}{L}\right), \qquad b_n = \dfrac{2}{L}\int_0^L f(x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx.$$
+  \item \textbf{Half-Range Cosine Series (Even Extension, $2L$-periodic):} Matches homogeneous Neumann zero-flux conditions ($u'(0) = u'(L) = 0$, insulated reactor walls):
+  $$f(x) \sim \dfrac{a_0}{2} + \sum_{n=1}^{\infty} a_n\cos\!\left(\dfrac{n\pi x}{L}\right), \qquad a_n = \dfrac{2}{L}\int_0^L f(x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx.$$
+\end{enumerate}`,
+          },
+          {
+            id: '8-2-dirichlet-regularity',
+            heading: 'Dirichlet Convergence Theorem and Smoothness-Decay Law',
+            bodyTex: String.raw`\begin{theorem}[Dirichlet Pointwise Convergence]
+If $f$ is piecewise smooth on $[-L, L]$ (both $f$ and $f'$ have at most finitely many finite jump discontinuities), then at every $x \in \mathbb{R}$, its Fourier series converges to the **midpoint average** of left and right limits of its $2L$-periodic extension:
+$$\lim_{N\to\infty} S_N(x) = \dfrac{f(x^+) + f(x^-)}{2}.$$
+In particular, at continuity points it converges to $f(x)$, and at periodic endpoints $x = \pm L$ it converges to $\dfrac{f(-L^+) + f(L^-)}{2}$.
+\end{theorem}
+
+By repeatedly integrating the Euler–Fourier integrals by parts, the **decay rate** of $(a_n, b_n)$ as $n \to \infty$ directly reflects periodic smoothness:
+\begin{itemize}
+  \item Jump discontinuity (including $f(-L^+) \neq f(L^-)$ wrap-around jump): coefficients decay slowly as $O(1/n)$.
+  \item Continuous everywhere (periodic wrap-around continuous!) with corners (jump in $f'$): coefficients decay as $O(1/n^2)$.
+  \item $C^{k-1}$ periodic extension with piecewise smooth $f^{(k)}$: coefficients decay as $O(1/n^{k+1})$.
+\end{itemize}`,
+          },
+          {
+            id: '8-2-gibbs',
+            heading: 'The Gibbs Phenomenon Near Jump Discontinuities',
+            bodyTex: String.raw`At a jump discontinuity of height $\Delta = f(x_0^+) - f(x_0^-)$, the partial sums $S_N(x)$ converge **pointwise** to the midpoint, yet **fail to converge uniformly** on any neighborhood of $x_0$. As $N$ grows, the first ringing ripple moves closer to $x_0$ (at distance $\approx L/N$), while its peak height does **not** shrink to zero!
+
+Near a jump of height $\Delta$ at $x_0$ with midpoint $m_0 = \frac{1}{2}[f(x_0^+) + f(x_0^-)]$, the partial sum behaves locally like $S_N(x_0 + \delta) \approx m_0 + \dfrac{\Delta}{\pi}\int_0^{N\delta} \dfrac{\sin t}{t}\,dt$. Its first extremum sits at $N\delta \approx \pi$, reaching $\dfrac{\operatorname{Si}(\pi)}{\pi}\Delta \approx 0.58949\,\Delta$ above the midpoint, an overshoot of:
+$$\dfrac{0.58949\,\Delta - 0.5\,\Delta}{\Delta} \approx 8.95\% \quad \text{of the total jump } \Delta \quad (\text{or } \approx 17.9\% \text{ of the half-jump}).$$
+In FT-IR and NMR signal processing, sharp boxcar truncation of an interferogram creates identical **sinc ringing** artifacts around sharp peaks unless softened by smooth **apodization** windows (Section 8.5).`,
+          },
+        ],
+        visualId: 'fourier-symmetry-gibbs',
+        workedExamples: [
+          {
+            id: 'ex-8-2-1',
+            number: 'Example 8.2.1',
+            title: String.raw`Contrasting Half-Range Sine and Cosine Expansions of $f(x) = L - x$`,
+            promptTex: String.raw`For $f(x) = L - x$ on $0 < x < L$, compute both its half-range sine series and its half-range cosine series, and compare their coefficient decay rates.`,
+            stepsNote: String.raw`Check the periodic extension at $x = 0$: the odd extension jumps from $-L$ to $+L$, whereas the even extension forms a continuous tent!`,
+            solutionTex: String.raw`\textbf{Part (a): Half-Range Sine Series (Odd Extension).}
+$$b_n = \dfrac{2}{L}\int_0^L (L - x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx.$$
+Integrate by parts ($u = L-x$, $dv = \sin(n\pi x/L)\,dx$):
+$$b_n = \dfrac{2}{L}\left[-\dfrac{(L-x)L}{n\pi}\cos\!\left(\dfrac{n\pi x}{L}\right) - \dfrac{L^2}{n^2\pi^2}\sin\!\left(\dfrac{n\pi x}{L}\right)\right]_0^L = \dfrac{2L}{n\pi}.$$
+Thus $L - x = \dfrac{2L}{\pi}\sum_{n=1}^{\infty}\dfrac{1}{n}\sin\!\left(\dfrac{n\pi x}{L}\right)$ on $(0, L)$. Notice $O(1/n)$ decay because the odd extension jumps at $x = 0$, where the series evaluates to $0 \neq L$.
+
+\textbf{Part (b): Half-Range Cosine Series (Even Extension).}
+$$a_0 = \dfrac{2}{L}\int_0^L (L - x)\,dx = L \implies \dfrac{a_0}{2} = \dfrac{L}{2}.$$
+$$a_n = \dfrac{2}{L}\int_0^L (L - x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx = \dfrac{2}{L}\left[\dfrac{(L-x)L}{n\pi}\sin\!\left(\dfrac{n\pi x}{L}\right) - \dfrac{L^2}{n^2\pi^2}\cos\!\left(\dfrac{n\pi x}{L}\right)\right]_0^L = \dfrac{2L\bigl(1 - (-1)^n\bigr)}{n^2\pi^2}.$$
+Hence $L - x = \dfrac{L}{2} + \dfrac{4L}{\pi^2}\sum_{k=0}^{\infty}\dfrac{\cos\bigl((2k+1)\pi x/L\bigr)}{(2k+1)^2}$ for all $x \in [0, L]$, converging rapidly as $O(1/n^2)$ because the even extension $|L - |x||$ is continuous everywhere!`,
+          },
+          {
+            id: 'ex-8-2-2',
+            number: 'Example 8.2.2',
+            title: String.raw`Half-Range Sine Expansion of a Triangular Quantum Wavepacket`,
+            promptTex: String.raw`A particle in a 1D box $[0, L]$ starts in the symmetric triangular tent state
+$$\psi(x) = \begin{cases} \dfrac{2h}{L}x, & 0 \le x \le L/2, \\ \dfrac{2h}{L}(L - x), & L/2 < x \le L. \end{cases}$$
+Expand $\psi(x)$ in the box eigenbasis $\sin(n\pi x/L)$ ($n \ge 1$).`,
+            solutionTex: String.raw`Because $\psi(0) = \psi(L) = 0$ and the tent is symmetric about $x = L/2$, expand on $[0, L]$ in half-range sine functions:
+$$b_n = \dfrac{2}{L}\left[\int_0^{L/2} \dfrac{2h x}{L}\sin\!\left(\dfrac{n\pi x}{L}\right)dx + \int_{L/2}^{L} \dfrac{2h(L-x)}{L}\sin\!\left(\dfrac{n\pi x}{L}\right)dx\right].$$
+Substitute $u = L - x$ in the second integral ($\sin(n\pi(L-u)/L) = (-1)^{n+1}\sin(n\pi u/L)$):
+- For even $n$, the two halves cancel ($b_{2k} = 0$) because $\psi$ is even about $x = L/2$ while $\sin(2k\pi x/L)$ is odd about $x = L/2$.
+- For odd $n$, both halves add equally:
+$$b_n = \dfrac{8h}{L^2}\int_0^{L/2} x\sin\!\left(\dfrac{n\pi x}{L}\right)dx = \dfrac{8h}{L^2}\left[-\dfrac{x L}{n\pi}\cos\!\left(\dfrac{n\pi x}{L}\right) + \dfrac{L^2}{n^2\pi^2}\sin\!\left(\dfrac{n\pi x}{L}\right)\right]_0^{L/2}.$$
+At $x = L/2$ with $n$ odd, $\cos(n\pi/2) = 0$, leaving:
+$$b_n = \dfrac{8h}{n^2\pi^2}\sin\!\left(\dfrac{n\pi}{2}\right) \implies \psi(x) = \dfrac{8h}{\pi^2}\sum_{k=0}^{\infty}\dfrac{(-1)^k}{(2k+1)^2}\sin\!\left(\dfrac{(2k+1)\pi x}{L}\right).$$`,
+          },
+          {
+            id: 'ex-8-2-3',
+            number: 'Example 8.2.3',
+            title: String.raw`Dirichlet Convergence Points and Regularity Diagnosis`,
+            promptTex: String.raw`Consider $f(x) = x + 1$ on $[-1, 1)$ extended periodically with period $2$. Without computing the coefficients explicitly:
+(a) Determine what value its Fourier series converges to at $x = 0$, $x = 1$, and $x = -3$.
+(b) Predict the asymptotic decay rate ($1/n$, $1/n^2$, or $1/n^3$) of $a_n$ and $b_n$.`,
+            solutionTex: String.raw`\textbf{Part (a): Pointwise limits via Dirichlet's Theorem.}
+- At $x = 0$ (interior continuity point): $S(0) = f(0) = 1$.
+- At $x = 1$ (periodic endpoint): $f(1^-) = 1 + 1 = 2$ and $f(1^+) = f(-1^+) = -1 + 1 = 0$, so $S(1) = \dfrac{2 + 0}{2} = 1$.
+- At $x = -3 = 1 - 2(2)$ (period-$2$ translate of $x = 1$): $S(-3) = S(1) = 1$.
+
+\textbf{Part (b): Decay rate.}
+Because $f(-1^+) = 0 \neq 2 = f(1^-)$, the periodic extension has a jump discontinuity of size $\Delta = -2$ at every odd integer. Integrating by parts once leaves a nonzero boundary jump, so coefficients decay as $O(1/n)$ (specifically $a_n = 0$ for $n \ge 1$ since $f(x) - 1 = x$ is odd, while $b_n \sim O(1/n)$).`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-8-2-1',
+            number: '8.2.1',
+            title: String.raw`Quarter-Wave and Parity Check by Inspection`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Without evaluating integrals, identify which coefficients ($a_0$, $a_n$, $b_n$) vanish for the following $2\pi$-periodic functions on $(-\pi, \pi)$:
+(a) $f(x) = x\cos x$;
+(b) $g(x) = x\sin x$;
+(c) $h(x) = \sin(3x) + \cos(2x)$.`,
+            hintTex: String.raw`Check the product parities: (odd)$\times$(even) = odd, (odd)$\times$(odd) = even.`,
+            solutionTex: String.raw`(a) $f(-x) = (-x)\cos(-x) = -f(x)$ is **odd**, so $a_0 = 0$ and all $a_n = 0$ (pure sine series).
+(b) $g(-x) = (-x)\sin(-x) = +g(x)$ is **even**, so all $b_n = 0$ (pure cosine series).
+(c) $h(x)$ is already a finite Fourier sum! Thus $a_2 = 1$, $b_3 = 1$, and all other $a_n, b_n$ vanish.`,
+          },
+          {
+            id: 'prob-8-2-2',
+            number: '8.2.2',
+            title: String.raw`Half-Range Sine & Cosine Series of $f(x) = x(1 - x)$ on $[0, 1]$`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Let $f(x) = x(1 - x)$ for $0 \le x \le 1$.
+(a) Compute its half-range sine series on $[0, 1]$ and explain why its coefficients decay as $O(1/n^3)$!
+(b) Compute its half-range cosine series on $[0, 1]$.`,
+            solutionTex: String.raw`\textbf{Part (a): Half-range sine series ($L = 1$).}
+$$b_n = 2\int_0^1 (x - x^2)\sin(n\pi x)\,dx = 2\left[-\dfrac{(x-x^2)\cos(n\pi x)}{n\pi} + \dfrac{(1-2x)\sin(n\pi x)}{n^2\pi^2} - \dfrac{2\cos(n\pi x)}{n^3\pi^3}\right]_0^1 = \dfrac{4\bigl(1 - (-1)^n\bigr)}{n^3\pi^3}.$$
+Hence $x(1-x) = \dfrac{8}{\pi^3}\sum_{k=0}^{\infty}\dfrac{\sin\bigl((2k+1)\pi x\bigr)}{(2k+1)^3}$. Because $f(0)=f(1)=0$ AND the odd extension matches slopes at $0$ ($f'(0^+) = f'(0^-) = 1$) and at $\pm 1$ ($f'(1^-) = -1 = f'((-1)^+)$), the odd periodic extension is $C^1$ smooth everywhere, yielding fast $O(1/n^3)$ convergence!
+
+\textbf{Part (b): Half-range cosine series ($L = 1$).}
+$a_0 = 2\int_0^1 (x - x^2)\,dx = \frac{1}{3}$ ($\frac{a_0}{2} = \frac{1}{6}$), and:
+$$a_n = 2\int_0^1 (x - x^2)\cos(n\pi x)\,dx = 2\left[\dfrac{(1-2x)\cos(n\pi x)}{n^2\pi^2}\right]_0^1 = -\dfrac{2\bigl(1 + (-1)^n\bigr)}{n^2\pi^2} = \begin{cases} -\dfrac{1}{k^2\pi^2}, & n = 2k, \\ 0, & n \text{ odd}. \end{cases}$$
+So $x(1-x) = \dfrac{1}{6} - \sum_{k=1}^{\infty}\dfrac{\cos(2k\pi x)}{k^2\pi^2}$ (slower $O(1/n^2)$ decay because the even extension has corners at $x = 0, 1$).`,
+          },
+          {
+            id: 'prob-8-2-3',
+            number: '8.2.3',
+            title: String.raw`Evaluating Jump Discontinuity Midpoints`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`A $2\pi$-periodic function is defined on $[-\pi, \pi)$ by
+$$f(x) = \begin{cases} 0, & -\pi \le x < 0, \\ x^2 + 1, & 0 \le x < \pi. \end{cases}$$
+To what numerical values does its Fourier series converge at $x = 0$, $x = \pi$, $x = -\pi/2$, and $x = 3\pi$?`,
+            solutionTex: String.raw`- At $x = 0$: $f(0^-) = 0$ and $f(0^+) = 1$, so $S(0) = \dfrac{0 + 1}{2} = \dfrac{1}{2}$.
+- At $x = \pi$: $f(\pi^-) = \pi^2 + 1$ and $f(\pi^+) = f(-\pi^+) = 0$, so $S(\pi) = \dfrac{\pi^2 + 1}{2}$.
+- At $x = -\pi/2$: continuous interior point, so $S(-\pi/2) = 0$.
+- At $x = 3\pi = \pi + 2\pi$: by $2\pi$-periodicity, $S(3\pi) = S(\pi) = \dfrac{\pi^2 + 1}{2}$.`,
+          },
+          {
+            id: 'prob-8-2-4',
+            number: '8.2.4',
+            title: String.raw`Calculating the Exact Gibbs Overshoot Integral`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`For the unit-step square wave $f(x) = \operatorname{sgn}(x)$ ($-\pi < x < \pi$, jump $\Delta = 2$), approximate the partial sum $S_{2M-1}(x) = \dfrac{4}{\pi}\sum_{k=0}^{M-1}\dfrac{\sin\bigl((2k+1)x\bigr)}{2k+1}$ near $x = 0^+$ as a Riemann integral by letting $u_k = \frac{(2k+1)\pi}{2M}$ when $x = \dfrac{\pi}{2M}$. Express the limiting overshoot height using $\operatorname{Si}(\pi) = \int_0^\pi \dfrac{\sin t}{t}\,dt \approx 1.851937$.`,
+            solutionTex: String.raw`Setting $x_M = \dfrac{\pi}{2M}$:
+$$S_{2M-1}\!\left(\dfrac{\pi}{2M}\right) = \dfrac{2}{\pi}\sum_{k=0}^{M-1} \dfrac{\sin\!\bigl(\frac{(2k+1)\pi}{2M}\bigr)}{\frac{(2k+1)\pi}{2M}}\cdot\dfrac{\pi}{M}.$$
+This is a midpoint Riemann sum on $[0, \pi]$ with step $\Delta t = \pi/M$:
+$$\lim_{M\to\infty} S_{2M-1}\!\left(\dfrac{\pi}{2M}\right) = \dfrac{2}{\pi}\int_0^\pi \dfrac{\sin t}{t}\,dt = \dfrac{2}{\pi}\operatorname{Si}(\pi) \approx \dfrac{2}{\pi}(1.851937) \approx 1.17898.$$
+Relative to the full jump $\Delta = 2$ (from $-1$ to $+1$), the overshoot above $+1$ is $\dfrac{1.17898 - 1}{2} \approx 0.08949$ ($8.95\%$).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Half-Range Sine Series (Odd Extension)',
+            formulaTex: String.raw`\displaystyle f(x) = \sum_{n=1}^{\infty} b_n\sin\!\left(\dfrac{n\pi x}{L}\right), \qquad b_n = \dfrac{2}{L}\int_0^L f(x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx`,
+            conditionNote: String.raw`Forces $f(0) = f(L) = 0$ (Dirichlet box boundary conditions)`,
+          },
+          {
+            name: 'Half-Range Cosine Series (Even Extension)',
+            formulaTex: String.raw`\displaystyle f(x) = \dfrac{a_0}{2} + \sum_{n=1}^{\infty} a_n\cos\!\left(\dfrac{n\pi x}{L}\right), \qquad a_n = \dfrac{2}{L}\int_0^L f(x)\cos\!\left(\dfrac{n\pi x}{L}\right)dx`,
+            conditionNote: String.raw`Forces $f'(0) = f'(L) = 0$ (Neumann zero-flux walls)`,
+          },
+          {
+            name: 'Dirichlet Midpoint Convergence & Gibbs Limit',
+            formulaTex: String.raw`\displaystyle \lim_{N\to\infty} S_N(x) = \dfrac{f(x^+) + f(x^-)}{2}, \qquad \text{Gibbs Overshoot} \approx 8.95\% \text{ of jump}`,
+            conditionNote: String.raw`Applies to any piecewise smooth periodic function`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Forgetting to double the integral to $\dfrac{2}{L}\int_0^L$ when using even/odd parity shortcuts or half-range expansions.`,
+          String.raw`Assuming a function that is smooth on $(-L, L)$ has $O(1/n^2)$ decay when its periodic wrap-around fails $f(-L^+) = f(L^-)$ (such as $f(x) = x$, which jumps at $\pm L$).`,
+          String.raw`Thinking the Gibbs overshoot disappears if you add more harmonics $N \to \infty$ (the width shrinks as $1/N$, while the peak amplitude stays fixed at $\approx 8.95\%$ of the jump!).`,
+        ],
+      },
+      {
+        id: '8-3',
+        chapterNumber: 8,
+        sectionCode: '8.3',
+        title: "Complex Exponential Fourier Series and Parseval's Identity",
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['8-1', '2-2'],
+        chemistryConnections: [
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a 1D/2D Box',
+            context: 'Parseval normalization sum |c_n|^2 = 1 and modal energy distribution <E> = sum |c_n|^2 E_n.',
+          },
+          {
+            pageId: 'spectrophotometry',
+            label: 'Spectrophotometry & Beer–Lambert',
+            context: 'Decomposing signal intensity into harmonic spectral power lines |c_n|^2.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Convert between real trigonometric coefficients $(a_n, b_n)$ and complex exponential coefficients $c_n$ via Euler's formula.`,
+          String.raw`Evaluate two-sided complex Fourier series $f(x) = \sum_{n=-\infty}^\infty c_n e^{i n\pi x/L}$ and apply conjugate symmetry $c_{-n} = \overline{c_n}$ for real signals.`,
+          String.raw`Use spatial shifting $f(x - x_0) \leftrightarrow c_n e^{-i n\pi x_0/L}$ to see why amplitude spectra $|c_n|$ are shift-invariant.`,
+          String.raw`Apply Parseval's identity to compute mean-square power, quantum probability normalization, and higher zeta sums ($\sum n^{-4}$, $\sum (a^2 + n^2)^{-1}$).`,
+        ],
+        overviewTex: String.raw`Instead of juggling separate sines, cosines, and a special $a_0/2$ factor, **complex exponential Fourier series** unite every harmonic into a single compact basis $e^{i n\pi x/L}$ summed symmetrically over $n \in \mathbb{Z}$. For any complex-valued quantum wavefunction $\psi(x)$ or damped oscillator signal, one unified projection integral computes **all** modes $n = 0, \pm 1, \pm 2, \dots$ at once!
+
+Summing squared magnitudes $\sum_{n=-\infty}^\infty |c_n|^2$ gives **Parseval's Identity**, the infinite-dimensional Pythagorean theorem stating that total signal power in space equals total spectral energy across all frequency modes.`,
+        lectureBlocks: [
+          {
+            id: '8-3-complex-expansion',
+            heading: 'Complex Exponential Basis and Euler Conversion',
+            bodyTex: String.raw`For any integers $m, n \in \mathbb{Z}$, the complex exponentials $\phi_n(x) = e^{i n\pi x/L}$ are **mutually orthogonal** under the Hermitian inner product $\int_{-L}^L \overline{\phi_m(x)}\,\phi_n(x)\,dx$:
+$$\int_{-L}^{L} e^{-i m\pi x/L}\,e^{i n\pi x/L}\,dx = \int_{-L}^{L} e^{i(n-m)\pi x/L}\,dx = 2L\,\delta_{mn}.$$
+Consequently, any piecewise smooth $2L$-periodic function (real or complex!) expands as:
+$$f(x) \sim \sum_{n=-\infty}^{\infty} c_n\,e^{i n\pi x/L}, \qquad c_n = \dfrac{1}{2L}\int_{-L}^{L} f(x)\,e^{-i n\pi x/L}\,dx \quad (n \in \mathbb{Z}).$$
+Substituting $\cos\theta = \frac{1}{2}(e^{i\theta} + e^{-i\theta})$ and $\sin\theta = \frac{1}{2i}(e^{i\theta} - e^{-i\theta})$ links $c_n$ directly to $(a_n, b_n)$:
+$$c_0 = \dfrac{a_0}{2}, \qquad c_n = \dfrac{a_n - i b_n}{2}, \qquad c_{-n} = \dfrac{a_n + i b_n}{2} \qquad (n \ge 1),$$
+so $a_n = c_n + c_{-n}$ and $b_n = i(c_n - c_{-n})$. Whenever $f(x)$ is **real-valued**, $c_{-n} = \overline{c_n}$ (Hermitian conjugate symmetry), guaranteeing a symmetric magnitude spectrum $|c_{-n}| = |c_n|$ and antisymmetric phase $\arg c_{-n} = -\arg c_n$.`,
+          },
+          {
+            id: '8-3-shift-derivative',
+            heading: 'Shift Invariance and Derivative Multiplier Rules',
+            bodyTex: String.raw`Complex notation makes operational rules effortless:
+\begin{enumerate}
+  \item \textbf{Translation (Phase Shift):} Replacing $x$ by $x - x_0$ shifts every coefficient only by a pure unit-modulus phase factor:
+  $$f(x - x_0) \sim \sum_{n=-\infty}^{\infty} \left(c_n e^{-i n\pi x_0/L}\right) e^{i n\pi x/L} \implies \bigl|c_n^{\text{shifted}}\bigr| = |c_n|.$$
+  \item \textbf{Differentiation:} If $f$ is continuous and periodic with piecewise smooth $f'$, differentiation acts algebraically as multiplication by $i n\pi/L$:
+  $$f'(x) \sim \sum_{n=-\infty}^{\infty} \left(\dfrac{i n\pi}{L}\,c_n\right) e^{i n\pi x/L}.$$
+\end{enumerate}`,
+          },
+          {
+            id: '8-3-parseval',
+            heading: "Parseval's Identity and Quantum State Normalization",
+            bodyTex: String.raw`\begin{theorem}[Parseval's Identity (Energy Conservation)]
+For any square-integrable $2L$-periodic function $f$, the mean-square signal energy over one period equals the sum of squared modal amplitudes:
+$$\dfrac{1}{2L}\int_{-L}^{L} |f(x)|^2\,dx = \sum_{n=-\infty}^{\infty} |c_n|^2 = \dfrac{a_0^2}{4} + \dfrac{1}{2}\sum_{n=1}^{\infty}\bigl(a_n^2 + b_n^2\bigr).$$
+\end{theorem}
+In quantum mechanics, expanding a normalized wavefunction on $[0, L]$ as $\psi(x) = \sum_{n=1}^\infty c_n \sqrt{\frac{2}{L}}\sin(\frac{n\pi x}{L})$ yields $\int_0^L |\psi(x)|^2\,dx = \sum_{n=1}^\infty |c_n|^2 = 1$: each $|c_n|^2$ is the exact probability of measuring the $n$-th quantized energy eigenvalue $E_n$.`,
+          },
+        ],
+        visualId: 'fourier-complex-parseval',
+        workedExamples: [
+          {
+            id: 'ex-8-3-1',
+            number: 'Example 8.3.1',
+            title: String.raw`Complex Series of $e^{ax}$ and Exact Evaluation of $\sum (a^2 + n^2)^{-1}$`,
+            promptTex: String.raw`Compute the complex Fourier coefficients $c_n$ ($n \in \mathbb{Z}$) of $f(x) = e^{ax}$ ($a > 0$) on $(-\pi, \pi)$. Apply Parseval's identity to evaluate $\displaystyle \sum_{n=1}^{\infty}\dfrac{1}{a^2 + n^2}$ in closed form.`,
+            stepsNote: String.raw`Integrating a single exponential $e^{(a - in)x}$ is dramatically cleaner than integrating $\cos(nx)$ and $\sin(nx)$ separately!`,
+            solutionTex: String.raw`\textbf{Step 1: Compute $c_n$ in one integral.}
+With $L = \pi$ and $e^{\pm i n\pi} = (-1)^n$:
+$$c_n = \dfrac{1}{2\pi}\int_{-\pi}^{\pi} e^{(a - i n)x}\,dx = \dfrac{e^{(a - in)\pi} - e^{-(a - in)\pi}}{2\pi(a - in)} = \dfrac{(-1)^n\sinh(a\pi)}{\pi(a - in)} = \dfrac{(-1)^n(a + in)\sinh(a\pi)}{\pi(a^2 + n^2)}.$$
+Notice $|c_n|^2 = \dfrac{\sinh^2(a\pi)}{\pi^2(a^2 + n^2)}$!
+
+\textbf{Step 2: Apply Parseval's identity.}
+Left-hand side (mean-square value of $e^{ax}$):
+$$\dfrac{1}{2\pi}\int_{-\pi}^{\pi} e^{2ax}\,dx = \dfrac{e^{2a\pi} - e^{-2a\pi}}{4a\pi} = \dfrac{\sinh(2a\pi)}{2a\pi} = \dfrac{\sinh(a\pi)\cosh(a\pi)}{a\pi}.$$
+Equating to $\sum_{n=-\infty}^\infty |c_n|^2 = \dfrac{\sinh^2(a\pi)}{\pi^2}\left(\dfrac{1}{a^2} + 2\sum_{n=1}^{\infty}\dfrac{1}{a^2 + n^2}\right)$ and dividing by $\dfrac{2\sinh^2(a\pi)}{\pi^2}$:
+$$\sum_{n=1}^{\infty}\dfrac{1}{a^2 + n^2} = \dfrac{\pi}{2a}\coth(a\pi) - \dfrac{1}{2a^2}.$$`,
+          },
+          {
+            id: 'ex-8-3-2',
+            number: 'Example 8.3.2',
+            title: String.raw`Using Parseval on $x^2$ to Prove $\sum_{n=1}^\infty n^{-4} = \pi^4/90$`,
+            promptTex: String.raw`Recall from Problem 8.1.2 that $x^2 = \dfrac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\dfrac{(-1)^n}{n^2}\cos(nx)$ on $[-\pi, \pi]$. Apply Parseval's identity to compute $\zeta(4) = \displaystyle\sum_{n=1}^{\infty}\dfrac{1}{n^4}$.`,
+            solutionTex: String.raw`Here $a_0 = \dfrac{2\pi^2}{3}$, $a_n = \dfrac{4(-1)^n}{n^2}$, and $b_n = 0$. Evaluate the LHS mean-square integral:
+$$\dfrac{1}{2\pi}\int_{-\pi}^{\pi} (x^2)^2\,dx = \dfrac{1}{\pi}\left[\dfrac{x^5}{5}\right]_0^\pi = \dfrac{\pi^4}{5}.$$
+Evaluate the RHS Parseval sum:
+$$\dfrac{a_0^2}{4} + \dfrac{1}{2}\sum_{n=1}^{\infty} a_n^2 = \left(\dfrac{\pi^2}{3}\right)^2 + \dfrac{1}{2}\sum_{n=1}^{\infty}\dfrac{16}{n^4} = \dfrac{\pi^4}{9} + 8\sum_{n=1}^{\infty}\dfrac{1}{n^4}.$$
+Equating LHS and RHS:
+$$8\sum_{n=1}^{\infty}\dfrac{1}{n^4} = \pi^4\left(\dfrac{1}{5} - \dfrac{1}{9}\right) = \dfrac{4\pi^4}{45} \implies \sum_{n=1}^{\infty}\dfrac{1}{n^4} = \dfrac{\pi^4}{90}.$$`,
+          },
+          {
+            id: 'ex-8-3-3',
+            number: 'Example 8.3.3',
+            title: String.raw`Particle-in-a-Box Modal Probabilities & Parseval Check`,
+            promptTex: String.raw`A particle in a 1D box $[0, L]$ is prepared in the normalized parabolic ground-trial wavefunction $\psi(x) = \sqrt{\dfrac{30}{L^5}}\,x(L - x)$. Find the expansion coefficients $c_n = \displaystyle\int_0^L \psi_n(x)\psi(x)\,dx$ in the orthonormal eigenbasis $\psi_n(x) = \sqrt{\dfrac{2}{L}}\sin\!\left(\dfrac{n\pi x}{L}\right)$, and verify ground-state dominance $|c_1|^2$.`,
+            solutionTex: String.raw`Compute the projection integral using the sine integral from Problem 8.2.2:
+$$c_n = \sqrt{\dfrac{60}{L^6}}\int_0^L x(L - x)\sin\!\left(\dfrac{n\pi x}{L}\right)dx.$$
+Substituting $u = x/L \in [0, 1]$:
+$$c_n = \sqrt{60}\int_0^1 u(1-u)\sin(n\pi u)\,du = \sqrt{60}\cdot\dfrac{2\bigl(1 - (-1)^n\bigr)}{n^3\pi^3} = \dfrac{4\sqrt{15}\bigl(1 - (-1)^n\bigr)}{n^3\pi^3}.$$
+For even $n$, $c_n = 0$. For $n = 1$, $c_1 = \dfrac{8\sqrt{15}}{\pi^3}$, so the ground-state occupation probability is:
+$$|c_1|^2 = \dfrac{960}{\pi^6} \approx 0.998555 \quad (99.86\% \text{ in } n = 1!).$$
+By Parseval's identity $\sum_{n=1}^\infty |c_n|^2 = 1$, this simultaneously proves $\sum_{k=0}^\infty \dfrac{1}{(2k+1)^6} = \dfrac{\pi^6}{960}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-8-3-1',
+            number: '8.3.1',
+            title: String.raw`Converting Real Coefficients to Complex $c_n$`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Rewrite $f(x) = 3 + 4\cos(2x) - 6\sin(5x)$ directly in complex Fourier form $\sum_{n=-\infty}^{\infty} c_n e^{i n x}$ without performing any integrals.`,
+            hintTex: String.raw`Use $\cos\theta = \frac{1}{2}(e^{i\theta} + e^{-i\theta})$ and $\sin\theta = \frac{1}{2i}(e^{i\theta} - e^{-i\theta})$.`,
+            solutionTex: String.raw`Expanding via Euler's identities:
+$$f(x) = 3 + 2(e^{2ix} + e^{-2ix}) + 3i(e^{5ix} - e^{-5ix}),$$
+so $c_0 = 3$, $c_2 = c_{-2} = 2$, $c_5 = 3i$, $c_{-5} = -3i$ (checking $c_{-5} = \overline{c_5}$!), and all other $c_n = 0$.`,
+          },
+          {
+            id: 'prob-8-3-2',
+            number: '8.3.2',
+            title: String.raw`Complex Fourier Series of a Narrow Pulse Train`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the complex Fourier coefficients $c_n$ ($n \in \mathbb{Z}$) of the $2\pi$-periodic symmetric rectangular pulse $f(x) = 1$ for $|x| < \alpha$ and $f(x) = 0$ for $\alpha < |x| \le \pi$ ($0 < \alpha < \pi$).`,
+            solutionTex: String.raw`For $n = 0$: $c_0 = \dfrac{1}{2\pi}\int_{-\alpha}^{\alpha} 1\,dx = \dfrac{\alpha}{\pi}$.
+For $n \neq 0$:
+$$c_n = \dfrac{1}{2\pi}\int_{-\alpha}^{\alpha} e^{-i n x}\,dx = \dfrac{e^{i n\alpha} - e^{-i n\alpha}}{2\pi i n} = \dfrac{\sin(n\alpha)}{n\pi}.$$
+As $\alpha \to 0$ with $1/(2\alpha)$-scaled Dirac delta strength, the discrete envelope $\frac{\sin(n\alpha)}{n\alpha}$ broadens into a flat spectrum, foreshadowing the continuous Fourier transform!`,
+          },
+          {
+            id: 'prob-8-3-3',
+            number: '8.3.3',
+            title: String.raw`Parseval Verification of $\sum_{k=0}^\infty (2k+1)^{-2} = \pi^2/8$`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Apply Parseval's identity to the square wave $f(x) = \dfrac{4}{\pi}\sum_{k=0}^\infty \dfrac{\sin\bigl((2k+1)x\bigr)}{2k+1}$ from Example 8.1.1 to deduce $\displaystyle\sum_{k=0}^{\infty}\dfrac{1}{(2k+1)^2} = \dfrac{\pi^2}{8}$.`,
+            solutionTex: String.raw`On $(-\pi, \pi)$, $|f(x)|^2 = 1$ almost everywhere, so the LHS mean-square value is $\dfrac{1}{2\pi}\int_{-\pi}^\pi 1\,dx = 1$. On the RHS, $a_n = 0$ and $b_{2k+1} = \dfrac{4}{\pi(2k+1)}$:
+$$1 = \dfrac{1}{2}\sum_{k=0}^{\infty}\dfrac{16}{\pi^2(2k+1)^2} \implies \sum_{k=0}^{\infty}\dfrac{1}{(2k+1)^2} = \dfrac{\pi^2}{8}.$$`,
+          },
+          {
+            id: 'prob-8-3-4',
+            number: '8.3.4',
+            title: String.raw`Spectral Shift Invariance Proof`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Let $g(x) = f(x - x_0)$ be a shifted version of a $2L$-periodic signal $f(x)$ with complex Fourier coefficients $c_n$. Prove that the complex coefficients $d_n$ of $g$ satisfy $d_n = c_n e^{-i n\pi x_0/L}$, and deduce that $|d_n|^2 = |c_n|^2$.`,
+            solutionTex: String.raw`Substitute $u = x - x_0$ ($du = dx$) in the coefficient integral, remembering that shifting a $2L$-periodic integrand over a full period $[-L, L]$ preserves its integral:
+$$d_n = \dfrac{1}{2L}\int_{-L}^{L} f(x - x_0)e^{-i n\pi x/L}\,dx = \dfrac{1}{2L}\int_{-L}^{L} f(u)e^{-i n\pi(u + x_0)/L}\,du = e^{-i n\pi x_0/L}\,c_n.$$
+Taking moduli gives $|d_n|^2 = |e^{-i n\pi x_0/L}|^2 |c_n|^2 = 1\cdot |c_n|^2 = |c_n|^2$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Complex Exponential Fourier Series',
+            formulaTex: String.raw`\displaystyle f(x) = \sum_{n=-\infty}^{\infty} c_n e^{i n\pi x/L}, \qquad c_n = \dfrac{1}{2L}\int_{-L}^{L} f(x)e^{-i n\pi x/L}\,dx`,
+            conditionNote: String.raw`Valid for complex or real $2L$-periodic signals; $c_{-n} = \overline{c_n}$ iff $f$ is real`,
+          },
+          {
+            name: 'Real ↔ Complex Bridge',
+            formulaTex: String.raw`\displaystyle c_0 = \dfrac{a_0}{2}, \qquad c_{\pm n} = \dfrac{a_n \mp i b_n}{2} \quad (n \ge 1)`,
+            conditionNote: String.raw`Equivalently $a_n = c_n + c_{-n}$ and $b_n = i(c_n - c_{-n})$`,
+          },
+          {
+            name: "Parseval's Energy Identity",
+            formulaTex: String.raw`\displaystyle \dfrac{1}{2L}\int_{-L}^{L} |f(x)|^2\,dx = \sum_{n=-\infty}^{\infty} |c_n|^2 = \dfrac{a_0^2}{4} + \dfrac{1}{2}\sum_{n=1}^{\infty}(a_n^2 + b_n^2)`,
+            conditionNote: String.raw`Mean signal power equals sum of modal spectral powers`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Using $\dfrac{1}{L}$ instead of $\dfrac{1}{2L}$ in front of the complex integral $c_n = \dfrac{1}{2L}\int_{-L}^L f(x)e^{-i n\pi x/L}\,dx$.`,
+          String.raw`Forgetting the factor of $\dfrac{1}{2}$ in front of $\sum_{n=1}^\infty (a_n^2 + b_n^2)$ inside the real form of Parseval's identity.`,
+          String.raw`Using $e^{+in\pi x/L}$ inside BOTH the synthesis sum AND the analysis integral (one must carry $-i$ and the other $+i$).`,
+        ],
+      },
+      {
+        id: '8-4',
+        chapterNumber: 8,
+        sectionCode: '8.4',
+        title: 'Continuous Fourier Transforms, Inverse Pairs, and the Dirac Delta',
+        status: 'published',
+        estimatedMinutes: 45,
+        prerequisites: ['8-3', '4-3'],
+        chemistryConnections: [
+          {
+            pageId: 'spectrophotometry',
+            label: 'Spectrophotometry & Beer–Lambert',
+            context: 'FT-IR interferograms and NMR free-induction decay (FID) transforming exponential decay into Lorentzian peaks.',
+          },
+          {
+            pageId: 'rydberg-spectroscopy',
+            label: 'Rydberg Spectroscopy & Line Spectra',
+            context: 'Transforming time-domain dipole oscillations into frequency-domain emission/absorption lineshapes.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Pass from discrete complex Fourier series on $[-L, L]$ to the continuous Fourier integral as $L \to \infty$ ($\Delta\omega = \pi/L \to d\omega$).`,
+          String.raw`Apply core Fourier transform operational properties: linearity, time/frequency shift, scaling, and differentiation $\mathcal{F}\{f'(t)\} = i\omega\hat{f}(\omega)$.`,
+          String.raw`Evaluate hallmark transform pairs: Gaussian $\leftrightarrow$ Gaussian, boxcar $\leftrightarrow$ sinc, and damped cosine FID $\leftrightarrow$ Lorentzian NMR lineshape.`,
+          String.raw`Use Fourier sine/cosine transforms on $[0, \infty)$ and the integral representation of the Dirac delta $\delta(x - x_0)$.`,
+        ],
+        overviewTex: String.raw`Non-periodic signals in nature, such as a single laser pulse, an isolated molecular wavepacket in free space, or a decaying NMR free-induction decay (FID), do not repeat every $2L$. Letting the period $L \to \infty$ shrinks the harmonic spacing $\Delta\omega = \pi/L \to d\omega$, transforming the discrete Fourier sum into the **continuous Fourier Transform**: an invertible bridge between time ($t$) and angular frequency ($\omega$), or position ($x$) and wavenumber ($k = p/\hbar$).
+
+In modern analytical chemistry, **FT-NMR** and **FT-IR** spectrometers measure signals directly in the time or optical-path domain and rely on the Fourier transform to decode resonant frequencies and natural linewidths.`,
+        lectureBlocks: [
+          {
+            id: '8-4-limit-conventions',
+            heading: 'From Fourier Series ($L \\to \\infty$) to the Continuous Fourier Transform',
+            bodyTex: String.raw`Write $\omega_n = \dfrac{n\pi}{L}$ with spacing $\Delta\omega = \dfrac{\pi}{L}$ (so $\frac{1}{2L} = \frac{\Delta\omega}{2\pi}$) and define $\hat{f}(\omega_n) = 2L\,c_n = \int_{-L}^L f(t)e^{-i\omega_n t}\,dt$. Substituting into $f(t) = \sum c_n e^{i\omega_n t}$ and letting $L \to \infty$ turns the Riemann sum into an integral:
+\begin{align*}
+\text{Forward Transform:} \qquad \hat{f}(\omega) &= \mathcal{F}\{f\}(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-i\omega t}\,dt, \\
+\text{Inverse Transform:} \qquad f(t) &= \mathcal{F}^{-1}\{\hat{f}\}(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \hat{f}(\omega)\,e^{i\omega t}\,d\omega.
+\end{align*}
+(\emph{Convention Note:} Quantum mechanics often splits the $2\pi$ factor symmetrically as $\dfrac{1}{\sqrt{2\pi}}$ in both integrals, while ordinary-frequency spectroscopy using $\nu = \omega/(2\pi)$ puts $e^{\mp 2\pi i \nu t}$ with prefactor $1$ in both; check which convention a textbook adopts before comparing constants!)
+
+For functions defined only on $[0, \infty)$, real **Fourier Cosine and Sine Transforms** read:
+$$\hat{f}_c(\omega) = \int_0^{\infty} f(t)\cos(\omega t)\,dt, \qquad \hat{f}_s(\omega) = \int_0^{\infty} f(t)\sin(\omega t)\,dt,$$
+each inverted with prefactor $\dfrac{2}{\pi}\int_0^\infty (\cdot)\,d\omega$.`,
+          },
+          {
+            id: '8-4-properties',
+            heading: 'Operational Rules: Shift, Scaling, and Algebraic Differentiation',
+            bodyTex: String.raw`Every differential equation in $t$ becomes a simple algebraic equation in $\omega$ once transformed (assuming $f(t) \to 0$ as $|t| \to \infty$):
+\begin{align*}
+\text{Time Shift:} \qquad \mathcal{F}\{f(t - t_0)\} &= e^{-i\omega t_0}\,\hat{f}(\omega), \\
+\text{Frequency Modulation:} \qquad \mathcal{F}\{e^{i\omega_0 t} f(t)\} &= \hat{f}(\omega - \omega_0), \\
+\text{Scaling } (a \neq 0): \qquad \mathcal{F}\{f(at)\} &= \dfrac{1}{|a|}\,\hat{f}\!\left(\dfrac{\omega}{a}\right), \\
+\text{Differentiation:} \qquad \mathcal{F}\!\left\{f^{(n)}(t)\right\} &= (i\omega)^n\,\hat{f}(\omega), \\
+\text{Frequency Derivative:} \qquad \mathcal{F}\{t\,f(t)\} &= i\,\dfrac{d\hat{f}}{d\omega}.
+\end{align*}
+Notice the **Scaling Reciprocity**: compressing a signal in time ($|a| > 1$) automatically **stretches** its frequency spectrum by $|a|$ while reducing peak height by $1/|a|$!`,
+          },
+          {
+            id: '8-4-delta',
+            heading: 'Fourier Representation of the Dirac Delta Distribution',
+            bodyTex: String.raw`Formally transforming the impulse $\delta(t - t_0)$ (which sifts out the value at $t = t_0$) gives:
+$$\mathcal{F}\{\delta(t - t_0)\} = \int_{-\infty}^{\infty} \delta(t - t_0)e^{-i\omega t}\,dt = e^{-i\omega t_0} \qquad (\text{for } t_0 = 0, \; \mathcal{F}\{\delta(t)\} = 1).$$
+Inverting this relation yields the **Fourier integral representation of the Dirac delta**, indispensable throughout quantum scattering and Green's functions:
+$$\delta(t - t_0) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} e^{i\omega(t - t_0)}\,d\omega, \qquad \text{and symmetrically } \mathcal{F}\{1\} = 2\pi\,\delta(\omega).$$`,
+          },
+        ],
+        visualId: 'fourier-transform-pairs',
+        workedExamples: [
+          {
+            id: 'ex-8-4-1',
+            number: 'Example 8.4.1',
+            title: String.raw`Fourier Transform of a Gaussian (Completing the Square)`,
+            promptTex: String.raw`Evaluate the Fourier transform of the normalized or unnormalized Gaussian $f(t) = e^{-a t^2}$ ($a > 0$) by completing the square in the exponent.`,
+            stepsNote: String.raw`Recall the Gaussian integral $\int_{-\infty}^\infty e^{-a u^2}\,du = \sqrt{\pi/a}$ from Chapter 4.`,
+            solutionTex: String.raw`Write out the Fourier integral and combine the exponents:
+$$\hat{f}(\omega) = \int_{-\infty}^{\infty} e^{-a t^2 - i\omega t}\,dt = \int_{-\infty}^{\infty} \exp\!\left[-a\left(t + \dfrac{i\omega}{2a}\right)^2 - \dfrac{\omega^2}{4a}\right]dt.$$
+Factoring out $e^{-\omega^2/(4a)}$ (independent of $t$) and shifting the contour back to the real line (justified by Cauchy's theorem since the integrand decays rapidly as $|\operatorname{Re} t| \to \infty$):
+$$\hat{f}(\omega) = e^{-\omega^2/(4a)}\int_{-\infty}^{\infty} e^{-a u^2}\,du = \sqrt{\dfrac{\pi}{a}}\,e^{-\omega^2/(4a)}.$$
+Thus the Fourier transform of a Gaussian of variance $\sigma_t^2 = \frac{1}{2a}$ is **another Gaussian** of inverse variance $\sigma_\omega^2 = 2a$!`,
+          },
+          {
+            id: 'ex-8-4-2',
+            number: 'Example 8.4.2',
+            title: String.raw`FT-NMR Free-Induction Decay and Lorentzian Lineshapes`,
+            promptTex: String.raw`In pulsed NMR spectroscopy, a nuclear spin precessing at Larmor frequency $\omega_0$ with transverse relaxation rate $a = 1/T_2^*$ produces the causal FID signal
+$$f(t) = u(t)\,e^{-a t}\cos(\omega_0 t) \qquad (a > 0),$$
+where $u(t)$ is the unit step ($u(t) = 1$ for $t \ge 0$, $0$ for $t < 0$). Compute $\hat{f}(\omega)$, separate its real (**absorption**) and imaginary (**dispersion**) parts near $\omega \approx \omega_0$, and find the full width at half maximum (FWHM).`,
+            solutionTex: String.raw`\textbf{Step 1: Transform the causal exponential first.}
+For $g(t) = u(t)e^{-a t}$:
+$$\hat{g}(\omega) = \int_0^{\infty} e^{-(a + i\omega)t}\,dt = \dfrac{1}{a + i\omega} = \dfrac{a - i\omega}{a^2 + \omega^2}.$$
+
+\textbf{Step 2: Apply frequency modulation $\cos(\omega_0 t) = \frac{1}{2}(e^{i\omega_0 t} + e^{-i\omega_0 t})$.}
+$$\hat{f}(\omega) = \dfrac{1}{2}\Bigl[\hat{g}(\omega - \omega_0) + \hat{g}(\omega + \omega_0)\Bigr] = \dfrac{1}{2}\left[\dfrac{a - i(\omega - \omega_0)}{a^2 + (\omega - \omega_0)^2} + \dfrac{a - i(\omega + \omega_0)}{a^2 + (\omega + \omega_0)^2}\right].$$
+
+\textbf{Step 3: Isolate the positive-frequency NMR resonance peak ($\omega \approx +\omega_0$).}
+- **Absorption spectrum** (real part): $A(\omega) = \dfrac{1}{2}\dfrac{a}{a^2 + (\omega - \omega_0)^2}$, a classic **Lorentzian** peaking at $\omega = \omega_0$ with half-maximum at $|\omega - \omega_0| = a$, giving $\text{FWHM} = 2a = \dfrac{2}{T_2^*}$.
+- **Dispersion spectrum** (imaginary part): $D(\omega) = -\dfrac{1}{2}\dfrac{\omega - \omega_0}{a^2 + (\omega - \omega_0)^2}$.`,
+          },
+          {
+            id: 'ex-8-4-3',
+            number: 'Example 8.4.3',
+            title: String.raw`Solving a 1D Screened Potential ODE via Fourier Transform`,
+            promptTex: String.raw`Use the spatial Fourier transform $\hat{G}(k) = \int_{-\infty}^\infty G(x)e^{-i k x}\,dx$ to solve the 1D screened Helmholtz equation
+$$-\dfrac{d^2 G}{dx^2} + \kappa^2 G(x) = \delta(x) \qquad (\kappa > 0, \; G(\pm\infty) = 0).$$`,
+            solutionTex: String.raw`\textbf{Step 1: Transform the ODE into algebra.}
+Using $\mathcal{F}\{G''(x)\} = (ik)^2 \hat{G}(k) = -k^2\hat{G}(k)$ and $\mathcal{F}\{\delta(x)\} = 1$:
+$$(k^2 + \kappa^2)\hat{G}(k) = 1 \implies \hat{G}(k) = \dfrac{1}{k^2 + \kappa^2}.$$
+
+\textbf{Step 2: Identify the inverse transform from the symmetric exponential pair.}
+Compute the forward transform of $e^{-\kappa|x|}$:
+$$\int_{-\infty}^{\infty} e^{-\kappa|x|}e^{-ikx}\,dx = \int_{-\infty}^{0} e^{(\kappa - ik)x}\,dx + \int_0^{\infty} e^{-(\kappa + ik)x}\,dx = \dfrac{1}{\kappa - ik} + \dfrac{1}{\kappa + ik} = \dfrac{2\kappa}{k^2 + \kappa^2}.$$
+Dividing by $2\kappa$ matches $\hat{G}(k)$ identically, giving the exact Yukawa/screened Green's function:
+$$G(x) = \dfrac{1}{2\kappa}\,e^{-\kappa|x|}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-8-4-1',
+            number: '8.4.1',
+            title: String.raw`Boxcar Pulse and Sinc Spectrum`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Compute the Fourier transform $\hat{f}(\omega)$ of the rectangular pulse $f(t) = 1$ for $|t| \le T$ and $0$ for $|t| > T$ ($T > 0$). Where are the zeros of $\hat{f}(\omega)$?`,
+            hintTex: String.raw`Integrate $e^{-i\omega t}$ directly from $-T$ to $T$ and convert to $\sin(\omega T)$.`,
+            solutionTex: String.raw`For $\omega \neq 0$:
+$$\hat{f}(\omega) = \int_{-T}^{T} e^{-i\omega t}\,dt = \dfrac{e^{i\omega T} - e^{-i\omega T}}{i\omega} = \dfrac{2\sin(\omega T)}{\omega} = 2T\,\operatorname{sinc}(\omega T),$$
+where $\operatorname{sinc}(u) \equiv \dfrac{\sin u}{u}$, and at $\omega = 0$, $\hat{f}(0) = 2T$. Zeros occur whenever $\omega T = n\pi$ ($n = \pm 1, \pm 2, \dots$), i.e. $\omega_n = \pm n\pi/T$.`,
+          },
+          {
+            id: 'prob-8-4-2',
+            number: '8.4.2',
+            title: String.raw`Double-Sided Exponential & Duality Inversion`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Using $\mathcal{F}\{e^{-a|t|}\} = \dfrac{2a}{a^2 + \omega^2}$ ($a > 0$) and the Fourier Inversion Formula, deduce the Fourier transform of the Lorentzian function $h(t) = \dfrac{1}{a^2 + t^2}$.`,
+            hintTex: String.raw`Write the inverse integral for $e^{-a|x|}$ and swap the dummy variable names $(x, \omega) \leftrightarrow (\omega, t)$.`,
+            solutionTex: String.raw`By Fourier inversion of $\dfrac{2a}{a^2 + \omega^2}$:
+$$e^{-a|x|} = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \dfrac{2a}{a^2 + \omega^2}e^{i\omega x}\,d\omega \implies \int_{-\infty}^{\infty} \dfrac{e^{i\omega x}}{a^2 + \omega^2}\,d\omega = \dfrac{\pi}{a}e^{-a|x|}.$$
+Renaming $\omega \to t$ and $x \to -\omega$ (noting $|- \omega| = |\omega|$) yields:
+$$\mathcal{F}\!\left\{\dfrac{1}{a^2 + t^2}\right\} = \int_{-\infty}^{\infty} \dfrac{e^{-i\omega t}}{a^2 + t^2}\,dt = \dfrac{\pi}{a}\,e^{-a|\omega|}.$$`,
+          },
+          {
+            id: 'prob-8-4-3',
+            number: '8.4.3',
+            title: String.raw`Fourier Cosine Transform Integral Evaluation`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Use the Fourier cosine transform pair $f(t) = e^{-a t}$ ($t \ge 0$, $a > 0$) $\longleftrightarrow \hat{f}_c(\omega) = \dfrac{a}{a^2 + \omega^2}$ and its inverse formula $f(t) = \dfrac{2}{\pi}\int_0^\infty \hat{f}_c(\omega)\cos(\omega t)\,d\omega$ to evaluate $\displaystyle\int_0^{\infty}\dfrac{\cos(\omega t)}{a^2 + \omega^2}\,d\omega$ ($t \ge 0$).`,
+            solutionTex: String.raw`Verify $\hat{f}_c(\omega) = \int_0^\infty e^{-a t}\cos(\omega t)\,dt = \operatorname{Re}\int_0^\infty e^{-(a - i\omega)t}\,dt = \dfrac{a}{a^2 + \omega^2}$.
+Applying the Fourier cosine inversion formula at any $t \ge 0$ immediately gives:
+$$e^{-a t} = \dfrac{2}{\pi}\int_0^\infty \dfrac{a\cos(\omega t)}{a^2 + \omega^2}\,d\omega \implies \int_0^{\infty}\dfrac{\cos(\omega t)}{a^2 + \omega^2}\,d\omega = \dfrac{\pi}{2a}\,e^{-a t}.$$`,
+          },
+          {
+            id: 'prob-8-4-4',
+            number: '8.4.4',
+            title: String.raw`Dirac Delta Sifting & Momentum-Space Eigenfunction`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate the Fourier transforms of (a) $f(t) = \cos(\omega_0 t)$ and (b) $g(t) = \delta'(t - t_0)$ (using $\int \delta'(t - t_0)\phi(t)\,dt = -\phi'(t_0)$).`,
+            solutionTex: String.raw`\textbf{Part (a):} Using $\mathcal{F}\{e^{\pm i\omega_0 t}\} = 2\pi\delta(\omega \mp \omega_0)$:
+$$\mathcal{F}\{\cos(\omega_0 t)\} = \pi\bigl[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\bigr].$$
+
+\textbf{Part (b):} Integrating against $e^{-i\omega t}$ by parts (or using $\mathcal{F}\{\delta'\} = i\omega\,\mathcal{F}\{\delta\}$):
+$$\mathcal{F}\{\delta'(t - t_0)\} = -\left.\dfrac{d}{dt}\bigl(e^{-i\omega t}\bigr)\right|_{t = t_0} = i\omega\,e^{-i\omega t_0}.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Continuous Fourier Transform Pair',
+            formulaTex: String.raw`\displaystyle \hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-i\omega t}\,dt, \qquad f(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \hat{f}(\omega)e^{i\omega t}\,d\omega`,
+            conditionNote: String.raw`Asymmetric angular-frequency convention ($\omega = 2\pi\nu$)`,
+          },
+          {
+            name: 'Shift, Scaling & Differentiation',
+            formulaTex: String.raw`\displaystyle \mathcal{F}\{f(at - t_0)\} = \dfrac{e^{-i\omega t_0/a}}{|a|}\hat{f}\!\left(\dfrac{\omega}{a}\right), \qquad \mathcal{F}\{f^{(n)}(t)\} = (i\omega)^n\hat{f}(\omega)`,
+            conditionNote: String.raw`Time compression stretches frequency bandwidth inversely`,
+          },
+          {
+            name: 'Gaussian, Boxcar, and Exponential Pairs',
+            formulaTex: String.raw`\displaystyle e^{-a t^2} \leftrightarrow \sqrt{\dfrac{\pi}{a}}e^{-\omega^2/(4a)}, \qquad e^{-a|t|} \leftrightarrow \dfrac{2a}{a^2+\omega^2}, \qquad u(t)e^{-at} \leftrightarrow \dfrac{1}{a+i\omega}`,
+            conditionNote: String.raw`All assume $a > 0$; $u(t)e^{-at}\cos(\omega_0 t)$ yields Lorentzian NMR peaks`,
+          },
+          {
+            name: 'Dirac Delta Integral Identity',
+            formulaTex: String.raw`\displaystyle \delta(t - t_0) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} e^{i\omega(t - t_0)}\,d\omega`,
+            conditionNote: String.raw`Equivalently $\mathcal{F}\{\delta(t - t_0)\} = e^{-i\omega t_0}$ and $\mathcal{F}\{1\} = 2\pi\delta(\omega)$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Dropping the $\dfrac{1}{2\pi}$ factor in the inverse Fourier transform (or doubling it by mixing symmetric $1/\sqrt{2\pi}$ formulas with asymmetric formulas).`,
+          String.raw`Missing the absolute value $|a|$ in the scaling theorem $\mathcal{F}\{f(at)\} = \dfrac{1}{|a|}\hat{f}(\omega/a)$ when $a < 0$.`,
+          String.raw`Confusing the one-sided causal decay $u(t)e^{-at}$ (complex transform $\frac{1}{a+i\omega}$, absorption + dispersion) with the two-sided symmetric decay $e^{-a|t|}$ (purely real Lorentzian $\frac{2a}{a^2+\omega^2}$).`,
+        ],
+      },
+      {
+        id: '8-5',
+        chapterNumber: 8,
+        sectionCode: '8.5',
+        title: "Convolution Theorem, Plancherel's Theorem, and Heisenberg Uncertainty",
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['8-4', '4-3'],
+        chemistryConnections: [
+          {
+            pageId: 'spectrophotometry',
+            label: 'Spectrophotometry & Beer–Lambert',
+            context: 'Instrumental slit-function convolution, Voigt (Gaussian * Lorentzian) profiles, and apodization windowing.',
+          },
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals 3D',
+            context: 'Position–momentum Fourier duality psi(x) <-> phi(p) and the Heisenberg uncertainty bound Delta x Delta p >= hbar/2.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Compute convolutions $(f * g)(t) = \int_{-\infty}^\infty f(\tau)g(t - \tau)\,d\tau$ directly and verify commutativity, associativity, and broadening of support.`,
+          String.raw`Apply the Convolution Theorem $\mathcal{F}\{f * g\} = \hat{f}(\omega)\hat{g}(\omega)$ and its dual windowing theorem $\mathcal{F}\{f\cdot g\} = \frac{1}{2\pi}(\hat{f} * \hat{g})$ to spectroscopy and apodization.`,
+          String.raw`Use Plancherel's inner-product identity to evaluate difficult squared-magnitude integrals in one line.`,
+          String.raw`Derive the Heisenberg–Gabor bandwidth uncertainty relation $\Delta x\,\Delta p \ge \hbar/2$ (and $\Delta\nu\,\Delta t \ge \frac{1}{4\pi}$) and show Gaussians uniquely achieve equality.`,
+        ],
+        overviewTex: String.raw`Every real spectrometer blurs an ideal narrow spectral line by its finite slit width or laser linewidth, an operation described mathematically by **convolution** $(f * g)$. Calculating a convolution integral directly can be tedious, yet the **Convolution Theorem** turns it into ordinary pointwise multiplication in Fourier space! Conversely, multiplying a time-domain interferogram by an apodization window $w(t)$ smears sharp features in frequency by $\hat{w}(\omega)$.
+
+Combined with **Plancherel's Theorem** (the continuous analog of Parseval's energy theorem), Fourier duality yields one of the deepest theorems in quantum mechanics and ultrafast spectroscopy: **no function and its Fourier transform can both be arbitrarily narrow**, establishing the Heisenberg uncertainty principle $\Delta x\,\Delta p \ge \hbar/2$.`,
+        lectureBlocks: [
+          {
+            id: '8-5-convolution',
+            heading: 'Convolution Integral and the Dual Convolution Theorems',
+            bodyTex: String.raw`The **convolution** of two functions $f$ and $g$ is the moving weighted overlap integral:
+$$(f * g)(t) = \int_{-\infty}^{\infty} f(\tau)\,g(t - \tau)\,d\tau = \int_{-\infty}^{\infty} f(t - \tau)\,g(\tau)\,d\tau = (g * f)(t).$$
+Taking the Fourier transform of $(f * g)$ and swapping integration order (via $u = t - \tau$, so $e^{-i\omega t} = e^{-i\omega\tau}e^{-i\omega u}$) yields the **Convolution Theorem**:
+\begin{align*}
+\mathcal{F}\{f * g\}(\omega) &= \hat{f}(\omega)\,\hat{g}(\omega) \qquad (\text{convolution in time} \iff \text{multiplication in frequency}), \\
+\mathcal{F}\{f \cdot g\}(\omega) &= \dfrac{1}{2\pi}(\hat{f} * \hat{g})(\omega) \qquad (\text{multiplication/windowing in time} \iff \text{convolution in frequency}).
+\end{align*}
+**Spectroscopy Link:**
+\begin{itemize}
+  \item **Voigt Line Profile:** Homogeneous lifetime broadening (Lorentzian) convolved with inhomogeneous Doppler broadening (Gaussian) gives a Voigt profile, whose Fourier transform is simply the **product** of an exponential $e^{-a|t|}$ and a Gaussian $e^{-\sigma^2 t^2/2}$!
+  \item **Apodization:** Multiplying an abruptly truncated FID ($w_{\text{box}}(t)$) by a decaying Gaussian/Hann window replaces $\operatorname{sinc}$ side-lobes with smooth, ripple-free lines at the cost of slight peak broadening.
+\end{itemize}`,
+          },
+          {
+            id: '8-5-plancherel',
+            heading: "Plancherel's Theorem and Spectral Power",
+            bodyTex: String.raw`\begin{theorem}[Plancherel's Inner-Product & Energy Identity]
+For square-integrable functions $f, g \in L^2(\mathbb{R})$ in the angular-frequency convention:
+$$\int_{-\infty}^{\infty} f(t)\overline{g(t)}\,dt = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \hat{f}(\omega)\overline{\hat{g}(\omega)}\,d\omega, \qquad \int_{-\infty}^{\infty} |f(t)|^2\,dt = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,d\omega.$$
+\end{theorem}
+In quantum mechanics, using the symmetric momentum-space transform $\tilde{\psi}(p) = \dfrac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^\infty \psi(x)e^{-i p x/\hbar}\,dx$, the $\frac{1}{2\pi}$ factor is absorbed symmetrically so $\int_{-\infty}^\infty |\psi(x)|^2\,dx = \int_{-\infty}^\infty |\tilde{\psi}(p)|^2\,dp = 1$ (total probability is preserved identically between position and momentum representations!).`,
+          },
+          {
+            id: '8-5-uncertainty',
+            heading: 'Fourier Duality and the Heisenberg Uncertainty Principle',
+            bodyTex: String.raw`For any normalized wavefunction $\psi(x)$ centered at $\langle x \rangle = 0$ and $\langle p \rangle = 0$, the position and momentum standard deviations are $\Delta x = \sqrt{\int x^2 |\psi(x)|^2\,dx}$ and $\Delta p = \sqrt{\int p^2 |\tilde{\psi}(p)|^2\,dp}$. Because multiplication by $p$ in momentum space corresponds to the operator $-i\hbar\frac{d}{dx}$ in position space:
+$$\Delta p^2 = \int_{-\infty}^{\infty} |p\,\tilde{\psi}(p)|^2\,dp = \hbar^2 \int_{-\infty}^{\infty} |\psi'(x)|^2\,dx \qquad (\text{by Plancherel}).$$
+Applying the **Cauchy–Schwarz inequality** to $x\psi$ and $\psi'$ gives the celebrated **Heisenberg–Weyl Uncertainty Inequality**:
+$$\Delta x\,\Delta p = \hbar\sqrt{\int |x\psi|^2\,dx \int |\psi'|^2\,dx} \ge \hbar\left|\operatorname{Re}\int_{-\infty}^{\infty} x\overline{\psi(x)}\psi'(x)\,dx\right| = \dfrac{\hbar}{2}\left|\int_{-\infty}^{\infty} x\dfrac{d}{dx}|\psi(x)|^2\,dx\right| = \dfrac{\hbar}{2}.$$
+Equality holds if and only if $\psi'(x) = -c x\psi(x)$ ($c > 0$), i.e., **uniquely for Gaussian wavepackets**! Analogously, in ultrafast laser spectroscopy and FT-NMR, time duration $\Delta t$ and frequency bandwidth $\Delta\omega$ obey $\Delta\omega\,\Delta t \ge \frac{1}{2}$ ($\Delta\nu\,\Delta t \ge \frac{1}{4\pi}$): shorter femtosecond pulses necessarily span a broader spectrum of colors.`,
+          },
+        ],
+        visualId: 'fourier-convolution-uncertainty',
+        workedExamples: [
+          {
+            id: 'ex-8-5-1',
+            number: 'Example 8.5.1',
+            title: String.raw`Self-Convolution of a Boxcar Slit Function ($\Pi * \Pi \to \text{Triangle}$)`,
+            promptTex: String.raw`Let $\Pi_a(t) = 1$ for $|t| \le a$ and $0$ otherwise ($a > 0$). Compute the self-convolution $(\Pi_a * \Pi_a)(t)$ directly, and check that its Fourier transform matches $[\hat{\Pi}_a(\omega)]^2 = \dfrac{4\sin^2(\omega a)}{\omega^2}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Overlap geometry.}
+By definition, $(\Pi_a * \Pi_a)(t) = \int_{-\infty}^\infty \Pi_a(\tau)\Pi_a(t - \tau)\,d\tau$ measures the overlap length of the fixed interval $[-a, a]$ and the shifted interval $[t - a, t + a]$:
+- If $|t| \ge 2a$: the two intervals do not overlap, so $(\Pi_a * \Pi_a)(t) = 0$.
+- If $0 \le t \le 2a$: overlap is $[t - a, a]$ of length $a - (t - a) = 2a - t$.
+- If $-2a \le t < 0$: overlap is $[-a, t + a]$ of length $2a + t$.
+Combined: $(\Pi_a * \Pi_a)(t) = \max(0,\, 2a - |t|)$, a **symmetric triangular slit function** of height $2a$ and base $[-2a, 2a]$!
+
+\textbf{Step 2: Verify the Convolution Theorem.}
+By Problem 8.4.1, $\hat{\Pi}_a(\omega) = \dfrac{2\sin(\omega a)}{\omega}$. Transforming the triangle $2a - |t|$ on $[-2a, 2a]$ via integration by parts twice:
+$$\int_{-2a}^{2a} (2a - |t|)e^{-i\omega t}\,dt = 2\int_0^{2a}(2a - t)\cos(\omega t)\,dt = \dfrac{2(1 - \cos(2\omega a))}{\omega^2} = \dfrac{4\sin^2(\omega a)}{\omega^2} = \bigl[\hat{\Pi}_a(\omega)\bigr]^2.$$`,
+          },
+          {
+            id: 'ex-8-5-2',
+            number: 'Example 8.5.2',
+            title: String.raw`Gaussian Convolution Broadening (Variances Add!)`,
+            promptTex: String.raw`Two normalized Gaussians $g_1(t) = \dfrac{1}{\sqrt{2\pi}\sigma_1}e^{-t^2/(2\sigma_1^2)}$ and $g_2(t) = \dfrac{1}{\sqrt{2\pi}\sigma_2}e^{-t^2/(2\sigma_2^2)}$ represent Doppler broadening and instrument resolution. Use the Convolution Theorem to prove in three lines that $g_1 * g_2$ is a normalized Gaussian with variance $\sigma_{\mathrm{total}}^2 = \sigma_1^2 + \sigma_2^2$.`,
+            solutionTex: String.raw`From Example 8.4.1 with $a = \dfrac{1}{2\sigma_k^2}$ (noting $\frac{1}{\sqrt{2\pi}\sigma_k}\sqrt{\frac{\pi}{1/(2\sigma_k^2)}} = 1$):
+$$\hat{g}_1(\omega) = e^{-\sigma_1^2 \omega^2 / 2}, \qquad \hat{g}_2(\omega) = e^{-\sigma_2^2 \omega^2 / 2}.$$
+By the Convolution Theorem:
+$$\mathcal{F}\{g_1 * g_2\}(\omega) = \hat{g}_1(\omega)\hat{g}_2(\omega) = \exp\!\left(-\dfrac{(\sigma_1^2 + \sigma_2^2)\omega^2}{2}\right).$$
+Inverting immediately reveals a Gaussian of standard deviation $\sigma_{\mathrm{total}} = \sqrt{\sigma_1^2 + \sigma_2^2}$:
+$$(g_1 * g_2)(t) = \dfrac{1}{\sqrt{2\pi(\sigma_1^2 + \sigma_2^2)}}\exp\!\left(-\dfrac{t^2}{2(\sigma_1^2 + \sigma_2^2)}\right).$$`,
+          },
+          {
+            id: 'ex-8-5-3',
+            number: 'Example 8.5.3',
+            title: String.raw`Evaluating Tough Improper Integrals via Plancherel's Theorem`,
+            promptTex: String.raw`Use Plancherel's Theorem $\displaystyle\int_{-\infty}^\infty |f(t)|^2\,dt = \dfrac{1}{2\pi}\int_{-\infty}^\infty |\hat{f}(\omega)|^2\,d\omega$ together with known Fourier transform pairs to evaluate:
+(a) $\displaystyle\int_{-\infty}^{\infty} \dfrac{\sin^2(a t)}{t^2}\,dt$ ($a > 0$);
+(b) $\displaystyle\int_{-\infty}^{\infty} \dfrac{dx}{(x^2 + a^2)^2}$ ($a > 0$).`,
+            solutionTex: String.raw`\textbf{Part (a):} Take $f(t) = \Pi_a(t)$ (height $1$ on $[-a, a]$), so $\hat{f}(\omega) = \dfrac{2\sin(\omega a)}{\omega}$. By Plancherel:
+$$\int_{-a}^{a} 1^2\,dt = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \dfrac{4\sin^2(\omega a)}{\omega^2}\,d\omega \implies 2a = \dfrac{2}{\pi}\int_{-\infty}^{\infty}\dfrac{\sin^2(a t)}{t^2}\,dt \implies \int_{-\infty}^{\infty}\dfrac{\sin^2(a t)}{t^2}\,dt = \pi a.$$
+
+\textbf{Part (b):} Take $f(x) = e^{-a|x|}$ ($a > 0$), whose transform is $\hat{f}(k) = \dfrac{2a}{k^2 + a^2}$. By Plancherel:
+$$\int_{-\infty}^{\infty} e^{-2a|x|}\,dx = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \dfrac{4a^2}{(k^2 + a^2)^2}\,dk.$$
+The LHS equals $2\int_0^\infty e^{-2ax}\,dx = \dfrac{1}{a}$. Thus:
+$$\dfrac{1}{a} = \dfrac{2a^2}{\pi}\int_{-\infty}^{\infty}\dfrac{dx}{(x^2 + a^2)^2} \implies \int_{-\infty}^{\infty}\dfrac{dx}{(x^2 + a^2)^2} = \dfrac{\pi}{2a^3}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-8-5-1',
+            number: '8.5.1',
+            title: String.raw`Convolving Two Normalized Lorentzians (Widths Add Linearly!)`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Let $L_a(t) = \dfrac{a/\pi}{t^2 + a^2}$ and $L_b(t) = \dfrac{b/\pi}{t^2 + b^2}$ ($a, b > 0$). Use $\mathcal{F}\{L_a\} = e^{-a|\omega|}$ and the Convolution Theorem to show that $(L_a * L_b)(t) = L_{a+b}(t)$, meaning homogeneous Lorentzian linewidths add **linearly** ($a + b$) rather than in quadrature!`,
+            hintTex: String.raw`Multiply $\hat{L}_a(\omega)\hat{L}_b(\omega) = e^{-(a+b)|\omega|}$ and invert.`,
+            solutionTex: String.raw`From Problem 8.4.2, $\mathcal{F}\!\left\{\dfrac{1}{t^2 + a^2}\right\} = \dfrac{\pi}{a}e^{-a|\omega|}$, so $\hat{L}_a(\omega) = e^{-a|\omega|}$ and $\hat{L}_b(\omega) = e^{-b|\omega|}$. Multiplying in Fourier space:
+$$\mathcal{F}\{L_a * L_b\}(\omega) = e^{-a|\omega|}e^{-b|\omega|} = e^{-(a+b)|\omega|} = \hat{L}_{a+b}(\omega).$$
+By uniqueness of the Fourier transform, $(L_a * L_b)(t) = L_{a+b}(t) = \dfrac{(a+b)/\pi}{t^2 + (a+b)^2}$.`,
+          },
+          {
+            id: 'prob-8-5-2',
+            number: '8.5.2',
+            title: String.raw`Direct Convolution of Two Causal Exponentials`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`For consecutive irreversible reaction kinetics $A \xrightarrow{k} B$ ($u(t)e^{-k t}$ convolved with itself, $k > 0$), compute $(f * f)(t)$ for $f(t) = u(t)e^{-kt}$ directly and verify that its Fourier transform equals $\dfrac{1}{(k + i\omega)^2}$.`,
+            solutionTex: String.raw`For $t < 0$, the integrand $u(\tau)u(t - \tau)$ vanishes identically. For $t \ge 0$, the overlap is $0 \le \tau \le t$:
+$$(f * f)(t) = \int_0^t e^{-k\tau}e^{-k(t-\tau)}\,d\tau = e^{-kt}\int_0^t 1\,d\tau = t\,e^{-kt}\,u(t).$$
+Transforming via $\mathcal{F}\{t\,f(t)\} = i\dfrac{d}{d\omega}\left(\dfrac{1}{k + i\omega}\right) = i\left(\dfrac{-i}{(k+i\omega)^2}\right) = \dfrac{1}{(k + i\omega)^2} = [\hat{f}(\omega)]^2$.`,
+          },
+          {
+            id: 'prob-8-5-3',
+            number: '8.5.3',
+            title: String.raw`Bandwidth–Duration Product of a Femtosecond Gaussian Laser Pulse`,
+            difficulty: 'Standard',
+            promptTex: String.raw`A Gaussian laser pulse has electric-field envelope $E(t) \propto e^{-t^2/(4\sigma_t^2)}$ (so intensity $|E(t)|^2$ has standard deviation $\sigma_t = 25\text{ fs}$). Compute the minimum root-mean-square angular-frequency spread $\sigma_\omega$ and ordinary-frequency spread $\sigma_\nu = \sigma_\omega/(2\pi)$ in terahertz ($\text{THz}$).`,
+            solutionTex: String.raw`By Fourier duality with intensity probability density $\propto |E(t)|^2 = e^{-t^2/(2\sigma_t^2)}$:
+- $|E(t)|^2$ has $\sigma_t = 25\times 10^{-15}\text{ s}$.
+- Its Fourier transform $\hat{E}(\omega) \propto e^{-\sigma_t^2 \omega^2}$ gives intensity spectrum $|\hat{E}(\omega)|^2 \propto e^{-2\sigma_t^2\omega^2} = e^{-\omega^2/(2\sigma_\omega^2)}$ with $\sigma_\omega = \dfrac{1}{2\sigma_t}$ (saturating $\sigma_t\,\sigma_\omega = \frac{1}{2}$).
+Therefore:
+$$\sigma_\omega = \dfrac{1}{2(25\times 10^{-15}\text{ s})} = 2.0\times 10^{13}\text{ rad s}^{-1}, \qquad \sigma_\nu = \dfrac{\sigma_\omega}{2\pi} \approx 3.18\text{ THz}.$$`,
+          },
+          {
+            id: 'prob-8-5-4',
+            number: '8.5.4',
+            title: String.raw`Uncertainty Product for a Non-Gaussian Hydrogen-like 1D Exponential`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Consider the normalized cusp wavefunction $\psi(x) = \sqrt{\alpha}\,e^{-\alpha|x|}$ ($\alpha > 0$). Compute $\Delta x$, its momentum wavefunction $\tilde{\psi}(p) = \dfrac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^\infty \psi(x)e^{-ipx/\hbar}\,dx$, $\Delta p$, and verify strictly that $\Delta x\,\Delta p > \dfrac{\hbar}{2}$.`,
+            hintTex: String.raw`Evaluate $\Delta x^2 = 2\alpha\int_0^\infty x^2 e^{-2\alpha x}\,dx$, and get $\Delta p^2$ via $\hbar^2 \int |\psi'(x)|^2\,dx$ or directly from the Lorentzian $|\tilde{\psi}(p)|^2$!`,
+            solutionTex: String.raw`\textbf{Step 1: Position spread $\Delta x$.} By symmetry ($\langle x \rangle = 0$):
+$$\Delta x^2 = 2\alpha\int_0^{\infty} x^2 e^{-2\alpha x}\,dx = 2\alpha\cdot\dfrac{2!}{(2\alpha)^3} = \dfrac{1}{2\alpha^2} \implies \Delta x = \dfrac{1}{\sqrt{2}\,\alpha}.$$
+
+\textbf{Step 2: Momentum wavefunction and $\Delta p$.}
+$$\tilde{\psi}(p) = \sqrt{\dfrac{\alpha}{2\pi\hbar}}\cdot\dfrac{2\alpha}{\alpha^2 + (p/\hbar)^2} \implies |\tilde{\psi}(p)|^2 = \dfrac{2\alpha^3\hbar^3}{\pi\bigl(\alpha^2\hbar^2 + p^2\bigr)^2}.$$
+Even faster via Plancherel ($\psi'(x) = -\alpha\operatorname{sgn}(x)\psi(x)$, so $|\psi'(x)|^2 = \alpha^2|\psi(x)|^2$ everywhere except the isolated cusp $x = 0$):
+$$\Delta p^2 = \hbar^2\int_{-\infty}^{\infty} |\psi'(x)|^2\,dx = \hbar^2\alpha^2\int_{-\infty}^{\infty}|\psi(x)|^2\,dx = \alpha^2\hbar^2 \implies \Delta p = \alpha\hbar.$$
+Multiplying gives $\Delta x\,\Delta p = \dfrac{\hbar}{\sqrt{2}} \approx 0.707\hbar > \dfrac{\hbar}{2}$, strictly exceeding the Gaussian minimum bound!`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Convolution & Fourier Convolution Theorem',
+            formulaTex: String.raw`\displaystyle (f * g)(t) = \int_{-\infty}^{\infty} f(\tau)g(t - \tau)\,d\tau, \qquad \mathcal{F}\{f * g\}(\omega) = \hat{f}(\omega)\,\hat{g}(\omega)`,
+            conditionNote: String.raw`Windowing dual: $\mathcal{F}\{f\cdot g\} = \frac{1}{2\pi}(\hat{f} * \hat{g})$`,
+          },
+          {
+            name: "Plancherel's Theorem",
+            formulaTex: String.raw`\displaystyle \int_{-\infty}^{\infty} |f(t)|^2\,dt = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,d\omega`,
+            conditionNote: String.raw`In symmetric quantum convention, $\int |\psi(x)|^2\,dx = \int |\tilde{\psi}(p)|^2\,dp$`,
+          },
+          {
+            name: 'Broadening Addition Laws',
+            formulaTex: String.raw`\displaystyle \sigma_{\text{Gauss}}^2 = \sigma_1^2 + \sigma_2^2 \quad (\text{quadrature}), \qquad \gamma_{\text{Lorentz}} = \gamma_1 + \gamma_2 \quad (\text{linear})`,
+            conditionNote: String.raw`Reflects multiplying $e^{-\sigma^2\omega^2/2}$ vs. $e^{-\gamma|\omega|}$ in Fourier space`,
+          },
+          {
+            name: 'Heisenberg / Bandwidth Uncertainty',
+            formulaTex: String.raw`\displaystyle \Delta x\,\Delta p \ge \dfrac{\hbar}{2}, \qquad \Delta t\,\Delta\omega \ge \dfrac{1}{2} \quad \left(\Delta t\,\Delta\nu \ge \dfrac{1}{4\pi}\right)`,
+            conditionNote: String.raw`Equality holds uniquely for Gaussian packets`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Evaluating $(f * g)(t)$ as $\int f(\tau)g(t + \tau)\,d\tau$ without flipping $g$ to $g(t - \tau)$ (that is cross-correlation, not convolution!).`,
+          String.raw`Assuming $\mathcal{F}\{f\cdot g\} = \hat{f}\cdot\hat{g}$ (pointwise multiplication transforms to \emph{convolution}, not pointwise multiplication!).`,
+          String.raw`Using $\Delta\nu\,\Delta t \ge 1$ instead of $\Delta\nu\,\Delta t \ge \frac{1}{4\pi}$ (or $\Delta\omega\,\Delta t \ge \frac{1}{2}$) when $\Delta t$ and $\Delta\omega$ are RMS standard deviations.`,
         ],
       },
     ],
@@ -6121,38 +8109,1213 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 9,
     title: 'Ordinary Differential Equations',
-    subtitle: 'First-order integrating factors, harmonic oscillators, resonance, and Laplace transforms.',
+    subtitle: 'First-order integrating factors, Wronskians, harmonic oscillators, driven resonance, Laplace transforms, coupled linear systems, and Runge–Kutta numerical methods.',
     sections: [
       {
         id: '9-1',
         chapterNumber: 9,
         sectionCode: '9.1',
         title: 'First-Order Separable, Exact, and Linear Integrating-Factor ODEs',
-        status: 'planned',
-        estimatedMinutes: 30,
+        status: 'published',
+        estimatedMinutes: 40,
         prerequisites: ['4-2', '5-1'],
         chemistryConnections: [
           {
             pageId: 'kinetics-lab',
             label: 'Chemical Kinetics Lab',
-            context: 'Consecutive A -> B -> C rate laws solved via integrating factors.',
+            context: 'First-order, second-order, logistic autocatalytic, and consecutive A -> B -> C rate equations.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Separating and integrating the Clausius-Clapeyron differential equation dP/dT = Delta H_vap / (R T^2) * P.',
           },
         ],
         learningObjectives: [
-          String.raw`Solve consecutive chemical reaction chains cleanly with integrating factor $\mu(t) = e^{k t}$.`,
+          String.raw`Interpret first-order initial-value problems $y' = f(t, y)$ geometrically via direction fields and state the Picard–Lindelöf local existence/uniqueness conditions.`,
+          String.raw`Solve separable, homogeneous ($y/x$), and Bernoulli ($y' + p(x)y = q(x)y^n$) differential equations cleanly.`,
+          String.raw`Compute the linear integrating factor $\mu(t) = \exp\!\left(\int p(t)\,dt\right)$ to solve $y' + p(t)y = q(t)$ for arbitrary rate forcing.`,
+          String.raw`Test for exactness $\partial M/\partial y = \partial N/\partial x$ and construct integrating factors $\mu(x)$ or $\mu(y)$ when an equation is inexact.`,
+        ],
+        overviewTex: String.raw`Nearly every dynamic law in chemistry and physics expresses a **rate of change** rather than an algebraic formula: reaction concentrations evolve via $d[A]/dt = -k[A]^n$, vapor pressures respond to temperature via $dP/dT = \Delta H_{\text{vap}} P/(RT^2)$, and radioactive nuclei decay exponentially. Solving these **first-order ordinary differential equations (ODEs)** turns differential rate laws into explicit time or temperature trajectories.
+
+In this section we organize first-order ODEs into five exact solution techniques: **separation of variables**, **linear integrating factors**, **exact differentials**, **inexact-to-exact multipliers**, and **homogeneous/Bernoulli substitutions**.`,
+        lectureBlocks: [
+          {
+            id: '9-1-direction-separable',
+            heading: 'Direction Fields, Uniqueness, and Separable Equations',
+            bodyTex: String.raw`An explicit first-order IVP takes the form:
+$$\dfrac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0.$$
+By the **Picard–Lindelöf Theorem**, if both $f$ and $\partial f/\partial y$ are continuous on an open rectangle containing $(x_0, y_0)$, then a **unique** local solution curve exists passing through $(x_0, y_0)$, meaning distinct integral curves never cross! (For example, $y' = 3y^{2/3}$ has $\partial f/\partial y = 2y^{-1/3}$ blowing up at $y = 0$, allowing both $y \equiv 0$ and $y = x^3$ through $(0,0)$.)
+
+When $f(x, y) = g(x)h(y)$ factors into functions of $x$ and $y$ alone, the ODE is **separable**:
+$$\int \dfrac{dy}{h(y)} = \int g(x)\,dx + C \qquad \bigl(\text{plus any constant equilibrium roots } h(y_*) = 0\bigr).$$`,
+          },
+          {
+            id: '9-1-integrating-factor',
+            heading: 'Linear First-Order ODEs and the Integrating Factor',
+            bodyTex: String.raw`Every linear first-order ODE can be written in standard form:
+$$\dfrac{dy}{dt} + p(t)\,y = q(t).$$
+We look for a positive multiplier $\mu(t)$ such that the left-hand side collapses into a single product-rule derivative $\dfrac{d}{dt}[\mu(t)y] = \mu(t)y' + \mu'(t)y$. Comparing with $\mu(t)y' + \mu(t)p(t)y$ requires $\mu'(t) = p(t)\mu(t)$, yielding the **integrating factor**:
+$$\mu(t) = \exp\!\left(\int p(t)\,dt\right) \implies \dfrac{d}{dt}\bigl[\mu(t)\,y(t)\bigr] = \mu(t)\,q(t) \implies y(t) = \dfrac{1}{\mu(t)}\left[\int \mu(t)q(t)\,dt + C\right].$$
+Notice that the general solution splits naturally into a **homogeneous decay term** $C/\mu(t)$ (set by initial condition) plus a **particular forced response** driven by $q(t)$.`,
+          },
+          {
+            id: '9-1-exact-bernoulli',
+            heading: 'Exact Equations, Integrating Multipliers, and Bernoulli Substitutions',
+            bodyTex: String.raw`A differential form $M(x, y)\,dx + N(x, y)\,dy = 0$ is **exact** on a simply connected domain if there exists a potential function $\Phi(x, y)$ with $d\Phi = M\,dx + N\,dy$ (matching Section 5.1 exact thermodynamics state functions!). By Clairaut's theorem on mixed partials, exactness holds if and only if:
+$$\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}, \qquad \text{with implicit solution } \Phi(x, y) = C.$$
+If $M_y \neq N_x$, an integrating factor depending purely on $x$ exists when $\dfrac{M_y - N_x}{N} = \psi(x)$ depends solely on $x$ (giving $\mu(x) = e^{\int \psi(x)\,dx}$); analogously, if $\dfrac{N_x - M_y}{M} = \chi(y)$ depends only on $y$, then $\mu(y) = e^{\int \chi(y)\,dy}$.
+
+Finally, two classic substitutions reduce nonlinear ODEs back to linear or separable forms:
+\begin{itemize}
+  \item \textbf{Homogeneous (Degree-$0$ Scaling):} If $y' = F(y/x)$, substitute $v = y/x$ ($y = vx$, $y' = v + x\,dv/dx$) to get the separable ODE $x\,dv/dx = F(v) - v$.
+  \item \textbf{Bernoulli ODE:} $y' + p(x)y = q(x)y^n$ ($n \neq 0, 1$) becomes linear via $u = y^{1-n}$:
+  $$\dfrac{du}{dx} + (1 - n)p(x)\,u = (1 - n)q(x).$$
+\end{itemize}`,
+          },
+        ],
+        visualId: 'ode-slope-integrating',
+        workedExamples: [
+          {
+            id: 'ex-9-1-1',
+            number: 'Example 9.1.1',
+            title: String.raw`Consecutive First-Order Reaction $A \xrightarrow{k_1} B \xrightarrow{k_2} C$`,
+            promptTex: String.raw`In chemical kinetics, reactant $A$ decays as $[A](t) = A_0 e^{-k_1 t}$ while intermediate $B$ satisfies
+$$\dfrac{d[B]}{dt} + k_2 [B] = k_1 A_0 e^{-k_1 t}, \qquad [B](0) = 0 \quad (k_1, k_2 > 0).$$
+Solve for $[B](t)$ using an integrating factor (considering both $k_2 \neq k_1$ and $k_2 = k_1$), and find the time $t_{\max}$ at which $[B]$ peaks.`,
+            stepsNote: String.raw`Always normalize to standard form $y' + p(t)y = q(t)$ before computing $\mu(t)$.`,
+            solutionTex: String.raw`\textbf{Step 1: Compute the integrating factor.}
+Here $p(t) = k_2$, so $\mu(t) = e^{\int k_2\,dt} = e^{k_2 t}$. Multiplying both sides:
+$$\dfrac{d}{dt}\bigl(e^{k_2 t}[B]\bigr) = k_1 A_0 e^{(k_2 - k_1)t}.$$
+
+\textbf{Step 2: Integrate both cases ($k_2 \neq k_1$ vs. $k_2 = k_1$).}
+- For $k_2 \neq k_1$:
+$$e^{k_2 t}[B](t) = \dfrac{k_1 A_0}{k_2 - k_1}e^{(k_2 - k_1)t} + C.$$
+Enforcing $[B](0) = 0$ gives $C = -\dfrac{k_1 A_0}{k_2 - k_1}$, yielding the classic Bateman equation:
+$$[B](t) = \dfrac{k_1 A_0}{k_2 - k_1}\bigl(e^{-k_1 t} - e^{-k_2 t}\bigr).$$
+- For $k_2 = k_1 = k$: $\dfrac{d}{dt}(e^{kt}[B]) = k A_0 \implies [B](t) = k A_0 t\,e^{-kt}$.
+
+\textbf{Step 3: Peak intermediate time $t_{\max}$.}
+Setting $\dfrac{d[B]}{dt} = 0$ when $k_2 \neq k_1$ requires $k_1 e^{-k_1 t_{\max}} = k_2 e^{-k_2 t_{\max}}$, so:
+$$t_{\max} = \dfrac{\ln(k_2/k_1)}{k_2 - k_1} \qquad (\text{and } t_{\max} = 1/k \text{ when } k_2 = k_1).$$`,
+          },
+          {
+            id: 'ex-9-1-2',
+            number: 'Example 9.1.2',
+            title: String.raw`Logistic Autocatalysis via Partial Fractions (and Bernoulli Check)`,
+            promptTex: String.raw`In autocatalytic kinetics ($A + B \xrightarrow{k} 2B$), conservation $[A] + [B] = C_{\text{tot}}$ gives the logistic ODE
+$$\dfrac{dy}{dt} = k\,y\,(C_{\text{tot}} - y), \qquad y(0) = y_0 \in (0, C_{\text{tot}}).$$
+Solve for $y(t)$ explicitly and locate its inflection point.`,
+            solutionTex: String.raw`\textbf{Step 1: Separate variables and decompose by partial fractions.}
+$$\dfrac{dy}{y(C_{\text{tot}} - y)} = k\,dt \implies \dfrac{1}{C_{\text{tot}}}\left(\dfrac{1}{y} + \dfrac{1}{C_{\text{tot}} - y}\right)dy = k\,dt.$$
+
+\textbf{Step 2: Integrate and solve for $y(t)$.}
+$$\ln\!\left(\dfrac{y}{C_{\text{tot}} - y}\right) = C_{\text{tot}}k t + \ln\!\left(\dfrac{y_0}{C_{\text{tot}} - y_0}\right) \implies \dfrac{y}{C_{\text{tot}} - y} = \dfrac{y_0}{C_{\text{tot}} - y_0}e^{C_{\text{tot}} k t}.$$
+Isolating $y(t)$ gives the sigmoidal logistic curve:
+$$y(t) = \dfrac{C_{\text{tot}}\,y_0}{y_0 + (C_{\text{tot}} - y_0)e^{-C_{\text{tot}}k t}}.$$
+(\emph{Bernoulli alternative:} Rewrite $y' - k C_{\text{tot}} y = -k y^2$ with $u = y^{-1}$, giving the linear ODE $u' + k C_{\text{tot}} u = k$!)
+
+\textbf{Step 3: Inflection point (maximum reaction rate).}
+By the chain rule, $y'' = k(C_{\text{tot}} - 2y)y' = 0 \implies y = C_{\text{tot}}/2$, where autocatalytic conversion rate peaks.`,
+          },
+          {
+            id: 'ex-9-1-3',
+            number: 'Example 9.1.3',
+            title: String.raw`Making an Inexact Differential Equation Exact`,
+            promptTex: String.raw`Test whether $(3xy + y^2)\,dx + (x^2 + xy)\,dy = 0$ is exact. If not, find an integrating factor $\mu(x)$ depending only on $x$ and solve the resulting exact equation implicitly.`,
+            solutionTex: String.raw`\textbf{Step 1: Test exactness.}
+Let $M = 3xy + y^2$ and $N = x^2 + xy$. Then $M_y = 3x + 2y$ while $N_x = 2x + y$. Since $M_y \neq N_x$, the ODE is **inexact**.
+
+\textbf{Step 2: Find $\mu(x)$.}
+Compute the ratio:
+$$\psi(x) = \dfrac{M_y - N_x}{N} = \dfrac{(3x + 2y) - (2x + y)}{x^2 + xy} = \dfrac{x + y}{x(x + y)} = \dfrac{1}{x},$$
+which depends cleanly on $x$ alone! Thus $\mu(x) = \exp\!\left(\int \frac{1}{x}\,dx\right) = x$.
+
+\textbf{Step 3: Solve the multiplied exact equation.}
+Multiplying by $x$ yields $(3x^2 y + x y^2)\,dx + (x^3 + x^2 y)\,dy = 0$. Checking: $\tilde{M}_y = 3x^2 + 2xy = \tilde{N}_x$. Integrating $\tilde{M}$ with respect to $x$:
+$$\Phi(x, y) = \int (3x^2 y + x y^2)\,dx = x^3 y + \dfrac{1}{2}x^2 y^2 + g(y).$$
+Matching $\Phi_y = x^3 + x^2 y + g'(y) = \tilde{N} = x^3 + x^2 y$ gives $g'(y) = 0$, so the general implicit solution is:
+$$x^3 y + \dfrac{1}{2}x^2 y^2 = C.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-1-1',
+            number: '9.1.1',
+            title: String.raw`Clausius–Clapeyron Phase Boundary Integration`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Integrating the ideal-gas Clausius–Clapeyron ODE $\dfrac{dP}{dT} = \dfrac{\Delta H_{\text{vap}}}{R T^2} P$ (with constant $\Delta H_{\text{vap}}$) from $(T_1, P_1)$ to $(T_2, P_2)$, derive $\ln(P_2/P_1)$ as a function of $T_1, T_2$.`,
+            hintTex: String.raw`Separate variables into $dP/P$ and $(\Delta H_{\text{vap}}/R) T^{-2}\,dT$.`,
+            solutionTex: String.raw`Separating variables and integrating between definite limits:
+$$\int_{P_1}^{P_2} \dfrac{dP}{P} = \dfrac{\Delta H_{\text{vap}}}{R}\int_{T_1}^{T_2} \dfrac{dT}{T^2} \implies \ln\!\left(\dfrac{P_2}{P_1}\right) = -\dfrac{\Delta H_{\text{vap}}}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right).$$`,
+          },
+          {
+            id: 'prob-9-1-2',
+            number: '9.1.2',
+            title: String.raw`Linear Variable-Coefficient Integrating Factor`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Solve the initial-value problem $x\,y' + 3y = 5x^2$ ($x > 0$), $y(1) = 2$.`,
+            hintTex: String.raw`First divide by $x$ to reach standard linear form $y' + (3/x)y = 5x$.`,
+            solutionTex: String.raw`Standard form: $y' + \dfrac{3}{x}y = 5x$, giving integrating factor $\mu(x) = e^{\int (3/x)\,dx} = x^3$.
+Multiplying through:
+$$\dfrac{d}{dx}\bigl(x^3 y\bigr) = 5x^4 \implies x^3 y = x^5 + C \implies y(x) = x^2 + \dfrac{C}{x^3}.$$
+Using $y(1) = 1 + C = 2 \implies C = 1$, so $y(x) = x^2 + x^{-3}$.`,
+          },
+          {
+            id: 'prob-9-1-3',
+            number: '9.1.3',
+            title: String.raw`Homogeneous Scaling Substitution`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Solve $\dfrac{dy}{dx} = \dfrac{x^2 + y^2}{xy}$ for $x, y > 0$ with $y(1) = 2$.`,
+            solutionTex: String.raw`Rewrite as $\dfrac{dy}{dx} = \dfrac{x}{y} + \dfrac{y}{x} = \dfrac{1}{v} + v$, where $v = y/x$ ($y = vx \implies y' = v + x\,dv/dx$).
+Substituting:
+$$v + x\dfrac{dv}{dx} = \dfrac{1}{v} + v \implies v\,dv = \dfrac{dx}{x}.$$
+Integrating gives $\frac{1}{2}v^2 = \ln x + C \implies y^2 = 2x^2(\ln x + C)$. Since $y(1) = 2$, $4 = 2(0 + C) \implies C = 2$, so $y(x) = x\sqrt{4 + 2\ln x}$.`,
+          },
+          {
+            id: 'prob-9-1-4',
+            number: '9.1.4',
+            title: String.raw`Bernoulli Equation with Square-Root Non-Linearity`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Solve the Bernoulli IVP $y' + \dfrac{1}{x}y = x\sqrt{y}$ ($x > 0$) subject to $y(1) = 4$.`,
+            solutionTex: String.raw`Here $n = 1/2$, so set $u = y^{1 - 1/2} = y^{1/2}$ ($u' = \frac{1}{2}y^{-1/2}y'$). Dividing the ODE by $2\sqrt{y}$:
+$$u' + \dfrac{1}{2x}u = \dfrac{x}{2}.$$
+The integrating factor is $\mu(x) = e^{\int dx/(2x)} = \sqrt{x}$:
+$$\dfrac{d}{dx}\bigl(\sqrt{x}\,u\bigr) = \dfrac{1}{2}x^{3/2} \implies \sqrt{x}\,u = \dfrac{1}{5}x^{5/2} + C \implies \sqrt{y} = \dfrac{x^2}{5} + \dfrac{C}{\sqrt{x}}.$$
+With $y(1) = 4 \implies 2 = \frac{1}{5} + C \implies C = \frac{9}{5}$, so $y(x) = \left(\dfrac{x^2}{5} + \dfrac{9}{5\sqrt{x}}\right)^2$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Linear First-Order Integrating Factor',
+            formulaTex: String.raw`\displaystyle y' + p(t)y = q(t) \implies \mu(t) = e^{\int p(t)\,dt}, \quad y(t) = \dfrac{1}{\mu(t)}\left[\int \mu(t)q(t)\,dt + C\right]`,
+            conditionNote: String.raw`Requires leading coefficient of $y'$ normalized to $1$`,
+          },
+          {
+            name: 'Exactness Criterion & Potential',
+            formulaTex: String.raw`\displaystyle M(x,y)\,dx + N(x,y)\,dy = 0 \text{ exact} \iff \dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}`,
+            conditionNote: String.raw`General solution is $\Phi(x,y) = C$ with $\Phi_x = M, \Phi_y = N$`,
+          },
+          {
+            name: 'Bernoulli & Homogeneous Substitutions',
+            formulaTex: String.raw`\displaystyle y' + p(x)y = q(x)y^n \xrightarrow{u = y^{1-n}} u' + (1-n)p(x)u = (1-n)q(x)`,
+            conditionNote: String.raw`For $y' = F(y/x)$, set $v = y/x$ so $x v' = F(v) - v$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Computing the integrating factor $\mu(t) = \exp\!\left(\int p(t)\,dt\right)$ BEFORE dividing the ODE by a non-unit coefficient on $y'$ (always normalize $a(t)y' + b(t)y = f(t)$ first!).`,
+          String.raw`Dropping equilibrium solutions $h(y_*) = 0$ when dividing by $h(y)$ during separation of variables.`,
+          String.raw`Forgetting to integrate the constant $C$ multiplied by $\mu(t)^{-1}$ in linear ODEs (writing $y = \mu^{-1}\int \mu q\,dt + C$ instead of $\mu^{-1}[\int \mu q\,dt + C]$).`,
         ],
       },
       {
         id: '9-2',
         chapterNumber: 9,
         sectionCode: '9.2',
-        title: 'Second-Order Linear ODEs, Damping, and Driven Resonance',
-        status: 'planned',
-        estimatedMinutes: 35,
+        title: 'Second-Order Linear Homogeneous ODEs, Wronskian, Damping, and Cauchy–Euler Equations',
+        status: 'published',
+        estimatedMinutes: 45,
         prerequisites: ['9-1', '2-2', '3-3'],
+        chemistryConnections: [
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Potential & Anharmonic Vibrations',
+            context: 'Harmonic approximation V(x) ~ k x^2 / 2 yielding natural frequency omega_0 = sqrt(k/mu) and damped bond relaxation.',
+          },
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a 1D/2D Box',
+            context: 'Solving the 1D time-independent Schrödinger ODE psi\'\' + k^2 psi = 0 and quantum tunneling evanescence psi\'\' - kappa^2 psi = 0.',
+          },
+        ],
         learningObjectives: [
-          'Classify underdamped, critically damped, and overdamped solutions via characteristic roots.',
-          String.raw`Test fundamental solution sets using the Wronskian $W(y_1, y_2)$ and Abel's identity, and find particular solutions via undetermined coefficients and variation of parameters.`,
+          String.raw`Apply superposition and test whether $\{y_1, y_2\}$ forms a fundamental solution set using the Wronskian $W(y_1, y_2)$ and Abel's identity.`,
+          String.raw`Find a second linearly independent solution $y_2(x) = u(x)y_1(x)$ via Reduction of Order (critical for repeated roots and Frobenius ODEs).`,
+          String.raw`Solve constant-coefficient homogeneous ODEs $ay'' + by' + cy = 0$ and classify Undamped, Underdamped, Critically Damped, and Overdamped oscillator dynamics.`,
+          String.raw`Solve Cauchy–Euler (equidimensional) equations $x^2 y'' + \alpha x y' + \beta y = 0$ using trial powers $y = x^r$ and logarithmic transforms.`,
+        ],
+        overviewTex: String.raw`Second-order linear differential equations form the structural backbone of classical mechanics, chemical bond vibrations, electrical circuits, and the 1D time-independent Schrödinger equation. Unlike nonlinear equations, homogeneous linear equations obey the **Principle of Superposition**: any linear combination $c_1 y_1 + c_2 y_2$ of two solutions is automatically a solution, and finding **two linearly independent** solutions solves the entire 2D solution space!
+
+In this section we bridge linear algebra (Wronskians from Section 3.3) with calculus: **Abel's identity** tracks the Wronskian without knowing $y_1, y_2$, **Reduction of Order** constructs $y_2$ from a single known solution $y_1$, and characteristic polynomials solve both **constant-coefficient oscillators** and **Cauchy–Euler radial equations**.`,
+        lectureBlocks: [
+          {
+            id: '9-2-wronskian-abel',
+            heading: "Fundamental Solution Sets, Wronskian, and Abel's Identity",
+            bodyTex: String.raw`Consider the normalized homogeneous linear second-order ODE on an interval $I$ where $p, q$ are continuous:
+$$y'' + p(x)\,y' + q(x)\,y = 0.$$
+Two solutions $y_1, y_2$ span every solution $y = c_1 y_1 + c_2 y_2$ (a **fundamental set**) if and only if their **Wronskian determinant** $W(x) = y_1 y_2' - y_1' y_2$ is nonzero on $I$. Differentiating $W$ directly gives $W' = y_1 y_2'' - y_1'' y_2 = -p(x)(y_1 y_2' - y_1' y_2) = -p(x)W$, yielding **Abel's Identity**:
+\begin{theorem}[Abel's Wronskian Identity]
+For any two solutions $y_1, y_2$ of $y'' + p(x)y' + q(x)y = 0$, the Wronskian obeys the exact first-order formula:
+$$W(x) = W(x_0)\exp\!\left(-\int_{x_0}^{x} p(t)\,dt\right).$$
+Consequently, $W(x)$ is either **identically zero** everywhere on $I$ or **never zero** on $I$.
+\end{theorem}
+In quantum mechanics, the 1D Schrödinger equation $\psi'' + \frac{2m}{\hbar^2}(E - V(x))\psi = 0$ has $p(x) \equiv 0$, so $W(\psi_1, \psi_2) = \text{constant}$ everywhere, which directly proves conservation of probability flux across potential barriers!`,
+          },
+          {
+            id: '9-2-reduction-order',
+            heading: 'Reduction of Order (Building a Second Solution)',
+            bodyTex: String.raw`If one nontrivial solution $y_1(x)$ is already known, substituting $y_2(x) = u(x)\,y_1(x)$ eliminates the $u$ term because $y_1$ solves the homogeneous ODE, reducing the equation to a separable first-order ODE in $v = u'$:
+$$y_1 u'' + (2y_1' + p(x)y_1)u' = 0 \implies u'(x) = \dfrac{1}{[y_1(x)]^2}\exp\!\left(-\int p(x)\,dx\right) = \dfrac{W(x)}{[y_1(x)]^2}.$$
+Integrating $u'$ yields $y_2(x) = y_1(x)\int \dfrac{e^{-\int p(x)\,dx}}{[y_1(x)]^2}\,dx$, automatically guaranteeing $W(y_1, y_2) \neq 0$!`,
+          },
+          {
+            id: '9-2-constant-coeff-damping',
+            heading: 'Constant Coefficients, Damping Regimes, and Cauchy–Euler ODEs',
+            bodyTex: String.raw`For $a y'' + b y' + c y = 0$ ($a > 0$), substituting $y = e^{rx}$ yields the **characteristic polynomial** $a r^2 + b r + c = 0$ with roots $r_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Defining natural frequency $\omega_0 = \sqrt{c/a}$ and damping ratio $\zeta = \dfrac{b}{2\sqrt{ac}}$ ($y'' + 2\zeta\omega_0 y' + \omega_0^2 y = 0$):
+\begin{enumerate}
+  \item \textbf{Overdamped ($\zeta > 1$, $b^2 - 4ac > 0$):} Distinct real roots $r_1 \neq r_2 \implies y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}$ (sluggish non-oscillatory relaxation).
+  \item \textbf{Critically Damped ($\zeta = 1$, $b^2 - 4ac = 0$):} Repeated root $r = -b/(2a) = -\omega_0$. Reduction of order produces the extra $t$ factor:
+  $$y(t) = (c_1 + c_2 t)e^{rt} \qquad (\text{fastest return to equilibrium without overshoot}).$$
+  \item \textbf{Underdamped / Undamped ($0 \le \zeta < 1$, $b^2 - 4ac < 0$):} Complex conjugate roots $r = \alpha \pm i\omega_d$ ($\alpha = -\zeta\omega_0$, $\omega_d = \omega_0\sqrt{1-\zeta^2}$) combine by Euler's formula into real damped oscillations:
+  $$y(t) = e^{\alpha t}\bigl(c_1\cos(\omega_d t) + c_2\sin(\omega_d t)\bigr).$$
+\end{enumerate}
+
+**Cauchy–Euler (Equidimensional) ODE:** $x^2 y'' + \alpha x y' + \beta y = 0$ ($x > 0$, invariant under $x \mapsto kx$, ubiquitous in spherical electrostatic and centrifugal barriers!). Substituting $y = x^r$ (equivalently $t = \ln x$) gives the **indicial equation** $r(r - 1) + \alpha r + \beta = 0$:
+\begin{itemize}
+  \item Distinct real roots $r_1 \neq r_2$: $y = c_1 x^{r_1} + c_2 x^{r_2}$.
+  \item Repeated root $r$: $y = (c_1 + c_2\ln x)x^r$ (Reduction of Order gives $\ln x$!).
+  \item Complex roots $\lambda \pm i\mu$: $y = x^\lambda\bigl[c_1\cos(\mu\ln x) + c_2\sin(\mu\ln x)\bigr]$.
+\end{itemize}`,
+          },
+        ],
+        visualId: 'ode-damping-phase',
+        workedExamples: [
+          {
+            id: 'ex-9-2-1',
+            number: 'Example 9.2.1',
+            title: String.raw`Critical vs. Underdamped Vibrational Relaxation`,
+            promptTex: String.raw`Solve the damped harmonic oscillator $y'' + 4y' + 4y = 0$ with $y(0) = 1$, $y'(0) = 3$, and compare it with $y'' + 4y' + 13y = 0$, $y(0) = 1$, $y'(0) = 3$.`,
+            solutionTex: String.raw`\textbf{Case 1: Critically Damped ($y'' + 4y' + 4y = 0$).}
+Characteristic equation: $r^2 + 4r + 4 = (r + 2)^2 = 0 \implies r = -2$ (repeated).
+General solution: $y(t) = (c_1 + c_2 t)e^{-2t}$, so $y'(t) = (c_2 - 2c_1 - 2c_2 t)e^{-2t}$.
+Initial conditions: $y(0) = c_1 = 1$ and $y'(0) = c_2 - 2 = 3 \implies c_2 = 5$:
+$$y(t) = (1 + 5t)e^{-2t}.$$
+
+\textbf{Case 2: Underdamped ($y'' + 4y' + 13y = 0$).}
+Characteristic equation: $r^2 + 4r + 13 = (r + 2)^2 + 9 = 0 \implies r = -2 \pm 3i$.
+General solution: $y(t) = e^{-2t}(c_1\cos 3t + c_2\sin 3t)$.
+Enforcing $y(0) = c_1 = 1$ and $y'(0) = -2c_1 + 3c_2 = 3 \implies c_2 = \frac{5}{3}$:
+$$y(t) = e^{-2t}\left(\cos 3t + \dfrac{5}{3}\sin 3t\right).$$`,
+          },
+          {
+            id: 'ex-9-2-2',
+            number: 'Example 9.2.2',
+            title: String.raw`Reduction of Order on a Bessel-Type / Variable-Coefficient ODE`,
+            promptTex: String.raw`Verify that $y_1(x) = x$ solves $x^2 y'' - x(x + 2)y' + (x + 2)y = 0$ ($x > 0$), then use Reduction of Order (via Abel's Wronskian formula) to construct a second independent solution $y_2(x)$.`,
+            solutionTex: String.raw`\textbf{Step 1: Verify $y_1 = x$ and normalize $p(x)$.}
+Check: $x^2(0) - x(x+2)(1) + (x+2)(x) = 0$. Dividing by $x^2$ puts the ODE into standard form:
+$$y'' - \left(1 + \dfrac{2}{x}\right)y' + \dfrac{x + 2}{x^2}y = 0 \implies p(x) = -1 - \dfrac{2}{x}.$$
+
+\textbf{Step 2: Apply Abel's Wronskian / Reduction of Order formula.}
+$$\exp\!\left(-\int p(x)\,dx\right) = \exp\!\left(\int\left(1 + \dfrac{2}{x}\right)dx\right) = x^2 e^x.$$
+Therefore:
+$$u'(x) = \dfrac{x^2 e^x}{[y_1(x)]^2} = \dfrac{x^2 e^x}{x^2} = e^x \implies u(x) = e^x \implies y_2(x) = x\,e^x.$$
+Checking the Wronskian: $W(x, x e^x) = x(e^x + x e^x) - 1(x e^x) = x^2 e^x \neq 0$ for all $x > 0$!`,
+          },
+          {
+            id: 'ex-9-2-3',
+            number: 'Example 9.2.3',
+            title: String.raw`Cauchy–Euler Radial Equation for a Spherical Potential`,
+            promptTex: String.raw`Solve the radial Laplace/centrifugal-type Cauchy–Euler equation
+$$r^2 R''(r) + 2 r R'(r) - \ell(\ell + 1) R(r) = 0 \qquad (r > 0, \; \ell \in \mathbb{Z}_{\ge 0}),$$
+which governs both the radial dependence of electrostatic multipoles and the zero-potential limit of the 3D Schrödinger equation.`,
+            solutionTex: String.raw`Substitute $R(r) = r^\gamma$ ($R' = \gamma r^{\gamma-1}$, $R'' = \gamma(\gamma-1)r^{\gamma-2}$):
+$$\bigl[\gamma(\gamma - 1) + 2\gamma - \ell(\ell + 1)\bigr]r^\gamma = 0 \implies \gamma^2 + \gamma - \ell(\ell + 1) = (\gamma - \ell)(\gamma + \ell + 1) = 0.$$
+Thus the two roots are $\gamma_1 = \ell$ (regular at $r = 0$) and $\gamma_2 = -(\ell + 1)$ (decaying as $r \to \infty$, governing electric multipole potentials $V_{\ell m} \propto r^{-(\ell+1)}$!):
+$$R(r) = c_1 r^{\ell} + \dfrac{c_2}{r^{\ell + 1}}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-2-1',
+            number: '9.2.1',
+            title: String.raw`Abel's Identity Without Solving the ODE`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Let $y_1, y_2$ be solutions of Bessel's equation $x^2 y'' + x y' + (x^2 - \nu^2)y = 0$ ($x > 0$) satisfying $W(y_1, y_2)(2) = 5$. Without solving for $y_1$ or $y_2$, determine $W(y_1, y_2)(x)$ for all $x > 0$.`,
+            hintTex: String.raw`Divide by $x^2$ to read off $p(x) = 1/x$, then integrate in Abel's formula.`,
+            solutionTex: String.raw`In standard form, $y'' + \frac{1}{x}y' + \left(1 - \frac{\nu^2}{x^2}\right)y = 0$, so $p(x) = 1/x$. By Abel's identity:
+$$W(x) = W(2)\exp\!\left(-\int_2^x \dfrac{dt}{t}\right) = 5\,e^{-\ln(x/2)} = \dfrac{10}{x}.$$`,
+          },
+          {
+            id: 'prob-9-2-2',
+            number: '9.2.2',
+            title: String.raw`Overdamped vs. Complex Oscillations`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Find the general solution of (a) $2y'' - 5y' - 3y = 0$ and (b) $y'' - 6y' + 25y = 0$.`,
+            solutionTex: String.raw`\textbf{(a)} Characteristic equation $2r^2 - 5r - 3 = (2r + 1)(r - 3) = 0 \implies r = -\frac{1}{2}, 3$, so $y(x) = c_1 e^{-x/2} + c_2 e^{3x}$.
+\textbf{(b)} Characteristic equation $r^2 - 6r + 25 = (r - 3)^2 + 16 = 0 \implies r = 3 \pm 4i$, so $y(x) = e^{3x}(c_1\cos 4x + c_2\sin 4x)$.`,
+          },
+          {
+            id: 'prob-9-2-3',
+            number: '9.2.3',
+            title: String.raw`Cauchy–Euler Repeated Root & Complex Indicial Root`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Solve (a) $x^2 y'' - 3x y' + 4y = 0$ ($x > 0$) and (b) $x^2 y'' + x y' + 4y = 0$ ($x > 0$).`,
+            solutionTex: String.raw`\textbf{(a)} Indicial equation $r(r - 1) - 3r + 4 = r^2 - 4r + 4 = (r - 2)^2 = 0 \implies r = 2$ (repeated). Thus:
+$$y(x) = (c_1 + c_2\ln x)x^2.$$
+\textbf{(b)} Indicial equation $r(r - 1) + r + 4 = r^2 + 4 = 0 \implies r = \pm 2i$. Thus:
+$$y(x) = c_1\cos(2\ln x) + c_2\sin(2\ln x).$$`,
+          },
+          {
+            id: 'prob-9-2-4',
+            number: '9.2.4',
+            title: String.raw`Reduction of Order for Legendre's $\ell = 0$ Solution`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Clearly $y_1(x) = 1$ solves Legendre's $\ell = 0$ equation $(1 - x^2)y'' - 2x y' = 0$ on $(-1, 1)$. Use Reduction of Order to find the second singular Legendre function $Q_0(x) = y_2(x)$.`,
+            solutionTex: String.raw`In standard form, $y'' - \dfrac{2x}{1 - x^2}y' = 0$, so $p(x) = -\dfrac{2x}{1 - x^2}$.
+Computing $\exp\!\left(-\int p(x)\,dx\right) = \exp\!\left(\int \frac{2x}{1-x^2}\,dx\right) = \exp\bigl(-\ln(1 - x^2)\bigr) = \dfrac{1}{1 - x^2}$.
+With $y_1(x) = 1$, $u'(x) = \dfrac{1}{1 - x^2}$, integrating via partial fractions yields:
+$$Q_0(x) = \int \dfrac{dx}{1 - x^2} = \dfrac{1}{2}\ln\!\left(\dfrac{1 + x}{1 - x}\right) = \operatorname{artanh}(x),$$
+which blows up logarithmically at the poles $x = \pm 1$ (explaining why quantum angular wavefunctions must discard $Q_\ell$!).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: "Wronskian & Abel's Identity",
+            formulaTex: String.raw`\displaystyle W(y_1, y_2) = y_1 y_2' - y_1' y_2 = W(x_0)\exp\!\left(-\int_{x_0}^{x} p(t)\,dt\right)`,
+            conditionNote: String.raw`Applies to normalized $y'' + p(x)y' + q(x)y = 0$`,
+          },
+          {
+            name: 'Reduction of Order Formula',
+            formulaTex: String.raw`\displaystyle y_2(x) = y_1(x)\int \dfrac{\exp\!\left(-\int p(x)\,dx\right)}{[y_1(x)]^2}\,dx`,
+            conditionNote: String.raw`Constructs a second independent solution from $y_1$`,
+          },
+          {
+            name: 'Damping Regimes ($y\'\' + 2\zeta\omega_0 y\' + \omega_0^2 y = 0$)',
+            formulaTex: String.raw`\displaystyle r = \omega_0\left(-\zeta \pm \sqrt{\zeta^2 - 1}\right), \qquad \zeta < 1 \text{ underdamped}, \;\; \zeta = 1 \text{ critical}, \;\; \zeta > 1 \text{ overdamped}`,
+            conditionNote: String.raw`Repeated root multiplies second solution by $t$`,
+          },
+          {
+            name: 'Cauchy–Euler Indicial Equation',
+            formulaTex: String.raw`\displaystyle x^2 y'' + \alpha x y' + \beta y = 0 \implies r(r-1) + \alpha r + \beta = 0`,
+            conditionNote: String.raw`Repeated root gives $(c_1 + c_2\ln x)x^r$ for $x > 0$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Writing $r^2 + \alpha r + \beta = 0$ instead of $r(r - 1) + \alpha r + \beta = 0$ for the Cauchy–Euler equation $x^2 y'' + \alpha x y' + \beta y = 0$.`,
+          String.raw`Evaluating Abel's identity $W = W_0 e^{-\int p\,dx}$ using the un-normalized coefficient of $y'$ before dividing out the coefficient of $y''$.`,
+          String.raw`Using $t\,e^{rt}$ as the second solution for a repeated Cauchy–Euler root (the scaling factor is $\ln x$, NOT $x$!).`,
+        ],
+      },
+      {
+        id: '9-3',
+        chapterNumber: 9,
+        sectionCode: '9.3',
+        title: 'Nonhomogeneous Equations: Undetermined Coefficients, Variation of Parameters, and Driven Resonance',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['9-2'],
+        chemistryConnections: [
+          {
+            pageId: 'spectrophotometry',
+            label: 'Spectrophotometry & Beer–Lambert',
+            context: 'Lorentz oscillator model of bound molecular electrons driven by monochromatic electromagnetic radiation.',
+          },
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Potential & Anharmonic Vibrations',
+            context: 'Infrared vibrational excitation driven at the bond frequency omega_0 and resonance linewidth / Q-factor.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Solve $y'' + p(x)y' + q(x)y = g(x)$ via superposition $y = y_h + y_p$, separating the transient homogeneous decay from the particular driven response.`,
+          String.raw`Construct trial particular solutions $y_p$ via Undetermined Coefficients, including the resonance multiplicity factor $x^s$ when forcing overlaps $y_h$.`,
+          String.raw`Apply Variation of Parameters using the Wronskian ($u_1' = -y_2 g/W$, $u_2' = y_1 g/W$) to solve arbitrary forcing functions and variable-coefficient ODEs.`,
+          String.raw`Analyze driven harmonic resonance $y'' + 2\zeta\omega_0 y' + \omega_0^2 y = (F_0/m)\cos(\omega t)$: amplitude magnification $M(\omega/\omega_0)$, phase lag $\delta$, quality factor $Q$, and beats.`,
+        ],
+        overviewTex: String.raw`Real molecules do not oscillate in isolation: infrared photons push polar chemical bonds at frequency $\omega$, NMR radiofrequency pulses torque nuclear spins, and reactors experience time-varying heat inputs. Mathematically, external forcing adds a nonzero right-hand side $g(t)$ to produce a **nonhomogeneous linear ODE** $L[y] = g(t)$.
+
+Every solution decomposes cleanly into $y(t) = y_h(t) + y_p(t)$, where the **homogeneous transient** $y_h$ carries the two arbitrary constants (and decays away whenever damping is positive) while any **particular solution** $y_p$ locks onto the external drive. When the driving frequency $\omega$ approaches the oscillator's natural frequency $\omega_0$, the system exhibits **resonance**, explaining why molecules absorb light sharply at discrete vibrational and electronic frequencies.`,
+        lectureBlocks: [
+          {
+            id: '9-3-undetermined-coeff',
+            heading: 'Superposition and the Method of Undetermined Coefficients',
+            bodyTex: String.raw`For a constant-coefficient ODE $ay'' + by' + cy = g(x)$ whose right-hand side consists of polynomials $P_k(x)$, exponentials $e^{\alpha x}$, sines/cosines $\cos(\beta x), \sin(\beta x)$, or finite products thereof, we construct a trial $y_p(x)$ of the **exact same family** and solve for its unknown coefficients algebraically.
+
+**Crucial Modification Rule (Resonance):** If any term in the initial trial already solves the homogeneous equation $ay'' + by' + cy = 0$ (i.e., $\alpha$ or $\alpha + i\beta$ is a root of the characteristic polynomial of multiplicity $s \in \{1, 2\}$), multiply the entire trial block by $x^s$!
+\begin{itemize}
+  \item Forcing $g(x) = e^{rx}$ with $r$ a simple root ($s = 1$): try $y_p = A x e^{rx}$.
+  \item Forcing $g(x) = e^{rx}$ with $r$ a double root ($s = 2$): try $y_p = A x^2 e^{rx}$.
+\end{itemize}`,
+          },
+          {
+            id: '9-3-variation-parameters',
+            heading: 'Variation of Parameters (General Forcing via the Wronskian)',
+            bodyTex: String.raw`Undetermined Coefficients fails for forcing terms like $\sec x$, $\ln x$, or $e^{-x}/x$, and fails completely when coefficients $(p(x), q(x))$ vary with $x$. **Variation of Parameters** solves **any** normalized linear ODE $y'' + p(x)y' + q(x)y = g(x)$ once $\{y_1, y_2\}$ is known!
+
+Assume $y_p(x) = u_1(x)y_1(x) + u_2(x)y_2(x)$ and impose the auxiliary gauge constraint $u_1' y_1 + u_2' y_2 = 0$ so that $y_p'$ stays free of second derivatives $u_k''$. Substituting $y_p''$ into the ODE gives the $2 \times 2$ system:
+$$\begin{pmatrix} y_1 & y_2 \\ y_1' & y_2' \end{pmatrix} \begin{pmatrix} u_1' \\ u_2' \end{pmatrix} = \begin{pmatrix} 0 \\ g(x) \end{pmatrix} \implies u_1'(x) = -\dfrac{y_2(x)g(x)}{W(y_1, y_2)}, \qquad u_2'(x) = \dfrac{y_1(x)g(x)}{W(y_1, y_2)}.$$
+Integrating gives the **exact particular integral** (which is valid for every continuous $g(x)$!):
+$$y_p(x) = -y_1(x)\int \dfrac{y_2(x)g(x)}{W(x)}\,dx + y_2(x)\int \dfrac{y_1(x)g(x)}{W(x)}\,dx.$$`,
+          },
+          {
+            id: '9-3-driven-resonance',
+            heading: 'Driven Damped Oscillations, Beats, and Spectral Resonance',
+            bodyTex: String.raw`Consider a forced vibrational bond coordinate $x'' + 2\zeta\omega_0 x' + \omega_0^2 x = \dfrac{F_0}{m}\cos(\omega t)$. Using complex phasors $x_p(t) = \operatorname{Re}\!\left[X(\omega)e^{i\omega t}\right]$:
+$$\bigl[(\omega_0^2 - \omega^2) + 2i\zeta\omega_0\omega\bigr] X(\omega) = \dfrac{F_0}{m} \implies x_p(t) = A(\omega)\cos\bigl(\omega t - \delta(\omega)\bigr),$$
+with **steady-state amplitude** and **phase lag**:
+$$A(\omega) = \dfrac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\zeta\omega_0\omega)^2}}, \qquad \tan\delta = \dfrac{2\zeta\omega_0\omega}{\omega_0^2 - \omega^2} \quad (\delta \in (0, \pi)).$$
+Notice two pivotal physical limits:
+\begin{enumerate}
+  \item \textbf{Damped Resonance Peak ($0 < \zeta < 1/\sqrt{2}$):} Peak steady amplitude scales inversely with damping as $A_{\max} \approx \dfrac{F_0}{m\omega_0^2}\cdot Q$, where the **quality factor** is $Q = \dfrac{1}{2\zeta}$, and the phase lags by exactly $\delta = \pi/2$ at $\omega = \omega_0$.
+  \item \textbf{Undamped Beats and Pure Resonance ($\zeta = 0$):} Starting from rest ($x(0) = x'(0) = 0$) at $\omega \neq \omega_0$ gives $x(t) = \dfrac{2 F_0/m}{\omega_0^2 - \omega^2}\sin\!\left(\dfrac{\omega_0 - \omega}{2}t\right)\sin\!\left(\dfrac{\omega_0 + \omega}{2}t\right)$ (low-frequency **beats**). As $\omega \to \omega_0$, L'Hôpital's rule yields **unbounded linear amplitude growth**: $x(t) = \dfrac{F_0}{2m\omega_0}t\sin(\omega_0 t)$!
+\end{enumerate}`,
+          },
+        ],
+        visualId: 'ode-driven-resonance',
+        workedExamples: [
+          {
+            id: 'ex-9-3-1',
+            number: 'Example 9.3.1',
+            title: String.raw`Undetermined Coefficients with Multiplicity Resonance`,
+            promptTex: String.raw`Solve the initial-value problem $y'' - 4y' + 4y = 6e^{2x} + 4x$ with $y(0) = 0$, $y'(0) = 1$.`,
+            stepsNote: String.raw`Split $y_p = y_{p1} + y_{p2}$ by linearity and watch the multiplicity of root $r = 2$!`,
+            solutionTex: String.raw`\textbf{Step 1: Homogeneous solution.}
+Characteristic polynomial $(r - 2)^2 = 0$ gives double root $r = 2$ ($s = 2$), so $y_h(x) = (c_1 + c_2 x)e^{2x}$.
+
+\textbf{Step 2: Particular solution for $6e^{2x}$ and $4x$.}
+- Because $r = 2$ is a **double root** of $r^2 - 4r + 4 = 0$, try $y_{p1} = A x^2 e^{2x}$. Computing $y_{p1}' = (2Ax + 2Ax^2)e^{2x}$ and $y_{p1}'' = (2A + 8Ax + 4Ax^2)e^{2x}$:
+$$y_{p1}'' - 4y_{p1}' + 4y_{p1} = 2A e^{2x} = 6e^{2x} \implies A = 3.$$
+- For $4x$, try $y_{p2} = B x + C$: $0 - 4B + 4(Bx + C) = 4x \implies B = 1, \; C = 1$.
+Thus $y(x) = (c_1 + c_2 x + 3x^2)e^{2x} + x + 1$.
+
+\textbf{Step 3: Apply initial conditions.}
+$y(0) = c_1 + 1 = 0 \implies c_1 = -1$. Differentiating, $y'(0) = 2c_1 + c_2 + 1 = 1 \implies c_2 = 2$:
+$$y(x) = (-1 + 2x + 3x^2)e^{2x} + x + 1.$$`,
+          },
+          {
+            id: 'ex-9-3-2',
+            number: 'Example 9.3.2',
+            title: String.raw`Variation of Parameters on $y'' + y = \sec x$`,
+            promptTex: String.raw`Find the general solution of $y'' + y = \sec x$ on $(-\pi/2, \pi/2)$ using Variation of Parameters.`,
+            solutionTex: String.raw`\textbf{Step 1: Fundamental set and Wronskian.}
+Here $y_1 = \cos x$, $y_2 = \sin x$, so $W = \cos^2 x + \sin^2 x = 1$, and $g(x) = \sec x$.
+
+\textbf{Step 2: Compute $u_1$ and $u_2$.}
+$$u_1'(x) = -\dfrac{\sin x\sec x}{1} = -\tan x \implies u_1(x) = \ln|\cos x|,$$
+$$u_2'(x) = \dfrac{\cos x\sec x}{1} = 1 \implies u_2(x) = x.$$
+
+\textbf{Step 3: Assemble the general solution.}
+$$y(x) = c_1\cos x + c_2\sin x + \cos x\,\ln(\cos x) + x\sin x.$$`,
+          },
+          {
+            id: 'ex-9-3-3',
+            number: 'Example 9.3.3',
+            title: String.raw`Beats and Pure Resonance in an Undamped Bond Oscillator`,
+            promptTex: String.raw`Solve $y'' + 9y = 5\cos(\omega t)$ starting from rest ($y(0) = y'(0) = 0$) for (a) $\omega = 2$ (off-resonance) and (b) $\omega = 3$ (exact resonance).`,
+            solutionTex: String.raw`\textbf{Part (a): $\omega = 2 \neq 3$.}
+$y_h = c_1\cos 3t + c_2\sin 3t$ and $y_p = A\cos 2t \implies (-4 + 9)A = 5 \implies A = 1$.
+Enforcing $y(0) = c_1 + 1 = 0$ and $y'(0) = 3c_2 = 0$:
+$$y(t) = \cos(2t) - \cos(3t) = 2\sin\!\left(\dfrac{5}{2}t\right)\sin\!\left(\dfrac{1}{2}t\right).$$
+
+\textbf{Part (b): $\omega = 3$ (resonance).}
+Try $y_p = t(A\cos 3t + B\sin 3t)$, so $y_p'' + 9y_p = -6A\sin 3t + 6B\cos 3t = 5\cos 3t \implies A = 0, \; B = \frac{5}{6}$.
+Enforcing $y(0) = c_1 = 0$ and $y'(0) = 3c_2 + 0 = 0$:
+$$y(t) = \dfrac{5}{6}t\sin(3t),$$
+whose envelope grows linearly without bound!`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-3-1',
+            number: '9.3.1',
+            title: String.raw`Selecting Undetermined Coefficient Trial Forms`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Determine the proper trial form $y_p(x)$ (do not solve for constants) for $y'' - 2y' + y = g(x)$ when:
+(a) $g(x) = x^2 e^{3x}$;
+(b) $g(x) = e^{x}$;
+(c) $g(x) = e^x \cos(2x)$.`,
+            hintTex: String.raw`Factor the characteristic polynomial first: $r^2 - 2r + 1 = (r - 1)^2 = 0$.`,
+            solutionTex: String.raw`Characteristic root is $r = 1$ with multiplicity $2$.
+\textbf{(a)} $3$ is not a root: $y_p = (A x^2 + B x + C)e^{3x}$.
+\textbf{(b)} $\alpha = 1$ matches the double root ($s = 2$): $y_p = A x^2 e^x$.
+\textbf{(c)} $1 + 2i$ is not a root: $y_p = e^x(A\cos 2x + B\sin 2x)$.`,
+          },
+          {
+            id: 'prob-9-3-2',
+            number: '9.3.2',
+            title: String.raw`Variation of Parameters on a Cauchy–Euler Equation`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Given $y_1 = x$ and $y_2 = x^2$ solve $x^2 y'' - 2xy' + 2y = 0$, find a particular solution of $x^2 y'' - 2xy' + 2y = x^3 \ln x$ ($x > 0$).`,
+            hintTex: String.raw`First divide the nonhomogeneous equation by $x^2$ to obtain $g(x) = x\ln x$!`,
+            solutionTex: String.raw`Normalized ODE: $y'' - \frac{2}{x}y' + \frac{2}{x^2}y = x\ln x$, so $g(x) = x\ln x$.
+Wronskian: $W(x, x^2) = x(2x) - 1(x^2) = x^2$.
+$$u_1'(x) = -\dfrac{x^2(x\ln x)}{x^2} = -x\ln x \implies u_1 = -\dfrac{x^2}{2}\ln x + \dfrac{x^2}{4},$$
+$$u_2'(x) = \dfrac{x(x\ln x)}{x^2} = \ln x \implies u_2 = x\ln x - x.$$
+Combining $y_p = x u_1 + x^2 u_2 = \dfrac{x^3}{2}\ln x - \dfrac{3}{4}x^3$.`,
+          },
+          {
+            id: 'prob-9-3-3',
+            number: '9.3.3',
+            title: String.raw`Steady-State Forced Damped Amplitude`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the steady-state particular solution $y_p(t)$ of $y'' + 2y' + 5y = 10\cos t$ and express it in phase-shifted form $A\cos(t - \delta)$.`,
+            solutionTex: String.raw`Using complex ansatz $y_p = \operatorname{Re}(X e^{it})$:
+$$(-1 + 2i + 5)X = 10 \implies (4 + 2i)X = 10 \implies X = \dfrac{10(4 - 2i)}{20} = 2 - i.$$
+Here $|X| = \sqrt{2^2 + (-1)^2} = \sqrt{5}$ and $\arg(X) = -\arctan(1/2)$, so $\delta = \arctan(1/2) \approx 26.6^\circ$:
+$$y_p(t) = 2\cos t + \sin t = \sqrt{5}\cos\bigl(t - \arctan(1/2)\bigr).$$`,
+          },
+          {
+            id: 'prob-9-3-4',
+            number: '9.3.4',
+            title: String.raw`Lorentz Oscillator Absorption & Dispersion Linewidth`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`In the Lorentz model of molecular spectroscopy, a bound charge satisfies $x'' + \gamma x' + \omega_0^2 x = \frac{q E_0}{m}\cos(\omega t)$. Near resonance ($\omega \approx \omega_0$, with $\gamma \ll \omega_0$), approximate $\omega_0^2 - \omega^2 \approx 2\omega_0(\omega_0 - \omega)$ to show that the **in-phase dispersion** amplitude $\operatorname{Re} X$ and **out-of-phase absorption** power $\propto \omega\operatorname{Im}(-X)$ trace Lorentzian dispersion and absorption profiles with FWHM $= \gamma$.`,
+            solutionTex: String.raw`Writing $X(\omega) = \dfrac{q E_0/m}{(\omega_0^2 - \omega^2) + i\gamma\omega} \approx \dfrac{q E_0/(2m\omega_0)}{(\omega_0 - \omega) + i(\gamma/2)}$:
+- Real (refractive dispersion) part: $\operatorname{Re} X \approx \dfrac{q E_0}{2m\omega_0}\dfrac{\omega_0 - \omega}{(\omega_0 - \omega)^2 + (\gamma/2)^2}$.
+- Negative imaginary (absorptive dissipation) part: $-\operatorname{Im} X \approx \dfrac{q E_0}{2m\omega_0}\dfrac{\gamma/2}{(\omega_0 - \omega)^2 + (\gamma/2)^2}$, peaking at $\omega = \omega_0$ and dropping to half-peak at $|\omega - \omega_0| = \gamma/2$, giving FWHM $= \gamma$ (matching the FT-NMR Lorentzian in Section 8.4!).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Variation of Parameters',
+            formulaTex: String.raw`\displaystyle y_p = -y_1\int\dfrac{y_2 g}{W}\,dx + y_2\int\dfrac{y_1 g}{W}\,dx \qquad \bigl(W = y_1 y_2' - y_1' y_2\bigr)`,
+            conditionNote: String.raw`Requires $y'' + p(x)y' + q(x)y = g(x)$ normalized (coefficient $1$ on $y''$)`,
+          },
+          {
+            name: 'Driven Damped Steady Response',
+            formulaTex: String.raw`\displaystyle A(\omega) = \dfrac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\zeta\omega_0\omega)^2}}, \qquad \tan\delta = \dfrac{2\zeta\omega_0\omega}{\omega_0^2 - \omega^2}`,
+            conditionNote: String.raw`Resonance peak $Q \approx 1/(2\zeta)$ when damping $\zeta \ll 1$`,
+          },
+          {
+            name: 'Resonance Modification Rule',
+            formulaTex: String.raw`\displaystyle y_p^{\text{trial}} \longrightarrow x^s\,y_p^{\text{trial}}`,
+            conditionNote: String.raw`$s$ is the multiplicity of the forcing exponent as a characteristic root`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Forgetting to normalize the leading coefficient of $y''$ to $1$ before substituting $g(x)$ into Variation of Parameters (missing division by $a(x)$ scales $y_p$ wrong!).`,
+          String.raw`Ignoring overlap between $g(x)$ and $y_h(x)$ in Undetermined Coefficients, which collapses the left-hand side to $0 = g(x)$.`,
+          String.raw`Evaluating only the particular solution $y_p$ and ignoring $y_h$ when matching initial conditions $y(0), y'(0)$.`,
+        ],
+      },
+      {
+        id: '9-4',
+        chapterNumber: 9,
+        sectionCode: '9.4',
+        title: 'Laplace Transforms, Step and Impulse Forcing, and Transfer Functions',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['9-2', '9-3', '4-3', '8-4'],
+        chemistryConnections: [
+          {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Solving multi-step reaction networks A -> B -> C algebraically in Laplace s-space without guessing particular forms.',
+          },
+          {
+            pageId: 'spectrophotometry',
+            label: 'Spectrophotometry & Beer–Lambert',
+            context: 'Instrument impulse-response transfer functions H(s) and exponential relaxation time constants.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Compute Laplace transforms $\mathcal{L}\{f\}(s) = \int_0^\infty f(t)e^{-st}\,dt$ and invert rational functions via partial fractions and completing the square.`,
+          String.raw`Apply the derivative laws $\mathcal{L}\{y'\} = sY(s) - y(0)$ and $\mathcal{L}\{y''\} = s^2 Y(s) - sy(0) - y'(0)$ to turn initial-value ODEs directly into algebra.`,
+          String.raw`Use the $s$-shifting theorem ($e^{at}f(t)$), time-shifting Heaviside step theorem ($u_c(t)f(t-c)$), and Dirac delta transform $\mathcal{L}\{\delta(t - c)\} = e^{-cs}$ for piecewise and pulsed forcing.`,
+          String.raw`Apply the Laplace Convolution Theorem $\mathcal{L}\{f * g\} = F(s)G(s)$ to interpret transfer functions $H(s) = Y(s)/G(s)$ and $s$-plane pole stability.`,
+        ],
+        overviewTex: String.raw`In Chapter 8, the Fourier transform converted differentiation on $(-\infty, \infty)$ into multiplication by $i\omega$, yet required signals to decay at infinity. For causal physical processes starting at $t = 0$ with explicit initial values $y(0), y'(0)$ (and even exponentially growing instabilities or discontinuous step/impulse switches), the **Laplace transform** multiplies by $e^{-st}$ on $[0, \infty)$ instead.
+
+Its killer advantage is three-fold: initial conditions bake **automatically** into the algebraic $s$-domain equation, **discontinuous Heaviside steps and Dirac delta kicks** become smooth exponentials $e^{-cs}$, and the **poles** of $Y(s)$ in the complex $s$-plane immediately expose whether a system relaxes smoothly, rings, or blows up.`,
+        lectureBlocks: [
+          {
+            id: '9-4-def-derivatives',
+            heading: 'Definition, Core Pairs, and Derivative Initial-Value Rules',
+            bodyTex: String.raw`For any piecewise continuous function $f(t)$ of exponential order ($|f(t)| \le M e^{\sigma_0 t}$ for $t \ge 0$), the **Laplace Transform** is defined for $\operatorname{Re} s > \sigma_0$ by:
+$$F(s) = \mathcal{L}\{f\}(s) = \int_{0}^{\infty} f(t)\,e^{-st}\,dt.$$
+Integrating by parts establishes the hallmark differentiation rules (valid when $f, f'$ are continuous):
+\begin{align*}
+\mathcal{L}\{y'(t)\} &= s Y(s) - y(0), \\
+\mathcal{L}\{y''(t)\} &= s^2 Y(s) - s\,y(0) - y'(0), \\
+\mathcal{L}\{y^{(n)}(t)\} &= s^n Y(s) - \sum_{k=0}^{n-1} s^{n-1-k}\,y^{(k)}(0).
+\end{align*}
+Core transform pairs computed directly from the integral:
+$$\mathcal{L}\{t^n\} = \dfrac{n!}{s^{n+1}}, \qquad \mathcal{L}\{e^{at}\} = \dfrac{1}{s - a}, \qquad \mathcal{L}\{\cos(\omega t)\} = \dfrac{s}{s^2 + \omega^2}, \qquad \mathcal{L}\{\sin(\omega t)\} = \dfrac{\omega}{s^2 + \omega^2}.$$`,
+          },
+          {
+            id: '9-4-shifting-step-delta',
+            heading: 'Shifting Theorems, Heaviside Steps, and Dirac Delta Impulses',
+            bodyTex: String.raw`Two dual shifting theorems handle damped oscillations and delayed switches effortlessly:
+\begin{enumerate}
+  \item \textbf{First Shifting Theorem ($s$-Shift / Exponential Damping):}
+  $$\mathcal{L}\bigl\{e^{at}f(t)\bigr\}(s) = F(s - a) \implies \mathcal{L}\bigl\{e^{at}\cos(\omega t)\bigr\} = \dfrac{s - a}{(s - a)^2 + \omega^2}.$$
+  \item \textbf{Second Shifting Theorem (Time Delay with Heaviside Step $u_c(t) = u(t - c)$, $c \ge 0$):}
+  $$\mathcal{L}\bigl\{u_c(t)\,f(t - c)\bigr\}(s) = e^{-c s} F(s), \qquad \text{or equivalently } \mathcal{L}\bigl\{u_c(t)\,g(t)\bigr\} = e^{-cs}\mathcal{L}\bigl\{g(t + c)\bigr\}.$$
+  \item \textbf{Dirac Delta Impulse ($c \ge 0$):} Using the sifting property at $t = c$:
+  $$\mathcal{L}\bigl\{\delta(t - c)\bigr\}(s) = e^{-cs} \qquad (\text{for } c = 0^+, \; \mathcal{L}\{\delta(t)\} = 1).$$
+\end{enumerate}
+Notice the physical meaning of $\delta(t - c)$ in $y'' + b y' + k y = P_0\delta(t - c)$: integrating across $[c^-, c^+]$ preserves continuity of $y(c)$ while imparting an instantaneous velocity jump $y'(c^+) - y'(c^-) = P_0$!`,
+          },
+          {
+            id: '9-4-convolution-poles',
+            heading: 'Causal Convolution, Transfer Functions, and Pole Stability',
+            bodyTex: String.raw`For causal functions ($t \ge 0$), the **Laplace convolution** is $(f * g)(t) = \int_0^t f(\tau)g(t - \tau)\,d\tau$, obeying the **Laplace Convolution Theorem**:
+$$\mathcal{L}\{f * g\}(s) = F(s)\,G(s), \qquad \text{and } \mathcal{L}\left\{\int_0^t f(\tau)\,d\tau\right\} = \dfrac{F(s)}{s}.$$
+For a linear ODE $a y'' + b y' + c y = g(t)$ starting from rest ($y(0)=y'(0)=0$), $Y(s) = H(s)G(s)$, where the **transfer function** $H(s) = \dfrac{1}{a s^2 + b s + c}$ inverts to the **unit-impulse response** $h(t) = \mathcal{L}^{-1}\{H(s)\}$, so the general forced response is simply $y(t) = (h * g)(t)$.
+Because every pole $s_k = \sigma_k + i\omega_k$ of $H(s)$ contributes a mode $e^{\sigma_k t}e^{i\omega_k t}$, the system is **asymptotically stable if and only if all poles lie strictly in the left-half plane ($\operatorname{Re} s_k < 0$)**.`,
+          },
+        ],
+        visualId: 'ode-laplace-poles',
+        workedExamples: [
+          {
+            id: 'ex-9-4-1',
+            number: 'Example 9.4.1',
+            title: String.raw`Solving a Damped IVP with Completing the Square`,
+            promptTex: String.raw`Use Laplace transforms to solve $y'' + 4y' + 13y = 13$, $y(0) = 0$, $y'(0) = 6$.`,
+            solutionTex: String.raw`\textbf{Step 1: Transform the ODE.}
+$$\bigl[s^2 Y(s) - s(0) - 6\bigr] + 4\bigl[s Y(s) - 0\bigr] + 13 Y(s) = \dfrac{13}{s}.$$
+Combining terms:
+$$(s^2 + 4s + 13)Y(s) = 6 + \dfrac{13}{s} = \dfrac{6s + 13}{s} \implies Y(s) = \dfrac{6s + 13}{s(s^2 + 4s + 13)}.$$
+
+\textbf{Step 2: Partial fractions and completing the square.}
+Write $\dfrac{6s + 13}{s(s^2 + 4s + 13)} = \dfrac{A}{s} + \dfrac{Bs + C}{s^2 + 4s + 13}$.
+Setting $s = 0$: $A = \dfrac{13}{13} = 1$. Matching numerators: $6s + 13 = (s^2 + 4s + 13) + (Bs + C)s \implies B = -1, \; C = 2$:
+$$Y(s) = \dfrac{1}{s} - \dfrac{s - 2}{(s + 2)^2 + 3^2} = \dfrac{1}{s} - \dfrac{s + 2}{(s + 2)^2 + 3^2} + \dfrac{4}{3}\cdot\dfrac{3}{(s + 2)^2 + 3^2}.$$
+
+\textbf{Step 3: Invert term by term using the first shifting theorem.}
+$$y(t) = 1 - e^{-2t}\cos(3t) + \dfrac{4}{3}e^{-2t}\sin(3t).$$`,
+          },
+          {
+            id: 'ex-9-4-2',
+            number: 'Example 9.4.2',
+            title: String.raw`Piecewise Step & Impulse Forcing in a Relaxing Oscillator`,
+            promptTex: String.raw`Solve $y'' + y = u_0(t) - u_\pi(t) + 2\delta(t - 2\pi)$ with $y(0) = 0$, $y'(0) = 0$.`,
+            solutionTex: String.raw`\textbf{Step 1: Transform the piecewise and delta RHS.}
+$$(s^2 + 1)Y(s) = \dfrac{1}{s} - \dfrac{e^{-\pi s}}{s} + 2e^{-2\pi s} \implies Y(s) = \dfrac{1 - e^{-\pi s}}{s(s^2 + 1)} + \dfrac{2e^{-2\pi s}}{s^2 + 1}.$$
+
+\textbf{Step 2: Invert using partial fractions $\frac{1}{s(s^2+1)} = \frac{1}{s} - \frac{s}{s^2+1}$ and the second shifting theorem.}
+- $\mathcal{L}^{-1}\!\left\{\dfrac{1}{s(s^2+1)}\right\} = 1 - \cos t$.
+- $\mathcal{L}^{-1}\!\left\{\dfrac{e^{-\pi s}}{s(s^2+1)}\right\} = u_\pi(t)\bigl[1 - \cos(t - \pi)\bigr] = u_\pi(t)(1 + \cos t)$.
+- $\mathcal{L}^{-1}\!\left\{\dfrac{2e^{-2\pi s}}{s^2+1}\right\} = 2\,u_{2\pi}(t)\sin(t - 2\pi) = 2\,u_{2\pi}(t)\sin t$.
+
+\textbf{Step 3: Write piecewise explicitly.}
+$$y(t) = \begin{cases} 1 - \cos t, & 0 \le t < \pi, \\ -2\cos t, & \pi \le t < 2\pi, \\ -2\cos t + 2\sin t, & t \ge 2\pi. \end{cases}$$
+Notice at $t = 2\pi$, $y$ stays continuous ($-2$) while the Dirac impulse kicks the velocity $y'$ up by $+2$!`,
+          },
+          {
+            id: 'ex-9-4-3',
+            number: 'Example 9.4.3',
+            title: String.raw`Solving Consecutive Kinetics $A \to B \to C$ Algebraically in $s$-Space`,
+            promptTex: String.raw`Given $[A]'(t) = -k_1[A]$ and $[B]'(t) = k_1[A] - k_2[B]$ with $[A](0) = A_0$ and $[B](0) = 0$ ($k_1 \neq k_2$), find $[B](t)$ directly via Laplace transforms.`,
+            solutionTex: String.raw`Transform both first-order equations simultaneously:
+$$s\tilde{A}(s) - A_0 = -k_1\tilde{A}(s) \implies \tilde{A}(s) = \dfrac{A_0}{s + k_1},$$
+$$s\tilde{B}(s) - 0 = k_1\tilde{A}(s) - k_2\tilde{B}(s) \implies \tilde{B}(s) = \dfrac{k_1 A_0}{(s + k_1)(s + k_2)}.$$
+Decomposing into partial fractions (or applying the convolution $(u(t)k_1 A_0 e^{-k_1 t}) * e^{-k_2 t}$):
+$$\tilde{B}(s) = \dfrac{k_1 A_0}{k_2 - k_1}\left(\dfrac{1}{s + k_1} - \dfrac{1}{s + k_2}\right) \implies [B](t) = \dfrac{k_1 A_0}{k_2 - k_1}\bigl(e^{-k_1 t} - e^{-k_2 t}\bigr),$$
+recovering the exact Bateman solution from Section 9.1 in three algebraic lines!`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-4-1',
+            number: '9.4.1',
+            title: String.raw`Direct Integral & Differentiation of Transform`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Using $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$, compute $\mathcal{L}\{t\sin(\omega t)\}$ and $\mathcal{L}\{t^2 e^{-at}\}$.`,
+            hintTex: String.raw`Differentiate $\dfrac{\omega}{s^2 + \omega^2}$ once with respect to $s$, and $\dfrac{1}{s+a}$ twice.`,
+            solutionTex: String.raw`\textbf{(a)} $\mathcal{L}\{t\sin(\omega t)\} = -\dfrac{d}{ds}\left(\dfrac{\omega}{s^2 + \omega^2}\right) = \dfrac{2\omega s}{(s^2 + \omega^2)^2}$.
+\textbf{(b)} $\mathcal{L}\{t^2 e^{-at}\} = (-1)^2\dfrac{d^2}{ds^2}\left(\dfrac{1}{s+a}\right) = \dfrac{2}{(s+a)^3}$ (matching $s$-shifting of $\mathcal{L}\{t^2\} = 2/s^3$).`,
+          },
+          {
+            id: 'prob-9-4-2',
+            number: '9.4.2',
+            title: String.raw`Inverting a Rational Function via Shifting`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Find $\mathcal{L}^{-1}\!\left\{\dfrac{2s + 5}{s^2 + 6s + 13} + \dfrac{e^{-3s}}{(s - 1)^3}\right\}$.`,
+            solutionTex: String.raw`Complete the square: $s^2 + 6s + 13 = (s + 3)^2 + 2^2$, and write $2s + 5 = 2(s + 3) - 1$:
+$$\dfrac{2s + 5}{s^2 + 6s + 13} = 2\dfrac{s + 3}{(s + 3)^2 + 2^2} - \dfrac{1}{2}\cdot\dfrac{2}{(s + 3)^2 + 2^2} \xrightarrow{\mathcal{L}^{-1}} e^{-3t}\left(2\cos 2t - \dfrac{1}{2}\sin 2t\right).$$
+For the second term, $\mathcal{L}^{-1}\{(s - 1)^{-3}\} = \frac{1}{2}t^2 e^t$, so by the second shifting theorem:
+$$f(t) = e^{-3t}\left(2\cos 2t - \dfrac{1}{2}\sin 2t\right) + \dfrac{1}{2}u_3(t)(t - 3)^2 e^{t - 3}.$$`,
+          },
+          {
+            id: 'prob-9-4-3',
+            number: '9.4.3',
+            title: String.raw`Solving an Integro-Differential Equation via Convolution`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Solve the causal Volterra integro-differential equation $y'(t) + 4\int_0^t y(\tau)\,d\tau = e^{-2t}$ with $y(0) = 1$.`,
+            hintTex: String.raw`Notice $\int_0^t y(\tau)\,d\tau = (1 * y)(t)$ transforms cleanly to $\dfrac{Y(s)}{s}$.`,
+            solutionTex: String.raw`Taking the Laplace transform of every term:
+$$\bigl[s Y(s) - 1\bigr] + \dfrac{4}{s}Y(s) = \dfrac{1}{s + 2} \implies \dfrac{s^2 + 4}{s}Y(s) = 1 + \dfrac{1}{s+2} = \dfrac{s + 3}{s + 2}.$$
+Hence:
+$$Y(s) = \dfrac{s(s + 3)}{(s + 2)(s^2 + 4)} = \dfrac{A}{s + 2} + \dfrac{Bs + C}{s^2 + 4}.$$
+Setting $s = -2$: $A = \dfrac{-2(1)}{8} = -\dfrac{1}{4}$. Matching $s^2$: $A + B = 1 \implies B = \dfrac{5}{4}$. Matching constant term: $4A + 2C = 0 \implies C = \dfrac{1}{2}$:
+$$Y(s) = -\dfrac{1/4}{s + 2} + \dfrac{5}{4}\dfrac{s}{s^2 + 4} + \dfrac{1}{4}\dfrac{2}{s^2 + 4} \implies y(t) = -\dfrac{1}{4}e^{-2t} + \dfrac{5}{4}\cos(2t) + \dfrac{1}{4}\sin(2t).$$`,
+          },
+          {
+            id: 'prob-9-4-4',
+            number: '9.4.4',
+            title: String.raw`Transfer Function Impulse Response & Inverse`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Using the Convolution Theorem, invert $Y(s) = \dfrac{1}{s(s^2 + \omega^2)}$ and $G(s) = \dfrac{s}{(s^2 + 1)^2}$ without partial fractions.`,
+            solutionTex: String.raw`\textbf{(a)} Factor $Y(s) = \dfrac{1}{s}\cdot\dfrac{1}{s^2 + \omega^2} = \mathcal{L}\{1\}\,\mathcal{L}\!\left\{\dfrac{\sin\omega t}{\omega}\right\}$:
+$$y(t) = \int_0^t 1\cdot\dfrac{\sin(\omega\tau)}{\omega}\,d\tau = \dfrac{1 - \cos(\omega t)}{\omega^2}.$$
+\textbf{(b)} Factor $G(s) = \dfrac{s}{s^2 + 1}\cdot\dfrac{1}{s^2 + 1} = \mathcal{L}\{\cos t\}\,\mathcal{L}\{\sin t\}$:
+$$g(t) = \int_0^t \cos(t - \tau)\sin\tau\,d\tau = \dfrac{1}{2}\int_0^t \bigl[\sin t + \sin(2\tau - t)\bigr]\,d\tau = \dfrac{1}{2}t\sin t.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Laplace Derivative Rules',
+            formulaTex: String.raw`\displaystyle \mathcal{L}\{y'\} = sY - y(0), \qquad \mathcal{L}\{y''\} = s^2 Y - s\,y(0) - y'(0)`,
+            conditionNote: String.raw`Initial conditions at $t = 0$ enter directly in $s$-space`,
+          },
+          {
+            name: 'First & Second Shifting Theorems',
+            formulaTex: String.raw`\displaystyle \mathcal{L}\{e^{at}f(t)\} = F(s - a), \qquad \mathcal{L}\{u_c(t)f(t - c)\} = e^{-cs}F(s)`,
+            conditionNote: String.raw`Here $c \ge 0$ and $u_c(t) = 1$ for $t \ge c$, $0$ for $t < c$`,
+          },
+          {
+            name: 'Dirac Impulse & Causal Convolution',
+            formulaTex: String.raw`\displaystyle \mathcal{L}\{\delta(t - c)\} = e^{-cs}, \qquad \mathcal{L}\!\left\{\int_0^t f(\tau)g(t-\tau)\,d\tau\right\} = F(s)G(s)`,
+            conditionNote: String.raw`All poles of $H(s)$ in $\operatorname{Re} s < 0 \iff$ asymptotic stability`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Inverting $e^{-cs}F(s)$ as $u_c(t)f(t)$ instead of shifting $f$ to $u_c(t)\,f(t - c)$!`,
+          String.raw`Evaluating $\mathcal{L}\{u_c(t)g(t)\}$ directly as $e^{-cs}G(s)$ when $g(t)$ is not already written in terms of $(t - c)$ (you must write $g(t) = f(t - c)$ by shifting $f(\tau) = g(\tau + c)$!).`,
+          String.raw`Forgetting initial conditions $y(0), y'(0)$ inside $\mathcal{L}\{y'\}, \mathcal{L}\{y''\}$, or mis-splitting $\dfrac{s}{s^2 + \omega^2}$ ($\cos\omega t$) versus $\dfrac{\omega}{s^2 + \omega^2}$ ($\sin\omega t$).`,
+        ],
+      },
+      {
+        id: '9-5',
+        chapterNumber: 9,
+        sectionCode: '9.5',
+        title: 'Linear ODE Systems, Matrix Exponentials, and Phase-Plane Stability',
+        status: 'published',
+        estimatedMinutes: 45,
+        prerequisites: ['9-2', '3-4'],
+        chemistryConnections: [
+          {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Coupled reversible reactions A <-> B <-> C diagonalized into chemical relaxation eigenmodes with lifetimes tau_k = -1/lambda_k.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Phase Diagrams',
+            context: 'Jacobian linearization around chemical/thermal steady states to diagnose stable sinks vs. oscillatory instabilities.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Convert higher-order linear ODEs and coupled chemical rate networks into first-order matrix systems $\mathbf{x}'(t) = A\mathbf{x}(t) + \mathbf{g}(t)$.`,
+          String.raw`Solve $\mathbf{x}' = A\mathbf{x}$ across distinct real eigenvalues, complex conjugate pairs ($\alpha \pm i\beta$), and repeated defective eigenvalues using generalized eigenvectors.`,
+          String.raw`Construct the fundamental matrix $\Phi(t)$ and matrix exponential $e^{At} = \Phi(t)\Phi^{-1}(0)$ to solve both IVPs and nonhomogeneous systems via variation of parameters.`,
+          String.raw`Classify 2D equilibrium stability (nodes, saddles, spirals, centers) via the trace–determinant ($\tau$–$\Delta$) diagram and linearize nonlinear systems at fixed points via the Jacobian matrix.`,
+        ],
+        overviewTex: String.raw`In chemical kinetics, coupled heat exchangers, and normal-mode molecular vibrations, variables rarely evolve alone: the concentration of species $A$ feeds $B$, which equilibrates back to $A$ or proceeds to $C$. Writing coupled equations as a single matrix differential equation $\mathbf{x}' = A\mathbf{x}$ turns linear systems into an **eigenvalue problem** from Section 3.4!
+
+Even better, the $2 \times 2$ **trace–determinant ($\tau$–$\Delta$) classification** and **Jacobian linearization** let us sketch phase portraits and predict equilibrium stability (or sustained chemical oscillations) directly from the eigenvalues of $A$ without solving every trajectory explicitly.`,
+        lectureBlocks: [
+          {
+            id: '9-5-eigen-method',
+            heading: 'Eigenvalue–Eigenvector Solutions and Generalized Eigenvectors',
+            bodyTex: String.raw`Any $n$-th order scalar ODE $y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0 y = g(t)$ converts immediately into a first-order system by setting $x_1 = y$, $x_2 = y'$, $\dots$, $x_n = y^{(n-1)}$. For a constant-matrix homogeneous system $\mathbf{x}' = A\mathbf{x}$ ($n \times n$):
+\begin{enumerate}
+  \item \textbf{Distinct Real Eigenvalues ($A\mathbf{v}_k = \lambda_k\mathbf{v}_k$):}
+  $$\mathbf{x}(t) = \sum_{k=1}^{n} c_k\,e^{\lambda_k t}\mathbf{v}_k.$$
+  \item \textbf{Complex Conjugate Pair ($\lambda = \alpha \pm i\beta$, $\mathbf{v} = \mathbf{a} \pm i\mathbf{b}$):} Taking real and imaginary parts of $e^{(\alpha + i\beta)t}(\mathbf{a} + i\mathbf{b})$ gives two real independent solutions:
+  $$\mathbf{x}_1(t) = e^{\alpha t}\bigl(\mathbf{a}\cos\beta t - \mathbf{b}\sin\beta t\bigr), \qquad \mathbf{x}_2(t) = e^{\alpha t}\bigl(\mathbf{a}\sin\beta t + \mathbf{b}\cos\beta t\bigr).$$
+  \item \textbf{Defective Repeated Eigenvalue ($\lambda$ of algebraic multiplicity $2$, geometric multiplicity $1$):} Find eigenvector $(A - \lambda I)\mathbf{v} = \mathbf{0}$ and a **generalized eigenvector** $(A - \lambda I)\mathbf{w} = \mathbf{v}$! Then:
+  $$\mathbf{x}_1(t) = e^{\lambda t}\mathbf{v}, \qquad \mathbf{x}_2(t) = e^{\lambda t}\bigl(t\mathbf{v} + \mathbf{w}\bigr).$$
+\end{enumerate}`,
+          },
+          {
+            id: '9-5-matrix-exponential',
+            heading: 'Fundamental Matrix, Matrix Exponential $e^{At}$, and Forced Systems',
+            bodyTex: String.raw`Placing $n$ linearly independent solution vectors into the columns of $\Phi(t) = \bigl[\mathbf{x}_1(t) \mid \dots \mid \mathbf{x}_n(t)\bigr]$ forms a **fundamental matrix** satisfying $\Phi'(t) = A\Phi(t)$ and $\det\Phi(t) \neq 0$. The canonical normalized fundamental matrix that equals $I$ at $t = 0$ is the **matrix exponential**:
+$$e^{At} \equiv \sum_{k=0}^{\infty}\dfrac{(At)^k}{k!} = \Phi(t)\,\Phi(0)^{-1} \qquad \bigl(\text{solving } \mathbf{x}' = A\mathbf{x}, \; \mathbf{x}(0) = \mathbf{x}_0 \text{ via } \mathbf{x}(t) = e^{At}\mathbf{x}_0\bigr).$$
+Moreover, $e^{At}$ solves **nonhomogeneous** systems $\mathbf{x}' = A\mathbf{x} + \mathbf{g}(t)$ by exact Variation of Parameters ($\mathbf{x} = \Phi(t)\mathbf{u}(t)$):
+$$\mathbf{x}(t) = e^{At}\mathbf{x}_0 + \int_{0}^{t} e^{A(t - \tau)}\,\mathbf{g}(\tau)\,d\tau.$$
+Notice how $e^{A(t-\tau)}$ acts as the exact **matrix Green's kernel** (propagator) generalizing $e^{a(t-\tau)}$ from Section 9.1!`,
+          },
+          {
+            id: '9-5-phase-plane-jacobian',
+            heading: 'Trace–Determinant Phase Plane and Nonlinear Jacobian Linearization',
+            bodyTex: String.raw`For any $2 \times 2$ real matrix $A$ with trace $\tau = \operatorname{tr} A = \lambda_1 + \lambda_2$ and determinant $\Delta = \det A = \lambda_1\lambda_2$, the characteristic polynomial is $\lambda^2 - \tau\lambda + \Delta = 0$, classifying the origin instantaneously:
+\begin{itemize}
+  \item $\Delta < 0$: **Saddle Point** ($\lambda_1 > 0 > \lambda_2$, always unstable).
+  \item $\Delta > 0$ and $\tau^2 - 4\Delta \ge 0$: **Node** ($\tau < 0$ asymptotically stable sink; $\tau > 0$ unstable source).
+  \item $\Delta > 0$ and $\tau^2 - 4\Delta < 0$: **Spiral** ($\tau < 0$ stable spiral sink; $\tau > 0$ unstable spiral source), or **Center** if $\tau = 0$.
+\end{itemize}
+For a **nonlinear** autonomous system $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ (such as enzyme kinetics, Lotka–Volterra oscillators, or Belousov–Zhabotinsky reactions), equilibrium points $\mathbf{x}_*$ satisfy $\mathbf{F}(\mathbf{x}_*) = \mathbf{0}$. Near $\mathbf{x}_*$, $\delta\mathbf{x}' \approx J(\mathbf{x}_*)\delta\mathbf{x}$ is governed by the **Jacobian matrix** $J_{ij} = \partial F_i / \partial x_j$ (Hartman–Grobman Theorem: all hyperbolic fixed points with $\operatorname{Re}\lambda_k \neq 0$ match the phase portrait of their Jacobian locally!).`,
+          },
+        ],
+        visualId: 'ode-systems-phase-plane',
+        workedExamples: [
+          {
+            id: 'ex-9-5-1',
+            number: 'Example 9.5.1',
+            title: String.raw`Temperature-Jump Relaxation in Reversible Isomerization $A \rightleftharpoons B$`,
+            promptTex: String.raw`Reversible reaction $A \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} B$ satisfies
+$$\dfrac{d}{dt}\begin{pmatrix} [A] \\ [B] \end{pmatrix} = \begin{pmatrix} -k_1 & k_{-1} \\ k_1 & -k_{-1} \end{pmatrix}\begin{pmatrix} [A] \\ [B] \end{pmatrix}.$$
+Find the eigenvalues and eigenvectors, compute $e^{At}$, and identify the chemical relaxation time $\tau_{\text{relax}}$.`,
+            solutionTex: String.raw`\textbf{Step 1: Trace, Determinant, and Eigenvalues.}
+Here $\tau = -(k_1 + k_{-1})$ and $\Delta = k_1 k_{-1} - k_1 k_{-1} = 0$, so the characteristic polynomial is $\lambda^2 + (k_1 + k_{-1})\lambda = 0$:
+$$\lambda_1 = 0, \qquad \lambda_2 = -(k_1 + k_{-1}).$$
+
+\textbf{Step 2: Eigenvectors.}
+- For $\lambda_1 = 0$: $(-k_1 v_1 + k_{-1} v_2 = 0) \implies \mathbf{v}_1 = \begin{pmatrix} k_{-1} \\ k_1 \end{pmatrix}$ (the **thermodynamic equilibrium** composition $[B]_{\text{eq}}/[A]_{\text{eq}} = k_1/k_{-1}$!).
+- For $\lambda_2 = -(k_1 + k_{-1})$: $\bigl(A - \lambda_2 I\bigr) = \begin{pmatrix} k_{-1} & k_{-1} \\ k_1 & k_1 \end{pmatrix} \implies \mathbf{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$ (stoichiometric exchange mode conserving $[A] + [B]$!).
+
+\textbf{Step 3: Compute $e^{At} = \Phi(t)\Phi(0)^{-1}$ and relaxation time.}
+With $\Phi(t) = \begin{pmatrix} k_{-1} & e^{-(k_1+k_{-1})t} \\ k_1 & -e^{-(k_1+k_{-1})t} \end{pmatrix}$ and $\Phi(0)^{-1} = \dfrac{1}{k_1 + k_{-1}}\begin{pmatrix} 1 & 1 \\ k_1 & -k_{-1} \end{pmatrix}$:
+$$e^{At} = \dfrac{1}{k_1 + k_{-1}}\left[\begin{pmatrix} k_{-1} & k_{-1} \\ k_1 & k_1 \end{pmatrix} + e^{-(k_1 + k_{-1})t}\begin{pmatrix} k_1 & -k_{-1} \\ -k_1 & k_{-1} \end{pmatrix}\right].$$
+Thus perturbations decay exponentially with characteristic relaxation time $\tau_{\text{relax}} = \dfrac{1}{k_1 + k_{-1}}$!`,
+          },
+          {
+            id: 'ex-9-5-2',
+            number: 'Example 9.5.2',
+            title: String.raw`Complex Spiral System and Defective Generalized Eigenvector`,
+            promptTex: String.raw`Solve $\mathbf{x}' = A\mathbf{x}$ for:
+(a) $A = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}$ (complex eigenvalues);
+(b) $B = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$ (defective repeated eigenvalue).`,
+            solutionTex: String.raw`\textbf{Part (a): Complex spiral sink.}
+$\tau = -2$, $\Delta = 1 + 4 = 5$, so $\lambda = -1 \pm 2i$. For $\lambda = -1 + 2i$:
+$(A - \lambda I)\mathbf{v} = \begin{pmatrix} -2i & 2 \\ -2 & -2i \end{pmatrix}\mathbf{v} = \mathbf{0} \implies \mathbf{v} = \begin{pmatrix} 1 \\ i \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + i\begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+Taking $\operatorname{Re}$ and $\operatorname{Im}$ of $e^{(-1 + 2i)t}\begin{pmatrix} 1 \\ i \end{pmatrix} = e^{-t}\begin{pmatrix} \cos 2t + i\sin 2t \\ -\sin 2t + i\cos 2t \end{pmatrix}$:
+$$\mathbf{x}(t) = c_1 e^{-t}\begin{pmatrix} \cos 2t \\ -\sin 2t \end{pmatrix} + c_2 e^{-t}\begin{pmatrix} \sin 2t \\ \cos 2t \end{pmatrix}.$$
+
+\textbf{Part (b): Defective repeated eigenvalue.}
+$\tau = 4$, $\Delta = 4$, so $(\lambda - 2)^2 = 0 \implies \lambda = 2$.
+Eigenvector: $(B - 2I)\mathbf{v} = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}\mathbf{v} = \mathbf{0} \implies \mathbf{v} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+Generalized eigenvector: $(B - 2I)\mathbf{w} = \mathbf{v} \implies w_1 + w_2 = 1$; choose $\mathbf{w} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$:
+$$\mathbf{x}(t) = c_1 e^{2t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} + c_2 e^{2t}\left[t\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 1 \\ 0 \end{pmatrix}\right].$$`,
+          },
+          {
+            id: 'ex-9-5-3',
+            number: 'Example 9.5.3',
+            title: String.raw`Jacobian Linearization of Nonlinear Competition / Autocatalysis`,
+            promptTex: String.raw`Consider the dimensionless nonlinear reaction-competition system
+$$x' = x(3 - x - 2y), \qquad y' = y(2 - x - y) \qquad (x, y \ge 0).$$
+Find all equilibria and use the Jacobian $J(x_*, y_*)$ to classify the coexistence steady state.`,
+            solutionTex: String.raw`\textbf{Step 1: Find all fixed points ($x' = 0, y' = 0$).}
+Boundary equilibria are $(0, 0)$, $(3, 0)$, and $(0, 2)$. For coexistence ($x, y > 0$), solve $x + 2y = 3$ and $x + y = 2 \implies (x_*, y_*) = (1, 1)$.
+
+\textbf{Step 2: Compute Jacobian at $(1, 1)$.}
+$$J(x, y) = \begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix} \implies J(1, 1) = \begin{pmatrix} -1 & -2 \\ -1 & -1 \end{pmatrix}.$$
+
+\textbf{Step 3: Classify via trace and determinant.}
+$\tau = -2 < 0$, $\Delta = (-1)(-1) - (-2)(-1) = 1 - 2 = -1 < 0$.
+Because $\Delta < 0$ (eigenvalues $\lambda = -1 \pm \sqrt{2}$ have opposite signs), the coexistence state $(1, 1)$ is an **unstable saddle point**: trajectories bifurcate toward either $(3, 0)$ or $(0, 2)$!`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-5-1',
+            number: '9.5.1',
+            title: String.raw`Distinct Real Eigenvalues and Saddle Trajectories`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`Solve $\mathbf{x}' = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}\mathbf{x}$ with $\mathbf{x}(0) = \begin{pmatrix} 4 \\ 0 \end{pmatrix}$, and identify the equilibrium type at the origin.`,
+            hintTex: String.raw`Compute $\tau = 2$ and $\Delta = -3$; find $\mathbf{v}_1, \mathbf{v}_2$ for $\lambda = 3, -1$.`,
+            solutionTex: String.raw`Characteristic equation $\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0$.
+Since $\Delta = -3 < 0$, the origin is a **saddle point**.
+Eigenvectors: $\mathbf{v}_1 = (1, 1)^T$ ($\lambda = 3$) and $\mathbf{v}_2 = (1, -1)^T$ ($\lambda = -1$).
+Matching $\mathbf{x}(0) = c_1(1, 1)^T + c_2(1, -1)^T = (4, 0)^T$ gives $c_1 = c_2 = 2$:
+$$\mathbf{x}(t) = 2e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + 2e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.$$`,
+          },
+          {
+            id: 'prob-9-5-2',
+            number: '9.5.2',
+            title: String.raw`Matrix Exponential and Nonhomogeneous Variation of Parameters`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Given $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, compute $e^{At}$ directly from its power series (or eigenvalues), and use $\mathbf{x}(t) = \int_0^t e^{A(t-\tau)}\mathbf{g}(\tau)\,d\tau$ to solve $\mathbf{x}' = A\mathbf{x} + \begin{pmatrix} 0 \\ \sec t \end{pmatrix}$ with $\mathbf{x}(0) = \mathbf{0}$ ($-\pi/2 < t < \pi/2$).`,
+            solutionTex: String.raw`Notice $A^2 = -I$, $A^3 = -A$, $A^4 = I$, so grouping even and odd powers in $\sum (At)^k/k!$ yields the 2D rotation matrix:
+$$e^{At} = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}.$$
+Computing $e^{A(t - \tau)}\begin{pmatrix} 0 \\ \sec\tau \end{pmatrix} = \begin{pmatrix} \sin(t - \tau)\sec\tau \\ \cos(t - \tau)\sec\tau \end{pmatrix}$:
+- First component $x_1(t) = \int_0^t (\sin t\cos\tau - \cos t\sin\tau)\sec\tau\,d\tau = t\sin t + \cos t\,\ln(\cos t)$, reproducing Example 9.3.2 for $y'' + y = \sec t$!`,
+          },
+          {
+            id: 'prob-9-5-3',
+            number: '9.5.3',
+            title: String.raw`Diagonalizing Two Coupled Harmonic Oscillators (Normal Modes)`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Two identical masses coupled by identical springs obey $\mathbf{x}'' = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}\mathbf{x}$ (writing $K\mathbf{x} = \mathbf{x}''$). Find the eigenvalues $\lambda = -\omega^2$ and normal-mode eigenvectors of $K$, and state the symmetric and antisymmetric vibrational frequencies.`,
+            solutionTex: String.raw`For $K = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$: $\tau = -4$, $\Delta = 3$, giving $(\lambda + 1)(\lambda + 3) = 0$.
+- **Symmetric (in-phase) mode:** $\lambda_1 = -1 \implies \omega_1 = 1$, eigenvector $\mathbf{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$.
+- **Antisymmetric (out-of-phase) mode:** $\lambda_2 = -3 \implies \omega_2 = \sqrt{3}$, eigenvector $\mathbf{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+General oscillation: $\mathbf{x}(t) = \mathbf{v}_1(a_1\cos t + b_1\sin t) + \mathbf{v}_2(a_2\cos\sqrt{3}t + b_2\sin\sqrt{3}t)$.`,
+          },
+          {
+            id: 'prob-9-5-4',
+            number: '9.5.4',
+            title: String.raw`Trace–Determinant Bifurcation Parameter Sweep`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`Classify the equilibrium at the origin of $\mathbf{x}' = \begin{pmatrix} \alpha & 2 \\ -1 & -1 \end{pmatrix}\mathbf{x}$ across all real values $\alpha \in \mathbb{R}$, pinpointing the exact bifurcation thresholds where stability or oscillatory character changes.`,
+            solutionTex: String.raw`Here $\tau = \alpha - 1$, $\Delta = -\alpha + 2 = 2 - \alpha$, and discriminant:
+$$\tau^2 - 4\Delta = (\alpha - 1)^2 - 4(2 - \alpha) = \alpha^2 + 2\alpha - 7 = (\alpha + 1)^2 - 8.$$
+Key thresholds ($\alpha = -1 \pm 2\sqrt{2} \approx -3.83, 1.83$, plus $\alpha = 1, 2$):
+- $\alpha < -1 - 2\sqrt{2}$ ($\approx -3.83$): $\tau < 0, \Delta > 0, \tau^2 - 4\Delta > 0 \implies$ **Stable Node**.
+- $-1 - 2\sqrt{2} < \alpha < 1$: $\tau < 0, \tau^2 - 4\Delta < 0 \implies$ **Stable Spiral Sink**.
+- $\alpha = 1$: $\tau = 0, \Delta = 1 > 0 \implies$ **Neutrally Stable Center** (Hopf bifurcation point!).
+- $1 < \alpha < -1 + 2\sqrt{2}$ ($\approx 1.83$): $\tau > 0, \tau^2 - 4\Delta < 0 \implies$ **Unstable Spiral Source**.
+- $1.83 < \alpha < 2$: $\tau > 0, \Delta > 0, \tau^2 - 4\Delta > 0 \implies$ **Unstable Node** (with degenerate nodes at the boundaries $\alpha = -1 \pm 2\sqrt{2}$ where $\tau^2 = 4\Delta$).
+- $\alpha = 2$: $\Delta = 0 \implies$ **Non-isolated line of equilibria**; for $\alpha > 2$, $\Delta < 0 \implies$ **Saddle Point**.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Matrix Exponential & Fundamental Matrix',
+            formulaTex: String.raw`\displaystyle e^{At} = \Phi(t)\Phi(0)^{-1}, \qquad \mathbf{x}(t) = e^{At}\mathbf{x}_0 + \int_0^t e^{A(t-\tau)}\mathbf{g}(\tau)\,d\tau`,
+            conditionNote: String.raw`Valid for any constant $n\times n$ matrix $A$ and continuous drive $\mathbf{g}(t)$`,
+          },
+          {
+            name: 'Defective Repeated Eigenvalue Solution',
+            formulaTex: String.raw`\displaystyle \mathbf{x}_1(t) = e^{\lambda t}\mathbf{v}, \quad \mathbf{x}_2(t) = e^{\lambda t}(t\mathbf{v} + \mathbf{w}) \qquad \bigl[(A - \lambda I)\mathbf{w} = \mathbf{v}\bigr]`,
+            conditionNote: String.raw`Required when geometric multiplicity $< 2$ for a double eigenvalue $\lambda$`,
+          },
+          {
+            name: '2D Trace–Determinant Classification',
+            formulaTex: String.raw`\displaystyle \lambda^2 - \tau\lambda + \Delta = 0 \qquad (\tau = \operatorname{tr} A, \; \Delta = \det A)`,
+            conditionNote: String.raw`$\Delta < 0$ saddle; $\Delta > 0$ node/spiral with stability iff $\tau < 0$ ($\tau=0$ center)`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Writing $(A - \lambda I)\mathbf{w} = \mathbf{0}$ instead of $(A - \lambda I)\mathbf{w} = \mathbf{v}$ when solving for a generalized eigenvector (or picking $\mathbf{v}$ arbitrarily before checking compatibility with $\mathbf{w}$).`,
+          String.raw`Computing $e^{At}$ simply by exponentiating every matrix entry individually ($e^{a_{ij} t}$ is ONLY valid when $A$ is diagonal!).`,
+          String.raw`Forgetting that a nonlinear fixed point with $\tau = 0, \Delta > 0$ (non-hyperbolic center of the linearization $J$) can actually become a weak spiral when nonlinear terms are restored.`,
+        ],
+      },
+      {
+        id: '9-6',
+        chapterNumber: 9,
+        sectionCode: '9.6',
+        title: 'Numerical ODE Integrators: Euler, Taylor, and Runge–Kutta Methods',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['9-1', '9-5', '1-4'],
+        chemistryConnections: [
+          {
+            pageId: 'kinetics-lab',
+            label: 'Chemical Kinetics Lab',
+            context: 'Time-marching nonlinear Michaelis–Menten, autocatalytic, and stiff radical-chain rate laws with RK4 and adaptive step control.',
+          },
+          {
+            pageId: 'morse-oscillator',
+            label: 'Morse Potential & Anharmonic Vibrations',
+            context: 'Numerical integration of anharmonic bond trajectories where closed-form elementary solutions do not exist.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Distinguish local truncation error (LTE) from global truncation error (GTE) and explain why Forward Euler is $O(h)$ globally despite $O(h^2)$ local Taylor error.`,
+          String.raw`Derive second-order Runge–Kutta schemes (Heun's method and Midpoint method) by matching Taylor expansions without computing analytical partial derivatives of $f(t,y)$.`,
+          String.raw`Execute the Classical Fourth-Order Runge–Kutta (RK4) four-stage algorithm on both scalar ODEs and coupled vector systems $\mathbf{y}' = \mathbf{f}(t,\mathbf{y})$.`,
+          String.raw`Evaluate numerical stability regions on $y' = \lambda y$ ($z = h\lambda$), recognize chemical stiffness, and understand adaptive embedded RK45 error control.`,
+        ],
+        overviewTex: String.raw`Most realistic differential equations in chemistry and physics (such as Michaelis–Menten enzyme saturation, nonlinear oscillators, three-body molecular trajectories, or Belousov–Zhabotinsky chemical clocks) cannot be solved in closed elementary form. Instead, computational solvers march forward from $(t_0, y_0)$ on a discrete time grid $t_n = t_0 + nh$ by approximating the integral $y(t_{n+1}) - y(t_n) = \int_{t_n}^{t_{n+1}} f(t, y(t))\,dt$.
+
+Rather than evaluating analytical total derivatives $y'' = f_t + f_y f$, **Runge–Kutta (RK) methods** probe the slope field at carefully weighted trial points inside each step $[t_n, t_n + h]$. In particular, **Classical RK4** achieves extraordinary **fourth-order global accuracy $O(h^4)$** (halving $h$ cuts the error by a factor of $16$!) using just four slope evaluations per step.`,
+        lectureBlocks: [
+          {
+            id: '9-6-euler-truncation',
+            heading: "Euler's Method, Taylor Series, and Local vs. Global Truncation Error",
+            bodyTex: String.raw`Expanding the exact solution of $y'(t) = f(t, y(t))$ around $t_n$ with step size $h > 0$:
+$$y(t_n + h) = y(t_n) + h\,f(t_n, y(t_n)) + \dfrac{h^2}{2}\,y''(\xi_n) = \underbrace{y_n + h\,f(t_n, y_n)}_{\text{Forward Euler } y_{n+1}} + O(h^2).$$
+This defines two crucial error metrics:
+\begin{itemize}
+  \item \textbf{Local Truncation Error (LTE):} Error incurred in a \emph{single step} starting from exact data, $O(h^{p+1})$ for an order-$p$ method ($O(h^2)$ for Euler).
+  \item \textbf{Global Truncation Error (GTE):} Accumulated error at final time $T = t_0 + N h$. Taking $N = (T - t_0)/h$ steps multiplies the per-step error roughly by $N \propto h^{-1}$, yielding **global order $O(h^p)$** ($O(h)$ for Euler).
+\end{itemize}
+Higher-order Taylor methods match $\frac{h^2}{2}(f_t + f_y f) + \cdots$ directly, which quickly becomes algebraically painful for nonlinear systems. Runge–Kutta methods reproduce the exact same Taylor accuracy using only evaluations of $f$ itself!`,
+          },
+          {
+            id: '9-6-rk2-rk4',
+            heading: 'Second-Order RK2 (Heun & Midpoint) and Classical RK4',
+            bodyTex: String.raw`Evaluating $f$ at two points inside $[t_n, t_n + h]$ achieves **second-order global accuracy $O(h^2)$** (LTE $O(h^3)$):
+\begin{itemize}
+  \item \textbf{Heun's Method (Improved Euler / Trapezoidal RK2):}
+  $$k_1 = f(t_n, y_n), \qquad k_2 = f(t_n + h, \, y_n + h k_1), \qquad y_{n+1} = y_n + \dfrac{h}{2}(k_1 + k_2).$$
+  \item \textbf{Explicit Midpoint Method (RK2):}
+  $$k_1 = f(t_n, y_n), \qquad k_2 = f\!\left(t_n + \dfrac{h}{2}, \, y_n + \dfrac{h}{2}k_1\right), \qquad y_{n+1} = y_n + h\,k_2.$$
+\end{itemize}
+Stepping up to four stages yields the workhorse **Classical Fourth-Order Runge–Kutta (RK4)** method ($O(h^4)$ global accuracy, LTE $O(h^5)$):
+\begin{align*}
+k_1 &= f(t_n, \, y_n), && \text{(initial slope)} \\
+k_2 &= f\!\left(t_n + \dfrac{h}{2}, \, y_n + \dfrac{h}{2}k_1\right), && \text{(first midpoint slope)} \\
+k_3 &= f\!\left(t_n + \dfrac{h}{2}, \, y_n + \dfrac{h}{2}k_2\right), && \text{(refined midpoint slope)} \\
+k_4 &= f(t_n + h, \, y_n + h k_3), && \text{(endpoint predicted slope)} \\
+y_{n+1} &= y_n + \dfrac{h}{6}\bigl(k_1 + 2k_2 + 2k_3 + k_4\bigr).
+\end{align*}
+Notice the weights $\left(\frac{1}{6}, \frac{2}{6}, \frac{2}{6}, \frac{1}{6}\right)$: whenever $f(t, y) = g(t)$ depends only on $t$, $k_2 = k_3$ and RK4 reduces identically to **Simpson's $1/3$ quadrature rule**!`,
+          },
+          {
+            id: '9-6-systems-stability',
+            heading: 'Vector RK4 for Systems, Adaptive Step Control, and Chemical Stiffness',
+            bodyTex: String.raw`For any coupled first-order system $\mathbf{y}' = \mathbf{f}(t, \mathbf{y})$ (including second-order equations like $y'' = F(t, y, y')$ converted via $\mathbf{y} = (y, y')^T$), RK4 applies **componentwise as vectors** $\mathbf{k}_1, \mathbf{k}_2, \mathbf{k}_3, \mathbf{k}_4$: every stage vector $\mathbf{k}_j$ must be updated across **all state variables simultaneously** before evaluating $\mathbf{k}_{j+1}$!
+
+Two practical pillars govern scientific ODE solvers:
+\begin{enumerate}
+  \item \textbf{Adaptive Embedded Pairs (RK45 / Dormand–Prince):} Modern ODE libraries (such as SciPy's Dormand–Prince RK45 solver) evaluate 6 stages (with FSAL reuse) to obtain both a 4th-order and 5th-order estimate, measuring local error $E = \|y^{(5)}_{n+1} - y^{(4)}_{n+1}\|$ and automatically adjusting $h_{\text{new}} = 0.9\,h(\text{tol}/E)^{1/5}$.
+  \item \textbf{Absolute Stability & Stiffness:} Applying an explicit integrator to the linear test equation $y' = \lambda y$ ($\operatorname{Re}\lambda < 0$, $z = h\lambda$) yields $y_{n+1} = R(z)\,y_n$. Stability requires $|R(z)| \le 1$:
+  \begin{itemize}
+    \item Forward Euler: $R(z) = 1 + z \implies$ real negative stability limit $-2 \le h\lambda \le 0$.
+    \item Classical RK4: $R(z) = 1 + z + \frac{z^2}{2} + \frac{z^3}{6} + \frac{z^4}{24} \implies$ real negative limit $-2.785 \lesssim h\lambda \le 0$.
+  \end{itemize}
+  In **stiff chemical kinetics** (where fast radical equilibration $k_{\text{fast}} \sim 10^8\text{ s}^{-1}$ coexists with slow product drift), explicit RK4 is forced to tiny steps $h \lesssim 2.78/k_{\text{fast}}$ long after the fast transient has vanished, motivating **A-stable implicit integrators** (such as Backward Euler $R(z) = (1 - z)^{-1}$ or implicit Runge–Kutta/BDF solvers).
+\end{enumerate}`,
+          },
+        ],
+        visualId: 'ode-runge-kutta',
+        workedExamples: [
+          {
+            id: 'ex-9-6-1',
+            number: 'Example 9.6.1',
+            title: String.raw`Comparing Euler, Heun (RK2), and Classical RK4 on a Linear IVP`,
+            promptTex: String.raw`For the initial-value problem $y' = t + y$, $y(0) = 1$, compute one step of size $h = 0.2$ using (a) Forward Euler, (b) Heun's RK2, and (c) Classical RK4, and compare against the exact value $y(0.2) = 2e^{0.2} - 1.2 \approx 1.2428055$.`,
+            stepsNote: String.raw`Track how each stage improves the slope estimate across $[0, 0.2]$.`,
+            solutionTex: String.raw`\textbf{(a) Forward Euler ($O(h)$):}
+$$k_1 = f(0, 1) = 0 + 1 = 1 \implies y_1^{\text{Euler}} = 1 + 0.2(1) = 1.200000 \quad (\text{error } \approx 4.28 \times 10^{-2}).$$
+
+\textbf{(b) Heun's Method (RK2, $O(h^2)$):}
+$$k_1 = 1, \qquad k_2 = f(0.2, 1 + 0.2(1)) = 0.2 + 1.2 = 1.4,$$
+$$y_1^{\text{Heun}} = 1 + \dfrac{0.2}{2}(1 + 1.4) = 1.240000 \quad (\text{error } \approx 2.81 \times 10^{-3}).$$
+
+\textbf{(c) Classical RK4 ($O(h^4)$):}
+\begin{align*}
+k_1 &= f(0, \, 1) = 1, \\
+k_2 &= f(0.1, \, 1 + 0.1(1)) = 0.1 + 1.1 = 1.2, \\
+k_3 &= f(0.1, \, 1 + 0.1(1.2)) = 0.1 + 1.12 = 1.22, \\
+k_4 &= f(0.2, \, 1 + 0.2(1.22)) = 0.2 + 1.244 = 1.444.
+\end{align*}
+Combining with the RK4 weights:
+$$y_1^{\text{RK4}} = 1 + \dfrac{0.2}{6}\bigl(1 + 2(1.2) + 2(1.22) + 1.444\bigr) = 1 + \dfrac{0.2}{6}(7.284) = 1.242800.$$
+Notice the RK4 error is only $5.5 \times 10^{-6}$, nearly $7800\times$ smaller than Forward Euler at the same step size $h = 0.2$!`,
+          },
+          {
+            id: 'ex-9-6-2',
+            number: 'Example 9.6.2',
+            title: String.raw`Vector RK4 Step on a Harmonic Oscillator $y'' + y = 0$`,
+            promptTex: String.raw`Convert the second-order oscillator $y'' + y = 0$, $y(0) = 1$, $y'(0) = 0$ into a first-order system $\mathbf{u}' = \mathbf{f}(\mathbf{u})$ with $\mathbf{u} = (y, v)^T$ and execute one RK4 step with $h = 0.5$.`,
+            solutionTex: String.raw`\textbf{Step 1: Rewrite as a 2D vector system.}
+Let $v = y'$, so $\mathbf{f}(y, v) = \begin{pmatrix} v \\ -y \end{pmatrix}$ and $\mathbf{u}_0 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+\textbf{Step 2: Evaluate all four vector stages simultaneously.}
+\begin{align*}
+\mathbf{k}_1 &= \mathbf{f}(1, 0) = \begin{pmatrix} 0 \\ -1 \end{pmatrix}, \\
+\mathbf{k}_2 &= \mathbf{f}\bigl(1 + 0.25(0), \, 0 + 0.25(-1)\bigr) = \mathbf{f}(1, -0.25) = \begin{pmatrix} -0.25 \\ -1 \end{pmatrix}, \\
+\mathbf{k}_3 &= \mathbf{f}\bigl(1 + 0.25(-0.25), \, 0 + 0.25(-1)\bigr) = \mathbf{f}(0.9375, -0.25) = \begin{pmatrix} -0.25 \\ -0.9375 \end{pmatrix}, \\
+\mathbf{k}_4 &= \mathbf{f}\bigl(1 + 0.5(-0.25), \, 0 + 0.5(-0.9375)\bigr) = \mathbf{f}(0.875, -0.46875) = \begin{pmatrix} -0.46875 \\ -0.875 \end{pmatrix}.
+\end{align*}
+
+\textbf{Step 3: Combine stages.}
+$$y_1 = 1 + \dfrac{0.5}{6}\bigl(0 + 2(-0.25) + 2(-0.25) - 0.46875\bigr) = 1 - \dfrac{1.46875}{12} \approx 0.877604,$$
+$$v_1 = 0 + \dfrac{0.5}{6}\bigl(-1 + 2(-1) + 2(-0.9375) - 0.875\bigr) = -\dfrac{2.875}{6} \approx -0.479167.$$
+Compare against exact $\cos(0.5) \approx 0.877583$ and $-\sin(0.5) \approx -0.479426$: even at $h = 0.5$, RK4 reproduces the 4th-degree Taylor polynomials of $\cos(0.5)$ and $-\sin(0.5)$ identically!`,
+          },
+          {
+            id: 'ex-9-6-3',
+            number: 'Example 9.6.3',
+            title: String.raw`Deriving the RK2 Parameter Family & Stiff Stability Step Limit`,
+            promptTex: String.raw`(a) Derive the algebraic conditions on $(w_1, w_2, \alpha, \beta)$ so that the two-stage scheme $y_{n+1} = y_n + h\bigl[w_1 f(t_n, y_n) + w_2 f(t_n + \alpha h, \, y_n + \beta h f(t_n, y_n))\bigr]$ has local truncation error $O(h^3)$.
+(b) Find the maximum stable step size $h_{\max}$ for Forward Euler on the fast radical quenching mode $y' = -1000 y$, and compare with Backward Euler.`,
+            solutionTex: String.raw`\textbf{Part (a): Taylor matching for RK2.}
+Expanding the exact solution via the multivariable chain rule ($y'' = f_t + f_y f$):
+$$y(t_n + h) = y_n + h f + \dfrac{h^2}{2}(f_t + f_y f) + O(h^3).$$
+Expanding $k_2 = f(t_n + \alpha h, \, y_n + \beta h f) = f + \alpha h f_t + \beta h f f_y + O(h^2)$:
+$$y_{n+1} = y_n + h(w_1 + w_2)f + h^2\bigl(w_2\alpha\,f_t + w_2\beta\,f_y f\bigr) + O(h^3).$$
+Equating powers of $h$ and $h^2$ gives **three equations in four unknowns**:
+$$w_1 + w_2 = 1, \qquad w_2\alpha = \dfrac{1}{2}, \qquad w_2\beta = \dfrac{1}{2} \implies \alpha = \beta, \quad w_2 = \dfrac{1}{2\alpha}, \quad w_1 = 1 - \dfrac{1}{2\alpha}.$$
+Choosing $\alpha = 1$ yields Heun's method ($w_1 = w_2 = 1/2$); choosing $\alpha = 1/2$ yields Midpoint ($w_1 = 0, w_2 = 1$); choosing $\alpha = 2/3$ yields Ralston's minimum-error RK2!
+
+\textbf{Part (b): Stiff stability limit.}
+Forward Euler yields $y_{n+1} = (1 - 1000h)y_n$. Requiring $|1 - 1000h| \le 1$ forces $h_{\max} = \frac{2}{1000} = 0.002$. By contrast, implicit Backward Euler $y_{n+1} = y_n + h(-1000 y_{n+1}) \implies y_{n+1} = \dfrac{y_n}{1 + 1000h}$ satisfies $\left|\frac{1}{1 + 1000h}\right| < 1$ for **every** $h > 0$!`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-9-6-1',
+            number: '9.6.1',
+            title: String.raw`Equal-Cost Comparison: Two Euler Steps vs. One Heun Step`,
+            difficulty: 'Foundational',
+            promptTex: String.raw`For $y' = 2t y$, $y(0) = 1$, approximate $y(0.4)$ using (a) two steps of Forward Euler with $h = 0.2$ and (b) one step of Heun's RK2 method with $h = 0.4$ (note both require exactly two evaluations of $f$!). Compare both with the exact value $y(0.4) = e^{0.16} \approx 1.173511$.`,
+            hintTex: String.raw`Recall $k_1 = f(0, 1) = 0$ vanishes at $t = 0$.`,
+            solutionTex: String.raw`\textbf{(a) Forward Euler ($h = 0.2$, 2 steps):}
+- Step 1 ($t = 0 \to 0.2$): $y_1 = 1 + 0.2(2\cdot 0\cdot 1) = 1.000$.
+- Step 2 ($t = 0.2 \to 0.4$): $y_2 = 1 + 0.2(2\cdot 0.2\cdot 1) = 1.080$ (error $\approx 0.0935$).
+
+\textbf{(b) Heun's RK2 ($h = 0.4$, 1 step):}
+$k_1 = 2(0)(1) = 0$, $k_2 = 2(0.4)\bigl(1 + 0.4(0)\bigr) = 0.8$:
+$$y_{\text{Heun}}(0.4) = 1 + \dfrac{0.4}{2}(0 + 0.8) = 1.160 \quad (\text{error } \approx 0.0135),$$
+roughly $7\times$ more accurate for the exact same computational work!`,
+          },
+          {
+            id: 'prob-9-6-2',
+            number: '9.6.2',
+            title: String.raw`Classical RK4 on Second-Order Dimerization Kinetics`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Second-order dimerization $2A \to A_2$ follows $y' = -y^2$, $y(0) = 1$. Compute one step of Classical RK4 with $h = 0.2$ to approximate $y(0.2)$, and find the absolute error against the exact concentration $y(0.2) = \dfrac{1}{1 + 0.2} = \dfrac{5}{6} \approx 0.8333333$.`,
+            solutionTex: String.raw`Evaluating the four stages at $t_0 = 0, y_0 = 1, h = 0.2$:
+\begin{align*}
+k_1 &= -(1)^2 = -1, \\
+k_2 &= -\bigl(1 + 0.1(-1)\bigr)^2 = -(0.9)^2 = -0.81, \\
+k_3 &= -\bigl(1 + 0.1(-0.81)\bigr)^2 = -(0.919)^2 = -0.844561, \\
+k_4 &= -\bigl(1 + 0.2(-0.844561)\bigr)^2 = -(0.8310878)^2 \approx -0.6907069.
+\end{align*}
+Thus:
+$$y_1^{\text{RK4}} = 1 + \dfrac{0.2}{6}\bigl(-1 + 2(-0.81) + 2(-0.844561) - 0.6907069\bigr) = 1 + \dfrac{0.2}{6}(-4.9998289) \approx 0.8333390,$$
+differing from $5/6 = 0.8333333$ by only $5.7 \times 10^{-6}$!`,
+          },
+          {
+            id: 'prob-9-6-3',
+            number: '9.6.3',
+            title: String.raw`Midpoint RK2 Step on a Damped Second-Order System`,
+            difficulty: 'Standard',
+            promptTex: String.raw`Rewrite $y'' + 2y' + 2y = 0$, $y(0) = 0$, $y'(0) = 1$ as a first-order vector system $\mathbf{u}' = \mathbf{f}(\mathbf{u})$ and perform one step of the Explicit Midpoint method (RK2) with $h = 0.5$ to approximate $y(0.5)$ and $y'(0.5)$.`,
+            solutionTex: String.raw`Set $\mathbf{u} = \begin{pmatrix} y \\ v \end{pmatrix}$ with $\mathbf{f}(y, v) = \begin{pmatrix} v \\ -2y - 2v \end{pmatrix}$ and $\mathbf{u}_0 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+- Stage 1: $\mathbf{k}_1 = \mathbf{f}(0, 1) = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$.
+- Half-step state: $\mathbf{u}_{1/2} = \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0.25\begin{pmatrix} 1 \\ -2 \end{pmatrix} = \begin{pmatrix} 0.25 \\ 0.5 \end{pmatrix}$.
+- Stage 2: $\mathbf{k}_2 = \mathbf{f}(0.25, 0.5) = \begin{pmatrix} 0.5 \\ -2(0.25) - 2(0.5) \end{pmatrix} = \begin{pmatrix} 0.5 \\ -1.5 \end{pmatrix}$.
+- Midpoint update: $\mathbf{u}_1 = \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0.5\begin{pmatrix} 0.5 \\ -1.5 \end{pmatrix} = \begin{pmatrix} 0.25 \\ 0.25 \end{pmatrix}$.
+(Exact solution $y = e^{-t}\sin t$ gives $y(0.5) \approx 0.2908$, $y'(0.5) \approx 0.2415$.)`,
+          },
+          {
+            id: 'prob-9-6-4',
+            number: '9.6.4',
+            title: String.raw`Simpson Quadrature Reduction & RK4 Amplification Polynomial`,
+            difficulty: 'Derivation',
+            promptTex: String.raw`(a) Show that if $f(t, y) = g(t)$ depends only on $t$, Classical RK4 reduces identically to Simpson's $1/3$ quadrature rule on $[t_n, t_n + h]$.
+(b) Apply Classical RK4 to $y' = \lambda y$ (with $z = h\lambda$) to derive the stability amplification factor $R(z) = y_{n+1}/y_n$.`,
+            solutionTex: String.raw`\textbf{(a) Reduction to Simpson's Rule:}
+Since $f(t, y) = g(t)$ ignores its second argument:
+$$k_1 = g(t_n), \qquad k_2 = k_3 = g\!\left(t_n + \dfrac{h}{2}\right), \qquad k_4 = g(t_n + h).$$
+Therefore:
+$$y_{n+1} - y_n = \dfrac{h}{6}\left[g(t_n) + 4\,g\!\left(t_n + \dfrac{h}{2}\right) + g(t_n + h)\right],$$
+which is Simpson's $1/3$ rule on $[t_n, t_n + h]$!
+
+\textbf{(b) Amplification polynomial on $y' = \lambda y$ ($z = h\lambda$):}
+\begin{align*}
+k_1 &= \lambda y_n, \\
+k_2 &= \lambda\left(1 + \dfrac{z}{2}\right)y_n, \\
+k_3 &= \lambda\left(1 + \dfrac{z}{2} + \dfrac{z^2}{4}\right)y_n, \\
+k_4 &= \lambda\left(1 + z + \dfrac{z^2}{2} + \dfrac{z^3}{4}\right)y_n.
+\end{align*}
+Substituting into $y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$:
+$$y_{n+1} = \left[1 + \dfrac{1}{6}\Bigl(z + (2z + z^2) + \left(2z + z^2 + \tfrac{z^3}{2}\right) + \left(z + z^2 + \tfrac{z^3}{2} + \tfrac{z^4}{4}\right)\Bigr)\right]y_n = \left(1 + z + \dfrac{z^2}{2!} + \dfrac{z^3}{3!} + \dfrac{z^4}{4!}\right)y_n,$$
+matching the 4th-degree Taylor expansion of $e^z$!`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Classical Fourth-Order Runge–Kutta (RK4)',
+            formulaTex: String.raw`\displaystyle y_{n+1} = y_n + \dfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4), \quad \text{GTE } = O(h^4)`,
+            conditionNote: String.raw`$k_1 = f(t_n, y_n)$, $k_{2,3} = f(t_n + \frac{h}{2}, y_n + \frac{h}{2}k_{1,2})$, $k_4 = f(t_n + h, y_n + h k_3)$`,
+          },
+          {
+            name: "Second-Order RK2 (Heun & Midpoint)",
+            formulaTex: String.raw`\displaystyle y_{n+1}^{\text{Heun}} = y_n + \dfrac{h}{2}\bigl[f(t_n, y_n) + f(t_n + h, y_n + h k_1)\bigr], \quad \text{GTE } = O(h^2)`,
+            conditionNote: String.raw`Explicit Midpoint uses $y_{n+1} = y_n + h\,f(t_n + h/2, \, y_n + \frac{h}{2}k_1)$`,
+          },
+          {
+            name: 'Linear Stability Thresholds ($z = h\lambda$)',
+            formulaTex: String.raw`\displaystyle |R(z)| \le 1: \quad \text{Euler } z \in [-2, 0], \qquad \text{RK4 } z \in [-2.785, 0] \text{ (real axis)}`,
+            conditionNote: String.raw`Stiff systems ($|\lambda| \gg 1$) require implicit A-stable solvers`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Updating one component of a coupled system $\mathbf{y}' = \mathbf{f}(t, \mathbf{y})$ through all four RK4 stages before updating the second component (every stage vector $\mathbf{k}_j$ must advance all components together!).`,
+          String.raw`Confusing local truncation error $O(h^5)$ for RK4 with global truncation error $O(h^4)$ accumulated over $N \propto 1/h$ integration steps.`,
+          String.raw`Pushing explicit RK4 onto stiff chemical reaction networks with large time steps $h$ instead of reducing $h$ below the stability limit or switching to an implicit stiff solver.`,
         ],
       },
     ],
@@ -6160,19 +9323,718 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 10,
     title: 'Calculus of Variations',
-    subtitle: 'Stationary functionals, Euler–Lagrange equations, and variational quantum bounds.',
+    subtitle: 'Functionals, Euler–Lagrange equations, constraints, Lagrangian mechanics, and Rayleigh–Ritz quantum bounds.',
     sections: [
       {
         id: '10-1',
         chapterNumber: 10,
         sectionCode: '10.1',
-        title: 'Functionals, Variation, and the Euler–Lagrange Equation',
-        status: 'planned',
+        title: 'Functionals, First Variation, and the Euler–Lagrange Equation',
+        status: 'published',
         estimatedMinutes: 35,
         prerequisites: ['5-4', '9-2'],
+        visualId: 'var-euler-lagrange',
         learningObjectives: [
-          String.raw`Derive the Euler–Lagrange equation from first-order stationarity $\delta J = 0$.`,
-          'Connect variational stationary energy principles to Hartree–Fock and DFT.',
+          String.raw`Distinguish functions of points from functionals of paths $J[y] = \int_{x_1}^{x_2} F(x, y, y')\,dx$ and compute the first variation $\delta J$.`,
+          String.raw`Derive the Euler–Lagrange equation from $\delta J = 0$ using integration by parts and the Fundamental Lemma of the Calculus of Variations.`,
+          String.raw`Use the $y$-absent first integral and the Beltrami identity ($x$-absent first integral) to solve classical variational problems such as the catenoid, brachistochrone, and Fermat optical rays.`,
+        ],
+        overviewTex: String.raw`In ordinary differential calculus, a function $f(x)$ maps a point $x \in \mathbb{R}$ to a number, and extrema satisfy $f'(x) = 0$. In physics and quantum chemistry, optimal quantities (path length, descent time, surface area, classical action, or quantum energy expectation values) depend on the entire shape of a curve $y(x)$ or wavefunction $\psi(\mathbf{r})$ rather than a single coordinate. A rule $J[y]$ that assigns a scalar to a function $y$ is called a \textbf{functional}.
+
+Setting the first variation $\delta J = 0$ over smooth endpoint-preserving perturbations yields the second-order \textbf{Euler–Lagrange equation}, while two built-in symmetries (cyclic dependent variables and the \textbf{Beltrami identity}) immediately lower classical variational problems such as the catenoid, brachistochrone, and optical ray refraction to first-order differential equations.`,
+        lectureBlocks: [
+          {
+            id: '10-1-first-variation',
+            heading: 'Functionals, First Variation, and the Euler–Lagrange Equation',
+            bodyTex: String.raw`Consider the standard single-variable functional on a fixed interval $[x_1, x_2]$ with prescribed boundary values $y(x_1) = y_1$ and $y(x_2) = y_2$:
+$$J[y] = \int_{x_1}^{x_2} F(x, y, y')\,dx.$$
+To test whether $y(x)$ makes $J$ stationary, introduce an arbitrary $C^2$ variation function $\eta(x)$ satisfying $\eta(x_1) = \eta(x_2) = 0$, and form the perturbed path $Y(x; \varepsilon) = y(x) + \varepsilon\eta(x)$. Differentiating under the integral sign at $\varepsilon = 0$ gives the \textbf{first variation}:
+$$\delta J \equiv \left.\frac{d}{d\varepsilon}\int_{x_1}^{x_2} F(x, y + \varepsilon\eta, y' + \varepsilon\eta')\,dx\right|_{\varepsilon = 0} = \int_{x_1}^{x_2} \left(\frac{\partial F}{\partial y}\eta + \frac{\partial F}{\partial y'}\eta'\right)dx.$$
+Assuming $F_{y'}$ is continuously differentiable, integrate the $\eta'$ term by parts:
+$$\int_{x_1}^{x_2} \frac{\partial F}{\partial y'}\eta'(x)\,dx = \left[\frac{\partial F}{\partial y'}\eta(x)\right]_{x_1}^{x_2} - \int_{x_1}^{x_2} \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)\eta(x)\,dx.$$
+The boundary bracket vanishes when $\eta(x_1) = \eta(x_2) = 0$. By the \textbf{Fundamental Lemma of the Calculus of Variations} (if a continuous function $g(x)$ satisfies $\int_{x_1}^{x_2} g(x)\eta(x)\,dx = 0$ for every smooth $\eta$ vanishing at the endpoints, then $g(x) \equiv 0$), every smooth extremal must satisfy the \textbf{Euler–Lagrange equation}:
+$$\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0.$$`,
+          },
+          {
+            id: '10-1-total-natural-bcs',
+            heading: 'Total vs. Partial Derivatives and Natural Boundary Conditions',
+            bodyTex: String.raw`A critical algebraic distinction occurs inside $\dfrac{d}{dx}\left(\dfrac{\partial F}{\partial y'}\right)$: $F_{y'}(x, y(x), y'(x))$ depends on $x$ explicitly as well as implicitly through $y(x)$ and $y'(x)$, so expanding the total derivative yields
+$$\frac{\partial F}{\partial y} - \frac{\partial^2 F}{\partial x\partial y'} - \frac{\partial^2 F}{\partial y\partial y'}y' - \frac{\partial^2 F}{\partial (y')^2}y'' = 0.$$
+If an endpoint is \textbf{free} rather than clamped, say $y(x_2)$ is unspecified, then $\eta(x_2)$ is arbitrary. Requiring $\delta J = 0$ forces both the interior Euler–Lagrange ODE and the boundary term to vanish separately, yielding the \textbf{natural boundary condition} $\left.\dfrac{\partial F}{\partial y'}\right|_{x = x_2} = 0$.`,
+          },
+          {
+            id: '10-1-cyclic-beltrami',
+            heading: 'Cyclic Variables and the Beltrami Identity',
+            bodyTex: String.raw`Before expanding second derivatives, always check whether $F$ omits $y$ or $x$:
+\begin{itemize}
+\item \textbf{Case I ($y$ absent, $F = F(x, y')$):} Since $\partial F / \partial y = 0$, the Euler–Lagrange equation reduces immediately to $\dfrac{d}{dx}\left(\dfrac{\partial F}{\partial y'}\right) = 0$, so
+$$\frac{\partial F}{\partial y'} = C \quad (\text{constant along the extremal}).$$
+\item \textbf{Case II ($x$ absent, $F = F(y, y')$):} Compute the total $x$-derivative of $F - y' F_{y'}$:
+$$\frac{d}{dx}\left(F - y'\frac{\partial F}{\partial y'}\right) = \frac{\partial F}{\partial x} + y'\left[\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)\right].$$
+Along any solution of the Euler–Lagrange equation, the bracket vanishes. When $\partial F/\partial x = 0$, the quantity $F - y' F_{y'}$ is conserved (\textbf{Beltrami identity}):
+$$F - y'\frac{\partial F}{\partial y'} = C.$$
+\end{itemize}
+For several dependent functions $y_1(x), \dots, y_n(x)$, varying each independently produces a coupled system $\dfrac{\partial F}{\partial y_k} - \dfrac{d}{dx}\left(\dfrac{\partial F}{\partial y_k'}\right) = 0$ for $k = 1, \dots, n$.`,
+          },
+        ],
+        workedExamples: [
+          {
+            id: 'ex-10-1-1',
+            number: '10.1a',
+            title: 'Minimum Surface of Revolution (The Catenoid)',
+            promptTex: String.raw`A soap film spans two coaxial circular rings of radius $\cosh(1)$ located at $x = -1$ and $x = 1$, minimizing its surface area $A[y] = 2\pi \int_{-1}^{1} y\sqrt{1 + (y')^2}\,dx$. Find the stationary radial profile $y(x)$.`,
+            stepsNote: 'Notice that x does not appear explicitly in the integrand, so apply the Beltrami identity before taking derivatives.',
+            solutionTex: String.raw`Drop the constant factor $2\pi$ and work with $F(y, y') = y\sqrt{1 + (y')^2}$. Since $\partial F/\partial x = 0$, the Beltrami identity applies:
+$$F - y'\frac{\partial F}{\partial y'} = y\sqrt{1 + (y')^2} - \frac{y(y')^2}{\sqrt{1 + (y')^2}} = \frac{y}{\sqrt{1 + (y')^2}} = a,$$
+where $a > 0$ is a constant. Squaring both sides and solving for $y'$ yields
+$$(y')^2 = \frac{y^2}{a^2} - 1 \implies \frac{dy}{dx} = \pm\sqrt{\left(\frac{y}{a}\right)^2 - 1}.$$
+Separating variables with $y = a\cosh u$ ($dy = a\sinh u\,du$) integrates cleanly:
+$$\int \frac{dy}{\sqrt{(y/a)^2 - 1}} = \int du \implies u = \frac{x - b}{a} \implies y(x) = a\cosh\left(\frac{x - b}{a}\right).$$
+By symmetry of the boundary values $y(-1) = y(1) = \cosh(1)$, the midpoint shift is $b = 0$, and $a\cosh(1/a) = \cosh(1)$ has the principal root $a = 1$. Hence the minimal soap-film profile is the catenary of revolution $y(x) = \cosh x$.`,
+          },
+          {
+            id: 'ex-10-1-2',
+            number: '10.1b',
+            title: 'The Brachistochrone Problem (Curve of Fastest Descent)',
+            promptTex: String.raw`A bead slides without friction from rest at $(0, 0)$ to $(1, 1)$ under uniform gravity $g$, with $y$ measured downward so speed is $v = \sqrt{2gy}$. Minimize the descent time $T[y] = \dfrac{1}{\sqrt{2g}}\int_0^1 \sqrt{\dfrac{1 + (y')^2}{y}}\,dx$ and show the optimal curve is a cycloid.`,
+            stepsNote: 'Use the Beltrami identity on F(y, y\') and parametrize the resulting slope equation with a half-angle substitution.',
+            solutionTex: String.raw`Take $F(y, y') = y^{-1/2}(1 + (y')^2)^{1/2}$. Because $x$ is absent, the Beltrami identity gives
+$$F - y'\frac{\partial F}{\partial y'} = \frac{1}{\sqrt{y}\sqrt{1 + (y')^2}} = \text{const} = \frac{1}{\sqrt{2R}},$$
+for a positive diameter constant $2R$. Rearranging gives $y\left(1 + (y')^2\right) = 2R$, or
+$$\frac{dx}{dy} = \sqrt{\frac{y}{2R - y}}.$$
+Introduce the parametric angle $\theta \in [0, 2\pi)$ via $y(\theta) = R(1 - \cos\theta) = 2R\sin^2(\theta/2)$, so $dy = R\sin\theta\,d\theta$. Substituting into the square root:
+$$\sqrt{\frac{y}{2R - y}} = \sqrt{\frac{2R\sin^2(\theta/2)}{2R\cos^2(\theta/2)}} = \tan\!\left(\frac{\theta}{2}\right),$$
+so
+$$dx = \tan\!\left(\frac{\theta}{2}\right) R\sin\theta\,d\theta = 2R\sin^2\!\left(\frac{\theta}{2}\right) d\theta = R(1 - \cos\theta)\,d\theta.$$
+Integrating from $\theta = 0$ at $(0,0)$ yields the inverted cycloid equations:
+$$x(\theta) = R(\theta - \sin\theta), \qquad y(\theta) = R(1 - \cos\theta).$$
+Matching $(1, 1)$ requires $\dfrac{\theta_1 - \sin\theta_1}{1 - \cos\theta_1} = 1$, whose numerical root is $\theta_1 \approx 2.4120\text{ rad}$ ($138.2^\circ$) with $R = \dfrac{1}{1 - \cos\theta_1} \approx 0.5729$.`,
+          },
+          {
+            id: 'ex-10-1-3',
+            number: '10.1c',
+            title: 'Fermat Optical Refraction and Free-Endpoint Natural Conditions',
+            promptTex: String.raw`(a) A light ray travels in a medium with depth-dependent refractive index $n(y)$, minimizing optical path $T[y] = \dfrac{1}{c}\int n(y)\sqrt{1 + (y')^2}\,dx$. Derive Snell's law $n(y)\sin\theta = \text{const}$, where $\theta$ is the angle to the vertical interface normal. (b) Minimize $J[y] = \int_0^1 \left[\dfrac{1}{2}(y')^2 + y\right]dx$ given $y(0) = 0$ with $y(1)$ completely free.`,
+            solutionTex: String.raw`\textbf{(a) Fermat's Principle and Snell's Law:} With $F(y, y') = n(y)\sqrt{1 + (y')^2}$ independent of $x$, the Beltrami identity yields
+$$F - y' F_{y'} = n(y)\sqrt{1 + (y')^2} - \frac{n(y)(y')^2}{\sqrt{1 + (y')^2}} = \frac{n(y)}{\sqrt{1 + (y')^2}} = C.$$
+Because the interfaces of constant $n(y)$ are horizontal, their normal vector points along $\hat{\mathbf{j}}$. Along the ray tangent $(1, y')$, the sine of the angle $\theta$ measured from the vertical normal $\hat{\mathbf{j}}$ is $\sin\theta = \dfrac{|(1, y') \times \hat{\mathbf{j}}|}{\|(1, y')\|} = \dfrac{1}{\sqrt{1 + (y')^2}}$. Therefore $n(y)\sin\theta = C$ throughout the medium.
+
+\textbf{(b) Natural Boundary Condition:} Here $F = \dfrac{1}{2}(y')^2 + y$, so Euler–Lagrange gives
+$$F_y - \frac{d}{dx}F_{y'} = 1 - y'' = 0 \implies y(x) = \frac{1}{2}x^2 + c_1 x + c_2.$$
+The fixed condition $y(0) = 0$ sets $c_2 = 0$. At the free endpoint $x = 1$, the natural boundary condition requires
+$$\left.\frac{\partial F}{\partial y'}\right|_{x = 1} = y'(1) = 0 \implies 1 + c_1 = 0 \implies c_1 = -1.$$
+The unique minimizing curve is $y(x) = \dfrac{1}{2}x^2 - x$, hitting $y(1) = -\dfrac{1}{2}$ horizontally.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-10-1-1',
+            number: '10.1',
+            title: 'Planar Geodesic via Both Symmetries',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Prove that the shortest smooth plane curve $y(x)$ connecting $(x_1, y_1)$ to $(x_2, y_2)$ with $x_1 < x_2$ is a straight line using $L[y] = \int_{x_1}^{x_2}\sqrt{1 + (y')^2}\,dx$.`,
+            hintTex: String.raw`Apply the cyclic $y$-absent rule $\partial F / \partial y' = C$ directly.`,
+            solutionTex: String.raw`Since $F(x, y, y') = \sqrt{1 + (y')^2}$ has no explicit $y$ dependence, Euler–Lagrange simplifies to $\dfrac{d}{dx}\left(\dfrac{y'}{\sqrt{1 + (y')^2}}\right) = 0$, so
+$$\frac{y'}{\sqrt{1 + (y')^2}} = C \implies (y')^2 = \frac{C^2}{1 - C^2} = m^2 \quad (|C| < 1).$$
+Thus $y'(x) = m$ is constant and $y(x) = mx + b$, the straight line segment passing through $(x_1, y_1)$ and $(x_2, y_2)$.`,
+          },
+          {
+            id: 'prob-10-1-2',
+            number: '10.2',
+            title: 'Quadratic Extremal on a Quarter-Period',
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the stationary curve $y(x)$ and stationary value of $J[y] = \int_0^{\pi/2} \left[(y')^2 - y^2\right]dx$ subject to $y(0) = 0$ and $y(\pi/2) = 1$.`,
+            hintTex: String.raw`Be careful with signs in $F_y = -2y$ and $\dfrac{d}{dx}F_{y'} = 2y''$.`,
+            solutionTex: String.raw`With $F = (y')^2 - y^2$, we have $F_y = -2y$ and $F_{y'} = 2y'$. The Euler–Lagrange equation is
+$$-2y - \frac{d}{dx}(2y') = 0 \implies y'' + y = 0.$$
+Its general solution is $y(x) = A\cos x + B\sin x$. Imposing $y(0) = 0$ yields $A = 0$, and $y(\pi/2) = 1$ gives $B = 1$, so $y_*(x) = \sin x$. Evaluating the functional gives
+$$J[\sin x] = \int_0^{\pi/2} (\cos^2 x - \sin^2 x)\,dx = \int_0^{\pi/2} \cos(2x)\,dx = \left[\frac{1}{2}\sin(2x)\right]_0^{\pi/2} = 0.$$`,
+          },
+          {
+            id: 'prob-10-1-3',
+            number: '10.3',
+            title: 'Helical Geodesics on a Circular Cylinder',
+            difficulty: 'Standard',
+            promptTex: String.raw`Find the shortest paths on the circular cylinder of radius $R$ ($x = R\cos\theta$, $y = R\sin\theta$) by writing arc length in terms of $\theta(z)$: $L[\theta] = \int_{z_1}^{z_2} \sqrt{1 + R^2(\theta')^2}\,dz$.`,
+            hintTex: String.raw`Here $\theta$ is the dependent variable and $\theta$ does not appear explicitly in the integrand.`,
+            solutionTex: String.raw`Because $F(z, \theta, \theta') = \sqrt{1 + R^2(\theta')^2}$ is independent of $\theta$, Euler–Lagrange reduces to
+$$\frac{\partial F}{\partial \theta'} = \frac{R^2 \theta'}{\sqrt{1 + R^2(\theta')^2}} = C.$$
+Solving algebraically for $\theta'$ shows that $\theta'(z) = \alpha$ is constant, so $\theta(z) = \alpha z + \beta$. On the cylinder $(R\cos(\alpha z + \beta), R\sin(\alpha z + \beta), z)$, these curves are circular helices (straight lines when the cylinder is unrolled onto a flat sheet).`,
+          },
+          {
+            id: 'prob-10-1-4',
+            number: '10.4',
+            title: 'Non-Euclidean Circular Geodesic',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Find the curve $y(x)$ connecting $(1, \sqrt{3})$ to $(\sqrt{3}, 1)$ that minimizes $J[y] = \int_1^{\sqrt{3}} \dfrac{\sqrt{1 + (y')^2}}{x}\,dx$, and compute the minimal value of $J$.`,
+            hintTex: String.raw`Notice $y$ is absent, so integrate $F_{y'} = c$ to get a circle centered on the $y$-axis.`,
+            solutionTex: String.raw`Since $F(x, y, y') = \dfrac{\sqrt{1 + (y')^2}}{x}$ omits $y$, the cyclic integral gives
+$$\frac{y'}{x\sqrt{1 + (y')^2}} = c \implies (y')^2 = \frac{c^2 x^2}{1 - c^2 x^2} \implies \frac{dy}{dx} = \pm\frac{cx}{\sqrt{1 - c^2 x^2}}.$$
+Integrating gives $(y - y_0)^2 + x^2 = \dfrac{1}{c^2}$, a circle centered on the $y$-axis. Both endpoints $(1, \sqrt{3})$ and $(\sqrt{3}, 1)$ satisfy $x^2 + y^2 = 4$, giving $y_0 = 0$, radius $1/c = 2$, and $y(x) = \sqrt{4 - x^2}$. On this arc, $\sqrt{1 + (y')^2} = \dfrac{2}{\sqrt{4 - x^2}}$, so
+$$J_{\min} = \int_1^{\sqrt{3}} \frac{2}{x\sqrt{4 - x^2}}\,dx = \left[\ln\!\left(\frac{x}{2 + \sqrt{4 - x^2}}\right)\right]_1^{\sqrt{3}} = \ln\!\left(\frac{2 + \sqrt{3}}{\sqrt{3}}\right) \approx 0.7677.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Euler–Lagrange Equation',
+            formulaTex: String.raw`\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0`,
+            conditionNote: String.raw`Necessary condition for $J[y] = \int_{x_1}^{x_2} F(x, y, y')\,dx$; with free endpoint $y(x_2)$, also enforce $F_{y'}(x_2) = 0$`,
+          },
+          {
+            name: 'Cyclic Dependent Variable Integral',
+            formulaTex: String.raw`\frac{\partial F}{\partial y'} = C \quad (\text{when } \partial F/\partial y = 0)`,
+            conditionNote: String.raw`Valid whenever $y$ does not appear explicitly in $F(x, y')$`,
+          },
+          {
+            name: 'Beltrami Identity',
+            formulaTex: String.raw`F - y'\frac{\partial F}{\partial y'} = C \quad (\text{when } \partial F/\partial x = 0)`,
+            conditionNote: String.raw`When $x$ is absent from $F(y, y')$, reduces the second-order Euler–Lagrange ODE directly to first order`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Evaluating $\dfrac{d}{dx}\left(\dfrac{\partial F}{\partial y'}\right)$ as a partial $\partial/\partial x$ while forgetting chain-rule terms through $y(x)$ and $y'(x)$.`,
+          String.raw`Applying the Beltrami identity $F - y' F_{y'} = C$ to integrands that still contain $x$ explicitly (always verify $\partial F/\partial x = 0$ first!).`,
+          String.raw`Assuming every Euler–Lagrange solution is automatically a global minimum without checking endpoint feasibility, constraints, or the second variation sign.`,
+        ],
+      },
+      {
+        id: '10-2',
+        chapterNumber: 10,
+        sectionCode: '10.2',
+        title: 'Constrained Variations, Isoperimetric Problems, Higher Derivatives, and Transversality',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['10-1', '5-4'],
+        visualId: 'var-isoperimetric',
+        chemistryConnections: [
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamics & Statistical Equilibrium',
+            context: 'Constrained maximization of statistical entropy yields the canonical Boltzmann distribution.',
+          },
+          {
+            pageId: 'morse-oscillator',
+            label: 'Anharmonic Potential & Vibrations',
+            context: 'Curvature-dependent bending energy functionals govern polymer persistence length.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Solve isoperimetric variational problems subject to fixed integral constraints via Lagrange multipliers $F^* = F + \lambda G$.`,
+          String.raw`Derive and apply the Euler–Poisson equation for functionals containing second derivatives $F(x, y, y', y'')$, such as elastic beams and semi-flexible polymers.`,
+          String.raw`Handle moving-boundary variational problems using the transversality condition $\left[F + (\phi' - y')F_{y'}\right]_{x_2} = 0$.`,
+        ],
+        overviewTex: String.raw`Real physical and statistical variational problems rarely leave curves unconstrained: a hanging chain has fixed arc length, a thermodynamic equilibrium distribution has fixed total probability and mean energy, a semi-flexible biopolymer bends with curvature $y''$, and an optimal optical ray hits a curved detector boundary rather than a pinned point.
+
+This section extends the first variation to **isoperimetric integral constraints** via functional Lagrange multipliers $F^* = F + \lambda G$, **higher-order curvature functionals** via the fourth-order **Euler–Poisson equation**, and **variable-endpoint boundaries** via the **transversality condition**.`,
+        lectureBlocks: [
+          {
+            id: '10-2-isoperimetric-lagrange',
+            heading: 'Isoperimetric Problems and Pointwise vs. Integral Constraints',
+            bodyTex: String.raw`Suppose we wish to extremize
+$$J[y] = \int_{x_1}^{x_2} F(x, y, y')\,dx \qquad \text{subject to} \qquad K[y] = \int_{x_1}^{x_2} G(x, y, y')\,dx = C_0,$$
+with fixed endpoints $y(x_1) = y_1$ and $y(x_2) = y_2$. Arbitrary single variations $\eta(x)$ violate $K[y] = C_0$; forming a two-parameter family $Y = y + \varepsilon_1 \eta_1 + \varepsilon_2 \eta_2$ shows that whenever $y$ is not an extremal of $K$ alone, there exists a constant multiplier $\lambda \in \mathbb{R}$ such that $y$ satisfies the unconstrained Euler–Lagrange equation for the augmented integrand $F^* = F + \lambda G$:
+$$\frac{\partial F^*}{\partial y} - \frac{d}{dx}\left(\frac{\partial F^*}{\partial y'}\right) = 0.$$
+The two integration constants plus $\lambda$ are then fixed uniquely by $y(x_1) = y_1$, $y(x_2) = y_2$, and $K[y] = C_0$.
+
+By contrast, if a pointwise geometric constraint $g(x, y, z) = 0$ holds at every $x$, then $\lambda(x)$ varies with $x$; and if a functional $J[p] = \int F(x, p)\,dx$ contains \emph{no derivative} $p'(x)$ (as in Gibbs–Shannon entropy maximization), Euler–Lagrange collapses to the algebraic condition $\partial F^*/\partial p = 0$.`,
+          },
+          {
+            id: '10-2-euler-poisson',
+            heading: 'Higher-Order Derivatives: The Euler–Poisson Equation',
+            bodyTex: String.raw`Elastic rods, worm-like biopolymer chains, and beam deflection store energy proportional to squared curvature, leading to functionals containing $y''$:
+$$J[y] = \int_{x_1}^{x_2} F(x, y, y', y'')\,dx.$$
+Integrating $\int F_{y'}\eta'\,dx$ by parts once and $\int F_{y''}\eta''\,dx$ by parts twice yields
+$$\delta J = \left[\left(F_{y'} - \frac{d}{dx}F_{y''}\right)\eta + F_{y''}\eta'\right]_{x_1}^{x_2} + \int_{x_1}^{x_2} \left[\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) + \frac{d^2}{dx^2}\left(\frac{\partial F}{\partial y''}\right)\right]\eta\,dx = 0.$$
+Smooth extremals obey the fourth-order \textbf{Euler–Poisson equation}:
+$$\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) + \frac{d^2}{dx^2}\left(\frac{\partial F}{\partial y''}\right) = 0,$$
+with natural boundary conditions $F_{y''} = 0$ (zero bending moment) when $y'$ is free and $F_{y'} - \frac{d}{dx}F_{y''} = 0$ (zero shear force) when $y$ is free.`,
+          },
+          {
+            id: '10-2-transversality',
+            heading: 'Variable Endpoints and the Transversality Condition',
+            bodyTex: String.raw`Suppose $y(x_1) = y_1$ is pinned, while the right endpoint $(x_2, y(x_2))$ slides freely along a smooth target curve $y = \phi(x)$. Shifting $x_2 \mapsto x_2 + \delta x_2$ alters the endpoint ordinate by $\delta y_2 = \phi'(x_2)\,\delta x_2 = \delta y(x_2) + y'(x_2)\,\delta x_2$, so $\delta y(x_2) = [\phi'(x_2) - y'(x_2)]\,\delta x_2$, while differentiating the upper integral limit adds $F|_{x_2}\,\delta x_2$. Requiring the total boundary variation to vanish gives the \textbf{transversality condition}:
+$$\left[F + (\phi' - y')\frac{\partial F}{\partial y'}\right]_{x = x_2} = 0.$$
+For isotropic arc-length metrics $F = g(x, y)\sqrt{1 + (y')^2}$, substituting $F_{y'} = g y'/\sqrt{1+(y')^2}$ reduces transversality directly to the orthogonality condition $1 + \phi'(x_2)y'(x_2) = 0$.`,
+          },
+        ],
+        workedExamples: [
+          {
+            id: 'ex-10-2-1',
+            number: '10.2a',
+            title: "Dido's Isoperimetric Area Problem",
+            promptTex: String.raw`Find the curve $y(x) \ge 0$ connecting $(-a, 0)$ to $(a, 0)$ of fixed length $L > 2a$ that encloses the maximum area $A[y] = \int_{-a}^{a} y\,dx$.`,
+            stepsNote: 'Form F* = y + lambda * sqrt(1 + (y\')^2) and use Beltrami since x is absent.',
+            solutionTex: String.raw`Maximize $A[y] = \int_{-a}^{a} y\,dx$ subject to $L[y] = \int_{-a}^{a} \sqrt{1 + (y')^2}\,dx = L$. Define the augmented integrand
+$$F^*(y, y') = y + \lambda\sqrt{1 + (y')^2}.$$
+Since $x$ does not appear explicitly, the Beltrami identity gives
+$$F^* - y'\frac{\partial F^*}{\partial y'} = y + \lambda\sqrt{1 + (y')^2} - \frac{\lambda (y')^2}{\sqrt{1 + (y')^2}} = y + \frac{\lambda}{\sqrt{1 + (y')^2}} = c_1.$$
+Isolating $y'$ yields $\dfrac{y - c_1}{-\lambda} = \dfrac{1}{\sqrt{1 + (y')^2}}$, so
+$$y' = \pm\frac{\sqrt{\lambda^2 - (y - c_1)^2}}{y - c_1} \implies (x - c_2)^2 + (y - c_1)^2 = \lambda^2.$$
+Thus the optimal shape is an arc of a circle. By symmetry $y(-a) = y(a) = 0$, $c_2 = 0$; in the special case $L = \pi a$, $c_1 = 0$ and $\lambda = -a$, producing the exact semicircle $y(x) = \sqrt{a^2 - x^2}$ with area $\frac{1}{2}\pi a^2$.`,
+          },
+          {
+            id: 'ex-10-2-2',
+            number: '10.2b',
+            title: 'Maximum-Entropy Derivation of the Boltzmann Distribution',
+            promptTex: String.raw`In statistical mechanics, maximize the Gibbs–Shannon entropy $S[p] = -k_B \int_0^\infty p(E)\ln p(E)\,dE$ over continuous probability densities $p(E) \ge 0$ subject to normalization $\int_0^\infty p(E)\,dE = 1$ and fixed mean energy $\int_0^\infty E\,p(E)\,dE = \langle E \rangle$.`,
+            stepsNote: 'Notice that no derivative p\'(E) appears in S, so the constrained Euler–Lagrange equation reduces to dF*/dp = 0.',
+            solutionTex: String.raw`Form the augmented integrand with Lagrange multipliers $\alpha$ and $\gamma$:
+$$F^*(E, p) = -k_B p(E)\ln p(E) - \alpha p(E) - \gamma E\,p(E).$$
+Because $p'(E)$ is absent, $\dfrac{d}{dE}\left(\dfrac{\partial F^*}{\partial p'}\right) = 0$, and the Euler–Lagrange condition is simply $\dfrac{\partial F^*}{\partial p} = 0$:
+$$-k_B\left(\ln p(E) + 1\right) - \alpha - \gamma E = 0 \implies \ln p(E) = -1 - \frac{\alpha}{k_B} - \frac{\gamma}{k_B}E.$$
+Exponentiating and defining $\beta = \gamma/k_B = 1/(k_B T)$ alongside the normalization factor $Z = e^{1 + \alpha/k_B} = \int_0^\infty e^{-\beta E}\,dE$ yields the canonical \textbf{Boltzmann distribution}:
+$$p(E) = \frac{1}{Z} e^{-\beta E}.$$
+Notice also that $\dfrac{\partial^2 F^*}{\partial p^2} = -\dfrac{k_B}{p} < 0$, confirming that the stationary distribution is a strict concave global maximum of entropy.`,
+          },
+          {
+            id: 'ex-10-2-3',
+            number: '10.2c',
+            title: 'Euler–Poisson Cantilever Beam & Orthogonal Transversality',
+            promptTex: String.raw`(a) A uniform cantilever beam of bending rigidity $EI$ is clamped horizontally at $x = 0$ ($y(0) = y'(0) = 0$) and free at $x = L$ under constant load $w_0$, minimizing $U[y] = \int_0^L \left[\frac{1}{2}EI(y'')^2 - w_0 y\right]dx$. Find its deflection $y(x)$. (b) Find the shortest path from $(0,0)$ to the line $\phi(x) = 4 - x$ using the transversality condition.`,
+            solutionTex: String.raw`\textbf{(a) Euler–Poisson Beam:} Here $F = \frac{1}{2}EI(y'')^2 - w_0 y$, so $F_y = -w_0$, $F_{y'} = 0$, and $F_{y''} = EI y''$. The Euler–Poisson equation gives
+$$-w_0 + \frac{d^2}{dx^2}(EI y'') = 0 \implies y^{(4)}(x) = \frac{w_0}{EI}.$$
+At the free end $x = L$, the two natural boundary conditions are $F_{y''}(L) = EI y''(L) = 0$ and $\left(F_{y'} - \frac{d}{dx}F_{y''}\right)_{x=L} = -EI y'''(L) = 0$. Integrating four times backward from $x = L$ gives $y'''(x) = \frac{w_0}{EI}(x - L)$, $y''(x) = \frac{w_0}{2EI}(x - L)^2$, and matching $y'(0) = y(0) = 0$ yields
+$$y(x) = \frac{w_0}{24 EI}x^2\left(x^2 - 4Lx + 6L^2\right).$$
+
+\textbf{(b) Line Transversality:} For $L[y] = \int_0^{x_2} \sqrt{1 + (y')^2}\,dx$, the interior Euler–Lagrange equation gives straight rays $y(x) = mx$ starting at $(0,0)$. On $\phi(x) = 4 - x$, $\phi'(x) = -1$. Applying transversality at $x_2$:
+$$\left[\sqrt{1 + (y')^2} + (\phi' - y')\frac{y'}{\sqrt{1 + (y')^2}}\right]_{x_2} = \frac{1 + \phi'(x_2)y'(x_2)}{\sqrt{1 + m^2}} = \frac{1 - m}{\sqrt{1 + m^2}} = 0 \implies m = 1.$$
+Thus $y(x) = x$, intersecting $\phi(x) = 4 - x$ orthogonally at $(2, 2)$ with shortest distance $2\sqrt{2}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-10-2-1',
+            number: '10.5',
+            title: 'The Heavy Hanging Catenary',
+            difficulty: 'Standard',
+            promptTex: String.raw`A uniform flexible chain of fixed length $L$ hangs between $(-1, 1)$ and $(1, 1)$ in gravity, minimizing gravitational potential energy $U[y] = \rho g \int_{-1}^1 y\sqrt{1 + (y')^2}\,dx$. Derive the hanging catenary equation $y(x) = a\cosh(x/a) + c_0$.`,
+            hintTex: String.raw`Combine U and length L via $F^* = (y + \lambda)\sqrt{1+(y')^2}$ and apply Beltrami.`,
+            solutionTex: String.raw`Dividing out $\rho g$ and adding the arc-length constraint gives $F^*(y, y') = (y + \lambda)\sqrt{1 + (y')^2}$. Since $x$ is absent, Beltrami yields
+$$\frac{y + \lambda}{\sqrt{1 + (y')^2}} = a \implies \frac{dy}{dx} = \pm\sqrt{\left(\frac{y + \lambda}{a}\right)^2 - 1}.$$
+Integrating gives $y(x) + \lambda = a\cosh\left(\frac{x - b}{a}\right)$. Symmetry $y(-1) = y(1)$ sets $b = 0$, and setting $c_0 = -\lambda$ produces $y(x) = a\cosh(x/a) + c_0$, where $a$ is fixed by $\frac{2}{a}\sinh(a) = L$ and $c_0 = 1 - a\cosh(1/a)$.`,
+          },
+          {
+            id: 'prob-10-2-2',
+            number: '10.6',
+            title: 'Quadratic Slope Functional Under Fixed Area',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Minimize $J[y] = \int_0^1 (y')^2\,dx$ subject to $y(0) = 0$, $y(1) = 0$, and the area constraint $\int_0^1 y\,dx = 1$.`,
+            hintTex: String.raw`Set $F^* = (y')^2 + \lambda y$ and enforce the integral area constraint to solve for $\lambda$.`,
+            solutionTex: String.raw`The Euler–Lagrange equation for $F^* = (y')^2 + \lambda y$ is $\lambda - 2y'' = 0$, so $y'' = \lambda/2$ and $y(x) = \frac{\lambda}{4}x^2 + c_1 x + c_2$. Using $y(0) = y(1) = 0$ gives $c_2 = 0$ and $c_1 = -\lambda/4$, hence $y(x) = \frac{\lambda}{4}x(x - 1)$. Enforcing $\int_0^1 y\,dx = 1$:
+$$\frac{\lambda}{4}\int_0^1 (x^2 - x)\,dx = \frac{\lambda}{4}\left(-\frac{1}{6}\right) = 1 \implies \lambda = -24.$$
+Therefore $y(x) = 6x(1 - x)$, giving minimum value $J = \int_0^1 36(1 - 2x)^2\,dx = 12$.`,
+          },
+          {
+            id: 'prob-10-2-3',
+            number: '10.7',
+            title: 'Great Circles on a Sphere via Surface Coordinates',
+            difficulty: 'Derivation',
+            promptTex: String.raw`On a sphere of radius $R$ with coordinates $(\theta, \phi)$, minimize arc length $L[\phi] = R\int_{\theta_1}^{\theta_2} \sqrt{1 + \sin^2\theta\,(\phi')^2}\,d\theta$ and prove that the extremal curves lie in planes passing through the sphere's center (great circles).`,
+            hintTex: String.raw`$\phi$ is cyclic; integrate $d\phi/d\theta$ using the substitution $u = \cot\theta$.`,
+            solutionTex: String.raw`Because $\phi$ does not appear in $F = \sqrt{1 + \sin^2\theta\,(\phi')^2}$, the cyclic integral gives
+$$\frac{\sin^2\theta\,\phi'}{\sqrt{1 + \sin^2\theta\,(\phi')^2}} = C \implies \frac{d\phi}{d\theta} = \frac{C\csc^2\theta}{\sqrt{1 - C^2\csc^2\theta}} = \frac{C\csc^2\theta}{\sqrt{1 - C^2 - C^2\cot^2\theta}}.$$
+Let $u = \cot\theta$ ($du = -\csc^2\theta\,d\theta$) and $k = C/\sqrt{1 - C^2}$:
+$$\phi - \phi_0 = \arcsin\!\left(k\cot\theta\right) \implies \sin(\phi - \phi_0) = k\cot\theta.$$
+Expanding $\sin\phi\cos\phi_0 - \cos\phi\sin\phi_0 = k\dfrac{\cos\theta}{\sin\theta}$ and multiplying by $R\sin\theta$ gives
+$$(R\sin\theta\sin\phi)\cos\phi_0 - (R\sin\theta\cos\phi)\sin\phi_0 = k(R\cos\theta) \implies (\cos\phi_0)\,y - (\sin\phi_0)\,x - k\,z = 0,$$
+which is the equation of a plane through the origin.`,
+          },
+          {
+            id: 'prob-10-2-4',
+            number: '10.8',
+            title: 'Variable-Endpoint Geodesic to a Parabola',
+            difficulty: 'Standard',
+            promptTex: String.raw`Use the Euler–Lagrange and transversality equations to find the shortest straight path from $(0,0)$ to the parabola $\phi(x) = 2 - x^2$ in the first quadrant ($x > 0$), along with the exact terminal point $(x_2, y_2)$ and minimal distance.`,
+            hintTex: String.raw`Combine $y_2 = mx_2 = 2 - x_2^2$ with the orthogonal transversality relation $1 + \phi'(x_2) m = 0$.`,
+            solutionTex: String.raw`Interior extremals for $L = \int_0^{x_2}\sqrt{1 + (y')^2}\,dx$ through $(0,0)$ are $y(x) = mx$. With $\phi(x) = 2 - x^2$, $\phi'(x) = -2x$, and transversality requires
+$$1 + \phi'(x_2)y'(x_2) = 1 - 2x_2 m = 0 \implies m = \frac{1}{2x_2}.$$
+Because $(x_2, y_2)$ lies on both curves, $m x_2 = 2 - x_2^2$, so
+$$\frac{1}{2} = 2 - x_2^2 \implies x_2^2 = \frac{3}{2} \implies x_2 = \sqrt{\frac{3}{2}}, \quad y_2 = \frac{1}{2}.$$
+The shortest distance is $L_{\min} = \sqrt{x_2^2 + y_2^2} = \sqrt{\frac{3}{2} + \frac{1}{4}} = \frac{\sqrt{7}}{2} \approx 1.3229$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Isoperimetric Euler–Lagrange Rule',
+            formulaTex: String.raw`\frac{\partial F^*}{\partial y} - \frac{d}{dx}\left(\frac{\partial F^*}{\partial y'}\right) = 0, \qquad F^* = F + \lambda G`,
+            conditionNote: String.raw`Extremizing $\int F\,dx$ subject to $\int G\,dx = C_0$; constant $\lambda$ is fixed at the end by $K[y] = C_0$`,
+          },
+          {
+            name: 'Euler–Poisson Equation (Order 2)',
+            formulaTex: String.raw`\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) + \frac{d^2}{dx^2}\left(\frac{\partial F}{\partial y''}\right) = 0`,
+            conditionNote: String.raw`Integrands depending on second derivatives $y''$ (elastic beams, bending curvature)`,
+          },
+          {
+            name: 'Variable-Endpoint Transversality',
+            formulaTex: String.raw`\left[F + (\phi' - y')\frac{\partial F}{\partial y'}\right]_{x = x_2} = 0`,
+            conditionNote: String.raw`Endpoint $(x_2, y_2)$ slides along $y = \phi(x)$; reduces to $1 + \phi'(x_2)y'(x_2) = 0$ for isotropic arc-length metrics`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Treating $\lambda$ in an integral isoperimetric problem as a function $\lambda(x)$ (integral constraints use a constant $\lambda$; only pointwise algebraic constraints $g(x, y, z) = 0$ use $\lambda(x)$).`,
+          String.raw`Dropping the sign alternation $(-1)^2 = +1$ on the third term $+\dfrac{d^2}{dx^2}F_{y''}$ in the Euler–Poisson equation.`,
+          String.raw`Applying $F_{y'}(x_2) = 0$ when the endpoint slides along a curve $y = \phi(x)$ instead of the full transversality condition $\left[F + (\phi' - y')F_{y'}\right]_{x_2} = 0$.`,
+        ],
+      },
+      {
+        id: '10-3',
+        chapterNumber: 10,
+        sectionCode: '10.3',
+        title: "Lagrangian Mechanics, Generalized Coordinates, and Hamilton's Principle",
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['10-1', '9-5'],
+        visualId: 'var-hamilton-lagrange',
+        chemistryConnections: [
+          {
+            pageId: 'morse-oscillator',
+            label: 'Molecular Potential Energy Curves',
+            context: 'Vibrational normal modes and effective centrifugal potentials govern diatomic spectroscopy.',
+          },
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Spherical Coordinates & Angular Momentum',
+            context: 'Legendre-transformed spherical Hamiltonians match the exact form of atomic quantum operators.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Formulate Newton's equations in arbitrary generalized coordinates $q_i$ via Hamilton's Principle $\delta S = \delta \int_{t_1}^{t_2} (T - V)\,dt = 0$.`,
+          String.raw`Identify cyclic coordinates and derive conserved conjugate momenta $p_i = \partial L/\partial\dot{q}_i$ and the Jacobi energy integral.`,
+          String.raw`Perform the Legendre transformation from the Lagrangian $L(q, \dot{q}, t)$ to the Hamiltonian $H(q, p, t)$ and write Hamilton's canonical equations.`,
+        ],
+        overviewTex: String.raw`\textbf{Hamilton's Principle} rewrites all of classical mechanics (and internal molecular vibrational-rotational dynamics) as a single coordinate-free variational law: among all virtual paths joining fixed configurations $q(t_1)$ and $q(t_2)$, the physical trajectory makes the **action functional** $S[q] = \int_{t_1}^{t_2} (T - V)\,dt$ stationary ($\delta S = 0$).
+
+Working with the scalar Lagrangian $L = T - V$ eliminates holonomic constraint forces automatically, exposes conservation laws directly through cyclic coordinates, and passes via the Legendre transform to **Hamilton's canonical equations** on phase space, the exact bridge to statistical mechanics and quantum operators.`,
+        lectureBlocks: [
+          {
+            id: '10-3-hamilton-principle',
+            heading: "Generalized Coordinates and Hamilton's Principle",
+            bodyTex: String.raw`Describing constrained motion in Cartesian coordinates $(x_1, y_1, z_1, \dots)$ introduces unknown reaction forces (pendulum rod tension, rigid bond lengths, wire normal forces). If $N$ particles obey $k$ independent holonomic constraints, their configuration uses $n = 3N - k$ unconstrained \textbf{generalized coordinates} $q = (q_1, \dots, q_n)$ and velocities $\dot{q} = (\dot{q}_1, \dots, \dot{q}_n)$.
+
+Defining the \textbf{Lagrangian} $L(q, \dot{q}, t) = T - V$ and the \textbf{action functional}
+$$S[q] = \int_{t_1}^{t_2} L(q_1, \dots, q_n, \dot{q}_1, \dots, \dot{q}_n, t)\,dt,$$
+\textbf{Hamilton's Principle} ($\delta S = 0$ with endpoints $q(t_1), q(t_2)$ fixed) produces \textbf{Lagrange's equations of motion}:
+$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0, \qquad i = 1, \dots, n.$$`,
+          },
+          {
+            id: '10-3-cyclic-noether',
+            heading: 'Conjugate Momenta, Cyclic Coordinates, and Energy Conservation',
+            bodyTex: String.raw`The derivative $p_i \equiv \dfrac{\partial L}{\partial \dot{q}_i}$ is the \textbf{generalized (conjugate) momentum} paired with $q_i$, while $\dfrac{\partial L}{\partial q_i}$ plays the role of the generalized force:
+\begin{itemize}
+\item \textbf{Cyclic (Ignorable) Coordinates:} If $q_k$ does not appear explicitly in $L$ ($\partial L/\partial q_k = 0$), then $\dot{p}_k = 0$, so $p_k = \text{const}$. Spatial translation invariance conserves linear momentum; rotational invariance ($\theta$ or $\phi$ absent) conserves angular momentum.
+\item \textbf{Time-Translation Invariance:} Applying the multi-variable Beltrami identity to $L$ yields the energy function $h \equiv \sum_{i=1}^n \dot{q}_i \dfrac{\partial L}{\partial \dot{q}_i} - L$, satisfying $\dfrac{dh}{dt} = -\dfrac{\partial L}{\partial t}$. Whenever $\partial L/\partial t = 0$, $h$ is conserved; if constraints are time-independent and $V = V(q)$, Euler's homogeneous function theorem guarantees $h = 2T - (T - V) = T + V$.
+\end{itemize}`,
+          },
+          {
+            id: '10-3-legendre-hamilton',
+            heading: "The Legendre Transform and Hamilton's Canonical Equations",
+            bodyTex: String.raw`To pass from $n$ second-order Lagrange ODEs on $(q, \dot{q})$ to $2n$ first-order ODEs on \textbf{phase space} $(q, p)$, eliminate $\dot{q}_i$ in favor of $p_i = \partial L/\partial\dot{q}_i$ via the \textbf{Legendre transformation}:
+$$H(q_1, \dots, q_n, p_1, \dots, p_n, t) = \sum_{i=1}^n p_i \dot{q}_i - L(q, \dot{q}(q, p, t), t).$$
+Computing $dH$ cancels the $d\dot{q}_i$ terms identically ($p_i - \partial L/\partial\dot{q}_i = 0$), leaving
+$$dH = \sum_{i=1}^n \left(\dot{q}_i\,dp_i - \dot{p}_i\,dq_i\right) - \frac{\partial L}{\partial t}dt \implies \dot{q}_i = \frac{\partial H}{\partial p_i}, \quad \dot{p}_i = -\frac{\partial H}{\partial q_i}, \quad \frac{dH}{dt} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}.$$`,
+          },
+        ],
+        workedExamples: [
+          {
+            id: 'ex-10-3-1',
+            number: '10.3a',
+            title: 'Planar Central-Force Motion and the Centrifugal Barrier',
+            promptTex: String.raw`A reduced-mass particle $\mu$ moves in a radial potential $V(r)$ in planar polar coordinates $(r, \theta)$. Construct $L(r, \theta, \dot{r}, \dot{\theta})$, identify the cyclic conservation law, and derive the effective radial potential $V_{\text{eff}}(r)$.`,
+            stepsNote: 'Write T in polar coordinates first, then extract the conserved angular momentum p_theta.',
+            solutionTex: String.raw`In polar coordinates, $v^2 = \dot{r}^2 + r^2\dot{\theta}^2$, so the Lagrangian is
+$$L(r, \theta, \dot{r}, \dot{\theta}) = \frac{1}{2}\mu\left(\dot{r}^2 + r^2\dot{\theta}^2\right) - V(r).$$
+Because $\theta$ does not appear explicitly in $L$, it is cyclic, conserving its conjugate angular momentum:
+$$p_\theta = \frac{\partial L}{\partial \dot{\theta}} = \mu r^2\dot{\theta} = \ell \quad (\text{constant}).$$
+Next, compute Lagrange's equation for $r$:
+$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{r}}\right) - \frac{\partial L}{\partial r} = \mu\ddot{r} - \mu r\dot{\theta}^2 + V'(r) = 0.$$
+Substituting $\dot{\theta} = \ell/(\mu r^2)$ eliminates $\theta$ completely:
+$$\mu\ddot{r} = \frac{\ell^2}{\mu r^3} - V'(r) = -\frac{d}{dr}\left[V(r) + \frac{\ell^2}{2\mu r^2}\right] = -\frac{d V_{\text{eff}}}{dr}.$$
+The added repulsive term $\dfrac{\ell^2}{2\mu r^2}$ is the \textbf{centrifugal barrier} responsible for rotational-vibrational coupling in diatomic spectroscopy.`,
+          },
+          {
+            id: 'ex-10-3-2',
+            number: '10.3b',
+            title: 'Normal Modes of Coupled Molecular Oscillators',
+            promptTex: String.raw`Two equal masses $m$ have displacements $x_1, x_2$, tethered to rigid walls by springs $k$ and coupled to each other by spring $\kappa$. Write $L$, transform to symmetric/antisymmetric coordinates $Q_\pm = (x_1 \pm x_2)/\sqrt{2}$, and find both vibrational frequencies.`,
+            solutionTex: String.raw`The coupled Lagrangian is
+$$L = \frac{1}{2}m\left(\dot{x}_1^2 + \dot{x}_2^2\right) - \frac{1}{2}k\left(x_1^2 + x_2^2\right) - \frac{1}{2}\kappa(x_1 - x_2)^2.$$
+Express $x_1 = (Q_+ + Q_-)/\sqrt{2}$ and $x_2 = (Q_+ - Q_-)/\sqrt{2}$. This orthogonal rotation preserves sums of squares ($x_1^2 + x_2^2 = Q_+^2 + Q_-^2$ and $\dot{x}_1^2 + \dot{x}_2^2 = \dot{Q}_+^2 + \dot{Q}_-^2$), while $(x_1 - x_2)^2 = 2Q_-^2$. Thus $L$ separates completely:
+$$L(Q_+, Q_-, \dot{Q}_+, \dot{Q}_-) = \left[\frac{1}{2}m\dot{Q}_+^2 - \frac{1}{2}k Q_+^2\right] + \left[\frac{1}{2}m\dot{Q}_-^2 - \frac{1}{2}(k + 2\kappa)Q_-^2\right].$$
+Lagrange's equations yield two uncoupled harmonic oscillators:
+$$\ddot{Q}_+ + \frac{k}{m}Q_+ = 0 \implies \omega_+ = \sqrt{\frac{k}{m}}, \qquad \ddot{Q}_- + \frac{k + 2\kappa}{m}Q_- = 0 \implies \omega_- = \sqrt{\frac{k + 2\kappa}{m}}.$$`,
+          },
+          {
+            id: 'ex-10-3-3',
+            number: '10.3c',
+            title: 'Spherical Polar Legendre Transformation',
+            promptTex: String.raw`Given a particle of mass $m$ in spherical coordinates $(r, \theta, \phi)$ with potential $V(r, \theta, \phi)$, compute the conjugate momenta $(p_r, p_\theta, p_\phi)$ and construct the classical Hamiltonian $H(r, \theta, \phi, p_r, p_\theta, p_\phi)$.`,
+            solutionTex: String.raw`The spherical Lagrangian is
+$$L = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2\right) - V(r, \theta, \phi).$$
+Differentiating with respect to each generalized velocity gives
+$$p_r = m\dot{r}, \qquad p_\theta = mr^2\dot{\theta}, \qquad p_\phi = mr^2\sin^2\theta\,\dot{\phi}.$$
+Inverting for the velocities: $\dot{r} = \dfrac{p_r}{m}$, $\dot{\theta} = \dfrac{p_\theta}{mr^2}$, and $\dot{\phi} = \dfrac{p_\phi}{mr^2\sin^2\theta}$. Applying $H = p_r\dot{r} + p_\theta\dot{\theta} + p_\phi\dot{\phi} - L$:
+$$H = \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + \frac{p_\phi^2}{2mr^2\sin^2\theta} + V(r, \theta, \phi).$$
+Notice that $p_\theta^2 + \dfrac{p_\phi^2}{\sin^2\theta} = L^2$, reproducing $H = \dfrac{p_r^2}{2m} + \dfrac{L^2}{2mr^2} + V$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-10-3-1',
+            number: '10.9',
+            title: 'The Atwood Machine via One Generalized Coordinate',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Two masses $m_1$ and $m_2$ hang over a massless, frictionless pulley connected by an inextensible cord of length $\ell$. Use a single coordinate $x$ (depth of $m_1$ below the pulley axle) to find the acceleration $\ddot{x}$ via Lagrange's equation.`,
+            hintTex: String.raw`Mass $m_2$ lies at depth $\ell - \pi R - x$, so $\dot{x}_2 = -\dot{x}$.`,
+            solutionTex: String.raw`Taking $y_1 = -x$ and $y_2 = -(\ell_{\text{eff}} - x)$ relative to the axle height, both masses move at speed $|\dot{x}|$:
+$$T = \frac{1}{2}(m_1 + m_2)\dot{x}^2, \qquad V = -m_1 g x - m_2 g(\ell_{\text{eff}} - x).$$
+Lagrange's equation for $L = T - V$ gives
+$$\frac{d}{dt}\left[(m_1 + m_2)\dot{x}\right] - (m_1 - m_2)g = 0 \implies \ddot{x} = \frac{m_1 - m_2}{m_1 + m_2}g.$$`,
+          },
+          {
+            id: 'prob-10-3-2',
+            number: '10.10',
+            title: 'Bead on a Rotating Parabolic Wire',
+            difficulty: 'Standard',
+            promptTex: String.raw`A bead of mass $m$ slides without friction along a parabolic wire $z = c r^2$ ($c > 0$) spinning around the vertical $z$-axis at constant angular speed $\omega$. Write $L(r, \dot{r})$, derive the radial equation of motion, and find the critical spin speed $\omega_c$ at which every radius $r$ becomes an equilibrium.`,
+            hintTex: String.raw`With $\phi = \omega t$ prescribed, cylindrical speed squared is $\dot{r}^2 + r^2\omega^2 + \dot{z}^2$ with $\dot{z} = 2cr\dot{r}$.`,
+            solutionTex: String.raw`Because $\dot{z} = 2cr\dot{r}$ and $\dot{\phi} = \omega$, the kinetic and potential energies are
+$$T = \frac{1}{2}m\left[\dot{r}^2(1 + 4c^2r^2) + r^2\omega^2\right], \qquad V = mgcr^2.$$
+Thus $L = \frac{1}{2}m\dot{r}^2(1 + 4c^2r^2) - \frac{1}{2}m(2gc - \omega^2)r^2$. Lagrange's equation reads
+$$m(1 + 4c^2r^2)\ddot{r} + 4mc^2 r\dot{r}^2 + m(2gc - \omega^2)r = 0.$$
+Equilibria ($\dot{r} = \ddot{r} = 0$) require $(2gc - \omega^2)r = 0$. At the critical spin speed $\omega_c = \sqrt{2gc}$, the effective potential vanishes identically and the bead can rest in neutral equilibrium at any radius $r \ge 0$.`,
+          },
+          {
+            id: 'prob-10-3-3',
+            number: '10.11',
+            title: 'Spherical Pendulum Conical Orbit Condition',
+            difficulty: 'Standard',
+            promptTex: String.raw`A bob of mass $m$ swings on a rigid massless rod of length $\ell$ parametrized by polar angle $\theta$ (measured from the downward vertical) and azimuth $\phi$. Write $L(\theta, \dot{\theta}, \dot{\phi})$ and show that steady horizontal circular motion at constant angle $\theta_0 \in (0, \pi/2)$ requires $\dot{\phi}^2 = \dfrac{g}{\ell\cos\theta_0}$.`,
+            hintTex: String.raw`Write $z = -\ell\cos\theta$, compute Lagrange's equation for $\theta$, and set $\ddot{\theta} = 0$.`,
+            solutionTex: String.raw`On the sphere of radius $\ell$, $L = \frac{1}{2}m\ell^2(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2) + mg\ell\cos\theta$. Lagrange's $\theta$-equation is
+$$m\ell^2\ddot{\theta} - m\ell^2\sin\theta\cos\theta\,\dot{\phi}^2 + mg\ell\sin\theta = 0.$$
+For a steady conical orbit $\theta(t) \equiv \theta_0 \in (0, \pi/2)$, $\ddot{\theta} = 0$ and $\sin\theta_0 \ne 0$, leaving
+$$\ell\cos\theta_0\,\dot{\phi}^2 = g \implies \dot{\phi}^2 = \frac{g}{\ell\cos\theta_0}.$$
+Notice that a non-vertical conical orbit exists only when $\dot{\phi} > \sqrt{g/\ell}$.`,
+          },
+          {
+            id: 'prob-10-3-4',
+            number: '10.12',
+            title: 'Time-Dependent Caldirola–Kanai Damped Oscillator',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Consider the explicitly time-dependent Lagrangian $L(q, \dot{q}, t) = e^{\gamma t}\left(\frac{1}{2}m\dot{q}^2 - \frac{1}{2}kq^2\right)$ with $\gamma > 0$. Show that Lagrange's equation reproduces the damped harmonic oscillator equation, and construct the Hamiltonian $H(q, p, t)$.`,
+            hintTex: String.raw`Compute $p = \partial L/\partial \dot{q}$ cleanly; notice $e^{\gamma t}$ cancels out of the ODE after differentiating.`,
+            solutionTex: String.raw`Here $\dfrac{\partial L}{\partial \dot{q}} = m e^{\gamma t}\dot{q}$ and $\dfrac{\partial L}{\partial q} = -k e^{\gamma t}q$. Lagrange's equation gives
+$$\frac{d}{dt}\left(m e^{\gamma t}\dot{q}\right) + k e^{\gamma t}q = e^{\gamma t}\left(m\ddot{q} + m\gamma\dot{q} + kq\right) = 0.$$
+Dividing by $e^{\gamma t} > 0$ yields $m\ddot{q} + m\gamma\dot{q} + kq = 0$. For the Legendre transform, $p = m e^{\gamma t}\dot{q} \implies \dot{q} = \dfrac{p}{m}e^{-\gamma t}$, so
+$$H(q, p, t) = p\dot{q} - L = \frac{p^2}{2m}e^{-\gamma t} + \frac{1}{2}kq^2 e^{\gamma t}.$$
+Because $\partial L/\partial t \ne 0$, $H$ is not conserved ($\dot{H} = -\gamma L$).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: "Hamilton's Principle & Lagrange Equations",
+            formulaTex: String.raw`\delta \int_{t_1}^{t_2} L(q, \dot{q}, t)\,dt = 0 \iff \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0`,
+            conditionNote: String.raw`Derives equations of motion in arbitrary generalized coordinates $q_i$ with $L = T - V$`,
+          },
+          {
+            name: 'Legendre Transform to Hamiltonian',
+            formulaTex: String.raw`H(q, p, t) = \sum_i p_i\dot{q}_i - L(q, \dot{q}, t), \qquad p_i = \frac{\partial L}{\partial \dot{q}_i}`,
+            conditionNote: String.raw`Equals $T + V$ when constraints are time-independent and $V = V(q)$`,
+          },
+          {
+            name: "Hamilton's Canonical Equations",
+            formulaTex: String.raw`\dot{q}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i}, \qquad \frac{dH}{dt} = \frac{\partial H}{\partial t}`,
+            conditionNote: String.raw`First-order phase-space dynamics and canonical quantization`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Setting $L = T + V$ instead of $L = T - V$ (adding $V$ reverses the sign of the force!).`,
+          String.raw`Forgetting to substitute $\dot{q} = \dot{q}(q, p)$ when writing the Hamiltonian $H(q, p, t)$ (leaving $\dot{q}$ inside $H$ invalidates $\partial H/\partial q_i$).`,
+          String.raw`Substituting conserved constants such as $\dot{\theta} = \ell/(\mu r^2)$ into $L$ before taking the radial derivative $\partial L/\partial r$ (always substitute conserved momenta \emph{after} computing Lagrange's equations, because $\partial(r^2\dot{\theta}^2)/\partial r = +2r\dot{\theta}^2$ flips sign relative to $\ell^2/(\mu^2 r^2)$!).`,
+        ],
+      },
+      {
+        id: '10-4',
+        chapterNumber: 10,
+        sectionCode: '10.4',
+        title: 'Rayleigh–Ritz Variational Method and Quantum Ground-State Bounds',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['10-1', '3-4', '4-3'],
+        visualId: 'var-rayleigh-ritz',
+        chemistryConnections: [
+          {
+            pageId: 'particle-box',
+            label: 'Particle in a 1D Box',
+            context: 'Comparing simple polynomial trial wavefunctions against exact standing-wave eigenstates.',
+          },
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals & Screening',
+            context: 'Variational optimization of effective nuclear charge Z_eff in multi-electron atoms.',
+          },
+          {
+            pageId: 'huckel-mo',
+            label: 'Hückel Molecular Orbitals',
+            context: 'Linear LCAO basis expansions yield the generalized secular matrix problem Hc = ESc.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Prove the Variational Theorem $E[\psi] \ge E_0$ and show that first-order errors $\delta$ in a wavefunction produce only $O(\delta^2)$ errors in energy.`,
+          String.raw`Minimize nonlinear Rayleigh quotients $E(\alpha) = \langle \psi_\alpha | \hat{H} | \psi_\alpha \rangle / \langle \psi_\alpha | \psi_\alpha \rangle$ to extract optimal physical parameters such as Helium nuclear screening.`,
+          String.raw`Derive and solve the generalized linear Rayleigh–Ritz matrix eigenvalue equation $\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}$ for molecular orbital expansions.`,
+        ],
+        overviewTex: String.raw`Aside from idealized models such as the hydrogen atom or harmonic oscillator, the multi-electron Schrödinger equation cannot be solved analytically. The **Variational Theorem** and the **Rayleigh–Ritz method** turn quantum mechanics into variational calculus: minimizing the energy functional $E[\psi] = \langle \psi | \hat{H} | \psi \rangle / \langle \psi | \psi \rangle$ yields guaranteed upper bounds to true ground and excited state energies, forming the mathematical foundation of Hartree–Fock theory, LCAO molecular orbitals, and modern basis-set quantum chemistry.`,
+        lectureBlocks: [
+          {
+            id: '10-4-variational-theorem',
+            heading: 'The Variational Theorem and Second-Order Energy Stationarity',
+            bodyTex: String.raw`Let $\hat{H}$ be a Hermitian Hamiltonian with exact orthonormal eigenstates $\{\psi_n\}$ and ordered eigenvalues $E_0 \le E_1 \le E_2 \le \cdots$. For any normalizable trial wavefunction $\psi$ obeying the domain boundary conditions, define the \textbf{Rayleigh quotient}:
+$$E[\psi] = \frac{\langle \psi | \hat{H} | \psi \rangle}{\langle \psi | \psi \rangle}.$$
+Expanding $\psi = \sum_n c_n \psi_n$ and subtracting $E_0$:
+$$E[\psi] - E_0 = \frac{\sum_n |c_n|^2 (E_n - E_0)}{\sum_n |c_n|^2} \ge 0 \implies E[\psi] \ge E_0.$$
+Equality holds if and only if $\psi$ is an exact ground-state eigenfunction. Moreover, if $\psi = \psi_0 + \delta\,\eta$ differs from $\psi_0$ by a small normalized error $\delta$, then because $|c_n|^2 = O(\delta^2)$ for $n \ge 1$, the energy error vanishes to first order: $E[\psi_0 + \delta\,\eta] = E_0 + O(\delta^2)$.`,
+          },
+          {
+            id: '10-4-schrodinger-euler',
+            heading: 'Schrödinger Equation as an Isoperimetric Variational Problem',
+            bodyTex: String.raw`Minimizing $J[\psi] = \int \psi^* \hat{H} \psi\,dx$ subject to unit normalization $K[\psi] = \int \psi^* \psi\,dx = 1$ introduces a Lagrange multiplier $E$:
+$$\mathcal{L}[\psi] = \langle \psi | \hat{H} | \psi \rangle - E\left(\langle \psi | \psi \rangle - 1\right).$$
+Varying $\psi^* \mapsto \psi^* + \delta\psi^*$ and integrating kinetic derivatives by parts gives
+$$\delta \mathcal{L} = \int \delta\psi^*\left(\hat{H}\psi - E\psi\right)dx + \text{c.c.} = 0 \implies \hat{H}\psi = E\psi.$$
+Every quantized energy eigenvalue $E$ is therefore the Lagrange multiplier enforcing probability normalization.`,
+          },
+          {
+            id: '10-4-rayleigh-ritz-secular',
+            heading: 'Nonlinear Trial Optimization vs. Linear Rayleigh–Ritz Secular Equations',
+            bodyTex: String.raw`Two complementary variational strategies dominate computational chemistry:
+\begin{enumerate}
+\item \textbf{Nonlinear Trial Parameters:} Choose a physical ansatz $\psi(\mathbf{r}; \alpha_1, \dots, \alpha_p)$ carrying tunable exponents or screening widths, evaluate $E(\boldsymbol{\alpha}) = \langle\psi|\hat{H}|\psi\rangle/\langle\psi|\psi\rangle$, and minimize $\partial E/\partial\alpha_k = 0$.
+\item \textbf{Linear Rayleigh–Ritz Expansion:} Expand $\psi = \sum_{j=1}^M c_j \phi_j$ in a fixed (generally non-orthogonal) basis $\{\phi_j\}_{j=1}^M$, defining $H_{ij} = \langle \phi_i | \hat{H} | \phi_j \rangle$ and $S_{ij} = \langle \phi_i | \phi_j \rangle$:
+$$E(\mathbf{c}) = \frac{\mathbf{c}^\dagger \mathbf{H} \mathbf{c}}{\mathbf{c}^\dagger \mathbf{S} \mathbf{c}}.$$
+Setting $\partial/\partial c_i^*$ of $\mathbf{c}^\dagger \mathbf{H} \mathbf{c} - E\,\mathbf{c}^\dagger \mathbf{S} \mathbf{c}$ to zero gives the \textbf{generalized secular equation} $\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}$, $\det(\mathbf{H} - E\mathbf{S}) = 0$.
+\end{enumerate}
+By the \textbf{Hylleraas–Undheim–MacDonald theorem}, the sorted roots $\tilde{E}_0 \le \tilde{E}_1 \le \cdots \le \tilde{E}_{M-1}$ satisfy $\tilde{E}_k \ge E_k$ for excited states as well, and adding basis functions lowers every bound monotonically.`,
+          },
+        ],
+        workedExamples: [
+          {
+            id: 'ex-10-4-1',
+            number: '10.4a',
+            title: '1D Particle in a Box via a Polynomial Trial Function',
+            promptTex: String.raw`Estimate the ground-state energy of a particle of mass $m$ in a 1D infinite well $x \in [0, L]$ using the simplest polynomial vanishing at both walls, $\psi(x) = x(L - x)$, without invoking trigonometry.`,
+            stepsNote: 'Compute <psi|psi> and integrate <psi|-d^2/dx^2|psi> by parts.',
+            solutionTex: String.raw`The trial function satisfies $\psi(0) = \psi(L) = 0$. First compute its squared norm:
+$$\langle \psi | \psi \rangle = \int_0^L x^2(L - x)^2\,dx = \int_0^L (L^2 x^2 - 2Lx^3 + x^4)\,dx = L^5\left(\frac{1}{3} - \frac{1}{2} + \frac{1}{5}\right) = \frac{L^5}{30}.$$
+Next evaluate the kinetic expectation value using $\psi'(x) = L - 2x$:
+$$\langle \psi | \hat{T} | \psi \rangle = \frac{\hbar^2}{2m}\int_0^L |\psi'(x)|^2\,dx = \frac{\hbar^2}{2m}\int_0^L (L - 2x)^2\,dx = \frac{\hbar^2 L^3}{6m}.$$
+Forming the Rayleigh quotient gives
+$$E[\psi] = \frac{\hbar^2 L^3 / (6m)}{L^5 / 30} = \frac{5\hbar^2}{m L^2}.$$
+Comparing against the exact eigenvalue $E_1 = \dfrac{\pi^2\hbar^2}{2mL^2} \approx 4.9348\,\dfrac{\hbar^2}{mL^2}$, this single quadratic ansatz satisfies $E[\psi] > E_1$ and comes within $+1.32\%$ of the exact ground-state energy!`,
+          },
+          {
+            id: 'ex-10-4-2',
+            number: '10.4b',
+            title: 'Variational Nuclear Screening in the Helium Atom',
+            promptTex: String.raw`For a two-electron atom with nuclear charge $Z = 2$ (Helium) in atomic units ($\hat{H} = -\frac{1}{2}\nabla_1^2 - \frac{1}{2}\nabla_2^2 - \frac{Z}{r_1} - \frac{Z}{r_2} + \frac{1}{r_{12}}$), minimize $E(\alpha)$ for the product $1s^2$ trial wavefunction $\psi(\mathbf{r}_1, \mathbf{r}_2) = \dfrac{\alpha^3}{\pi}e^{-\alpha(r_1 + r_2)}$.`,
+            stepsNote: 'Use the known hydrogenic integrals <T>_1 = alpha^2/2, <-Z/r>_1 = -Z*alpha, and <1/r12> = (5/8)*alpha.',
+            solutionTex: String.raw`For each $1s$-like orbital $\phi_\alpha(\mathbf{r}) = \sqrt{\alpha^3/\pi}\,e^{-\alpha r}$, kinetic energy scales quadratically as $\langle \hat{T}_i \rangle = \frac{1}{2}\alpha^2$ while nuclear attraction scales linearly as $\langle -Z/r_i \rangle = -Z\alpha$. Multipole integration over $\mathbf{r}_1, \mathbf{r}_2$ yields the mean electron–electron repulsion $\langle 1/r_{12} \rangle = \frac{5}{8}\alpha$. Summing all contributions:
+$$E(\alpha) = 2\left(\frac{1}{2}\alpha^2\right) - 2Z\alpha + \frac{5}{8}\alpha = \alpha^2 - \left(2Z - \frac{5}{8}\right)\alpha.$$
+For Helium ($Z = 2$), $E(\alpha) = \alpha^2 - \frac{27}{8}\alpha$. Setting $\dfrac{dE}{d\alpha} = 0$ gives
+$$2\alpha_* - \frac{27}{8} = 0 \implies \alpha_* = Z - \frac{5}{16} = \frac{27}{16} = 1.6875.$$
+The optimal variational energy is
+$$E_{\min} = -\left(\frac{27}{16}\right)^2 = -\frac{729}{256} \approx -2.8477\text{ Ha}.$$
+Physically, each electron screens the nucleus by $\sigma = 5/16 \approx 0.3125$, reducing the effective nuclear charge from $2$ to $1.6875$ and bringing the estimate within $1.9\%$ of the exact non-relativistic Helium energy $-2.9037\text{ Ha}$ (compared to $-2.75\text{ Ha}$ at unscreened $\alpha = 2$).`,
+          },
+          {
+            id: 'ex-10-4-3',
+            number: '10.4c',
+            title: '2x2 Linear Rayleigh–Ritz Secular Equation for H2+',
+            promptTex: String.raw`Construct a bonding/antibonding LCAO wavefunction $\psi = c_A\phi_A + c_B\phi_B$ from two normalized $1s$ atomic orbitals with $H_{AA} = H_{BB} = \alpha$, resonance integral $H_{AB} = \beta < 0$, and overlap $S_{AB} = s \in (0, 1)$. Solve $\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}$ for both eigenvalues.`,
+            solutionTex: String.raw`The secular matrix system is
+$$\begin{pmatrix} \alpha - E & \beta - Es \\ \beta - Es & \alpha - E \end{pmatrix} \begin{pmatrix} c_A \\ c_B \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.$$
+Setting the determinant to zero gives $(\alpha - E)^2 - (\beta - Es)^2 = 0$, which factors directly into $\alpha - E = \pm(\beta - Es)$:
+$$E_+ = \frac{\alpha + \beta}{1 + s} \quad (c_A = c_B), \qquad E_- = \frac{\alpha - \beta}{1 - s} \quad (c_A = -c_B).$$
+Because $\beta < 0$ (and $\beta - \alpha s < 0$ for attraction), $E_+ < \alpha < E_-$. Notice the crucial chemical asymmetry caused by overlap $s > 0$: dividing by $1 - s < 1$ lifts the antibonding energy $E_- - \alpha = \dfrac{-\beta + \alpha s}{1 - s}$ strictly more than dividing by $1 + s > 1$ lowers the bonding energy $\alpha - E_+ = \dfrac{-\beta + \alpha s}{1 + s}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-10-4-1',
+            number: '10.13',
+            title: 'Variational Theorem and Second-Order Energy Error',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Let $\psi = \psi_0 + \delta\,\eta$ where $\psi_0$ is the normalized ground eigenstate ($\hat{H}\psi_0 = E_0\psi_0$) and $\eta$ is normalized and orthogonal to $\psi_0$ ($\langle \psi_0 | \eta \rangle = 0$). Expand $E[\psi]$ to prove $E[\psi] \ge E_0$ and show that the linear $O(\delta)$ term vanishes identically.`,
+            hintTex: String.raw`Use $\langle \psi_0 | \hat{H} | \eta \rangle = E_0 \langle \psi_0 | \eta \rangle = 0$ by Hermiticity of $\hat{H}$.`,
+            solutionTex: String.raw`Because $\langle \psi_0 | \eta \rangle = 0$ and $\hat{H}$ is Hermitian, $\langle \psi_0 | \hat{H} | \eta \rangle = E_0\langle \psi_0 | \eta \rangle = 0$. Therefore:
+$$\langle \psi | \psi \rangle = 1 + \delta^2, \qquad \langle \psi | \hat{H} | \psi \rangle = E_0 + \delta^2 \langle \eta | \hat{H} | \eta \rangle.$$
+Dividing and expanding $(1 + \delta^2)^{-1} = 1 - \delta^2 + O(\delta^4)$ gives
+$$E[\psi] = \frac{E_0 + \delta^2\langle \eta | \hat{H} | \eta \rangle}{1 + \delta^2} = E_0 + \frac{\delta^2}{1 + \delta^2}\left(\langle \eta | \hat{H} | \eta \rangle - E_0\right).$$
+Since $\langle \eta | \hat{H} | \eta \rangle \ge E_0$, we have $E[\psi] \ge E_0$, and the leading correction is strictly $O(\delta^2)$.`,
+          },
+          {
+            id: 'prob-10-4-2',
+            number: '10.14',
+            title: 'Gaussian Trial for the 1D Quantum Harmonic Oscillator',
+            difficulty: 'Foundational',
+            promptTex: String.raw`In units $\hbar = m = \omega = 1$, $\hat{H} = -\dfrac{1}{2}\dfrac{d^2}{dx^2} + \dfrac{1}{2}x^2$. Minimize the Rayleigh quotient $E(\alpha)$ for the Gaussian trial family $\psi(x) = e^{-\alpha x^2}$ ($\alpha > 0$).`,
+            hintTex: String.raw`Use $\int_{-\infty}^{\infty} x^2 e^{-2\alpha x^2}\,dx = \dfrac{1}{4\alpha}\sqrt{\dfrac{\pi}{2\alpha}}$.`,
+            solutionTex: String.raw`The normalization integral is $\langle \psi | \psi \rangle = \int_{-\infty}^{\infty} e^{-2\alpha x^2}\,dx = \sqrt{\dfrac{\pi}{2\alpha}}$. Using Gaussian moments:
+$$\langle x^2 \rangle = \frac{1}{4\alpha}, \qquad \langle \psi | \hat{T} | \psi \rangle = \frac{1}{2}\int_{-\infty}^{\infty} (2\alpha x)^2 e^{-2\alpha x^2}\,dx \Big/ \langle \psi | \psi \rangle = \frac{1}{2}(4\alpha^2)\frac{1}{4\alpha} = \frac{\alpha}{2}.$$
+Hence
+$$E(\alpha) = \frac{\alpha}{2} + \frac{1}{8\alpha}.$$
+Setting $E'(\alpha) = \frac{1}{2} - \frac{1}{8\alpha^2} = 0$ yields $\alpha_* = \frac{1}{2}$ and $E_{\min} = \frac{1}{2}$, recovering the exact harmonic oscillator ground state $\psi_0(x) \propto e^{-x^2/2}$.`,
+          },
+          {
+            id: 'prob-10-4-3',
+            number: '10.15',
+            title: 'Hydrogen Atom Ground State via Exponential Ansatz',
+            difficulty: 'Standard',
+            promptTex: String.raw`In atomic units, the $s$-wave Hydrogen Hamiltonian is $\hat{H} = -\frac{1}{2}\nabla^2 - \frac{1}{r}$. Using $\psi(r) = e^{-\alpha r}$ ($\alpha > 0$) and volume element $4\pi r^2\,dr$, compute $E(\alpha)$ and find the optimal $\alpha_*$ and $E_{\min}$.`,
+            hintTex: String.raw`Recall $\int_0^\infty r^n e^{-2\alpha r}\,dr = n! / (2\alpha)^{n+1}$ and integrate $\langle -\nabla^2 \rangle = \langle |\nabla\psi|^2 \rangle$ by parts.`,
+            solutionTex: String.raw`Computing radial integrals via $\int_0^\infty r^n e^{-2\alpha r}\,dr = n!/(2\alpha)^{n+1}$:
+$$\langle \psi | \psi \rangle = 4\pi \int_0^\infty r^2 e^{-2\alpha r}\,dr = \frac{\pi}{\alpha^3}, \qquad \langle \psi | \tfrac{1}{r} | \psi \rangle = 4\pi \int_0^\infty r e^{-2\alpha r}\,dr = \frac{\pi}{\alpha^2}.$$
+For the kinetic term, $|\nabla\psi|^2 = (\psi'(r))^2 = \alpha^2 e^{-2\alpha r}$, so $\langle \hat{T} \rangle = \frac{1}{2}\alpha^2$. Dividing by $\langle \psi|\psi \rangle$ yields
+$$E(\alpha) = \frac{1}{2}\alpha^2 - \alpha.$$
+Setting $E'(\alpha) = \alpha - 1 = 0$ gives $\alpha_* = 1\text{ a.u.}$ and $E_{\min} = -\frac{1}{2}\text{ Ha}$, matching the exact $1s$ orbital.`,
+          },
+          {
+            id: 'prob-10-4-4',
+            number: '10.16',
+            title: 'Anharmonic Quartic Quantum Oscillator',
+            difficulty: 'Standard',
+            promptTex: String.raw`The 1D quartic anharmonic oscillator $\hat{H} = -\dfrac{1}{2}\dfrac{d^2}{dx^2} + \dfrac{1}{2}x^4$ has no closed-form analytical solution. Apply the Gaussian trial $\psi(x) = e^{-\alpha x^2}$ to derive an upper bound $E_{\min}$ on its ground-state energy.`,
+            hintTex: String.raw`Evaluate the fourth Gaussian moment $\langle x^4 \rangle = \dfrac{3}{16\alpha^2}$ and minimize $E(\alpha)$.`,
+            solutionTex: String.raw`From the Gaussian kinetic expectation value $\langle \hat{T} \rangle = \frac{1}{2}\alpha$ and the fourth moment $\langle x^4 \rangle = \dfrac{\int_{-\infty}^{\infty} x^4 e^{-2\alpha x^2}\,dx}{\int_{-\infty}^{\infty} e^{-2\alpha x^2}\,dx} = \dfrac{3}{16\alpha^2}$, the Rayleigh quotient is
+$$E(\alpha) = \frac{1}{2}\alpha + \frac{1}{2}\left(\frac{3}{16\alpha^2}\right) = \frac{1}{2}\alpha + \frac{3}{32\alpha^2}.$$
+Differentiating and setting $E'(\alpha) = 0$:
+$$\frac{1}{2} - \frac{3}{16\alpha^3} = 0 \implies \alpha_* = \left(\frac{3}{8}\right)^{1/3} \approx 0.7211.$$
+Evaluating $E(\alpha_*)$ gives the variational upper bound
+$$E_{\min} = \frac{3}{4}\left(\frac{3}{8}\right)^{1/3} \approx 0.5408\text{ a.u.},$$
+only $2.0\%$ above the exact numerical eigenvalue $E_0 \approx 0.5302\text{ a.u.}$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Variational Theorem (Rayleigh Quotient)',
+            formulaTex: String.raw`E[\psi] = \frac{\langle \psi | \hat{H} | \psi \rangle}{\langle \psi | \psi \rangle} \ge E_0`,
+            conditionNote: String.raw`Upper bound to exact ground-state energy; first-order error $\delta\psi$ produces only $O(\delta^2)$ error in $E[\psi]$`,
+          },
+          {
+            name: 'Linear Rayleigh–Ritz Secular Equation',
+            formulaTex: String.raw`\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}, \qquad H_{ij} = \langle \phi_i | \hat{H} | \phi_j \rangle, \quad S_{ij} = \langle \phi_i | \phi_j \rangle`,
+            conditionNote: String.raw`Sorted roots of $\det(\mathbf{H} - E\mathbf{S}) = 0$ satisfy $\tilde{E}_k \ge E_k$ for ground and excited states`,
+          },
+          {
+            name: 'Kinetic Integration-by-Parts Identity',
+            formulaTex: String.raw`\left\langle \psi \middle| -\frac{\hbar^2}{2m}\nabla^2 \middle| \psi \right\rangle = \frac{\hbar^2}{2m}\int |\nabla\psi|^2\,d\tau`,
+            conditionNote: String.raw`Computes trial kinetic integrals cleanly when $\psi$ vanishes at walls or infinity`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Forgetting to divide by $\langle \psi | \psi \rangle$ when the trial wavefunction $\psi(\mathbf{r}; \alpha)$ is unnormalized.`,
+          String.raw`Evaluating $-\nabla^2\psi$ pointwise on functions with slope discontinuities or boundary cusps instead of using the symmetric gradient integral $\int |\nabla\psi|^2\,d\tau$ (or verifying boundary vanishing).`,
+          String.raw`Assuming the Variational Theorem bounds excited states for arbitrary single trial functions (excited-state upper bounds hold only when $\psi$ is strictly orthogonal to all lower exact eigenstates or obtained via the full linear Rayleigh–Ritz matrix $\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}$).`,
         ],
       },
     ],
@@ -6180,19 +10042,824 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 11,
     title: 'Tensor Analysis',
-    subtitle: 'Index notation, Kronecker delta, Levi-Civita symbol, and Cartesian coordinate invariants.',
+    subtitle: 'Index notation, Cartesian transformations, general metrics, covariant derivatives, and curved-space tensors.',
     sections: [
       {
         id: '11-1',
         chapterNumber: 11,
         sectionCode: '11.1',
-        title: 'Cartesian Tensors, Index Contraction, and Inertia/Polarizability Tensors',
-        status: 'planned',
-        estimatedMinutes: 30,
+        title: 'Index Notation, Einstein Summation, Kronecker Delta, and Levi-Civita Symbol',
+        status: 'published',
+        estimatedMinutes: 35,
         prerequisites: ['3-4', '7-1'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals & Angular Momentum',
+            context: 'Compact derivation of spherical-harmonic angular momentum commutators [L_i, L_j] = i*hbar*epsilon_{ijk} L_k.',
+          },
+          {
+            pageId: 'molecular-orbitals',
+            label: 'Molecular Orbitals & Symmetry',
+            context: 'Orthogonal projections, antisymmetric fermion determinants, and spin-orbit cross-product couplings.',
+          },
+        ],
         learningObjectives: [
-          String.raw`Manipulate Einstein summation convention, $\delta_{ij}$, and $\varepsilon_{ijk}$ cleanly.`,
-          'Represent anisotropic molecular polarizability and moment-of-inertia tensors.',
+          String.raw`Distinguish free indices from summed dummy indices and enforce index balance across tensor equations.`,
+          String.raw`Decompose any rank-2 array into orthogonal symmetric and antisymmetric parts and prove $S_{ij}A_{ij} = 0$.`,
+          String.raw`Express dot products, cross products, and $3\times 3$ determinants using $\delta_{ij}$ and $\varepsilon_{ijk}$.`,
+          String.raw`Apply the $\varepsilon$-$\delta$ contraction identity to prove multi-cross vector and operator identities rapidly.`,
+        ],
+        overviewTex: String.raw`Vector and matrix notation works smoothly up to two indices, but physics and physical chemistry routinely require rank-3 and rank-4 objects (such as piezoelectricity, hyperpolarizability, elastic stiffness, and angular momentum commutators) plus arbitrary curvilinear coordinates. **Index notation** replaces coordinate-dependent arrow pictures with unambiguous scalar component equations governed by two universal symbols: the **Kronecker delta** $\delta_{ij}$ and the **Levi-Civita permutation symbol** $\varepsilon_{ijk}$.
+
+Once you master index bookkeeping and the fundamental $\varepsilon$-$\delta$ contraction identity, vector calculus proofs (such as $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$ or $\nabla\times(\nabla\times\mathbf{A})$) reduce from pages of component algebra to three clean lines.`,
+        lectureBlocks: [
+          {
+            id: '11-1-einstein-delta',
+            heading: 'Einstein Summation Convention, Index Discipline, and Kronecker Delta',
+            bodyTex: String.raw`In **Einstein summation convention**, any index appearing **twice** in a single product term (a **dummy index**) is automatically summed over $\{1, 2, 3\}$ (or $1 \dots n$):
+$$v_i w_i \equiv \sum_{i=1}^3 v_i w_i = \mathbf{v}\cdot\mathbf{w}, \qquad A_{ij}v_j \equiv \sum_{j=1}^3 A_{ij}v_j = (A\mathbf{v})_i.$$
+Three strict bookkeeping rules prevent almost every index error:
+\begin{enumerate}
+  \item \textbf{Free indices} appear \emph{once} in every additive term and must match identically on both sides of an equality (for example, $C_{ik} = A_{ij}B_{jk}$ has free indices $i, k$).
+  \item \textbf{Dummy indices} appear \emph{exactly twice} in a term and may be renamed freely ($A_{ij}v_j = A_{ik}v_k$), provided the new name does not collide with another index in that term.
+  \item \textbf{Never triple an index} in one term (expressions like $A_{ii}v_i$ are illegal unless an explicit $\sum$ is restored).
+\end{enumerate}
+
+The **Kronecker delta** represents the identity matrix in index form:
+$$\delta_{ij} = \begin{cases} 1, & i = j, \\ 0, & i \neq j. \end{cases}$$
+Its two workhorse properties are **trace** ($\delta_{ii} = 1 + 1 + 1 = 3$ in $\mathbb{R}^3$) and **index substitution (sifting)**:
+$$\delta_{ij}v_j = v_i, \qquad \delta_{ij}T_{jk} = T_{ik}, \qquad \delta_{ij}\delta_{jk} = \delta_{ik}.$$
+
+Any rank-2 array $T_{ij}$ splits uniquely into a **symmetric part** $S_{ij}$ and an **antisymmetric (skew) part** $A_{ij}$:
+$$T_{ij} = \underbrace{\frac{1}{2}(T_{ij} + T_{ji})}_{S_{ij} = S_{ji}} + \underbrace{\frac{1}{2}(T_{ij} - T_{ji})}_{A_{ij} = -A_{ji}}.$$
+Because swapping dummy indices leaves a full double sum unchanged, any full contraction between a symmetric tensor and an antisymmetric tensor vanishes identically:
+$$S_{ij}A_{ij} = S_{ji}A_{ji} = S_{ij}(-A_{ij}) = -S_{ij}A_{ij} \implies S_{ij}A_{ij} = 0.$$`,
+          },
+          {
+            id: '11-1-levi-civita',
+            heading: 'The Levi-Civita Symbol, Cross Products, and Determinants',
+            bodyTex: String.raw`In right-handed 3D space, the totally antisymmetric **Levi-Civita symbol** $\varepsilon_{ijk}$ encodes cyclic orientation:
+$$\varepsilon_{ijk} = \begin{cases} +1, & (i,j,k) \text{ is an even permutation of } (1,2,3): (123),(231),(312), \\ -1, & (i,j,k) \text{ is an odd permutation of } (1,2,3): (321),(213),(132), \\ 0, & \text{any two indices are equal}. \end{cases}$$
+Rotating indices cyclically preserves sign ($\varepsilon_{ijk} = \varepsilon_{jki} = \varepsilon_{kij}$), while swapping any two adjacent indices flips sign ($\varepsilon_{ijk} = -\varepsilon_{ikj}$).
+
+With orthonormal basis vectors $\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3$ ($\hat{\mathbf{e}}_j \times \hat{\mathbf{e}}_k = \varepsilon_{ijk}\hat{\mathbf{e}}_i$), every 3D cross product, scalar triple product, and determinant becomes algebraic:
+$$(\mathbf{a}\times\mathbf{b})_i = \varepsilon_{ijk}a_j b_k, \qquad \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = \varepsilon_{ijk}a_i b_j c_k,$$
+$$\det M = \varepsilon_{ijk}M_{1i}M_{2j}M_{3k} = \varepsilon_{ijk}M_{i1}M_{j2}M_{k3}, \qquad (\nabla\times\mathbf{F})_i = \varepsilon_{ijk}\partial_j F_k.$$`,
+          },
+          {
+            id: '11-1-contractions',
+            heading: 'Contracted Epsilon–Delta Identities and Operator Proofs',
+            bodyTex: String.raw`Whenever two Levi-Civita symbols share one or more summed indices, the **contracted $\varepsilon$-$\delta$ identity** converts them directly into Kronecker deltas:
+$$\varepsilon_{ijk}\varepsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}.$$
+One quick mnemonic is **"first-first times second-second minus outer-inner"** once the shared index $i$ is cycled to the front of both $\varepsilon$ factors. Contracting further pairs yields two immediate corollaries in $\mathbb{R}^3$:
+\begin{itemize}
+  \item \textbf{Two summed indices:} $\varepsilon_{ijk}\varepsilon_{ijn} = \delta_{jj}\delta_{kn} - \delta_{jn}\delta_{kj} = 3\delta_{kn} - \delta_{kn} = 2\delta_{kn}$.
+  \item \textbf{All three summed indices:} $\varepsilon_{ijk}\varepsilon_{ijk} = 2\delta_{kk} = 2(3) = 6$ (the number of non-zero permutations of $(1,2,3)$).
+\end{itemize}
+For uncontracted products, $\varepsilon_{ijk}\varepsilon_{pqr} = \det\begin{pmatrix} \delta_{ip} & \delta_{iq} & \delta_{ir} \\ \delta_{jp} & \delta_{jq} & \delta_{jr} \\ \delta_{kp} & \delta_{kq} & \delta_{kr} \end{pmatrix}$. Notice that differentiating products with $\partial_j = \frac{\partial}{\partial x_j}$ obeys the exact same product rule inside index notation, making vector-calculus identities like $\nabla\times(\nabla\times\mathbf{A})$ effortless.`,
+          },
+        ],
+        visualId: 'tensor-index-notation',
+        workedExamples: [
+          {
+            id: 'ex-11-1-1',
+            number: 'Example 11.1.1',
+            title: String.raw`Deriving the BAC-CAB and Jacobi Vector Identities via Index Contraction`,
+            promptTex: String.raw`Use $\varepsilon$-$\delta$ identities to prove (a) $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}$, and (b) the Jacobi identity $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) + \mathbf{b}\times(\mathbf{c}\times\mathbf{a}) + \mathbf{c}\times(\mathbf{a}\times\mathbf{b}) = \mathbf{0}$.`,
+            stepsNote: String.raw`Write the outer cross product first, cycle the shared index to the first slot of each $\varepsilon$, and sift with $\delta$.`,
+            solutionTex: String.raw`\textbf{(a)} Write the $i$-th component of $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$:
+$$\bigl[\mathbf{a}\times(\mathbf{b}\times\mathbf{c})\bigr]_i = \varepsilon_{ijk}a_j(\mathbf{b}\times\mathbf{c})_k = \varepsilon_{ijk}a_j\varepsilon_{klm}b_l c_m.$$
+Cycle $k$ to the front of the first symbol ($\varepsilon_{ijk} = \varepsilon_{kij}$):
+$$\varepsilon_{kij}\varepsilon_{klm}a_j b_l c_m = (\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl})a_j b_l c_m = a_m b_i c_m - a_l b_l c_i = (\mathbf{a}\cdot\mathbf{c})b_i - (\mathbf{a}\cdot\mathbf{b})c_i.$$
+Since this holds for every $i \in \{1, 2, 3\}$, $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}$.
+
+\textbf{(b)} Cyclic permutation of $(\mathbf{a}, \mathbf{b}, \mathbf{c})$ gives:
+$$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c},$$
+$$\mathbf{b}\times(\mathbf{c}\times\mathbf{a}) = (\mathbf{b}\cdot\mathbf{a})\mathbf{c} - (\mathbf{b}\cdot\mathbf{c})\mathbf{a},$$
+$$\mathbf{c}\times(\mathbf{a}\times\mathbf{b}) = (\mathbf{c}\cdot\mathbf{b})\mathbf{a} - (\mathbf{c}\cdot\mathbf{a})\mathbf{b}.$$
+Adding the three equations cancels every term pairwise by dot-product symmetry, yielding $\mathbf{0}$.`,
+          },
+          {
+            id: 'ex-11-1-2',
+            number: 'Example 11.1.2',
+            title: String.raw`Velocity-Gradient Decomposition into Strain Rate and Vorticity`,
+            promptTex: String.raw`In fluid mechanics and polymer rheology, the velocity-gradient tensor is $L_{ij} = \partial_j v_i$. Decompose $L_{ij}$ into symmetric rate-of-strain $D_{ij}$ and antisymmetric spin $W_{ij}$, show $D_{ij}W_{ij} = 0$, and express $W_{ij}$ in terms of the vorticity vector $\boldsymbol{\omega} = \nabla\times\mathbf{v}$.`,
+            solutionTex: String.raw`Split $L_{ij}$ into symmetric and antisymmetric parts:
+$$D_{ij} = \frac{1}{2}(\partial_j v_i + \partial_i v_j), \qquad W_{ij} = \frac{1}{2}(\partial_j v_i - \partial_i v_j).$$
+Because $D_{ij} = D_{ji}$ and $W_{ij} = -W_{ji}$, relabeling dummy indices $(i \leftrightarrow j)$ gives
+$$D_{ij}W_{ij} = D_{ji}W_{ji} = -D_{ij}W_{ij} \implies D_{ij}W_{ij} = 0.$$
+Thus pure rigid rotation contributes zero dissipative viscous heating $2\eta D_{ij}D_{ij}$.
+
+To link $W_{ij}$ with $\omega_k = (\nabla\times\mathbf{v})_k = \varepsilon_{klm}\partial_l v_m$, evaluate $-\frac{1}{2}\varepsilon_{ijk}\omega_k$:
+$$-\frac{1}{2}\varepsilon_{ijk}\omega_k = -\frac{1}{2}\varepsilon_{kij}\varepsilon_{klm}\partial_l v_m = -\frac{1}{2}(\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl})\partial_l v_m = \frac{1}{2}(\partial_j v_i - \partial_i v_j) = W_{ij}.$$
+Consequently, the spin action on any vector $\mathbf{u}$ is $(W\mathbf{u})_i = W_{ij}u_j = -\frac{1}{2}\varepsilon_{ijk}\omega_k u_j = \frac{1}{2}\varepsilon_{ikj}\omega_k u_j = \frac{1}{2}(\boldsymbol{\omega}\times\mathbf{u})_i$.`,
+          },
+          {
+            id: 'ex-11-1-3',
+            number: 'Example 11.1.3',
+            title: String.raw`Curl-of-Curl Identity and Quantum Angular Momentum Commutator`,
+            promptTex: String.raw`Using index notation, (a) prove $\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$, and (b) verify $[\hat{L}_i, \hat{L}_j] = i\hbar\varepsilon_{ijk}\hat{L}_k$ from $\hat{L}_i = \varepsilon_{ijk}\hat{x}_j\hat{p}_k$ and $[\hat{x}_a, \hat{p}_b] = i\hbar\delta_{ab}$.`,
+            solutionTex: String.raw`\textbf{(a)} Assuming smooth $\mathbf{A}$ so partial derivatives commute ($\partial_j\partial_l = \partial_l\partial_j$):
+$$\bigl[\nabla\times(\nabla\times\mathbf{A})\bigr]_i = \varepsilon_{ijk}\partial_j(\varepsilon_{klm}\partial_l A_m) = \varepsilon_{kij}\varepsilon_{klm}\partial_j\partial_l A_m = (\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl})\partial_j\partial_l A_m = \partial_i(\partial_j A_j) - \partial_j\partial_j A_i,$$
+which is precisely $\bigl[\nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}\bigr]_i$.
+
+\textbf{(b)} Using the commutator identity $[AB, CD] = A[B,C]D + C[A,D]B$ when $[A,C] = [B,D] = 0$:
+$$[\hat{L}_i, \hat{L}_j] = \varepsilon_{iab}\varepsilon_{jcd}[\hat{x}_a\hat{p}_b, \hat{x}_c\hat{p}_d] = \varepsilon_{iab}\varepsilon_{jcd}\bigl(-i\hbar\delta_{bc}\hat{x}_a\hat{p}_d + i\hbar\delta_{ad}\hat{x}_c\hat{p}_b\bigr).$$
+Contracting $\delta_{bc}$ and $\delta_{ad}$ separately:
+$$\text{Term 1} = i\hbar\varepsilon_{bia}\varepsilon_{bjd}\hat{x}_a\hat{p}_d = i\hbar(\delta_{ij}\delta_{ad} - \delta_{id}\delta_{aj})\hat{x}_a\hat{p}_d = i\hbar\bigl(\delta_{ij}\hat{x}_a\hat{p}_a - \hat{x}_j\hat{p}_i\bigr),$$
+$$\text{Term 2} = -i\hbar\varepsilon_{aib}\varepsilon_{ajc}\hat{x}_c\hat{p}_b = -i\hbar(\delta_{ij}\delta_{bc} - \delta_{ic}\delta_{bj})\hat{x}_c\hat{p}_b = -i\hbar\bigl(\delta_{ij}\hat{x}_b\hat{p}_b - \hat{x}_i\hat{p}_j\bigr).$$
+The $\delta_{ij}\hat{x}_a\hat{p}_a$ pieces cancel, leaving
+$$[\hat{L}_i, \hat{L}_j] = i\hbar(\hat{x}_i\hat{p}_j - \hat{x}_j\hat{p}_i) = i\hbar(\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl})\hat{x}_l\hat{p}_m = i\hbar\varepsilon_{kij}\varepsilon_{klm}\hat{x}_l\hat{p}_m = i\hbar\varepsilon_{ijk}\hat{L}_k.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-11-1-1',
+            number: '11.1',
+            title: 'Basic Index Contractions in 3D',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Evaluate and simplify each expression in $\mathbb{R}^3$: (a) $\delta_{ij}\delta_{jk}\delta_{ki}$, (b) $\varepsilon_{ijk}\delta_{jk}$, (c) $\varepsilon_{ijk}\varepsilon_{pjk}v_i w_p$, and (d) $(T_{ij} - T_{ji})\delta_{ij}$.`,
+            hintTex: String.raw`Use symmetry of $\delta_{jk}$ against antisymmetry of $\varepsilon_{ijk}$, and cycle $i$ or $(j,k)$ in (c).`,
+            solutionTex: String.raw`\begin{itemize}
+  \item \textbf{(a)} $\delta_{ij}\delta_{jk}\delta_{ki} = \delta_{ik}\delta_{ki} = \delta_{ii} = 3$.
+  \item \textbf{(b)} $\varepsilon_{ijk}$ is antisymmetric in $(j,k)$ while $\delta_{jk}$ is symmetric, so $\varepsilon_{ijk}\delta_{jk} = \varepsilon_{ijj} = 0$.
+  \item \textbf{(c)} $\varepsilon_{ijk}\varepsilon_{pjk} = \varepsilon_{jki}\varepsilon_{jkp} = 2\delta_{ip}$, so $\varepsilon_{ijk}\varepsilon_{pjk}v_i w_p = 2\delta_{ip}v_i w_p = 2\mathbf{v}\cdot\mathbf{w}$.
+  \item \textbf{(d)} $(T_{ij} - T_{ji})\delta_{ij} = T_{ii} - T_{ii} = 0$.
+\end{itemize}`,
+          },
+          {
+            id: 'prob-11-1-2',
+            number: '11.2',
+            title: 'Permutation Formula for the 3x3 Determinant',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Let $A$ be any $3\times 3$ matrix. Define $D_{pqr} = \varepsilon_{ijk}A_{pi}A_{qj}A_{rk}$. Prove that $D_{pqr} = (\det A)\,\varepsilon_{pqr}$.`,
+            hintTex: String.raw`Check what happens to $D_{pqr}$ when any two indices among $(p,q,r)$ are swapped, then evaluate $D_{123}$.`,
+            solutionTex: String.raw`Swapping $p \leftrightarrow q$ and relabeling dummy indices $i \leftrightarrow j$:
+$$D_{qpr} = \varepsilon_{ijk}A_{qi}A_{pj}A_{rk} = \varepsilon_{jik}A_{qj}A_{pi}A_{rk} = -\varepsilon_{ijk}A_{pi}A_{qj}A_{rk} = -D_{pqr}.$$
+The same sign reversal holds for swapping $(q,r)$ or $(p,r)$, so $D_{pqr}$ is totally antisymmetric in $(p,q,r)$. In 3 dimensions, every totally antisymmetric array of three indices is a scalar multiple of $\varepsilon_{pqr}$: $D_{pqr} = c\,\varepsilon_{pqr}$. Setting $(p,q,r) = (1,2,3)$ gives $c = D_{123} = \varepsilon_{ijk}A_{1i}A_{2j}A_{3k} = \det A$, proving $\varepsilon_{ijk}A_{pi}A_{qj}A_{rk} = (\det A)\varepsilon_{pqr}$.`,
+          },
+          {
+            id: 'prob-11-1-3',
+            number: '11.3',
+            title: 'Inverting the Dual Axial Vector of an Antisymmetric Matrix',
+            difficulty: 'Standard',
+            promptTex: String.raw`Suppose $A_{ij} = -\varepsilon_{ijk}\omega_k$ in $\mathbb{R}^3$. Invert this relation to express $\omega_k$ directly in terms of $A_{ij}$, and verify that $(A\mathbf{u})_i = (\boldsymbol{\omega}\times\mathbf{u})_i$ for any vector $\mathbf{u}$.`,
+            hintTex: String.raw`Multiply both sides by $\varepsilon_{ijm}$ and apply the double-contraction identity $\varepsilon_{ijm}\varepsilon_{ijk} = 2\delta_{mk}$.`,
+            solutionTex: String.raw`Contracting with $\varepsilon_{ijm}$:
+$$\varepsilon_{ijm}A_{ij} = -\varepsilon_{ijm}\varepsilon_{ijk}\omega_k = -2\delta_{mk}\omega_k = -2\omega_m \implies \omega_m = -\frac{1}{2}\varepsilon_{ijm}A_{ij}.$$
+For any vector $\mathbf{u}$,
+$$(A\mathbf{u})_i = A_{ij}u_j = -\varepsilon_{ijk}\omega_k u_j = \varepsilon_{ikj}\omega_k u_j = (\boldsymbol{\omega}\times\mathbf{u})_i.$$
+For example, if $A = \begin{pmatrix} 0 & -3 & 2 \\ 3 & 0 & -1 \\ -2 & 1 & 0 \end{pmatrix}$, then $\omega_1 = -\frac{1}{2}(A_{23} - A_{32}) = 1$, $\omega_2 = 2$, $\omega_3 = 3$.`,
+          },
+          {
+            id: 'prob-11-1-4',
+            number: '11.4',
+            title: 'Divergence and Curl of a Cross Product',
+            difficulty: 'Standard',
+            promptTex: String.raw`Using index notation and the product rule, prove both identities for smooth 3D vector fields $\mathbf{u}, \mathbf{v}$:
+$$\nabla\cdot(\mathbf{u}\times\mathbf{v}) = \mathbf{v}\cdot(\nabla\times\mathbf{u}) - \mathbf{u}\cdot(\nabla\times\mathbf{v}),$$
+$$\nabla\times(\mathbf{u}\times\mathbf{v}) = \mathbf{u}(\nabla\cdot\mathbf{v}) - \mathbf{v}(\nabla\cdot\mathbf{u}) + (\mathbf{v}\cdot\nabla)\mathbf{u} - (\mathbf{u}\cdot\nabla)\mathbf{v}.$$`,
+            hintTex: String.raw`Apply $\partial_i$ to $\varepsilon_{ijk}u_j v_k$ for the divergence, and expand $\varepsilon_{ijk}\partial_j(\varepsilon_{klm}u_l v_m)$ for the curl.`,
+            solutionTex: String.raw`\textbf{Divergence:}
+$$\nabla\cdot(\mathbf{u}\times\mathbf{v}) = \partial_i(\varepsilon_{ijk}u_j v_k) = v_k(\varepsilon_{kij}\partial_i u_j) - u_j(\varepsilon_{jik}\partial_i v_k) = \mathbf{v}\cdot(\nabla\times\mathbf{u}) - \mathbf{u}\cdot(\nabla\times\mathbf{v}).$$
+\textbf{Curl:} Cycling $k$ to the front ($\varepsilon_{ijk} = \varepsilon_{kij}$):
+$$\bigl[\nabla\times(\mathbf{u}\times\mathbf{v})\bigr]_i = \varepsilon_{kij}\varepsilon_{klm}\partial_j(u_l v_m) = (\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl})\bigl[(\partial_j u_l)v_m + u_l(\partial_j v_m)\bigr].$$
+Expanding the four product-rule terms gives
+$$(\partial_j u_i)v_j + u_i(\partial_j v_j) - (\partial_j u_j)v_i - u_j(\partial_j v_i) = \bigl[(\mathbf{v}\cdot\nabla)\mathbf{u} + \mathbf{u}(\nabla\cdot\mathbf{v}) - \mathbf{v}(\nabla\cdot\mathbf{u}) - (\mathbf{u}\cdot\nabla)\mathbf{v}\bigr]_i.$$`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Kronecker Delta Properties',
+            formulaTex: String.raw`\delta_{ii} = n, \qquad \delta_{ij}v_j = v_i, \qquad \delta_{ij}\delta_{jk} = \delta_{ik}`,
+            conditionNote: String.raw`In $\mathbb{R}^3$, $n = 3$; index sifting replaces $j$ by $i$`,
+          },
+          {
+            name: 'Symmetric–Antisymmetric Decomposition',
+            formulaTex: String.raw`T_{ij} = \frac{1}{2}(T_{ij} + T_{ji}) + \frac{1}{2}(T_{ij} - T_{ji}), \qquad S_{ij}A_{ij} = 0`,
+            conditionNote: String.raw`Any symmetric tensor contracts to zero with any antisymmetric tensor`,
+          },
+          {
+            name: 'Contracted Epsilon–Delta Identities',
+            formulaTex: String.raw`\varepsilon_{ijk}\varepsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}, \qquad \varepsilon_{ijk}\varepsilon_{ijn} = 2\delta_{kn}, \qquad \varepsilon_{ijk}\varepsilon_{ijk} = 6`,
+            conditionNote: String.raw`Valid in 3D right-handed Cartesian coordinates`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Evaluating $\delta_{ii} = 1$ instead of $3$ in $\mathbb{R}^3$ (forgetting that repeated indices imply summation over all spatial dimensions).`,
+          String.raw`Using the same dummy index letter twice in one factor or letting a single index appear three times in a product term (e.g., $\varepsilon_{ijk}a_j\varepsilon_{klm}b_j c_m$).`,
+          String.raw`Applying $\varepsilon_{ijk}\varepsilon_{imn}$ before cycling the shared index into matching positions ($\varepsilon_{jik} = -\varepsilon_{ijk}$, whereas $\varepsilon_{kij} = +\varepsilon_{ijk}$).`,
+        ],
+      },
+      {
+        id: '11-2',
+        chapterNumber: 11,
+        sectionCode: '11.2',
+        title: 'Cartesian Tensors, Coordinate Rotations, and Physical Tensor Fields',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['11-1', '3-2', '3-4'],
+        chemistryConnections: [
+          {
+            pageId: 'molecular-geometry',
+            label: 'Molecular Geometry & Quadrupoles',
+            context: 'Moment-of-inertia principal axes for rotational spectroscopy and traceless electric quadrupole tensors.',
+          },
+          {
+            pageId: 'crystal-field',
+            label: 'Crystal Field & Anisotropy',
+            context: 'Rotating anisotropic polarizability, g-tensors, and crystal susceptibility tensors to principal frames.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Write the orthogonal rotation matrix $R$ and the rank-$r$ Cartesian tensor transformation law.`,
+          String.raw`Use the Quotient Theorem to establish whether an empirical constitutive matrix is genuinely a Cartesian tensor.`,
+          String.raw`Distinguish proper tensors from pseudotensors under improper reflections ($\det R = -1$) and classify isotropic tensors up to rank 4.`,
+          String.raw`Construct and diagonalize molecular polarizability, moment-of-inertia, and traceless quadrupole tensors.`,
+        ],
+        overviewTex: String.raw`A $3\times 3$ table of numbers is **not** automatically a tensor: a genuine physical tensor is defined by how its components transform when the observer rotates the Cartesian axes so that the underlying physical law (like $\boldsymbol{\mu} = \boldsymbol{\alpha}\mathbf{E}$ or $\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$) remains unchanged in space.
+
+In chemistry and materials physics, rotating from a laboratory frame to a molecule-fixed principal-axis frame turns dense rank-2 property arrays into clean diagonal eigenvalues (principal polarizabilities, principal moments of inertia $I_a \le I_b \le I_c$, and quadrupole coupling constants) while leaving **tensor invariants** untouched.`,
+        lectureBlocks: [
+          {
+            id: '11-2-rotations-rank',
+            heading: 'Orthogonal Coordinate Rotations and Rank-r Transformation Laws',
+            bodyTex: String.raw`Consider two orthonormal Cartesian coordinate frames $Oxyz$ and $Ox'y'z'$ related by an **orthogonal transformation** $R$ ($R^T R = R R^T = I$, equivalently $R_{ki}R_{kj} = \delta_{ij}$ and $R_{ik}R_{jk} = \delta_{ij}$):
+$$x'_i = R_{ij}x_j \qquad \Longleftrightarrow \qquad x_j = R_{ij}x'_i, \qquad \text{where } R_{ij} = \hat{\mathbf{e}}'_i \cdot \hat{\mathbf{e}}_j = \frac{\partial x'_i}{\partial x_j}.$$
+For a passive counter-clockwise rotation of the $(x,y)$ axes by angle $\theta$ around $z$,
+$$R(\theta) = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ -\sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \det R(\theta) = +1.$$
+A **Cartesian tensor of rank $r$** is an array of $3^r$ components that transforms with one $R$ factor per index:
+\begin{itemize}
+  \item \textbf{Rank 0 (Scalar):} $\phi' = \phi$ (e.g., temperature, charge, $\mathbf{u}\cdot\mathbf{v}$).
+  \item \textbf{Rank 1 (Vector):} $v'_i = R_{ij}v_j$.
+  \item \textbf{Rank 2:} $T'_{ij} = R_{ik}R_{jl}T_{kl}$, which in matrix form is $T' = R T R^T$ ($= R T R^{-1}$ because $R$ is orthogonal!).
+  \item \textbf{Rank $r$:} $T'_{i_1\dots i_r} = R_{i_1 j_1}\cdots R_{i_r j_r}T_{j_1\dots j_r}$.
+\end{itemize}
+Because $R^T R = I$, contractions across indices eliminate transformation matrices pairwise. For a rank-2 tensor $T$, the trace $T'_{ii} = R_{ik}R_{il}T_{kl} = \delta_{kl}T_{kl} = T_{kk}$, the Frobenius norm squared $T'_{ij}T'_{ij} = T_{kl}T_{kl}$, the determinant $\det T' = \det T$, and all eigenvalues are coordinate invariants.`,
+          },
+          {
+            id: '11-2-quotient-isotropic',
+            heading: 'Quotient Theorem, Pseudotensors, and Isotropic Tensors',
+            bodyTex: String.raw`Suppose a physical relation links two known tensors via an unknown coefficient array $A_{ij\dots k}$. The **Quotient Theorem** states that if $B_{i} = A_{ij}v_j$ (or $S = A_{ij}u_i v_j$) produces a genuine tensor (here vector $B_i$ or scalar $S$) for **every arbitrary** choice of test vector(s) $\mathbf{v}$, then $A_{ij}$ itself is guaranteed to transform as a Cartesian tensor.
+
+Orthogonal matrices split into **proper rotations** ($\det R = +1$) and **improper transformations** ($\det R = -1$, such as inversion $R = -I$ or mirror reflections). Using the determinant permutation identity from Section 11.1,
+$$R_{ia}R_{jb}R_{kc}\varepsilon_{abc} = (\det R)\,\varepsilon_{ijk}.$$
+Consequently, $\varepsilon_{ijk}$ (and cross products $\mathbf{a}\times\mathbf{b}$, angular momentum $\mathbf{L}$, magnetic field $\mathbf{B}$) transforms as a **pseudotensor (or axial tensor)**: under inversion ($R = -I$), a true polar vector reverses sign ($\mathbf{r}' = -\mathbf{r}$), whereas an axial vector $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ does not ($\mathbf{L}' = +\mathbf{L}$).
+
+A tensor whose components are identical in \emph{every} rotated frame ($T'_{i_1\dots i_r} = T_{i_1\dots i_r}$) is **isotropic**:
+\begin{itemize}
+  \item \textbf{Rank 1:} Only the zero vector $\mathbf{0}$ is isotropic.
+  \item \textbf{Rank 2:} Only scalar multiples of the Kronecker delta, $c\,\delta_{ij}$.
+  \item \textbf{Rank 3 (proper rotations):} Only scalar multiples of $\varepsilon_{ijk}$ (pseudotensor).
+  \item \textbf{Rank 4:} General linear combination of the three delta pairings:
+  $$C_{ijkl} = \lambda\,\delta_{ij}\delta_{kl} + \mu\,(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}) + \nu\,(\delta_{ik}\delta_{jl} - \delta_{il}\delta_{jk}).$$
+\end{itemize}`,
+          },
+          {
+            id: '11-2-chemistry-tensors',
+            heading: 'Physical Rank-2 Tensors in Chemistry and Principal-Axis Diagonalization',
+            bodyTex: String.raw`Linear anisotropic material and molecular responses are naturally rank-2 symmetric tensors:
+\begin{itemize}
+  \item \textbf{Molecular Polarizability $\alpha_{ij}$:} Induced electric dipole $\mu_i = \alpha_{ij}E_j$, where the energy $U = -\frac{1}{2}E_i \alpha_{ij}E_j$ requires $\alpha_{ij} = \alpha_{ji}$ by mixed second partials $\alpha_{ij} = -\partial^2 U / \partial E_i \partial E_j$.
+  \item \textbf{Moment of Inertia $I_{ij}$:} For point masses $m_\alpha$ at $\mathbf{r}_\alpha$,
+  $$I_{ij} = \sum_\alpha m_\alpha\bigl(r_\alpha^2 \delta_{ij} - x_{\alpha i}x_{\alpha j}\bigr), \qquad L_i = I_{ij}\omega_j, \qquad T_{\text{rot}} = \frac{1}{2}\omega_i I_{ij}\omega_j.$$
+  \item \textbf{Traceless Electric Quadrupole $Q_{ij}$:} For charges $q_\alpha$ (or continuous density $\rho$),
+  $$Q_{ij} = \sum_\alpha q_\alpha\bigl(3x_{\alpha i}x_{\alpha j} - r_\alpha^2\delta_{ij}\bigr) \qquad (Q_{ii} = 0, \text{ traceless by definition}).$$
+  \item \textbf{Anisotropic Diffusion $D_{ij}$ / Stress $\sigma_{ij}$:} Fick's flux $J_i = -D_{ij}\partial_j c$ in layered crystals or porous membranes.
+\end{itemize}
+By the spectral theorem, every real symmetric rank-2 tensor $T_{ij} = T_{ji}$ has three orthogonal **principal axes** where $T' = R T R^T = \operatorname{diag}(\lambda_1, \lambda_2, \lambda_3)$ and all off-diagonal products vanish. Visually, the **representation quadric** $u_i T_{ij} u_j = 1$ forms an ellipsoid (for positive-definite $T$) fixed in space whose semiaxes $1/\sqrt{\lambda_k}$ point along those principal directions.`,
+          },
+        ],
+        visualId: 'tensor-cartesian-transform',
+        workedExamples: [
+          {
+            id: 'ex-11-2-1',
+            number: 'Example 11.2.1',
+            title: String.raw`Inertia Tensor of a Planar Bent Triatomic Molecule and Rotation`,
+            promptTex: String.raw`A model bent triatomic molecule in the $xy$-plane has central mass $M = 2$ at $(0, -1, 0)$ and two identical outer atoms $m = 1$ at $(\pm 1, +1, 0)$ (so the center of mass lies at $(0, 0, 0)$). Compute its inertia tensor $I_{ij}$, verify the planar identity $I_{zz} = I_{xx} + I_{yy}$, and evaluate $I'$ after rotating the $(x,y)$ axes by $\theta = 30^\circ$ about $z$.`,
+            solutionTex: String.raw`From $I_{ij} = \sum_\alpha m_\alpha (r_\alpha^2 \delta_{ij} - x_{\alpha i}x_{\alpha j})$ with $z_\alpha = 0$ for all three atoms:
+$$I_{xx} = \sum_\alpha m_\alpha y_\alpha^2 = 2(-1)^2 + 1(1)^2 + 1(1)^2 = 4,$$
+$$I_{yy} = \sum_\alpha m_\alpha x_\alpha^2 = 2(0)^2 + 1(1)^2 + 1(-1)^2 = 2,$$
+$$I_{zz} = \sum_\alpha m_\alpha (x_\alpha^2 + y_\alpha^2) = 2(1) + 1(2) + 1(2) = 6.$$
+Notice $I_{zz} = 4 + 2 = I_{xx} + I_{yy}$ (perpendicular-axis theorem), and by $x \to -x$ symmetry, $I_{xy} = -\sum m_\alpha x_\alpha y_\alpha = 0$, $I_{xz} = I_{yz} = 0$. Thus the body axes are already principal axes: $I = \operatorname{diag}(4, 2, 6)$.
+
+Rotating $(x,y)$ by $\theta = 30^\circ$ ($c = \frac{\sqrt{3}}{2}$, $s = \frac{1}{2}$) via $I' = R I R^T$:
+$$I'_{11} = c^2 I_{xx} + s^2 I_{yy} = \frac{3}{4}(4) + \frac{1}{4}(2) = 3.5,$$
+$$I'_{22} = s^2 I_{xx} + c^2 I_{yy} = \frac{1}{4}(4) + \frac{3}{4}(2) = 2.5,$$
+$$I'_{12} = (I_{yy} - I_{xx})cs = (2 - 4)\frac{\sqrt{3}}{4} = -\frac{\sqrt{3}}{2} \approx -0.8660,$$
+while $I'_{33} = 6$ stays fixed. Both $\operatorname{Tr}(I') = 3.5 + 2.5 + 6 = 12$ and $\det(I') = (3.5\cdot 2.5 - 0.75)\cdot 6 = 48$ match the unrotated frame.`,
+          },
+          {
+            id: 'ex-11-2-2',
+            number: 'Example 11.2.2',
+            title: String.raw`Diagonalizing an Anisotropic Molecular Polarizability Tensor`,
+            promptTex: String.raw`In an arbitrary lab frame, the planar polarizability tensor (in $\text{\AA}^3$) of a molecule is $\alpha = \begin{pmatrix} 2.2 & 0.6 \\ 0.6 & 1.0 \end{pmatrix}$. Find the rotation angle $\theta_p$ that aligns the axes with the principal directions ($\alpha'_{12} = 0$), compute the principal polarizabilities $\alpha_1, \alpha_2$, and check the invariant isotropic mean $\bar{\alpha}$.`,
+            solutionTex: String.raw`Under axis rotation $x' = R(\theta)x$, the off-diagonal component transforms as
+$$\alpha'_{12}(\theta) = (\alpha_{22} - \alpha_{11})\sin\theta\cos\theta + (\cos^2\theta - \sin^2\theta)\alpha_{12} = -\frac{\alpha_{11} - \alpha_{22}}{2}\sin(2\theta) + \alpha_{12}\cos(2\theta).$$
+Setting $\alpha'_{12}(\theta_p) = 0$ gives
+$$\tan(2\theta_p) = \frac{2\alpha_{12}}{\alpha_{11} - \alpha_{22}} = \frac{2(0.6)}{2.2 - 1.0} = 1.0 \implies 2\theta_p = 45^\circ \implies \theta_p = 22.5^\circ.$$
+Evaluating the eigenvalues directly (or plugging $\cos 45^\circ = \sin 45^\circ = \frac{1}{\sqrt{2}}$ into $\alpha'_{11}, \alpha'_{22}$):
+$$\alpha_{1,2} = \frac{\alpha_{11} + \alpha_{22}}{2} \pm \sqrt{\left(\frac{\alpha_{11} - \alpha_{22}}{2}\right)^2 + \alpha_{12}^2} = 1.6 \pm \sqrt{0.6^2 + 0.6^2} = 1.6 \pm 0.6\sqrt{2}.$$
+Hence $\alpha_1 \approx 2.4485\,\text{\AA}^3$ and $\alpha_2 \approx 0.7515\,\text{\AA}^3$, with invariant mean polarizability $\bar{\alpha} = \frac{1}{2}(\alpha_1 + \alpha_2) = 1.6\,\text{\AA}^3$ and determinant $2.2(1.0) - 0.6^2 = 1.84\,\text{\AA}^6$.`,
+          },
+          {
+            id: 'ex-11-2-3',
+            number: 'Example 11.2.3',
+            title: String.raw`Quotient Theorem Proof and Pseudotensor Behavior Under Inversion`,
+            promptTex: String.raw`(a) Suppose current density $\mathbf{J}$ and electric field $\mathbf{E}$ are genuine rank-1 vectors related by $J_i = \sigma_{ij}E_j$ in every Cartesian frame. Prove by the Quotient Theorem that $\sigma_{ij}$ is a rank-2 tensor. (b) Show how the magnetic field $\mathbf{B} = \nabla\times\mathbf{A}$ (from polar vector potential $\mathbf{A}$) behaves under spatial inversion $R = -I$.`,
+            solutionTex: String.raw`\textbf{(a)} In the primed frame, $J'_i = \sigma'_{ij}E'_j$. Since $J_k$ and $E_l$ are vectors, $J'_i = R_{ik}J_k = R_{ik}\sigma_{kl}E_l$ and $E_l = R_{jl}E'_j$ (using $R^{-1} = R^T$). Substituting $E_l$ gives
+$$\sigma'_{ij}E'_j = R_{ik}R_{jl}\sigma_{kl}E'_j \implies \bigl(\sigma'_{ij} - R_{ik}R_{jl}\sigma_{kl}\bigr)E'_j = 0.$$
+Because $\mathbf{E}'$ can be chosen arbitrarily along each basis vector $\hat{\mathbf{e}}'_m$ ($E'_j = \delta_{jm}$), the parenthesized factor must vanish for every $(i,j)$:
+$$\sigma'_{ij} = R_{ik}R_{jl}\sigma_{kl}.$$
+Thus $\sigma_{ij}$ is a true rank-2 Cartesian tensor.
+
+\textbf{(b)} Under spatial inversion $x'_i = -x_i$ ($R_{ij} = -\delta_{ij}$, $\det R = -1$), $\partial'_j = -\partial_j$ and $A'_k = -A_k$, whereas $\varepsilon_{ijk}$ is fixed numerically as $+1/-1$. Therefore
+$$B'_i = \varepsilon_{ijk}\partial'_j A'_k = \varepsilon_{ijk}(-\partial_j)(-A_k) = +B_i.$$
+If $B$ had been a polar vector, inversion would have produced $B'_i = -B_i$. The extra minus sign difference equals $\det R = -1$, confirming $\mathbf{B}$ is an **axial vector (pseudovector)**.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-11-2-1',
+            number: '11.5',
+            title: '45-Degree Tensor Rotation and Invariants',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Given the rank-2 Cartesian tensor $T = \begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}$, compute $T'$ in coordinates rotated counter-clockwise by $\theta = 45^\circ$ ($x' = R x$). Verify explicitly that $\operatorname{Tr}(T') = \operatorname{Tr}(T)$ and $\det(T') = \det(T)$.`,
+            hintTex: String.raw`Use $R(45^\circ) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$ and $T' = R T R^T$.`,
+            solutionTex: String.raw`With $c = s = \frac{1}{\sqrt{2}}$:
+$$R T = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} 7 & 3 \\ -3 & -1 \end{pmatrix}.$$
+Multiplying on the right by $R^T = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$:
+$$T' = \frac{1}{2}\begin{pmatrix} 7+3 & -7+3 \\ -3-1 & 3-1 \end{pmatrix} = \begin{pmatrix} 5 & -2 \\ -2 & 1 \end{pmatrix}.$$
+Trace: $\operatorname{Tr}(T') = 5 + 1 = 6 = \operatorname{Tr}(T)$. Determinant: $\det(T') = 5(1) - (-2)^2 = 1 = \det(T)$.`,
+          },
+          {
+            id: 'prob-11-2-2',
+            number: '11.6',
+            title: 'Traceless Electric Quadrupole Tensor of Linear CO2',
+            difficulty: 'Standard',
+            promptTex: String.raw`Model a linear $\text{CO}_2$-like molecule along the $z$-axis with point charges $+q$ at $(0, 0, \pm d)$ and $-2q$ at $(0, 0, 0)$. Compute all components of the traceless quadrupole tensor $Q_{ij} = \sum_\alpha q_\alpha (3x_{\alpha i}x_{\alpha j} - r_\alpha^2\delta_{ij})$ and verify $Q_{ii} = 0$.`,
+            hintTex: String.raw`Only the two outer charges have $r_\alpha \neq 0$, with $x = y = 0$ and $z = \pm d$.`,
+            solutionTex: String.raw`The central charge at the origin contributes $0$. For the two $+q$ charges at $(0, 0, \pm d)$, $r_\alpha^2 = d^2$ and $z_\alpha^2 = d^2$:
+$$Q_{zz} = (+q)(3d^2 - d^2) + (+q)(3d^2 - d^2) = 4qd^2,$$
+$$Q_{xx} = Q_{yy} = (+q)(0 - d^2) + (+q)(0 - d^2) = -2qd^2.$$
+All off-diagonal components vanish since $x_\alpha = y_\alpha = 0$. Thus $Q = \operatorname{diag}(-2qd^2, -2qd^2, 4qd^2)$, and $\operatorname{Tr}(Q) = (-2 - 2 + 4)qd^2 = 0$.`,
+          },
+          {
+            id: 'prob-11-2-3',
+            number: '11.7',
+            title: 'Bilinear Form Quotient Theorem',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Suppose $S = A_{ij}u_i v_j$ yields a frame-invariant scalar ($S' = S$) for **every** pair of Cartesian vectors $\mathbf{u}, \mathbf{v}$. Prove that $A_{ij}$ must transform as a rank-2 Cartesian tensor.`,
+            hintTex: String.raw`Express $u_k = R_{ik}u'_i$ and $v_l = R_{jl}v'_j$ inside $A'_{ij}u'_i v'_j = A_{kl}u_k v_l$.`,
+            solutionTex: String.raw`By invariance of the scalar, $A'_{ij}u'_i v'_j = A_{kl}u_k v_l$. Substituting the inverse orthogonal relations $u_k = R_{ik}u'_i$ and $v_l = R_{jl}v'_j$:
+$$A'_{ij}u'_i v'_j = A_{kl}R_{ik}R_{jl}u'_i v'_j \implies \bigl(A'_{ij} - R_{ik}R_{jl}A_{kl}\bigr)u'_i v'_j = 0.$$
+Since $\mathbf{u}'$ and $\mathbf{v}'$ are completely arbitrary (set $u'_i = \delta_{ia}$, $v'_j = \delta_{jb}$ for any chosen $a, b \in \{1, 2, 3\}$), every component vanishes: $A'_{ab} = R_{ak}R_{bl}A_{kl}$. Hence $A_{ij}$ is a rank-2 Cartesian tensor.`,
+          },
+          {
+            id: 'prob-11-2-4',
+            number: '11.8',
+            title: 'Isotropic Hooke Elasticity Tensor and Bulk Modulus',
+            difficulty: 'Standard',
+            promptTex: String.raw`An isotropic elastic solid relates symmetric stress $\sigma_{ij}$ to symmetric strain $\epsilon_{kl}$ via $\sigma_{ij} = C_{ijkl}\epsilon_{kl}$, where $C_{ijkl}$ is the general rank-4 isotropic tensor. Show that $\sigma_{ij} = \lambda\,\epsilon_{kk}\delta_{ij} + 2\mu\,\epsilon_{ij}$, and for isotropic compression $\epsilon_{ij} = \frac{1}{3}\frac{\Delta V}{V}\delta_{ij}$ with pressure $p = -\frac{1}{3}\sigma_{ii}$, deduce the bulk modulus $K = -p/(\Delta V/V)$.`,
+            hintTex: String.raw`Use symmetry $\epsilon_{kl} = \epsilon_{lk}$ to simplify the $\mu$ and $\nu$ terms in $C_{ijkl}$.`,
+            solutionTex: String.raw`Contracting $C_{ijkl} = \lambda\delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}) + \nu(\delta_{ik}\delta_{jl} - \delta_{il}\delta_{jk})$ with symmetric $\epsilon_{kl} = \epsilon_{lk}$:
+- The $\lambda$ term gives $\lambda\delta_{ij}\epsilon_{kk}$.
+- The $\mu$ term gives $\mu(\epsilon_{ij} + \epsilon_{ji}) = 2\mu\epsilon_{ij}$.
+- The $\nu$ term gives $\nu(\epsilon_{ij} - \epsilon_{ji}) = 0$.
+Thus $\sigma_{ij} = \lambda\epsilon_{kk}\delta_{ij} + 2\mu\epsilon_{ij}$.
+
+For isotropic compression $\epsilon_{ij} = \frac{\theta}{3}\delta_{ij}$ ($\theta = \Delta V/V$, so $\epsilon_{kk} = \theta$):
+$$\sigma_{ij} = \left(\lambda + \frac{2}{3}\mu\right)\theta\,\delta_{ij} \implies p = -\frac{1}{3}\sigma_{ii} = -\left(\lambda + \frac{2}{3}\mu\right)\frac{\Delta V}{V},$$
+giving the bulk modulus $K = \lambda + \frac{2}{3}\mu$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Rank-r Cartesian Tensor Transformation',
+            formulaTex: String.raw`T'_{i_1\dots i_r} = R_{i_1 j_1}\cdots R_{i_r j_r} T_{j_1\dots j_r}, \qquad T' = R T R^T \text{ (rank 2)}`,
+            conditionNote: String.raw`Valid for orthogonal transformations $R^T R = I$ ($x'_i = R_{ij}x_j$)`,
+          },
+          {
+            name: 'Proper vs. Improper Levi-Civita Rule',
+            formulaTex: String.raw`R_{ia}R_{jb}R_{kc}\varepsilon_{abc} = (\det R)\,\varepsilon_{ijk}`,
+            conditionNote: String.raw`$\det R = +1$ for pure rotations; $\det R = -1$ reveals pseudotensors`,
+          },
+          {
+            name: 'Isotropic Rank-4 Tensor & Molecular Quadrupole',
+            formulaTex: String.raw`C_{ijkl} = \lambda\delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}) + \nu(\delta_{ik}\delta_{jl} - \delta_{il}\delta_{jk}), \quad Q_{ij} = \sum_\alpha q_\alpha(3x_{\alpha i}x_{\alpha j} - r_\alpha^2\delta_{ij})`,
+            conditionNote: String.raw`For symmetric strain $\epsilon_{kl}$, the $\nu$ antisymmetric piece vanishes identically`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Transforming a rank-2 tensor with $R^T T R$ when $x' = Rx$ calls for $T' = R T R^T$ (swapping active/passive signs flips the off-diagonal sign of $T'_{12}$).`,
+          String.raw`Using $T'_{ij} = R_{ik}R_{jl}T_{kl}$ under **non-orthogonal** or nonlinear coordinate changes (like skewed crystal axes or polar coordinates), where $R^T \neq R^{-1}$ and general Jacobians are required.`,
+          String.raw`Treating axial vectors (torque, angular momentum, magnetic field) as ordinary polar vectors under mirror reflections or spatial inversion.`,
+        ],
+      },
+      {
+        id: '11-3',
+        chapterNumber: 11,
+        sectionCode: '11.3',
+        title: 'General Coordinates, Metric Tensor, Covariant and Contravariant Components',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['11-2', '7-4'],
+        chemistryConnections: [
+          {
+            pageId: 'crystal-field',
+            label: 'Crystal Lattices & Reciprocal Space',
+            context: 'Direct vs. reciprocal lattice bases in monoclinic/triclinic unit cells and X-ray Bragg plane d-spacings.',
+          },
+          {
+            pageId: 'molecular-geometry',
+            label: 'Internal Coordinates & Vibrations',
+            context: 'Non-orthogonal bond-stretch and valence-angle coordinates in Wilson G-matrix vibrational analysis.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Construct the tangent covariant basis $\mathbf{e}_i = \partial\mathbf{r}/\partial q^i$ and dual reciprocal contravariant basis $\mathbf{e}^i = \nabla q^i$.`,
+          String.raw`Distinguish contravariant ($v^i$) from covariant ($\omega_i$) transformation laws under general invertible coordinate maps.`,
+          String.raw`Compute the metric tensor $g_{ij} = \mathbf{e}_i\cdot\mathbf{e}_j$, its inverse $g^{ij}$, and the volume factor $\sqrt{g}$.`,
+          String.raw`Raise and lower indices with $g^{ij}$ and $g_{ij}$, and calculate real-space distances and Bragg $d_{hkl}$ spacings in skewed crystal lattices.`,
+        ],
+        overviewTex: String.raw`In Cartesian coordinates, coordinate axes are perpendicular unit vectors, so there is no difference between superscripts and subscripts. The moment we step onto curved coordinates $(r,\theta,\phi)$ or skewed triclinic/monoclinic crystal unit cells $(\mathbf{a}, \mathbf{b}, \mathbf{c})$, two distinct dual bases emerge: **covariant tangent vectors** $\mathbf{e}_i$ parallel to the coordinate curves, and **contravariant reciprocal vectors** $\mathbf{e}^i$ perpendicular to coordinate surfaces.
+
+Bridging these two representations is the symmetric **metric tensor** $g_{ij} = \mathbf{e}_i\cdot\mathbf{e}_j$, which stores all local lengths and angles and generalizes the dot product, volume element, and reciprocal-lattice crystallography in one unified framework.`,
+        lectureBlocks: [
+          {
+            id: '11-3-bases-jacobians',
+            heading: 'Covariant Tangent Basis, Reciprocal Dual Basis, and General Transformations',
+            bodyTex: String.raw`Let $\mathbf{r}(q^1, q^2, q^3)$ parametrize 3D space in general invertible coordinates $q^i$ (by convention, curvilinear coordinates $q^i$ wear **superscripts**). The total differential $d\mathbf{r} = \frac{\partial\mathbf{r}}{\partial q^i}\,dq^i$ defines the **covariant (tangent) basis** $\mathbf{e}_i$:
+$$\mathbf{e}_i = \frac{\partial\mathbf{r}}{\partial q^i}, \qquad \mathbf{e}^i = \nabla q^i.$$
+By the multivariable chain rule $\frac{\partial q^i}{\partial x^a}\frac{\partial x^a}{\partial q^j} = \delta^i_j$, these two sets form a **biorthogonal dual pair**:
+$$\mathbf{e}^i \cdot \mathbf{e}_j = \delta^i_j.$$
+Geometrically, $\mathbf{e}_1$ points along the $q^1$-curve, whereas the reciprocal vector $\mathbf{e}^1$ stands **perpendicular** to both $\mathbf{e}_2$ and $\mathbf{e}_3$ ($\mathbf{e}^1 \propto \mathbf{e}_2 \times \mathbf{e}_3$).
+
+Any physical vector $\mathbf{v}$ can be expanded in either basis:
+$$\mathbf{v} = v^i\mathbf{e}_i = v_i\mathbf{e}^i, \qquad \text{with } v^i = \mathbf{v}\cdot\mathbf{e}^i \text{ (contravariant)}, \quad v_i = \mathbf{v}\cdot\mathbf{e}_i \text{ (covariant)}.$$
+Under a smooth change of coordinates $q^j \mapsto q'^i(q)$, basis vectors and components transform by the Jacobian matrix $J^i_j = \frac{\partial q'^i}{\partial q^j}$ and its inverse $\bar{J}^j_i = \frac{\partial q^j}{\partial q'^i}$:
+$$\mathbf{e}'_i = \frac{\partial q^j}{\partial q'^i}\mathbf{e}_j, \qquad v'^i = \frac{\partial q'^i}{\partial q^j}v^j \quad (\text{contravariant}),$$
+$$\mathbf{e}'^i = \frac{\partial q'^i}{\partial q^j}\mathbf{e}^j, \qquad \omega'_i = \frac{\partial q^j}{\partial q'^i}\omega_j \quad (\text{covariant}).$$
+In short: **co-variant** objects transform with the same partial matrix $\frac{\partial q^j}{\partial q'^i}$ as the basis $\mathbf{e}_i$, while **contra-variant** components transform inversely (like $dq'^i = \frac{\partial q'^i}{\partial q^j}dq^j$) so that $\mathbf{v} = v^i\mathbf{e}_i$ stays invariant!`,
+          },
+          {
+            id: '11-3-metric-raising',
+            heading: 'The Metric Tensor, Raising and Lowering Indices, and Volume Elements',
+            bodyTex: String.raw`The **covariant metric tensor** $g_{ij}$ and **contravariant (inverse) metric tensor** $g^{ij}$ record the inner products of the bases:
+$$g_{ij} = \mathbf{e}_i \cdot \mathbf{e}_j = g_{ji}, \qquad g^{ij} = \mathbf{e}^i \cdot \mathbf{e}^j = g^{ji}, \qquad g^{ik}g_{kj} = \delta^i_j.$$
+Inserting $d\mathbf{r} = \mathbf{e}_i\,dq^i$ yields the **arc-length squared (first fundamental form)**:
+$$ds^2 = d\mathbf{r}\cdot d\mathbf{r} = g_{ij}\,dq^i\,dq^j.$$
+For **orthogonal coordinates**, $g_{ij} = \operatorname{diag}(h_1^2, h_2^2, h_3^2)$ where $h_i = |\mathbf{e}_i|$ are the scale factors of Chapter 7, and $g^{ij} = \operatorname{diag}(h_1^{-2}, h_2^{-2}, h_3^{-2})$.
+
+The metric converts seamlessly between contravariant and covariant components (**raising and lowering indices**):
+$$v_i = \mathbf{v}\cdot\mathbf{e}_i = (v^j\mathbf{e}_j)\cdot\mathbf{e}_i = g_{ij}v^j, \qquad v^i = g^{ij}v_j.$$
+Dot products and squared lengths become completely coordinate-independent contractions:
+$$\mathbf{u}\cdot\mathbf{v} = u_i v^i = u^i g_{ij} v^j = u_i g^{ij} v_j, \qquad \|\mathbf{v}\|^2 = v_i v^i.$$
+Finally, because the Jacobian $J$ of Cartesian $(x,y,z)$ with respect to $(q^1, q^2, q^3)$ satisfies $g_{ij} = (J^T J)_{ij}$, taking determinants yields $g \equiv \det[g_{ij}] = (\det J)^2$, giving the invariant **volume element**:
+$$d\tau = \sqrt{g}\,dq^1\,dq^2\,dq^3.$$`,
+          },
+          {
+            id: '11-3-crystallography',
+            heading: 'Non-Orthogonal Crystal Unit Cells and Reciprocal Bragg Spacing',
+            bodyTex: String.raw`A general triclinic crystal cell has basis vectors $\mathbf{e}_1 = \mathbf{a}, \mathbf{e}_2 = \mathbf{b}, \mathbf{e}_3 = \mathbf{c}$ of lengths $a, b, c$ and interaxial angles $\alpha = \angle(\mathbf{b},\mathbf{c})$, $\beta = \angle(\mathbf{a},\mathbf{c})$, $\gamma = \angle(\mathbf{a},\mathbf{b})$. Its direct-space **metric tensor** is immediately
+$$g_{ij} = \begin{pmatrix} a^2 & ab\cos\gamma & ac\cos\beta \\ ab\cos\gamma & b^2 & bc\cos\alpha \\ ac\cos\beta & bc\cos\alpha & c^2 \end{pmatrix},$$
+with cell volume $V_{\text{cell}} = \sqrt{\det g}$. A displacement $\mathbf{r} = u^1\mathbf{a} + u^2\mathbf{b} + u^3\mathbf{c}$ in fractional coordinates $(u^1, u^2, u^3)$ has exact bond distance $d = \sqrt{u^i g_{ij} u^j}$.
+
+In X-ray diffraction (crystallographic convention $\mathbf{a}^{*i}\cdot\mathbf{a}_j = \delta^i_j$, noting that physicists' wavevector convention adds a $2\pi$ factor), the reciprocal basis vectors are precisely the **contravariant dual basis** $\mathbf{e}^i = \mathbf{a}^{*i}$! Consequently, the reciprocal vector $\mathbf{G}_{hkl} = h\mathbf{e}^1 + k\mathbf{e}^2 + l\mathbf{e}^3$ normal to the $(hkl)$ Miller planes has squared magnitude equal to $d_{hkl}^{-2}$:
+$$\frac{1}{d_{hkl}^2} = \|\mathbf{G}_{hkl}\|^2 = h_i g^{ij} h_j, \qquad (h_1, h_2, h_3) = (h, k, l).$$
+Similarly, in vibrational spectroscopy, the Wilson $\mathbf{G}$ matrix of internal coordinates is formed directly from the contravariant metric $g^{ij}$ weighted by reciprocal atomic masses.`,
+          },
+        ],
+        visualId: 'tensor-general-metric',
+        workedExamples: [
+          {
+            id: 'ex-11-3-1',
+            number: 'Example 11.3.1',
+            title: String.raw`Monoclinic Crystal Metric Tensor and Bragg d-Spacing`,
+            promptTex: String.raw`A monoclinic crystal lattice has cell parameters $a, b, c$ with $\alpha = \gamma = 90^\circ$ and $\beta \neq 90^\circ$. Compute the metric tensor $g_{ij}$, the unit-cell volume $\sqrt{g}$, the inverse metric $g^{ij}$, and the exact $(hkl)$ Bragg spacing formula $d_{hkl}^{-2}$.`,
+            solutionTex: String.raw`Since $\cos\alpha = \cos\gamma = 0$, the direct metric tensor is
+$$g_{ij} = \begin{pmatrix} a^2 & 0 & ac\cos\beta \\ 0 & b^2 & 0 \\ ac\cos\beta & 0 & c^2 \end{pmatrix}.$$
+Expanding the determinant along the second row gives
+$$g = b^2\bigl(a^2 c^2 - a^2 c^2\cos^2\beta\bigr) = a^2 b^2 c^2 \sin^2\beta \implies V_{\text{cell}} = \sqrt{g} = abc\sin\beta.$$
+Inverting the $(1,3)$ $2\times 2$ block yields the reciprocal metric tensor:
+$$g^{ij} = \begin{pmatrix} \dfrac{1}{a^2\sin^2\beta} & 0 & -\dfrac{\cos\beta}{ac\sin^2\beta} \\[6pt] 0 & \dfrac{1}{b^2} & 0 \\[6pt] -\dfrac{\cos\beta}{ac\sin^2\beta} & 0 & \dfrac{1}{c^2\sin^2\beta} \end{pmatrix}.$$
+Evaluating $d_{hkl}^{-2} = h_i g^{ij} h_j$ for $(h_1, h_2, h_3) = (h, k, l)$ gives the standard monoclinic Bragg formula:
+$$\frac{1}{d_{hkl}^2} = \frac{h^2}{a^2\sin^2\beta} + \frac{k^2}{b^2} + \frac{l^2}{c^2\sin^2\beta} - \frac{2hl\cos\beta}{ac\sin^2\beta}.$$`,
+          },
+          {
+            id: 'ex-11-3-2',
+            number: 'Example 11.3.2',
+            title: String.raw`Spherical Coordinates: Metric, Volume Element, and Coordinate vs. Physical Components`,
+            promptTex: String.raw`For spherical coordinates $(q^1, q^2, q^3) = (r, \theta, \phi)$ with $\mathbf{r} = (r\sin\theta\cos\phi, r\sin\theta\sin\phi, r\cos\theta)$, find $\mathbf{e}_i$, $g_{ij}$, $g^{ij}$, $\sqrt{g}$, and relate coordinate contravariant velocity components $(\dot{r}, \dot{\theta}, \dot{\phi})$ to physical speed components $(v^{\hat{r}}, v^{\hat{\theta}}, v^{\hat{\phi}})$.`,
+            solutionTex: String.raw`Computing $\mathbf{e}_i = \partial\mathbf{r}/\partial q^i$:
+$$\mathbf{e}_r = \hat{\mathbf{e}}_r, \qquad \mathbf{e}_\theta = r\hat{\mathbf{e}}_\theta, \qquad \mathbf{e}_\phi = r\sin\theta\,\hat{\mathbf{e}}_\phi.$$
+Because the unit vectors $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_\phi)$ are mutually orthonormal,
+$$g_{ij} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^2 & 0 \\ 0 & 0 & r^2\sin^2\theta \end{pmatrix}, \qquad g^{ij} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^{-2} & 0 \\ 0 & 0 & (r\sin\theta)^{-2} \end{pmatrix}, \qquad \sqrt{g} = r^2\sin\theta.$$
+Thus $d\tau = \sqrt{g}\,dr\,d\theta\,d\phi = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+
+For velocity $\mathbf{v} = \dot{r}\mathbf{e}_r + \dot{\theta}\mathbf{e}_\theta + \dot{\phi}\mathbf{e}_\phi$, the coordinate contravariant components are $(v^r, v^\theta, v^\phi) = (\dot{r}, \dot{\theta}, \dot{\phi})$, while the **covariant** components are $(v_r, v_\theta, v_\phi) = (\dot{r}, r^2\dot{\theta}, r^2\sin^2\theta\,\dot{\phi})$ (note $v_\phi$ is angular momentum per unit mass!). Expanding in the unit orthonormal basis $\hat{\mathbf{e}}_i = \mathbf{e}_i / \sqrt{g_{ii}}$ gives the physical components
+$$v^{\hat{r}} = \dot{r}, \qquad v^{\hat{\theta}} = r\dot{\theta}, \qquad v^{\hat{\phi}} = r\sin\theta\,\dot{\phi},$$
+with invariant speed squared $\|\mathbf{v}\|^2 = v_i v^i = \dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2$.`,
+          },
+          {
+            id: 'ex-11-3-3',
+            number: 'Example 11.3.3',
+            title: String.raw`Index Lowering and Raising in a Skewed 2D Basis`,
+            promptTex: String.raw`In the $xy$-plane, let $\mathbf{e}_1 = (1, 0)$ and $\mathbf{e}_2 = (2\cos 60^\circ, 2\sin 60^\circ) = (1, \sqrt{3})$. Find $g_{ij}$, $g^{ij}$, the dual basis $(\mathbf{e}^1, \mathbf{e}^2)$, and compute both $v_i$ and $\|\mathbf{v}\|^2$ for $\mathbf{v} = 3\mathbf{e}_1 + \mathbf{e}_2$.`,
+            solutionTex: String.raw`Computing $g_{ij} = \mathbf{e}_i\cdot\mathbf{e}_j$:
+$$g_{11} = 1, \qquad g_{12} = g_{21} = 1, \qquad g_{22} = 1^2 + (\sqrt{3})^2 = 4 \implies g_{ij} = \begin{pmatrix} 1 & 1 \\ 1 & 4 \end{pmatrix}.$$
+With $\det g = 4 - 1 = 3$, the inverse metric is
+$$g^{ij} = \frac{1}{3}\begin{pmatrix} 4 & -1 \\ -1 & 1 \end{pmatrix}.$$
+Using $\mathbf{e}^i = g^{ij}\mathbf{e}_j$:
+$$\mathbf{e}^1 = \frac{4}{3}\mathbf{e}_1 - \frac{1}{3}\mathbf{e}_2 = \left(1, -\frac{1}{\sqrt{3}}\right), \qquad \mathbf{e}^2 = -\frac{1}{3}\mathbf{e}_1 + \frac{1}{3}\mathbf{e}_2 = \left(0, \frac{1}{\sqrt{3}}\right).$$
+Check biorthogonality: $\mathbf{e}^1\cdot\mathbf{e}_2 = 1(1) - \frac{1}{\sqrt{3}}(\sqrt{3}) = 0$ and $\mathbf{e}^1\cdot\mathbf{e}_1 = 1$.
+
+Here $\mathbf{v} = 3\mathbf{e}_1 + 1\mathbf{e}_2$ has contravariant components $(v^1, v^2) = (3, 1)$. Lowering the index with $v_i = g_{ij}v^j$:
+$$v_1 = 1(3) + 1(1) = 4, \qquad v_2 = 1(3) + 4(1) = 7.$$
+Then $\|\mathbf{v}\|^2 = v_i v^i = 4(3) + 7(1) = 19$, which matches the Cartesian vector $\mathbf{v} = (4, \sqrt{3})$ ($4^2 + 3 = 19$).`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-11-3-1',
+            number: '11.9',
+            title: '2D Hexagonal Lattice Metric and Dual Basis',
+            difficulty: 'Foundational',
+            promptTex: String.raw`A 2D hexagonal (graphene-like) lattice has primitive vectors $|\mathbf{e}_1| = |\mathbf{e}_2| = a$ separated by $\gamma = 60^\circ$. Compute $g_{ij}$, $g^{ij}$, the dual vectors $\mathbf{e}^1, \mathbf{e}^2$ in terms of $\mathbf{e}_1, \mathbf{e}_2$, and the squared length of the vector with contravariant indices $(v^1, v^2) = (1, 2)$.`,
+            hintTex: String.raw`Here $g_{12} = a^2\cos 60^\circ = \frac{1}{2}a^2$ and $\det g = \frac{3}{4}a^4$.`,
+            solutionTex: String.raw`The metric and inverse metric are
+$$g_{ij} = a^2\begin{pmatrix} 1 & 1/2 \\ 1/2 & 1 \end{pmatrix}, \qquad g^{ij} = \frac{1}{a^2}\begin{pmatrix} 4/3 & -2/3 \\ -2/3 & 4/3 \end{pmatrix}.$$
+Thus $\mathbf{e}^1 = \frac{2}{3a^2}(2\mathbf{e}_1 - \mathbf{e}_2)$ and $\mathbf{e}^2 = \frac{2}{3a^2}(-\mathbf{e}_1 + 2\mathbf{e}_2)$. For $(v^1, v^2) = (1, 2)$, lowering gives $v_1 = a^2(1 + 1) = 2a^2$ and $v_2 = a^2(\frac{1}{2} + 2) = \frac{5}{2}a^2$, so $\|\mathbf{v}\|^2 = v_i v^i = 2a^2(1) + \frac{5}{2}a^2(2) = 7a^2$.`,
+          },
+          {
+            id: 'prob-11-3-2',
+            number: '11.10',
+            title: 'Cylindrical Metric and Converting Force Components',
+            difficulty: 'Standard',
+            promptTex: String.raw`In cylindrical coordinates $(q^1, q^2, q^3) = (\rho, \phi, z)$ ($x = \rho\cos\phi$, $y = \rho\sin\phi$, $z = z$), compute $g_{ij}$, $g^{ij}$, and $\sqrt{g}$. Given a uniform force $\mathbf{F} = F_0\hat{\mathbf{i}}$, determine both its covariant components $(F_\rho, F_\phi, F_z)$ and contravariant components $(F^\rho, F^\phi, F^z)$.`,
+            hintTex: String.raw`Use $F_i = \mathbf{F}\cdot\mathbf{e}_i$ and raise indices via $F^i = g^{ij}F_j$.`,
+            solutionTex: String.raw`Computing $\mathbf{e}_\rho = (\cos\phi, \sin\phi, 0)$, $\mathbf{e}_\phi = (-\rho\sin\phi, \rho\cos\phi, 0)$, $\mathbf{e}_z = (0, 0, 1)$:
+$$g_{ij} = \operatorname{diag}(1, \rho^2, 1), \qquad g^{ij} = \operatorname{diag}(1, \rho^{-2}, 1), \qquad \sqrt{g} = \rho.$$
+Dotting $\mathbf{F} = (F_0, 0, 0)$ with $\mathbf{e}_i$ gives the **covariant** generalized forces
+$$F_\rho = F_0\cos\phi, \qquad F_\phi = -F_0\rho\sin\phi, \qquad F_z = 0.$$
+Notice $F_\phi$ has dimensions of torque ($\mathbf{r}\times\mathbf{F}$)! Raising with $g^{ij}$ gives the **contravariant** components
+$$F^\rho = F_0\cos\phi, \qquad F^\phi = -\frac{F_0\sin\phi}{\rho}, \qquad F^z = 0.$$`,
+          },
+          {
+            id: 'prob-11-3-3',
+            number: '11.11',
+            title: 'Invariance of Contraction Under Nonlinear Coordinate Change',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Using only the covariant and contravariant Jacobian transformation laws, prove that $A_i B^i$ is a true scalar invariant ($A'_k B'^k = A_i B^i$) under any smooth invertible change of coordinates $q^i \mapsto q'^k(q)$.`,
+            hintTex: String.raw`Invoke the multivariable chain rule $\dfrac{\partial q^i}{\partial q'^k}\dfrac{\partial q'^k}{\partial q^j} = \delta^i_j$.`,
+            solutionTex: String.raw`Applying the general transformation laws $A'_k = \frac{\partial q^i}{\partial q'^k}A_i$ and $B'^k = \frac{\partial q'^k}{\partial q^j}B^j$:
+$$A'_k B'^k = \left(\frac{\partial q^i}{\partial q'^k}\frac{\partial q'^k}{\partial q^j}\right)A_i B^j.$$
+By the chain rule applied to the identity map $q^i(q'(q)) = q^i$, the summed Jacobian product equals $\frac{\partial q^i}{\partial q^j} = \delta^i_j$. Sifting with $\delta^i_j$ yields
+$$A'_k B'^k = \delta^i_j A_i B^j = A_i B^i.$$`,
+          },
+          {
+            id: 'prob-11-3-4',
+            number: '11.12',
+            title: 'Parabolic Coordinate Metric and Orthogonality',
+            difficulty: 'Standard',
+            promptTex: String.raw`Two-dimensional parabolic coordinates $(u, v)$ are defined by $x = \frac{1}{2}(u^2 - v^2)$ and $y = uv$ ($u \ge 0$). Compute $\mathbf{e}_u$ and $\mathbf{e}_v$, prove that the coordinate grid is orthogonal, and find $g_{ij}$, $ds^2$, and the area element $dA = \sqrt{g}\,du\,dv$.`,
+            hintTex: String.raw`Verify $\mathbf{e}_u \cdot \mathbf{e}_v = 0$ and factor $u^2 + v^2$.`,
+            solutionTex: String.raw`Differentiating $\mathbf{r} = \bigl(\frac{1}{2}(u^2 - v^2),\, uv\bigr)$:
+$$\mathbf{e}_u = (u, v), \qquad \mathbf{e}_v = (-v, u).$$
+Their dot product is $\mathbf{e}_u\cdot\mathbf{e}_v = -uv + vu = 0$ everywhere, proving orthogonality! Furthermore,
+$$g_{uu} = u^2 + v^2, \qquad g_{vv} = v^2 + u^2, \qquad g_{uv} = 0.$$
+Thus $g_{ij} = (u^2 + v^2)\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, giving $ds^2 = (u^2 + v^2)(du^2 + dv^2)$ and area element $dA = \sqrt{(u^2 + v^2)^2}\,du\,dv = (u^2 + v^2)\,du\,dv$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Dual Bases & Biorthogonality',
+            formulaTex: String.raw`\mathbf{e}_i = \frac{\partial\mathbf{r}}{\partial q^i}, \qquad \mathbf{e}^i = \nabla q^i, \qquad \mathbf{e}^i\cdot\mathbf{e}_j = \delta^i_j`,
+            conditionNote: String.raw`Covariant tangent vectors vs. reciprocal dual normals`,
+          },
+          {
+            name: 'General Contravariant & Covariant Transformations',
+            formulaTex: String.raw`v'^i = \frac{\partial q'^i}{\partial q^j}v^j, \qquad \omega'_i = \frac{\partial q^j}{\partial q'^i}\omega_j`,
+            conditionNote: String.raw`Valid for any smooth invertible coordinate transformation $q \mapsto q'$`,
+          },
+          {
+            name: 'Metric Tensor, Index Raising/Lowering, and Volume',
+            formulaTex: String.raw`g_{ij} = \mathbf{e}_i\cdot\mathbf{e}_j, \quad v_i = g_{ij}v^j, \quad v^i = g^{ij}v_j, \quad d\tau = \sqrt{\det g}\,dq^1\,dq^2\,dq^3`,
+            conditionNote: String.raw`In crystallography, Bragg spacing satisfies $d_{hkl}^{-2} = h_i g^{ij} h_j$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Confusing **coordinate contravariant** components ($\dot{\theta}, \dot{\phi}$) with **physical orthonormal** components ($r\dot{\theta}, r\sin\theta\,\dot{\phi}$), which carry scale factors $\sqrt{g_{ii}}$.`,
+          String.raw`Evaluating $v^i$ by taking $\mathbf{v}\cdot\mathbf{e}_i$ instead of $\mathbf{v}\cdot\mathbf{e}^i$ (in a skewed basis, $\mathbf{v}\cdot\mathbf{e}_i$ gives covariant $v_i$, whereas parallelogram coefficients along $\mathbf{e}_i$ give $v^i$).`,
+          String.raw`Omitting the $2$ in off-diagonal terms of $ds^2 = g_{ij}\,dq^i\,dq^j$ or $d_{hkl}^{-2} = h_i g^{ij} h_j$ (symmetric off-diagonal $g^{13}$ contributes $2h_1 g^{13} h_3$).`,
+        ],
+      },
+      {
+        id: '11-4',
+        chapterNumber: 11,
+        sectionCode: '11.4',
+        title: 'Christoffel Symbols, Covariant Differentiation, and Curved-Space Tensors',
+        status: 'published',
+        estimatedMinutes: 45,
+        prerequisites: ['11-3', '7-4', '10-3'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Spherical Laplacian & Orbitals',
+            context: 'Deriving the spherical Laplace-Beltrami operator and angular momentum eigenvalue equation cleanly via Voss-Weyl.',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Thermodynamic Geometry & Curvature',
+            context: 'Curved state-space metrics (Ruppeiner geometry) where intrinsic curvature measures intermolecular interactions.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Derive the Christoffel symbols $\Gamma^k_{ij}$ both from metric partial derivatives and as an Euler–Lagrange shortcut from $L = \frac{1}{2}g_{ij}\dot{q}^i\dot{q}^j$.`,
+          String.raw`Compute covariant derivatives $\nabla_j v^i$ and $\nabla_j \omega_i$ and verify Ricci's metric-compatibility theorem $\nabla_k g_{ij} = 0$.`,
+          String.raw`Apply the Voss–Weyl contracted identity to write coordinate-free divergence and Laplace–Beltrami operators in any coordinate system.`,
+          String.raw`Distinguish flat-space curvilinear coordinates ($R^l_{\;ijk} = 0$) from intrinsically curved manifolds ($S^2$, $K = 1/R^2$) via covariant commutators and parallel-transport holonomy.`,
+        ],
+        overviewTex: String.raw`In curved or polar coordinates, the basis vectors $\mathbf{e}_i(q)$ vary from point to point! Consequently, ordinary partial derivatives $\partial_j v^i$ fail to transform as tensors: even a spatially constant horizontal wind has non-zero $\partial_\theta v^r$ in polar coordinates purely because $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta)$ rotates with $\theta$.
+
+**Christoffel symbols** $\Gamma^k_{ij}$ measure the exact turning rate of the basis vectors, restoring true tensorial invariance via the **covariant derivative** $\nabla_j v^i$. From this single idea flow Newton's centripetal and Coriolis accelerations, geodesics on curved surfaces, the coordinate-free **Voss–Weyl Laplacian** for quantum mechanics, and the **Riemann curvature tensor** that separates flat coordinates from genuinely curved spaces.`,
+        lectureBlocks: [
+          {
+            id: '11-4-christoffel',
+            heading: 'Basis Derivatives, Christoffel Symbols, and the Geodesic Equation',
+            bodyTex: String.raw`Expanding $\mathbf{v} = v^i\mathbf{e}_i$ and differentiating with respect to $q^j$ invokes the product rule:
+$$\frac{\partial\mathbf{v}}{\partial q^j} = \left(\frac{\partial v^i}{\partial q^j}\right)\mathbf{e}_i + v^i\left(\frac{\partial\mathbf{e}_i}{\partial q^j}\right).$$
+The **Christoffel symbols of the second kind** $\Gamma^k_{ij}$ are the expansion coefficients of $\partial_j\mathbf{e}_i$ in the local tangent basis:
+$$\frac{\partial\mathbf{e}_i}{\partial q^j} = \Gamma^k_{ij}\mathbf{e}_k \qquad \Longleftrightarrow \qquad \Gamma^k_{ij} = \mathbf{e}^k \cdot \frac{\partial\mathbf{e}_i}{\partial q^j}.$$
+Because $\partial_j\mathbf{e}_i = \frac{\partial^2\mathbf{r}}{\partial q^j \partial q^i} = \partial_i\mathbf{e}_j$, coordinate Christoffel symbols are **symmetric in their lower indices**: $\Gamma^k_{ij} = \Gamma^k_{ji}$. Differentiating $g_{mi} = \mathbf{e}_m\cdot\mathbf{e}_i$ and permuting indices cyclically eliminates $\mathbf{r}$ completely, yielding the fundamental **metric Christoffel formula**:
+$$\Gamma^k_{ij} = \frac{1}{2}g^{km}\left(\frac{\partial g_{mi}}{\partial q^j} + \frac{\partial g_{mj}}{\partial q^i} - \frac{\partial g_{ij}}{\partial q^m}\right).$$
+
+**Crucial Warning:** Although $\Gamma^k_{ij}$ carries three indices, it is **not a tensor**! Under a coordinate change, its inhomogeneous second-derivative term cancels the non-tensorial part of $\partial_j v^i$ (for instance, $\Gamma = 0$ in Cartesian coordinates yet $\Gamma \neq 0$ in polar coordinates).
+
+**Fast Euler–Lagrange Shortcut:** From Section 10.3, extremizing arc length or kinetic energy $L = \frac{1}{2}g_{ij}\dot{q}^i\dot{q}^j$ gives the **geodesic equation**:
+$$\ddot{q}^k + \Gamma^k_{ij}\dot{q}^i\dot{q}^j = 0.$$
+Therefore, writing Euler–Lagrange $\frac{d}{dt}(\partial_{\dot{q}^m}L) - \partial_{q^m}L = 0$ and reading off coefficients of $-\dot{q}^i\dot{q}^j$ yields all $\Gamma^k_{ij}$ in one pass without computing redundant zeros!`,
+          },
+          {
+            id: '11-4-covariant-deriv',
+            heading: 'Covariant Differentiation, Metric Compatibility, and Acceleration',
+            bodyTex: String.raw`Grouping the $\mathbf{e}_k$ terms inside $\partial_j\mathbf{v} = (\nabla_j v^k)\mathbf{e}_k$ defines the **covariant derivative** of contravariant vectors, covariant vectors (recall $\partial_j\mathbf{e}^k = -\Gamma^k_{ij}\mathbf{e}^i$), and higher-rank tensors:
+$$\nabla_j v^i = \partial_j v^i + \Gamma^i_{jk}v^k, \qquad \nabla_j \omega_i = \partial_j \omega_i - \Gamma^k_{ij}\omega_k,$$
+$$\nabla_k T^{ij} = \partial_k T^{ij} + \Gamma^i_{km}T^{mj} + \Gamma^j_{km}T^{im}, \qquad \nabla_k T_{ij} = \partial_k T_{ij} - \Gamma^m_{ki}T_{mj} - \Gamma^m_{kj}T_{im}.$$
+Every $\nabla_j$ adds $+\Gamma$ for each upper index and $-\Gamma$ for each lower index, and the result is guaranteed to transform as a true tensor of one higher covariant rank! In particular:
+\begin{itemize}
+  \item \textbf{Metric Compatibility (Ricci's Theorem):} $\nabla_k g_{ij} = \partial_k g_{ij} - \Gamma^m_{ki}g_{mj} - \Gamma^m_{kj}g_{im} = 0$ identically, so metric tensors commute freely inside covariant derivatives and inner products stay constant along parallel transport.
+  \item \textbf{True Acceleration Vector:} The directional covariant derivative along velocity $\dot{q}^j$ gives $a^k = \dot{q}^j\nabla_j\dot{q}^k = \ddot{q}^k + \Gamma^k_{ij}\dot{q}^i\dot{q}^j$, explaining centripetal and Coriolis forces geometrically.
+  \item \textbf{Parallel Transport:} A vector field $\mathbf{v}(t)$ moves without twisting relative to the geometry along $q^j(t)$ when $\frac{Dv^i}{dt} \equiv \dot{q}^j\nabla_j v^i = \dot{v}^i + \Gamma^i_{jk}v^k\dot{q}^j = 0$.
+\end{itemize}`,
+          },
+          {
+            id: '11-4-divergence-curvature',
+            heading: 'Voss–Weyl Divergence, Laplace–Beltrami Operator, and Intrinsic Curvature',
+            bodyTex: String.raw`Contracting the upper index with one lower index in $\Gamma^i_{ij}$ cancels the antisymmetric terms in the metric formula, leaving $\Gamma^i_{ij} = \frac{1}{2}g^{im}\partial_j g_{im}$. Using Jacobi's determinant derivative $\partial_j g = g\,g^{im}\partial_j g_{im}$, we obtain the **Voss–Weyl identity**:
+$$\Gamma^i_{ij} = \frac{1}{2g}\frac{\partial g}{\partial q^j} = \frac{1}{\sqrt{g}}\frac{\partial\sqrt{g}}{\partial q^j}.$$
+Substituting this into $\nabla_i v^i = \partial_i v^i + \Gamma^i_{ij}v^j$ yields the universal **covariant divergence** and **Laplace–Beltrami operator** for any orthogonal or skewed metric:
+$$\nabla\cdot\mathbf{v} = \nabla_i v^i = \frac{1}{\sqrt{g}}\frac{\partial}{\partial q^i}\bigl(\sqrt{g}\,v^i\bigr), \qquad \nabla^2\Phi = \nabla_i(g^{ij}\partial_j\Phi) = \frac{1}{\sqrt{g}}\frac{\partial}{\partial q^i}\!\left(\sqrt{g}\,g^{ij}\frac{\partial\Phi}{\partial q^j}\right).$$
+
+Finally, unlike partial derivatives ($\partial_j\partial_k = \partial_k\partial_j$), **covariant derivatives do not commute in curved space**. Computing the commutator defines the rank-4 **Riemann curvature tensor**:
+$$[\nabla_j, \nabla_k]v^l = R^l_{\;ijk}v^i, \qquad R^l_{\;ijk} = \partial_j\Gamma^l_{ik} - \partial_k\Gamma^l_{ij} + \Gamma^l_{jm}\Gamma^m_{ik} - \Gamma^l_{km}\Gamma^m_{ij}.$$
+If a space is **flat** (such as $\mathbb{R}^3$ written in polar, cylindrical, or spherical coordinates), then $R^l_{\;ijk} = 0$ identically everywhere even though $\Gamma^k_{ij} \neq 0$, and parallel transport around a closed loop brings every vector back unchanged. On an **intrinsically curved manifold** (like a sphere $S^2$ of radius $R$ with Gaussian curvature $K = R_{\theta\phi\theta\phi}/\det g = 1/R^2$), $R^l_{\;ijk} \neq 0$ and closed-loop parallel transport rotates tangent vectors by a path-dependent **holonomy angle** $\Delta\alpha = \iint K\,dA$.`,
+          },
+        ],
+        visualId: 'tensor-covariant-derivative',
+        workedExamples: [
+          {
+            id: 'ex-11-4-1',
+            number: 'Example 11.4.1',
+            title: String.raw`Polar Christoffel Symbols, Acceleration, and Exact Covariant Cancellation`,
+            promptTex: String.raw`In plane polar coordinates $(q^1, q^2) = (r, \theta)$ with $ds^2 = dr^2 + r^2\,d\theta^2$, (a) find all $\Gamma^k_{ij}$ using the Euler–Lagrange geodesic shortcut, (b) recover the polar acceleration $(a^r, a^\theta)$, and (c) verify $\nabla_\theta v^r = 0$ for the spatially constant Cartesian vector $\mathbf{v} = \hat{\mathbf{i}}$.`,
+            solutionTex: String.raw`\textbf{(a)} With $L = \frac{1}{2}(\dot{r}^2 + r^2\dot{\theta}^2)$, the Euler–Lagrange equations are
+$$\frac{d}{dt}(\dot{r}) - r\dot{\theta}^2 = 0 \implies \ddot{r} - r\dot{\theta}^2 = 0,$$
+$$\frac{d}{dt}(r^2\dot{\theta}) = 0 \implies r^2\ddot{\theta} + 2r\dot{r}\dot{\theta} = 0 \implies \ddot{\theta} + \frac{2}{r}\dot{r}\dot{\theta} = 0.$$
+Comparing with $\ddot{q}^k + \Gamma^k_{ij}\dot{q}^i\dot{q}^j = 0$ (noting $2\Gamma^\theta_{r\theta}\dot{r}\dot{\theta}$ combines the two equal mixed terms):
+$$\Gamma^r_{\theta\theta} = -r, \qquad \Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \frac{1}{r}, \qquad \text{all other } \Gamma^k_{ij} = 0.$$
+
+\textbf{(b)} Substituting into $a^k = \ddot{q}^k + \Gamma^k_{ij}\dot{q}^i\dot{q}^j$ gives the contravariant acceleration components $a^r = \ddot{r} - r\dot{\theta}^2$ (centripetal term) and $a^\theta = \ddot{\theta} + \frac{2}{r}\dot{r}\dot{\theta}$ (Euler + Coriolis terms, with physical tangential component $r a^\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta}$).
+
+\textbf{(c)} Expanding $\hat{\mathbf{i}} = \cos\theta\,\hat{\mathbf{e}}_r - \sin\theta\,\hat{\mathbf{e}}_\theta = \cos\theta\,\mathbf{e}_r - \frac{\sin\theta}{r}\mathbf{e}_\theta$ gives $v^r = \cos\theta$ and $v^\theta = -\frac{\sin\theta}{r}$. Thus
+$$\nabla_\theta v^r = \partial_\theta v^r + \Gamma^r_{\theta r}v^r + \Gamma^r_{\theta\theta}v^\theta = (-\sin\theta) + 0 + (-r)\left(-\frac{\sin\theta}{r}\right) = -\sin\theta + \sin\theta = 0!$$`,
+          },
+          {
+            id: 'ex-11-4-2',
+            number: 'Example 11.4.2',
+            title: String.raw`Spherical Laplace–Beltrami Operator via the Voss–Weyl Identity`,
+            promptTex: String.raw`Use $g_{ij} = \operatorname{diag}(1, r^2, r^2\sin^2\theta)$, $g^{ij} = \operatorname{diag}(1, r^{-2}, r^{-2}\sin^{-2}\theta)$, and $\sqrt{g} = r^2\sin\theta$ in the Voss–Weyl Laplacian formula to derive $\nabla^2\psi$ in spherical coordinates.`,
+            solutionTex: String.raw`Applying $\nabla^2\psi = \frac{1}{\sqrt{g}}\partial_i(\sqrt{g}\,g^{ij}\partial_j\psi)$ across $i = r, \theta, \phi$ (all cross terms vanish because $g^{ij}$ is diagonal):
+\begin{align*}
+\nabla^2\psi &= \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial r}\!\left(r^2\sin\theta \cdot 1 \cdot \frac{\partial\psi}{\partial r}\right) + \frac{\partial}{\partial\theta}\!\left(r^2\sin\theta \cdot \frac{1}{r^2}\frac{\partial\psi}{\partial\theta}\right) + \frac{\partial}{\partial\phi}\!\left(r^2\sin\theta \cdot \frac{1}{r^2\sin^2\theta}\frac{\partial\psi}{\partial\phi}\right)\right] \\
+&= \frac{1}{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial\psi}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial\psi}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2\psi}{\partial\phi^2}.
+\end{align*}
+This recovers the exact radial and angular ($\hat{L}^2 / \hbar^2$) kinetic energy decomposition of the Hydrogen atom Schrödinger equation in two lines.`,
+          },
+          {
+            id: 'ex-11-4-3',
+            number: 'Example 11.4.3',
+            title: String.raw`Christoffel Symbols, Geodesics, and Gaussian Curvature of a Sphere`,
+            promptTex: String.raw`A 2-sphere $S^2$ of fixed radius $R$ has coordinates $(\theta, \phi)$ and metric $ds^2 = R^2(d\theta^2 + \sin^2\theta\,d\phi^2)$. Compute its Christoffel symbols, verify that the equator $\theta = \pi/2$ is a geodesic, and compute the Riemann component $R^\theta_{\;\phi\theta\phi}$ and Gaussian curvature $K = R_{\theta\phi\theta\phi}/\det g$.`,
+            solutionTex: String.raw`From $L = \frac{1}{2}R^2(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2)$, Euler–Lagrange gives
+$$\ddot{\theta} - \sin\theta\cos\theta\,\dot{\phi}^2 = 0, \qquad \frac{d}{dt}(\sin^2\theta\,\dot{\phi}) = 0 \implies \ddot{\phi} + 2\cot\theta\,\dot{\theta}\dot{\phi} = 0.$$
+Reading off the non-zero Christoffel symbols:
+$$\Gamma^\theta_{\phi\phi} = -\sin\theta\cos\theta, \qquad \Gamma^\phi_{\theta\phi} = \Gamma^\phi_{\phi\theta} = \cot\theta.$$
+On the equator $\theta(t) = \pi/2$ ($\dot{\theta} = \ddot{\theta} = 0$), $\cos(\pi/2) = 0$ and $\cot(\pi/2) = 0$, so both geodesic equations reduce to $0 = 0$ and $\ddot{\phi} = 0$ (constant-speed great circle!).
+
+Now compute $R^\theta_{\;\phi\theta\phi} = \partial_\theta\Gamma^\theta_{\phi\phi} - \partial_\phi\Gamma^\theta_{\phi\theta} + \Gamma^\theta_{\theta m}\Gamma^m_{\phi\phi} - \Gamma^\theta_{\phi m}\Gamma^m_{\phi\theta}$:
+- $\partial_\theta(-\sin\theta\cos\theta) = \sin^2\theta - \cos^2\theta$,
+- $\Gamma^\theta_{\phi\theta} = 0$ and $\Gamma^\theta_{\theta m} = 0$ for $m \in \{\theta, \phi\}$,
+- $-\Gamma^\theta_{\phi\phi}\Gamma^\phi_{\phi\theta} = -(-\sin\theta\cos\theta)(\cot\theta) = +\cos^2\theta$.
+
+Adding gives $R^\theta_{\;\phi\theta\phi} = (\sin^2\theta - \cos^2\theta) + \cos^2\theta = \sin^2\theta$. Lowering the first index with $g_{\theta\theta} = R^2$ gives $R_{\theta\phi\theta\phi} = R^2\sin^2\theta$, and since $\det g = R^4\sin^2\theta$,
+$$K = \frac{R_{\theta\phi\theta\phi}}{\det g} = \frac{R^2\sin^2\theta}{R^4\sin^2\theta} = \frac{1}{R^2} > 0,$$
+independent of $(\theta, \phi)$ and strictly positive.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-11-4-1',
+            number: '11.13',
+            title: 'Cylindrical Christoffel Symbols and Geodesics',
+            difficulty: 'Foundational',
+            promptTex: String.raw`For cylindrical coordinates $(\rho, \phi, z)$ with $ds^2 = d\rho^2 + \rho^2\,d\phi^2 + dz^2$, find all non-zero $\Gamma^k_{ij}$ and write the three geodesic equations. Verify that constant-speed straight lines parallel to the $x$-axis satisfy them.`,
+            hintTex: String.raw`Use $L = \frac{1}{2}(\dot{\rho}^2 + \rho^2\dot{\phi}^2 + \dot{z}^2)$ and test $\rho\cos\phi = x_0 + v_0 t$, $\rho\sin\phi = y_0$.`,
+            solutionTex: String.raw`Euler–Lagrange on $L = \frac{1}{2}(\dot{\rho}^2 + \rho^2\dot{\phi}^2 + \dot{z}^2)$ gives $\ddot{\rho} - \rho\dot{\phi}^2 = 0$, $\ddot{\phi} + \frac{2}{\rho}\dot{\rho}\dot{\phi} = 0$, and $\ddot{z} = 0$. Hence
+$$\Gamma^\rho_{\phi\phi} = -\rho, \qquad \Gamma^\phi_{\rho\phi} = \Gamma^\phi_{\phi\rho} = \frac{1}{\rho},$$
+and all others vanish. For a line $x(t) = v_0 t, y(t) = y_0, z(t) = z_0$, we have $\rho^2\dot{\phi} = x\dot{y} - y\dot{x} = -y_0 v_0$ (constant angular momentum!), which implies $\frac{d}{dt}(\rho^2\dot{\phi}) = 0$, while $\ddot{\rho} - \rho\dot{\phi}^2 = a^\rho = \ddot{x}\cos\phi + \ddot{y}\sin\phi = 0$.`,
+          },
+          {
+            id: 'prob-11-4-2',
+            number: '11.14',
+            title: 'Complete Covariant Vanishing of a Constant Planar Field',
+            difficulty: 'Standard',
+            promptTex: String.raw`Let $\mathbf{v} = v_x\hat{\mathbf{i}} + v_y\hat{\mathbf{j}}$ be a spatially constant vector field in the plane. Express its polar contravariant components $(v^r, v^\theta)$, and compute **all four** covariant derivatives $\nabla_r v^r$, $\nabla_\theta v^r$, $\nabla_r v^\theta$, and $\nabla_\theta v^\theta$, confirming every one is identically zero.`,
+            hintTex: String.raw`Write $\hat{\mathbf{i}} = \cos\theta\,\mathbf{e}_r - \frac{\sin\theta}{r}\mathbf{e}_\theta$ and $\hat{\mathbf{j}} = \sin\theta\,\mathbf{e}_r + \frac{\cos\theta}{r}\mathbf{e}_\theta$.`,
+            solutionTex: String.raw`In the polar coordinate basis, $v^r = v_x\cos\theta + v_y\sin\theta$ and $v^\theta = \frac{-v_x\sin\theta + v_y\cos\theta}{r}$.
+\begin{itemize}
+  \item $\nabla_r v^r = \partial_r v^r + 0 = 0$.
+  \item $\nabla_\theta v^r = (-v_x\sin\theta + v_y\cos\theta) + (-r)\left(\frac{-v_x\sin\theta + v_y\cos\theta}{r}\right) = 0$.
+  \item $\nabla_r v^\theta = \partial_r v^\theta + \Gamma^\theta_{r\theta}v^\theta = -\frac{v^\theta}{r} + \frac{1}{r}v^\theta = 0$.
+  \item $\nabla_\theta v^\theta = \frac{-v_x\cos\theta - v_y\sin\theta}{r} + \Gamma^\theta_{\theta r}v^r = -\frac{v^r}{r} + \frac{v^r}{r} = 0$.
+\end{itemize}`,
+          },
+          {
+            id: 'prob-11-4-3',
+            number: '11.15',
+            title: 'Voss–Weyl Divergence and Laplacian in Parabolic Coordinates',
+            difficulty: 'Standard',
+            promptTex: String.raw`From Problem 11.12, 2D parabolic coordinates $(u, v)$ have $g_{ij} = (u^2 + v^2)I_2$. Use the Voss–Weyl formulas to write both the divergence $\nabla\cdot\mathbf{F}$ (in terms of $F^u, F^v$) and the 2D Laplacian $\nabla^2\Phi$.`,
+            hintTex: String.raw`Notice $\sqrt{g} = u^2 + v^2$ cancels against $g^{uu} = g^{vv} = (u^2 + v^2)^{-1}$ inside the Laplacian!`,
+            solutionTex: String.raw`Here $\sqrt{g} = u^2 + v^2$ and $g^{uu} = g^{vv} = \frac{1}{u^2 + v^2}$. By Voss–Weyl:
+$$\nabla\cdot\mathbf{F} = \frac{1}{u^2 + v^2}\left[\frac{\partial}{\partial u}\bigl((u^2 + v^2)F^u\bigr) + \frac{\partial}{\partial v}\bigl((u^2 + v^2)F^v\bigr)\right].$$
+For the Laplacian, $\sqrt{g}\,g^{uu} = 1$ and $\sqrt{g}\,g^{vv} = 1$, giving the conformal result
+$$\nabla^2\Phi = \frac{1}{u^2 + v^2}\left(\frac{\partial^2\Phi}{\partial u^2} + \frac{\partial^2\Phi}{\partial v^2}\right).$$`,
+          },
+          {
+            id: 'prob-11-4-4',
+            number: '11.16',
+            title: 'Parallel-Transport Holonomy Around a Latitude Circle on S2',
+            difficulty: 'Derivation',
+            promptTex: String.raw`On a unit sphere $S^2$ ($R = 1$), parallel-transport a tangent vector $(v^\theta, v^\phi)$ eastward around the circle of constant colatitude $\theta = \theta_0$ from $\phi = 0$ to $\phi = 2\pi$, starting at $(v^\theta(0), v^\phi(0)) = (1, 0)$. Solve the parallel transport ODEs $\dot{v}^k + \Gamma^k_{ij}v^i\dot{q}^j = 0$ (with $t = \phi$) and show that the returned vector is rotated by the holonomy angle $\Delta\alpha = 2\pi(1 - \cos\theta_0) = K\cdot\text{Area}(\text{cap})$.`,
+            hintTex: String.raw`Introduce physical components $u = v^\theta$ and $w = \sin\theta_0\,v^\phi$ to decouple into harmonic oscillation in $\phi$.`,
+            solutionTex: String.raw`Along $\theta = \theta_0$ ($\dot{\theta} = 0$, $\dot{\phi} = 1$), the parallel-transport equations reduce to
+$$\frac{dv^\theta}{d\phi} + \Gamma^\theta_{\phi\phi}v^\phi = 0 \implies \frac{dv^\theta}{d\phi} = \sin\theta_0\cos\theta_0\,v^\phi,$$
+$$\frac{dv^\phi}{d\phi} + \Gamma^\phi_{\phi\theta}v^\theta = 0 \implies \frac{dv^\phi}{d\phi} = -\cot\theta_0\,v^\theta.$$
+Rewriting in terms of unit-frame components $u = v^\theta$ and $w = \sin\theta_0\,v^\phi$:
+$$\frac{du}{d\phi} = (\cos\theta_0)\,w, \qquad \frac{dw}{d\phi} = -(\cos\theta_0)\,u.$$
+With $(u(0), w(0)) = (1, 0)$, the unique solution is
+$$u(\phi) = \cos(\phi\cos\theta_0), \qquad w(\phi) = -\sin(\phi\cos\theta_0).$$
+At $\phi = 2\pi$, the vector sits at angle $-2\pi\cos\theta_0$ relative to the starting meridian $\hat{\mathbf{e}}_\theta$, differing from a full $2\pi$ turn by $\Delta\alpha = 2\pi(1 - \cos\theta_0)$. Since the enclosed polar cap has area $\int_0^{2\pi}\!\!\int_0^{\theta_0}\sin\theta\,d\theta\,d\phi = 2\pi(1 - \cos\theta_0)$ and $K = 1$, $\Delta\alpha = K\cdot\text{Area}(\text{cap})$ exactly (Gauss–Bonnet theorem).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Christoffel Symbols from Metric',
+            formulaTex: String.raw`\Gamma^k_{ij} = \frac{1}{2}g^{km}\bigl(\partial_j g_{mi} + \partial_i g_{mj} - \partial_m g_{ij}\bigr) = \Gamma^k_{ji}`,
+            conditionNote: String.raw`Computed fastest via Euler–Lagrange on $L = \frac{1}{2}g_{ij}\dot{q}^i\dot{q}^j$`,
+          },
+          {
+            name: 'Covariant Derivatives & Ricci Theorem',
+            formulaTex: String.raw`\nabla_j v^i = \partial_j v^i + \Gamma^i_{jk}v^k, \qquad \nabla_j \omega_i = \partial_j \omega_i - \Gamma^k_{ij}\omega_k, \qquad \nabla_k g_{ij} = 0`,
+            conditionNote: String.raw`Adds $+\Gamma$ for upper indices and $-\Gamma$ for lower indices`,
+          },
+          {
+            name: 'Voss–Weyl Divergence & Laplace–Beltrami',
+            formulaTex: String.raw`\nabla\cdot\mathbf{v} = \frac{1}{\sqrt{g}}\partial_i(\sqrt{g}\,v^i), \qquad \nabla^2\Phi = \frac{1}{\sqrt{g}}\partial_i(\sqrt{g}\,g^{ij}\partial_j\Phi)`,
+            conditionNote: String.raw`Exact in both orthogonal and skewed curvilinear coordinates`,
+          },
+          {
+            name: 'Riemann Curvature Tensor',
+            formulaTex: String.raw`[\nabla_j, \nabla_k]v^l = R^l_{\;ijk}v^i, \qquad R^l_{\;ijk} = \partial_j\Gamma^l_{ik} - \partial_k\Gamma^l_{ij} + \Gamma^l_{jm}\Gamma^m_{ik} - \Gamma^l_{km}\Gamma^m_{ij}`,
+            conditionNote: String.raw`Vanishes identically in flat space; determines Gaussian curvature $K = R_{1212}/\det g$ in 2D`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Treating $\Gamma^k_{ij}$ as a rank-3 tensor (a flat coordinate grid has $\Gamma = 0$, whereas polar coordinates have $\Gamma^r_{\theta\theta} = -r \neq 0$).`,
+          String.raw`Forgetting to double-count symmetric mixed terms in Euler–Lagrange ($\ddot{q}^k + \Gamma^k_{12}\dot{q}^1\dot{q}^2 + \Gamma^k_{21}\dot{q}^2\dot{q}^1 = \ddot{q}^k + 2\Gamma^k_{12}\dot{q}^1\dot{q}^2$, so the coefficient of $\dot{q}^1\dot{q}^2$ must be divided by $2$).`,
+          String.raw`Assuming non-zero Christoffel symbols imply curved space (polar, cylindrical, and spherical coordinates in $\mathbb{R}^3$ have $\Gamma \neq 0$ but Riemann curvature $R^l_{\;ijk} = 0$ identically).`,
         ],
       },
     ],
@@ -6200,19 +10867,722 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
   {
     number: 12,
     title: 'Special Functions',
-    subtitle: 'Gamma, Beta, Error functions, and Stirling’s asymptotic factorial expansion.',
+    subtitle: 'Gamma, Beta, Elliptic, Error, Incomplete Gamma functions, Stirling asymptotics, and Planck polylogarithms.',
     sections: [
       {
         id: '12-1',
         chapterNumber: 12,
         sectionCode: '12.1',
-        title: 'Gamma, Beta, Error Functions, and Stirling’s Formula',
-        status: 'planned',
-        estimatedMinutes: 30,
+        title: 'The Gamma Function, Factorial Extension, and Reflection Identities',
+        status: 'published',
+        estimatedMinutes: 35,
         prerequisites: ['4-3', '6-3'],
+        chemistryConnections: [
+          {
+            pageId: 'atomic-orbitals',
+            label: 'Atomic Orbitals & Radial Expectation Values',
+            context: 'Closed-form evaluation of Slater-type and hydrogenic radial overlap and expectation integrals <r^k>.',
+          },
+          {
+            pageId: 'slater-shielding',
+            label: 'Slater Shielding & Effective Nuclear Charge',
+            context: 'Normalizing nodeless Slater radial orbitals r^{n*-1} exp(-zeta r) across principal shells.',
+          },
+        ],
         learningObjectives: [
-          String.raw`Evaluate Gaussian and radial Slater integrals via $\Gamma\!\left(n + \dfrac{1}{2}\right)$.`,
-          String.raw`Derive Stirling’s approximation $\ln N! \approx N \ln N - N$ via Laplace’s method.`,
+          String.raw`Define $\Gamma(p)$ via Euler's integral for $\operatorname{Re} p > 0$ and prove the shift recursion $\Gamma(p+1) = p\Gamma(p)$.`,
+          String.raw`Extend $\Gamma(p)$ analytically to negative non-integer values and locate its simple poles at $0, -1, -2, \dots$.`,
+          String.raw`Evaluate Gaussian and half-integer integrals using $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$ and $\Gamma\!\left(n + \frac{1}{2}\right)$.`,
+          String.raw`Apply Euler's reflection formula, Legendre's duplication formula, and the digamma function $\psi(z)$.`,
+        ],
+        overviewTex: String.raw`Elementary calculus handles $x^n e^{-x}$ for non-negative integers $n$ via repeated integration by parts, yielding $n!$. Yet quantum chemistry, statistical mechanics, and dimensional geometry constantly demand fractional and continuous powers: $r^{1/2} e^{-r}$, $n$-dimensional sphere volumes, and half-integer Gaussian moments.
+
+**Euler's Gamma function** $\Gamma(p)$ is the unique log-convex analytic extension of the factorial to the entire complex plane (excluding non-positive integers), converting dozens of seemingly unrelated improper, logarithmic, and Gaussian integrals into instant table lookups.`,
+        lectureBlocks: [
+          {
+            id: '12-1-euler-recursion',
+            heading: "Euler's Integral, Factorial Shift, and Analytic Continuation",
+            bodyTex: String.raw`For any complex number $p$ with $\operatorname{Re} p > 0$, Euler defined the **Gamma function** as the improper integral
+$$\Gamma(p) = \int_0^\infty t^{p-1} e^{-t}\,dt \qquad (\operatorname{Re} p > 0).$$
+Integrating by parts with $u = t^p$ and $dv = e^{-t}\,dt$ immediately yields the **fundamental shift recursion**:
+$$\Gamma(p+1) = \Bigl[-t^p e^{-t}\Bigr]_0^\infty + p\int_0^\infty t^{p-1}e^{-t}\,dt = p\,\Gamma(p).$$
+Because $\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1$, induction gives $\Gamma(n+1) = n!$ for every non-negative integer $n \in \{0, 1, 2, \dots\}$ (meaning $\Gamma(n) = (n-1)!$ is shifted by $1$ relative to $n!$).
+
+**Analytic Continuation to $p \le 0$:** Rewriting the recursion backwards as
+$$\Gamma(p) = \frac{\Gamma(p+1)}{p} = \frac{\Gamma(p+k)}{p(p+1)\cdots(p+k-1)}$$
+extends $\Gamma(p)$ meromorphically across the entire left half-plane! Notice that $\Gamma(p)$ has **simple poles** at every non-positive integer $p = 0, -1, -2, \dots$, alternating in sign across consecutive intervals $(-1, 0)$, $(-2, -1)$, $(-3, -2)$, and never vanishes anywhere ($\frac{1}{\Gamma(z)}$ is entire).`,
+          },
+          {
+            id: '12-1-half-integers',
+            heading: 'Half-Integer Values via the Gaussian Integral',
+            bodyTex: String.raw`Setting $p = \frac{1}{2}$ and substituting $t = u^2$ ($dt = 2u\,du$) links $\Gamma$ directly to the Gaussian integral:
+$$\Gamma\!\left(\frac{1}{2}\right) = \int_0^\infty t^{-1/2} e^{-t}\,dt = 2\int_0^\infty e^{-u^2}\,du = \sqrt{\pi}.$$
+Iterating $\Gamma(p+1) = p\Gamma(p)$ generates every half-integer value in terms of the **double factorial** $(2n-1)!! = 1\cdot 3\cdot 5\cdots(2n-1)$:
+$$\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\sqrt{\pi}, \qquad \Gamma\!\left(\frac{5}{2}\right) = \frac{3}{4}\sqrt{\pi}, \qquad \Gamma\!\left(n + \frac{1}{2}\right) = \frac{(2n-1)!!}{2^n}\sqrt{\pi} = \frac{(2n)!}{4^n n!}\sqrt{\pi}.$$
+Working downward gives negative half-integers as well: $\Gamma(-1/2) = \frac{\Gamma(1/2)}{-1/2} = -2\sqrt{\pi}$ and $\Gamma(-3/2) = \frac{4}{3}\sqrt{\pi}$. More generally, substituting $t = a x^b$ collapses any stretched-exponential power integral in one stroke:
+$$\int_0^\infty x^m e^{-a x^b}\,dx = \frac{1}{b\,a^{(m+1)/b}}\,\Gamma\!\left(\frac{m+1}{b}\right) \qquad (a, b > 0, \; m > -1).$$`,
+          },
+          {
+            id: '12-1-reflection-digamma',
+            heading: 'Euler Reflection, Legendre Duplication, and the Digamma Function',
+            bodyTex: String.raw`Three classic functional identities govern $\Gamma(z)$:
+\begin{itemize}
+  \item \textbf{Euler's Reflection Formula:} For all non-integer $z \in \mathbb{C}\setminus\mathbb{Z}$,
+  $$\Gamma(z)\,\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}.$$
+  \item \textbf{Legendre's Duplication Formula:} Linking arguments $z$ and $z + \frac{1}{2}$ to $2z$,
+  $$\Gamma(z)\,\Gamma\!\left(z + \frac{1}{2}\right) = 2^{1 - 2z}\sqrt{\pi}\,\Gamma(2z).$$
+  \item \textbf{Digamma Function $\psi(z)$:} Defined as the logarithmic derivative $\psi(z) = \frac{d}{dz}\ln\Gamma(z) = \frac{\Gamma'(z)}{\Gamma(z)}$, it shifts additively:
+  $$\psi(z+1) = \psi(z) + \frac{1}{z}, \qquad \psi(1) = -\gamma \approx -0.57721566, \qquad \psi(n+1) = -\gamma + \sum_{k=1}^n \frac{1}{k},$$
+  where $\gamma = \lim_{N\to\infty}(H_N - \ln N)$ is the Euler–Mascheroni constant.
+\end{itemize}`,
+          },
+        ],
+        visualId: 'spec-gamma-factorial',
+        workedExamples: [
+          {
+            id: 'ex-12-1-1',
+            number: 'Example 12.1.1',
+            title: String.raw`Half-Integer Gamma Evaluations and Generalized Gaussian Moments`,
+            promptTex: String.raw`Compute (a) $\Gamma\!\left(-\frac{1}{2}\right)$, (b) $\Gamma\!\left(\frac{7}{2}\right)$, and (c) the improper integral $I = \int_0^\infty x^4 e^{-2x^2}\,dx$.`,
+            solutionTex: String.raw`\textbf{(a)} Using $\Gamma(p) = \frac{\Gamma(p+1)}{p}$ at $p = -\frac{1}{2}$:
+$$\Gamma\!\left(-\frac{1}{2}\right) = \frac{\Gamma(1/2)}{-1/2} = -2\sqrt{\pi}.$$
+
+\textbf{(b)} Applying $\Gamma(p+1) = p\Gamma(p)$ three times from $\frac{1}{2}$:
+$$\Gamma\!\left(\frac{7}{2}\right) = \frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\Gamma\!\left(\frac{1}{2}\right) = \frac{15}{8}\sqrt{\pi}.$$
+
+\textbf{(c)} Substitute $t = 2x^2$, so $x = \left(\frac{t}{2}\right)^{1/2}$ and $dx = \frac{1}{2\sqrt{2}}\,t^{-1/2}\,dt$:
+$$I = \int_0^\infty \left(\frac{t}{2}\right)^2 e^{-t}\,\frac{t^{-1/2}}{2\sqrt{2}}\,dt = \frac{1}{8\sqrt{2}}\int_0^\infty t^{3/2} e^{-t}\,dt = \frac{1}{8\sqrt{2}}\,\Gamma\!\left(\frac{5}{2}\right).$$
+Since $\Gamma\!\left(\frac{5}{2}\right) = \frac{3}{4}\sqrt{\pi}$, we obtain
+$$I = \frac{1}{8\sqrt{2}}\cdot\frac{3}{4}\sqrt{\pi} = \frac{3\sqrt{\pi}}{32\sqrt{2}} = \frac{3\sqrt{2\pi}}{64}.$$`,
+          },
+          {
+            id: 'ex-12-1-2',
+            number: 'Example 12.1.2',
+            title: String.raw`Slater 3s Radial Normalization and Expectation Values <r^k>`,
+            promptTex: String.raw`A nodeless $3s$ Slater-type orbital has radial form $R(r) = C\,r^2 e^{-\zeta r}$ ($\zeta > 0$). Find the normalization constant $C$ satisfying $\int_0^\infty |R(r)|^2 r^2\,dr = 1$, and compute the radial moments $\langle r \rangle$, $\langle r^2 \rangle$, and $\langle r^{-1} \rangle$.`,
+            solutionTex: String.raw`Using $\int_0^\infty r^m e^{-2\zeta r}\,dr = \frac{\Gamma(m+1)}{(2\zeta)^{m+1}} = \frac{m!}{(2\zeta)^{m+1}}$, the normalization integral (with spherical radial volume weight $r^2\,dr$, noting the $Y_{00}$ angular factor $(4\pi)^{-1/2}$ integrates to $1$) is:
+$$\int_0^\infty C^2 r^4 e^{-2\zeta r}\,r^2\,dr = C^2 \int_0^\infty r^6 e^{-2\zeta r}\,dr = C^2\,\frac{6!}{(2\zeta)^7} = C^2\,\frac{720}{128\zeta^7} = C^2\,\frac{45}{8\zeta^7} = 1.$$
+Hence $C = \sqrt{\frac{8\zeta^7}{45}} = \frac{2\sqrt{2}\,\zeta^{7/2}}{3\sqrt{5}}$ (so the full 3D orbital $\psi = (4\pi)^{-1/2} R(r)$ satisfies $\int |\psi|^2\,d\tau = \int_0^\infty R^2 r^2\,dr = 1$).
+
+For any integer $k \ge -6$, the moment ratio cancels $C^2$ and $(2\zeta)^7$:
+$$\langle r^k \rangle = \frac{\int_0^\infty r^{6+k} e^{-2\zeta r}\,dr}{\int_0^\infty r^6 e^{-2\zeta r}\,dr} = \frac{\Gamma(7+k)}{\Gamma(7)\,(2\zeta)^k}.$$
+Evaluating for $k = 1, 2, -1$:
+$$\langle r \rangle = \frac{7}{2\zeta}, \qquad \langle r^2 \rangle = \frac{7\cdot 8}{4\zeta^2} = \frac{14}{\zeta^2}, \qquad \langle r^{-1} \rangle = \frac{\Gamma(6)}{\Gamma(7)\,(2\zeta)^{-1}} = \frac{2\zeta}{6} = \frac{\zeta}{3}.$$`,
+          },
+          {
+            id: 'ex-12-1-3',
+            number: 'Example 12.1.3',
+            title: String.raw`Reflection Values and Pole Residues of Gamma(z)`,
+            promptTex: String.raw`Use Euler's reflection formula to find exact closed forms for (a) $\Gamma\!\left(\frac{1}{3}\right)\Gamma\!\left(\frac{2}{3}\right)$ and $\Gamma\!\left(\frac{1}{4}\right)\Gamma\!\left(\frac{3}{4}\right)$, and (b) find the residue of $\Gamma(z)$ at every simple pole $z = -n$ ($n = 0, 1, 2, \dots$).`,
+            solutionTex: String.raw`\textbf{(a)} Plugging $z = \frac{1}{3}$ and $z = \frac{1}{4}$ into $\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}$:
+$$\Gamma\!\left(\frac{1}{3}\right)\Gamma\!\left(\frac{2}{3}\right) = \frac{\pi}{\sin(\pi/3)} = \frac{2\pi}{\sqrt{3}}, \qquad \Gamma\!\left(\frac{1}{4}\right)\Gamma\!\left(\frac{3}{4}\right) = \frac{\pi}{\sin(\pi/4)} = \pi\sqrt{2}.$$
+
+\textbf{(b)} Iterating $\Gamma(z) = \frac{\Gamma(z+n+1)}{z(z+1)\cdots(z+n)}$ isolates the factor $(z+n)$ in the denominator while $\Gamma(z+n+1) \to \Gamma(1) = 1$ stays analytic and non-zero as $z \to -n$:
+$$\operatorname{Res}_{z = -n}\Gamma(z) = \lim_{z \to -n}(z+n)\Gamma(z) = \frac{\Gamma(1)}{(-n)(-n+1)\cdots(-1)} = \frac{1}{(-1)^n n!} = \frac{(-1)^n}{n!}.$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-12-1-1',
+            number: '12.1',
+            title: 'Negative Half-Integers and Logarithmic / Exponential Substitutions',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Evaluate in terms of $\sqrt{\pi}$: (a) $\Gamma\!\left(-\frac{5}{2}\right)$, (b) $\int_0^\infty \sqrt{x}\,e^{-x^3}\,dx$, and (c) $\int_0^1 \sqrt{-\ln x}\,dx$.`,
+            hintTex: String.raw`Use $t = x^3$ in (b) and $t = -\ln x$ ($x = e^{-t}$) in (c).`,
+            solutionTex: String.raw`\begin{itemize}
+  \item \textbf{(a)} $\Gamma(-5/2) = \frac{\Gamma(1/2)}{(-5/2)(-3/2)(-1/2)} = -\frac{8}{15}\sqrt{\pi}$.
+  \item \textbf{(b)} Setting $t = x^3$ ($x = t^{1/3}$, $dx = \frac{1}{3}t^{-2/3}\,dt$): $\frac{1}{3}\int_0^\infty t^{1/6 - 2/3}e^{-t}\,dt = \frac{1}{3}\int_0^\infty t^{-1/2}e^{-t}\,dt = \frac{1}{3}\Gamma\!\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{3}$.
+  \item \textbf{(c)} Setting $t = -\ln x$ ($x = e^{-t}$, $dx = -e^{-t}\,dt$): $\int_0^\infty t^{1/2}e^{-t}\,dt = \Gamma\!\left(\frac{3}{2}\right) = \frac{\sqrt{\pi}}{2}$.
+\end{itemize}`,
+          },
+          {
+            id: 'prob-12-1-2',
+            number: '12.2',
+            title: 'Volume and Surface Area of an n-Dimensional Hypersphere',
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate $I_n = \int_{\mathbb{R}^n} e^{-(x_1^2 + \dots + x_n^2)}\,d^n x$ in two ways: first as a Cartesian product $(\sqrt{\pi})^n$, and second in $n$-dimensional spherical coordinates $S_{n-1}\int_0^\infty r^{n-1}e^{-r^2}\,dr$, where $S_{n-1}$ is the unit $(n-1)$-sphere surface area. Deduce $S_{n-1}$ and the $n$-ball volume $V_n(R) = \frac{S_{n-1}}{n}R^n$, and verify $n = 3$ and $n = 4$.`,
+            hintTex: String.raw`Substitute $t = r^2$ into the radial integral to express it as $\frac{1}{2}\Gamma(n/2)$.`,
+            solutionTex: String.raw`Factoring in Cartesian coordinates gives $I_n = \left(\int_{-\infty}^\infty e^{-x^2}\,dx\right)^n = \pi^{n/2}$. In spherical coordinates with $t = r^2$ ($dr = \frac{dt}{2\sqrt{t}}$):
+$$I_n = S_{n-1}\int_0^\infty r^{n-1}e^{-r^2}\,dr = \frac{S_{n-1}}{2}\int_0^\infty t^{\frac{n}{2}-1}e^{-t}\,dt = \frac{S_{n-1}}{2}\,\Gamma\!\left(\frac{n}{2}\right).$$
+Equating both expressions gives
+$$S_{n-1} = \frac{2\pi^{n/2}}{\Gamma(n/2)}, \qquad V_n(R) = \frac{S_{n-1}}{n}R^n = \frac{\pi^{n/2}}{\frac{n}{2}\Gamma(n/2)}R^n = \frac{\pi^{n/2}}{\Gamma\!\left(\frac{n}{2} + 1\right)}R^n.$$
+Checking $n = 3$: $V_3(R) = \frac{\pi^{3/2}}{\Gamma(5/2)}R^3 = \frac{\pi^{3/2}}{\frac{3}{4}\sqrt{\pi}}R^3 = \frac{4}{3}\pi R^3$. Checking $n = 4$: $V_4(R) = \frac{\pi^2}{\Gamma(3)}R^4 = \frac{1}{2}\pi^2 R^4$.`,
+          },
+          {
+            id: 'prob-12-1-3',
+            number: '12.3',
+            title: 'Proof of Legendre Duplication at Integer Plus Half Arguments',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Verify Legendre's duplication formula $\Gamma(z)\Gamma\!\left(z + \frac{1}{2}\right) = 2^{1 - 2z}\sqrt{\pi}\,\Gamma(2z)$ explicitly for every positive integer $z = n \in \mathbb{Z}_{>0}$ using $\Gamma\!\left(n + \frac{1}{2}\right) = \frac{(2n)!}{4^n n!}\sqrt{\pi}$.`,
+            hintTex: String.raw`Multiply $\Gamma(n) = (n-1)!$ by $\Gamma(n + 1/2)$ and simplify factors of $2$ and $n$.`,
+            solutionTex: String.raw`At $z = n$:
+$$\Gamma(n)\,\Gamma\!\left(n + \frac{1}{2}\right) = (n-1)!\cdot\frac{(2n)!}{4^n n!}\sqrt{\pi} = \frac{(2n)!}{n\,2^{2n}}\sqrt{\pi} = \frac{2n\,(2n-1)!}{n\,2^{2n}}\sqrt{\pi} = 2^{1 - 2n}\sqrt{\pi}\,(2n-1)! = 2^{1 - 2n}\sqrt{\pi}\,\Gamma(2n).$$`,
+          },
+          {
+            id: 'prob-12-1-4',
+            number: '12.4',
+            title: 'Digamma Recursion and Euler–Mascheroni Integral',
+            difficulty: 'Standard',
+            promptTex: String.raw`From $\psi(z) = \frac{d}{dz}\ln\Gamma(z)$, prove $\psi(z+1) = \psi(z) + \frac{1}{z}$. Given $\psi(1) = \int_0^\infty e^{-t}\ln t\,dt = -\gamma$, evaluate $\Gamma'(3)$ and $\int_0^\infty t^2 e^{-t}\ln t\,dt$ in exact terms of $\gamma$.`,
+            hintTex: String.raw`Differentiate $\Gamma(z+1) = z\Gamma(z)$ logarithmically, then compute $\Gamma'(3) = \Gamma(3)\psi(3)$.`,
+            solutionTex: String.raw`Taking $\frac{d}{dz}\ln$ of $\Gamma(z+1) = z\Gamma(z)$ gives $\psi(z+1) = \ln z$'s derivative $+ \psi(z) = \psi(z) + \frac{1}{z}$. Iterating from $\psi(1) = -\gamma$:
+$$\psi(2) = -\gamma + 1, \qquad \psi(3) = -\gamma + 1 + \frac{1}{2} = \frac{3}{2} - \gamma.$$
+Since $\int_0^\infty t^2 e^{-t}\ln t\,dt = \Gamma'(3) = \Gamma(3)\psi(3) = 2!\left(\frac{3}{2} - \gamma\right) = 3 - 2\gamma$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Euler Gamma Integral & Factorial Recursion',
+            formulaTex: String.raw`\Gamma(p) = \int_0^\infty t^{p-1}e^{-t}\,dt, \qquad \Gamma(p+1) = p\Gamma(p), \qquad \Gamma(n+1) = n!`,
+            conditionNote: String.raw`Integral converges for $\operatorname{Re} p > 0$; extends meromorphically with simple poles at $0, -1, -2, \dots$`,
+          },
+          {
+            name: 'Half-Integer Values & Reflection',
+            formulaTex: String.raw`\Gamma\!\left(n + \frac{1}{2}\right) = \frac{(2n-1)!!}{2^n}\sqrt{\pi}, \qquad \Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}`,
+            conditionNote: String.raw`Base anchor $\Gamma(1/2) = \sqrt{\pi}$; reflection holds for $z \notin \mathbb{Z}$`,
+          },
+          {
+            name: 'Duplication & Digamma Function',
+            formulaTex: String.raw`\Gamma(z)\Gamma\!\left(z+\frac{1}{2}\right) = 2^{1-2z}\sqrt{\pi}\,\Gamma(2z), \qquad \psi(n+1) = \frac{\Gamma'(n+1)}{\Gamma(n+1)} = -\gamma + \sum_{k=1}^n \frac{1}{k}`,
+            conditionNote: String.raw`Euler–Mascheroni constant $\gamma \approx 0.577216$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Evaluating $\Gamma(n)$ as $n!$ instead of $(n-1)!$ (remember $\Gamma(1) = 0! = 1$, $\Gamma(4) = 3! = 6$).`,
+          String.raw`Applying Euler's integral $\int_0^\infty t^{p-1}e^{-t}\,dt$ directly when $p \le 0$ (the integral diverges at $t=0$! Always use $\Gamma(p) = \Gamma(p+1)/p$ for $p \le 0$).`,
+          String.raw`Forgetting the Jacobian factor when substituting $t = a x^b$ (especially $t^{-1/2}$ in $dx = \frac{dt}{2\sqrt{at}}$ when mapping Gaussians to $\Gamma$).`,
+        ],
+      },
+      {
+        id: '12-2',
+        chapterNumber: 12,
+        sectionCode: '12.2',
+        title: 'The Beta Function, Euler Integrals, and Elliptic Integrals',
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['12-1', '4-3', '6-2'],
+        chemistryConnections: [
+          {
+            pageId: 'molecular-geometry',
+            label: 'Large-Amplitude Vibrations & Ring Perimeters',
+            context: 'Exact nonlinear oscillation periods for hindered internal rotors and eccentric orbital/ring geometries via K(k) and E(k).',
+          },
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Statistical Partition & Phase-Space Integrals',
+            context: 'Evaluating algebraic polynomial-root and trigonometric phase-space normalization integrals via B(p, q).',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Convert finite $[0,1]$, trigonometric $[0,\pi/2]$, and rational $[0,\infty)$ integrals into Euler's Beta function $B(p,q)$.`,
+          String.raw`Derive and apply the fundamental identity $B(p,q) = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ and Wallis trigonometric formulas.`,
+          String.raw`Evaluate complete elliptic integrals of the first and second kind, $K(k)$ and $E(k)$, via hypergeometric series and AGM iteration.`,
+          String.raw`Compute exact large-amplitude nonlinear pendulum periods and ellipse arc lengths using $K(k)$ and $E(k)$.`,
+        ],
+        overviewTex: String.raw`While the Gamma function governs exponential-decay integrals on $[0, \infty)$, the **Beta function** $B(p, q)$ governs finite algebraic integrals $x^{p-1}(1-x)^{q-1}$, trigonometric powers $\sin^m\theta\cos^n\theta$, and rational fractions $u^{p-1}/(1+u)^{p+q}$, evaluating all of them effortlessly via $\Gamma(p)\Gamma(q)/\Gamma(p+q)$.
+
+When square roots of trigonometric terms like $(1 - k^2\sin^2\phi)^{\pm 1/2}$ appear (as in the exact period of a large-amplitude pendulum or the arc length of an ellipse), elementary antiderivatives fail altogether, leading naturally to **Legendre's complete elliptic integrals** $K(k)$ and $E(k)$.`,
+        lectureBlocks: [
+          {
+            id: '12-2-beta-forms',
+            heading: 'Euler Beta Integral, Equivalent Forms, and Connection to Gamma',
+            bodyTex: String.raw`For $\operatorname{Re} p > 0$ and $\operatorname{Re} q > 0$, **Euler's integral of the first kind (the Beta function)** is defined by
+$$B(p, q) = \int_0^1 x^{p-1}(1-x)^{q-1}\,dx = B(q, p),$$
+where symmetry $B(p, q) = B(q, p)$ follows immediately from $x \mapsto 1 - x$. Two substitutions turn $B(p, q)$ into the master key for trigonometric and rational integrals:
+\begin{enumerate}
+  \item \textbf{Trigonometric Form ($x = \sin^2\theta$, $dx = 2\sin\theta\cos\theta\,d\theta$):}
+  $$B(p, q) = 2\int_0^{\pi/2} (\sin\theta)^{2p-1}(\cos\theta)^{2q-1}\,d\theta \quad \Longleftrightarrow \quad \int_0^{\pi/2} \sin^m\theta\cos^n\theta\,d\theta = \frac{1}{2}B\!\left(\frac{m+1}{2}, \frac{n+1}{2}\right).$$
+  \item \textbf{Rational Improper Form ($x = \frac{u}{1+u}$, $1 - x = \frac{1}{1+u}$, $dx = \frac{du}{(1+u)^2}$):}
+  $$B(p, q) = \int_0^\infty \frac{u^{p-1}}{(1+u)^{p+q}}\,du.$$
+\end{enumerate}
+
+Every Beta value collapses into three Gamma values via the **fundamental Beta–Gamma identity**:
+$$B(p, q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.$$
+Consequently, for positive integers $m, n \ge 1$, $B(m, n) = \frac{(m-1)!(n-1)!}{(m+n-1)!}$, and for probability theory, $f(x) = \frac{x^{p-1}(1-x)^{q-1}}{B(p,q)}$ defines the normalized **Beta distribution** on $[0, 1]$ with mean $\mu = \frac{p}{p+q}$.`,
+          },
+          {
+            id: '12-2-elliptic',
+            heading: 'Complete Elliptic Integrals K(k) and E(k)',
+            bodyTex: String.raw`No finite combination of elementary functions can integrate $\sqrt{1 - k^2\sin^2\phi}$ when $0 < k < 1$ (the **modulus** $k$, with complementary modulus $k' = \sqrt{1 - k^2}$). Instead, Legendre defined the **complete elliptic integrals of the first and second kind**:
+$$K(k) = \int_0^{\pi/2} \frac{d\phi}{\sqrt{1 - k^2\sin^2\phi}}, \qquad E(k) = \int_0^{\pi/2} \sqrt{1 - k^2\sin^2\phi}\,d\phi.$$
+Expanding $(1 - k^2\sin^2\phi)^{\mp 1/2}$ via the binomial series and integrating term-by-term with Wallis's Beta formula gives rapidly convergent power series for $0 \le k < 1$:
+$$K(k) = \frac{\pi}{2}\sum_{n=0}^\infty \left[\frac{(2n-1)!!}{(2n)!!}\right]^2 k^{2n} = \frac{\pi}{2}\left(1 + \frac{1}{4}k^2 + \frac{9}{64}k^4 + \frac{25}{256}k^6 + \cdots\right),$$
+$$E(k) = \frac{\pi}{2}\left(1 - \sum_{n=1}^\infty \left[\frac{(2n-1)!!}{(2n)!!}\right]^2 \frac{k^{2n}}{2n - 1}\right) = \frac{\pi}{2}\left(1 - \frac{1}{4}k^2 - \frac{3}{64}k^4 - \frac{5}{256}k^6 - \cdots\right).$$
+Near $k \to 1^-$, $E(1) = 1$, whereas $K(k)$ diverges logarithmically as $K(k) \sim \ln\!\left(\frac{4}{\sqrt{1-k^2}}\right)$ (corresponding physically to a pendulum balanced indefinitely at the top $\theta_0 \to 180^\circ$!). Numerically, Gauss's **Arithmetic–Geometric Mean (AGM)** computes $K(k) = \frac{\pi}{2\,\operatorname{AGM}(1, \sqrt{1-k^2})}$ to 15 decimal digits in 5 iterations!`,
+          },
+        ],
+        visualId: 'spec-beta-elliptic',
+        workedExamples: [
+          {
+            id: 'ex-12-2-1',
+            number: 'Example 12.2.1',
+            title: String.raw`Deriving B(p, q) = Gamma(p)Gamma(q) / Gamma(p + q) via Polar Coordinates`,
+            promptTex: String.raw`Prove the Beta–Gamma identity $B(p, q) = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ for $p, q > 0$ by transforming $\Gamma(p)\Gamma(q)$ into polar coordinates.`,
+            solutionTex: String.raw`Write $\Gamma(p) = 2\int_0^\infty x^{2p-1}e^{-x^2}\,dx$ and $\Gamma(q) = 2\int_0^\infty y^{2q-1}e^{-y^2}\,dy$ (via $t = x^2$ and $s = y^2$). Multiplying them over the first quadrant $x, y \ge 0$ and converting to polar coordinates $x = r\cos\theta$, $y = r\sin\theta$, $dx\,dy = r\,dr\,d\theta$:
+$$\Gamma(p)\Gamma(q) = 4\int_0^\infty\!\!\int_0^\infty x^{2p-1}y^{2q-1}e^{-(x^2+y^2)}\,dx\,dy = \left(2\int_0^\infty r^{2(p+q)-1}e^{-r^2}\,dr\right)\left(2\int_0^{\pi/2}(\cos\theta)^{2p-1}(\sin\theta)^{2q-1}\,d\theta\right).$$
+The radial factor is $\Gamma(p+q)$ (via $u = r^2$), and the angular factor is $B(q, p) = B(p, q)$. Hence $\Gamma(p)\Gamma(q) = \Gamma(p+q)\,B(p, q)$.`,
+          },
+          {
+            id: 'ex-12-2-2',
+            number: 'Example 12.2.2',
+            title: String.raw`Trigonometric and Rational Integrals via the Beta Function`,
+            promptTex: String.raw`Evaluate exactly: (a) $\int_0^{\pi/2}\sin^6\theta\cos^4\theta\,d\theta$ and (b) $\int_0^\infty \dfrac{\sqrt{x}}{(1+x)^2}\,dx$.`,
+            solutionTex: String.raw`\textbf{(a)} Matching $\int_0^{\pi/2}\sin^m\theta\cos^n\theta\,d\theta = \frac{1}{2}B\!\left(\frac{m+1}{2}, \frac{n+1}{2}\right)$ with $m = 6, n = 4$:
+$$\frac{1}{2}B\!\left(\frac{7}{2}, \frac{5}{2}\right) = \frac{\Gamma(7/2)\,\Gamma(5/2)}{2\,\Gamma(6)} = \frac{\left(\frac{15}{8}\sqrt{\pi}\right)\left(\frac{3}{4}\sqrt{\pi}\right)}{2\cdot 120} = \frac{45\pi}{7680} = \frac{3\pi}{512}.$$
+
+\textbf{(b)} Matching $\int_0^\infty \frac{u^{p-1}}{(1+u)^{p+q}}\,du = B(p, q)$ with $p - 1 = \frac{1}{2} \implies p = \frac{3}{2}$ and $p + q = 2 \implies q = \frac{1}{2}$:
+$$\int_0^\infty \frac{\sqrt{x}}{(1+x)^2}\,dx = B\!\left(\frac{3}{2}, \frac{1}{2}\right) = \frac{\Gamma(3/2)\,\Gamma(1/2)}{\Gamma(2)} = \frac{\left(\frac{1}{2}\sqrt{\pi}\right)\sqrt{\pi}}{1} = \frac{\pi}{2}.$$`,
+          },
+          {
+            id: 'ex-12-2-3',
+            number: 'Example 12.2.3',
+            title: String.raw`Exact Large-Amplitude Period of a Planar Pendulum`,
+            promptTex: String.raw`A rigid pendulum (or large-amplitude molecular bending rotor) swings between $\pm\theta_0$ under conservation of energy $\frac{1}{2}\dot{\theta}^2 + \frac{g}{\ell}(1 - \cos\theta) = \frac{g}{\ell}(1 - \cos\theta_0)$. Express its exact period $T(\theta_0)$ via $K(k)$, and evaluate the fractional period increase $T/T_0$ at $\theta_0 = 90^\circ$ ($T_0 = 2\pi\sqrt{\ell/g}$).`,
+            solutionTex: String.raw`Using $1 - \cos\theta = 2\sin^2(\theta/2)$ and $k \equiv \sin(\theta_0/2)$, a quarter-period from $\theta = 0$ to $\theta_0$ takes time
+$$\frac{T}{4} = \sqrt{\frac{\ell}{4g}}\int_0^{\theta_0} \frac{d\theta}{\sqrt{k^2 - \sin^2(\theta/2)}}.$$
+Substitute $\sin(\theta/2) = k\sin\phi$ ($\frac{1}{2}\cos(\theta/2)\,d\theta = k\cos\phi\,d\phi$, with $\cos(\theta/2) = \sqrt{1 - k^2\sin^2\phi}$):
+$$T(\theta_0) = 4\sqrt{\frac{\ell}{g}}\int_0^{\pi/2}\frac{d\phi}{\sqrt{1 - k^2\sin^2\phi}} = 4\sqrt{\frac{\ell}{g}}\,K\!\left(\sin\frac{\theta_0}{2}\right) = T_0\,\frac{2}{\pi}K(k).$$
+At $\theta_0 = 90^\circ$, $k = \sin 45^\circ = \frac{1}{\sqrt{2}}$ ($k^2 = \frac{1}{2}$). Three series terms give
+$$\frac{T}{T_0} \approx 1 + \frac{1}{4}\left(\frac{1}{2}\right) + \frac{9}{64}\left(\frac{1}{4}\right) + \frac{25}{256}\left(\frac{1}{8}\right) = 1 + 0.125 + 0.03516 + 0.01221 \approx 1.1724,$$
+approaching the exact elliptic value $\frac{2}{\pi}K(1/\sqrt{2}) = \frac{\Gamma(1/4)^2}{4\pi^{3/2}} \approx 1.1803$ ($18.0\%$ slower than the small-angle linear approximation!).`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-12-2-1',
+            number: '12.5',
+            title: 'Beta Transformations and Reflection Evaluations',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Evaluate using Beta and Gamma identities: (a) $\int_0^1 x^3(1-x)^4\,dx$, (b) $\int_0^a x^2\sqrt{a^2 - x^2}\,dx$ ($a > 0$), and (c) $\int_0^{\pi/2}\frac{d\theta}{\sqrt{\sin\theta}}$.`,
+            hintTex: String.raw`Substitute $x = a\sqrt{t}$ in (b), and rewrite $\Gamma(3/4)$ in terms of $\Gamma(1/4)$ via Euler's reflection formula in (c).`,
+            solutionTex: String.raw`\begin{itemize}
+  \item \textbf{(a)} $B(4, 5) = \frac{3!\,4!}{8!} = \frac{6\cdot 24}{40320} = \frac{1}{280}$.
+  \item \textbf{(b)} Let $x = a\sin\theta$: $a^4\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta = \frac{a^4}{2}B\!\left(\frac{3}{2}, \frac{3}{2}\right) = \frac{a^4\,\Gamma(3/2)^2}{2\,\Gamma(3)} = \frac{a^4(\pi/4)}{4} = \frac{\pi a^4}{16}$.
+  \item \textbf{(c)} With $2p-1 = -\frac{1}{2}$ ($p = \frac{1}{4}$) and $2q-1 = 0$ ($q = \frac{1}{2}$): $\frac{1}{2}B\!\left(\frac{1}{4}, \frac{1}{2}\right) = \frac{\Gamma(1/4)\sqrt{\pi}}{2\,\Gamma(3/4)} = \frac{\Gamma(1/4)^2\sqrt{\pi}}{2\pi\sqrt{2}} = \frac{\Gamma(1/4)^2}{2\sqrt{2\pi}} \approx 2.6221$.
+\end{itemize}`,
+          },
+          {
+            id: 'prob-12-2-2',
+            number: '12.6',
+            title: "Wallis's Trigonometric Formulas from the Beta Function",
+            difficulty: 'Standard',
+            promptTex: String.raw`Using $B(p, q)$ and $\Gamma(n + 1/2)$, derive Wallis's even and odd power formulas for any integer $n \ge 1$:
+$$\int_0^{\pi/2}\sin^{2n}\theta\,d\theta = \frac{(2n-1)!!}{(2n)!!}\frac{\pi}{2}, \qquad \int_0^{\pi/2}\sin^{2n+1}\theta\,d\theta = \frac{(2n)!!}{(2n+1)!!}.$$`,
+            hintTex: String.raw`Match $\int_0^{\pi/2}\sin^m\theta\,d\theta = \frac{1}{2}B\!\left(\frac{m+1}{2}, \frac{1}{2}\right)$ for $m = 2n$ and $m = 2n+1$.`,
+            solutionTex: String.raw`For even exponent $m = 2n$:
+$$\int_0^{\pi/2}\sin^{2n}\theta\,d\theta = \frac{1}{2}B\!\left(n+\frac{1}{2}, \frac{1}{2}\right) = \frac{\Gamma(n+1/2)\Gamma(1/2)}{2\,\Gamma(n+1)} = \frac{\frac{(2n-1)!!}{2^n}\sqrt{\pi}\cdot\sqrt{\pi}}{2\,n!} = \frac{(2n-1)!!}{2^n n!}\frac{\pi}{2} = \frac{(2n-1)!!}{(2n)!!}\frac{\pi}{2}.$$
+For odd exponent $m = 2n+1$:
+$$\int_0^{\pi/2}\sin^{2n+1}\theta\,d\theta = \frac{1}{2}B\!\left(n+1, \frac{1}{2}\right) = \frac{\Gamma(n+1)\Gamma(1/2)}{2\,\Gamma(n + 3/2)} = \frac{n!\sqrt{\pi}}{2\,\frac{(2n+1)!!}{2^{n+1}}\sqrt{\pi}} = \frac{2^n n!}{(2n+1)!!} = \frac{(2n)!!}{(2n+1)!!}.$$`,
+          },
+          {
+            id: 'prob-12-2-3',
+            number: '12.7',
+            title: 'Area Enclosed by a Generalized Lamé Superellipse',
+            difficulty: 'Derivation',
+            promptTex: String.raw`For any exponent $p > 0$, find the area $A_p$ enclosed by the unit $p$-norm curve $|x|^p + |y|^p = 1$ in terms of Gamma functions, and verify that it reproduces $2$ for the diamond ($p=1$) and $\pi$ for the circle ($p=2$).`,
+            hintTex: String.raw`Write $A_p = 4\int_0^1 (1 - x^p)^{1/p}\,dx$ and substitute $t = x^p$.`,
+            solutionTex: String.raw`By fourfold symmetry and substituting $t = x^p$ ($x = t^{1/p}$, $dx = \frac{1}{p}t^{\frac{1}{p}-1}\,dt$):
+$$A_p = 4\int_0^1 (1 - x^p)^{1/p}\,dx = \frac{4}{p}\int_0^1 t^{\frac{1}{p}-1}(1 - t)^{\frac{1}{p}}\,dt = \frac{4}{p}\,B\!\left(\frac{1}{p},\, \frac{1}{p} + 1\right).$$
+Simplifying with $\Gamma(z+1) = z\Gamma(z)$:
+$$A_p = \frac{4}{p}\,\frac{\Gamma(1/p)\cdot\frac{1}{p}\Gamma(1/p)}{\frac{2}{p}\Gamma(2/p)} = \frac{2\bigl[\Gamma(1/p)\bigr]^2}{p\,\Gamma(2/p)}.$$
+Checks: at $p = 1$, $A_1 = \frac{2\,\Gamma(1)^2}{1\cdot\Gamma(2)} = 2$; at $p = 2$, $A_2 = \frac{2(\sqrt{\pi})^2}{2\,\Gamma(1)} = \pi$.`,
+          },
+          {
+            id: 'prob-12-2-4',
+            number: '12.8',
+            title: 'Arc Length of an Ellipse via E(k)',
+            difficulty: 'Standard',
+            promptTex: String.raw`Parametrize an ellipse with semiaxes $a > b > 0$ as $x = a\sin\phi$, $y = b\cos\phi$ ($\phi \in [0, 2\pi]$). Show that its total perimeter is $P = 4a\,E(e)$, where $e = \sqrt{1 - b^2/a^2}$ is the eccentricity, and compute the first two correction terms in powers of $e^2$.`,
+            hintTex: String.raw`Simplify $ds = \sqrt{(dx)^2 + (dy)^2} = \sqrt{a^2\cos^2\phi + b^2\sin^2\phi}\,d\phi = a\sqrt{1 - e^2\sin^2\phi}\,d\phi$.`,
+            solutionTex: String.raw`Using $x' = a\cos\phi$ and $y' = -b\sin\phi$:
+$$ds = \sqrt{a^2\cos^2\phi + b^2\sin^2\phi}\,d\phi = \sqrt{a^2 - (a^2 - b^2)\sin^2\phi}\,d\phi = a\sqrt{1 - e^2\sin^2\phi}\,d\phi.$$
+Integrating across four identical quadrants gives
+$$P = 4a\int_0^{\pi/2}\sqrt{1 - e^2\sin^2\phi}\,d\phi = 4a\,E(e) = 2\pi a\left(1 - \frac{1}{4}e^2 - \frac{3}{64}e^4 - \cdots\right).$$
+At $e = 0$ ($b = a$), $P = 2\pi a$ (circle); as $e \to 1^-$ ($b \to 0$), $E(1) = 1 \implies P \to 4a$ (back-and-forth line segment of length $2a$).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Euler Beta Function & Equivalent Forms',
+            formulaTex: String.raw`B(p, q) = \int_0^1 x^{p-1}(1-x)^{q-1}\,dx = 2\int_0^{\pi/2}(\sin\theta)^{2p-1}(\cos\theta)^{2q-1}\,d\theta = \int_0^\infty \frac{u^{p-1}}{(1+u)^{p+q}}\,du`,
+            conditionNote: String.raw`Converges for $\operatorname{Re} p > 0$, $\operatorname{Re} q > 0$; symmetric $B(p,q) = B(q,p)$`,
+          },
+          {
+            name: 'Beta–Gamma Identity',
+            formulaTex: String.raw`B(p, q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}`,
+            conditionNote: String.raw`Converts polynomial, trigonometric, and rational Beta integrals into factorials and $\sqrt{\pi}$`,
+          },
+          {
+            name: 'Complete Elliptic Integrals',
+            formulaTex: String.raw`K(k) = \int_0^{\pi/2}\frac{d\phi}{\sqrt{1 - k^2\sin^2\phi}}, \qquad E(k) = \int_0^{\pi/2}\sqrt{1 - k^2\sin^2\phi}\,d\phi`,
+            conditionNote: String.raw`Modulus $0 \le k < 1$; pendulum period $T = 4\sqrt{\ell/g}\,K(\sin\frac{\theta_0}{2})$ and ellipse perimeter $4a\,E(e)$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Forgetting the factor of $\frac{1}{2}$ when converting $\int_0^{\pi/2}\sin^m\theta\cos^n\theta\,d\theta = \frac{1}{2}B\!\left(\frac{m+1}{2}, \frac{n+1}{2}\right)$ (since the trigonometric definition of $B$ carries an explicit prefactor of $2$).`,
+          String.raw`Writing the rational form $\int_0^\infty \frac{u^{p-1}}{(1+u)^{p+q}}\,du$ with denominator power $q$ instead of $p+q$ (the difference of denominator minus numerator exponent gives $q$).`,
+          String.raw`Evaluating $K(k)$ or $E(k)$ with the parameter $m = k^2$ instead of the modulus $k$ without checking convention (here $k = \sin(\theta_0/2)$ and $e$ appear squared as $k^2\sin^2\phi$).`,
+        ],
+      },
+      {
+        id: '12-3',
+        chapterNumber: 12,
+        sectionCode: '12.3',
+        title: 'Error Function, Incomplete Gamma Functions, and Exponential Integrals',
+        status: 'published',
+        estimatedMinutes: 35,
+        prerequisites: ['12-1', '1-4'],
+        chemistryConnections: [
+          {
+            pageId: 'kinetics-lab',
+            label: 'Fickian Diffusion & Electrochemical Transients',
+            context: 'Solving 1D semi-infinite diffusion c(x,t) = c_0 erfc(x / sqrt(4Dt)) in Cottrell electrochemistry and catalysis.',
+          },
+          {
+            pageId: 'gas-laws',
+            label: 'Maxwell–Boltzmann Speed & Energy Distributions',
+            context: 'Calculating the exact fraction of gas molecules exceeding activation threshold E_a via incomplete Gamma / erfc.',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Define $\operatorname{erf}(x)$ and $\operatorname{erfc}(x)$ and evaluate Gaussian probability and semi-infinite diffusion profiles.`,
+          String.raw`Contrast the everywhere-convergent Maclaurin series of $\operatorname{erf}(x)$ against the divergent-yet-accurate large-$x$ asymptotic expansion of $\operatorname{erfc}(x)$.`,
+          String.raw`Decompose $\Gamma(s)$ into lower $\gamma(s,x)$ and upper $\Gamma(s,x)$ incomplete Gamma functions and relate integer cases to Poisson tails.`,
+          String.raw`Use exponential integrals $E_1(x)$ and $E_n(x)$ for radiative attenuation and molecular Coulomb overlap integrals.`,
+        ],
+        overviewTex: String.raw`The Gaussian function $e^{-t^2}$ has no elementary antiderivative, yet its truncated integral defines the **error function** $\operatorname{erf}(x)$, the mathematical backbone of normal statistics, Fickian mass transport, and Maxwell–Boltzmann gas fractions.
+
+Together with its generalization, the **incomplete Gamma functions** $\gamma(s,x)$ and $\Gamma(s,x)$, and their limiting $s \to 0$ sibling the **exponential integral** $E_1(x)$, these functions bridge continuous partial integrals and discrete summation tails while providing our first encounter with **asymptotic expansions** that beat convergent Taylor series at large $x$.`,
+        lectureBlocks: [
+          {
+            id: '12-3-erf-asymptotic',
+            heading: 'Error Function, Complementary Error Function, and Power vs. Asymptotic Series',
+            bodyTex: String.raw`The **error function** $\operatorname{erf}(x)$ and **complementary error function** $\operatorname{erfc}(x)$ are normalized so that $\operatorname{erf}(\infty) = 1$:
+$$\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt, \qquad \operatorname{erfc}(x) = 1 - \operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_x^\infty e^{-t^2}\,dt.$$
+Notice $\operatorname{erf}(-x) = -\operatorname{erf}(x)$ (odd), $\operatorname{erf}(0) = 0$, and for a standard normal variable $Z \sim \mathcal{N}(0, \sigma^2)$, $P(|Z| \le z) = \operatorname{erf}\!\left(\frac{z}{\sigma\sqrt{2}}\right)$.
+
+**Small-$x$ Convergent Maclaurin Series:** Integrating $e^{-t^2} = \sum_{n=0}^\infty \frac{(-1)^n t^{2n}}{n!}$ term by term yields an everywhere-convergent series:
+$$\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{n!(2n+1)} = \frac{2}{\sqrt{\pi}}\left(x - \frac{x^3}{3} + \frac{x^5}{10} - \frac{x^7}{42} + \cdots\right).$$
+However, for $x \ge 4$, catastrophic cancellation plagues this Maclaurin series! Instead, integrating $\int_x^\infty e^{-t^2}\,dt = \int_x^\infty \frac{-1}{2t}\,d(e^{-t^2})$ repeatedly by parts produces a **large-$x$ asymptotic series**:
+$$\operatorname{erfc}(x) \sim \frac{e^{-x^2}}{x\sqrt{\pi}}\left[1 - \frac{1}{2x^2} + \frac{1\cdot 3}{(2x^2)^2} - \frac{1\cdot 3\cdot 5}{(2x^2)^3} + \cdots\right] \qquad (x \gg 1).$$
+Although the infinite series diverges for any fixed $x$ because $(2n-1)!!$ eventually outgrows $(2x^2)^n$, truncating before the smallest term gives extraordinary accuracy (and the exact remainder has the same sign as, and smaller magnitude than, the first omitted term!). Related integrals define $\operatorname{erfi}(x) = -i\operatorname{erf}(ix) = \frac{2}{\sqrt{\pi}}\int_0^x e^{t^2}\,dt$ and Dawson's integral $D_+(x) = e^{-x^2}\int_0^x e^{t^2}\,dt$.`,
+          },
+          {
+            id: '12-3-incomplete-gamma',
+            heading: 'Lower and Upper Incomplete Gamma Functions and Poisson Tails',
+            bodyTex: String.raw`Splitting Euler's Gamma integral at a finite threshold $x \ge 0$ defines the **lower** $\gamma(s,x)$ and **upper** $\Gamma(s,x)$ **incomplete Gamma functions**:
+$$\gamma(s, x) = \int_0^x t^{s-1}e^{-t}\,dt, \qquad \Gamma(s, x) = \int_x^\infty t^{s-1}e^{-t}\,dt, \qquad \gamma(s, x) + \Gamma(s, x) = \Gamma(s).$$
+Setting $s = \frac{1}{2}$ and $t = u^2$ connects directly to $\operatorname{erf}$:
+$$\operatorname{erf}(x) = \frac{1}{\sqrt{\pi}}\gamma\!\left(\frac{1}{2}, x^2\right), \qquad \operatorname{erfc}(x) = \frac{1}{\sqrt{\pi}}\Gamma\!\left(\frac{1}{2}, x^2\right).$$
+For any positive integer $s = n \in \mathbb{Z}_{>0}$, repeated integration by parts evaluates $\Gamma(n, x)$ in closed polynomial-exponential form:
+$$\Gamma(n, x) = (n-1)!\,e^{-x}\sum_{k=0}^{n-1}\frac{x^k}{k!} \qquad \Longrightarrow \qquad \frac{\Gamma(n, x)}{\Gamma(n)} = \sum_{k=0}^{n-1} \frac{x^k e^{-x}}{k!},$$
+equating the continuous waiting-time integral for $n$ Poisson arrivals directly to the cumulative Poisson probability of fewer than $n$ events!`,
+          },
+          {
+            id: '12-3-exponential-integral',
+            heading: 'Exponential Integrals E_1(x) and E_n(x)',
+            bodyTex: String.raw`At $s = 0$, $\Gamma(0)$ diverges at $t=0$, yet the upper incomplete Gamma $\Gamma(0, x)$ remains perfectly finite for all $x > 0$, defining the **exponential integral** $E_1(x)$ and its higher-order family $E_n(x)$:
+$$E_1(x) = \Gamma(0, x) = \int_x^\infty \frac{e^{-t}}{t}\,dt = \int_1^\infty \frac{e^{-xu}}{u}\,du, \qquad E_n(x) = \int_1^\infty \frac{e^{-xu}}{u^n}\,du \quad (x > 0).$$
+Two properties make $E_n(x)$ indispensable in Beer–Lambert radiative transfer through planetary atmospheres and two-center Slater quantum integrals:
+\begin{itemize}
+  \item \textbf{Differentiation & Recursion:} $E'_n(x) = -E_{n-1}(x)$ ($n \ge 1$, with $E_0(x) = \frac{e^{-x}}{x}$), and $n E_{n+1}(x) = e^{-x} - x E_n(x)$.
+  \item \textbf{Small-$x$ Logarithmic Expansion:} $E_1(x) = -\gamma - \ln x - \sum_{k=1}^\infty \frac{(-x)^k}{k\,k!}$ ($x > 0$), while $E_1(x) \sim \frac{e^{-x}}{x}\left(1 - \frac{1}{x} + \frac{2!}{x^2} - \cdots\right)$ as $x \to \infty$.
+\end{itemize}`,
+          },
+        ],
+        visualId: 'spec-erf-incomplete',
+        workedExamples: [
+          {
+            id: 'ex-12-3-1',
+            number: 'Example 12.3.1',
+            title: String.raw`Small-x Series vs. Large-x Asymptotic Integration by Parts for erf and erfc`,
+            promptTex: String.raw`(a) Use four terms of the Maclaurin series to approximate $\operatorname{erf}(0.5)$ and bound the truncation error. (b) Derive the first three terms of the large-$x$ asymptotic series for $\operatorname{erfc}(x)$ by integrating $\int_x^\infty e^{-t^2}\,dt$ by parts.`,
+            solutionTex: String.raw`\textbf{(a)} Evaluating the alternating Maclaurin series at $x = 0.5$:
+$$\operatorname{erf}(0.5) \approx \frac{2}{\sqrt{\pi}}\left(0.5 - \frac{0.5^3}{3} + \frac{0.5^5}{10} - \frac{0.5^7}{42}\right) \approx 1.128379\,(0.5 - 0.041667 + 0.003125 - 0.000186) \approx 0.52049.$$
+By Leibniz's alternating-series test, the truncation error is smaller than $\frac{2}{\sqrt{\pi}}\frac{0.5^9}{216} \approx 1.0 \times 10^{-5}$ (exact $\operatorname{erf}(0.5) \approx 0.52050$).
+
+\textbf{(b)} Rewrite $e^{-t^2}\,dt = \left(-\frac{1}{2t}\right)\left(-2t e^{-t^2}\,dt\right) = \left(-\frac{1}{2t}\right)d(e^{-t^2})$ and integrate by parts twice:
+$$\int_x^\infty e^{-t^2}\,dt = \left[-\frac{e^{-t^2}}{2t}\right]_x^\infty - \frac{1}{2}\int_x^\infty \frac{e^{-t^2}}{t^2}\,dt = \frac{e^{-x^2}}{2x} - \frac{1}{2}\left(\frac{e^{-x^2}}{2x^3} - \frac{3}{2}\int_x^\infty \frac{e^{-t^2}}{t^4}\,dt\right).$$
+Multiplying by $\frac{2}{\sqrt{\pi}}$ gives
+$$\operatorname{erfc}(x) = \frac{e^{-x^2}}{x\sqrt{\pi}}\left(1 - \frac{1}{2x^2} + \frac{3}{4x^4}\right) - \frac{15}{4\sqrt{\pi}}\int_x^\infty \frac{e^{-t^2}}{t^6}\,dt.$$`,
+          },
+          {
+            id: 'ex-12-3-2',
+            number: 'Example 12.3.2',
+            title: String.raw`Semi-Infinite Fickian Diffusion Profile via Similarity Variable`,
+            promptTex: String.raw`Solute concentration $c(x, t)$ ($x > 0, t > 0$) obeys Fick's diffusion PDE $\frac{\partial c}{\partial t} = D\frac{\partial^2 c}{\partial x^2}$ with boundary concentration $c(0, t) = c_0$ and initial condition $c(x, 0) = 0$. Using the similarity variable $\eta = \frac{x}{2\sqrt{Dt}}$, derive $c(x,t) = c_0\operatorname{erfc}(\eta)$ and find the penetration depth $x_{1/2}(t)$ where $c = 0.5\,c_0$.`,
+            solutionTex: String.raw`Assume $c(x,t) = f(\eta)$ with $\eta = \frac{x}{2\sqrt{Dt}}$. By the chain rule,
+$$\frac{\partial \eta}{\partial t} = -\frac{\eta}{2t}, \qquad \frac{\partial \eta}{\partial x} = \frac{1}{2\sqrt{Dt}},$$
+so Fick's PDE becomes $-\frac{\eta}{2t}f'(\eta) = D\cdot\frac{1}{4Dt}f''(\eta)$, or cleanly
+$$f''(\eta) + 2\eta\,f'(\eta) = 0.$$
+Multiplying by the integrating factor $e^{\eta^2}$ gives $(e^{\eta^2}f'(\eta))' = 0 \implies f'(\eta) = A e^{-\eta^2}$. Integrating from $0$ to $\eta$ and enforcing $f(0) = c_0$, $\lim_{\eta\to\infty}f(\eta) = 0$:
+$$c(x, t) = c_0\left(1 - \frac{2}{\sqrt{\pi}}\int_0^\eta e^{-u^2}\,du\right) = c_0\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right).$$
+Since $\operatorname{erfc}(0.4769) \approx 0.500$, the half-concentration front advances as $x_{1/2}(t) \approx 0.9539\sqrt{Dt}$ (classic $\sqrt{t}$ diffusive scaling!).`,
+          },
+          {
+            id: 'ex-12-3-3',
+            number: 'Example 12.3.3',
+            title: String.raw`Maxwell–Boltzmann Fraction Above Activation Energy E_a`,
+            promptTex: String.raw`The 3D Maxwell–Boltzmann distribution of molecular kinetic energy $E$ at temperature $T$ is $P(E)\,dE = \frac{2}{\sqrt{\pi}}(k_B T)^{-3/2}\sqrt{E}\,e^{-E/(k_B T)}\,dE$. Express the fraction of molecules with $E \ge E_a$ (writing $u = E_a/(k_B T)$) in terms of $\Gamma(3/2, u)$ and simplify it using $\operatorname{erfc}(\sqrt{u})$.`,
+            solutionTex: String.raw`Setting $t = E/(k_B T)$, the upper-tail fraction is
+$$f(E \ge E_a) = \frac{2}{\sqrt{\pi}}\int_u^\infty t^{1/2}e^{-t}\,dt = \frac{\Gamma(3/2, u)}{\Gamma(3/2)}.$$
+Integrating once by parts ($U = t^{1/2}$, $dV = e^{-t}\,dt$):
+$$\frac{2}{\sqrt{\pi}}\left(\Bigl[-t^{1/2}e^{-t}\Bigr]_u^\infty + \frac{1}{2}\int_u^\infty t^{-1/2}e^{-t}\,dt\right) = 2\sqrt{\frac{u}{\pi}}\,e^{-u} + \frac{1}{\sqrt{\pi}}\Gamma\!\left(\frac{1}{2}, u\right).$$
+Since $\frac{1}{\sqrt{\pi}}\Gamma(1/2, u) = \operatorname{erfc}(\sqrt{u})$, we obtain the exact Arrhenius-precursor fraction:
+$$f(E \ge E_a) = 2\sqrt{\frac{E_a}{\pi k_B T}}\,e^{-E_a/(k_B T)} + \operatorname{erfc}\!\left(\sqrt{\frac{E_a}{k_B T}}\right).$$`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-12-3-1',
+            number: '12.9',
+            title: 'Integrals Involving Error Functions',
+            difficulty: 'Standard',
+            promptTex: String.raw`Evaluate exactly: (a) $\int_{-\infty}^\infty e^{-x^2}\operatorname{erf}(x)\,dx$, (b) $\int_0^\infty e^{-ax}\operatorname{erf}(x)\,dx$ ($a > 0$), and (c) $\int_0^\infty e^{-x^2}\bigl[\operatorname{erf}(x)\bigr]^2\,dx$.`,
+            hintTex: String.raw`Check parity in (a), integrate by parts and complete the square in (b), and substitute $u = \operatorname{erf}(x)$ in (c).`,
+            solutionTex: String.raw`\begin{itemize}
+  \item \textbf{(a)} Because $e^{-x^2}$ is even and $\operatorname{erf}(x)$ is odd, the integrand is odd on $(-\infty, \infty)$, so the integral is $0$.
+  \item \textbf{(b)} Integrating by parts ($U = \operatorname{erf}(x)$, $dV = e^{-ax}\,dx$):
+  $$\left[-\frac{e^{-ax}}{a}\operatorname{erf}(x)\right]_0^\infty + \frac{2}{a\sqrt{\pi}}\int_0^\infty e^{-(x^2 + ax)}\,dx = \frac{2e^{a^2/4}}{a\sqrt{\pi}}\int_{a/2}^\infty e^{-v^2}\,dv = \frac{1}{a}e^{a^2/4}\operatorname{erfc}\!\left(\frac{a}{2}\right).$$
+  \item \textbf{(c)} With $u = \operatorname{erf}(x)$, $du = \frac{2}{\sqrt{\pi}}e^{-x^2}\,dx$, so $\frac{\sqrt{\pi}}{2}\int_0^1 u^2\,du = \frac{\sqrt{\pi}}{6}$.
+\end{itemize}`,
+          },
+          {
+            id: 'prob-12-3-2',
+            number: '12.10',
+            title: 'Recursion and Derivative Identities for Exponential Integrals',
+            difficulty: 'Derivation',
+            promptTex: String.raw`From $E_n(x) = \int_1^\infty \frac{e^{-xt}}{t^n}\,dt$ ($x > 0, n \ge 1$), prove that $E'_n(x) = -E_{n-1}(x)$ and derive the recurrence $n E_{n+1}(x) = e^{-x} - x E_n(x)$. Use this to express $E_2(x)$ in terms of $e^{-x}$ and $E_1(x)$.`,
+            hintTex: String.raw`Differentiate under the integral sign with respect to $x$, and integrate $E_n(x)$ by parts with $dV = t^{-(n+1)}\,dt$ (for $E_{n+1}$).`,
+            solutionTex: String.raw`Differentiating under the integral sign:
+$$E'_n(x) = -\int_1^\infty t\frac{e^{-xt}}{t^n}\,dt = -\int_1^\infty \frac{e^{-xt}}{t^{n-1}}\,dt = -E_{n-1}(x).$$
+Integrating $E_{n+1}(x) = \int_1^\infty e^{-xt}\cdot t^{-(n+1)}\,dt$ by parts ($U = e^{-xt}$, $V = -\frac{t^{-n}}{n}$):
+$$E_{n+1}(x) = \left[-\frac{e^{-xt}}{n t^n}\right]_1^\infty - \frac{x}{n}\int_1^\infty \frac{e^{-xt}}{t^n}\,dt = \frac{e^{-x}}{n} - \frac{x}{n}E_n(x) \implies n E_{n+1}(x) = e^{-x} - x E_n(x).$$
+Setting $n = 1$ gives $E_2(x) = e^{-x} - x E_1(x)$.`,
+          },
+          {
+            id: 'prob-12-3-3',
+            number: '12.11',
+            title: 'Incomplete Gamma and Cumulative Poisson Identity',
+            difficulty: 'Standard',
+            promptTex: String.raw`Prove by induction (or repeated integration by parts) that for every integer $n \ge 1$ and $x \ge 0$,
+$$\frac{\Gamma(n, x)}{\Gamma(n)} = e^{-x}\sum_{k=0}^{n-1}\frac{x^k}{k!}.$$
+Verify the formula at $n = 3$ by computing $\int_x^\infty t^2 e^{-t}\,dt$ directly.`,
+            hintTex: String.raw`Use $\Gamma(n+1, x) = x^n e^{-x} + n\Gamma(n, x)$.`,
+            solutionTex: String.raw`For $n = 1$, $\Gamma(1, x) = \int_x^\infty e^{-t}\,dt = e^{-x}$, matching $0!\,e^{-x}\cdot 1$. Integration by parts on $\Gamma(n+1, x) = \int_x^\infty t^n e^{-t}\,dt$ gives $\Gamma(n+1, x) = x^n e^{-x} + n\Gamma(n, x)$. Dividing both sides by $n!$:
+$$\frac{\Gamma(n+1, x)}{n!} = \frac{x^n e^{-x}}{n!} + \frac{\Gamma(n, x)}{(n-1)!}.$$
+By induction, the identity holds for all $n \ge 1$. Direct check at $n = 3$: $\int_x^\infty t^2 e^{-t}\,dt = \bigl[-e^{-t}(t^2 + 2t + 2)\bigr]_x^\infty = 2!\,e^{-x}(1 + x + \frac{x^2}{2})$.`,
+          },
+          {
+            id: 'prob-12-3-4',
+            number: '12.12',
+            title: 'Asymptotic Tail Approximation of erfc(3)',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Use the 2-term asymptotic formula $\operatorname{erfc}(x) \approx \frac{e^{-x^2}}{x\sqrt{\pi}}\left(1 - \frac{1}{2x^2}\right)$ to estimate $\operatorname{erfc}(3)$ (given $e^{-9} \approx 1.23410 \times 10^{-4}$ and $\sqrt{\pi} \approx 1.77245$), and bound the error using the next omitted term $+\frac{3}{4x^4}$.`,
+            hintTex: String.raw`Because the asymptotic remainder has the same sign as the first omitted term and smaller magnitude, exact $\operatorname{erfc}(3)$ lies between the 2-term and 3-term approximations!`,
+            solutionTex: String.raw`Leading prefactor: $\frac{e^{-9}}{3\sqrt{\pi}} \approx \frac{1.23410 \times 10^{-4}}{5.31736} \approx 2.32089 \times 10^{-5}$.
+- **2-term estimate:** $2.32089\times 10^{-5}\left(1 - \frac{1}{18}\right) = 2.32089\times 10^{-5}(0.94444) \approx 2.1920 \times 10^{-5}$.
+- **3rd term magnitude:** $\frac{3}{4(81)} = \frac{1}{108} \approx 0.00926$, adding $+2.15 \times 10^{-7}$ to give $2.213 \times 10^{-5}$.
+Thus $2.192 \times 10^{-5} < \operatorname{erfc}(3) < 2.213 \times 10^{-5}$ (exact value $2.209 \times 10^{-5}$!).`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: 'Error Function & Complementary Form',
+            formulaTex: String.raw`\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt, \qquad \operatorname{erfc}(x) = 1 - \operatorname{erf}(x) \sim \frac{e^{-x^2}}{x\sqrt{\pi}}\left(1 - \frac{1}{2x^2} + \frac{3}{4x^4} - \cdots\right)`,
+            conditionNote: String.raw`Maclaurin series converges everywhere; asymptotic expansion excels for $x \gtrsim 2.5$`,
+          },
+          {
+            name: 'Incomplete Gamma Split & Poisson Link',
+            formulaTex: String.raw`\gamma(s, x) + \Gamma(s, x) = \Gamma(s), \qquad \frac{\Gamma(n, x)}{\Gamma(n)} = e^{-x}\sum_{k=0}^{n-1}\frac{x^k}{k!}`,
+            conditionNote: String.raw`Lower $\gamma(1/2, x^2) = \sqrt{\pi}\operatorname{erf}(x)$; integer identity holds for $n \in \mathbb{Z}_{>0}$`,
+          },
+          {
+            name: 'Exponential Integrals',
+            formulaTex: String.raw`E_1(x) = \int_x^\infty \frac{e^{-t}}{t}\,dt = \Gamma(0, x), \qquad n E_{n+1}(x) = e^{-x} - x E_n(x)`,
+            conditionNote: String.raw`Valid for $x > 0$; $E_1(x) \sim -\gamma - \ln x$ as $x \to 0^+$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Dropping the normalization factor $\frac{2}{\sqrt{\pi}}$ in $\operatorname{erf}(x)$ (without it, $\int_0^\infty e^{-t^2}\,dt = \frac{\sqrt{\pi}}{2} \neq 1$).`,
+          String.raw`Evaluating the Maclaurin series of $\operatorname{erf}(x)$ numerically at $x \ge 5$ (alternating huge terms like $5^{25}/12!$ cancel completely in floating-point arithmetic; use the asymptotic series for $\operatorname{erfc}(x)$ instead).`,
+          String.raw`Confusing the diffusion similarity variable $\eta = \frac{x}{2\sqrt{Dt}}$ with $\frac{x}{\sqrt{Dt}}$ (missing the $2$ breaks $f'' + 2\eta f' = 0$).`,
+        ],
+      },
+      {
+        id: '12-4',
+        chapterNumber: 12,
+        sectionCode: '12.4',
+        title: "Stirling's Asymptotic Formula, Laplace's Method, and Polylogarithms",
+        status: 'published',
+        estimatedMinutes: 40,
+        prerequisites: ['12-1', '4-3', '1-4'],
+        chemistryConnections: [
+          {
+            pageId: 'thermodynamics-phase',
+            label: 'Boltzmann Entropy, Mixing & Sackur–Tetrode',
+            context: 'Deriving Gibbs mixing entropy and ideal-gas statistical thermodynamics from microstate multiplicity ln(N!).',
+          },
+          {
+            pageId: 'calorimetry',
+            label: 'Debye Heat Capacity & Blackbody Radiation',
+            context: 'Evaluating Bose–Einstein and Fermi–Dirac lattice heat capacity integrals via Gamma(s)*zeta(s).',
+          },
+        ],
+        learningObjectives: [
+          String.raw`Explain the difference between convergent series and asymptotic expansions ($\sim$) with optimal truncation.`,
+          String.raw`Apply Laplace's method to evaluate sharply peaked integrals $\int g(t)e^{N f(t)}\,dt$ around a stationary interior or boundary maximum.`,
+          String.raw`Derive Stirling's asymptotic formula $N! \sim \sqrt{2\pi N}(N/e)^N$ and its statistical mechanics approximation $\ln N! \approx N\ln N - N$.`,
+          String.raw`Evaluate Bose–Einstein and Fermi–Dirac thermodynamic integrals using polylogarithms $\operatorname{Li}_s(z)$ and Riemann zeta values.`,
+        ],
+        overviewTex: String.raw`In chemical thermodynamics, Avogadro-scale ensembles involve factorials like $(10^{23})!$, which cannot be computed directly yet govern entropy $S = k_B\ln\Omega$. **Laplace's method** explains why: as $N$ grows large, the Gamma integrand $t^N e^{-t}$ concentrates inside a tiny Gaussian peak of width $\sqrt{N}$ centered at $t = N$, giving **Stirling's formula** immediately.
+
+The exact same asymptotic and series toolkit transforms quantum statistical mechanics: expanding $(e^x \mp 1)^{-1}$ converts Bose–Einstein phonon/photon integrals and Fermi–Dirac electron gas integrals into **polylogarithms** and exact multiples of **Riemann zeta constants** $\zeta(s)$.`,
+        lectureBlocks: [
+          {
+            id: '12-4-laplace-method',
+            heading: "Asymptotic Series and Laplace's Saddle Approximation",
+            bodyTex: String.raw`An **asymptotic expansion** $F(x) \sim \sum_{n=0}^\infty a_n x^{-n}$ as $x \to \infty$ does \emph{not} require the infinite sum to converge at fixed $x$; instead, each partial sum $S_M(x)$ satisfies
+$$\lim_{x \to \infty} x^M\bigl|F(x) - S_M(x)\bigr| = 0 \qquad \text{(fixed } M\text{)}.$$
+At any fixed large $x$, accuracy improves until the smallest term $|a_n x^{-n}|$, after which adding more terms causes divergence (**optimal truncation**).
+
+To approximate integrals dominated by a sharp interior maximum $t_0 \in (a, b)$ of $f(t)$ ($f'(t_0) = 0$, $f''(t_0) < 0$), **Laplace's method** Taylor-expands $f(t) = f(t_0) - \frac{1}{2}|f''(t_0)|(t - t_0)^2 + \cdots$ and extends the Gaussian tails to $\pm\infty$:
+$$\int_a^b g(t)\,e^{N f(t)}\,dt \sim g(t_0)\,e^{N f(t_0)}\int_{-\infty}^\infty e^{-\frac{1}{2}N|f''(t_0)|(t-t_0)^2}\,dt = g(t_0)\,e^{N f(t_0)}\sqrt{\frac{2\pi}{N|f''(t_0)|}} \qquad (N \to \infty).$$
+If the maximum sits at an endpoint $t_0 = a$ with $f'(a) < 0$, expanding $f(a + u) \approx f(a) + f'(a)u$ instead gives $\int_0^\infty g(a)e^{N f(a) + N f'(a) u}\,du = \frac{g(a)e^{N f(a)}}{N|f'(a)|}$; if $f'(a) = 0, f''(a) < 0$, only half the Gaussian peak sits inside $[a, b]$, halving the interior prefactor!`,
+          },
+          {
+            id: '12-4-stirling',
+            heading: "Deriving Stirling's Formula and Statistical Entropy",
+            bodyTex: String.raw`Write $N! = \Gamma(N+1) = \int_0^\infty e^{-t + N\ln t}\,dt$ and rescale $t = N(1 + u)$ ($dt = N\,du$, $u \in [-1, \infty)$):
+$$N! = N^{N+1}e^{-N}\int_{-1}^\infty e^{N[\ln(1+u) - u]}\,du.$$
+Expanding $\ln(1+u) - u = -\frac{u^2}{2} + \frac{u^3}{3} - \frac{u^4}{4} + \cdots$ places the peak at $u = 0$ with $f''(0) = -1$. Applying Laplace's Gaussian integral $\int_{-\infty}^\infty e^{-N u^2/2}\,du = \sqrt{\frac{2\pi}{N}}$ yields **Stirling's asymptotic series**:
+$$N! \sim \sqrt{2\pi N}\left(\frac{N}{e}\right)^N \left(1 + \frac{1}{12N} + \frac{1}{288 N^2} - \frac{139}{51840 N^3} - \cdots\right).$$
+Notice how accurate even the leading term is: at $N = 10$, $\sqrt{20\pi}(10/e)^{10}$ is within $0.83\%$ of $10!$, and including $1 + \frac{1}{12N}$ reduces error to $0.002\%$. Taking logarithms for statistical thermodynamics ($N \sim 10^{23}$):
+$$\ln N! = N\ln N - N + \frac{1}{2}\ln(2\pi N) + O(N^{-1}) \approx N\ln N - N,$$
+because $\frac{\ln N}{N} \sim 10^{-22}$ is utterly negligible compared with $N$!`,
+          },
+          {
+            id: '12-4-polylogs',
+            heading: 'Polylogarithms, Riemann Zeta, and Quantum Statistical Integrals',
+            bodyTex: String.raw`In quantum statistical mechanics, thermodynamic averages of massless bosons (photons, Debye phonons) and ideal Fermi gases introduce the **polylogarithm** $\operatorname{Li}_s(z)$ and **Riemann zeta function** $\zeta(s) = \operatorname{Li}_s(1)$:
+$$\operatorname{Li}_s(z) = \sum_{k=1}^\infty \frac{z^k}{k^s} \quad (|z| \le 1, \; \operatorname{Re} s > 1), \qquad \zeta(s) = \sum_{k=1}^\infty \frac{1}{k^s}.$$
+Expanding $\frac{1}{z^{-1}e^x - 1} = \sum_{k=1}^\infty z^k e^{-kx}$ inside the **Bose–Einstein integral** yields Gamma–polylogarithm products directly:
+$$\int_0^\infty \frac{x^{s-1}}{z^{-1}e^x - 1}\,dx = \sum_{k=1}^\infty z^k \int_0^\infty x^{s-1}e^{-kx}\,dx = \Gamma(s)\sum_{k=1}^\infty \frac{z^k}{k^s} = \Gamma(s)\operatorname{Li}_s(z).$$
+Flipping the sign for the **Fermi–Dirac integral** gives $-\Gamma(s)\operatorname{Li}_s(-z)$. At fugacity $z = 1$, separating even and odd terms gives $\operatorname{Li}_s(-1) = -(1 - 2^{1-s})\zeta(s)$, pairing exact zeta constants:
+$$\zeta(2) = \frac{\pi^2}{6}, \qquad \zeta(4) = \frac{\pi^4}{90}, \qquad \int_0^\infty \frac{x^3}{e^x - 1}\,dx = \Gamma(4)\zeta(4) = 6\cdot\frac{\pi^4}{90} = \frac{\pi^4}{15}.$$`,
+          },
+        ],
+        visualId: 'spec-stirling-laplace',
+        workedExamples: [
+          {
+            id: 'ex-12-4-1',
+            number: 'Example 12.4.1',
+            title: String.raw`Applying Laplace's Method to a Peaked Integral`,
+            promptTex: String.raw`Find the leading large-$N$ asymptotic behavior of $I(N) = \int_0^\infty (1 + t^2)\,e^{-N(t^2 - 2t)}\,dt$.`,
+            solutionTex: String.raw`Write $f(t) = -(t^2 - 2t) = 2t - t^2$ and $g(t) = 1 + t^2$. Finding the maximum:
+$$f'(t) = 2 - 2t = 0 \implies t_0 = 1 \in (0, \infty), \qquad f(1) = 1, \qquad f''(1) = -2 < 0.$$
+Because $t_0 = 1$ lies strictly inside $(0, \infty)$ with $g(1) = 1 + 1^2 = 2$, Laplace's formula gives
+$$I(N) \sim g(1)\,e^{N f(1)}\sqrt{\frac{2\pi}{N|f''(1)|}} = 2\,e^N\sqrt{\frac{2\pi}{2N}} = 2\,e^N\sqrt{\frac{\pi}{N}}.$$
+(Note: completing the square directly gives $e^N\int_0^\infty (1+t^2)e^{-N(t-1)^2}\,dt$, confirming $2e^N\sqrt{\pi/N}$ identically!)`,
+          },
+          {
+            id: 'ex-12-4-2',
+            number: 'Example 12.4.2',
+            title: String.raw`Boltzmann Microstates and Entropy of Ideal Mixing via Stirling`,
+            promptTex: String.raw`Mixing $N_1$ molecules of gas A and $N_2$ molecules of gas B ($N = N_1 + N_2$, mole fractions $x_i = N_i/N$) on $N$ lattice sites gives $\Omega = \frac{N!}{N_1!\,N_2!}$ distinguishable configurations. Apply Stirling's approximation $\ln M! \approx M\ln M - M$ to derive Boltzmann's mixing entropy $\Delta S_{\text{mix}} = k_B\ln\Omega$.`,
+            solutionTex: String.raw`Taking the logarithm and expanding with $\ln M! \approx M\ln M - M$:
+$$\ln\Omega = \ln N! - \ln N_1! - \ln N_2! \approx (N\ln N - N) - (N_1\ln N_1 - N_1) - (N_2\ln N_2 - N_2).$$
+Because $N - N_1 - N_2 = 0$, the linear $-M$ terms cancel completely! Writing $N = N_1 + N_2$ inside $N\ln N$:
+$$\ln\Omega \approx N_1(\ln N - \ln N_1) + N_2(\ln N - \ln N_2) = -N\left(\frac{N_1}{N}\ln\frac{N_1}{N} + \frac{N_2}{N}\ln\frac{N_2}{N}\right).$$
+Multiplying by $k_B$ yields the exact **Gibbs / Shannon mixing entropy**:
+$$\Delta S_{\text{mix}} = -N k_B\bigl(x_1\ln x_1 + x_2\ln x_2\bigr) > 0.$$`,
+          },
+          {
+            id: 'ex-12-4-3',
+            number: 'Example 12.4.3',
+            title: String.raw`Evaluating Blackbody Bose and Degenerate Fermi Integrals`,
+            promptTex: String.raw`Derive exact closed-form values for the Stefan–Boltzmann photon integral $I_{\text{B}} = \int_0^\infty \frac{x^3}{e^x - 1}\,dx$ and its Fermi–Dirac counterpart $I_{\text{F}} = \int_0^\infty \frac{x^3}{e^x + 1}\,dx$ using geometric series and $\zeta(4) = \frac{\pi^4}{90}$.`,
+            solutionTex: String.raw`Factoring $e^{-x}$ out of both denominators for $x > 0$:
+$$\frac{1}{e^x - 1} = \sum_{k=1}^\infty e^{-kx}, \qquad \frac{1}{e^x + 1} = \sum_{k=1}^\infty (-1)^{k-1}e^{-kx}.$$
+Integrating term-by-term with $\int_0^\infty x^3 e^{-kx}\,dx = \frac{\Gamma(4)}{k^4} = \frac{6}{k^4}$:
+$$I_{\text{B}} = 6\sum_{k=1}^\infty \frac{1}{k^4} = 6\,\zeta(4) = 6\left(\frac{\pi^4}{90}\right) = \frac{\pi^4}{15}.$$
+For the alternating Fermi sum, separate even terms ($k = 2m$):
+$$\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k^4} = \sum_{k=1}^\infty \frac{1}{k^4} - 2\sum_{m=1}^\infty \frac{1}{(2m)^4} = \left(1 - \frac{2}{16}\right)\zeta(4) = \frac{7}{8}\zeta(4),$$
+giving $I_{\text{F}} = \frac{7}{8}I_{\text{B}} = \frac{7\pi^4}{120}$.`,
+          },
+        ],
+        practiceProblems: [
+          {
+            id: 'prob-12-4-1',
+            number: '12.13',
+            title: 'Half-Peak Laplace Asymptotics for Modified Bessel I_0(x)',
+            difficulty: 'Standard',
+            promptTex: String.raw`The modified Bessel function has the integral representation $I_0(x) = \frac{1}{\pi}\int_0^\pi e^{x\cos\theta}\,d\theta$. Apply Laplace's method near the endpoint maximum $\theta = 0$ to prove that $I_0(x) \sim \frac{e^x}{\sqrt{2\pi x}}$ as $x \to \infty$.`,
+            hintTex: String.raw`Expand $\cos\theta \approx 1 - \frac{\theta^2}{2}$ near $\theta = 0$, noting the integration interval $[0, \pi]$ captures only the positive half of the Gaussian peak!`,
+            solutionTex: String.raw`Near $\theta = 0$ (where $f(\theta) = \cos\theta$ attains its maximum $1$ with $f'(0) = 0$ and $f''(0) = -1$), substitute $\cos\theta \approx 1 - \frac{1}{2}\theta^2$ and extend the upper limit $\pi \to \infty$:
+$$I_0(x) \sim \frac{e^x}{\pi}\int_0^\infty e^{-x\theta^2/2}\,d\theta.$$
+Because $\int_0^\infty e^{-a\theta^2}\,d\theta = \frac{1}{2}\sqrt{\frac{\pi}{a}}$ with $a = \frac{x}{2}$, we obtain
+$$I_0(x) \sim \frac{e^x}{\pi}\cdot\frac{1}{2}\sqrt{\frac{2\pi}{x}} = \frac{e^x}{\sqrt{2\pi x}}.$$`,
+          },
+          {
+            id: 'prob-12-4-2',
+            number: '12.14',
+            title: 'Central Binomial Asymptotics and 1D Random Walk Return',
+            difficulty: 'Foundational',
+            promptTex: String.raw`Apply Stirling's leading formula $n! \sim \sqrt{2\pi n}(n/e)^n$ to prove $\binom{2n}{n} \sim \frac{4^n}{\sqrt{\pi n}}$ for $n \gg 1$, and deduce the probability $P_{2n} = 2^{-2n}\binom{2n}{n}$ that a symmetric 1D random walk returns to the origin after $2n$ steps.`,
+            hintTex: String.raw`Substitute Stirling's formula into $\frac{(2n)!}{(n!)^2}$ and cancel $(n/e)^{2n}$.`,
+            solutionTex: String.raw`Substituting into $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$:
+$$\binom{2n}{n} \sim \frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{\bigl[\sqrt{2\pi n}\,(n/e)^n\bigr]^2} = \frac{2\sqrt{\pi n}\,2^{2n}(n/e)^{2n}}{2\pi n\,(n/e)^{2n}} = \frac{4^n}{\sqrt{\pi n}}.$$
+Therefore, the random-walk return probability decays as $P_{2n} = 2^{-2n}\binom{2n}{n} \sim \frac{1}{\sqrt{\pi n}}$.`,
+          },
+          {
+            id: 'prob-12-4-3',
+            number: '12.15',
+            title: 'Polylogarithm Representation of Fermi–Dirac Integrals',
+            difficulty: 'Standard',
+            promptTex: String.raw`From $\operatorname{Li}_s(z) = \sum_{k=1}^\infty \frac{z^k}{k^s}$ ($|z| < 1$), prove that $\int_0^\infty \frac{x^{s-1}}{z^{-1}e^x + 1}\,dx = -\Gamma(s)\operatorname{Li}_s(-z)$ for $s > 0$, and evaluate $\int_0^\infty \frac{x}{e^x + 1}\,dx$ at $z = 1$ using $\zeta(2) = \frac{\pi^2}{6}$.`,
+            hintTex: String.raw`Expand $\frac{1}{z^{-1}e^x + 1} = \frac{z e^{-x}}{1 + z e^{-x}} = -\sum_{k=1}^\infty (-z)^k e^{-kx}$.`,
+            solutionTex: String.raw`For $|z| \le 1$ and $x > 0$, $|z e^{-x}| < 1$, so the geometric series converges uniformly on compact subintervals of $(0, \infty)$:
+$$\frac{1}{z^{-1}e^x + 1} = \frac{z e^{-x}}{1 - (-z e^{-x})} = -\sum_{k=1}^\infty (-z)^k e^{-kx}.$$
+Integrating term-by-term with $\int_0^\infty x^{s-1}e^{-kx}\,dx = \frac{\Gamma(s)}{k^s}$ yields
+$$\int_0^\infty \frac{x^{s-1}}{z^{-1}e^x + 1}\,dx = -\Gamma(s)\sum_{k=1}^\infty \frac{(-z)^k}{k^s} = -\Gamma(s)\operatorname{Li}_s(-z).$$
+At $s = 2$ and $z = 1$, $\operatorname{Li}_2(-1) = -(1 - 2^{-1})\zeta(2) = -\frac{\pi^2}{12}$, so $\int_0^\infty \frac{x}{e^x+1}\,dx = -\Gamma(2)\left(-\frac{\pi^2}{12}\right) = \frac{\pi^2}{12}$.`,
+          },
+          {
+            id: 'prob-12-4-4',
+            number: '12.16',
+            title: 'Deriving the 1/(12N) Correction in Stirling’s Series',
+            difficulty: 'Derivation',
+            promptTex: String.raw`Inside $N! = N^{N+1}e^{-N}\int_{-1}^\infty e^{-N u^2/2}\exp\!\bigl(N(\frac{u^3}{3} - \frac{u^4}{4} + \cdots)\bigr)\,du$, expand the non-Gaussian exponential to order $N^{-1}$ (keeping $u^3$, $u^4$, and $(u^3)^2$ terms) and compute Gaussian moments $\langle u^4 \rangle = 3/N^2$, $\langle u^6 \rangle = 15/N^3$ to derive the $+\frac{1}{12N}$ Stirling correction.`,
+            hintTex: String.raw`Notice the odd $u^3$ term integrates to $0$ by symmetry, while $\frac{1}{2}\left(\frac{N u^3}{3}\right)^2 = \frac{N^2 u^6}{18}$ stays at order $O(N^{-1})$!`,
+            solutionTex: String.raw`Rescaling $w = \sqrt{N}\,u$ ($u = w/\sqrt{N}$) makes all powers of $N$ transparent:
+$$N\left(\frac{u^3}{3} - \frac{u^4}{4} + \cdots\right) = \frac{w^3}{3\sqrt{N}} - \frac{w^4}{4N} + O(N^{-3/2}).$$
+Expanding $\exp\!\left(\frac{w^3}{3\sqrt{N}} - \frac{w^4}{4N}\right) = 1 + \frac{w^3}{3\sqrt{N}} + \left(\frac{w^6}{18N} - \frac{w^4}{4N}\right) + O(N^{-3/2})$ and averaging against the unit normal density $\frac{1}{\sqrt{2\pi}}e^{-w^2/2}$ (where $\langle w^3 \rangle = 0$, $\langle w^4 \rangle = 3$, $\langle w^6 \rangle = 15$):
+$$\frac{\langle w^6 \rangle}{18 N} - \frac{\langle w^4 \rangle}{4 N} = \frac{15}{18 N} - \frac{3}{4 N} = \frac{10 - 9}{12 N} = +\frac{1}{12 N}.$$
+Thus $N! = \sqrt{2\pi N}\left(\frac{N}{e}\right)^N\left(1 + \frac{1}{12N} + O(N^{-2})\right)$.`,
+          },
+        ],
+        formulaSheet: [
+          {
+            name: "Laplace's Interior Saddle Formula",
+            formulaTex: String.raw`\int_a^b g(t)e^{N f(t)}\,dt \sim g(t_0)e^{N f(t_0)}\sqrt{\frac{2\pi}{N|f''(t_0)|}} \qquad \bigl(f'(t_0) = 0, \; f''(t_0) < 0\bigr)`,
+            conditionNote: String.raw`Halve the prefactor when the stationary maximum $t_0$ lies on an endpoint $a$ or $b$`,
+          },
+          {
+            name: "Stirling's Asymptotic Formula",
+            formulaTex: String.raw`N! \sim \sqrt{2\pi N}\left(\frac{N}{e}\right)^N\left(1 + \frac{1}{12N} + \cdots\right), \qquad \ln N! \approx N\ln N - N + \frac{1}{2}\ln(2\pi N)`,
+            conditionNote: String.raw`Valid for $N \gg 1$; thermodynamic limit drops $\frac{1}{2}\ln(2\pi N)$ relative to $N$`,
+          },
+          {
+            name: 'Bose–Einstein & Fermi–Dirac Polylogarithms',
+            formulaTex: String.raw`\int_0^\infty \frac{x^{s-1}}{z^{-1}e^x \mp 1}\,dx = \pm\Gamma(s)\operatorname{Li}_s(\pm z), \qquad \zeta(2) = \frac{\pi^2}{6}, \quad \zeta(4) = \frac{\pi^4}{90}`,
+            conditionNote: String.raw`Upper sign ($-$ denominator) gives Bose $+\Gamma\operatorname{Li}_s(z)$; lower sign ($+$) gives Fermi $-\Gamma\operatorname{Li}_s(-z)$`,
+          },
+        ],
+        commonMistakes: [
+          String.raw`Missing the factor of $\frac{1}{2}$ in Laplace's method when the maximum $t_0$ occurs at an interval endpoint ($a$ or $b$) with $f'(t_0) = 0$ (as in $I_0(x)$).`,
+          String.raw`Dropping the $\frac{N^2 u^6}{18}$ term when computing the $O(N^{-1})$ Stirling correction (the odd $u^3$ term vanishes, yet its \emph{square} scales as $N^2 \cdot N^{-3} = N^{-1}$, contributing $+\frac{15}{18N}$!).`,
+          String.raw`Confusing $\ln N! \approx N\ln N - N$ (valid in large-$N$ entropy differences where errors $O(\ln N)$ cancel or are tiny) with $N! \approx (N/e)^N$, which misses the essential $\sqrt{2\pi N}$ prefactor when computing actual factorials or binomial ratios.`,
         ],
       },
     ],
@@ -6256,7 +11626,7 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
         title: 'Separation of Variables: Diffusion, Wave, and Schrödinger Equations',
         status: 'planned',
         estimatedMinutes: 40,
-        prerequisites: ['8-1', '13-1'],
+        prerequisites: ['8-1', '8-2', '13-1'],
         chemistryConnections: [
           {
             pageId: 'particle-box',
@@ -6283,7 +11653,7 @@ yielding $\iint_S z^2\,d\sigma = \dfrac{4}{3}\pi R^4$ immediately.`,
         title: 'Analytic Functions, Cauchy–Riemann Conditions, and Residue Theorem',
         status: 'planned',
         estimatedMinutes: 40,
-        prerequisites: ['2-3', '7-2'],
+        prerequisites: ['2-3', '7-3', '7-4'],
         learningObjectives: [
           'Test complex differentiability via Cauchy–Riemann equations and construct harmonic conjugates.',
           'Evaluate real improper integrals by closing contours and summing pole residues.',
