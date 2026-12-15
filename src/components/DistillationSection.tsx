@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Flame, Pause, Play, RotateCcw } from 'lucide-react';
 import { DistillationViewer3D } from './DistillationViewer3D';
 import { KatexInline } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type MixtureId = 'hexane-toluene' | 'ethanol-water' | 'acetone-water';
 type PlotMode = 'txy' | 'xy';
@@ -420,19 +421,21 @@ export function DistillationSection() {
         {/* Right 3D Apparatus & VLE Phase Diagram */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <DistillationViewer3D
-              mixtureLabel={mix.shortLabel}
-              potTempC={columnState.potTempC}
-              headTempC={columnState.headTempC}
-              pressureMmHg={pressureMmHg}
-              theoreticalPlates={plates}
-              fractionCollected={fractionCollected}
-              distillatePurity={columnState.distillatePurity}
-              potComposition={currentPotXA}
-              liquidHex={mix.liquidHex}
-              distillateHex={mix.distillateHex}
-              isBoiling={isBoiling}
-            />
+            <Viewer3DErrorBoundary viewerName="3D fractional distillation viewer">
+              <DistillationViewer3D
+                mixtureLabel={mix.shortLabel}
+                potTempC={columnState.potTempC}
+                headTempC={columnState.headTempC}
+                pressureMmHg={pressureMmHg}
+                theoreticalPlates={plates}
+                fractionCollected={fractionCollected}
+                distillatePurity={columnState.distillatePurity}
+                potComposition={currentPotXA}
+                liquidHex={mix.liquidHex}
+                distillateHex={mix.distillateHex}
+                isBoiling={isBoiling}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Interactive VLE Diagram */}

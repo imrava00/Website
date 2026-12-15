@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { RotateCcw, Scale } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { CathodeRayViewer3D, type CathodeRayPhysics } from './CathodeRayViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 const E_OVER_M = 1.75882001076e11; // C/kg (CODATA)
 const PLATE_GAP_M = 0.02; // 2.0 cm plate separation
@@ -242,14 +243,16 @@ export function CathodeRaySection() {
             </span>
           </div>
 
-          <CathodeRayViewer3D
-            acceleratingVoltage={acceleratingVoltage}
-            plateVoltage={plateVoltage}
-            magneticFieldMt={magneticFieldMt}
-            cathodeMaterial={cathodeMaterial}
-            showFieldVectors={showFieldVectors}
-            physics={physics}
-          />
+          <Viewer3DErrorBoundary viewerName="3D cathode ray tube viewer" className="mt-4">
+            <CathodeRayViewer3D
+              acceleratingVoltage={acceleratingVoltage}
+              plateVoltage={plateVoltage}
+              magneticFieldMt={magneticFieldMt}
+              cathodeMaterial={cathodeMaterial}
+              showFieldVectors={showFieldVectors}
+              physics={physics}
+            />
+          </Viewer3DErrorBoundary>
         </div>
       </div>
 

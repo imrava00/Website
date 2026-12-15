@@ -14,6 +14,7 @@ import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
 import { VseprAnalyzerPanel } from './VseprAnalyzerPanel';
 import { VseprViewer3D, type VseprBondSite } from './VseprViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 export function VseprWorkbench() {
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>('h2o');
@@ -384,14 +385,16 @@ export function VseprWorkbench() {
 
           {/* Right: 3D VSEPR Molecular Structure Viewer */}
           <div className="lg:col-span-7">
-            <VseprViewer3D
-              vseprId={viewerConfig.vseprId}
-              centralAtom={viewerConfig.centralAtom}
-              outerBonds={viewerConfig.outerBonds}
-              angleDegrees={angleControl.adjustable ? liveAngle : viewerConfig.angleDegrees}
-              formulaTex={viewerConfig.formulaTex}
-              formulaAriaLabel={viewerConfig.formulaAriaLabel}
-            />
+            <Viewer3DErrorBoundary viewerName="3D VSEPR geometry viewer" resetKey={viewerConfig.vseprId}>
+              <VseprViewer3D
+                vseprId={viewerConfig.vseprId}
+                centralAtom={viewerConfig.centralAtom}
+                outerBonds={viewerConfig.outerBonds}
+                angleDegrees={angleControl.adjustable ? liveAngle : viewerConfig.angleDegrees}
+                formulaTex={viewerConfig.formulaTex}
+                formulaAriaLabel={viewerConfig.formulaAriaLabel}
+              />
+            </Viewer3DErrorBoundary>
           </div>
         </div>
 

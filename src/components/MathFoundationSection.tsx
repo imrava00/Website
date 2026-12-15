@@ -8,25 +8,34 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Eye,
+  EyeOff,
   FileText,
   FlaskConical,
   Lightbulb,
   ListChecks,
   Search,
   Sparkles,
+  X,
 } from 'lucide-react';
-import type { PageId } from '../App';
+import { getMathSectionFromHash, type PageId } from '../App';
 import {
-  ALL_MATH_SECTIONS,
-  getChapterForSection,
-  getMathSectionById,
-  MATH_CHAPTERS,
+  ALL_MATH_SECTION_SUMMARIES,
+  getCachedMathChapter,
+  getChapterSummary,
+  getMathSectionSummaryById,
+  loadMathChapter,
+  MATH_CHAPTER_INDEX,
+  type MathChapterGroup,
+  type MathChapterSummary,
   type MathSectionEntry,
+  type MathSectionSummary,
 } from '../data/mathFoundationSyllabus';
 import { KatexInline } from './KatexInline';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { MathFoundationVisuals } from './MathFoundationVisuals';
 import { PageHeader } from './PageHeader';
+import { stripLatex } from '../utils/latexText';
 
 interface MathFoundationSectionProps {
   onNavigate: (page: PageId) => void;
@@ -51,11 +60,20 @@ function loadCompletedSet(): Set<string> {
   }
 }
 
+function normalizeSearchText(text: string): string {
+  return text
+    .replace(/[–—−]/g, '-')
+    .replace(/[’‘]/g, "'")
+    .toLowerCase();
+}
+
 export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>(() => {
     if (typeof window === 'undefined') return '1-1';
+    const fromHash = getMathSectionFromHash();
+    if (fromHash && getMathSectionSummaryById(fromHash)) return fromHash;
     const saved = window.localStorage.getItem(STORAGE_KEY_ACTIVE);
-    return saved && getMathSectionById(saved) ? saved : '1-1';
+    return saved && getMathSectionSummaryById(saved) ? saved : '1-1';
   });
 
   const [lectureMode, setLectureMode] = useState<LectureMode>('notes');
@@ -75,6 +93,10 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     10: true,
     11: true,
     12: true,
+    13: true,
+    14: true,
+    15: true,
+    16: true,
   }));
 
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
@@ -84,41 +106,98 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
   const [openPracticeHints, setOpenPracticeHints] = useState<Record<string, boolean>>({});
   const [openPracticeSolutions, setOpenPracticeSolutions] = useState<Record<string, boolean>>({});
 
-  const activeSection: MathSectionEntry = useMemo(
-    () => getMathSectionById(activeSectionId) ?? ALL_MATH_SECTIONS[0],
+  const activeSectionMeta: MathSectionSummary = useMemo(
+    () => getMathSectionSummaryById(activeSectionId) ?? ALL_MATH_SECTION_SUMMARIES[0],
     [activeSectionId]
   );
 
-  const activeChapter = useMemo(
-    () => getChapterForSection(activeSection.chapterNumber) ?? MATH_CHAPTERS[0],
-    [activeSection.chapterNumber]
+  const activeChapterMeta: MathChapterSummary = useMemo(
+    () => getChapterSummary(activeSectionMeta.chapterNumber) ?? MATH_CHAPTER_INDEX[0],
+    [activeSectionMeta.chapterNumber]
   );
 
+  const [loadedChapter, setLoadedChapter] = useState<MathChapterGroup | null>(
+    () => getCachedMathChapter(activeSectionMeta.chapterNumber) ?? null
+  );
+  const [chapterLoadError, setChapterLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const targetChapter = activeSectionMeta.chapterNumber;
+    const cached = getCachedMathChapter(targetChapter);
+    if (cached) {
+      setLoadedChapter(cached);
+      setChapterLoadError(null);
+      return;
+    }
+
+    let cancelled = false;
+    setLoadedChapter(null);
+    setChapterLoadError(null);
+    void loadMathChapter(targetChapter)
+      .then((ch) => {
+        if (!cancelled) setLoadedChapter(ch);
+      })
+      .catch(() => {
+        if (!cancelled) setChapterLoadError('Failed to load chapter content. Please retry.');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSectionMeta.chapterNumber]);
+
+  const activeSection: MathSectionEntry | null = useMemo(() => {
+    if (!loadedChapter || loadedChapter.number !== activeSectionMeta.chapterNumber) {
+      return null;
+    }
+    return loadedChapter.sections.find((s) => s.id === activeSectionMeta.id) ?? null;
+  }, [loadedChapter, activeSectionMeta.chapterNumber, activeSectionMeta.id]);
+
   const activeLinearIndex = useMemo(
-    () => ALL_MATH_SECTIONS.findIndex((s) => s.id === activeSection.id),
-    [activeSection.id]
+    () => ALL_MATH_SECTION_SUMMARIES.findIndex((s) => s.id === activeSectionMeta.id),
+    [activeSectionMeta.id]
   );
 
   const prevSection =
-    activeLinearIndex > 0 ? ALL_MATH_SECTIONS[activeLinearIndex - 1] : undefined;
+    activeLinearIndex > 0 ? ALL_MATH_SECTION_SUMMARIES[activeLinearIndex - 1] : undefined;
   const nextSection =
-    activeLinearIndex >= 0 && activeLinearIndex < ALL_MATH_SECTIONS.length - 1
-      ? ALL_MATH_SECTIONS[activeLinearIndex + 1]
+    activeLinearIndex >= 0 && activeLinearIndex < ALL_MATH_SECTION_SUMMARIES.length - 1
+      ? ALL_MATH_SECTION_SUMMARIES[activeLinearIndex + 1]
       : undefined;
+
+  // Sync section if URL hash specifies #math-foundation?section=...
+  useEffect(() => {
+    const syncSectionFromHash = () => {
+      const fromHash = getMathSectionFromHash();
+      if (fromHash && getMathSectionSummaryById(fromHash)) {
+        setActiveSectionId(fromHash);
+        setOpenExampleSolutions({});
+        setOpenPracticeHints({});
+        setOpenPracticeSolutions({});
+        setMobileIndexOpen(false);
+      }
+    };
+    window.addEventListener('hashchange', syncSectionFromHash);
+    window.addEventListener('popstate', syncSectionFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncSectionFromHash);
+      window.removeEventListener('popstate', syncSectionFromHash);
+    };
+  }, []);
 
   // Ensure active chapter stays expanded & persist active section
   useEffect(() => {
     setExpandedChapters((prev) =>
-      prev[activeSection.chapterNumber]
+      prev[activeSectionMeta.chapterNumber]
         ? prev
-        : { ...prev, [activeSection.chapterNumber]: true }
+        : { ...prev, [activeSectionMeta.chapterNumber]: true }
     );
     try {
-      window.localStorage.setItem(STORAGE_KEY_ACTIVE, activeSection.id);
+      window.localStorage.setItem(STORAGE_KEY_ACTIVE, activeSectionMeta.id);
     } catch {
       // Ignore storage quota issues
     }
-  }, [activeSection.id, activeSection.chapterNumber]);
+  }, [activeSectionMeta.id, activeSectionMeta.chapterNumber]);
 
   const selectSection = (sectionId: string, preferredMode: LectureMode = 'notes') => {
     setActiveSectionId(sectionId);
@@ -127,8 +206,40 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     setOpenPracticeHints({});
     setOpenPracticeSolutions({});
     setMobileIndexOpen(false);
+    if (
+      typeof window !== 'undefined' &&
+      window.location.hash.toLowerCase().startsWith('#math-foundation')
+    ) {
+      window.history.replaceState(null, '', `#math-foundation?section=${sectionId}`);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  // Keyboard Left/Right section stepping when not typing in inputs
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' && prevSection) {
+        e.preventDefault();
+        selectSection(prevSection.id);
+      } else if (e.key === 'ArrowRight' && nextSection) {
+        e.preventDefault();
+        selectSection(nextSection.id);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [prevSection, nextSection]);
 
   const toggleChapter = (chapterNum: number) => {
     setExpandedChapters((prev) => ({ ...prev, [chapterNum]: !prev[chapterNum] }));
@@ -148,28 +259,86 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     });
   };
 
-  const normalizedQuery = syllabusQuery.trim().toLowerCase();
+  const normalizedQuery = normalizeSearchText(syllabusQuery.trim());
 
   const filteredChapters = useMemo(() => {
-    if (!normalizedQuery) return MATH_CHAPTERS;
-    return MATH_CHAPTERS.map((chapter) => {
+    if (!normalizedQuery) return MATH_CHAPTER_INDEX;
+    return MATH_CHAPTER_INDEX.map((chapter) => {
       const chapterMatches =
-        chapter.title.toLowerCase().includes(normalizedQuery) ||
+        normalizeSearchText(chapter.title).includes(normalizedQuery) ||
+        normalizeSearchText(chapter.subtitle).includes(normalizedQuery) ||
         `chapter ${chapter.number}`.includes(normalizedQuery) ||
         `ch ${chapter.number}`.includes(normalizedQuery);
 
       const matchedSections = chapter.sections.filter(
         (sec) =>
           chapterMatches ||
-          sec.title.toLowerCase().includes(normalizedQuery) ||
-          sec.sectionCode.toLowerCase().includes(normalizedQuery)
+          normalizeSearchText(sec.title).includes(normalizedQuery) ||
+          sec.sectionCode.toLowerCase().includes(normalizedQuery) ||
+          sec.searchTerms.some((term) => normalizeSearchText(term).includes(normalizedQuery))
       );
 
       return { ...chapter, sections: matchedSections };
     }).filter((chapter) => chapter.sections.length > 0);
   }, [normalizedQuery]);
 
-  const isCompleted = completedIds.has(activeSection.id);
+  const workedExamples = activeSection?.workedExamples ?? [];
+  const practiceProblems = activeSection?.practiceProblems ?? [];
+  const allExamplesOpen =
+    workedExamples.length > 0 && workedExamples.every((ex) => !!openExampleSolutions[ex.id]);
+  const allPracticeSolutionsOpen =
+    practiceProblems.length > 0 && practiceProblems.every((p) => !!openPracticeSolutions[p.id]);
+  const practiceWithHints = practiceProblems.filter((p) => !!p.hintTex);
+  const allPracticeHintsOpen =
+    practiceWithHints.length > 0 && practiceWithHints.every((p) => !!openPracticeHints[p.id]);
+  const hasAnySolutions = workedExamples.length > 0 || practiceProblems.length > 0;
+  const allSectionSolutionsOpen =
+    hasAnySolutions &&
+    (workedExamples.length === 0 || allExamplesOpen) &&
+    (practiceProblems.length === 0 || allPracticeSolutionsOpen);
+
+  const toggleAllExampleSolutions = () => {
+    const nextValue = !allExamplesOpen;
+    const next: Record<string, boolean> = {};
+    for (const ex of workedExamples) next[ex.id] = nextValue;
+    setOpenExampleSolutions(next);
+  };
+
+  const toggleAllPracticeSolutions = () => {
+    const nextValue = !allPracticeSolutionsOpen;
+    const next: Record<string, boolean> = {};
+    for (const p of practiceProblems) next[p.id] = nextValue;
+    setOpenPracticeSolutions(next);
+  };
+
+  const toggleAllPracticeHints = () => {
+    const nextValue = !allPracticeHintsOpen;
+    const next: Record<string, boolean> = {};
+    for (const p of practiceWithHints) next[p.id] = nextValue;
+    setOpenPracticeHints(next);
+  };
+
+  const toggleAllSectionSolutions = () => {
+    const nextValue = !allSectionSolutionsOpen;
+    const nextExamples: Record<string, boolean> = {};
+    for (const ex of workedExamples) nextExamples[ex.id] = nextValue;
+    const nextPractice: Record<string, boolean> = {};
+    for (const p of practiceProblems) nextPractice[p.id] = nextValue;
+    setOpenExampleSolutions(nextExamples);
+    setOpenPracticeSolutions(nextPractice);
+    if (!nextValue) {
+      setOpenPracticeHints({});
+    }
+  };
+
+  const jumpToElement = (elementId: string) => {
+    const el = document.getElementById(elementId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const isCompleted = completedIds.has(activeSectionMeta.id);
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
@@ -194,7 +363,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
             <span className="flex items-center gap-2 min-w-0">
               <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
               <span className="truncate">
-                Syllabus Index · § {activeSection.sectionCode} <LatexInlineText text={activeSection.title} />
+                Syllabus Index · § {activeSectionMeta.sectionCode} <LatexInlineText text={activeSectionMeta.title} />
               </span>
             </span>
             <ChevronDown
@@ -221,7 +390,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     Course Contents
                   </span>
                   <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
-                    {completedIds.size}/{ALL_MATH_SECTIONS.length} completed
+                    {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
                   </span>
                 </div>
                 <div className="relative">
@@ -230,13 +399,23 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     aria-hidden="true"
                   />
                   <input
-                    type="search"
+                    type="text"
                     value={syllabusQuery}
                     onChange={(e) => setSyllabusQuery(e.target.value)}
-                    placeholder="Filter chapters or sections..."
-                    aria-label="Filter syllabus"
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-3 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    placeholder="Search theorems, formulas, sections..."
+                    aria-label="Filter syllabus by topic, formula, or theorem"
+                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
+                  {syllabusQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSyllabusQuery('')}
+                      aria-label="Clear syllabus search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -248,7 +427,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                 ) : (
                   filteredChapters.map((chapter) => {
                     const isOpen = !!expandedChapters[chapter.number] || normalizedQuery.length > 0;
-                    const containsActive = chapter.number === activeSection.chapterNumber;
+                    const containsActive = chapter.number === activeSectionMeta.chapterNumber;
                     return (
                       <div key={chapter.number} className="py-1.5">
                         <button
@@ -285,9 +464,19 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                         {isOpen && (
                           <div className="pb-1.5">
                             {chapter.sections.map((section) => {
-                              const isSelected = section.id === activeSection.id;
+                              const isSelected = section.id === activeSectionMeta.id;
                               const done = completedIds.has(section.id);
                               const isPublished = section.status === 'published';
+                              const titleMatched =
+                                !normalizedQuery ||
+                                normalizeSearchText(section.title).includes(normalizedQuery) ||
+                                section.sectionCode.toLowerCase().includes(normalizedQuery);
+                              const matchedTerm =
+                                !titleMatched && normalizedQuery
+                                  ? section.searchTerms.find((term) =>
+                                      normalizeSearchText(term).includes(normalizedQuery)
+                                    )
+                                  : undefined;
 
                               return (
                                 <button
@@ -304,7 +493,14 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                                     §{section.sectionCode}
                                   </span>
                                   <span className="min-w-0 flex-1 leading-snug">
-                                    <LatexInlineText text={section.title} />
+                                    <span className="block">
+                                      <LatexInlineText text={section.title} />
+                                    </span>
+                                    {matchedTerm && (
+                                      <span className="mt-0.5 block truncate text-[11px] font-normal text-blue-700 dark:text-blue-400">
+                                        {matchedTerm}
+                                      </span>
+                                    )}
                                   </span>
                                   <span className="mt-0.5 shrink-0">
                                     {done ? (
@@ -339,30 +535,30 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                   <span className="font-semibold text-blue-700 dark:text-blue-400">
-                    Chapter {activeChapter.number}: <LatexInlineText text={activeChapter.title} />
+                    Chapter {activeChapterMeta.number}: <LatexInlineText text={activeChapterMeta.title} />
                   </span>
                   <span aria-hidden="true">/</span>
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
-                    Section {activeSection.sectionCode}
+                    Section {activeSectionMeta.sectionCode}
                   </span>
                 </div>
 
                 <h2 className="mt-2 font-latex text-xl font-bold tracking-tight text-slate-900 sm:text-[1.45rem] sm:leading-snug dark:text-slate-100">
-                  § {activeSection.sectionCode} <LatexInlineText text={activeSection.title} />
+                  § {activeSectionMeta.sectionCode} <LatexInlineText text={activeSectionMeta.title} />
                 </h2>
 
                 {/* Prerequisites & Chemistry Links inline */}
-                {(activeSection.prerequisites.length > 0 ||
-                  (activeSection.chemistryConnections &&
-                    activeSection.chemistryConnections.length > 0)) && (
+                {(activeSectionMeta.prerequisites.length > 0 ||
+                  (activeSectionMeta.chemistryConnections &&
+                    activeSectionMeta.chemistryConnections.length > 0)) && (
                   <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-slate-600 dark:text-slate-300">
-                    {activeSection.prerequisites.length > 0 && (
+                    {activeSectionMeta.prerequisites.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
                           Prerequisites:
                         </span>
-                        {activeSection.prerequisites.map((preId, idx) => {
-                          const pre = getMathSectionById(preId);
+                        {activeSectionMeta.prerequisites.map((preId, idx) => {
+                          const pre = getMathSectionSummaryById(preId);
                           if (!pre) return null;
                           return (
                             <span key={pre.id} className="inline-flex items-center gap-1">
@@ -384,13 +580,13 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       </div>
                     )}
 
-                    {activeSection.chemistryConnections &&
-                      activeSection.chemistryConnections.length > 0 && (
+                    {activeSectionMeta.chemistryConnections &&
+                      activeSectionMeta.chemistryConnections.length > 0 && (
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium text-slate-500 dark:text-slate-400">
                             Applied in:
                           </span>
-                          {activeSection.chemistryConnections.map((conn, idx) => (
+                          {activeSectionMeta.chemistryConnections.map((conn, idx) => (
                             <span key={conn.pageId} className="inline-flex items-center gap-1">
                               {idx > 0 && (
                                 <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
@@ -400,11 +596,11 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               <button
                                 type="button"
                                 onClick={() => onNavigate(conn.pageId)}
-                                title={conn.context}
+                                title={stripLatex(conn.context)}
                                 className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline underline-offset-4 cursor-pointer dark:text-emerald-400"
                               >
                                 <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                                {conn.label}
+                                <LatexInlineText text={conn.label} />
                               </button>
                             </span>
                           ))}
@@ -417,7 +613,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
               <div className="flex shrink-0 items-center gap-2 print:hidden">
                 <button
                   type="button"
-                  onClick={() => toggleCompleted(activeSection.id)}
+                  onClick={() => toggleCompleted(activeSectionMeta.id)}
                   className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isCompleted
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -430,10 +626,20 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
               </div>
             </div>
 
-            {activeSection.status === 'published' ? (
+            {chapterLoadError ? (
+              <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50/50 p-6 text-center dark:border-rose-900 dark:bg-rose-950/30">
+                <p className="text-sm font-medium text-rose-800 dark:text-rose-200">{chapterLoadError}</p>
+              </div>
+            ) : !activeSection ? (
+              <div className="mt-6 space-y-4">
+                <div className="h-10 w-72 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+                <div className="h-28 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+                <div className="h-64 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+              </div>
+            ) : activeSection.status === 'published' ? (
               <>
-                {/* Study Mode Selection Bar */}
-                <div className="mt-5 border-b border-slate-100 pb-5 dark:border-slate-800 print:hidden">
+                {/* Study Mode Selection Bar & Section-Level Expand/Collapse */}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5 dark:border-slate-800 print:hidden">
                   <div
                     role="tablist"
                     aria-label="Section study mode"
@@ -482,13 +688,96 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       Formulas &amp; Pitfalls
                     </button>
                   </div>
+
+                  {hasAnySolutions && lectureMode !== 'formulas' && (
+                    <button
+                      type="button"
+                      onClick={toggleAllSectionSolutions}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      {allSectionSolutionsOpen ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                          Collapse All Solutions
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                          Expand All Solutions
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
 
                 {/* MODE 1: LECTURE NOTES */}
                 {lectureMode === 'notes' && (
                   <div className="mt-6">
+                    {/* Compact Quick-Jump Table of Contents */}
+                    {((activeSection.lectureBlocks?.length ?? 0) > 1 ||
+                      Boolean(activeSection.visualId) ||
+                      workedExamples.length > 0) && (
+                      <nav
+                        aria-label="Section table of contents"
+                        className="mb-6 rounded-lg border border-slate-200/80 bg-slate-50/75 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60 print:hidden"
+                      >
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                          On This Page
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+                          <a
+                            href="#lecture-overview"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              jumpToElement('lecture-overview');
+                            }}
+                            className="font-medium text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"
+                          >
+                            Overview
+                          </a>
+                          {activeSection.lectureBlocks?.map((block) => (
+                            <a
+                              key={block.id}
+                              href={`#${block.id}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                jumpToElement(block.id);
+                              }}
+                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                            >
+                              <LatexInlineText text={block.heading} />
+                            </a>
+                          ))}
+                          {activeSection.visualId && (
+                            <a
+                              href="#lecture-visual"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                jumpToElement('lecture-visual');
+                              }}
+                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                            >
+                              Visual Intuition
+                            </a>
+                          )}
+                          {workedExamples.length > 0 && (
+                            <a
+                              href="#lecture-examples"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                jumpToElement('lecture-examples');
+                              }}
+                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                            >
+                              Worked Examples ({workedExamples.length})
+                            </a>
+                          )}
+                        </div>
+                      </nav>
+                    )}
+
                     {/* Learning Goals & Overview */}
-                    <section id="lecture-overview">
+                    <section id="lecture-overview" className="scroll-mt-24">
                       <p className="text-[13px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                         Learning Objectives
                       </p>
@@ -512,7 +801,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       <section
                         key={block.id}
                         id={block.id}
-                        className="mt-9 border-t border-slate-100 pt-7 dark:border-slate-800"
+                        className="mt-9 scroll-mt-24 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <h3 className="mb-3.5 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                           <LatexInlineText text={block.heading} />
@@ -525,7 +814,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     {activeSection.visualId && (
                       <section
                         id="lecture-visual"
-                        className="mt-9 border-t border-slate-100 pt-7 dark:border-slate-800"
+                        className="mt-9 scroll-mt-24 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                           {activeSection.visualId === 'argand-conjugate-geometry'
@@ -612,6 +901,56 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                             ? 'Visual Intuition: Error Function Diffusion & Incomplete Gamma Split'
                             : activeSection.visualId === 'spec-stirling-laplace'
                             ? "Visual Intuition: Laplace's Gaussian Saddle, Stirling & Planck Integrals"
+                            : activeSection.visualId === 'vector-triple-frenet'
+                            ? 'Visual Intuition: Frenet–Serret Curvature & Triple-Product Cell Volume'
+                            : activeSection.visualId === 'grad-div-curl-fields'
+                            ? 'Visual Intuition: Gradient Ascent, Divergence Sources & Curl Circulation'
+                            : activeSection.visualId === 'line-integrals-potentials'
+                            ? 'Visual Intuition: Path Independence, Conservative Potentials & Punctured Holes'
+                            : activeSection.visualId === 'greens-gauss-stokes'
+                            ? "Visual Intuition: Green's, Gauss's Divergence & Stokes' Surface Theorems"
+                            : activeSection.visualId === 'curvilinear-del-operators'
+                            ? 'Visual Intuition: Curvilinear Scale Factors & Moving Orthonormal Bases'
+                            : activeSection.visualId === 'series-frobenius-hermite'
+                            ? 'Visual Intuition: Hermite Truncation & Quantum Harmonic Quantization'
+                            : activeSection.visualId === 'series-frobenius-indicial'
+                            ? 'Visual Intuition: Frobenius Indicial Roots & Logarithmic Branching'
+                            : activeSection.visualId === 'series-legendre-harmonics'
+                            ? 'Visual Intuition: Legendre Polynomials & Spherical Harmonic Lobes'
+                            : activeSection.visualId === 'series-laguerre-bessel'
+                            ? 'Visual Intuition: Hydrogenic Radial Nodes & Cylindrical Bessel Zeros'
+                            : activeSection.visualId === 'series-sturm-liouville'
+                            ? 'Visual Intuition: Sturm–Liouville Weights & Generalized Fourier Series'
+                            : activeSection.visualId === 'pde-characteristics-wave'
+                            ? "Visual Intuition: Wave Characteristics & D'Alembert Reflection"
+                            : activeSection.visualId === 'pde-diffusion-cartesian'
+                            ? 'Visual Intuition: Fourier Diffusion Decay & Steady-State Shifting'
+                            : activeSection.visualId === 'pde-cylindrical-spherical'
+                            ? 'Visual Intuition: Spherical Dielectric Harmonics & Drumhead Bessel Modes'
+                            : activeSection.visualId === 'pde-greens-transforms'
+                            ? "Visual Intuition: Diffusion Kernels & Boundary Green's Functions"
+                            : activeSection.visualId === 'complex-analytic-conformal'
+                            ? 'Visual Intuition: Conformal Angle Preservation Under Analytic Maps'
+                            : activeSection.visualId === 'complex-cauchy-contours'
+                            ? 'Visual Intuition: Pole Enclosure & Cauchy Contour Deformation'
+                            : activeSection.visualId === 'complex-laurent-residues'
+                            ? 'Visual Intuition: Annular Laurent Domains & Taylor/Principal Splits'
+                            : activeSection.visualId === 'complex-contour-applications'
+                            ? "Visual Intuition: Jordan's Lemma Closure & Kramers–Kronig Dispersion"
+                            : activeSection.visualId === 'prob-combinatorics-bayes'
+                            ? 'Visual Intuition: Microstate Multiplicities & Sequential Bayesian Updating'
+                            : activeSection.visualId === 'prob-distributions-moments'
+                            ? 'Visual Intuition: Binomial-to-Poisson Limit & Maxwell–Boltzmann Speeds'
+                            : activeSection.visualId === 'prob-clt-boltzmann'
+                            ? 'Visual Intuition: Central Limit Convergence & Canonical Boltzmann Ladder'
+                            : activeSection.visualId === 'prob-regression-errors'
+                            ? 'Visual Intuition: Least-Squares Linear Regression & Parameter Uncertainties'
+                            : activeSection.visualId === 'convergence-tests-comparison'
+                            ? 'Visual Intuition: Harmonic Divergence vs. p-Series Convergence'
+                            : activeSection.visualId === 'alternating-series-bounds'
+                            ? 'Visual Intuition: Alternating Partial Sums & Leibniz Error Bounds'
+                            : activeSection.visualId === 'taylor-series-approximation'
+                            ? 'Visual Intuition: Taylor Polynomials & Radius of Convergence'
                             : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
@@ -942,6 +1281,158 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               <KatexInline tex="\ln N!" /> bound, or compare Bose and Fermi Planck
                               integrals.
                             </>
+                          ) : activeSection.visualId === 'vector-triple-frenet' ? (
+                            <>
+                              Switch between the moving Frenet–Serret frame{' '}
+                              <KatexInline tex="(\mathbf{T}, \mathbf{N})" /> with osculating radius{' '}
+                              <KatexInline tex="\rho = 1/\kappa" /> and the sheared parallelepiped
+                              whose signed volume equals{' '}
+                              <KatexInline tex="\mathbf{a}_1 \cdot (\mathbf{a}_2 \times \mathbf{a}_3)" />.
+                            </>
+                          ) : activeSection.visualId === 'grad-div-curl-fields' ? (
+                            <>
+                              Move the probe point across scalar equipotentials{' '}
+                              <KatexInline tex="\phi(x, y)" /> or radial and vortex vector fields to
+                              watch <KatexInline tex="\nabla\phi" />,{' '}
+                              <KatexInline tex="\nabla\cdot\mathbf{F}" />, and{' '}
+                              <KatexInline tex="(\nabla\times\mathbf{F})_z" /> respond in real time.
+                            </>
+                          ) : activeSection.visualId === 'line-integrals-potentials' ? (
+                            <>
+                              Compare straight-line and curved paths in conservative fields{' '}
+                              <KatexInline tex="\mathbf{F} = \nabla\phi" /> versus the punctured
+                              vortex <KatexInline tex="\mathbf{F}_\theta / r" /> whose closed loop
+                              encircling the origin yields <KatexInline tex="2\pi" />.
+                            </>
+                          ) : activeSection.visualId === 'greens-gauss-stokes' ? (
+                            <>
+                              Toggle between Green&apos;s 2D circulation theorem, Gauss&apos;s
+                              spherical flux divergence, and Stokes&apos; surface-cap invariance to
+                              connect boundary integrals with interior derivatives.
+                            </>
+                          ) : activeSection.visualId === 'curvilinear-del-operators' ? (
+                            <>
+                              Inspect orthogonal polar and spherical grid cells to see how scale
+                              factors <KatexInline tex="h_i" /> turn coordinate steps into arc
+                              lengths and drive the moving basis vectors.
+                            </>
+                          ) : activeSection.visualId === 'series-frobenius-hermite' ? (
+                            <>
+                              Tune the energy parameter <KatexInline tex="\nu" /> off integer values
+                              to watch the quantum harmonic wavefunction diverge at{' '}
+                              <KatexInline tex="|x| \to \infty" />, and snap to integer eigenvalues
+                              to recover terminating Hermite modes <KatexInline tex="H_n(x)" />.
+                            </>
+                          ) : activeSection.visualId === 'series-frobenius-indicial' ? (
+                            <>
+                              Compare the regular Frobenius branch <KatexInline tex="y_1(x)" />{' '}
+                              against the second solution <KatexInline tex="y_2(x)" /> when indicial
+                              roots differ by a non-integer, collide (<KatexInline tex="Y_0 \sim \ln x" />
+                              ), or separate centrifugal angular momentum barriers.
+                            </>
+                          ) : activeSection.visualId === 'series-legendre-harmonics' ? (
+                            <>
+                              Select orbital degree <KatexInline tex="\ell" /> and magnetic quantum
+                              number <KatexInline tex="m" /> to plot Legendre polynomials{' '}
+                              <KatexInline tex="P_\ell(x)" /> or polar cross-sections of real
+                              spherical harmonics <KatexInline tex="|Y_\ell^m(\theta, \phi)|" />.
+                            </>
+                          ) : activeSection.visualId === 'series-laguerre-bessel' ? (
+                            <>
+                              Switch between hydrogenic radial densities{' '}
+                              <KatexInline tex="r^2 |R_{n\ell}(r)|^2" /> with{' '}
+                              <KatexInline tex="n - \ell - 1" /> nodes and cylindrical Bessel modes{' '}
+                              <KatexInline tex="J_\nu(x)" /> and <KatexInline tex="Y_\nu(x)" />.
+                            </>
+                          ) : activeSection.visualId === 'series-sturm-liouville' ? (
+                            <>
+                              Increase the eigenmode cutoff <KatexInline tex="N" /> to see
+                              weighted orthogonal projections converge in the{' '}
+                              <KatexInline tex="L^2_w" /> norm for Legendre and Hermite Sturm–Liouville
+                              expansions.
+                            </>
+                          ) : activeSection.visualId === 'pde-characteristics-wave' ? (
+                            <>
+                              Advance time <KatexInline tex="t" /> to watch D&apos;Alembert&apos;s
+                              left- and right-moving characteristics <KatexInline tex="x \pm ct" />{' '}
+                              separate and invert upon reflection at a fixed boundary{' '}
+                              <KatexInline tex="u(0,t) = 0" />.
+                            </>
+                          ) : activeSection.visualId === 'pde-diffusion-cartesian' ? (
+                            <>
+                              Increase dimensionless time <KatexInline tex="Dt/L^2" /> to watch
+                              high-frequency Fourier sine/cosine modes damp exponentially toward
+                              absorbing, unequal-reservoir, or insulated Neumann steady states.
+                            </>
+                          ) : activeSection.visualId === 'pde-cylindrical-spherical' ? (
+                            <>
+                              Explore spherical dielectric polarization (<KatexInline tex="\varepsilon_r" />
+                              ) governed by <KatexInline tex="P_1(\cos\theta)" /> or cylindrical
+                              drumhead zeros <KatexInline tex="J_m(\alpha_{mn} r/R)" />.
+                            </>
+                          ) : activeSection.visualId === 'pde-greens-transforms' ? (
+                            <>
+                              Track the widening Gaussian heat kernel{' '}
+                              <KatexInline tex="\sigma = \sqrt{2Dt}" /> and Cottrell error-function
+                              profile, or drag source coordinate <KatexInline tex="\xi" /> to see
+                              the unit slope kink of <KatexInline tex="G(x, \xi)" />.
+                            </>
+                          ) : activeSection.visualId === 'complex-analytic-conformal' ? (
+                            <>
+                              Compare Cartesian coordinate grids before and after{' '}
+                              <KatexInline tex="w = f(z)" /> to verify <KatexInline tex="90^\circ" />{' '}
+                              angle preservation everywhere <KatexInline tex="f'(z) \neq 0" />.
+                            </>
+                          ) : activeSection.visualId === 'complex-cauchy-contours' ? (
+                            <>
+                              Drag the circle center and radius to move the contour{' '}
+                              <KatexInline tex="\gamma" /> across the simple poles{' '}
+                              <KatexInline tex="z = \pm 1" /> and watch{' '}
+                              <KatexInline tex="\oint_\gamma (z^2 - 1)^{-1}\,dz" /> jump by{' '}
+                              <KatexInline tex="2\pi i\,\sum\operatorname{Res}" />.
+                            </>
+                          ) : activeSection.visualId === 'complex-laurent-residues' ? (
+                            <>
+                              Switch between the inner Taylor disk <KatexInline tex="|z| < 1" />,
+                              middle annulus <KatexInline tex="1 < |z| < 3" />, and outer region{' '}
+                              <KatexInline tex="|z| > 3" /> to compare partial sums against the
+                              exact rational function.
+                            </>
+                          ) : activeSection.visualId === 'complex-contour-applications' ? (
+                            <>
+                              Flip the sign of <KatexInline tex="a" /> to switch Jordan&apos;s
+                              semicircular closure between upper and lower half-planes, or sweep
+                              Lorentzian dispersion <KatexInline tex="\chi'(\omega)" /> vs.
+                              absorption <KatexInline tex="\chi''(\omega)" />.
+                            </>
+                          ) : activeSection.visualId === 'prob-combinatorics-bayes' ? (
+                            <>
+                              Adjust particle count <KatexInline tex="N" /> to see the binomial
+                              microstate multiplicity <KatexInline tex="\Omega(n_1)" /> sharpen, or
+                              tune test sensitivity and specificity to update Bayesian posteriors.
+                            </>
+                          ) : activeSection.visualId === 'prob-distributions-moments' ? (
+                            <>
+                              Increase trial count <KatexInline tex="N" /> at fixed{' '}
+                              <KatexInline tex="\lambda = Np" /> to watch the Binomial converge to
+                              Poisson, or vary <KatexInline tex="a = \sqrt{k_B T / m}" /> in the
+                              Maxwell–Boltzmann speed distribution.
+                            </>
+                          ) : activeSection.visualId === 'prob-clt-boltzmann' ? (
+                            <>
+                              Convolve <KatexInline tex="N" /> uniform variables to watch the
+                              standardized sum <KatexInline tex="Z_N" /> collapse onto{' '}
+                              <KatexInline tex="\mathcal{N}(0, 1)" />, or raise dimensionless
+                              temperature <KatexInline tex="k_B T / \varepsilon" /> in the Boltzmann
+                              ladder.
+                            </>
+                          ) : activeSection.visualId === 'prob-regression-errors' ? (
+                            <>
+                              Adjust measurement noise <KatexInline tex="\sigma_y" /> to watch the
+                              ordinary least-squares line, residual scatter, and propagated slope/intercept
+                              uncertainties <KatexInline tex="(\hat{m} \pm \sigma_m,\; \hat{b} \pm \sigma_b)" />{' '}
+                              update live.
+                            </>
                           ) : activeSection.visualId === 'taylor-series-approximation' ? (
                             <>
                               Increase the polynomial degree <KatexInline tex="N" /> and move the
@@ -956,6 +1447,13 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               <KatexInline tex="S_N" /> bracket the exact limit{' '}
                               <KatexInline tex="S_{\infty}" /> inside the Leibniz error band{' '}
                               <KatexInline tex="|S_{\infty} - S_N| \le |a_{N+1}|" />.
+                            </>
+                          ) : activeSection.visualId === 'convergence-tests-comparison' ? (
+                            <>
+                              Vary the exponent <KatexInline tex="p" /> and cutoff index{' '}
+                              <KatexInline tex="N" /> to compare the divergent harmonic series (
+                              <KatexInline tex="p = 1" />) against convergent{' '}
+                              <KatexInline tex="p" />-series (<KatexInline tex="p > 1" />).
                             </>
                           ) : (
                             <>
@@ -975,9 +1473,9 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                       activeSection.workedExamples.length > 0 && (
                         <section
                           id="lecture-examples"
-                          className="mt-9 border-t border-slate-200 pt-8 dark:border-slate-800"
+                          className="mt-9 scroll-mt-24 border-t border-slate-200 pt-8 dark:border-slate-800"
                         >
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                                 Worked Examples
@@ -987,6 +1485,23 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                                 derivation to verify every algebraic transition.
                               </p>
                             </div>
+                            <button
+                              type="button"
+                              onClick={toggleAllExampleSolutions}
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 print:hidden"
+                            >
+                              {allExamplesOpen ? (
+                                <>
+                                  <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                                  Collapse Worked Solutions
+                                </>
+                              ) : (
+                                <>
+                                  <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                                  Expand Worked Solutions
+                                </>
+                              )}
+                            </button>
                           </div>
 
                           <div className="mt-6 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
@@ -1082,14 +1597,47 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                 {/* MODE 2: PRACTICE PROBLEMS (Paul's Online Math Notes Dedicated Practice Page) */}
                 {lectureMode === 'practice' && (
                   <div className="mt-6">
-                    <div>
-                      <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                        Practice Problems: § {activeSection.sectionCode}
-                      </h3>
-                      <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                        Work through each problem completely before opening the hint or solution.
-                        Every problem corresponds directly to the techniques in the lecture notes.
-                      </p>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                          Practice Problems: § {activeSection.sectionCode}
+                        </h3>
+                        <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+                          Work through each problem completely before opening the hint or solution.
+                          Every problem corresponds directly to the techniques in the lecture notes.
+                        </p>
+                      </div>
+                      {practiceProblems.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-2 print:hidden">
+                          {practiceWithHints.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={toggleAllPracticeHints}
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                            >
+                              <Lightbulb className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                              {allPracticeHintsOpen ? 'Hide All Hints' : 'Show All Hints'}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={toggleAllPracticeSolutions}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            {allPracticeSolutionsOpen ? (
+                              <>
+                                <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                                Collapse Solutions
+                              </>
+                            ) : (
+                              <>
+                                <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                                Expand Solutions
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      )}
                     </div>
 
                     <div className="mt-6 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
@@ -1292,7 +1840,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     Chapter Context
                   </h3>
                   <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                    <LatexInlineText text={activeChapter.subtitle} />
+                    <LatexInlineText text={activeChapterMeta.subtitle} />
                   </p>
                 </div>
 
@@ -1317,6 +1865,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                 <button
                   type="button"
                   onClick={() => selectSection(prevSection.id)}
+                  title={`Previous section: § ${prevSection.sectionCode} (Left Arrow)`}
                   className="inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1328,11 +1877,16 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                 <div />
               )}
 
+              <span className="hidden text-xs text-slate-400 dark:text-slate-500 xl:inline">
+                Use ← / → keys to step sections
+              </span>
+
               {nextSection && (
                 <button
                   type="button"
                   onClick={() => selectSection(nextSection.id)}
-                  className="ml-auto inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
+                  title={`Next section: § ${nextSection.sectionCode} (Right Arrow)`}
+                  className="ml-auto inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300 xl:ml-0"
                 >
                   <span className="truncate">
                     Next: § {nextSection.sectionCode} <LatexInlineText text={nextSection.title} />

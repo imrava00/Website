@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
 import { PiOrbitalViewer3D, type PiAtom3D, type PiBond3D } from './PiOrbitalViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface AtomNode {
   id: number;
@@ -863,18 +864,20 @@ export function HuckelMoSection() {
 
           {/* Right Stage: 3D Structure Orbital on Top + Energy Ladder & Coulson Metrics + KPI Grid */}
           <div className="lg:col-span-8 space-y-6">
-            <PiOrbitalViewer3D
-              moleculeName={preset.label}
-              formulaTex={preset.formulaTex}
-              levelLabelTex={`\\psi_{${safeMoIdx + 1}}`}
-              energyTex={`E_{${safeMoIdx + 1}} = \\alpha ${
-                selectedMo.xVal >= 0 ? '+' : '-'
-              } ${Math.abs(selectedMo.xVal).toFixed(3)}\\beta`}
-              badgeText={selectedBadge}
-              nodalCount={nodalFlipCount}
-              atoms={huckel3D.atoms}
-              bonds={huckel3D.bonds}
-            />
+            <Viewer3DErrorBoundary viewerName="3D Huckel pi-orbital viewer" resetKey={preset.label}>
+              <PiOrbitalViewer3D
+                moleculeName={preset.label}
+                formulaTex={preset.formulaTex}
+                levelLabelTex={`\\psi_{${safeMoIdx + 1}}`}
+                energyTex={`E_{${safeMoIdx + 1}} = \\alpha ${
+                  selectedMo.xVal >= 0 ? '+' : '-'
+                } ${Math.abs(selectedMo.xVal).toFixed(3)}\\beta`}
+                badgeText={selectedBadge}
+                nodalCount={nodalFlipCount}
+                atoms={huckel3D.atoms}
+                bonds={huckel3D.bonds}
+              />
+            </Viewer3DErrorBoundary>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {/* Left Chart: Energy Diagram + Frost-Musulin Circle */}

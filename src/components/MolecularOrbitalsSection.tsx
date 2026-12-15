@@ -14,6 +14,7 @@ import { MoAxialProfile } from './MoAxialProfile';
 import { MoEnergyDiagram, type SpMixingMode } from './MoEnergyDiagram';
 import { MoRedoxPanel } from './MoRedoxPanel';
 import { MoViewer3D } from './MoViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 export function MolecularOrbitalsSection() {
   const [selectedId, setSelectedId] = useState<string>('o2');
@@ -211,11 +212,13 @@ export function MolecularOrbitalsSection() {
 
           {/* Right Column: 3D LCAO Isosurface Viewer + Axial Profile */}
           <div className="lg:col-span-6">
-            <MoViewer3D
-              diatomic={diatomic}
-              moLevel={selectedMo}
-              halfBond={bondDistance / 2}
-            />
+            <Viewer3DErrorBoundary viewerName="3D molecular orbital viewer" resetKey={diatomic.id}>
+              <MoViewer3D
+                diatomic={diatomic}
+                moLevel={selectedMo}
+                halfBond={bondDistance / 2}
+              />
+            </Viewer3DErrorBoundary>
 
             <MoAxialProfile
               diatomic={diatomic}

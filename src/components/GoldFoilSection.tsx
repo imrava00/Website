@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { GoldFoilViewer3D, type AlphaTrack3D } from './GoldFoilViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface TargetFoil {
   id: 'au' | 'ag' | 'al';
@@ -282,17 +283,19 @@ export function GoldFoilSection() {
             </span>
           </div>
 
-          <GoldFoilViewer3D
-            model={model}
-            foilId={foilId}
-            foilSymbol={activeFoil.symbol}
-            foilColor={activeFoil.color}
-            foilZ={activeFoil.z}
-            energyMeV={energyMeV}
-            detectorAngle={detectorAngle}
-            isRunning={isRunning}
-            recentTracks={recentTracks}
-          />
+          <Viewer3DErrorBoundary viewerName="3D gold foil scattering viewer" className="mt-4">
+            <GoldFoilViewer3D
+              model={model}
+              foilId={foilId}
+              foilSymbol={activeFoil.symbol}
+              foilColor={activeFoil.color}
+              foilZ={activeFoil.z}
+              energyMeV={energyMeV}
+              detectorAngle={detectorAngle}
+              isRunning={isRunning}
+              recentTracks={recentTracks}
+            />
+          </Viewer3DErrorBoundary>
         </div>
       </div>
 

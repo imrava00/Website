@@ -1,8 +1,11 @@
-import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import { ChevronDown, ChevronRight, Lightbulb, CheckCircle2 } from 'lucide-react';
-import { ChemDiagram } from './ChemDiagram';
 import { KatexInline } from './KatexInline';
+
+const ChemDiagram = lazy(() =>
+  import('./ChemDiagram').then((m) => ({ default: m.ChemDiagram }))
+);
 
 function sanitizeMathTex(tex: string): string {
   return tex.replace(/\\label\{[^}]*\}/g, '').trim();
@@ -1240,11 +1243,17 @@ function BlockList({
         }
         if (node.type === 'chemdiagram') {
           return (
-            <ChemDiagram
+            <Suspense
               key={idx}
-              diagramId={node.diagramId}
-              caption={node.caption}
-            />
+              fallback={
+                <div className="my-3 h-36 animate-pulse rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900" />
+              }
+            >
+              <ChemDiagram
+                diagramId={node.diagramId}
+                caption={node.caption}
+              />
+            </Suspense>
           );
         }
         if (node.type === 'list') {

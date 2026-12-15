@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { CheckCircle2, Pause, Play, Plus, RotateCcw, Zap } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { OilDropViewer3D } from './OilDropViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 const G = 9.80665;
 const RHO_OIL = 860; // kg/m^3
@@ -279,17 +280,19 @@ export function OilDropSection() {
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
             {/* 3D Condenser Chamber + Reticle View */}
-            <OilDropViewer3D
-              dropletId={activeDroplet.id}
-              radiusUm={activeDroplet.radiusUm}
-              quantumN={quantumN}
-              plateVoltage={plateVoltage}
-              fieldEnabled={fieldEnabled}
-              dropYMm={dropYMm}
-              weightN={physics.weightN}
-              electricForceN={physics.electricForceN}
-              isBalanced={physics.isBalanced}
-            />
+            <Viewer3DErrorBoundary viewerName="3D Millikan condenser chamber" className="md:col-span-7">
+              <OilDropViewer3D
+                dropletId={activeDroplet.id}
+                radiusUm={activeDroplet.radiusUm}
+                quantumN={quantumN}
+                plateVoltage={plateVoltage}
+                fieldEnabled={fieldEnabled}
+                dropYMm={dropYMm}
+                weightN={physics.weightN}
+                electricForceN={physics.electricForceN}
+                isBalanced={physics.isBalanced}
+              />
+            </Viewer3DErrorBoundary>
 
             {/* Quantization Ledger */}
             <div className="flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 md:col-span-5">

@@ -2,7 +2,7 @@ import type { PageId } from '../App';
 
 export type ChemistryToolId = Exclude<
   PageId,
-  'about' | 'mentorship' | 'problem-sets' | 'admin' | 'chemistry-tools'
+  'about' | 'mentorship' | 'problem-sets' | 'math-foundation' | 'admin' | 'chemistry-tools'
 >;
 export type ToolCategory = 'lab' | 'theoretical';
 
@@ -487,4 +487,474 @@ export function getToolCurriculum(id: ChemistryToolId): EnrichedToolEntry {
     throw new Error(`Unknown chemistry tool id: ${id}`);
   }
   return tool;
+}
+
+export interface MathBackgroundLink {
+  sectionId: string;
+  sectionCode: string;
+  label: string;
+  tooltip: string;
+}
+
+const MATH_BACKGROUND_BY_TOOL: Partial<Record<ChemistryToolId, MathBackgroundLink[]>> = {
+  'cathode-ray': [
+    {
+      sectionId: '9-1',
+      sectionCode: '9.1',
+      label: 'First-Order ODEs',
+      tooltip: 'Equations of motion in crossed electric and magnetic fields',
+    },
+    {
+      sectionId: '7-1',
+      sectionCode: '7.1',
+      label: 'Cross Products & Curves',
+      tooltip: 'Lorentz force vector geometry and cyclotron trajectories',
+    },
+  ],
+  'gold-foil': [
+    {
+      sectionId: '6-3',
+      sectionCode: '6.3',
+      label: 'Spherical Integrals',
+      tooltip: 'Solid angle differential cross-section dσ/dΩ',
+    },
+    {
+      sectionId: '4-4',
+      sectionCode: '4.4',
+      label: 'Polar Geometry',
+      tooltip: 'Impact parameter and scattering angle transformations',
+    },
+  ],
+  'oil-drop': [
+    {
+      sectionId: '9-1',
+      sectionCode: '9.1',
+      label: 'Separable & Linear ODEs',
+      tooltip: 'Stokes drag relaxation and terminal velocity',
+    },
+  ],
+  'flame-test': [
+    {
+      sectionId: '8-4',
+      sectionCode: '8.4',
+      label: 'Fourier Spectra',
+      tooltip: 'Discrete emission lines and spectral frequency decomposition',
+    },
+  ],
+  spectrophotometry: [
+    {
+      sectionId: '8-4',
+      sectionCode: '8.4',
+      label: 'Fourier Transforms',
+      tooltip: 'Monochromator bandwidth and continuous absorption spectra',
+    },
+    {
+      sectionId: '16-4',
+      sectionCode: '16.4',
+      label: 'Least-Squares Regression',
+      tooltip: 'Beer–Lambert calibration curve fitting and uncertainty',
+    },
+  ],
+  'rydberg-spectroscopy': [
+    {
+      sectionId: '8-4',
+      sectionCode: '8.4',
+      label: 'Fourier Spectra',
+      tooltip: 'Optical dispersion and spectral line resolution',
+    },
+    {
+      sectionId: '13-4',
+      sectionCode: '13.4',
+      label: 'Hydrogen Radial States',
+      tooltip: 'Quantum origin of the Rydberg energy levels',
+    },
+  ],
+  titration: [
+    {
+      sectionId: '4-1',
+      sectionCode: '4.1',
+      label: 'Derivatives & Inflection',
+      tooltip: 'First and second derivatives locating the equivalence point',
+    },
+    {
+      sectionId: '5-4',
+      sectionCode: '5.4',
+      label: 'Equilibrium Extrema',
+      tooltip: 'Charge-balance and acid–base speciation equations',
+    },
+  ],
+  'distillation-lab': [
+    {
+      sectionId: '5-1',
+      sectionCode: '5.1',
+      label: 'Exact Differentials',
+      tooltip: 'Chemical potential and Clausius–Clapeyron phase equilibrium',
+    },
+    {
+      sectionId: '5-3',
+      sectionCode: '5.3',
+      label: 'Thermodynamic Jacobians',
+      tooltip: 'Raoult and Antoine vapor–liquid equilibrium transformations',
+    },
+  ],
+  'chromatography-lab': [
+    {
+      sectionId: '8-5',
+      sectionCode: '8.5',
+      label: 'Convolution & Gaussians',
+      tooltip: 'Plate theory convolution and Gaussian elution peaks',
+    },
+    {
+      sectionId: '14-2',
+      sectionCode: '14.2',
+      label: '1D Diffusion PDE',
+      tooltip: 'Longitudinal band broadening in porous columns',
+    },
+  ],
+  'gas-laws': [
+    {
+      sectionId: '5-1',
+      sectionCode: '5.1',
+      label: 'Thermodynamic Differentials',
+      tooltip: 'Equation of state partial derivatives and P–V work',
+    },
+    {
+      sectionId: '12-3',
+      sectionCode: '12.3',
+      label: 'Error Function',
+      tooltip: 'Maxwell–Boltzmann molecular speed tail integrals',
+    },
+    {
+      sectionId: '16-2',
+      sectionCode: '16.2',
+      label: 'Moments & Distributions',
+      tooltip: 'Mean, RMS, and most-probable gas speeds',
+    },
+  ],
+  calorimetry: [
+    {
+      sectionId: '5-3',
+      sectionCode: '5.3',
+      label: 'Thermodynamic Derivatives',
+      tooltip: 'Constant-pressure vs. constant-volume heat capacity relations',
+    },
+    {
+      sectionId: '16-4',
+      sectionCode: '16.4',
+      label: 'Error Propagation',
+      tooltip: 'Thermogram linear extrapolation and ΔH uncertainty',
+    },
+  ],
+  'kinetics-lab': [
+    {
+      sectionId: '9-1',
+      sectionCode: '9.1',
+      label: 'Integrated Rate ODEs',
+      tooltip: 'First- and second-order concentration decay laws',
+    },
+    {
+      sectionId: '9-5',
+      sectionCode: '9.5',
+      label: 'Linear ODE Systems',
+      tooltip: 'Consecutive and reversible reaction networks via matrix exponentials',
+    },
+    {
+      sectionId: '9-6',
+      sectionCode: '9.6',
+      label: 'Runge–Kutta Integrators',
+      tooltip: 'Numerical time-stepping for nonlinear kinetic rate laws',
+    },
+  ],
+  'galvanic-cell': [
+    {
+      sectionId: '7-3',
+      sectionCode: '7.3',
+      label: 'Scalar Potentials',
+      tooltip: 'Electrochemical potential work along reversible paths',
+    },
+    {
+      sectionId: '5-1',
+      sectionCode: '5.1',
+      label: 'Total Differentials',
+      tooltip: 'Gibbs free energy differential and the Nernst equation',
+    },
+  ],
+  'electrolysis-lab': [
+    {
+      sectionId: '4-2',
+      sectionCode: '4.2',
+      label: 'Definite Integrals',
+      tooltip: 'Integrating current I(t) over time to obtain Faradaic charge Q',
+    },
+  ],
+  'cyclic-voltammetry': [
+    {
+      sectionId: '14-4',
+      sectionCode: '14.4',
+      label: 'Diffusion Green’s Functions',
+      tooltip: 'Semi-infinite Fickian diffusion and the Cottrell/Randles–Ševčík response',
+    },
+    {
+      sectionId: '15-1',
+      sectionCode: '15.1',
+      label: 'Complex Impedance & Mapping',
+      tooltip: 'Analytic Warburg impedance and boundary geometry',
+    },
+  ],
+  'periodic-table': [
+    {
+      sectionId: '13-4',
+      sectionCode: '13.4',
+      label: 'Hydrogenic Shell States',
+      tooltip: 'Quantum numbers (n, l, m) underpinning periodic shell structure',
+    },
+  ],
+  'equation-balancer': [
+    {
+      sectionId: '3-2',
+      sectionCode: '3.2',
+      label: 'Linear Systems & RREF',
+      tooltip: 'Stoichiometric null-space kernel via reduced row echelon form',
+    },
+  ],
+  'slater-shielding': [
+    {
+      sectionId: '1-2',
+      sectionCode: '1.2',
+      label: 'Convergence & Screening',
+      tooltip: 'Asymptotic radial decay of Slater-type orbitals',
+    },
+    {
+      sectionId: '6-3',
+      sectionCode: '6.3',
+      label: 'Spherical Integrals',
+      tooltip: 'Radial probability density P(r) = 4πr²|R(r)|²',
+    },
+    {
+      sectionId: '13-4',
+      sectionCode: '13.4',
+      label: 'Laguerre Radial States',
+      tooltip: 'Comparison of exact hydrogenic radial nodes and Slater orbitals',
+    },
+  ],
+  'particle-box': [
+    {
+      sectionId: '9-2',
+      sectionCode: '9.2',
+      label: 'Second-Order ODEs',
+      tooltip: '1D Schrödinger eigenvalue boundary-value equation',
+    },
+    {
+      sectionId: '14-1',
+      sectionCode: '14.1',
+      label: 'Standing Wave Modes',
+      tooltip: 'Quantized spatial eigenmodes and dispersion relations',
+    },
+    {
+      sectionId: '8-1',
+      sectionCode: '8.1',
+      label: 'Orthogonal Sine Basis',
+      tooltip: 'Fourier expansion and orthogonality of box eigenstates',
+    },
+  ],
+  'atomic-orbitals': [
+    {
+      sectionId: '13-3',
+      sectionCode: '13.3',
+      label: 'Spherical Harmonics',
+      tooltip: 'Associated Legendre polynomials and angular orbital lobes Y_lm',
+    },
+    {
+      sectionId: '13-4',
+      sectionCode: '13.4',
+      label: 'Laguerre Radial States',
+      tooltip: 'Associated Laguerre radial wavefunctions R_nl(r)',
+    },
+    {
+      sectionId: '6-3',
+      sectionCode: '6.3',
+      label: 'Spherical Coordinates',
+      tooltip: 'Normalization and expectation values ⟨r⟩ over spherical shells',
+    },
+  ],
+  'morse-oscillator': [
+    {
+      sectionId: '1-4',
+      sectionCode: '1.4',
+      label: 'Taylor Expansions',
+      tooltip: 'Harmonic quadratic expansion and cubic/quartic anharmonicity',
+    },
+    {
+      sectionId: '13-1',
+      sectionCode: '13.1',
+      label: 'Hermite Polynomials',
+      tooltip: 'Series solution of the quantum harmonic oscillator baseline',
+    },
+    {
+      sectionId: '9-2',
+      sectionCode: '9.2',
+      label: 'Oscillator ODEs',
+      tooltip: 'Second-order vibrational eigenvalue equation',
+    },
+  ],
+  'molecular-geometry': [
+    {
+      sectionId: '3-1',
+      sectionCode: '3.1',
+      label: 'Symmetry Matrices',
+      tooltip: 'Point-group rotation and reflection matrix representations',
+    },
+    {
+      sectionId: '11-3',
+      sectionCode: '11.3',
+      label: 'Metric & Bond Geometry',
+      tooltip: 'Internal bond-length and valence-angle vector metrics',
+    },
+    {
+      sectionId: '13-3',
+      sectionCode: '13.3',
+      label: 'Multipole Harmonics',
+      tooltip: 'Molecular dipole and quadrupole angular expansions',
+    },
+  ],
+  'molecular-orbitals': [
+    {
+      sectionId: '3-3',
+      sectionCode: '3.3',
+      label: 'Inner Products',
+      tooltip: 'LCAO overlap integrals S_ij and orbital orthogonalization',
+    },
+    {
+      sectionId: '3-4',
+      sectionCode: '3.4',
+      label: 'Matrix Diagonalization',
+      tooltip: 'Solving the secular equation HC = SCE for MO energies',
+    },
+    {
+      sectionId: '11-1',
+      sectionCode: '11.1',
+      label: 'Index Notation',
+      tooltip: 'Einstein summation over atomic orbital basis expansions',
+    },
+  ],
+  'huckel-mo': [
+    {
+      sectionId: '3-4',
+      sectionCode: '3.4',
+      label: 'Eigenvalues & Diagonalization',
+      tooltip: 'Topological Hückel matrix diagonalization for π-orbital energies',
+    },
+    {
+      sectionId: '2-2',
+      sectionCode: '2.2',
+      label: 'Roots of Unity',
+      tooltip: 'Circulant cyclic polyenes and the Frost circle construction',
+    },
+    {
+      sectionId: '10-4',
+      sectionCode: '10.4',
+      label: 'Rayleigh–Ritz Variational',
+      tooltip: 'Variational derivation of linear combination orbital coefficients',
+    },
+  ],
+  'crystal-field': [
+    {
+      sectionId: '1-3',
+      sectionCode: '1.3',
+      label: 'Alternating Lattice Sums',
+      tooltip: 'Madelung-type electrostatic ligand series',
+    },
+    {
+      sectionId: '11-2',
+      sectionCode: '11.2',
+      label: 'Rotated d-Orbital Tensors',
+      tooltip: 'Coordinate transformation of quadratic d-orbital basis functions',
+    },
+    {
+      sectionId: '13-3',
+      sectionCode: '13.3',
+      label: 'Spherical Harmonics',
+      tooltip: 'Octahedral and tetrahedral crystal-field multipole expansion',
+    },
+  ],
+  hsab: [
+    {
+      sectionId: '5-4',
+      sectionCode: '5.4',
+      label: 'Variational Extrema',
+      tooltip: 'DFT electronegativity equalization χ = −(∂E/∂N)_v and hardness η',
+    },
+    {
+      sectionId: '10-4',
+      sectionCode: '10.4',
+      label: 'Perturbation & Variational Bounds',
+      tooltip: 'Klopman–Salem frontier orbital perturbation energy',
+    },
+  ],
+  'dewar-chatt-duncanson': [
+    {
+      sectionId: '3-4',
+      sectionCode: '3.4',
+      label: 'Two-State Diagonalization',
+      tooltip: 'σ-donation and π*-backbonding frontier orbital mixing',
+    },
+    {
+      sectionId: '11-2',
+      sectionCode: '11.2',
+      label: 'Tensor Symmetry',
+      tooltip: 'Orbital symmetry matching under rotation around the metal–alkene axis',
+    },
+  ],
+  'thermodynamics-phase': [
+    {
+      sectionId: '5-1',
+      sectionCode: '5.1',
+      label: 'Exact Differentials & Maxwell',
+      tooltip: 'Thermodynamic potentials G, H, A, U and Maxwell relations',
+    },
+    {
+      sectionId: '5-2',
+      sectionCode: '5.2',
+      label: 'Chain Rule & Cyclic Identities',
+      tooltip: 'Gibbs–Helmholtz and van’t Hoff temperature derivatives',
+    },
+    {
+      sectionId: '5-3',
+      sectionCode: '5.3',
+      label: 'Thermodynamic Jacobians',
+      tooltip: 'Systematic conversion between (T,P) and (S,V) partial derivatives',
+    },
+  ],
+  'speciation-equilibria': [
+    {
+      sectionId: '5-4',
+      sectionCode: '5.4',
+      label: 'Lagrange Multipliers',
+      tooltip: 'Minimizing Gibbs free energy subject to mass and charge conservation',
+    },
+    {
+      sectionId: '16-1',
+      sectionCode: '16.1',
+      label: 'Normalized State Fractions',
+      tooltip: 'Partition-function weighting of protonation microstates α_k(pH)',
+    },
+  ],
+  'pourbaix-diagram': [
+    {
+      sectionId: '5-1',
+      sectionCode: '5.1',
+      label: 'Gibbs–Nernst Differentials',
+      tooltip: 'Linear stability boundary slopes dE/d(pH) = −(2.303RT/F)(m/n)',
+    },
+    {
+      sectionId: '7-4',
+      sectionCode: '7.4',
+      label: 'Domain Boundaries',
+      tooltip: 'Lower-envelope potential surfaces and phase-boundary lines',
+    },
+  ],
+};
+
+export function getToolMathBackground(id: ChemistryToolId): MathBackgroundLink[] {
+  return MATH_BACKGROUND_BY_TOOL[id] ?? [];
 }

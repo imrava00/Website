@@ -7,6 +7,7 @@ import {
   type BandState3D,
   type FractionTubeState,
 } from './ChromatographyViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface AnalyteSpec {
   id: string;
@@ -543,14 +544,16 @@ export function ChromatographySection() {
                 </div>
               </div>
 
-              <ChromatographyViewer3D
-                bands={bands3D}
-                tubes={physics.tubes}
-                activeTubeIndex={physics.activeTubeIndex}
-                elutedVolumeMl={elutedMl}
-                isRunning={isRunning}
-                solventPolarityPct={modifierPct}
-              />
+              <Viewer3DErrorBoundary viewerName="3D chromatography column viewer">
+                <ChromatographyViewer3D
+                  bands={bands3D}
+                  tubes={physics.tubes}
+                  activeTubeIndex={physics.activeTubeIndex}
+                  elutedVolumeMl={elutedMl}
+                  isRunning={isRunning}
+                  solventPolarityPct={modifierPct}
+                />
+              </Viewer3DErrorBoundary>
             </div>
 
             {/* UV Chromatogram */}

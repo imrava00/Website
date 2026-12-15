@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { PageId } from '../App';
 import { PageHeader } from './PageHeader';
+import { ErrorBoundary } from './ErrorBoundary';
+import { stripLatex } from '../utils/latexText';
 import {
   ALL_CHAPTERS,
   CHEMISTRY_TOOLS,
@@ -213,7 +215,7 @@ function CategoryOverviewSection({
     const base =
       chapterFilter === 'all' ? tools : tools.filter((t) => t.chapterId === chapterFilter);
     return sortOrder === 'alphabetical'
-      ? [...base].sort((a, b) => a.title.localeCompare(b.title))
+      ? [...base].sort((a, b) => stripLatex(a.title).localeCompare(stripLatex(b.title)))
       : base;
   }, [tools, chapterFilter, sortOrder]);
 
@@ -388,10 +390,12 @@ export function ChemistryToolsSection({
   const normalizedQuery = switcherQuery.trim().toLowerCase();
   const matchesQuery = (tool: EnrichedToolEntry) => {
     if (!normalizedQuery) return true;
-    const cleanScope = tool.scopeMeta.replace(/[\\${}]/g, '').toLowerCase();
-    const cleanSublabel = tool.sublabel.replace(/[\\${}]/g, '').toLowerCase();
+    const cleanTitle = stripLatex(tool.title).toLowerCase();
+    const cleanScope = stripLatex(tool.scopeMeta).toLowerCase();
+    const cleanSublabel = stripLatex(tool.sublabel).toLowerCase();
     const chapterText = `chapter ${tool.chapterNumber} ${tool.chapterTitle}`.toLowerCase();
     return (
+      cleanTitle.includes(normalizedQuery) ||
       tool.title.toLowerCase().includes(normalizedQuery) ||
       cleanScope.includes(normalizedQuery) ||
       tool.moduleCode.toLowerCase().includes(normalizedQuery) ||
@@ -457,8 +461,8 @@ export function ChemistryToolsSection({
                 <button
                   type="button"
                   onClick={() => onNavigate(prevTool.id)}
-                  aria-label={`Previous tool: ${prevTool.title}`}
-                  title={`Previous: ${prevTool.title}`}
+                  aria-label={`Previous tool: ${stripLatex(prevTool.title)}`}
+                  title={`Previous: ${stripLatex(prevTool.title)}`}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -708,8 +712,8 @@ export function ChemistryToolsSection({
                 <button
                   type="button"
                   onClick={() => onNavigate(nextTool.id)}
-                  aria-label={`Next tool: ${nextTool.title}`}
-                  title={`Next: ${nextTool.title}`}
+                  aria-label={`Next tool: ${stripLatex(nextTool.title)}`}
+                  title={`Next: ${stripLatex(nextTool.title)}`}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -849,44 +853,51 @@ export function ChemistryToolsSection({
           </section>
         </>
       ) : (
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-              <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
-            </div>
-          }
+        <ErrorBoundary
+          resetKey={activePage}
+          title="Simulation Viewport Interrupted"
+          description="This simulation encountered an error while rendering. Use the tool switcher above to open another module or retry."
+          retryLabel="Retry Module"
         >
-          {activePage === 'periodic-table' && <PeriodicTableSection />}
-          {activePage === 'atomic-orbitals' && <AtomicOrbitalsSection />}
-          {activePage === 'molecular-orbitals' && <MolecularOrbitalsSection />}
-          {activePage === 'molecular-geometry' && <VseprWorkbench />}
-          {activePage === 'hsab' && <HsabSection />}
-          {activePage === 'crystal-field' && <CrystalFieldSection />}
-          {activePage === 'cathode-ray' && <CathodeRaySection />}
-          {activePage === 'gold-foil' && <GoldFoilSection />}
-          {activePage === 'oil-drop' && <OilDropSection />}
-          {activePage === 'titration' && <TitrationSection />}
-          {activePage === 'spectrophotometry' && <SpectrophotometrySection />}
-          {activePage === 'calorimetry' && <CalorimetrySection />}
-          {activePage === 'galvanic-cell' && <GalvanicCellSection />}
-          {activePage === 'flame-test' && <FlameTestSection />}
-          {activePage === 'gas-laws' && <GasLawsSection />}
-          {activePage === 'kinetics-lab' && <KineticsSection />}
-          {activePage === 'electrolysis-lab' && <ElectrolysisSection />}
-          {activePage === 'distillation-lab' && <DistillationSection />}
-          {activePage === 'chromatography-lab' && <ChromatographySection />}
-          {activePage === 'equation-balancer' && <EquationBalancerSection />}
-          {activePage === 'morse-oscillator' && <MorseOscillatorSection />}
-          {activePage === 'thermodynamics-phase' && <ThermodynamicsSection />}
-          {activePage === 'speciation-equilibria' && <SpeciationSection />}
-          {activePage === 'pourbaix-diagram' && <PourbaixSection />}
-          {activePage === 'dewar-chatt-duncanson' && <DewarChattSection />}
-          {activePage === 'particle-box' && <ParticleBoxSection />}
-          {activePage === 'huckel-mo' && <HuckelMoSection />}
-          {activePage === 'rydberg-spectroscopy' && <RydbergPrismSection />}
-          {activePage === 'cyclic-voltammetry' && <CyclicVoltammetrySection />}
-          {activePage === 'slater-shielding' && <SlaterShieldingSection />}
-        </Suspense>
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+                <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+              </div>
+            }
+          >
+            {activePage === 'periodic-table' && <PeriodicTableSection />}
+            {activePage === 'atomic-orbitals' && <AtomicOrbitalsSection />}
+            {activePage === 'molecular-orbitals' && <MolecularOrbitalsSection />}
+            {activePage === 'molecular-geometry' && <VseprWorkbench />}
+            {activePage === 'hsab' && <HsabSection />}
+            {activePage === 'crystal-field' && <CrystalFieldSection />}
+            {activePage === 'cathode-ray' && <CathodeRaySection />}
+            {activePage === 'gold-foil' && <GoldFoilSection />}
+            {activePage === 'oil-drop' && <OilDropSection />}
+            {activePage === 'titration' && <TitrationSection />}
+            {activePage === 'spectrophotometry' && <SpectrophotometrySection />}
+            {activePage === 'calorimetry' && <CalorimetrySection />}
+            {activePage === 'galvanic-cell' && <GalvanicCellSection />}
+            {activePage === 'flame-test' && <FlameTestSection />}
+            {activePage === 'gas-laws' && <GasLawsSection />}
+            {activePage === 'kinetics-lab' && <KineticsSection />}
+            {activePage === 'electrolysis-lab' && <ElectrolysisSection />}
+            {activePage === 'distillation-lab' && <DistillationSection />}
+            {activePage === 'chromatography-lab' && <ChromatographySection />}
+            {activePage === 'equation-balancer' && <EquationBalancerSection />}
+            {activePage === 'morse-oscillator' && <MorseOscillatorSection />}
+            {activePage === 'thermodynamics-phase' && <ThermodynamicsSection />}
+            {activePage === 'speciation-equilibria' && <SpeciationSection />}
+            {activePage === 'pourbaix-diagram' && <PourbaixSection />}
+            {activePage === 'dewar-chatt-duncanson' && <DewarChattSection />}
+            {activePage === 'particle-box' && <ParticleBoxSection />}
+            {activePage === 'huckel-mo' && <HuckelMoSection />}
+            {activePage === 'rydberg-spectroscopy' && <RydbergPrismSection />}
+            {activePage === 'cyclic-voltammetry' && <CyclicVoltammetrySection />}
+            {activePage === 'slater-shielding' && <SlaterShieldingSection />}
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );

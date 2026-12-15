@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Flame, Pause, Play, RotateCcw, Snowflake } from 'lucide-react';
 import { CalorimetryViewer3D } from './CalorimetryViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type ExperimentId = 'hcl-naoh' | 'nh4no3' | 'cacl2' | 'mg-hcl';
 
@@ -429,16 +430,18 @@ export function CalorimetrySection() {
         {/* Right 3D Viewer & Live Thermogram */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <CalorimetryViewer3D
-              currentTempC={currentTempC}
-              deltaTC={currentDeltaT}
-              solutionVolumeMl={waterVolumeMl}
-              reactionType={isExothermic ? 'exothermic' : 'endothermic'}
-              hasBubbles={experiment.hasBubbles}
-              isMixing={isRunning}
-              triggerCount={triggerCount}
-              experimentLabel={experiment.shortLabel}
-            />
+            <Viewer3DErrorBoundary viewerName="3D calorimetry bench viewer">
+              <CalorimetryViewer3D
+                currentTempC={currentTempC}
+                deltaTC={currentDeltaT}
+                solutionVolumeMl={waterVolumeMl}
+                reactionType={isExothermic ? 'exothermic' : 'endothermic'}
+                hasBubbles={experiment.hasBubbles}
+                isMixing={isRunning}
+                triggerCount={triggerCount}
+                experimentLabel={experiment.shortLabel}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Live Thermogram Plot */}

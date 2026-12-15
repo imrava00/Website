@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react';
 import { ToolChapterKicker } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { PourbaixViewer3D } from './PourbaixViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 import {
   buildBoundaryReaction,
   evaluatePourbaixPoint,
@@ -456,14 +457,16 @@ export function PourbaixSection() {
                 </div>
               </div>
 
-              <PourbaixViewer3D
-                preset={preset}
-                ph={ph}
-                eSheV={eSheV}
-                log10Activity={log10Activity}
-                tempK={tempK}
-                pointEval={pointEval}
-              />
+              <Viewer3DErrorBoundary viewerName="3D Pourbaix corrosion cell viewer" resetKey={preset.id}>
+                <PourbaixViewer3D
+                  preset={preset}
+                  ph={ph}
+                  eSheV={eSheV}
+                  log10Activity={log10Activity}
+                  tempK={tempK}
+                  pointEval={pointEval}
+                />
+              </Viewer3DErrorBoundary>
             </div>
 
             {/* Nearest Phase Boundary Chemical Reaction above 2D Diagram */}

@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Flame, FlaskConical, Glasses, Wind } from 'lucide-react';
 import { FlameTestViewer3D } from './FlameTestViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type CationId = 'li' | 'na' | 'k' | 'ca' | 'sr' | 'ba' | 'cu';
 
@@ -274,14 +275,16 @@ export function FlameTestSection() {
         {/* Right 3D Viewer & Line Emission Spectroscope */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <FlameTestViewer3D
-              ionSymbol={cation.symbol}
-              flameHex={displayHex}
-              airCollarOpen={airCollarOpen}
-              loopInFlame={loopInFlame}
-              cobaltFilterOn={cobaltFilterOn}
-              dominantNm={cation.dominantNm}
-            />
+            <Viewer3DErrorBoundary viewerName="3D flame test burner viewer">
+              <FlameTestViewer3D
+                ionSymbol={cation.symbol}
+                flameHex={displayHex}
+                airCollarOpen={airCollarOpen}
+                loopInFlame={loopInFlame}
+                cobaltFilterOn={cobaltFilterOn}
+                dominantNm={cation.dominantNm}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Atomic Emission Line Spectroscope */}

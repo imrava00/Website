@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Droplets, Pause, Play, RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { TitrationViewer3D } from './TitrationViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type TitrationSystemId = 'hcl-naoh' | 'acetic-naoh' | 'nh3-hcl' | 'malonic-naoh';
 type IndicatorId = 'phenolphthalein' | 'bromothymol' | 'methyl-orange' | 'universal';
@@ -581,15 +582,17 @@ export function TitrationSection() {
               </span>
             </div>
 
-            <TitrationViewer3D
-              addedVolumeMl={addedVolumeMl}
-              analyteVolumeMl={analyteVolMl}
-              currentPh={currentPh}
-              indicatorHex={appearance.hex}
-              indicatorOpacity={appearance.opacity}
-              isDripping={autoTitrate}
-              dropTriggerCount={dropTriggerCount}
-            />
+            <Viewer3DErrorBoundary viewerName="3D titration burette viewer">
+              <TitrationViewer3D
+                addedVolumeMl={addedVolumeMl}
+                analyteVolumeMl={analyteVolMl}
+                currentPh={currentPh}
+                indicatorHex={appearance.hex}
+                indicatorOpacity={appearance.opacity}
+                isDripping={autoTitrate}
+                dropTriggerCount={dropTriggerCount}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Live pH vs. Volume Titration Curve */}

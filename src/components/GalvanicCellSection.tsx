@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { ArrowLeftRight, Unplug, Zap } from 'lucide-react';
 import { GalvanicCellViewer3D } from './GalvanicCellViewer3D';
 import { KatexInline } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type HalfCellId = 'mg' | 'zn' | 'fe' | 'pb' | 'cu' | 'ag';
 
@@ -390,18 +391,20 @@ export function GalvanicCellSection() {
         {/* Right 3D Viewer & Nernst Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <GalvanicCellViewer3D
-              leftSymbol={leftCell.symbol}
-              leftMetalHex={leftCell.metalHex}
-              leftSolutionHex={leftCell.solutionHex}
-              leftConcM={leftConcM}
-              rightSymbol={rightCell.symbol}
-              rightMetalHex={rightCell.metalHex}
-              rightSolutionHex={rightCell.solutionHex}
-              rightConcM={rightConcM}
-              cellPotentialV={eCellV}
-              saltBridgeConnected={saltBridgeConnected}
-            />
+            <Viewer3DErrorBoundary viewerName="3D galvanic cell viewer">
+              <GalvanicCellViewer3D
+                leftSymbol={leftCell.symbol}
+                leftMetalHex={leftCell.metalHex}
+                leftSolutionHex={leftCell.solutionHex}
+                leftConcM={leftConcM}
+                rightSymbol={rightCell.symbol}
+                rightMetalHex={rightCell.metalHex}
+                rightSolutionHex={rightCell.solutionHex}
+                rightConcM={rightConcM}
+                cellPotentialV={eCellV}
+                saltBridgeConnected={saltBridgeConnected}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Nernst Equation Curve */}

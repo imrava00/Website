@@ -9,6 +9,7 @@ import {
   type DcdOrbitalView,
   type DcdSubstituentId,
 } from './DewarChattViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface ComplexPresetMeta {
   id: DcdComplexPresetId;
@@ -532,18 +533,20 @@ export function DewarChattSection() {
 
           {/* Right 3D Orbital Workbench + 2D MO Correlation Diagram */}
           <div className="space-y-6 lg:col-span-7">
-            <DewarChattViewer3D
-              presetId={presetId}
-              metalColorHex={preset.metalColorHex}
-              substituentId={substituentId}
-              substituentColorHex={substituent.colorHex}
-              ccLengthAng={metrics.ccLengthAng}
-              bendBackDeg={metrics.bendBackDeg}
-              sigmaWeight={metrics.sigmaWeight}
-              backbondWeight={metrics.backbondWeight}
-              orbitalView={orbitalView}
-              showFlowArrows={showFlowArrows}
-            />
+            <Viewer3DErrorBoundary viewerName="3D Dewar-Chatt-Duncanson viewer" resetKey={`${presetId}-${substituentId}`}>
+              <DewarChattViewer3D
+                presetId={presetId}
+                metalColorHex={preset.metalColorHex}
+                substituentId={substituentId}
+                substituentColorHex={substituent.colorHex}
+                ccLengthAng={metrics.ccLengthAng}
+                bendBackDeg={metrics.bendBackDeg}
+                sigmaWeight={metrics.sigmaWeight}
+                backbondWeight={metrics.backbondWeight}
+                orbitalView={orbitalView}
+                showFlowArrows={showFlowArrows}
+              />
+            </Viewer3DErrorBoundary>
 
             {/* Synchronized 2D Frontier MO & Synergistic Perturbation Diagram (HSAB-style) */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950">

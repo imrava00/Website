@@ -4,6 +4,7 @@ import { ELEMENTS } from '../data/elements';
 import { ToolChapterKicker } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { SlaterShieldingViewer3D, type SlaterShell3D } from './SlaterShieldingViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface SlaterGroup {
   id: string;
@@ -627,16 +628,18 @@ export function SlaterShieldingSection() {
 
         {/* Right 3D Electrostatic Screening Chamber */}
         <div className="space-y-2.5 lg:col-span-8">
-          <SlaterShieldingViewer3D
-            atomicNumber={atomicNumber}
-            charge={charge}
-            symbol={element.symbol}
-            targetLabel={analysis.targetGroup.label}
-            zEff={analysis.zEff}
-            sigma={analysis.sigma}
-            targetRadiusPm={analysis.bohrRadiusPm}
-            shells={viewerShells}
-          />
+          <Viewer3DErrorBoundary viewerName="3D electrostatic screening viewer" resetKey={`${atomicNumber}-${charge}`}>
+            <SlaterShieldingViewer3D
+              atomicNumber={atomicNumber}
+              charge={charge}
+              symbol={element.symbol}
+              targetLabel={analysis.targetGroup.label}
+              zEff={analysis.zEff}
+              sigma={analysis.sigma}
+              targetRadiusPm={analysis.bohrRadiusPm}
+              shells={viewerShells}
+            />
+          </Viewer3DErrorBoundary>
           <p className="px-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             <KatexProse
               text={`The $250^\\circ$ cutaway plots the revolved Slater radial probability ridges $P_{n^*}(r)$ above ($y > 0$) and the Coulomb potential well below ($y < 0$). Core screening density (amber) shifts the probed $${analysis.targetGroup.tex}$ peak outward from the unscreened bare-$Z$ wireframe ($r_{\\mathrm{bare}}$) to $r_{\\max} = ${analysis.bohrRadiusPm.toFixed(

@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Pause, Play, RotateCcw, Zap } from 'lucide-react';
 import { ElectrolysisViewer3D } from './ElectrolysisViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type ElectrolyteId = 'cuso4' | 'h2so4' | 'agno3' | 'nacl';
 type AnodeMode = 'active' | 'inert';
@@ -406,23 +407,25 @@ export function ElectrolysisSection() {
         {/* Right 3D Viewer & Live Faraday Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <ElectrolysisViewer3D
-              electrolyteId={spec.id}
-              electrolyteLabel={spec.formulaLabel}
-              anodeType={outputs.effectiveAnode}
-              currentA={currentA}
-              voltageV={outputs.voltageV}
-              elapsedTimeS={elapsedTimeS}
-              chargeC={outputs.chargeC}
-              cathodeMassG={outputs.cathodeMassG}
-              cathodeGasMl={outputs.cathodeGasMl}
-              anodeGasMl={outputs.anodeGasMl}
-              anodeGasType={outputs.anodeGasType}
-              cathodeGasType={spec.cathodeGasType}
-              platedMetal={spec.platedMetal}
-              solutionHex={spec.solutionHex}
-              isRunning={isRunning}
-            />
+            <Viewer3DErrorBoundary viewerName="3D electrolytic cell viewer">
+              <ElectrolysisViewer3D
+                electrolyteId={spec.id}
+                electrolyteLabel={spec.formulaLabel}
+                anodeType={outputs.effectiveAnode}
+                currentA={currentA}
+                voltageV={outputs.voltageV}
+                elapsedTimeS={elapsedTimeS}
+                chargeC={outputs.chargeC}
+                cathodeMassG={outputs.cathodeMassG}
+                cathodeGasMl={outputs.cathodeGasMl}
+                anodeGasMl={outputs.anodeGasMl}
+                anodeGasType={outputs.anodeGasType}
+                cathodeGasType={spec.cathodeGasType}
+                platedMetal={spec.platedMetal}
+                solutionHex={spec.solutionHex}
+                isRunning={isRunning}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Faraday Stoichiometry vs Time Chart */}

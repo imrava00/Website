@@ -118,10 +118,21 @@ const VALID_PAGES = new Set<PageId>([
   'slater-shielding',
 ]);
 
+export function getMathSectionFromHash(): string | null {
+  if (typeof window === 'undefined') return null;
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [pagePart, query = ''] = raw.split('?');
+  if (pagePart.toLowerCase() !== 'math-foundation' || !query) return null;
+  const section = new URLSearchParams(query).get('section');
+  return section ? section.trim() : null;
+}
+
 function getPageFromHash(): PageId {
   if (typeof window === 'undefined') return 'about';
-  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  const hash = (raw === 'competitions' ? 'mentorship' : raw) as PageId;
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [pagePart] = raw.split('?');
+  const normalized = pagePart.toLowerCase();
+  const hash = (normalized === 'competitions' ? 'mentorship' : normalized) as PageId;
   return VALID_PAGES.has(hash) ? hash : 'about';
 }
 

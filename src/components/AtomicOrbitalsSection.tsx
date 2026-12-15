@@ -13,6 +13,7 @@ import { OrbitalCrossSection2D } from './OrbitalCrossSection2D';
 import { OrbitalSubshellPanel } from './OrbitalSubshellPanel';
 import { OrbitalViewer3D } from './OrbitalViewer3D';
 import { RadialWavefunctionPlot } from './RadialWavefunctionPlot';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 export function AtomicOrbitalsSection() {
   const [selectedSubshell, setSelectedSubshell] = useState<SubshellId>('3d');
@@ -244,7 +245,9 @@ export function AtomicOrbitalsSection() {
 
           {/* Right Column: 3D Orbital Phase Viewer + 2D Planar Cross-Section */}
           <div className="lg:col-span-6">
-            <OrbitalViewer3D orbital={activeOrbital} />
+            <Viewer3DErrorBoundary viewerName="3D atomic orbital viewer" resetKey={activeOrbital.id}>
+              <OrbitalViewer3D orbital={activeOrbital} />
+            </Viewer3DErrorBoundary>
 
             <OrbitalCrossSection2D orbital={activeOrbital} probeR={probeR} />
           </div>

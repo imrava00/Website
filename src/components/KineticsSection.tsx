@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Clock, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { KineticsViewer3D } from './KineticsViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type KineticsExpId = 'iodine-clock' | 'crystal-violet' | 'h2o2-decomp';
 
@@ -372,17 +373,19 @@ export function KineticsSection() {
         {/* Right 3D Viewer & Kinetic Plots */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <KineticsViewer3D
-              elapsedSec={elapsedSec}
-              temperatureK={temperatureK}
-              solutionHex={solutionHex}
-              solutionOpacity={solutionOpacity}
-              gasFraction={gasFraction}
-              hasGasSyringe={exp.hasGasSyringe}
-              isRunning={isRunning}
-              reactionTitle={exp.shortLabel}
-              rateConstantLabel={`k = ${kT.toFixed(4)} s⁻¹`}
-            />
+            <Viewer3DErrorBoundary viewerName="3D kinetics benchtop viewer">
+              <KineticsViewer3D
+                elapsedSec={elapsedSec}
+                temperatureK={temperatureK}
+                solutionHex={solutionHex}
+                solutionOpacity={solutionOpacity}
+                gasFraction={gasFraction}
+                hasGasSyringe={exp.hasGasSyringe}
+                isRunning={isRunning}
+                reactionTitle={exp.shortLabel}
+                rateConstantLabel={`k = ${kT.toFixed(4)} s⁻¹`}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

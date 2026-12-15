@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Gauge } from 'lucide-react';
 import { GasLawsViewer3D } from './GasLawsViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type GasId = 'he' | 'n2' | 'co2' | 'nh3';
 
@@ -260,14 +261,16 @@ export function GasLawsSection() {
         {/* Right 3D Viewer & P-V Isotherm Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <GasLawsViewer3D
-              volumeL={volumeL}
-              temperatureK={temperatureK}
-              moles={moles}
-              pressureAtm={activeP}
-              gasHex={gas.hex}
-              molarMassG={gas.molarMassG}
-            />
+            <Viewer3DErrorBoundary viewerName="3D gas kinetic chamber viewer">
+              <GasLawsViewer3D
+                volumeL={volumeL}
+                temperatureK={temperatureK}
+                moles={moles}
+                pressureAtm={activeP}
+                gasHex={gas.hex}
+                molarMassG={gas.molarMassG}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* P-V Isotherm Comparison Plot */}

@@ -3,6 +3,7 @@ import { Crosshair, Eye, Power, Sparkles } from 'lucide-react';
 import { ToolChapterKicker } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { RydbergPrismViewer3D, type SpectralRay3D } from './RydbergPrismViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type LampId = 'hydrogen' | 'deuterium' | 'helium' | 'mercury' | 'neon';
 type PrismGlassId = 'sf11' | 'f2' | 'bk7';
@@ -626,15 +627,17 @@ export function RydbergPrismSection() {
         {/* Right 3D Goniometer & Spectral Analysis */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <RydbergPrismViewer3D
-              lampColorHex={lamp.plasmaHex}
-              lampOn={lampOn}
-              prismGlassHex={glass.glassHex}
-              rays={viewerRays}
-              telescopeAngleDeg={telescopeAngleDeg}
-              slitWidthMm={slitWidthMm}
-              detectedColorHex={detectedLine ? detectedLine.ray.hex : null}
-            />
+            <Viewer3DErrorBoundary viewerName="3D prism spectroscope viewer">
+              <RydbergPrismViewer3D
+                lampColorHex={lamp.plasmaHex}
+                lampOn={lampOn}
+                prismGlassHex={glass.glassHex}
+                rays={viewerRays}
+                telescopeAngleDeg={telescopeAngleDeg}
+                slitWidthMm={slitWidthMm}
+                detectedColorHex={detectedLine ? detectedLine.ray.hex : null}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Goniometer Detector Arc */}

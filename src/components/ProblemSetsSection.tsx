@@ -10,7 +10,6 @@ import {
   Printer,
   Search,
 } from 'lucide-react';
-import { SEED_PROBLEM_SETS } from '../data/seedProblemSets';
 import type { ProblemSetDiscipline, ProblemSetEntry } from '../types/problemSets';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { PageHeader } from './PageHeader';
@@ -40,6 +39,17 @@ export function ProblemSetsSection() {
   const [showArchive, setShowArchive] = useState(true);
   const [mobileArchiveOpen, setMobileArchiveOpen] = useState(false);
 
+  const loadFallbackSeeds = useCallback(async () => {
+    const { SEED_PROBLEM_SETS } = await import('../data/seedProblemSets');
+    const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
+    setProblemSets(publishedSeeds);
+    setActiveId((prev) =>
+      prev && publishedSeeds.some((item) => item.id === prev)
+        ? prev
+        : publishedSeeds[0]?.id ?? null
+    );
+  }, []);
+
   const fetchProblemSets = useCallback(async () => {
     setLoading(true);
     setErrorMsg(null);
@@ -47,13 +57,7 @@ export function ProblemSetsSection() {
       const res = await fetch('/api/problem-sets', { cache: 'no-store' });
       const contentType = res.headers.get('content-type') ?? '';
       if (!res.ok || !contentType.includes('application/json')) {
-        const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
-        setProblemSets(publishedSeeds);
-        setActiveId((prev) =>
-          prev && publishedSeeds.some((item) => item.id === prev)
-            ? prev
-            : publishedSeeds[0]?.id ?? null
-        );
+        await loadFallbackSeeds();
         return;
       }
       const data = (await res.json()) as { problemSets?: ProblemSetEntry[] };
@@ -63,17 +67,11 @@ export function ProblemSetsSection() {
         prev && list.some((item) => item.id === prev) ? prev : list[0]?.id ?? null
       );
     } catch {
-      const publishedSeeds = SEED_PROBLEM_SETS.filter((item) => item.status === 'published');
-      setProblemSets(publishedSeeds);
-      setActiveId((prev) =>
-        prev && publishedSeeds.some((item) => item.id === prev)
-          ? prev
-          : publishedSeeds[0]?.id ?? null
-      );
+      await loadFallbackSeeds();
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadFallbackSeeds]);
 
   useEffect(() => {
     void fetchProblemSets();

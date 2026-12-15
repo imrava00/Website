@@ -3,6 +3,7 @@ import { Activity, Layers, Pause, Play, RotateCcw, Wind } from 'lucide-react';
 import { ToolChapterKicker } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { CyclicVoltammetryViewer3D } from './CyclicVoltammetryViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type AnalyteId = 'ferrocyanide' | 'ferrocene' | 'ruthenium' | 'dopamine';
 
@@ -694,30 +695,32 @@ export function CyclicVoltammetrySection() {
 
         {/* Right 3D Electrochemical Bench */}
         <div className="space-y-2.5 lg:col-span-8">
-          <CyclicVoltammetryViewer3D
-            bulkColorHex={analyte.bulkHex}
-            oxidizedColorHex={analyte.oxidizedHex}
-            reducedColorHex={analyte.reducedHex}
-            surfaceOxFrac={cursorPt.surfaceOxFrac}
-            normalizedCurrent={cursorPt.currentUa / peakAbsUa}
-            diffusionLayerUm={sim.diffusionLayerUm}
-            degassing={degassing}
-            potentialV={cursorPt.potentialV}
-            effectivePotentialV={cursorPt.effectivePotentialV}
-            currentUa={cursorPt.currentUa}
-            scanRateMvs={scanRateMvs}
-            analyteLabel={analyte.name.split(' ')[0]}
-            e0PrimeV={analyte.e0PrimeV}
-            epaV={sim.epaV}
-            ipaUa={sim.ipaUa}
-            epcV={sim.epcV}
-            ipcUa={sim.ipcUa}
-            cvTrace={sim.points.map((pt) => ({ eV: pt.potentialV, iUa: pt.currentUa }))}
-            cursorIndex={cursorIndex}
-            eMinV={analyte.eMinV}
-            eMaxV={analyte.eMaxV}
-            peakAbsUa={peakAbsUa}
-          />
+          <Viewer3DErrorBoundary viewerName="3D electrochemical bench viewer" resetKey={analyte.id}>
+            <CyclicVoltammetryViewer3D
+              bulkColorHex={analyte.bulkHex}
+              oxidizedColorHex={analyte.oxidizedHex}
+              reducedColorHex={analyte.reducedHex}
+              surfaceOxFrac={cursorPt.surfaceOxFrac}
+              normalizedCurrent={cursorPt.currentUa / peakAbsUa}
+              diffusionLayerUm={sim.diffusionLayerUm}
+              degassing={degassing}
+              potentialV={cursorPt.potentialV}
+              effectivePotentialV={cursorPt.effectivePotentialV}
+              currentUa={cursorPt.currentUa}
+              scanRateMvs={scanRateMvs}
+              analyteLabel={analyte.name.split(' ')[0]}
+              e0PrimeV={analyte.e0PrimeV}
+              epaV={sim.epaV}
+              ipaUa={sim.ipaUa}
+              epcV={sim.epcV}
+              ipcUa={sim.ipcUa}
+              cvTrace={sim.points.map((pt) => ({ eV: pt.potentialV, iUa: pt.currentUa }))}
+              cursorIndex={cursorIndex}
+              eMinV={analyte.eMinV}
+              eMaxV={analyte.eMaxV}
+              peakAbsUa={peakAbsUa}
+            />
+          </Viewer3DErrorBoundary>
           <p className="px-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             <KatexProse
               text={`Electron pulses flow along the $\\mathrm{WE}$ (green) and $\\mathrm{CE}$ (red) leads at rates proportional to $|I|$, while the 3-layer plume below the glassy carbon disk tracks the shifting surface $[\\mathrm{Ox}]/[\\mathrm{Red}]$ ratio across $\\delta_D \\approx ${sim.diffusionLayerUm.toFixed(

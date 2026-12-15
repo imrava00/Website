@@ -3,6 +3,7 @@ import { ToolChapterKicker } from './ToolChapterKicker';
 import { Eye, EyeOff, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { SpectrophotometerViewer3D } from './SpectrophotometerViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 type AnalyteId = 'kmno4' | 'cuso4' | 'cr2o7' | 'fescn' | 'cocl2';
 
@@ -480,17 +481,19 @@ export function SpectrophotometrySection() {
         {/* Right 3D Viewer & Spectral Plots */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <SpectrophotometerViewer3D
-              wavelengthNm={wavelengthNm}
-              beamHex={beamHex}
-              solutionHex={analyte.solutionHex}
-              absorbance={absorbance}
-              transmittancePct={transmittancePct}
-              concentrationLabel={concLabel}
-              sampleFormula={analyte.formula}
-              pathLengthCm={pathLengthCm}
-              lidOpen={lidOpen}
-            />
+            <Viewer3DErrorBoundary viewerName="3D spectrophotometer viewer">
+              <SpectrophotometerViewer3D
+                wavelengthNm={wavelengthNm}
+                beamHex={beamHex}
+                solutionHex={analyte.solutionHex}
+                absorbance={absorbance}
+                transmittancePct={transmittancePct}
+                concentrationLabel={concLabel}
+                sampleFormula={analyte.formula}
+                pathLengthCm={pathLengthCm}
+                lidOpen={lidOpen}
+              />
+            </Viewer3DErrorBoundary>
           </div>
 
           {/* Dual SVG Analytical Plots */}

@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
 import { PiOrbitalViewer3D, type PiAtom3D, type PiBond3D } from './PiOrbitalViewer3D';
+import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 interface QuantumWellPreset {
   id: string;
@@ -1011,16 +1012,18 @@ export function ParticleBoxSection() {
           {/* Right Stage: 3D Orbital Structure on Top + Potential Well + Spectrum */}
           <div className="lg:col-span-8 space-y-6">
             {activeState && (
-              <PiOrbitalViewer3D
-                moleculeName={polyeneMoleculeLabel}
-                formulaTex={polyeneFormulaTex}
-                levelLabelTex={`\\psi_{n=${effectiveSelectedN}}`}
-                energyTex={`E_{${effectiveSelectedN}} = ${activeState.energyEv.toFixed(2)}\\;\\mathrm{eV}`}
-                badgeText={selectedLevelBadge}
-                nodalCount={effectiveSelectedN - 1}
-                atoms={polyene3D.atoms}
-                bonds={polyene3D.bonds}
-              />
+              <Viewer3DErrorBoundary viewerName="3D conjugated pi-orbital viewer" resetKey={polyeneMoleculeLabel}>
+                <PiOrbitalViewer3D
+                  moleculeName={polyeneMoleculeLabel}
+                  formulaTex={polyeneFormulaTex}
+                  levelLabelTex={`\\psi_{n=${effectiveSelectedN}}`}
+                  energyTex={`E_{${effectiveSelectedN}} = ${activeState.energyEv.toFixed(2)}\\;\\mathrm{eV}`}
+                  badgeText={selectedLevelBadge}
+                  nodalCount={effectiveSelectedN - 1}
+                  atoms={polyene3D.atoms}
+                  bonds={polyene3D.bonds}
+                />
+              </Viewer3DErrorBoundary>
             )}
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
