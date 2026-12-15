@@ -355,8 +355,10 @@ K_{\mathrm{sp}}' = \dfrac{K_{\mathrm{sp}}^\circ}{\gamma_1^3 \gamma_3} = \dfrac{8
 \end{equation}
 Using $a_{\ce{H+}} = 1.00 \times 10^{-7}$ directly in the thermodynamic dissociation expressions:
 \begin{align}
-\dfrac{[\ce{HPO4^{2-}}]}{[\ce{H2PO4^-}]} &= \dfrac{K_{a2}^\circ}{a_{\ce{H+}}} \dfrac{\gamma_1}{\gamma_2} = \dfrac{6.31 \times 10^{-8}}{1.00 \times 10^{-7}} \times \dfrac{0.782}{0.373} = 1.32, \\
-\dfrac{[\ce{PO4^{3-}}]}{[\ce{HPO4^{2-}}]} &= \dfrac{K_{a3}^\circ}{a_{\ce{H+}}} \dfrac{\gamma_2}{\gamma_3} = \dfrac{4.47 \times 10^{-13}}{1.00 \times 10^{-7}} \times \dfrac{0.373}{0.109} = 1.53 \times 10^{-5}.
+\dfrac{[\ce{HPO4^{2-}}]}{[\ce{H2PO4^-}]} &= \dfrac{K_{a2}^\circ}{a_{\ce{H+}}} \dfrac{\gamma_1}{\gamma_2}
+= \dfrac{6.31 \times 10^{-8}}{1.00 \times 10^{-7}} \times \dfrac{0.782}{0.373} = 1.32, \\
+\dfrac{[\ce{PO4^{3-}}]}{[\ce{HPO4^{2-}}]} &= \dfrac{K_{a3}^\circ}{a_{\ce{H+}}} \dfrac{\gamma_2}{\gamma_3}
+= \dfrac{4.47 \times 10^{-13}}{1.00 \times 10^{-7}} \times \dfrac{0.373}{0.109} = 1.53 \times 10^{-5}.
 \end{align}
 Since $[\ce{H3PO4}]$ is negligible at $\mathrm{pH} = 7.00$ ($\dfrac{[\ce{H3PO4}]}{[\ce{H2PO4^-}]} \approx 1.1 \times 10^{-5}$), the concentration fraction of $\ce{PO4^{3-}}$ is
 \begin{equation}
@@ -443,8 +445,9 @@ For $q = 10^{-3}$, the positive root is $x_* = \dfrac{-q + \sqrt{q^2 + 8q}}{2} \
 
 Evaluating the partial derivatives of $F(x,z) = \dfrac{1}{\epsilon}\bigl[x(1-x) - f z \dfrac{x-q}{x+q}\bigr]$ and $G(x,z) = x - z$ at $(x_*, x_*)$:
 \begin{align}
-\dfrac{\partial F}{\partial x} &= \dfrac{1}{\epsilon}\left[1 - 2x_* - \dfrac{2f q x_*}{(x_*+q)^2}\right] \approx \dfrac{1}{0.02}\bigl[1 - 0.0884 - 0.0434\bigr] \approx +43.4 \\
-\dfrac{\partial F}{\partial z} &= -\dfrac{f}{\epsilon}\dfrac{x_* - q}{x_* + q} \approx -47.8, \qquad \dfrac{\partial G}{\partial x} = 1, \qquad \dfrac{\partial G}{\partial z} = -1.
+\dfrac{\partial F}{\partial x} &= \dfrac{1}{\epsilon}\left[1 - 2x_* - \dfrac{2f q x_*}{(x_*+q)^2}\right] \approx \dfrac{1}{0.02}\bigl[1 - 0.0884 - 0.0434\bigr] \approx +43.4, \\
+\dfrac{\partial F}{\partial z} &= -\dfrac{f}{\epsilon}\dfrac{x_* - q}{x_* + q} \approx -47.8, \\
+\dfrac{\partial G}{\partial x} &= 1, \qquad \dfrac{\partial G}{\partial z} = -1.
 \end{align}
 Hence $\mathrm{Tr}(\mathbf{J}) = 43.4 - 1 = +42.4 > 0$ and $\det(\mathbf{J}) = (43.4)(-1) - (-47.8)(1) = +4.4 > 0$. Since $\mathrm{Tr}(\mathbf{J})^2 - 4\det(\mathbf{J}) > 0$ (or complex near the Hopf threshold where $\mathrm{Tr}(\mathbf{J}) = 0$), the positive trace and positive determinant force instability toward a relaxation limit-cycle oscillation.
 \end{solution}`,
@@ -1893,15 +1896,21 @@ E_{\pm}(x, y) = \pm\sqrt{\kappa^2 x^2 + \lambda^2 y^2} = \pm \rho, \qquad \Delta
 \end{equation}
 Both $X = \kappa x = 0$ and $Y = \lambda y = 0$ must vanish simultaneously for degeneracy ($N_{\mathrm{int}} - 2$ seam dimension in polyatomics).
 \item Writing $\mathbf{H}^{\mathrm{dia}} = \rho \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$, its normalized eigenvectors are:
-\begin{equation}
-|\psi_+(\theta)\rangle = \cos\left(\dfrac{\theta}{2}\right)|\phi_1\rangle + \sin\left(\dfrac{\theta}{2}\right)|\phi_2\rangle, \qquad |\psi_-(\theta)\rangle = -\sin\left(\dfrac{\theta}{2}\right)|\phi_1\rangle + \cos\left(\dfrac{\theta}{2}\right)|\phi_2\rangle.
-\end{equation}
-Indeed, $\mathbf{H}^{\mathrm{dia}} |\psi_-\rangle = \rho\bigl[\left(-\sin\dfrac{\theta}{2}\cos\theta + \cos\dfrac{\theta}{2}\sin\theta\right)|\phi_1\rangle - \left(\sin\dfrac{\theta}{2}\sin\theta + \cos\dfrac{\theta}{2}\cos\theta\right)|\phi_2\rangle\bigr] = \rho\sin\dfrac{\theta}{2}|\phi_1\rangle - \rho\cos\dfrac{\theta}{2}|\phi_2\rangle = -\rho|\psi_-\rangle$.
+\begin{align}
+|\psi_+(\theta)\rangle &= \cos\left(\dfrac{\theta}{2}\right)|\phi_1\rangle + \sin\left(\dfrac{\theta}{2}\right)|\phi_2\rangle, \\
+|\psi_-(\theta)\rangle &= -\sin\left(\dfrac{\theta}{2}\right)|\phi_1\rangle + \cos\left(\dfrac{\theta}{2}\right)|\phi_2\rangle.
+\end{align}
+Indeed:
+\begin{align*}
+\mathbf{H}^{\mathrm{dia}} |\psi_-\rangle &= \rho\left[\left(-\sin\dfrac{\theta}{2}\cos\theta + \cos\dfrac{\theta}{2}\sin\theta\right)|\phi_1\rangle - \left(\sin\dfrac{\theta}{2}\sin\theta + \cos\dfrac{\theta}{2}\cos\theta\right)|\phi_2\rangle\right] \\
+&= \rho\sin\dfrac{\theta}{2}|\phi_1\rangle - \rho\cos\dfrac{\theta}{2}|\phi_2\rangle = -\rho|\psi_-\rangle.
+\end{align*}
 
 Differentiating with respect to $\theta$ directly (ignoring negligible diabatic basis derivative):
-\begin{equation}
-\langle \psi_- | \partial_\theta \psi_+ \rangle = \left(-\sin\dfrac{\theta}{2}, \cos\dfrac{\theta}{2}\right) \cdot \left(-\dfrac{1}{2}\sin\dfrac{\theta}{2}, \dfrac{1}{2}\cos\dfrac{\theta}{2}\right) = \dfrac{1}{2}\left(\sin^2\dfrac{\theta}{2} + \cos^2\dfrac{\theta}{2}\right) = \dfrac{1}{2}.
-\end{equation}
+\begin{align}
+\langle \psi_- | \partial_\theta \psi_+ \rangle &= \left(-\sin\dfrac{\theta}{2}, \cos\dfrac{\theta}{2}\right) \cdot \left(-\dfrac{1}{2}\sin\dfrac{\theta}{2}, \dfrac{1}{2}\cos\dfrac{\theta}{2}\right) \\
+&= \dfrac{1}{2}\left(\sin^2\dfrac{\theta}{2} + \cos^2\dfrac{\theta}{2}\right) = \dfrac{1}{2}.
+\end{align}
 In Cartesian branching coordinates $(x, y)$ with $\tan\theta = \dfrac{\lambda y}{\kappa x}$, the gradient is $\nabla_{(x, y)} \theta = \left(-\dfrac{\kappa\lambda y}{\rho^2}, \dfrac{\kappa\lambda x}{\rho^2}\right)$, so
 \begin{equation}
 \mathbf{d}_{-+}(x, y) = \dfrac{1}{2\rho^2}\begin{pmatrix} -\kappa\lambda y \\ \kappa\lambda x \end{pmatrix},
@@ -3023,14 +3032,17 @@ over antisymmetric $N$-representable wavefunctions $\Psi \in \mathcal{W}_N$ yiel
 \begin{enumerate}
 \item Suppose $v_1(\mathbf{r})$ and $v_2(\mathbf{r})$ ($v_1 - v_2 \neq \text{const}$) produce normalized non-degenerate ground states $\Psi_1 \neq \Psi_2$ sharing the same electron density $\rho(\mathbf{r})$. By the Rayleigh–Ritz variational principle with strict inequality for non-degenerate ground states:
 \begin{align}
-E_1 &= \langle \Psi_1 | \hat{H}_{v_1} | \Psi_1 \rangle < \langle \Psi_2 | \hat{H}_{v_1} | \Psi_2 \rangle = E_2 + \int \bigl(v_1(\mathbf{r}) - v_2(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r, \\
-E_2 &= \langle \Psi_2 | \hat{H}_{v_2} | \Psi_2 \rangle < \langle \Psi_1 | \hat{H}_{v_2} | \Psi_1 \rangle = E_1 + \int \bigl(v_2(\mathbf{r}) - v_1(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r.
+E_1 &= \langle \Psi_1 | \hat{H}_{v_1} | \Psi_1 \rangle < \langle \Psi_2 | \hat{H}_{v_1} | \Psi_2 \rangle \\
+&= E_2 + \int \bigl(v_1(\mathbf{r}) - v_2(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r, \\
+E_2 &= \langle \Psi_2 | \hat{H}_{v_2} | \Psi_2 \rangle < \langle \Psi_1 | \hat{H}_{v_2} | \Psi_1 \rangle \\
+&= E_1 + \int \bigl(v_2(\mathbf{r}) - v_1(\mathbf{r})\bigr)\rho(\mathbf{r})\,d^3r.
 \end{align}
 Adding the two strict inequalities cancels the potential integrals identically and yields $E_1 + E_2 < E_1 + E_2$, a contradiction! Thus $\rho$ uniquely determines $v(\mathbf{r})$ up to an additive constant, and hence determines $\hat{H}_v$ and all ground- and excited-state observables.
 \item Not every smooth non-negative density integrating to $N$ arises as a ground state of a local potential ($v$-representability fails even for certain weighted combinations of degenerate states). By contrast, any non-negative density with $\sqrt{\rho} \in H^1(\mathbb{R}^3)$ and $\int \rho\,d^3r = N$ is $N$-representable by an antisymmetric wavefunction (Harriman construction). Splitting the variational search into an inner search over $\Psi \to \rho$ and an outer search over $\rho$:
-\begin{equation}
-E_0[v] = \inf_{\Psi \in \mathcal{W}_N} \langle \Psi | \hat{T} + \hat{V}_{ee} + \hat{V}_{\mathrm{ext}} | \Psi \rangle = \inf_{\rho \in \mathcal{I}_N} \left\{\inf_{\Psi \to \rho}\langle\Psi|\hat{T}+\hat{V}_{ee}|\Psi\rangle + \int v(\mathbf{r})\rho(\mathbf{r})\,d^3r\right\},
-\end{equation}
+\begin{align}
+E_0[v] &= \inf_{\Psi \in \mathcal{W}_N} \langle \Psi | \hat{T} + \hat{V}_{ee} + \hat{V}_{\mathrm{ext}} | \Psi \rangle \\
+&= \inf_{\rho \in \mathcal{I}_N} \left\{\inf_{\Psi \to \rho}\langle\Psi|\hat{T}+\hat{V}_{ee}|\Psi\rangle + \int v(\mathbf{r})\rho(\mathbf{r})\,d^3r\right\},
+\end{align}
 defines $F_{\mathrm{LL}}[\rho]$ on all $\mathcal{I}_N$ without assuming non-degeneracy or $v$-representability. (Its convex hull, Lieb's Legendre transform $F_L[\rho] = \sup_v \{E_0[v] - \int v\rho\,d^3r\}$, extends seamlessly to ensemble density matrices $\hat{\Gamma}$ needed for fractional $N$.)
 \end{enumerate}
 \end{solution}
@@ -3425,9 +3437,10 @@ Define the nonlocal hardness kernel $\eta(\mathbf{r},\mathbf{r}') := \dfrac{\del
 \dfrac{\delta F[\rho]}{\delta \rho(\mathbf{r})} + u(\mathbf{r}) = 0 \implies u(\mathbf{r}) = -\dfrac{\delta F[\rho]}{\delta \rho(\mathbf{r})}.
 \end{equation}
 Because $u(\mathbf{r})$ and $\rho(\mathbf{r})$ are Legendre-dual variables, applying the functional chain rule to $\delta u(\mathbf{r}) / \delta u(\mathbf{r}') = \delta^{(3)}(\mathbf{r} - \mathbf{r}')$ gives
-\begin{equation}
-\delta^{(3)}(\mathbf{r} - \mathbf{r}') = \int \dfrac{\delta u(\mathbf{r})}{\delta \rho(\mathbf{r}'')}\dfrac{\delta \rho(\mathbf{r}'')}{\delta u(\mathbf{r}')}\,d^3r'' = \int \bigl(-\eta(\mathbf{r},\mathbf{r}'')\bigr)\bigl(-s(\mathbf{r}'',\mathbf{r}')\bigr)\,d^3r'' = \int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'',\mathbf{r}')\,d^3r''.
-\end{equation}
+\begin{align}
+\delta^{(3)}(\mathbf{r} - \mathbf{r}') &= \int \dfrac{\delta u(\mathbf{r})}{\delta \rho(\mathbf{r}'')}\dfrac{\delta \rho(\mathbf{r}'')}{\delta u(\mathbf{r}')}\,d^3r'' \\
+&= \int \bigl(-\eta(\mathbf{r},\mathbf{r}'')\bigr)\bigl(-s(\mathbf{r}'',\mathbf{r}')\bigr)\,d^3r'' = \int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'',\mathbf{r}')\,d^3r''.
+\end{align}
 \item Multiply $\int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'',\mathbf{r}')\,d^3r'' = \delta^{(3)}(\mathbf{r}-\mathbf{r}')$ by $1$ and integrate over $\mathbf{r}'$:
 \begin{equation}
 \int \eta(\mathbf{r},\mathbf{r}'')\left(\int s(\mathbf{r}'',\mathbf{r}')\,d^3r'\right)d^3r'' = \int \eta(\mathbf{r},\mathbf{r}'')s(\mathbf{r}'')\,d^3r'' = 1.
@@ -3578,9 +3591,10 @@ F(\xi) := -\dfrac{dV(\xi)}{d\xi}, \qquad J(\xi) := -\dfrac{d\mu(\xi)}{d\xi}.
 \begin{solution}
 \begin{enumerate}
 \item Because $V(\xi)$ rises monotonically from a minimum at $\xi_R$ to a maximum at $\xi_\ddagger$, it must possess an inflection point $\xi_1 \in (\xi_R, \xi_\ddagger)$ where $V''(\xi_1) = 0$ and $F(\xi) = -V'(\xi)$ reaches its negative minimum ($F(\xi_1) < 0$, maximal restoring force). Symmetrically, on the downhill side $(\xi_\ddagger, \xi_P)$, a second inflection point $\xi_2$ marks the positive force maximum ($F(\xi_2) > 0$, maximal driving force). Integrating $F(\xi) = -dV/d\xi$ splits the activation barrier identically:
-\begin{equation}
-\Delta E^\ddagger = V(\xi_\ddagger) - V(\xi_R) = \underbrace{-\int_{\xi_R}^{\xi_1} F(\xi)\,d\xi}_{W_1\;\text{(structural preparation)}} \;+\; \underbrace{-\int_{\xi_1}^{\xi_\ddagger} F(\xi)\,d\xi}_{W_2\;\text{(electronic reordering)}}.
-\end{equation}
+\begin{align}
+\Delta E^\ddagger &= V(\xi_\ddagger) - V(\xi_R) \\
+&= \underbrace{-\int_{\xi_R}^{\xi_1} F(\xi)\,d\xi}_{W_1\;\text{(structural preparation)}} \;+\; \underbrace{-\int_{\xi_1}^{\xi_\ddagger} F(\xi)\,d\xi}_{W_2\;\text{(electronic reordering)}}.
+\end{align}
 In $[\xi_R, \xi_1]$, geometries distort (bond stretching, angle bending) with minimal bonding topology change ($W_1$ dominates steric/conformational barriers); inside the narrow TS zone $[\xi_1, \xi_2]$, structural rearrangements pause while bond cleavage and bond formation execute rapidly ($W_2$ dominates electronic barriers); finally $[\xi_2, \xi_P]$ covers structural relaxation ($W_3 + W_4 = \Delta E_{\mathrm{rxn}} - \Delta E^\ddagger$).
 \item By analogy to Fick's law of particle diffusion $J_{\mathrm{diff}} \propto -\nabla\mu$, a negative gradient of chemical potential with respect to $\xi$ drives spontaneous electronic reorganization toward lower chemical potential ($J(\xi) = -d\mu/d\xi > 0$). Partitioning $\mu(\xi)$ across a bimolecular complex $A\text{–}B$ into intramolecular polarization $J_{\mathrm{pol}}$ and intermolecular charge transfer $J_{\mathrm{et}}$:
 \begin{itemize}
@@ -3785,7 +3799,8 @@ K_d = \dfrac{m_{\ce{(HA)2}}/m^\circ}{(m_{\ce{HA}}/m^\circ)^2} = \dfrac{0.08952}{
 Computing the slope and intercept against $c$:
 \begin{align}
 B_2 &= \dfrac{0.031976 - 0.025494}{15.00 - 5.00} = 6.482 \times 10^{-4}\;\mathrm{mol\,m^3\,kg^{-2}}, \\
-\dfrac{1}{M_n} &= 0.025494 - (6.482 \times 10^{-4})(5.00) = 0.022253\;\mathrm{mol\,kg^{-1}} \implies M_n = 44.94\;\mathrm{kg\,mol^{-1}} \approx 4.49 \times 10^4\;\mathrm{g\,mol^{-1}}.
+\dfrac{1}{M_n} &= 0.025494 - (6.482 \times 10^{-4})(5.00) = 0.022253\;\mathrm{mol\,kg^{-1}}, \\
+M_n &= 44.94\;\mathrm{kg\,mol^{-1}} \approx 4.49 \times 10^4\;\mathrm{g\,mol^{-1}}.
 \end{align}
 Note that $1\;\mathrm{mol\,m^3\,kg^{-2}} = 1\;\mathrm{mol\,cm^3\,g^{-2}}$, so
 \begin{equation}
@@ -4429,9 +4444,10 @@ and show how it simplifies to the Langmuir isotherm when $x \ll 1$ and $C \gg 1$
 \begin{solution}
 \begin{enumerate}
 \item Summing the geometric series for $x < 1$:
-\begin{equation}
-\sum_{j=0}^\infty \theta_j = \theta_0\left(1 + C\sum_{j=1}^\infty x^j\right) = \theta_0\left(1 + \dfrac{C x}{1 - x}\right) = \theta_0\dfrac{1 - x + C x}{1 - x}, \qquad \sum_{j=1}^\infty j\theta_j = \theta_0 C\sum_{j=1}^\infty j x^j = \theta_0\dfrac{C x}{(1 - x)^2}.
-\end{equation}
+\begin{align}
+\sum_{j=0}^\infty \theta_j &= \theta_0\left(1 + C\sum_{j=1}^\infty x^j\right) = \theta_0\left(1 + \dfrac{C x}{1 - x}\right) = \theta_0\dfrac{1 - x + C x}{1 - x}, \\
+\sum_{j=1}^\infty j\theta_j &= \theta_0 C\sum_{j=1}^\infty j x^j = \theta_0\dfrac{C x}{(1 - x)^2}.
+\end{align}
 Dividing gives $\dfrac{V}{V_m} = \dfrac{C x}{(1 - x)(1 - x + C x)}$. Rearranging to isolate $\dfrac{x}{V(1-x)}$:
 \begin{equation}
 \dfrac{x}{V(1 - x)} = \dfrac{1 - x + C x}{V_m C} = \dfrac{1}{V_m C} + \dfrac{C - 1}{V_m C}\,x.
@@ -4472,8 +4488,9 @@ Given standard Gibbs free energies (in $\mathrm{kJ\,(mol\;\ce{O2})^{-1}}$) on an
 \item Each metal oxidation consumes $1\;\mathrm{mol}$ of high-entropy gas $\ce{O2}(g)$ to form condensed oxide ($\Delta n_{\mathrm{gas}} = -1$), making $\Delta S^\circ < 0$ and slope $-\Delta S^\circ > 0$. Converting solid $\ce{C}$ + $1\;\mathrm{mol}\;\ce{O2}(g)$ to $1\;\mathrm{mol}\;\ce{CO2}(g)$ preserves gas moles ($\Delta n_{\mathrm{gas}} = 0 \implies \Delta S^\circ \approx +1\;\mathrm{J\,K^{-1}}$), leaving a flat line. By contrast, $\ce{2C}(s) + \ce{O2}(g) \to \ce{2CO}(g)$ doubles the gas count ($\Delta n_{\mathrm{gas}} = +1$, $\Delta S^\circ = +179\;\mathrm{J\,K^{-1}\,mol^{-1}} > 0$), giving a steep negative slope $-0.179\;\mathrm{kJ\,K^{-1}}$ that eventually undercuts every metal oxide line! Setting $\Delta G^\circ_4(T) = \Delta G^\circ_1(T)$ and $\Delta G^\circ_4(T) = \Delta G^\circ_2(T)$:
 \begin{align}
 T_{\min}(\ce{FeO}) &= \dfrac{529.0 - 221.0}{0.130 + 0.179} = \dfrac{308.0}{0.309} = 997\;\mathrm{K} \;(724^\circ\mathrm{C}), \\
-T_{\min}(\ce{Al2O3}) &= \dfrac{1117.0 - 221.0}{0.213 + 0.179} = \dfrac{896.0}{0.392} = 2286\;\mathrm{K} \;(2013^\circ\mathrm{C}, \text{ requiring Hall–Héroult electrolysis}).
+T_{\min}(\ce{Al2O3}) &= \dfrac{1117.0 - 221.0}{0.213 + 0.179} = \dfrac{896.0}{0.392} = 2286\;\mathrm{K} \;(2013^\circ\mathrm{C}),
 \end{align}
+where $2013^\circ\mathrm{C}$ is impractical for carbothermic blast furnaces, requiring Hall–Héroult electrolysis.
 \item Subtracting reaction (3) from reaction (4) gives the endothermic Boudouard reaction $\ce{C}(s) + \ce{CO2}(g) \rightleftharpoons \ce{2CO}(g)$:
 \begin{equation}
 \Delta G^\circ_{\mathrm{Boud}}(T) = (-221.0 + 394.0) + (-0.179 + 0.001)T = +173.0 - 0.178\,T\;\mathrm{kJ\,mol^{-1}}.

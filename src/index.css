@@ -225,10 +225,17 @@
     row-gap: 0.6rem;
   }
 
+  .katex-wrap,
+  .katex-wrap > .katex {
+    max-width: 100%;
+    white-space: normal;
+  }
+
   .katex-wrap .katex-html {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: baseline;
+    max-width: 100%;
     row-gap: 0.35rem;
   }
 

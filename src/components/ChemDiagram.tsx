@@ -202,12 +202,12 @@ const OclMolecule = memo(function OclMolecule({
   const h = Math.round(parsed.height * scale);
 
   return (
-    <div className="inline-flex flex-col items-center justify-center shrink-0">
+    <div className="inline-flex max-w-full flex-col items-center justify-center">
       <svg
         viewBox={parsed.viewBox}
         width={w}
         height={h}
-        className="overflow-visible select-none"
+        className="max-w-full h-auto overflow-visible select-none"
         role="img"
         aria-label={label || 'Chemical structure'}
       >
@@ -289,26 +289,26 @@ function UnknownProduct({
 function ReactionArrowBlock({
   above = [],
   below = [],
-  minWidthClass = 'min-w-[88px]',
+  minWidthClass = 'min-w-[68px]',
 }: {
   above?: string[];
   below?: string[];
   minWidthClass?: string;
 }) {
   return (
-    <div className={`inline-flex flex-col items-center justify-center px-1.5 shrink-0 ${minWidthClass}`}>
+    <div className={`inline-flex max-w-full flex-col items-center justify-center px-1.5 ${minWidthClass}`}>
       {above.length > 0 && (
         <div className="mb-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-700 dark:text-slate-300">
           {above.map((tex, idx) => (
-            <span key={idx} className="whitespace-nowrap">
-              <KatexInline tex={tex} />
+            <span key={idx} className="max-w-full">
+              <KatexInline tex={tex} className={tex.length > 18 ? 'katex-wrap' : ''} />
             </span>
           ))}
         </div>
       )}
       <svg
         viewBox="0 0 88 12"
-        className="h-3 w-full min-w-[76px] max-w-[160px]"
+        className="h-3 w-full min-w-[64px] max-w-[160px]"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
@@ -318,8 +318,8 @@ function ReactionArrowBlock({
       {below.length > 0 && (
         <div className="mt-1 flex flex-col items-center gap-0.5 text-center text-[11px] leading-tight text-slate-600 dark:text-slate-400">
           {below.map((tex, idx) => (
-            <span key={idx} className="whitespace-nowrap">
-              <KatexInline tex={tex} />
+            <span key={idx} className="max-w-full">
+              <KatexInline tex={tex} className={tex.length > 18 ? 'katex-wrap' : ''} />
             </span>
           ))}
         </div>
@@ -575,15 +575,15 @@ function Ps022SharplessScheme() {
         below={[String.raw`\ce{CH2Cl2},\;-20^\circ\mathrm{C}\;(95\%\;\mathrm{ee})`]}
       />
       <UnknownProduct label="2" />
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\mathrm{Red\text{-}Al}`]}
             below={[String.raw`\mathrm{THF}`]}
           />
           <UnknownProduct label="3" sub={String.raw`\text{1,3-diol}`} />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock above={[String.raw`\ce{Ti(OiPr)4},\;\mathrm{PhSH}`]} />
           <UnknownProduct label="4" sub={String.raw`\text{2,3-diol thioether}`} />
         </div>
@@ -645,15 +645,15 @@ function Ps022FelkinScheme() {
         scale={0.86}
         label={String.raw`\mathbf{5}\;\;(2\mathrm{R})\text{-Aldehyde}`}
       />
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\mathrm{MeMgBr},\;\mathrm{THF}`]}
             below={[String.raw`\text{non-chelating}`]}
           />
           <UnknownProduct label="6a" sub={String.raw`\text{anti}`} />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\ce{Me2Zn},\;\ce{TiCl4}`]}
             below={[String.raw`\ce{CH2Cl2}\;(\text{chelating})`]}
@@ -753,12 +753,12 @@ function DelocalizedAromaticRing({
   }).join(' ');
 
   return (
-    <div className="inline-flex flex-col items-center justify-center shrink-0">
+    <div className="inline-flex max-w-full flex-col items-center justify-center">
       <svg
         viewBox={`0 0 ${boxSize} ${boxSize}`}
         width={Math.round(boxSize * scale)}
         height={Math.round(boxSize * scale)}
-        className="select-none"
+        className="max-w-full h-auto select-none"
         role="img"
         aria-label={label}
       >
@@ -827,15 +827,15 @@ function Ps026AcroleinDiagram() {
         label={String.raw`\text{Acrolein}`}
         sub={String.raw`q_{\mathrm{C1}}=+0.26,\;\;f_{\mathrm{C\beta}}^+=0.28`}
       />
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\mathrm{MeLi}\;(\text{hard})`]}
             below={[String.raw`1,2\text{-addition}`]}
           />
           <OclMolecule smiles="C=CC(C)O" scale={0.85} />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\mathrm{Me_2CuLi},\;\ce{H3O^+}`]}
             below={[String.raw`1,4\text{-conjugate}`]}
@@ -855,8 +855,8 @@ function Ps027EsterCleavageScheme() {
         scale={0.86}
         label={String.raw`\text{Aryl Pivalate}`}
       />
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\ce{Ni(0)(dcype)}`]}
             below={[String.raw`\eta^2\text{-arene pathway}`]}
@@ -865,7 +865,7 @@ function Ps027EsterCleavageScheme() {
             <KatexInline tex={String.raw`\ce{C_{aryl}-O}\;\text{cleavage}\;(61.9 : 1)`} />
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\ce{Ni(0)(SIPr)}`]}
             below={[String.raw`\text{acyl attack}`]}
@@ -937,7 +937,7 @@ function Ps028HammettScheme() {
             <KatexInline tex={String.raw`\text{ether / alcohol}`} />
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <ReactionArrowBlock
             above={[String.raw`\mathrm{S_N2}\;(k_2),\;\mathrm{EtOH}`]}
             below={[String.raw`\rho_2 = +0.65`]}
@@ -975,12 +975,12 @@ function Ps031MobiusTopologyDiagram() {
         <span className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={String.raw`\text{Hückel Ring }(0\text{ half-twists, }4n+2)`} />
         </span>
-        <div className="mt-2 flex items-center gap-3">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           <svg
             viewBox="0 0 144 124"
             width="132"
             height="114"
-            className="select-none"
+            className="max-w-full h-auto select-none"
             role="img"
             aria-label="Hückel ring in-phase p-orbital topology"
           >
@@ -1014,7 +1014,7 @@ function Ps031MobiusTopologyDiagram() {
               viewBox="0 0 88 92"
               width="84"
               height="88"
-              className="select-none"
+              className="max-w-full h-auto select-none"
               role="img"
               aria-label="Hückel Frost circle vertex-down"
             >
@@ -1051,8 +1051,8 @@ function Ps031MobiusTopologyDiagram() {
             </span>
           </div>
         </div>
-        <span className="mt-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
-          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{2\pi j}{N}\right)\;\;(\text{vertex down})`} />
+        <span className="mt-1.5 text-[10.5px] text-center text-slate-600 dark:text-slate-400">
+          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{2\pi j}{N}\right)\;\;(\text{vertex down})`} className="katex-wrap" />
         </span>
       </div>
 
@@ -1061,12 +1061,12 @@ function Ps031MobiusTopologyDiagram() {
         <span className="text-[11px] font-semibold text-emerald-950 dark:text-emerald-200">
           <KatexInline tex={String.raw`\text{Möbius Ring }(1\text{ half-twist, }4n)`} />
         </span>
-        <div className="mt-2 flex items-center gap-3">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           <svg
             viewBox="0 0 144 124"
             width="132"
             height="114"
-            className="select-none"
+            className="max-w-full h-auto select-none"
             role="img"
             aria-label="Möbius ring antiperiodic p-orbital phase inversion"
           >
@@ -1109,7 +1109,7 @@ function Ps031MobiusTopologyDiagram() {
               viewBox="0 0 88 92"
               width="84"
               height="88"
-              className="select-none"
+              className="max-w-full h-auto select-none"
               role="img"
               aria-label="Möbius Frost circle edge-down"
             >
@@ -1147,8 +1147,8 @@ function Ps031MobiusTopologyDiagram() {
             </span>
           </div>
         </div>
-        <span className="mt-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
-          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{(2j+1)\pi}{N}\right)\;\;(\text{edge down})`} />
+        <span className="mt-1.5 text-[10.5px] text-center text-slate-600 dark:text-slate-400">
+          <KatexInline tex={String.raw`E_j = \alpha + 2\beta\cos\!\left(\dfrac{(2j+1)\pi}{N}\right)\;\;(\text{edge down})`} className="katex-wrap" />
         </span>
       </div>
     </div>
@@ -1390,7 +1390,7 @@ export const ChemDiagram = memo(function ChemDiagram({
 
   return (
     <figure className="my-3 overflow-hidden rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 print:break-inside-avoid">
-      <div className="overflow-x-auto">{entry.render()}</div>
+      <div className="w-full min-w-0">{entry.render()}</div>
       {displayCaption && (
         <figcaption className="mt-2 border-t border-slate-100 dark:border-slate-800 pt-1.5 text-center text-[11px] leading-snug text-slate-500 dark:text-slate-400">
           {renderCaptionWithLatex(displayCaption)}

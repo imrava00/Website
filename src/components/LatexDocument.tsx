@@ -31,50 +31,54 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
       trust: false,
     });
 
-    const fitEquation = () => {
+    let lastAvailWidth = -1;
+
+    const fitEquation = (force = false) => {
       const katexEl = el.querySelector<HTMLElement>('.katex');
       if (!katexEl) return;
       const katexHtmlEl = katexEl.querySelector<HTMLElement>('.katex-html');
 
+      const avail = el.clientWidth;
+      if (avail <= 0) return;
+      if (!force && avail === lastAvailWidth) return;
+      lastAvailWidth = avail;
+
       katexEl.style.fontSize = '';
-      el.style.overflowX = '';
+      el.style.overflowX = 'visible';
       el.style.paddingBottom = '';
 
-      const avail = el.clientWidth;
-      const needed = Math.max(
-        katexEl.scrollWidth,
-        katexHtmlEl?.scrollWidth ?? 0,
-        el.scrollWidth
-      );
-
-      if (avail > 0 && needed > avail + 2) {
-        const basePx = parseFloat(window.getComputedStyle(katexEl).fontSize) || 17;
-        const ratio = (avail - 4) / needed;
-        const scale = Math.max(0.68, Math.min(1, ratio));
-        katexEl.style.fontSize = `${(basePx * scale).toFixed(2)}px`;
-
-        const afterNeeded = Math.max(
+      const measureNeeded = () =>
+        Math.max(
           katexEl.scrollWidth,
           katexHtmlEl?.scrollWidth ?? 0,
           el.scrollWidth
         );
-        if (afterNeeded > el.clientWidth + 4) {
-          el.style.overflowX = 'auto';
-          el.style.paddingBottom = '4px';
-        } else {
-          el.style.overflowX = 'visible';
+
+      const needed = measureNeeded();
+
+      if (needed > avail + 1) {
+        const basePx = parseFloat(window.getComputedStyle(katexEl).fontSize) || 17;
+        const ratio = Math.max(0.28, (avail - 6) / needed);
+        const scale = Math.min(1, ratio);
+        katexEl.style.fontSize = `${Math.max(7.5, basePx * scale).toFixed(2)}px`;
+
+        const afterNeeded = measureNeeded();
+        if (afterNeeded > avail + 1) {
+          const curPx = parseFloat(katexEl.style.fontSize) || basePx * scale;
+          const refineScale = (avail - 4) / afterNeeded;
+          katexEl.style.fontSize = `${Math.max(7, curPx * refineScale).toFixed(2)}px`;
         }
-      } else {
-        el.style.overflowX = 'visible';
       }
+
+      el.style.overflowX = 'visible';
     };
 
-    fitEquation();
+    fitEquation(true);
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => {
-        fitEquation();
+        fitEquation(false);
       });
       ro.observe(el);
     }
@@ -82,7 +86,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
     let cancelled = false;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       void document.fonts.ready.then(() => {
-        if (!cancelled) fitEquation();
+        if (!cancelled) fitEquation(true);
       });
     }
 
@@ -93,7 +97,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div className="my-4 flex items-center gap-2 sm:gap-3 rounded-lg bg-slate-50/80 px-2.5 py-3.5 sm:px-5 sm:py-4 dark:bg-slate-800/70">
+    <div className="my-4 flex max-w-full items-center gap-2 overflow-x-hidden rounded-lg bg-slate-50/80 px-2.5 py-3.5 sm:gap-3 sm:px-5 sm:py-4 dark:bg-slate-800/70">
       <div ref={ref} className="min-w-0 flex-1 text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
@@ -722,8 +726,13 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
       if (end < text.length && text[end] === '$' && end > i + 1) {
         flushText();
+        const inlineTex = sanitizeMathTex(text.slice(i + 1, end));
         nodes.push(
-          <KatexInline key={`m-${keyIdx++}`} tex={sanitizeMathTex(text.slice(i + 1, end))} />
+          <KatexInline
+            key={`m-${keyIdx++}`}
+            tex={inlineTex}
+            className={inlineTex.length > 18 ? 'katex-wrap' : ''}
+          />
         );
         i = end + 1;
         continue;
@@ -735,8 +744,13 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       const end = text.indexOf('\\)', i + 2);
       if (end !== -1) {
         flushText();
+        const inlineTex = sanitizeMathTex(text.slice(i + 2, end));
         nodes.push(
-          <KatexInline key={`m-${keyIdx++}`} tex={sanitizeMathTex(text.slice(i + 2, end))} />
+          <KatexInline
+            key={`m-${keyIdx++}`}
+            tex={inlineTex}
+            className={inlineTex.length > 18 ? 'katex-wrap' : ''}
+          />
         );
         i = end + 2;
         continue;
@@ -748,7 +762,14 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       const close = findClosingBrace(text, i + 3);
       if (close !== -1) {
         flushText();
-        nodes.push(<KatexInline key={`ce-${keyIdx++}`} tex={text.slice(i, close + 1)} />);
+        const inlineTex = text.slice(i, close + 1);
+        nodes.push(
+          <KatexInline
+            key={`ce-${keyIdx++}`}
+            tex={inlineTex}
+            className={inlineTex.length > 18 ? 'katex-wrap' : ''}
+          />
+        );
         i = close + 1;
         continue;
       }
@@ -1308,7 +1329,7 @@ export const LatexDocument = memo(function LatexDocument({
   }, [problemCount, onProblemCountChange]);
 
   return (
-    <div className="max-w-none">
+    <div className="max-w-none min-w-0">
       <BlockList
         nodes={blocks}
         defaultRevealSolutions={defaultRevealSolutions}

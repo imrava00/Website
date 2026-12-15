@@ -266,7 +266,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               Chapter {chapter.number}
                             </p>
                             <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
-                              {chapter.title}
+                              <LatexInlineText text={chapter.title} />
                             </p>
                           </div>
                           {isOpen ? (
@@ -339,7 +339,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                   <span className="font-semibold text-blue-700 dark:text-blue-400">
-                    Chapter {activeChapter.number}: {activeChapter.title}
+                    Chapter {activeChapter.number}: <LatexInlineText text={activeChapter.title} />
                   </span>
                   <span aria-hidden="true">/</span>
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -703,7 +703,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                             <>
                               Sweep the polar angle <KatexInline tex="\theta_{\max}" /> and sector
                               count <KatexInline tex="N" /> to see wedges{' '}
-                              <KatexInline tex="\frac{1}{2}r^2\Delta\theta" /> integrate{' '}
+                              <KatexInline tex="\dfrac{1}{2}r^2\Delta\theta" /> integrate{' '}
                               <KatexInline tex="r(\theta)" />, or switch to Cylindrical Shell mode to
                               slice solids by concentric shells{' '}
                               <KatexInline tex="2\pi r\,h(r)\,\Delta r" /> and link directly to{' '}

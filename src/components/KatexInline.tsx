@@ -40,7 +40,14 @@ export const KatexProse = memo(function KatexProse({
     <span className={className}>
       {segments.map((segment, idx) => {
         if (segment.startsWith('$') && segment.endsWith('$') && segment.length > 2) {
-          return <KatexInline key={idx} tex={segment.slice(1, -1)} />;
+          const inner = segment.slice(1, -1);
+          return (
+            <KatexInline
+              key={idx}
+              tex={inner}
+              className={inner.length > 18 ? 'katex-wrap' : ''}
+            />
+          );
         }
         return <span key={idx}>{segment}</span>;
       })}
