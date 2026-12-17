@@ -3,9 +3,6 @@ import type { ProblemSetEntry } from '../types/problemSets.ts';
 const r = String.raw;
 
 export const SEED_PROBLEM_SETS: ProblemSetEntry[] = [
-  // =========================================================================
-  // 3 MATHEMATICS OLYMPIAD PROBLEM SETS (PS-001 to PS-003)
-  // =========================================================================
   {
     id: 'ps-001-ramanujan-nagell-vieta-descent',
     setCode: 'PS-001',
@@ -242,9 +239,6 @@ Therefore $\mathrm{ord}_p(a) = m$, and by Fermat's Little Theorem $m \mid p - 1$
     updatedAt: '2026-11-24T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 7 CHEMISTRY OLYMPIAD PROBLEM SETS (PS-004 to PS-010)
-  // =========================================================================
   {
     id: 'ps-004-crystal-field-spin-crossover',
     setCode: 'PS-004',
@@ -683,9 +677,6 @@ Then $\Delta H^\circ(\ce{XePtF6}) \approx 1170 - 770 - 508.8 = -108.8\;\mathrm{k
     updatedAt: '2026-12-01T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 5 RESEARCH PROBLEM SETS (PS-011 to PS-015)
-  // =========================================================================
   {
     id: 'ps-011-quantum-stark-hellmann-feynman',
     setCode: 'PS-011',
@@ -982,9 +973,6 @@ canceling both the arbitrary box width $\delta$ and effective mass $\mu^\ddagger
     updatedAt: '2026-12-06T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 5 MATHEMATICS OLYMPIAD PROBLEM SETS (PS-016 to PS-020)
-  // =========================================================================
   {
     id: 'ps-016-pell-continued-fractions-reciprocity',
     setCode: 'PS-016',
@@ -1314,9 +1302,6 @@ Comparing leading coefficients: the leading coefficient of $P(x)$ is $+1$, where
     updatedAt: '2026-12-11T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 5 CHEMISTRY OLYMPIAD PROBLEM SETS (PS-021 to PS-025)
-  // =========================================================================
   {
     id: 'ps-021-pourbaix-latimer-electrochemistry',
     setCode: 'PS-021',
@@ -1661,9 +1646,6 @@ k_1 &= \dfrac{k_\infty k_{-1}}{k_2} = \dfrac{(5.95 \times 10^{-4})(3.2 \times 10
     updatedAt: '2026-12-16T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 5 CHEMISTRY RESEARCH PROBLEM SETS (PS-026 to PS-030)
-  // =========================================================================
   {
     id: 'ps-026-conceptual-dft-fukui-hsab',
     setCode: 'PS-026',
@@ -3001,9 +2983,6 @@ In QCD, the neutral pion $\pi^0$ is the Goldstone boson of broken $SU(2)_A$ chir
     updatedAt: '2027-01-01T03:00:00.000Z',
   },
 
-  // =========================================================================
-  // 9 CONCEPTUAL DFT PROBLEM SETS (PS-042 to PS-050)
-  // =========================================================================
   {
     id: 'ps-042-hohenberg-kohn-levy-lieb-derivative-discontinuity',
     setCode: 'PS-042',
@@ -3725,9 +3704,6 @@ Thus $v_s(\mathbf{r})\rho(\mathbf{r})$ is the exact local **steric energy densit
     createdAt: '2027-01-10T03:00:00.000Z',
     updatedAt: '2027-01-10T03:00:00.000Z',
   },
-  // =========================================================================
-  // 10 NEW CHEMISTRY OLYMPIAD PROBLEM SETS (PS-051 to PS-060)
-  // =========================================================================
   {
     id: 'ps-051-colligative-virial-donnan-thermodynamics',
     setCode: 'PS-051',

@@ -188,15 +188,12 @@ export function MorseOscillatorSection() {
     const deCmInv = deKjMol * KJ_MOL_TO_CM_INV;
     const deJoules = (deKjMol * 1000) / NA_AVOGADRO;
 
-    // Harmonic wavenumber nu_e = (1 / 2 pi c) * sqrt(k / mu) in cm^-1
     const omegaRad = Math.sqrt(forceConstNm / muKg);
     const nuECmInv = omegaRad / (2 * Math.PI * C_LIGHT * 100);
 
-    // Morse stiffness parameter a = sqrt(k / (2 D_e)) in Angstrom^-1
     const aMInv = Math.sqrt(forceConstNm / (2 * deJoules));
     const aAngInv = aMInv * 1e-10;
 
-    // Anharmonicity constant nu_e * chi_e = nu_e^2 / (4 D_e)
     const nuEChiECmInv = (nuECmInv * nuECmInv) / (4 * deCmInv);
     const chiE = nuEChiECmInv / nuECmInv;
     const lambda = 1 / (2 * chiE);
@@ -220,7 +217,6 @@ export function MorseOscillatorSection() {
 
     const clampedV = Math.min(selectedV, Math.max(0, levels.length - 1));
 
-    // IR absorption lines from v = 0 -> v' (fundamental + overtones)
     const irTransitions = [1, 2, 3]
       .filter((dv) => dv < levels.length)
       .map((dv) => {
@@ -253,7 +249,6 @@ export function MorseOscillatorSection() {
     };
   }, [activePreset, isotopicSub, deKjMol, forceConstNm, selectedV]);
 
-  // Build SVG Potential Energy Surface & Wavefunction curves
   const chartData = useMemo(() => {
     const { deCmInv, aAngInv, lambda, levels, clampedV, nuECmInv, muKg } = physics;
     const rMin = Math.max(0.32, reAng * 0.58);
@@ -291,7 +286,6 @@ export function MorseOscillatorSection() {
       return `${toX(r).toFixed(1)},${toY(vCm).toFixed(1)}`;
     });
 
-    // Selected level wavefunction overlay
     const levelObj = levels[clampedV] ?? levels[0];
     const psiMorseRaw = computeMorseEigenvalueProfile(rGrid, reAng, aAngInv, lambda, clampedV);
 
@@ -317,7 +311,6 @@ export function MorseOscillatorSection() {
       return `${toX(r).toFixed(1)},${toY(ePos).toFixed(1)}`;
     });
 
-    // Classical turning points for each bound level
     const levelLines = levels.map((lvl) => {
       const ratio = Math.sqrt(Math.min(0.9999, lvl.morseCm / deCmInv));
       const rInner = reAng - Math.log(1 + ratio) / aAngInv;
@@ -357,7 +350,6 @@ export function MorseOscillatorSection() {
   return (
     <section id="morse-oscillator" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="morse-oscillator" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
@@ -370,7 +362,6 @@ export function MorseOscillatorSection() {
           </p>
         </div>
 
-        {/* Diatomic Presets Dropdown & Reference D_e Info Box */}
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
@@ -415,9 +406,7 @@ export function MorseOscillatorSection() {
           </button>
         </div>
 
-        {/* Main Split Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Left Controls Column */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="space-y-2.5 border-b border-slate-200 pb-3.5 dark:border-slate-800">
               <div>
@@ -462,7 +451,6 @@ export function MorseOscillatorSection() {
               </div>
             </div>
 
-            {/* Sliders */}
             <div className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between text-xs">
@@ -551,7 +539,6 @@ export function MorseOscillatorSection() {
               </div>
             </div>
 
-            {/* Display Options */}
             <div className="space-y-3 pt-1">
               <div>
                 <label
@@ -600,7 +587,6 @@ export function MorseOscillatorSection() {
               </button>
             </div>
 
-            {/* IR Fundamental & Overtone Transitions */}
             <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Anharmonic IR Transitions (<KatexInline tex="v=0 \to v'" />)
@@ -629,7 +615,6 @@ export function MorseOscillatorSection() {
             </div>
           </div>
 
-          {/* Right Viewport Column: Potential Well + Spectroscopic Readout */}
           <div className="flex flex-col gap-5 lg:col-span-8">
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -668,7 +653,6 @@ export function MorseOscillatorSection() {
                   role="img"
                   aria-label="Morse potential energy curve with quantized vibrational levels and eigenfunction overlay"
                 >
-                  {/* Background Grid */}
                   {[0.25, 0.5, 0.75, 1.0].map((frac) => {
                     const eVal = frac * physics.deCmInv;
                     const yPos = chartData.toY(eVal);
@@ -695,7 +679,6 @@ export function MorseOscillatorSection() {
                     );
                   })}
 
-                  {/* Axes */}
                   <line
                     x1={chartData.padL}
                     y1={chartData.padT}
@@ -713,7 +696,6 @@ export function MorseOscillatorSection() {
                     strokeWidth={1.2}
                   />
 
-                  {/* Equilibrium bond length vertical marker */}
                   <line
                     x1={chartData.toX(reAng)}
                     y1={chartData.padT}
@@ -724,7 +706,6 @@ export function MorseOscillatorSection() {
                     strokeWidth={1}
                   />
 
-                  {/* Harmonic Parabola */}
                   {showHarmonic && (
                     <path
                       d={chartData.harmonicPath}
@@ -736,7 +717,6 @@ export function MorseOscillatorSection() {
                     />
                   )}
 
-                  {/* Morse Potential Curve */}
                   <path
                     d={chartData.morsePath}
                     fill="none"
@@ -744,7 +724,6 @@ export function MorseOscillatorSection() {
                     strokeWidth={2.4}
                   />
 
-                  {/* Vibrational Energy Levels */}
                   {chartData.levelLines.map((lvl) => {
                     const isSel = lvl.v === physics.clampedV;
                     return (
@@ -775,7 +754,6 @@ export function MorseOscillatorSection() {
                     );
                   })}
 
-                  {/* Harmonic vs Morse Wavefunction Overlay at Selected Level */}
                   {showHarmonic && (
                     <path
                       d={chartData.psiHarmPath}
@@ -800,7 +778,6 @@ export function MorseOscillatorSection() {
               </div>
             </div>
 
-            {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

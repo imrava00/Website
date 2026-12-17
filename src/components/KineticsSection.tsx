@@ -13,8 +13,8 @@ interface KineticsExperiment {
   shortLabel: string;
   shortLabelTex: string;
   equationTex: string;
-  eaKjPerMol: number; // activation energy
-  kRef298: number; // rate constant at 298.15 K (s^-1)
+  eaKjPerMol: number;
+  kRef298: number;
   totalWindowSec: number;
   hasGasSyringe: boolean;
   note: string;
@@ -73,18 +73,17 @@ export function KineticsSection() {
   const exp = KINETICS_EXPERIMENTS.find((e) => e.id === expId) ?? KINETICS_EXPERIMENTS[0];
 
   const [temperatureK, setTemperatureK] = useState<number>(298.15);
-  const [concMultiplier, setConcMultiplier] = useState<number>(1.0); // 0.5x to 2.0x
+  const [concMultiplier, setConcMultiplier] = useState<number>(1.0);
   const [elapsedSec, setElapsedSec] = useState<number>(0);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [arrheniusPoints, setArrheniusPoints] = useState<ArrheniusPoint[]>([]);
 
-  // Arrhenius k(T) = k_298 * exp((-Ea/R) * (1/T - 1/298.15)) * concMultiplier
   const kT =
     exp.kRef298 *
     Math.exp((-exp.eaKjPerMol / R_KJ) * (1 / temperatureK - 1 / T_REF)) *
     concMultiplier;
   const halfLifeSec = Math.LN2 / Math.max(1e-5, kT);
-  const clockTimeSec = 0.72 / Math.max(1e-5, kT); // exact thiosulfate depletion time for Iodine Clock
+  const clockTimeSec = 0.72 / Math.max(1e-5, kT);
 
   useEffect(() => {
     if (!isRunning) return;
@@ -107,7 +106,6 @@ export function KineticsSection() {
     setArrheniusPoints([]);
   };
 
-  // Compute current 3D solution appearance & gas fraction
   let solutionHex = '#e0f2fe';
   let solutionOpacity = 0.36;
   let gasFraction = 0;
@@ -131,7 +129,6 @@ export function KineticsSection() {
     solutionOpacity = 0.44;
   }
 
-  // Progress curve points
   const tracePts = useMemo(() => {
     const pts: Array<{ t: number; y: number }> = [];
     const nPts = 60;
@@ -159,7 +156,6 @@ export function KineticsSection() {
         ? Math.exp(-kT * elapsedSec)
         : 1 - Math.exp(-kT * elapsedSec);
 
-  // Arrhenius OLS fit (ln k vs 1000/T)
   const arrheniusFit = useMemo(() => {
     if (arrheniusPoints.length < 2) return null;
     const n = arrheniusPoints.length;
@@ -177,13 +173,12 @@ export function KineticsSection() {
     }
     const denom = n * sxx - sx * sx;
     if (Math.abs(denom) < 1e-12) return null;
-    const slope = (n * sxy - sx * sy) / denom; // slope = -Ea / (R * 1000) -> Ea (kJ/mol) = -slope * R_KJ * 1000
+    const slope = (n * sxy - sx * sy) / denom;
     const intercept = (sy - slope * sx) / n;
     const eaExpKj = -slope * R_KJ * 1000;
     return { slope, intercept, eaExpKj };
   }, [arrheniusPoints]);
 
-  // SVG dimensions
   const svgW = 460;
   const svgH = 195;
   const padL = 42;
@@ -204,7 +199,6 @@ export function KineticsSection() {
     .map((p, i) => `${i === 0 ? 'M' : 'L'} ${mapTimeX(p.t).toFixed(1)} ${mapValY(p.y).toFixed(1)}`)
     .join(' ');
 
-  // Arrhenius plot mapping x = 1000/T in [2.90, 3.65], y = ln(k) in [-5.5, 0.5]
   const arrXMin = 2.9;
   const arrXMax = 3.65;
   const arrYMin = -5.5;
@@ -215,7 +209,6 @@ export function KineticsSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="kinetics-lab" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -229,9 +222,7 @@ export function KineticsSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <label htmlFor="kin-exp-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -370,7 +361,6 @@ export function KineticsSection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Kinetic Plots */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <Viewer3DErrorBoundary viewerName="3D kinetics benchtop viewer">
@@ -389,7 +379,6 @@ export function KineticsSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {/* Plot 1: Kinetic Trace */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -503,7 +492,6 @@ export function KineticsSection() {
               </div>
             </div>
 
-            {/* Plot 2: Arrhenius Plot */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -624,7 +612,6 @@ export function KineticsSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

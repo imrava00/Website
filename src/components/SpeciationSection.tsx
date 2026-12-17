@@ -213,7 +213,6 @@ export function SpeciationSection() {
     };
   }, [ph, totalConcM, activeSystem]);
 
-  // --- SVG 1: Speciation Alpha or Sillen-Bjerrum Log C ---
   const specChart = useMemo(() => {
     const W = 680;
     const H = 330;
@@ -318,7 +317,6 @@ export function SpeciationSection() {
     };
   }, [activeSystem, plotMode, totalConcM]);
 
-  // --- SVG 2: Charge-Balance Titration Curve (pH vs Base Equivalents f) ---
   const titrationChart = useMemo(() => {
     const W = 440;
     const H = 225;
@@ -363,7 +361,6 @@ export function SpeciationSection() {
     };
   }, [activeSystem, totalConcM]);
 
-  // --- SVG 3: Van Slyke Buffer Capacity beta(pH) ---
   const bufferChart = useMemo(() => {
     const W = 440;
     const H = 225;
@@ -427,7 +424,6 @@ export function SpeciationSection() {
       className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="speciation-equilibria" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
@@ -442,7 +438,6 @@ export function SpeciationSection() {
           </p>
         </div>
 
-        {/* Acid System Selector Dropdown */}
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
@@ -480,9 +475,7 @@ export function SpeciationSection() {
           </button>
         </div>
 
-        {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Left Controls */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -539,7 +532,6 @@ export function SpeciationSection() {
               </div>
             </div>
 
-            {/* Custom Acid Editor */}
             {systemId === 'custom' && (
               <div className="rounded-lg border border-blue-200 bg-white p-3.5 space-y-3 dark:border-blue-800 dark:bg-slate-950/60">
                 <div className="flex items-center justify-between gap-2">
@@ -592,7 +584,6 @@ export function SpeciationSection() {
               </div>
             )}
 
-            {/* Fractional Breakdown */}
             <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950/60">
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Fractional Speciation at <KatexInline tex={`\\mathrm{pH}\\;${ph.toFixed(2)}`} />
@@ -635,9 +626,7 @@ export function SpeciationSection() {
             </div>
           </div>
 
-          {/* Right Stage: Main Bjerrum/Alpha Plot + Titration & Buffer Capacity Row */}
           <div className="flex flex-col gap-5 lg:col-span-8">
-            {/* Main Interactive Speciation / Bjerrum Diagram */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -675,7 +664,6 @@ export function SpeciationSection() {
                 </div>
               </div>
 
-              {/* KaTeX Species Color Legend Strip */}
               <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-slate-100 py-2 text-xs dark:border-slate-800">
                 {activeSystem.speciesTex.map((tex, idx) => (
                   <span key={tex} className="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
@@ -688,9 +676,7 @@ export function SpeciationSection() {
                 ))}
               </div>
 
-              {/* SVG with exact pixel-aligned KaTeX HTML overlay for curve annotations */}
               <div className="relative pl-6 pb-6">
-                {/* Y-axis KaTeX Title */}
                 <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 whitespace-nowrap dark:text-slate-300">
                   {plotMode === 'alpha' ? (
                     <>
@@ -701,7 +687,6 @@ export function SpeciationSection() {
                   )}
                 </div>
 
-                {/* X-axis KaTeX Title */}
                 <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-700 whitespace-nowrap dark:text-slate-300">
                   Solution <KatexInline tex="\mathrm{pH}" />
                 </div>
@@ -725,7 +710,6 @@ export function SpeciationSection() {
                     role="img"
                     aria-label="Polyprotic acid speciation and Sillén-Bjerrum diagram across pH 0 to 14"
                   >
-                    {/* Horizontal grid */}
                     {(plotMode === 'alpha' ? [0, 0.25, 0.5, 0.75, 1.0] : [-10, -8, -6, -4, -2, 0]).map((tick) => {
                       const yPos =
                         plotMode === 'alpha' ? specChart.toYAlpha(tick) : specChart.toYLog(tick);
@@ -752,7 +736,6 @@ export function SpeciationSection() {
                       );
                     })}
 
-                    {/* X-axis pH Ticks 0..14 */}
                     {[0, 2, 4, 6, 8, 10, 12, 14].map((pTick) => {
                       const xPos = specChart.toX(pTick);
                       return (
@@ -778,7 +761,6 @@ export function SpeciationSection() {
                       );
                     })}
 
-                    {/* pKa Vertical Lines & System Crossover Dots */}
                     {specChart.pkaMarkers.map(({ pka, idx, x }) => {
                       const sysY =
                         plotMode === 'alpha'
@@ -807,7 +789,6 @@ export function SpeciationSection() {
                       );
                     })}
 
-                    {/* Axes */}
                     <line
                       x1={specChart.padL}
                       y1={specChart.padT}
@@ -825,7 +806,6 @@ export function SpeciationSection() {
                       strokeWidth={1.3}
                     />
 
-                    {/* H+ and OH- lines in Sillen-Bjerrum mode */}
                     {plotMode === 'log' && (
                       <>
                         <path
@@ -845,7 +825,6 @@ export function SpeciationSection() {
                       </>
                     )}
 
-                    {/* Species Curves */}
                     {specChart.paths.map((d, idx) => (
                       <path
                         key={idx}
@@ -856,7 +835,6 @@ export function SpeciationSection() {
                       />
                     ))}
 
-                    {/* Active pH Crosshair */}
                     <line
                       x1={specChart.toX(ph)}
                       y1={specChart.padT}
@@ -884,7 +862,6 @@ export function SpeciationSection() {
                     })}
                   </svg>
 
-                  {/* Authentic LaTeX KaTeX Overlay for pKa Markers, Species Curves, and [H+]/[OH-] */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     {specChart.pkaMarkers.map(({ idx, xPct, yPct }) => (
                       <span
@@ -944,9 +921,7 @@ export function SpeciationSection() {
               </div>
             </div>
 
-            {/* Companion Row: Charge-Balance Titration Curve & Van Slyke Buffer Capacity */}
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-              {/* Charge-Balance Titration Curve */}
               <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1045,7 +1020,6 @@ export function SpeciationSection() {
                 </div>
               </div>
 
-              {/* Van Slyke Buffer Capacity */}
               <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1153,7 +1127,6 @@ export function SpeciationSection() {
               </div>
             </div>
 
-            {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

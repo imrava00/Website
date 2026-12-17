@@ -27,9 +27,7 @@ export interface DiatomicSpec {
   atomBValence: number;
   spMixing: boolean;
   heteronuclear: boolean;
-  /** Relative energy offset for Atom B AOs (negative = lower energy / more electronegative) */
   atomBOffset: number;
-  /** Weight of Atom A vs Atom B in bonding orbitals (0.707/0.707 for homonuclear) */
   cABonding: number;
   cBBonding: number;
   summary: string;
@@ -42,7 +40,6 @@ export interface MoLevelSpec {
   labelTex: string;
   shortTex: string;
   kind: 'bonding' | 'antibonding';
-  /** Degeneracy group key so pi_x and pi_y share the same energy tier in the MO diagram */
   tierKey: 'sigma2s' | 'sigma2s_star' | 'sigma2pz' | 'pi2p' | 'pi2p_star' | 'sigma2pz_star';
   orbitalType: '2s' | '2pz' | '2px' | '2py';
   phaseSign: 1 | -1;
@@ -433,7 +430,6 @@ export interface FilledMoTier {
   levels: MoLevelSpec[];
   capacity: number;
   electrons: number;
-  /** Per-orbital electron count (0, 1, or 2) */
   orbitalCounts: number[];
   isHomo: boolean;
   isLumo: boolean;
@@ -501,7 +497,6 @@ export function computeMoFilling(
     const placed = Math.min(capacity, Math.max(0, remaining));
     remaining -= placed;
 
-    // Hund's rule: fill 1 electron per degenerate orbital before pairing
     const orbitalCounts = new Array<number>(numOrbitals).fill(0);
     for (let e = 0; e < placed; e++) {
       orbitalCounts[e % numOrbitals] += 1;
@@ -528,7 +523,6 @@ export function computeMoFilling(
     };
   });
 
-  // Identify HOMO (highest occupied) and LUMO (lowest unoccupied or partially occupied)
   let homoIdx = 0;
   for (let i = tiers.length - 1; i >= 0; i--) {
     if (tiers[i].electrons > 0) {
@@ -540,7 +534,6 @@ export function computeMoFilling(
 
   let lumoIdx: number | null = null;
   if (tiers[homoIdx].electrons < tiers[homoIdx].capacity) {
-    // Partially filled degenerate HOMO also acts as electron acceptor (SOMO/LUMO)
     lumoIdx = homoIdx;
   } else if (homoIdx + 1 < tiers.length) {
     lumoIdx = homoIdx + 1;
@@ -595,7 +588,6 @@ export function getLcaoEquationTex(spec: DiatomicSpec, level: MoLevelSpec): stri
   return `\\psi(${level.labelTex}) \\approx ${cA.toFixed(2)}\\,\\phi_{${orbTex}}^{\\mathrm{${spec.atomASymbol}}} ${op} ${cB.toFixed(2)}\\,\\phi_{${orbTex}}^{\\mathrm{${spec.atomBSymbol}}}`;
 }
 
-// Evaluate simplified Slater-type 2s / 2p AO centered at origin in Bohr-like scaled coordinates
 function evalAoValue(
   type: MoLevelSpec['orbitalType'],
   cx: number,
@@ -661,7 +653,6 @@ export interface AxialSample {
   density: number;
 }
 
-/** Sample 1D wavefunction along the z-axis (on-axis for sigma, off-axis parallel cut for pi). */
 export function computeAxialProfile(
   diatomic: DiatomicSpec,
   moLevel: MoLevelSpec,

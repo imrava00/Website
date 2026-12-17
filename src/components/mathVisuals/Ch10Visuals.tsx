@@ -31,7 +31,6 @@ function VarEulerLagrangeVisual() {
       return sum;
     };
 
-    // Solve cycloid (0,0) -> (1,1) downward: th1 = 2.412011144, R = 0.572917038
     const th1 = 2.4120111439135252;
     const R = 1 / (1 - Math.cos(th1));
     const evalCycloidY = (xTarget: number): number => {
@@ -375,7 +374,6 @@ function VarIsoperimetricVisual() {
       return { pts, metric: potU, len: arcLength(pts.map((p) => p[1])) };
     };
 
-    // Exact catenary for L = 2.6 on [-1, 1]: 2/a * sinh(a) = 2.6 => a = 1.24689
     const exactCatenaryPts = (): { pts: Array<[number, number]>; metric: number } => {
       let lo = 0.2;
       let hi = 3.0;
@@ -1058,7 +1056,6 @@ function VarRayleighRitzVisual() {
     </div>
   );
 }
-
 
 export default function Ch10Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

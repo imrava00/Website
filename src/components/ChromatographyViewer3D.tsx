@@ -11,17 +11,14 @@ export interface BandState3D {
   id: string;
   name: string;
   colorHex: string;
-  /** Progress down the silica column: 0 (top of bed) -> 1 (eluted out bottom), >1 already collected */
   columnProgress: number;
-  /** Band width factor (broadening via plate number N) */
   bandwidth: number;
-  /** Theoretical TLC Rf in [0.05, 0.95] */
   rf: number;
 }
 
 export interface FractionTubeState {
-  index: number; // 0..7
-  fillFraction: number; // 0..1
+  index: number;
+  fillFraction: number;
   colorHex: string;
   tintOpacity: number;
 }
@@ -161,7 +158,6 @@ export function ChromatographyViewer3D({
     rimLight.position.set(-4.2, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Bench & Contact Shadows
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -207,12 +203,10 @@ export function ChromatographyViewer3D({
       clearcoatRoughness: 0.06,
     });
 
-    // --- 1. Retort Stand & Glass Silica Column at x = -0.75 ---
     const colGroup = new THREE.Group();
     colGroup.position.set(-0.75, 0, 0);
     scene.add(colGroup);
 
-    // Stand base sits cleanly behind the sliding rack corridor (z = -0.26..-0.96)
     const standBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.68), darkMetalMat);
     standBase.position.set(-0.28, 0.04, -0.62);
     standBase.receiveShadow = true;
@@ -238,7 +232,6 @@ export function ChromatographyViewer3D({
       colGroup.add(collar);
     }
 
-    // Outer glass column barrel (y = 1.05 -> 2.85)
     const columnBarrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.22, 0.22, 1.85, 32, 1, true),
       glassMat
@@ -247,7 +240,6 @@ export function ChromatographyViewer3D({
     columnBarrel.renderOrder = 3;
     colGroup.add(columnBarrel);
 
-    // Tapered bottom tip & PTFE stopcock + glass delivery capillary
     const columnCone = new THREE.Mesh(
       new THREE.CylinderGeometry(0.22, 0.045, 0.22, 28, 1, true),
       glassMat
@@ -272,7 +264,6 @@ export function ChromatographyViewer3D({
     deliveryTip.renderOrder = 3;
     colGroup.add(deliveryTip);
 
-    // Packed white silica gel stationary phase bed (y = 1.12 -> 2.42, height = 1.30)
     const SILICA_BOTTOM = 1.12;
     const SILICA_HEIGHT = 1.3;
     const silicaMat = new THREE.MeshStandardMaterial({
@@ -289,7 +280,6 @@ export function ChromatographyViewer3D({
     silicaBed.renderOrder = 1;
     colGroup.add(silicaBed);
 
-    // Eluent solvent headspace above silica bed (non-transmissive so it renders cleanly inside glass)
     const solventHeadMat = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd,
       emissive: 0x0284c7,
@@ -306,7 +296,6 @@ export function ChromatographyViewer3D({
     solventHead.renderOrder = 1;
     colGroup.add(solventHead);
 
-    // Colored analyte bands inside silica bed (max 3 bands)
     const bandMeshes: THREE.Mesh[] = [];
     for (let i = 0; i < 3; i += 1) {
       const m = new THREE.Mesh(
@@ -325,7 +314,6 @@ export function ChromatographyViewer3D({
       bandMeshes.push(m);
     }
 
-    // Falling eluent drop from column tip
     const dropMat = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd,
       emissive: 0x0284c7,
@@ -338,12 +326,10 @@ export function ChromatographyViewer3D({
     dropMesh.visible = false;
     colGroup.add(dropMesh);
 
-    // --- 2. Linear Collector Track & Non-Clipping Sliding 8-Tube Fraction Rack ---
     const TUBE_SPACING = 0.2;
     const rackSpan = 7 * TUBE_SPACING + 0.36;
     const rackCenterX = (7 * TUBE_SPACING) * 0.5;
 
-    // Stationary linear guide track mounted on bench under the sliding rack (x from -2.4 to +1.0)
     const slideTrack = new THREE.Mesh(
       new THREE.BoxGeometry(3.3, 0.028, 0.24),
       new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.35 })
@@ -356,7 +342,6 @@ export function ChromatographyViewer3D({
     rackGroup.position.set(-0.75, 0, 0);
     scene.add(rackGroup);
 
-    // Base tray sits cleanly on top of linear guide rail (y = 0.028 .. 0.062)
     const rackBaseTray = new THREE.Mesh(
       new THREE.BoxGeometry(rackSpan, 0.034, 0.32),
       darkMetalMat
@@ -365,7 +350,6 @@ export function ChromatographyViewer3D({
     rackBaseTray.castShadow = true;
     rackGroup.add(rackBaseTray);
 
-    // End posts & outer side handles well outside tubes 0 and 7
     for (const endSide of [-1, 1]) {
       const postX = rackCenterX + endSide * (rackSpan * 0.47);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.36, 12), steelMat);
@@ -378,7 +362,6 @@ export function ChromatographyViewer3D({
       rackGroup.add(handleGrip);
     }
 
-    // Upper support rails spaced outside glass tube radius (|z| = 0.108, inner face 0.098 > tube r 0.068)
     for (const railZ of [-0.108, 0.108]) {
       const topRail = new THREE.Mesh(new THREE.BoxGeometry(rackSpan, 0.024, 0.02), darkMetalMat);
       topRail.position.set(rackCenterX, 0.4, railZ);
@@ -395,7 +378,6 @@ export function ChromatographyViewer3D({
     for (let i = 0; i < 8; i += 1) {
       const tx = i * TUBE_SPACING;
 
-      // Recessed seating socket cup on base tray & upper collar ring bridging the outer rails
       const seatCup = new THREE.Mesh(tubeCupGeo, steelMat);
       seatCup.position.set(tx, 0.072, 0);
       rackGroup.add(seatCup);
@@ -405,7 +387,6 @@ export function ChromatographyViewer3D({
       holderRing.position.set(tx, 0.4, 0);
       rackGroup.add(holderRing);
 
-      // Tubes sit cleanly inside sockets (bottom y = 0.07, top rim y = 0.61)
       const glassTube = new THREE.Mesh(
         new THREE.CylinderGeometry(0.068, 0.068, 0.54, 20, 1, true),
         glassMat
@@ -450,7 +431,6 @@ export function ChromatographyViewer3D({
       tubeMeniscusMeshes.push(meniscus);
     }
 
-    // --- 3. Developing TLC Chamber & Silica Plate on Right (x = 1.55) ---
     const tlcGroup = new THREE.Group();
     tlcGroup.position.set(1.55, 0, 0.12);
     scene.add(tlcGroup);
@@ -468,7 +448,6 @@ export function ChromatographyViewer3D({
     jarLid.position.set(0, 1.71, 0);
     tlcGroup.add(jarLid);
 
-    // Solvent pool at bottom of TLC chamber
     const tlcPool = new THREE.Mesh(
       new THREE.BoxGeometry(0.78, 0.12, 0.46),
       new THREE.MeshPhysicalMaterial({
@@ -484,7 +463,6 @@ export function ChromatographyViewer3D({
     tlcPool.renderOrder = 1;
     tlcGroup.add(tlcPool);
 
-    // Tilted silica-backed TLC plate (lines and spots parented to plate so they tilt together)
     const tlcPlate = new THREE.Mesh(
       new THREE.BoxGeometry(0.56, 1.32, 0.026),
       new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.88 })
@@ -525,7 +503,6 @@ export function ChromatographyViewer3D({
     const syncApparatus = () => {
       const p = propsRef.current;
 
-      // Update column bands
       for (let i = 0; i < 3; i += 1) {
         const mesh = bandMeshes[i];
         const b = p.bands[i];
@@ -541,7 +518,6 @@ export function ChromatographyViewer3D({
           (mesh.material as THREE.MeshStandardMaterial).emissive.set(b.colorHex);
         }
 
-        // Update TLC spot height in tlcPlate local coordinates (-0.50 -> +0.50)
         const spot = tlcSpotMeshes[i];
         if (b) {
           spot.visible = true;
@@ -554,7 +530,6 @@ export function ChromatographyViewer3D({
         }
       }
 
-      // Update fraction collector tubes (bottom seated at y = 0.075)
       for (let i = 0; i < 8; i += 1) {
         const liq = tubeLiquidMeshes[i];
         const men = tubeMeniscusMeshes[i];
@@ -581,10 +556,8 @@ export function ChromatographyViewer3D({
         }
       }
 
-      // Align active tube directly beneath column tip (x = -0.75)
       targetRackX = -0.75 - p.activeTubeIndex * TUBE_SPACING;
 
-      // Tint drop with currently eluting band if near column exit
       const elutingBand = p.bands.find(
         (b) => b.columnProgress >= 0.88 && b.columnProgress <= 1.06
       );
@@ -764,7 +737,6 @@ export function ChromatographyViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="chrom-cam-preset" className="text-[11px] font-medium text-slate-400">

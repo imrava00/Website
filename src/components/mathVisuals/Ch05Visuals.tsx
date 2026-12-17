@@ -85,7 +85,6 @@ function PartialTotalExactnessVisual() {
   const [dxStep, setDxStep] = useState(0.35);
   const [dyStep, setDyStep] = useState(0.3);
 
-  // Exactness path parameters (1 mol ideal gas, units of R=1)
   const [v2, setV2] = useState(2.6);
   const [t2, setT2] = useState(2.2);
 
@@ -133,25 +132,21 @@ function PartialTotalExactnessVisual() {
     [cfg]
   );
 
-  // Gradient arrow scaled into SVG view
   const gradMag = Math.hypot(fx0, fy0);
   const gradScale = gradMag > 1e-6 ? Math.min(0.65, Math.max(0.25, gradMag * 0.35)) / gradMag : 0;
   const gradEndX = clampedX + fx0 * gradScale;
   const gradEndY = clampedY + fy0 * gradScale;
 
-  // Mode 2 calculations: Ideal monatomic gas (Cv = 1.5, nR = 1) from (V1=1.0, T1=1.0) to (v2, t2)
   const v1 = 1.0;
   const t1 = 1.0;
   const cv = 1.5;
   const deltaU = cv * (t2 - t1);
   const deltaS = cv * Math.log(t2 / t1) + Math.log(v2 / v1);
-  // Path A: Isothermal (V1,T1)->(V2,T1), then Isochoric (V2,T1)->(V2,T2)
   const wA = -t1 * Math.log(v2 / v1);
   const qA = -wA + deltaU;
-  // Path B: Isochoric (V1,T1)->(V1,T2), then Isothermal (V1,T2)->(V2,T2)
   const wB = -t2 * Math.log(v2 / v1);
   const qB = deltaU - wB;
-  const loopWork = wA - wB; // enclosed cycle work A - B = (T2 - T1)*ln(V2/V1)
+  const loopWork = wA - wB;
 
   const eToX = (v: number) => 60 + ((v - 0.6) / (3.4 - 0.6)) * 500;
   const eToY = (t: number) => 260 - ((t - 0.6) / (2.8 - 0.6)) * 224;
@@ -216,7 +211,6 @@ function PartialTotalExactnessVisual() {
                   />
                 ))}
 
-                {/* Step decomposition legs (dx then dy) */}
                 <line
                   x1={toSvgX(clampedX)}
                   y1={toSvgY(clampedY)}
@@ -236,7 +230,6 @@ function PartialTotalExactnessVisual() {
                   strokeDasharray="4 3"
                 />
 
-                {/* Total step vector */}
                 <line
                   x1={toSvgX(clampedX)}
                   y1={toSvgY(clampedY)}
@@ -247,7 +240,6 @@ function PartialTotalExactnessVisual() {
                   markerEnd="url(#ch5-arrow-emerald)"
                 />
 
-                {/* Gradient vector ∇f */}
                 {gradMag > 1e-6 && (
                   <line
                     x1={toSvgX(clampedX)}
@@ -294,7 +286,6 @@ function PartialTotalExactnessVisual() {
 
                 <rect x={60} y={36} width={500} height={224} fill="var(--diagram-surface)" stroke="var(--diagram-border)" strokeWidth={1} />
 
-                {/* Enclosed cycle loop fill */}
                 <rect
                   x={eToX(Math.min(v1, v2))}
                   y={eToY(Math.max(t1, t2))}
@@ -304,11 +295,9 @@ function PartialTotalExactnessVisual() {
                   fillOpacity={0.14}
                 />
 
-                {/* Path A: Isothermal then Isochoric */}
                 <line x1={eToX(v1)} y1={eToY(t1)} x2={eToX(v2)} y2={eToY(t1)} stroke="var(--diagram-blue)" strokeWidth={2.5} markerEnd="url(#ch5-path-blue)" />
                 <line x1={eToX(v2)} y1={eToY(t1)} x2={eToX(v2)} y2={eToY(t2)} stroke="var(--diagram-blue)" strokeWidth={2.5} markerEnd="url(#ch5-path-blue)" />
 
-                {/* Path B: Isochoric then Isothermal */}
                 <line x1={eToX(v1)} y1={eToY(t1)} x2={eToX(v1)} y2={eToY(t2)} stroke="var(--diagram-rose)" strokeWidth={2.5} strokeDasharray="6 3" markerEnd="url(#ch5-path-rose)" />
                 <line x1={eToX(v1)} y1={eToY(t2)} x2={eToX(v2)} y2={eToY(t2)} stroke="var(--diagram-rose)" strokeWidth={2.5} strokeDasharray="6 3" markerEnd="url(#ch5-path-rose)" />
 
@@ -582,10 +571,8 @@ function ChainRuleCyclicImplicitVisual() {
   const [vol, setVol] = useState(1.6);
   const [temp, setTemp] = useState(1.2);
 
-  // Polar chain rule trajectory parameter t
   const [tParam, setTParam] = useState(1.1);
 
-  // Dimensionless vdW constants a = 1.2, b = 0.35 (Tc = 8a/(27b) ≈ 1.016, Vc = 3b = 1.05)
   const aVdw = gasModel === 'vdw' ? 1.2 : 0;
   const bVdw = gasModel === 'vdw' ? 0.35 : 0;
   const pressureAt = (v: number, t: number) => t / (v - bVdw) - aVdw / (v * v);
@@ -626,7 +613,6 @@ function ChainRuleCyclicImplicitVisual() {
     });
   }, [temp, aVdw, bVdw]);
 
-  // Mode 2: Polar Chain Rule along r(t) = 0.6 + 0.35t, theta(t) = 1.4t on f(x, y) = x^2 + 2y^2
   const rT = 0.6 + 0.35 * tParam;
   const thT = 1.4 * tParam;
   const drdt = 0.35;
@@ -696,7 +682,6 @@ function ChainRuleCyclicImplicitVisual() {
               >
                 <rect x={64} y={32} width={pPlotW} height={pPlotH} fill="var(--diagram-surface)" stroke="var(--diagram-border)" strokeWidth={1} />
 
-                {/* Constant-V and Constant-P guide lines */}
                 <line x1={pvX(vol)} y1={32} x2={pvX(vol)} y2={256} stroke="var(--diagram-amber)" strokeWidth={1.3} strokeDasharray="4 4" />
                 {pCurr >= pMin && pCurr <= pMax && (
                   <line x1={64} y1={pvY(pCurr)} x2={584} y2={pvY(pCurr)} stroke="var(--diagram-emerald)" strokeWidth={1.3} strokeDasharray="4 4" />
@@ -713,7 +698,6 @@ function ChainRuleCyclicImplicitVisual() {
                   />
                 ))}
 
-                {/* Isotherm tangent line at (V, P) */}
                 {pCurr >= pMin && pCurr <= pMax && (
                   <line
                     x1={pvX(Math.max(vMin, vol - 0.45))}
@@ -1017,7 +1001,6 @@ function JacobianAreaThermoVisual() {
   const [v0, setV0] = useState(0.85);
   const [cellStep, setCellStep] = useState(0.32);
 
-  // Thermodynamic Jacobian mode state (vdW with a=1.2, b=0.35, Cv=1.5R)
   const [thermoTemp, setThermoTemp] = useState(1.4);
   const [thermoVol, setThermoVol] = useState(1.8);
 
@@ -1085,7 +1068,6 @@ function JacobianAreaThermoVisual() {
     return { gridPaths: lines, cellPolygonPath: cellPts.join(' ') };
   }, [cfg, uVal, vVal, cellStep]);
 
-  // Mode 2: van der Waals Cp - Cv (a = 1.2, b = 0.35, R = 1, Cv = 1.5)
   const aVdw = 1.2;
   const bVdw = 0.35;
   const dPdT = 1 / (thermoVol - bVdw);
@@ -1507,7 +1489,6 @@ function HessianLagrangeVisual() {
   const [probeX, setProbeX] = useState(0.0);
   const [probeY, setProbeY] = useState(0.0);
 
-  // Mode 1: Lagrange multiplier along x^2 + y^2 = R^2
   const theta = (angleDeg * Math.PI) / 180;
   const px = radiusR * Math.cos(theta);
   const py = radiusR * Math.sin(theta);
@@ -1528,7 +1509,6 @@ function HessianLagrangeVisual() {
   const toLx = (x: number) => lCx + x * lScale;
   const toLy = (y: number) => lCy - y * lScale;
 
-  // Mode 2: Hessian PES
   const pes = PES_PRESETS[pesId];
   const vx = Math.max(pes.xMin + 0.05, Math.min(pes.xMax - 0.05, probeX));
   const vy = Math.max(pes.yMin + 0.05, Math.min(pes.yMax - 0.05, probeY));
@@ -1624,7 +1604,6 @@ function HessianLagrangeVisual() {
                 <line x1={80} y1={lCy} x2={540} y2={lCy} stroke="var(--diagram-faint)" strokeWidth={1} />
                 <line x1={lCx} y1={18} x2={lCx} y2={278} stroke="var(--diagram-faint)" strokeWidth={1} />
 
-                {/* Objective contour through current point (px, py) */}
                 {lagPreset === 'product' ? (
                   [-1.2, -0.5, 0.5, 1.2].map((c) => {
                     const ptsPos: string[] = [];
@@ -1658,7 +1637,6 @@ function HessianLagrangeVisual() {
                   ))
                 )}
 
-                {/* Constraint circle x^2 + y^2 = R^2 */}
                 <circle
                   cx={lCx}
                   cy={lCy}
@@ -1668,7 +1646,6 @@ function HessianLagrangeVisual() {
                   strokeWidth={2.4}
                 />
 
-                {/* Gradient arrows */}
                 {(() => {
                   const sF = normF > 1e-6 ? 0.55 / normF : 0;
                   const sG = normG > 1e-6 ? 0.55 / normG : 0;
@@ -1963,7 +1940,6 @@ function HessianLagrangeVisual() {
     </div>
   );
 }
-
 
 export default function Ch05Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

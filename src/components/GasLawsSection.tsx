@@ -13,8 +13,8 @@ interface GasSpec {
   tex: string;
   name: string;
   molarMassG: number;
-  vdwA: number; // L^2 atm / mol^2
-  vdwB: number; // L / mol
+  vdwA: number;
+  vdwB: number;
   hex: string;
   note: string;
 }
@@ -89,7 +89,6 @@ export function GasLawsSection() {
   const vRmsMs = Math.sqrt((3 * R_SI * temperatureK) / (gas.molarMassG * 1e-3));
   const avgKeKjMol = (1.5 * R_SI * temperatureK) / 1000;
 
-  // Isotherm curves over V in [0.5, 5.0] L
   const isothermData = useMemo(() => {
     const idealPts: Array<{ v: number; p: number }> = [];
     const vdwPts: Array<{ v: number; p: number }> = [];
@@ -128,7 +127,6 @@ export function GasLawsSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="gas-laws" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -142,9 +140,7 @@ export function GasLawsSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
             <label htmlFor="gas-species-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -258,7 +254,6 @@ export function GasLawsSection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & P-V Isotherm Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <Viewer3DErrorBoundary viewerName="3D gas kinetic chamber viewer">
@@ -273,7 +268,6 @@ export function GasLawsSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* P-V Isotherm Comparison Plot */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -335,7 +329,6 @@ export function GasLawsSection() {
                 </text>
               ))}
 
-              {/* Ideal curve */}
               <path
                 d={toPath(isothermData.idealPts)}
                 fill="none"
@@ -344,7 +337,6 @@ export function GasLawsSection() {
                 strokeDasharray="5 4"
               />
 
-              {/* Real VdW curve */}
               <path
                 d={toPath(isothermData.vdwPts)}
                 fill="none"
@@ -352,7 +344,6 @@ export function GasLawsSection() {
                 strokeWidth="2.5"
               />
 
-              {/* Live state point */}
               <circle
                 cx={mapX(volumeL)}
                 cy={mapY(activeP)}
@@ -370,7 +361,6 @@ export function GasLawsSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

@@ -50,7 +50,7 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
 };
 
 const BOTTOM_PLATE_Y = 0.62;
-const TOP_PLATE_Y = 2.14; // 1.52 units gap representing 16.0 mm (1.60 cm)
+const TOP_PLATE_Y = 2.14;
 const CHAMBER_CENTER_Y = (BOTTOM_PLATE_Y + TOP_PLATE_Y) * 0.5;
 
 const UP_VEC = new THREE.Vector3(0, 1, 0);
@@ -60,7 +60,6 @@ function mapMmToWorldY(mm: number): number {
   const clamped = Math.max(0, Math.min(16, mm));
   return TOP_PLATE_Y - (clamped / 16) * (TOP_PLATE_Y - BOTTOM_PLATE_Y);
 }
-
 
 function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -100,7 +99,6 @@ function createReticleTexture(maxAniso: number): THREE.CanvasTexture {
   if (ctx) {
     ctx.clearRect(0, 0, 512, 512);
 
-    // Subtle circular optical vignette
     const grad = ctx.createRadialGradient(256, 256, 80, 256, 256, 248);
     grad.addColorStop(0, 'rgba(15, 23, 42, 0.14)');
     grad.addColorStop(0.85, 'rgba(15, 23, 42, 0.28)');
@@ -110,14 +108,12 @@ function createReticleTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.arc(256, 256, 248, 0, Math.PI * 2);
     ctx.fill();
 
-    // Outer optical reticle ring
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(256, 256, 236, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Center vertical line & horizontal reference ticks (representing 2 mm steps)
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.48)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -176,7 +172,6 @@ function buildForceArrow(dir: THREE.Vector3, colorHex: number): THREE.Group {
     metalness: 0.12,
   });
 
-  // Normalized 1.0 unit total arrow along local +Y so scale.y maps directly to length
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.78, 12), mat);
   shaft.position.y = 0.39;
   const cone = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.22, 14), mat);
@@ -267,7 +262,6 @@ export function OilDropViewer3D({
     camera.position.copy(CAMERA_PRESETS.apparatus.position);
     controls.target.copy(CAMERA_PRESETS.apparatus.target);
 
-    // Studio Lighting
     const hemi = new THREE.HemisphereLight(0xcbd5e1, 0x1e293b, 0.78);
     scene.add(hemi);
 
@@ -289,19 +283,16 @@ export function OilDropViewer3D({
     rimLight.position.set(-4.5, 3.8, -4.0);
     scene.add(rimLight);
 
-    // Warm arc-lamp light illuminating the oil droplet inside the condenser gap
     const arcSpotLight = new THREE.PointLight(0xfbbf24, 1.35, 3.2, 2);
     arcSpotLight.position.set(-1.35, CHAMBER_CENTER_Y, 0.25);
     scene.add(arcSpotLight);
 
-    // Textures
     const benchTex = createBenchTexture(maxAniso);
     const plaqueTex = createBrassPlaqueTexture(maxAniso);
     const reticleTex = createReticleTexture(maxAniso);
     const goldGlowTex = createGlowSpriteTexture('rgba(254, 249, 195, 1)', 'rgba(251, 191, 36, 0.55)');
     const contactShadowTex = createContactShadowTexture();
 
-    // Shared Materials
     const brassMat = new THREE.MeshStandardMaterial({
       color: 0xc59b45,
       metalness: 0.88,
@@ -326,7 +317,6 @@ export function OilDropViewer3D({
     const apparatusGroup = new THREE.Group();
     scene.add(apparatusGroup);
 
-    // 1. Optical Benchtop & Contact Shadow
     const benchTop = new THREE.Mesh(
       new THREE.BoxGeometry(9.5, 0.26, 6.4),
       new THREE.MeshStandardMaterial({
@@ -352,7 +342,6 @@ export function OilDropViewer3D({
     shadowDecal.position.set(0, 0.004, 0);
     apparatusGroup.add(shadowDecal);
 
-    // Brass Nameplate
     const plaque = new THREE.Mesh(
       new THREE.BoxGeometry(2.05, 0.38, 0.03),
       new THREE.MeshStandardMaterial({
@@ -366,7 +355,6 @@ export function OilDropViewer3D({
     plaque.castShadow = true;
     apparatusGroup.add(plaque);
 
-    // 2. Condenser Chamber Base Pedestal & Leveling Feet
     const baseDisc = new THREE.Mesh(
       new THREE.CylinderGeometry(1.62, 1.72, 0.18, 56),
       darkAnodizedMat
@@ -384,7 +372,6 @@ export function OilDropViewer3D({
       apparatusGroup.add(foot);
     }
 
-    // 3. Parallel Capacitor Plates (Lower Ground 0V Plate & Upper +V Plate)
     const lowerPlateMat = new THREE.MeshStandardMaterial({
       color: 0x64748b,
       metalness: 0.84,
@@ -399,7 +386,6 @@ export function OilDropViewer3D({
     lowerPlate.receiveShadow = true;
     apparatusGroup.add(lowerPlate);
 
-    // Central brass support stem under lower plate
     const lowerStem = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.36, 24), brassMat);
     lowerStem.position.set(0, 0.4, 0);
     apparatusGroup.add(lowerStem);
@@ -419,7 +405,6 @@ export function OilDropViewer3D({
     upperPlate.castShadow = true;
     apparatusGroup.add(upperPlate);
 
-    // Tiny central pinhole rim in top plate where droplets drift in
     const pinholeRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.055, 0.015, 10, 24),
       brassMat
@@ -428,7 +413,6 @@ export function OilDropViewer3D({
     pinholeRing.position.set(0, TOP_PLATE_Y, 0);
     apparatusGroup.add(pinholeRing);
 
-    // Three White Ceramic Insulator Pillars separating the two plates (120 deg apart)
     const gapHeight = TOP_PLATE_Y - BOTTOM_PLATE_Y;
     for (let i = 0; i < 3; i += 1) {
       const a = (i * Math.PI * 2) / 3 + Math.PI / 2;
@@ -441,7 +425,6 @@ export function OilDropViewer3D({
       apparatusGroup.add(pillar);
     }
 
-    // 4. HV Binding Posts & Insulated Feed Leads
     const redCapMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38 });
     const blackCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 });
 
@@ -474,8 +457,6 @@ export function OilDropViewer3D({
     );
     apparatusGroup.add(hvLead);
 
-    // 5. Optical Peripherals: Arc Lamp (-X), X-Ray Ionizer (-Z/-X), Microscope (+Z/+X), Top Atomizer
-    // Left Arc Lamp Condenser Barrel
     const lampBarrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.14, 0.17, 0.85, 24),
       darkAnodizedMat
@@ -501,7 +482,6 @@ export function OilDropViewer3D({
     lampLens.position.set(-1.3, CHAMBER_CENTER_Y, 0);
     apparatusGroup.add(lampLens);
 
-    // Subtle golden illumination light-cone crossing center droplet
     const lightCone = new THREE.Mesh(
       new THREE.ConeGeometry(0.38, 1.7, 24, 1, true),
       new THREE.MeshBasicMaterial({
@@ -517,7 +497,6 @@ export function OilDropViewer3D({
     lightCone.position.set(-0.45, CHAMBER_CENTER_Y, 0);
     apparatusGroup.add(lightCone);
 
-    // Rear-Right X-Ray Ionizer Tube + Transient Ionization Pulse Beam
     const xrayBarrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.13, 0.85, 20),
       brassMat
@@ -551,7 +530,6 @@ export function OilDropViewer3D({
     xrayBeam.position.set(0.6, CHAMBER_CENTER_Y, -0.6);
     apparatusGroup.add(xrayBeam);
 
-    // Front Viewing Microscope Barrel (angled gently toward +Z so reticle view looks straight through)
     const scopeGroup = new THREE.Group();
     scopeGroup.position.set(0, CHAMBER_CENTER_Y, 1.62);
     apparatusGroup.add(scopeGroup);
@@ -579,7 +557,6 @@ export function OilDropViewer3D({
     scopeStand.position.set(0, -CHAMBER_CENTER_Y * 0.5, 0.1);
     scopeGroup.add(scopeStand);
 
-    // Top Atomizer Spray Chamber + Brass Nozzle + Rubber Squeeze Bulb
     const sprayChamber = new THREE.Mesh(
       new THREE.CylinderGeometry(0.88, 0.92, 0.55, 48, 1, true),
       new THREE.MeshPhysicalMaterial({
@@ -617,7 +594,6 @@ export function OilDropViewer3D({
     atomizerBulb.castShadow = true;
     apparatusGroup.add(atomizerBulb);
 
-    // Brief atomizer spray mist particles inside top chamber
     const MIST_COUNT = 22;
     const mistInstanced = new THREE.InstancedMesh(
       new THREE.SphereGeometry(0.018, 8, 8),
@@ -632,7 +608,6 @@ export function OilDropViewer3D({
     mistInstanced.visible = false;
     apparatusGroup.add(mistInstanced);
 
-    // 6. Outer Glass Draft Shield Cylinder around Capacitor Gap
     const outerGlassMat = new THREE.MeshPhysicalMaterial({
       color: 0xdbeafe,
       roughness: 0.05,
@@ -655,7 +630,6 @@ export function OilDropViewer3D({
     outerGlass.renderOrder = 10;
     apparatusGroup.add(outerGlass);
 
-    // 7. Optical Micrometer Reticle Disc inside Chamber Plane (Z = -0.05)
     const reticlePlane = new THREE.Mesh(
       new THREE.CircleGeometry(0.86, 48),
       new THREE.MeshBasicMaterial({
@@ -670,7 +644,6 @@ export function OilDropViewer3D({
     reticlePlane.renderOrder = 4;
     apparatusGroup.add(reticlePlane);
 
-    // 8. Illuminated Charged Oil Droplet & Live 3D Force Vectors (mg downward, qE upward)
     const dropletGroup = new THREE.Group();
     dropletGroup.position.set(0, mapMmToWorldY(dropYMm), 0);
     apparatusGroup.add(dropletGroup);
@@ -729,7 +702,6 @@ export function OilDropViewer3D({
         isBalanced: bal,
       } = propsRef.current;
 
-      // Plate highlight
       if (fOn && vp > 0) {
         upperPlateMat.color.setHex(0xdc2626);
         upperPlateMat.emissiveIntensity = 0.15 + Math.min(0.4, vp / 2500);
@@ -738,12 +710,10 @@ export function OilDropViewer3D({
         upperPlateMat.emissiveIntensity = 0;
       }
 
-      // Droplet radius scale (0.78..1.32 um -> 0.82..1.32x)
       const rScale = 0.8 + ((rUm - 0.75) / 0.6) * 0.5;
       dropletSphere.scale.setScalar(rScale);
       balanceRing.visible = bal;
 
-      // Force vector lengths
       if (fOn && vp > 0) {
         qeArrow.visible = true;
         const ratio = Math.min(2.1, Math.max(0.08, eN / Math.max(1e-20, wN)));
@@ -828,7 +798,6 @@ export function OilDropViewer3D({
           }
         }
 
-        // Smoothly track target droplet position (handle wrap-around jumps instantaneously)
         const targetY = mapMmToWorldY(propsRef.current.dropYMm);
         if (Math.abs(targetY - smoothDropY) > 0.6) {
           smoothDropY = targetY;
@@ -838,7 +807,6 @@ export function OilDropViewer3D({
         dropletGroup.position.y = smoothDropY;
         dropletHalo.lookAt(camera.position);
 
-        // X-Ray ionization flash decay
         if (ionizeTimer > 0) {
           ionizeTimer = Math.max(0, ionizeTimer - delta);
           xrayBeamMat.opacity = (ionizeTimer / 0.45) * 0.55;
@@ -846,7 +814,6 @@ export function OilDropViewer3D({
           xrayBeamMat.opacity = 0;
         }
 
-        // Atomizer squeeze bulb + mist pulse decay
         if (sprayTimer > 0) {
           sprayTimer = Math.max(0, sprayTimer - delta);
           const p = 1 - sprayTimer / 0.65;
@@ -999,7 +966,6 @@ export function OilDropViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-800 bg-slate-900 px-2.5 py-2">
         <div className="flex items-center gap-1.5">
           <label htmlFor="oildrop-cam-preset" className="text-[11px] font-medium text-slate-400">

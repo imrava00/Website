@@ -13,7 +13,7 @@ export interface ProblemSetEntry {
   id: string;
   setCode: string;
   title: string;
-  date: string; // YYYY-MM-DD
+  date: string;
   discipline: ProblemSetDiscipline;
   difficulty: ProblemSetDifficulty;
   sourceNote: string;

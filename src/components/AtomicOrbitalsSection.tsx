@@ -56,7 +56,6 @@ export function AtomicOrbitalsSection() {
   return (
     <section id="atomic-orbitals" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="atomic-orbitals" />
@@ -70,7 +69,6 @@ export function AtomicOrbitalsSection() {
             </p>
           </div>
 
-          {/* Subshell Selector */}
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[170px]">
             <label htmlFor="orbital-subshell-select" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Subshell
@@ -92,7 +90,6 @@ export function AtomicOrbitalsSection() {
           </div>
         </div>
 
-        {/* Orbital Orientation Selector */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-3">
             <label
@@ -125,9 +122,7 @@ export function AtomicOrbitalsSection() {
           </span>
         </div>
 
-        {/* Main Split: Wavefunction Breakdown + 3D/2D Orbital Viewers */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Quantum Numbers, Wavefunction Equations, Radial Plot */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
@@ -146,7 +141,6 @@ export function AtomicOrbitalsSection() {
               </div>
             </div>
 
-            {/* Quantum Numbers & Node Count Grid */}
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
               <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2.5 text-center dark:border-slate-800 dark:bg-slate-950">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -192,7 +186,6 @@ export function AtomicOrbitalsSection() {
               </div>
             </div>
 
-            {/* Exact Wavefunction Formulas */}
             <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-950">
               <div>
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -231,7 +224,6 @@ export function AtomicOrbitalsSection() {
               </div>
             </div>
 
-            {/* Interactive Radial Wavefunction / Probability Plot */}
             <RadialWavefunctionPlot
               orbital={activeOrbital}
               probeR={probeR}
@@ -243,7 +235,6 @@ export function AtomicOrbitalsSection() {
             </p>
           </div>
 
-          {/* Right Column: 3D Orbital Phase Viewer + 2D Planar Cross-Section */}
           <div className="lg:col-span-6">
             <Viewer3DErrorBoundary viewerName="3D atomic orbital viewer" resetKey={activeOrbital.id}>
               <OrbitalViewer3D orbital={activeOrbital} />
@@ -253,7 +244,6 @@ export function AtomicOrbitalsSection() {
           </div>
         </div>
 
-        {/* Lower Analytical Band: Subshell Penetration & Expectation Values */}
         <OrbitalSubshellPanel
           activeOrbital={activeOrbital}
           onSelectSubshell={handleSelectSubshell}

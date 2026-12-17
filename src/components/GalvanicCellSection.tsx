@@ -12,7 +12,7 @@ interface HalfCellSpec {
   symbol: string;
   ionTex: string;
   metalName: string;
-  e0Volt: number; // standard reduction potential M^n+ + n e- -> M(s)
+  e0Volt: number;
   electrons: number;
   metalHex: string;
   solutionHex: string;
@@ -99,7 +99,6 @@ function lcmInt(a: number, b: number): number {
   return (a * b) / gcdInt(a, b);
 }
 
-// Map slider [-3, 0.3] log10(M) -> molarity [0.001 M, 2.0 M]
 function logToConc(logVal: number): number {
   return Math.pow(10, logVal);
 }
@@ -113,8 +112,8 @@ function formatSci(val: number): string {
 export function GalvanicCellSection() {
   const [leftId, setLeftId] = useState<HalfCellId>('zn');
   const [rightId, setRightId] = useState<HalfCellId>('cu');
-  const [leftLogConc, setLeftLogConc] = useState<number>(0); // 1.00 M
-  const [rightLogConc, setRightLogConc] = useState<number>(0); // 1.00 M
+  const [leftLogConc, setLeftLogConc] = useState<number>(0);
+  const [rightLogConc, setRightLogConc] = useState<number>(0);
   const [tempK, setTempK] = useState<number>(298.15);
   const [saltBridgeConnected, setSaltBridgeConnected] = useState<boolean>(true);
 
@@ -124,7 +123,6 @@ export function GalvanicCellSection() {
   const leftConcM = logToConc(leftLogConc);
   const rightConcM = logToConc(rightLogConc);
 
-  // Cell reaction: Left oxidized -> Right reduced (E_cell = E_right - E_left)
   const nCell = lcmInt(leftCell.electrons, rightCell.electrons);
   const leftCoeff = nCell / leftCell.electrons;
   const rightCoeff = nCell / rightCell.electrons;
@@ -160,7 +158,6 @@ export function GalvanicCellSection() {
     return `${cL}\\mathrm{${leftCell.symbol}(s)} + ${cR}${rightCell.ionTex} \\rightleftharpoons ${cL}${leftCell.ionTex} + ${cR}\\mathrm{${rightCell.symbol}(s)}`;
   }, [leftCell, rightCell, leftCoeff, rightCoeff]);
 
-  // Nernst E vs log10(Q) plot across [-6, +6]
   const svgW = 540;
   const svgH = 215;
   const padL = 48;
@@ -183,7 +180,6 @@ export function GalvanicCellSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="galvanic-cell" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -197,11 +193,8 @@ export function GalvanicCellSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
-          {/* Quick Presets */}
           <div>
             <label htmlFor="gal-preset-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Preset Electrochemical Cells
@@ -238,7 +231,6 @@ export function GalvanicCellSection() {
             </select>
           </div>
 
-          {/* Left & Right Half-Cell Selectors */}
           <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">2. Half-Cell Electrodes</p>
@@ -297,7 +289,6 @@ export function GalvanicCellSection() {
             </div>
           </div>
 
-          {/* Electrolyte Molarity & Temperature */}
           <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
             <div>
               <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
@@ -388,7 +379,6 @@ export function GalvanicCellSection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Nernst Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <Viewer3DErrorBoundary viewerName="3D galvanic cell viewer">
@@ -407,7 +397,6 @@ export function GalvanicCellSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Nernst Equation Curve */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -431,7 +420,6 @@ export function GalvanicCellSection() {
                 role="img"
                 aria-label="Nernst potential versus log10 Q plot"
               >
-              {/* Zero-potential baseline */}
               <line
                 x1={padL}
                 x2={svgW - padR}
@@ -441,7 +429,6 @@ export function GalvanicCellSection() {
                 strokeWidth="1.25"
                 strokeDasharray="4 4"
               />
-              {/* Standard state vertical line log10(Q)=0 */}
               <line
                 x1={mapX(0)}
                 x2={mapX(0)}
@@ -452,7 +439,6 @@ export function GalvanicCellSection() {
                 strokeDasharray="3 3"
               />
 
-              {/* Horizontal grid */}
               {[-0.5, 0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0].map((v) => {
                 if (v < yMin || v > yMax) return null;
                 const y = mapY(v);
@@ -492,7 +478,6 @@ export function GalvanicCellSection() {
                 </text>
               ))}
 
-              {/* Nernst line */}
               <line
                 x1={mapX(logMin)}
                 y1={mapY(eAtMin)}
@@ -502,10 +487,8 @@ export function GalvanicCellSection() {
                 strokeWidth="2.5"
               />
 
-              {/* Standard E0 point */}
               <circle cx={mapX(0)} cy={mapY(e0CellV)} r="3.5" fill="var(--diagram-muted)" />
 
-              {/* Live cell operating point */}
               <circle
                 cx={mapX(log10Q)}
                 cy={mapY(eCellV)}
@@ -523,7 +506,6 @@ export function GalvanicCellSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

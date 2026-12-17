@@ -114,7 +114,6 @@ export function ProblemSetsSection() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
-      {/* Header */}
       <PageHeader
         kicker="Olympiad & Research Preparation"
         title="Problem Sets"
@@ -123,7 +122,6 @@ export function ProblemSetsSection() {
       />
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-6 sm:py-9 lg:px-8 print:py-2">
-        {/* Filter & Search Toolbar */}
         <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
           <select
             id="problem-sets-discipline"
@@ -240,7 +238,6 @@ export function ProblemSetsSection() {
                 : 'lg:grid-cols-1'
             }`}
           >
-            {/* Mobile Archive Accordion Toggle */}
             <div className="lg:hidden print:hidden">
               <button
                 type="button"
@@ -263,7 +260,6 @@ export function ProblemSetsSection() {
               </button>
             </div>
 
-            {/* Left Archive Index */}
             <aside
               aria-label="Published problem sets archive"
               className={`space-y-2.5 lg:sticky lg:top-20 print:hidden ${
@@ -312,7 +308,6 @@ export function ProblemSetsSection() {
               </div>
             </aside>
 
-            {/* Right Manuscript Canvas */}
             {activeSet && (
               <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-7 lg:p-9 dark:border-slate-800 dark:bg-slate-900 print:border-slate-200 print:bg-white print:p-0 print:text-slate-900">
                 <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-start">

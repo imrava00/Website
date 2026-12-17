@@ -13,12 +13,12 @@ interface CalorimetryExperiment {
   shortLabel: string;
   shortLabelTex: string;
   equationTex: string;
-  deltaHStdKjPerMol: number; // negative = exothermic, positive = endothermic
+  deltaHStdKjPerMol: number;
   molarMassGPerMol: number;
   defaultMoles: number;
   minMoles: number;
   maxMoles: number;
-  kineticsRatePerSec: number; // exponential mixing/reaction rate constant
+  kineticsRatePerSec: number;
   hasBubbles: boolean;
   note: string;
 }
@@ -89,7 +89,7 @@ const EXPERIMENTS: CalorimetryExperiment[] = [
 const WATER_CP_J_PER_G_K = 4.184;
 const MIX_TIME_S = 10;
 const TOTAL_TIME_S = 80;
-const NEWTON_COOL_GAMMA = 0.0032; // subtle non-adiabatic calorimeter drift
+const NEWTON_COOL_GAMMA = 0.0032;
 
 function computeTemperatureAt(
   tSec: number,
@@ -101,7 +101,6 @@ function computeTemperatureAt(
     return t0;
   }
   const dt = tSec - MIX_TIME_S;
-  // Coupled 1st-order reaction heat release + Newtonian heat loss to ambient T0
   const reactionProgress = 1 - Math.exp(-kRate * dt);
   const ambientDrift = Math.exp(-NEWTON_COOL_GAMMA * dt);
   return t0 + idealDeltaT * reactionProgress * ambientDrift;
@@ -113,13 +112,12 @@ export function CalorimetrySection() {
 
   const [moles, setMoles] = useState<number>(experiment.defaultMoles);
   const [waterVolumeMl, setWaterVolumeMl] = useState<number>(100);
-  const [calorimeterC, setCalorimeterC] = useState<number>(35); // J/K
+  const [calorimeterC, setCalorimeterC] = useState<number>(35);
   const [initialTempC, setInitialTempC] = useState<number>(22.0);
   const [currentTimeS, setCurrentTimeS] = useState<number>(0);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [triggerCount, setTriggerCount] = useState<number>(0);
 
-  // Advance simulation clock while running
   useEffect(() => {
     if (!isRunning) return;
     const timer = window.setInterval(() => {
@@ -135,7 +133,6 @@ export function CalorimetrySection() {
     return () => window.clearInterval(timer);
   }, [isRunning]);
 
-  // Trigger 3D pellet/reagent drop as clock crosses MIX_TIME_S
   useEffect(() => {
     if (isRunning && Math.abs(currentTimeS - MIX_TIME_S) < 0.3) {
       setTriggerCount((c) => c + 1);
@@ -160,9 +157,8 @@ export function CalorimetrySection() {
     setIsRunning(true);
   };
 
-  // Total heat capacity C_total = m_water * c_water + C_cal
   const totalHeatCapJPerK = waterVolumeMl * WATER_CP_J_PER_G_K + calorimeterC;
-  const qRxnJ = -moles * experiment.deltaHStdKjPerMol * 1000; // heat absorbed by solution/calorimeter
+  const qRxnJ = -moles * experiment.deltaHStdKjPerMol * 1000;
   const idealDeltaT = qRxnJ / totalHeatCapJPerK;
   const currentTempC = computeTemperatureAt(
     currentTimeS,
@@ -172,7 +168,6 @@ export function CalorimetrySection() {
   );
   const currentDeltaT = currentTempC - initialTempC;
 
-  // Full theoretical curve for SVG thermogram
   const thermogram = useMemo(() => {
     const pts: Array<{ t: number; temp: number }> = [];
     let minT = initialTempC - 1.5;
@@ -202,7 +197,6 @@ export function CalorimetrySection() {
       : Math.min(...thermogram.pts.map((p) => p.temp));
   const observedDeltaT = peakOrMinTempC - initialTempC;
 
-  // SVG dimensions
   const svgW = 540;
   const svgH = 220;
   const padL = 48;
@@ -230,7 +224,6 @@ export function CalorimetrySection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="calorimetry" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -244,11 +237,8 @@ export function CalorimetrySection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
-          {/* Experiment Selection */}
           <div>
             <label htmlFor="cal-exp-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Reaction System
@@ -280,7 +270,6 @@ export function CalorimetrySection() {
             </p>
           </div>
 
-          {/* Trial Controls */}
           <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
             <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
               <span className="font-semibold">2. Run Trial</span>
@@ -343,7 +332,6 @@ export function CalorimetrySection() {
             />
           </div>
 
-          {/* Reactant & Calorimeter Parameters */}
           <div className="border-t border-slate-100 pt-4 space-y-3 dark:border-slate-800">
             <div>
               <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
@@ -427,7 +415,6 @@ export function CalorimetrySection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Live Thermogram */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <Viewer3DErrorBoundary viewerName="3D calorimetry bench viewer">
@@ -444,7 +431,6 @@ export function CalorimetrySection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Live Thermogram Plot */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -505,7 +491,6 @@ export function CalorimetrySection() {
                 </text>
               ))}
 
-              {/* Mixing vertical line */}
               <line
                 x1={mapX(MIX_TIME_S)}
                 x2={mapX(MIX_TIME_S)}
@@ -516,7 +501,6 @@ export function CalorimetrySection() {
                 strokeDasharray="4 3"
               />
 
-              {/* Faint theoretical preview guide */}
               <path
                 d={fullGuidePath}
                 fill="none"
@@ -525,7 +509,6 @@ export function CalorimetrySection() {
                 strokeDasharray="3 3"
               />
 
-              {/* Ideal adiabatic plateau line */}
               <line
                 x1={mapX(MIX_TIME_S)}
                 x2={svgW - padR}
@@ -537,7 +520,6 @@ export function CalorimetrySection() {
                 strokeDasharray="5 4"
               />
 
-              {/* Active recorded trace */}
               {activePath && (
                 <path
                   d={activePath}
@@ -547,7 +529,6 @@ export function CalorimetrySection() {
                 />
               )}
 
-              {/* Current thermistor readout marker */}
               <circle
                 cx={mapX(currentTimeS)}
                 cy={mapY(currentTempC)}
@@ -565,7 +546,6 @@ export function CalorimetrySection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

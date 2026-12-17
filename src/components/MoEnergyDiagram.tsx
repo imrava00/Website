@@ -18,11 +18,10 @@ interface MoEnergyDiagramProps {
   onChangeSpMixingMode: (mode: SpMixingMode) => void;
 }
 
-// Energy y-coordinates in SVG (smaller y = higher energy)
 const MO_Y: Record<MoLevelSpec['tierKey'], number> = {
   sigma2pz_star: 38,
   pi2p_star: 92,
-  sigma2pz: 152, // adjusted dynamically when spMixing is true
+  sigma2pz: 152,
   pi2p: 152,
   sigma2s_star: 268,
   sigma2s: 326,
@@ -46,10 +45,8 @@ function renderElectronArrows(xCenter: number, y: number, count: number) {
   }
   return (
     <g stroke="var(--diagram-blue)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      {/* Spin up */}
       <line x1={xCenter - 4.5} y1={y + 8} x2={xCenter - 4.5} y2={y - 9} />
       <polyline points={`${xCenter - 7.5},${y - 4.5} ${xCenter - 4.5},${y - 9} ${xCenter - 1.5},${y - 4.5}`} fill="none" />
-      {/* Spin down */}
       <line x1={xCenter + 4.5} y1={y - 9} x2={xCenter + 4.5} y2={y + 8} />
       <polyline points={`${xCenter + 1.5},${y + 3.5} ${xCenter + 4.5},${y + 8} ${xCenter + 7.5},${y + 3.5}`} fill="none" />
     </g>
@@ -67,7 +64,6 @@ export function MoEnergyDiagram({
   const W = 440;
   const H = 372;
 
-  // Atomic orbital y-positions (Atom B lowers when heteronuclear)
   const bShift = diatomic.heteronuclear ? Math.round(diatomic.atomBOffset * 68) : 0;
   const ao2pAY = 122;
   const ao2sAY = 294;
@@ -154,7 +150,6 @@ export function MoEnergyDiagram({
           role="img"
           aria-label={`Molecular orbital energy diagram for ${diatomic.name}`}
         >
-          {/* Energy Axis */}
           <line x1="22" y1="348" x2="22" y2="24" stroke="var(--diagram-muted)" strokeWidth="1.2" />
           <polyline points="18,30 22,22 26,30" fill="none" stroke="var(--diagram-muted)" strokeWidth="1.2" />
           <text
@@ -167,7 +162,6 @@ export function MoEnergyDiagram({
             Potential Energy
           </text>
 
-          {/* Column Headers */}
           <text x="72" y="20" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px] font-semibold">
             {diatomic.atomASymbol} AOs
           </text>
@@ -178,7 +172,6 @@ export function MoEnergyDiagram({
             {diatomic.atomBSymbol} AOs
           </text>
 
-          {/* Atom A 2p (3 bars) & 2s (1 bar) */}
           {[-20, 0, 20].map((dx) => (
             <line
               key={`a2p-${dx}`}
@@ -199,7 +192,6 @@ export function MoEnergyDiagram({
             2s
           </text>
 
-          {/* Atom B 2p (3 bars) & 2s (1 bar) */}
           {[-20, 0, 20].map((dx) => (
             <line
               key={`b2p-${dx}`}
@@ -220,7 +212,6 @@ export function MoEnergyDiagram({
             2s
           </text>
 
-          {/* Correlation Lines + Interactive MO Tiers */}
           {filling.tiers.map((tier) => {
             const y = getTierY(tier.tierKey, filling.effectiveSpMixing);
             const is2sGroup = tier.tierKey === 'sigma2s' || tier.tierKey === 'sigma2s_star';
@@ -232,7 +223,6 @@ export function MoEnergyDiagram({
 
             return (
               <g key={tier.tierKey}>
-                {/* Dashed correlation lines */}
                 <line
                   x1="100"
                   y1={leftAoY}
@@ -252,7 +242,6 @@ export function MoEnergyDiagram({
                   strokeDasharray="3 3"
                 />
 
-                {/* Orbital Bars */}
                 {tier.levels.map((lvl, idx) => {
                   const cx = isDegenerate ? (idx === 0 ? 196 : 252) : 224;
                   const barW = isDegenerate ? 40 : 54;
@@ -274,7 +263,6 @@ export function MoEnergyDiagram({
                         }
                       }}
                     >
-                      {/* Generous invisible hit area */}
                       <rect
                         x={cx - barW / 2 - 4}
                         y={y - 16}
@@ -301,7 +289,6 @@ export function MoEnergyDiagram({
                   );
                 })}
 
-                {/* HOMO / LUMO Callout */}
                 {(tier.isHomo || tier.isLumo) && (
                   <text
                     x="224"
@@ -325,7 +312,6 @@ export function MoEnergyDiagram({
           })}
         </svg>
 
-        {/* MO Level Dropdown underneath for accessible selection */}
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-2.5">
           <label htmlFor="mo-level-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             Inspect Molecular Orbital

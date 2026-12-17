@@ -195,7 +195,6 @@ export function ElectrolysisSection() {
 
   const outputs = computeFaradayOutputs(spec, anodeMode, currentA, elapsedTimeS);
 
-  // Build linear Faraday curves across [0 .. MAX_TIME_S]
   const chartData = useMemo(() => {
     const maxOutputs = computeFaradayOutputs(spec, anodeMode, currentA, MAX_TIME_S);
     const maxGasMl = Math.max(100, maxOutputs.cathodeGasMl, maxOutputs.anodeGasMl);
@@ -228,7 +227,6 @@ export function ElectrolysisSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="electrolysis-lab" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -242,11 +240,8 @@ export function ElectrolysisSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
-          {/* Electrolyte Selection */}
           <div>
             <label htmlFor="elec-electrolyte-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               1. Aqueous Electrolyte
@@ -268,7 +263,6 @@ export function ElectrolysisSection() {
               <KatexInline tex={spec.shortLabelTex} />
             </div>
 
-            {/* Anode Material Selector */}
             <div className="mt-3 flex items-center justify-between gap-2">
               <label htmlFor="elec-anode-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Anode Electrode
@@ -285,7 +279,6 @@ export function ElectrolysisSection() {
               </select>
             </div>
 
-            {/* Electrode Half-Reactions */}
             <div className="mt-3 space-y-1.5 rounded-md border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-3 py-2.5 text-xs text-slate-800 dark:text-slate-200">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
@@ -316,7 +309,6 @@ export function ElectrolysisSection() {
             </p>
           </div>
 
-          {/* DC Current & Timer Controls */}
           <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3.5">
             <div>
               <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
@@ -404,7 +396,6 @@ export function ElectrolysisSection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Live Faraday Plot */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <Viewer3DErrorBoundary viewerName="3D electrolytic cell viewer">
@@ -428,7 +419,6 @@ export function ElectrolysisSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Faraday Stoichiometry vs Time Chart */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -475,7 +465,6 @@ export function ElectrolysisSection() {
                 role="img"
                 aria-label="Faraday electrolysis mass plated and gas evolved versus time"
               >
-              {/* Horizontal gridlines */}
               {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
                 const y = padT + plotH - frac * plotH;
                 return (
@@ -514,7 +503,6 @@ export function ElectrolysisSection() {
                 );
               })}
 
-              {/* Time ticks */}
               {[0, 300, 600, 900, 1200, 1500, 1800].map((tVal) => (
                 <text
                   key={tVal}
@@ -528,7 +516,6 @@ export function ElectrolysisSection() {
                 </text>
               ))}
 
-              {/* Plated metal curve */}
               {hasMetal && (
                 <>
                   <line
@@ -560,7 +547,6 @@ export function ElectrolysisSection() {
                 </>
               )}
 
-              {/* Cathode gas curve */}
               {hasCatGas && (
                 <>
                   <line
@@ -592,7 +578,6 @@ export function ElectrolysisSection() {
                 </>
               )}
 
-              {/* Anode gas curve */}
               {hasAnoGas && (
                 <>
                   <line
@@ -624,7 +609,6 @@ export function ElectrolysisSection() {
                 </>
               )}
 
-              {/* Active time vertical cursor */}
               <line
                 x1={mapX(elapsedTimeS)}
                 x2={mapX(elapsedTimeS)}
@@ -643,7 +627,6 @@ export function ElectrolysisSection() {
         </div>
       </div>
 
-      {/* Quantitative Readout */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

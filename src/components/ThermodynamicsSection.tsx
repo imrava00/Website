@@ -80,7 +80,7 @@ const THERMO_PRESETS: ThermoPreset[] = [
   },
 ];
 
-const R_GAS = 8.314462618; // J / (mol K)
+const R_GAS = 8.314462618;
 const T_REF = 298.15;
 
 function formatSci(val: number): string {
@@ -205,7 +205,6 @@ export function ThermodynamicsSection() {
     };
   }, [deltaHKj298, deltaSJ298, deltaCpJ, deltaNGas, tempK, pressureBar, logQRef, useKirchhoff]);
 
-  // --- Plot 1: Delta G(T) vs T (200 K - 1400 K), Full-Width ViewBox 680x310 ---
   const dgChart = useMemo(() => {
     const W = 680;
     const H = 310;
@@ -266,7 +265,6 @@ export function ThermodynamicsSection() {
     };
   }, [deltaHKj298, deltaSJ298, deltaCpJ, useKirchhoff, thermo.lnQ, thermo.tStarK]);
 
-  // --- Plot 2: Van't Hoff Plot (ln K_eq vs 1000 / T), Full-Width ViewBox 680x310 ---
   const vhChart = useMemo(() => {
     const W = 680;
     const H = 310;
@@ -276,8 +274,8 @@ export function ThermodynamicsSection() {
     const padB = 48;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
-    const invMin = 1000 / 1400; // ~0.714
-    const invMax = 1000 / 200; // 5.0
+    const invMin = 1000 / 1400;
+    const invMax = 1000 / 200;
 
     const samples: Array<{ invT: number; lnK: number }> = [];
     for (let i = 0; i <= 60; i += 1) {
@@ -326,7 +324,6 @@ export function ThermodynamicsSection() {
     };
   }, [deltaHKj298, deltaSJ298, deltaCpJ, useKirchhoff, tempK, thermo.lnK, thermo.lnQ]);
 
-  // --- Plot 3: Gibbs Well G(xi) with Instantaneous Tangent Slope dG/dxi ---
   const xiChart = useMemo(() => {
     const W = 680;
     const H = 260;
@@ -432,7 +429,6 @@ export function ThermodynamicsSection() {
   return (
     <section id="thermodynamics-phase" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="thermodynamics-phase" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -449,7 +445,6 @@ export function ThermodynamicsSection() {
           </p>
         </div>
 
-        {/* Presets Dropdown & Reference Delta H Info Box */}
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
@@ -497,9 +492,7 @@ export function ThermodynamicsSection() {
           </button>
         </div>
 
-        {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Controls Column */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
             <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Active Reaction</p>
@@ -633,7 +626,6 @@ export function ThermodynamicsSection() {
               </div>
             </div>
 
-            {/* Kirchhoff Heat Capacity Toggle */}
             <button
               type="button"
               onClick={() => setUseKirchhoff((v) => !v)}
@@ -648,7 +640,6 @@ export function ThermodynamicsSection() {
               {useKirchhoff ? 'On' : 'Off'}
             </button>
 
-            {/* 2x2 Sign Quadrant Matrix */}
             <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Thermodynamic Sign Quadrant</p>
               <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-[11px]">
@@ -715,9 +706,7 @@ export function ThermodynamicsSection() {
             </div>
           </div>
 
-          {/* Right Stage: Spacious Full-Width Charts + 4 KPI Strip */}
           <div className="flex flex-col gap-5 lg:col-span-8">
-            {/* Top Primary Plot Card (Switchable between Spontaneity Map and Van't Hoff Plot for full readability) */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -826,7 +815,6 @@ export function ThermodynamicsSection() {
                       role="img"
                       aria-label="Standard and actual Gibbs free energy plotted against temperature"
                     >
-                      {/* Spontaneous region shading */}
                       <rect
                         x={dgChart.padL}
                         y={Math.max(dgChart.padT, dgChart.zeroY)}
@@ -836,7 +824,6 @@ export function ThermodynamicsSection() {
                         opacity={0.11}
                       />
 
-                      {/* Y Grid & Large Numeric Ticks */}
                       {dgChart.yTicks.map((tick) => {
                         const yPos = dgChart.toY(tick);
                         if (yPos < dgChart.padT - 2 || yPos > dgChart.H - dgChart.padB + 2) return null;
@@ -864,7 +851,6 @@ export function ThermodynamicsSection() {
                         );
                       })}
 
-                      {/* X Grid & Large Temperature Ticks */}
                       {dgChart.xTicks.map((tTick) => {
                         const xPos = dgChart.toX(tTick);
                         return (
@@ -890,7 +876,6 @@ export function ThermodynamicsSection() {
                         );
                       })}
 
-                      {/* Axes */}
                       <line
                         x1={dgChart.padL}
                         y1={dgChart.padT}
@@ -911,7 +896,6 @@ export function ThermodynamicsSection() {
                       <path d={dgChart.actPath} fill="none" stroke="var(--diagram-amber)" strokeDasharray="6 4" strokeWidth={2} />
                       <path d={dgChart.stdPath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
 
-                      {/* Crossover T* Marker */}
                       {dgChart.crossInRange && thermo.tStarK !== null && (
                         <g>
                           <circle cx={dgChart.toX(thermo.tStarK)} cy={dgChart.zeroY} r={5} fill="var(--diagram-ink)" />
@@ -930,7 +914,6 @@ export function ThermodynamicsSection() {
                         </g>
                       )}
 
-                      {/* Active Temperature Vertical Crosshair */}
                       <line
                         x1={dgChart.toX(tempK)}
                         y1={dgChart.padT}
@@ -1052,7 +1035,6 @@ export function ThermodynamicsSection() {
 
                     <path d={vhChart.pathD} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.6} />
 
-                    {/* Gap between ln Q and ln K_eq */}
                     <line
                       x1={vhChart.ptX}
                       y1={vhChart.ptY}
@@ -1075,7 +1057,6 @@ export function ThermodynamicsSection() {
               )}
             </div>
 
-            {/* Plot 3: Gibbs Energy Well G(xi) with Interactive Tangent Slope */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1207,7 +1188,6 @@ export function ThermodynamicsSection() {
               </div>
             </div>
 
-            {/* 4-Column Quantitative Readout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

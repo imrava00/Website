@@ -80,11 +80,10 @@ const WELL_PRESETS: QuantumWellPreset[] = [
   },
 ];
 
-// Physical constants (SI)
-const H_BAR = 1.054571817e-34; // J s
-const H_PLANCK = 6.62607015e-34; // J s
-const C_LIGHT = 2.99792458e8; // m/s
-const M_ELECTRON = 9.1093837015e-31; // kg
+const H_BAR = 1.054571817e-34;
+const H_PLANCK = 6.62607015e-34;
+const C_LIGHT = 2.99792458e8;
+const M_ELECTRON = 9.1093837015e-31;
 const EV_TO_J = 1.602176634e-19;
 const KUHN_BOND_NM = 0.139;
 
@@ -96,8 +95,8 @@ interface BoundState {
   kNmInv: number;
   kappaNmInv: number;
   tunnelProb: number;
-  centerProb: number; // P(|x| <= L/4)
-  uncertaintyHbar: number; // (Delta x * Delta p) / hbar
+  centerProb: number;
+  uncertaintyHbar: number;
 }
 
 function evalNormalizedFinitePsi(
@@ -133,8 +132,6 @@ function computeCenterProbAndUncertainty(
   const halfL = lengthNm / 2;
 
   if (mode === 'infinite') {
-    // For u = x + L/2 in [0, L], |x| <= L/4 <=> u in [L/4, 3L/4]:
-    // integral (2/L) sin^2(n pi u / L) du = 1/2 - sin(n pi / 2) * cos(n pi) / (n pi)
     const exactCenter = 0.5 - (Math.sin((n * Math.PI) / 2) * Math.cos(n * Math.PI)) / (n * Math.PI);
     const uncertaintyHbar = 0.5 * Math.sqrt((n * n * Math.PI * Math.PI) / 3 - 2);
     return {
@@ -143,14 +140,13 @@ function computeCenterProbAndUncertainty(
     };
   }
 
-  // Numerical Simpson/trapezoidal integration for finite well on symmetric grid
   const xSpan = halfL * 4.5;
   const steps = 400;
   const dx = (2 * xSpan) / steps;
   let totalProb = 0;
   let centerProb = 0;
   let varX = 0;
-  let kineticExp = 0; // <p^2>/hbar^2 = - int psi * psi'' dx = int |psi'|^2 dx
+  let kineticExp = 0;
 
   const vals: number[] = [];
   for (let i = 0; i <= steps; i += 1) {
@@ -332,7 +328,6 @@ export function ParticleBoxSection() {
   const homoN = Math.max(1, Math.ceil(piElectrons / 2));
   const lumoN = homoN + 1;
 
-  // Generate enough states so HOMO and LUMO are always included in infinite well mode
   const states: BoundState[] = useMemo(() => {
     if (mode === 'infinite') {
       const targetCount = Math.max(5, lumoN + 1);
@@ -380,11 +375,10 @@ export function ParticleBoxSection() {
   const lambdaNm = deltaEEv !== null ? ((H_PLANCK * C_LIGHT) / (deltaEEv * EV_TO_J)) * 1e9 : null;
   const spectralInfo = lambdaNm !== null ? wavelengthToHex(lambdaNm) : null;
 
-  // SVG plot geometry: centered around x = 0 in [-halfRange, +halfRange]
   const svgW = 700;
   const svgH = 440;
   const padL = 54;
-  const padR = 112; // Room for clean non-overlapping right-side energy tags
+  const padR = 112;
   const padT = 26;
   const padB = 34;
   const plotW = svgW - padL - padR;
@@ -395,7 +389,6 @@ export function ParticleBoxSection() {
   const xMin = -xHalfNm;
   const xMax = xHalfNm;
 
-  // Scale Y-axis sensibly around the highest shown level (or V0 in finite mode)
   const maxBoundEv = states.length > 0 ? states[states.length - 1].energyEv : 1;
   const eTop =
     mode === 'finite'
@@ -406,7 +399,6 @@ export function ParticleBoxSection() {
   const eToSvg = (eEv: number) =>
     padT + plotH - (Math.min(eTop, Math.max(0, eEv)) / eTop) * plotH;
 
-  // Compute waveform curves + phase-shaded polygons + interior nodes for selected state
   const waveGeometry = useMemo(() => {
     const numPts = 240;
     const halfL = lengthNm / 2;
@@ -449,7 +441,6 @@ export function ParticleBoxSection() {
         .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
         .join(' ');
 
-      // Build fill paths for positive/negative lobes or inside-well/tunneling probability
       let posFill = '';
       let negFill = '';
       let tunnelLeftFill = '';
@@ -480,7 +471,6 @@ export function ParticleBoxSection() {
         }
       }
 
-      // Interior nodal positions along xNm in (-halfL, halfL)
       const nodesX: number[] = [];
       if (st.n === effectiveSelectedN) {
         if (mode === 'infinite') {
@@ -489,7 +479,6 @@ export function ParticleBoxSection() {
             nodesX.push(xToSvg(xNode));
           }
         } else {
-          // Zeros of cos(k x) or sin(k x) strictly inside (-halfL, halfL)
           if (isEven) {
             let m = 0;
             while (true) {
@@ -523,7 +512,6 @@ export function ParticleBoxSection() {
     });
   }, [states, lengthNm, mode, xMin, xMax, eTop, displayKind, effectiveSelectedN]);
 
-  // Smart non-overlapping right-side label filter
   const visibleLabelNs = useMemo(() => {
     const priorityOrder = [
       effectiveSelectedN,
@@ -566,7 +554,6 @@ export function ParticleBoxSection() {
   const zeroEY = eToSvg(0);
   const v0Y = eToSvg(v0Ev);
 
-  // UV-Vis spectrum bar [150 .. 750 nm]
   const specMin = 150;
   const specMax = 750;
   const specPct =
@@ -574,11 +561,10 @@ export function ParticleBoxSection() {
       ? Math.min(100, Math.max(0, ((lambdaNm - specMin) / (specMax - specMin)) * 100))
       : null;
 
-  // 3D all-trans conjugated polyene geometry & wavefunction amplitude at each carbon
   const polyene3D = useMemo(() => {
     const nCarbons = Math.min(18, Math.max(2, piElectrons));
     const bondLen = 1.42;
-    const halfAngle = Math.PI / 6; // 30 deg -> 120 deg sp2 C-C-C zig-zag
+    const halfAngle = Math.PI / 6;
     const stepX = bondLen * Math.cos(halfAngle);
     const offsetZ = bondLen * Math.sin(halfAngle) * 0.5;
     const totalXSpan = (nCarbons - 1) * stepX;
@@ -662,7 +648,6 @@ export function ParticleBoxSection() {
           </button>
         </div>
 
-        {/* Molecule / System Dropdown */}
         <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
@@ -711,12 +696,9 @@ export function ParticleBoxSection() {
           </p>
         </div>
 
-        {/* Main Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Left Controls */}
           <div className="lg:col-span-4 space-y-5">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5 dark:border-slate-800 dark:bg-slate-900">
-              {/* Boundary Condition Dropdown */}
               <div>
                 <label
                   htmlFor="pbox-mode-select"
@@ -757,7 +739,6 @@ export function ParticleBoxSection() {
                 )}
               </div>
 
-              {/* Well Width L */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
@@ -805,7 +786,6 @@ export function ParticleBoxSection() {
                 </div>
               </div>
 
-              {/* Finite Barrier Height V0 */}
               {mode === 'finite' && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -840,7 +820,6 @@ export function ParticleBoxSection() {
                 </div>
               )}
 
-              {/* Conjugated Electron Count */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
@@ -873,7 +852,6 @@ export function ParticleBoxSection() {
                 </div>
               </div>
 
-              {/* Eigenstate Selector */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <label htmlFor="pbox-level-select">
@@ -908,7 +886,6 @@ export function ParticleBoxSection() {
                 />
               </div>
 
-              {/* Waveform Display Mode */}
               <div>
                 <label
                   htmlFor="pbox-display-select"
@@ -944,7 +921,6 @@ export function ParticleBoxSection() {
               </div>
             </div>
 
-            {/* Observables & Uncertainty Card */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
               <p className="font-semibold text-slate-800 dark:text-slate-100">
                 Quantum Observables (<KatexInline tex={`n = ${effectiveSelectedN}`} />)
@@ -1009,7 +985,6 @@ export function ParticleBoxSection() {
             </div>
           </div>
 
-          {/* Right Stage: 3D Orbital Structure on Top + Potential Well + Spectrum */}
           <div className="lg:col-span-8 space-y-6">
             {activeState && (
               <Viewer3DErrorBoundary viewerName="3D conjugated pi-orbital viewer" resetKey={polyeneMoleculeLabel}>
@@ -1069,7 +1044,6 @@ export function ParticleBoxSection() {
                   role="img"
                   aria-label="1D quantum potential well energy levels and wavefunctions"
                 >
-                  {/* Grid lines */}
                   {eTicks.map((val) => {
                     const y = eToSvg(val);
                     return (
@@ -1094,7 +1068,6 @@ export function ParticleBoxSection() {
                     );
                   })}
 
-                  {/* Potential Barrier Shading & Walls */}
                   {mode === 'finite' ? (
                     <>
                       <rect
@@ -1151,7 +1124,6 @@ export function ParticleBoxSection() {
                     </>
                   )}
 
-                  {/* Infinite-wall reference overlay in finite mode */}
                   {mode === 'finite' &&
                     compareInfinite &&
                     states.map((st) => {
@@ -1172,7 +1144,6 @@ export function ParticleBoxSection() {
                       );
                     })}
 
-                  {/* HOMO -> LUMO vertical excitation arrow */}
                   {homoState && lumoState && (
                     <g>
                       <line
@@ -1191,7 +1162,6 @@ export function ParticleBoxSection() {
                     </g>
                   )}
 
-                  {/* Eigenstates, Wavefunction Fills, Curves, Nodes & Spin Arrows */}
                   {states.map((st) => {
                     const y = eToSvg(st.energyEv);
                     const isSel = st.n === effectiveSelectedN;
@@ -1207,7 +1177,6 @@ export function ParticleBoxSection() {
                         onClick={() => setSelectedN(st.n)}
                         className="cursor-pointer"
                       >
-                        {/* Invisible comfortable click target */}
                         <rect
                           x={leftWallX}
                           y={y - 8}
@@ -1216,7 +1185,6 @@ export function ParticleBoxSection() {
                           fill="transparent"
                         />
 
-                        {/* Shaded phase / density fills for selected eigenstate */}
                         {isSel && geom?.posFill && (
                           <path
                             d={geom.posFill}
@@ -1237,7 +1205,6 @@ export function ParticleBoxSection() {
                           <path d={geom.tunnelRightFill} fill="rgba(245, 158, 11, 0.34)" />
                         )}
 
-                        {/* Energy baseline */}
                         <line
                           x1={leftWallX}
                           x2={rightWallX}
@@ -1248,7 +1215,6 @@ export function ParticleBoxSection() {
                           strokeDasharray={isSel ? undefined : '5 4'}
                         />
 
-                        {/* Wavefunction / probability curve */}
                         {geom && (
                           <path
                             d={geom.d}
@@ -1259,7 +1225,6 @@ export function ParticleBoxSection() {
                           />
                         )}
 
-                        {/* Interior nodal circles on selected baseline */}
                         {isSel &&
                           geom?.nodesX.map((nx, idx) => (
                             <circle
@@ -1273,7 +1238,6 @@ export function ParticleBoxSection() {
                             />
                           ))}
 
-                        {/* Electron spin arrows */}
                         {electronsHere >= 1 && (
                           <g transform={`translate(${leftWallX + 14}, ${y})`}>
                             <line
@@ -1301,7 +1265,6 @@ export function ParticleBoxSection() {
                           </g>
                         )}
 
-                        {/* Collision-filtered right-side label */}
                         {showTag && (
                           <text
                             x={svgW - padR + 8}
@@ -1318,7 +1281,6 @@ export function ParticleBoxSection() {
                     );
                   })}
 
-                  {/* X-axis ticks */}
                   {xTicks.map((xVal, i) => {
                     const px = xToSvg(xVal);
                     const label = Math.abs(xVal) < 1e-6 ? '0' : xVal.toFixed(2);
@@ -1347,7 +1309,6 @@ export function ParticleBoxSection() {
               </div>
             </div>
 
-            {/* Optical UV-Vis Absorption Strip */}
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1422,7 +1383,6 @@ export function ParticleBoxSection() {
               </div>
             </div>
 
-            {/* 4-Column Quantitative KPI Grid */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

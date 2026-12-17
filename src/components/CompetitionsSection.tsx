@@ -173,16 +173,13 @@ export function CompetitionsSection() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950">
-      {/* Header */}
       <PageHeader
         kicker="Teaching & Olympiad Tutoring"
         title="Mentorship"
         description="A simple overview of national and international mathematics and chemistry olympiad mentorship, alongside ongoing IB Chemistry tutoring."
       />
 
-      {/* Main Content */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        {/* Olympiad Record Table */}
         <div>
           <div>
             <h2 className="font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -247,7 +244,6 @@ export function CompetitionsSection() {
           </div>
         </div>
 
-        {/* Coaching Tracks */}
         <div className="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -304,7 +300,6 @@ export function CompetitionsSection() {
           </div>
         </div>
 
-        {/* Approach */}
         <div className="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
           <h2 className="font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Teaching Notes

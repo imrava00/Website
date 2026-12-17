@@ -267,7 +267,6 @@ export function AdminSection({
     try {
       await fetch('/api/admin/logout', { method: 'POST' });
     } catch {
-      // Ignore network error on stateless token clear
     }
     onAdminTokenChange(null);
     setEntries([]);
@@ -395,7 +394,6 @@ export function AdminSection({
     [adminToken, draft, editingId, onAdminTokenChange, tagsText]
   );
 
-  // Ctrl+S / Cmd+S shortcut in editor
   useEffect(() => {
     if (!status?.authenticated) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -481,7 +479,6 @@ export function AdminSection({
     );
   }
 
-  // Locked or Sign-In Gate
   if (!status?.authenticated || !adminToken) {
     const isConfigured = Boolean(status?.configured);
     return (
@@ -586,7 +583,6 @@ export function AdminSection({
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Studio Top Bar */}
       <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-blue-700 tabular-nums dark:text-blue-400">
@@ -643,7 +639,6 @@ export function AdminSection({
       )}
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Entry Manager */}
         <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
             {(['all', 'published', 'draft'] as const).map((tab) => (
@@ -758,9 +753,7 @@ export function AdminSection({
           )}
         </aside>
 
-        {/* Right LaTeX Manuscript Studio */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
-          {/* Metadata Grid */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
             <div className="sm:col-span-3">
               <label htmlFor="ps-code" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -903,7 +896,6 @@ export function AdminSection({
             </div>
           </div>
 
-          {/* LaTeX Environment Insertion & Mode Toolbar */}
           <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -964,7 +956,6 @@ export function AdminSection({
             </div>
           </div>
 
-          {/* Split / Single Editor + Live KaTeX Preview */}
           <div
             className={`grid grid-cols-1 gap-4 ${
               editorMode === 'split' ? 'xl:grid-cols-2' : ''
@@ -1008,7 +999,6 @@ export function AdminSection({
             )}
           </div>
 
-          {/* Save & Publish Footer */}
           <div className="flex flex-col justify-between gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center dark:border-slate-800">
             <div className="text-xs">
               {editorError && <span className="font-medium text-rose-700 dark:text-rose-400">{editorError}</span>}

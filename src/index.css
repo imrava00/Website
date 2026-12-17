@@ -200,7 +200,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Match inline KaTeX math optical scale directly to CMU Serif body text */
   .katex {
     font-size: 1.03em;
   }

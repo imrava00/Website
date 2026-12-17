@@ -20,7 +20,7 @@ interface AnalyteSpec {
   tex: string;
   solutionHex: string;
   lambdaMaxNm: number;
-  maxConcM: number; // upper concentration slider limit in mol/L
+  maxConcM: number;
   defaultConcM: number;
   concUnit: 'mM' | 'M';
   bands: GaussianBand[];
@@ -35,7 +35,7 @@ const ANALYTES: AnalyteSpec[] = [
     tex: '\\mathrm{MnO_4^-\\,(aq)}',
     solutionHex: '#a21caf',
     lambdaMaxNm: 525,
-    maxConcM: 0.0008, // 0.80 mM
+    maxConcM: 0.0008,
     defaultConcM: 0.00035,
     concUnit: 'mM',
     bands: [
@@ -54,7 +54,7 @@ const ANALYTES: AnalyteSpec[] = [
     tex: '[\\mathrm{Fe(SCN)(H_2O)_5}]^{2+}',
     solutionHex: '#b91c1c',
     lambdaMaxNm: 458,
-    maxConcM: 0.0004, // 0.40 mM
+    maxConcM: 0.0004,
     defaultConcM: 0.00018,
     concUnit: 'mM',
     bands: [
@@ -70,7 +70,7 @@ const ANALYTES: AnalyteSpec[] = [
     tex: '\\mathrm{Cr_2O_7^{2-}\\,(aq)}',
     solutionHex: '#ea580c',
     lambdaMaxNm: 440,
-    maxConcM: 0.004, // 4.0 mM
+    maxConcM: 0.004,
     defaultConcM: 0.0018,
     concUnit: 'mM',
     bands: [
@@ -87,7 +87,7 @@ const ANALYTES: AnalyteSpec[] = [
     tex: '[\\mathrm{Cu(H_2O)_6}]^{2+}',
     solutionHex: '#0284c7',
     lambdaMaxNm: 740,
-    maxConcM: 0.16, // 0.16 M
+    maxConcM: 0.16,
     defaultConcM: 0.08,
     concUnit: 'M',
     bands: [{ centerNm: 795, widthNm: 98, epsPeak: 12.4 }],
@@ -101,7 +101,7 @@ const ANALYTES: AnalyteSpec[] = [
     tex: '[\\mathrm{Co(H_2O)_6}]^{2+}',
     solutionHex: '#ec4899',
     lambdaMaxNm: 510,
-    maxConcM: 0.3, // 0.30 M
+    maxConcM: 0.3,
     defaultConcM: 0.15,
     concUnit: 'M',
     bands: [
@@ -190,7 +190,6 @@ export function SpectrophotometrySection() {
   const [isScanning, setIsScanning] = useState<boolean>(false);
   const [calibrationPoints, setCalibrationPoints] = useState<CalibrationPoint[]>([]);
 
-  // Auto-scan wavelength sweep animation
   useEffect(() => {
     if (!isScanning) return;
     const timer = window.setInterval(() => {
@@ -221,7 +220,6 @@ export function SpectrophotometrySection() {
   const beamHex = wavelengthToHex(wavelengthNm);
   const concLabel = formatConcentration(concentrationM, analyte.concUnit);
 
-  // Compute full spectrum curve [380..750]
   const spectrumData = useMemo(() => {
     const pts: Array<{ nm: number; abs: number }> = [];
     let peakAbs = 0.25;
@@ -233,7 +231,6 @@ export function SpectrophotometrySection() {
     return { pts, yMax: Math.max(1.2, Math.ceil(peakAbs * 1.15 * 4) / 4) };
   }, [analyte, pathLengthCm, concentrationM]);
 
-  // OLS linear regression on calibration curve
   const regression = useMemo(() => {
     if (calibrationPoints.length < 2) return null;
     const n = calibrationPoints.length;
@@ -275,7 +272,6 @@ export function SpectrophotometrySection() {
     ]);
   };
 
-  // Spectrum SVG coordinates
   const specW = 460;
   const specH = 195;
   const padL = 42;
@@ -291,7 +287,6 @@ export function SpectrophotometrySection() {
     .map((p, i) => `${i === 0 ? 'M' : 'L'} ${mapSpecX(p.nm).toFixed(1)} ${mapSpecY(p.abs).toFixed(1)}`)
     .join(' ');
 
-  // Calibration SVG coordinates
   const calMaxY = Math.max(
     1.5,
     ...calibrationPoints.map((p) => p.absorbance * 1.15)
@@ -301,7 +296,6 @@ export function SpectrophotometrySection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="spectrophotometry" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -315,11 +309,8 @@ export function SpectrophotometrySection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
-          {/* Analyte Solution Selector */}
           <div>
             <label htmlFor="spec-analyte-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               1. Aqueous Sample Solution
@@ -351,7 +342,6 @@ export function SpectrophotometrySection() {
             </p>
           </div>
 
-          {/* Monochromator Wavelength */}
           <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
             <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
               <span className="font-semibold">2. Monochromator Wavelength</span>
@@ -415,7 +405,6 @@ export function SpectrophotometrySection() {
             </div>
           </div>
 
-          {/* Concentration & Path Length */}
           <div className="border-t border-slate-100 pt-4 space-y-3 dark:border-slate-800">
             <div>
               <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
@@ -478,7 +467,6 @@ export function SpectrophotometrySection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Spectral Plots */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <Viewer3DErrorBoundary viewerName="3D spectrophotometer viewer">
@@ -496,9 +484,7 @@ export function SpectrophotometrySection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Dual SVG Analytical Plots */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {/* Plot 1: Absorption Spectrum A(lambda) */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -529,7 +515,6 @@ export function SpectrophotometrySection() {
                     <stop offset="100%" stopColor="#dc2626" />
                   </linearGradient>
                 </defs>
-                {/* Horizontal grid */}
                 {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
                   const val = frac * spectrumData.yMax;
                   const y = mapSpecY(val);
@@ -555,7 +540,6 @@ export function SpectrophotometrySection() {
                     </g>
                   );
                 })}
-                {/* Rainbow baseline bar */}
                 <rect
                   x={padL}
                   y={specH - padB + 2}
@@ -565,7 +549,6 @@ export function SpectrophotometrySection() {
                   fill="url(#vis-spectrum-bar)"
                   opacity={0.75}
                 />
-                {/* Wavelength ticks */}
                 {[400, 480, 560, 640, 720].map((nm) => (
                   <text
                     key={nm}
@@ -578,14 +561,12 @@ export function SpectrophotometrySection() {
                     {nm}
                   </text>
                 ))}
-                {/* Spectrum curve */}
                 <path
                   d={specPath}
                   fill="none"
                   stroke={analyte.solutionHex}
                   strokeWidth="2.5"
                 />
-                {/* Active wavelength cursor */}
                 <line
                   x1={mapSpecX(wavelengthNm)}
                   x2={mapSpecX(wavelengthNm)}
@@ -610,7 +591,6 @@ export function SpectrophotometrySection() {
               </div>
             </div>
 
-            {/* Plot 2: Beer-Lambert Calibration Curve */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -673,7 +653,6 @@ export function SpectrophotometrySection() {
                     </g>
                   );
                 })}
-                {/* Reference theoretical line at current lambda */}
                 <line
                   x1={mapCalX(0)}
                   y1={mapCalY(0)}
@@ -683,7 +662,6 @@ export function SpectrophotometrySection() {
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                 />
-                {/* OLS Fit line */}
                 {regression && (
                   <line
                     x1={mapCalX(0)}
@@ -694,7 +672,6 @@ export function SpectrophotometrySection() {
                     strokeWidth="2"
                   />
                 )}
-                {/* Logged points */}
                 {calibrationPoints.map((pt) => (
                   <circle
                     key={pt.id}
@@ -706,7 +683,6 @@ export function SpectrophotometrySection() {
                     strokeWidth="1.5"
                   />
                 ))}
-                {/* Live probe dot */}
                 <circle
                   cx={mapCalX(concentrationM)}
                   cy={mapCalY(absorbance)}
@@ -730,7 +706,6 @@ export function SpectrophotometrySection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

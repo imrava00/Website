@@ -8,9 +8,9 @@ import {
 } from '../utils/threeHelpers';
 
 export interface GasLawsViewer3DProps {
-  volumeL: number; // 0.5 to 5.0 L
-  temperatureK: number; // 150 to 650 K
-  moles: number; // 0.2 to 2.0 mol
+  volumeL: number;
+  temperatureK: number;
+  moles: number;
   pressureAtm: number;
   gasHex: string;
   molarMassG: number;
@@ -46,7 +46,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createGaugeDialTexture(maxAniso: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -64,7 +63,6 @@ function createGaugeDialTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.arc(256, 256, 242, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Ticks from -135 deg to +135 deg (0 to 50 atm)
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (let atm = 0; atm <= 50; atm += 2) {
@@ -194,7 +192,6 @@ export function GasLawsViewer3D({
     rimLight.position.set(-4.0, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -247,7 +244,6 @@ export function GasLawsViewer3D({
       ior: 1.47,
     });
 
-    // --- Thermal Peltier Stage & Cylinder at (-0.25, 0, 0) ---
     const rigGroup = new THREE.Group();
     rigGroup.position.set(-0.25, 0, 0);
     scene.add(rigGroup);
@@ -276,7 +272,6 @@ export function GasLawsViewer3D({
     const CHAMBER_HEIGHT = 2.05;
     const CHAMBER_RADIUS = 0.68;
 
-    // Thick-walled borosilicate glass cylinder
     const cylinderWall = new THREE.Mesh(
       new THREE.CylinderGeometry(CHAMBER_RADIUS, CHAMBER_RADIUS, CHAMBER_HEIGHT, 40, 1, true),
       glassMat
@@ -284,13 +279,11 @@ export function GasLawsViewer3D({
     cylinderWall.position.set(0, CHAMBER_BASE_Y + CHAMBER_HEIGHT * 0.5, 0);
     rigGroup.add(cylinderWall);
 
-    // Top flange & guide yoke
     const topFlange = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.045, 14, 40), steelMat);
     topFlange.rotation.x = Math.PI / 2;
     topFlange.position.set(0, CHAMBER_BASE_Y + CHAMBER_HEIGHT, 0);
     rigGroup.add(topFlange);
 
-    // Two tie-rods supporting top crosshead
     for (const side of [-0.84, 0.84]) {
       const tieRod = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 2.55, 12), steelMat);
       tieRod.position.set(side, 1.48, 0);
@@ -302,7 +295,6 @@ export function GasLawsViewer3D({
     topBar.castShadow = true;
     rigGroup.add(topBar);
 
-    // Movable Brass/Steel Piston Head + Rod
     const pistonGroup = new THREE.Group();
     rigGroup.add(pistonGroup);
 
@@ -324,7 +316,6 @@ export function GasLawsViewer3D({
     pistonRod.position.set(0, 0.96, 0);
     pistonGroup.add(pistonRod);
 
-    // --- Gas Molecule Particle Pool ---
     const MAX_PARTICLES = 64;
     const particles: GasParticle[] = [];
     const particleGeo = new THREE.SphereGeometry(0.036, 12, 10);
@@ -354,12 +345,10 @@ export function GasLawsViewer3D({
       particles.push({ mesh, pos, vel: dir });
     }
 
-    // --- Analog Bourdon Pressure Gauge at (1.15, 1.15, 0) ---
     const gaugeGroup = new THREE.Group();
     gaugeGroup.position.set(1.15, 1.15, 0);
     scene.add(gaugeGroup);
 
-    // Copper manifold pipe connecting cylinder base -> gauge
     const pipeCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.45, 0.2, 0),
       new THREE.Vector3(0.95, 0.2, 0),
@@ -386,7 +375,6 @@ export function GasLawsViewer3D({
     dialFace.position.set(0, 0, 0.083);
     gaugeGroup.add(dialFace);
 
-    // Rotating gauge needle pivot
     const needlePivot = new THREE.Group();
     needlePivot.position.set(0, 0, 0.092);
     gaugeGroup.add(needlePivot);
@@ -415,7 +403,6 @@ export function GasLawsViewer3D({
       particleMat.color.set(p.gasHex);
       particleMat.emissive.set(p.gasHex);
 
-      // Thermal glow on Peltier plate: cool blue < 298 K, warm orange > 298 K
       const tNorm = (p.temperatureK - 298.15) / 300;
       if (tNorm >= 0) {
         thermalPlateMat.color.setHex(0xf97316);
@@ -460,19 +447,15 @@ export function GasLawsViewer3D({
         const dt = Math.min(0.05, clock.getDelta());
         const p = propsRef.current;
 
-        // Smooth piston height
         const targetY = getTargetPistonY(p.volumeL);
         currentPistonY += (targetY - currentPistonY) * Math.min(1, dt * 8);
         pistonGroup.position.y = currentPistonY;
 
-        // Smooth analog pressure gauge needle (canvas angle -> Three.js Z rotation)
-        // Dial scale 0..50 atm spans 270 deg clockwise starting from bottom-left (225 deg in canvas = -135 deg in 3D)
         const pFrac = Math.max(0, Math.min(1.04, p.pressureAtm / 50));
         const targetNeedle = -(Math.PI * 0.75 + pFrac * Math.PI * 1.5);
         currentNeedleAngle += (targetNeedle - currentNeedleAngle) * Math.min(1, dt * 8);
         needlePivot.rotation.z = currentNeedleAngle;
 
-        // Kinetic molecular motion scaled by sqrt(T / M)
         const speedScale = 0.85 * Math.sqrt((p.temperatureK / 300) * (28 / Math.max(4, p.molarMassG)));
         const maxY = Math.max(CHAMBER_BASE_Y + 0.14, currentPistonY - 0.11);
         const minY = CHAMBER_BASE_Y + 0.05;
@@ -623,7 +606,6 @@ export function GasLawsViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="gaslaws-cam-preset" className="text-[11px] font-medium text-slate-400">

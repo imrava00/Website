@@ -11,13 +11,13 @@ interface AtomNode {
   label: string;
   x: number;
   y: number;
-  baseZ: number; // core pi electron contribution (1 for C/pyridine N, 2 for pyrrole N)
+  baseZ: number;
 }
 
 interface BondEdge {
   a: number;
   b: number;
-  isDoubleRef: boolean; // used for bond alternation / localized reference
+  isDoubleRef: boolean;
 }
 
 interface HuckelPreset {
@@ -36,7 +36,6 @@ interface HuckelPreset {
 }
 
 function regularPolygonAtoms(n: number, cx: number, cy: number, r: number, vertexDown = true): AtomNode[] {
-  // Orient polygon with vertex pointing down (Frost-Musulin convention) when vertexDown=true
   const offset = vertexDown ? Math.PI / 2 : -Math.PI / 2;
   return Array.from({ length: n }, (_, i) => {
     const angle = offset + (2 * Math.PI * i) / n;
@@ -183,7 +182,6 @@ const HUCKEL_PRESETS: HuckelPreset[] = [
     label: 'Naphthalene',
     formulaTex: '\\mathrm{C_{10}H_8}',
     atoms: [
-      // Left ring (counter-clockwise starting top-left) + bridgehead + right ring
       { id: 0, label: 'C1', x: 120, y: 80, baseZ: 1 },
       { id: 1, label: 'C2', x: 64, y: 112, baseZ: 1 },
       { id: 2, label: 'C3', x: 64, y: 178, baseZ: 1 },
@@ -221,7 +219,6 @@ const HUCKEL_PRESETS: HuckelPreset[] = [
     label: 'Azulene',
     formulaTex: '\\mathrm{C_{10}H_8}',
     atoms: [
-      // 5-membered ring on left fused to 7-membered ring on right
       { id: 0, label: 'C1', x: 104, y: 92, baseZ: 1 },
       { id: 1, label: 'C2', x: 56, y: 150, baseZ: 1 },
       { id: 2, label: 'C3', x: 104, y: 208, baseZ: 1 },
@@ -257,13 +254,12 @@ const HUCKEL_PRESETS: HuckelPreset[] = [
 ];
 
 interface SolvedMo {
-  index: number; // 0-based lowest energy -> highest energy
-  xVal: number; // E = alpha + xVal * beta (descending xVal since beta < 0)
-  coeffs: number[]; // length N
-  occupancy: number; // 0, 1, or 2
+  index: number;
+  xVal: number;
+  coeffs: number[];
+  occupancy: number;
 }
 
-// Classical Jacobi eigenvalue algorithm for real symmetric N x N matrix
 function solveSymmetricJacobi(mat: number[][]): { eigenvalues: number[]; eigenvectors: number[][] } {
   const n = mat.length;
   const a: number[][] = mat.map((row) => [...row]);
@@ -321,7 +317,6 @@ function solveSymmetricJacobi(mat: number[][]): { eigenvalues: number[]; eigenve
     vec: v.map((row) => row[k]),
   }));
 
-  // Sort descending by lambda (because beta < 0, largest lambda = lowest energy MO)
   pairs.sort((u, w) => w.val - u.val);
 
   return {
@@ -335,7 +330,6 @@ function assignHundOccupancies(xVals: number[], totalElectrons: number): number[
   const occ = new Array<number>(n).fill(0);
   let rem = Math.max(0, Math.min(2 * n, totalElectrons));
 
-  // Group degenerate levels within 1e-4
   let i = 0;
   while (i < n && rem > 0) {
     let j = i;
@@ -343,12 +337,10 @@ function assignHundOccupancies(xVals: number[], totalElectrons: number): number[
       j += 1;
     }
     const deg = j - i + 1;
-    // First pass: 1 electron per degenerate orbital (Hund's rule)
     for (let k = i; k <= j && rem > 0; k += 1) {
       occ[k] += 1;
       rem -= 1;
     }
-    // Second pass: pair electrons if remaining
     if (rem > 0) {
       for (let k = i; k <= j && rem > 0; k += 1) {
         if (occ[k] < 2) {
@@ -367,7 +359,7 @@ export function HuckelMoSection() {
   const [nElectrons, setNElectrons] = useState<number>(6);
   const [hParam, setHParam] = useState<number>(0);
   const [kAlt, setKAlt] = useState<number>(1.0);
-  const [selectedMoIdx, setSelectedMoIdx] = useState<number>(2); // 0-indexed
+  const [selectedMoIdx, setSelectedMoIdx] = useState<number>(2);
 
   const preset = useMemo(
     () => HUCKEL_PRESETS.find((p) => p.id === presetId) ?? HUCKEL_PRESETS[0],
@@ -387,7 +379,6 @@ export function HuckelMoSection() {
     selectPreset(preset);
   };
 
-  // Construct Hückel matrix M (H = alpha I + beta M) and diagonalize
   const solution = useMemo(() => {
     const n = preset.atoms.length;
     const mat = Array.from({ length: n }, () => new Array<number>(n).fill(0));
@@ -410,24 +401,19 @@ export function HuckelMoSection() {
       occupancy: occ[idx],
     }));
 
-    // Total pi energy coeff sum: sum n_k * x_k (in units of beta, so positive sum = stabilizing |beta|)
     const totalBetaCoeff = mos.reduce((acc, m) => acc + m.occupancy * m.xVal, 0);
-    // Localized reference: min(localizedPairs * 2, nElectrons) electrons in localized C=C (alpha + beta), remainder non-bonding at alpha
     const refBetaCoeff = Math.min(preset.localizedPairs * 2, nElectrons);
     const delocBeta = totalBetaCoeff - refBetaCoeff;
 
-    // Atomic pi electron populations q_r and formal charges delta_r = baseZ - q_r
     const qAtoms = Array.from({ length: n }, (_, r) =>
       mos.reduce((acc, m) => acc + m.occupancy * m.coeffs[r] * m.coeffs[r], 0)
     );
     const deltaAtoms = qAtoms.map((q, r) => preset.atoms[r].baseZ - q);
 
-    // Coulson pi-bond orders p_rs
     const bondOrders = preset.bonds.map((bond) =>
       mos.reduce((acc, m) => acc + m.occupancy * m.coeffs[bond.a] * m.coeffs[bond.b], 0)
     );
 
-    // HOMO / LUMO indices
     let homoIdx = -1;
     for (let k = 0; k < n; k += 1) {
       if (mos[k].occupancy > 0) homoIdx = k;
@@ -443,7 +429,6 @@ export function HuckelMoSection() {
       gapBeta = Math.max(0, mos[homoIdx].xVal - mos[lumoIdx].xVal);
     }
 
-    // Classification
     let classification = 'Conjugated Polyene';
     if (hasOpenShell) {
       classification =
@@ -482,7 +467,6 @@ export function HuckelMoSection() {
   const safeMoIdx = Math.min(solution.mos.length - 1, Math.max(0, selectedMoIdx));
   const selectedMo = solution.mos[safeMoIdx];
 
-  // Group degenerate levels for horizontal side-by-side stacking in SVG energy diagram
   const energyGroups = useMemo(() => {
     const groups: SolvedMo[][] = [];
     for (const mo of solution.mos) {
@@ -496,25 +480,22 @@ export function HuckelMoSection() {
     return groups;
   }, [solution.mos]);
 
-  // SVG dimensions for MO diagram (Left plot)
   const diagW = 350;
   const diagH = 320;
   const padL = 46;
   const padR = 54;
   const padT = 24;
   const padB = 26;
-  const yMinX = -2.6; // top (antibonding: E = alpha - 2.6 beta)
-  const yMaxX = 2.6; // bottom (bonding: E = alpha + 2.6 beta)
+  const yMinX = -2.6;
+  const yMaxX = 2.6;
   const xToY = (xVal: number) =>
     padT + ((yMaxX - xVal) / (yMaxX - yMinX)) * (diagH - padT - padB);
 
-  // Frost circle geometry (centered on x=0 reference line, radius = 2 |beta|)
   const showFrost = preset.isMonocyclic && preset.atoms.length >= 3 && preset.atoms.length <= 8;
   const frostCx = 166;
   const frostCy = xToY(0);
   const frostR = Math.abs(xToY(2) - xToY(0));
 
-  // Filter energy-ladder right labels to avoid vertical overlap on dense systems (e.g. N=10)
   const visibleGroupLabels = useMemo(() => {
     const priorityOrder: number[] = [];
     const findGrpIdx = (moIdx: number) =>
@@ -619,7 +600,6 @@ export function HuckelMoSection() {
           </button>
         </div>
 
-        {/* Conjugated System Dropdown */}
         <div className="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
@@ -668,12 +648,9 @@ export function HuckelMoSection() {
           </p>
         </div>
 
-        {/* Main Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Left Controls */}
           <div className="lg:col-span-4 space-y-5">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5 dark:border-slate-800 dark:bg-slate-900">
-              {/* Electron Count / Redox State */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
@@ -710,7 +687,6 @@ export function HuckelMoSection() {
                 </div>
               </div>
 
-              {/* Coulomb Heteroatom Shift h_X */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
@@ -741,7 +717,6 @@ export function HuckelMoSection() {
                 </div>
               </div>
 
-              {/* Single-Bond Alternation / Resonance Scaling k */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <span>
@@ -768,7 +743,6 @@ export function HuckelMoSection() {
                 </div>
               </div>
 
-              {/* Inspected Molecular Orbital Selector */}
               <div>
                 <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                   <label htmlFor="huckel-mo-select">
@@ -817,7 +791,6 @@ export function HuckelMoSection() {
               </div>
             </div>
 
-            {/* Secular Equations & Quantum Observables Card */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2.5 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
               <p className="font-semibold text-slate-800 dark:text-slate-100">
                 H&uuml;ckel Secular Equations (<KatexInline tex={`\\psi_{${safeMoIdx + 1}}`} />)
@@ -862,7 +835,6 @@ export function HuckelMoSection() {
             </div>
           </div>
 
-          {/* Right Stage: 3D Structure Orbital on Top + Energy Ladder & Coulson Metrics + KPI Grid */}
           <div className="lg:col-span-8 space-y-6">
             <Viewer3DErrorBoundary viewerName="3D Huckel pi-orbital viewer" resetKey={preset.label}>
               <PiOrbitalViewer3D
@@ -880,7 +852,6 @@ export function HuckelMoSection() {
             </Viewer3DErrorBoundary>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Left Chart: Energy Diagram + Frost-Musulin Circle */}
               <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                   <div>
@@ -907,7 +878,6 @@ export function HuckelMoSection() {
                     role="img"
                     aria-label="Huckel molecular orbital energy diagram"
                   >
-                    {/* Y-axis ticks (+2, +1, 0, -1, -2) */}
                     {[2, 1, 0, -1, -2].map((val) => {
                       const y = xToY(val);
                       const isZero = val === 0;
@@ -934,7 +904,6 @@ export function HuckelMoSection() {
                       );
                     })}
 
-                    {/* Non-bonding E = alpha tag */}
                     <text
                       x={diagW - padR}
                       y={xToY(0) - 5}
@@ -944,7 +913,6 @@ export function HuckelMoSection() {
                       E = {'\u03b1'} (NB)
                     </text>
 
-                    {/* Frost-Musulin Circle overlay for monocyclic rings */}
                     {showFrost && (
                       <g opacity={0.38}>
                         <circle
@@ -972,7 +940,6 @@ export function HuckelMoSection() {
                       </g>
                     )}
 
-                    {/* Degenerate Energy Levels */}
                     {energyGroups.map((grp, gIdx) => {
                       const y = xToY(grp[0].xVal);
                       const count = grp.length;
@@ -1013,7 +980,6 @@ export function HuckelMoSection() {
                                   strokeWidth={isSel ? 3 : 2}
                                 />
 
-                                {/* Spin arrows */}
                                 {mo.occupancy >= 1 && (
                                   <g transform={`translate(${midX - (mo.occupancy === 2 ? 5 : 0)}, ${y})`}>
                                     <line x1={0} y1={7} x2={0} y2={-7} stroke="var(--diagram-ink)" strokeWidth={1.6} />
@@ -1027,7 +993,6 @@ export function HuckelMoSection() {
                                   </g>
                                 )}
 
-                                {/* Label on outer side (collision-filtered) */}
                                 {mPos === count - 1 && visibleGroupLabels.has(gIdx) && (
                                   <text
                                     x={rx + 8}
@@ -1050,7 +1015,6 @@ export function HuckelMoSection() {
                 </div>
               </div>
 
-              {/* Right Panel: Coulson Bond Orders & Atomic Populations */}
               <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between dark:border-slate-800 dark:bg-slate-950">
                 <div>
                   <div className="border-b border-slate-100 pb-2.5 dark:border-slate-800">
@@ -1149,7 +1113,6 @@ export function HuckelMoSection() {
               </div>
             </div>
 
-            {/* 4-Column Quantitative KPI Grid */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

@@ -70,7 +70,6 @@ const _scratchPos = new THREE.Vector3();
 const _scratchQuat = new THREE.Quaternion();
 const _scratchScale = new THREE.Vector3(1, 1, 1);
 
-
 function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 768;
@@ -110,7 +109,6 @@ function createVernierDialTexture(maxAniso: number): THREE.CanvasTexture {
     const cx = 512;
     const cy = 512;
 
-    // Brushed brass turntable ring
     const grad = ctx.createRadialGradient(cx, cy, 240, cx, cy, 505);
     grad.addColorStop(0, '#1e293b');
     grad.addColorStop(0.72, '#334155');
@@ -120,7 +118,6 @@ function createVernierDialTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    // Degree tick marks around perimeter (0 deg along +X right)
     for (let deg = 0; deg < 360; deg += 5) {
       const rad = (deg * Math.PI) / 180;
       const major = deg % 30 === 0;
@@ -175,9 +172,8 @@ function createGlowSpriteTexture(innerRgba: string, outerRgba: string): THREE.Ca
   return tex;
 }
 
-// Compute exact 3D Rutherford hyperbolic-like Coulomb flyby curve in XZ/XY plane
 function buildCoulombCurve(
-  bNorm: number, // signed impact parameter in world units
+  bNorm: number,
   zTarget: number,
   energyMeV: number,
   model: 'nuclear' | 'plum-pudding'
@@ -195,7 +191,6 @@ function buildCoulombCurve(
     return { curve: new THREE.CatmullRomCurve3(pts), category: 'forward' };
   }
 
-  // Closest approach scale factor tuned so small |bNorm| rebounds >90 deg & outer passes near-straight
   const kScale = ((zTarget / 79) * (5.5 / energyMeV)) * 0.34;
   const absB = Math.max(0.06, Math.abs(bNorm));
   const thetaRad = 2 * Math.atan(kScale / absB);
@@ -206,9 +201,8 @@ function buildCoulombCurve(
     thetaDeg > 90 ? 'back' : thetaDeg >= 12 ? 'deflected' : 'forward';
 
   if (thetaDeg > 130) {
-    // Near head-on rebound trajectory looping tightly back toward the source side
     const turnX = -Math.max(0.24, kScale * 0.85);
-    const outAngle = Math.PI - thetaRad; // small forward/back angle offset
+    const outAngle = Math.PI - thetaRad;
     const backLen = 2.25;
     const pts = [
       new THREE.Vector3(startX, ATOMIC_CENTER_Y + bNorm, 0),
@@ -229,7 +223,6 @@ function buildCoulombCurve(
     return { curve: new THREE.CatmullRomCurve3(pts), category };
   }
 
-  // Smooth hyperbolic flyby around origin (0, ATOMIC_CENTER_Y, 0)
   const pts: THREE.Vector3[] = [];
   const apexDist = Math.max(0.26, absB + kScale * 0.45);
   const outDirX = Math.cos(thetaRad);
@@ -326,7 +319,6 @@ export function GoldFoilViewer3D({
     camera.position.copy(CHAMBER_PRESETS.bench.position);
     controls.target.copy(CHAMBER_PRESETS.bench.target);
 
-    // Studio Physics Lighting
     const hemi = new THREE.HemisphereLight(0xcbd5e1, 0x1e293b, 0.78);
     scene.add(hemi);
 
@@ -352,7 +344,6 @@ export function GoldFoilViewer3D({
     foilCenterLight.position.set(0, CHAMBER_AXIS_Y + 0.3, 0);
     scene.add(foilCenterLight);
 
-    // Procedural Textures
     const benchTex = createBenchTexture(maxAniso);
     const plaqueTex = createBrassPlaqueTexture(maxAniso);
     const dialTex = createVernierDialTexture(maxAniso);
@@ -361,7 +352,6 @@ export function GoldFoilViewer3D({
     const amberGlowTex = createGlowSpriteTexture('rgba(255, 251, 235, 1)', 'rgba(251, 191, 36, 0.55)');
     const roseGlowTex = createGlowSpriteTexture('rgba(255, 241, 242, 1)', 'rgba(251, 113, 133, 0.65)');
 
-    // Shared PBR Materials
     const brassMat = new THREE.MeshStandardMaterial({
       color: 0xc59b45,
       metalness: 0.88,
@@ -383,7 +373,6 @@ export function GoldFoilViewer3D({
       roughness: 0.82,
     });
 
-    // Shared Benchtop
     const benchTop = new THREE.Mesh(
       new THREE.BoxGeometry(11.5, 0.26, 7.2),
       new THREE.MeshStandardMaterial({
@@ -409,13 +398,9 @@ export function GoldFoilViewer3D({
     shadowDecal.position.set(0, 0.004, 0);
     scene.add(shadowDecal);
 
-    // =========================================================================
-    // GROUP A: MACRO GEIGER-MARSDEN VACUUM SCATTERING CHAMBER
-    // =========================================================================
     const chamberGroup = new THREE.Group();
     scene.add(chamberGroup);
 
-    // Engraved Brass Turntable Degree Plate
     const turntable = new THREE.Mesh(
       new THREE.CylinderGeometry(2.58, 2.66, 0.14, 64),
       [
@@ -433,7 +418,6 @@ export function GoldFoilViewer3D({
     turntable.receiveShadow = true;
     chamberGroup.add(turntable);
 
-    // Engraved Brass Plaque on Front Edge
     const plaque = new THREE.Mesh(
       new THREE.BoxGeometry(2.25, 0.4, 0.03),
       new THREE.MeshStandardMaterial({
@@ -447,7 +431,6 @@ export function GoldFoilViewer3D({
     plaque.castShadow = true;
     chamberGroup.add(plaque);
 
-    // Central Chamber Floor Pedestal
     const chamberFloor = new THREE.Mesh(
       new THREE.CylinderGeometry(2.08, 2.16, 0.18, 56),
       darkAnodizedMat
@@ -457,7 +440,6 @@ export function GoldFoilViewer3D({
     chamberFloor.castShadow = true;
     chamberGroup.add(chamberFloor);
 
-    // Thin Target Foil Frame + Dynamic Metallic Leaf at Center (0, CHAMBER_AXIS_Y, 0)
     const foilStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.72, 16), brassMat);
     foilStem.position.set(0, 0.58, 0);
     foilStem.castShadow = true;
@@ -467,7 +449,6 @@ export function GoldFoilViewer3D({
     foilFrameGroup.position.set(0, CHAMBER_AXIS_Y, 0);
     chamberGroup.add(foilFrameGroup);
 
-    // U-shaped delicate brass foil holder
     const barLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.78, 12), brassMat);
     barLeft.position.set(0, 0, -0.38);
     const barRight = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.78, 12), brassMat);
@@ -490,7 +471,6 @@ export function GoldFoilViewer3D({
     foilLeaf.castShadow = true;
     foilFrameGroup.add(foilLeaf);
 
-    // Lead Shielded Alpha Source Box & Brass Collimator Barrel at -X
     const sourceStand = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.56, 0.78), darkAnodizedMat);
     sourceStand.position.set(-2.5, 0.42, 0);
     sourceStand.castShadow = true;
@@ -502,7 +482,6 @@ export function GoldFoilViewer3D({
     leadBlock.castShadow = true;
     chamberGroup.add(leadBlock);
 
-    // Brass source aperture bezel & collimator tube piercing the chamber edge
     const collimatorTube = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.14, 0.76, 24),
       brassMat
@@ -521,7 +500,6 @@ export function GoldFoilViewer3D({
     sourceNozzleTip.position.set(-1.535, CHAMBER_AXIS_Y, 0);
     chamberGroup.add(sourceNozzleTip);
 
-    // Circular ZnS Fluorescent Scintillation Screen (arc wrapping ~306 deg, open around -X collimator)
     const screenHeight = 0.84;
     const znsArc = new THREE.Mesh(
       new THREE.CylinderGeometry(
@@ -531,7 +509,7 @@ export function GoldFoilViewer3D({
         72,
         1,
         true,
-        -Math.PI * 0.35, // start past -X entrance
+        -Math.PI * 0.35,
         Math.PI * 1.72
       ),
       new THREE.MeshStandardMaterial({
@@ -550,7 +528,6 @@ export function GoldFoilViewer3D({
     znsArc.renderOrder = 3;
     chamberGroup.add(znsArc);
 
-    // Top & Bottom Brass Retaining Rings for the ZnS Screen
     for (const dy of [-screenHeight * 0.5, screenHeight * 0.5]) {
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(SCREEN_RADIUS + 0.02, 0.025, 12, 64),
@@ -561,7 +538,6 @@ export function GoldFoilViewer3D({
       chamberGroup.add(ring);
     }
 
-    // Rotary Brass Microscope Detector Arm (pivots around Y to match detectorAngle)
     const detectorPivot = new THREE.Group();
     chamberGroup.add(detectorPivot);
 
@@ -581,7 +557,6 @@ export function GoldFoilViewer3D({
     detectorCol.castShadow = true;
     detectorPivot.add(detectorCol);
 
-    // Optical Microscope Barrel + Objective + Eyepiece
     const scopeBarrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.095, 0.72, 24),
       darkAnodizedMat
@@ -611,7 +586,6 @@ export function GoldFoilViewer3D({
     scopeEyepiece.position.set(SCREEN_RADIUS + 0.88, CHAMBER_AXIS_Y, 0);
     detectorPivot.add(scopeEyepiece);
 
-    // Subtle glowing blue detector alignment sight-cone pointing from objective onto ZnS screen
     const sightCone = new THREE.Mesh(
       new THREE.ConeGeometry(0.12, 0.24, 18, 1, true),
       new THREE.MeshBasicMaterial({
@@ -626,7 +600,6 @@ export function GoldFoilViewer3D({
     sightCone.position.set(SCREEN_RADIUS - 0.04, CHAMBER_AXIS_Y, 0);
     detectorPivot.add(sightCone);
 
-    // Vacuum Glass Bell Cylinder + Top Seal Flange + Brass Stopcock
     const glassBellMat = new THREE.MeshPhysicalMaterial({
       color: 0xdbeafe,
       roughness: 0.05,
@@ -674,7 +647,6 @@ export function GoldFoilViewer3D({
     lidRim.position.set(0, 1.875, 0);
     chamberGroup.add(lidRim);
 
-    // Top Vacuum Valve Handle
     const valveStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.24, 16), brassMat);
     valveStem.position.set(0, 1.99, 0);
     const valveCross = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28, 12), brassMat);
@@ -682,7 +654,6 @@ export function GoldFoilViewer3D({
     valveCross.position.set(0, 2.1, 0);
     chamberGroup.add(valveStem, valveCross);
 
-    // Live Collimated Alpha Beam Particles (Collimator -> Foil)
     const INCOMING_COUNT = 16;
     const incomingParticles = new THREE.InstancedMesh(
       new THREE.SphereGeometry(0.03, 10, 10),
@@ -699,13 +670,9 @@ export function GoldFoilViewer3D({
     incomingParticles.renderOrder = 6;
     chamberGroup.add(incomingParticles);
 
-    // Live Scattered Ray Tracks & ZnS Scintillation Flashes
     const tracksGroup = new THREE.Group();
     chamberGroup.add(tracksGroup);
 
-    // =========================================================================
-    // GROUP B: 3D ATOMIC CROSS-SECTION (NUCLEAR vs PLUM-PUDDING ZOOM)
-    // =========================================================================
     const atomicGroup = new THREE.Group();
     atomicGroup.visible = false;
     scene.add(atomicGroup);
@@ -741,7 +708,6 @@ export function GoldFoilViewer3D({
       const { model: curModel, foilZ: zVal, energyMeV: eMeV, foilColor: fCol } = propsRef.current;
 
       if (curModel === 'plum-pudding') {
-        // Thomson Diffuse Positive Sphere + Embedded Electrons
         const pudding = new THREE.Mesh(
           new THREE.SphereGeometry(1.55, 40, 40),
           new THREE.MeshPhysicalMaterial({
@@ -769,7 +735,6 @@ export function GoldFoilViewer3D({
         puddingWire.position.set(0, ATOMIC_CENTER_Y, 0);
         atomicContentGroup.add(puddingWire);
 
-        // Embedded negative electrons inside positive sphere
         const elecMat = new THREE.MeshStandardMaterial({
           color: 0x38bdf8,
           emissive: 0x0284c7,
@@ -793,7 +758,6 @@ export function GoldFoilViewer3D({
           atomicContentGroup.add(eMesh);
         }
       } else {
-        // Dense Rutherford Nuclear Cluster (protons + neutrons) & subtle electron cloud rings
         const nucleusGroup = new THREE.Group();
         nucleusGroup.position.set(0, ATOMIC_CENTER_Y, 0);
         atomicContentGroup.add(nucleusGroup);
@@ -845,7 +809,6 @@ export function GoldFoilViewer3D({
         );
         nucleusGroup.add(nucGlow);
 
-        // Outer atomic shell reference rings
         const ringMat = new THREE.MeshBasicMaterial({
           color: 0x475569,
           transparent: true,
@@ -862,7 +825,6 @@ export function GoldFoilViewer3D({
         }
       }
 
-      // Build Representative Hyperbolic / Linear Alpha Trajectories
       const bValues = [-1.18, -0.78, -0.42, -0.15, 0.11, 0.36, 0.72, 1.15];
       atomicCurves = [];
       for (const bVal of bValues) {
@@ -896,7 +858,6 @@ export function GoldFoilViewer3D({
         const rad = (t.angleDeg * t.sign * Math.PI) / 180;
         const hitX = (SCREEN_RADIUS - 0.03) * Math.cos(rad);
         const hitZ = -(SCREEN_RADIUS - 0.03) * Math.sin(rad);
-        // Slight vertical scatter within collimated cone (+/- 0.16)
         const hitY = CHAMBER_AXIS_Y + (((t.id * 37) % 100) / 100 - 0.5) * 0.24;
 
         const isBack = t.angleDeg > 90;
@@ -914,7 +875,6 @@ export function GoldFoilViewer3D({
         });
         tracksGroup.add(new THREE.Line(lineGeo, lineMat));
 
-        // Scintillation flash disc oriented tangent to the inner ZnS cylinder
         const flashTex = isBack ? roseGlowTex : isMid ? amberGlowTex : emeraldGlowTex;
         const flashSize = isBack ? 0.26 : isMid ? 0.18 : 0.13;
         const flash = new THREE.Mesh(
@@ -1180,7 +1140,6 @@ export function GoldFoilViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar (Opaque Slate Bar, No Overlays/Blur Over Canvas) */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5">

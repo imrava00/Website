@@ -49,7 +49,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createScreenTexture(maxAniso: number): {
   texture: THREE.CanvasTexture;
   update: (
@@ -85,7 +84,6 @@ function createScreenTexture(maxAniso: number): {
     ctx.lineWidth = 4;
     ctx.strokeRect(8, 8, 496, 240);
 
-    // Header strip
     ctx.fillStyle = '#0f273c';
     ctx.fillRect(12, 12, 488, 42);
     ctx.fillStyle = '#93c5fd';
@@ -101,7 +99,6 @@ function createScreenTexture(maxAniso: number): {
     ctx.textAlign = 'center';
     ctx.fillText(`${Math.round(wavelengthNm)} nm`, 448, 33);
 
-    // Main readouts
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
@@ -115,7 +112,6 @@ function createScreenTexture(maxAniso: number): {
     ctx.fillStyle = '#34d399';
     ctx.fillText(`${transmittancePct.toFixed(1)}%`, 274, 140);
 
-    // Sample footer
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -210,7 +206,6 @@ export function SpectrophotometerViewer3D({
     camera.position.copy(CAMERA_PRESETS.bench.position);
     controls.target.copy(CAMERA_PRESETS.bench.target);
 
-    // Lighting
     const hemi = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.72);
     scene.add(hemi);
 
@@ -233,7 +228,6 @@ export function SpectrophotometerViewer3D({
     rimLight.position.set(-4.0, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const benchGeo = new THREE.BoxGeometry(12, 0.4, 8);
     const benchMat = new THREE.MeshStandardMaterial({
@@ -260,7 +254,6 @@ export function SpectrophotometerViewer3D({
     shadowPlane.position.set(0, 0.004, 0.05);
     scene.add(shadowPlane);
 
-    // Instrument chassis materials
     const bodyMat = new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
       roughness: 0.36,
@@ -285,7 +278,6 @@ export function SpectrophotometerViewer3D({
     const instrumentGroup = new THREE.Group();
     scene.add(instrumentGroup);
 
-    // Base plinth + rubber feet
     const footGeo = new THREE.CylinderGeometry(0.11, 0.12, 0.07, 18);
     for (const [fx, fz] of [
       [-1.75, -0.95],
@@ -304,7 +296,6 @@ export function SpectrophotometerViewer3D({
     basePlate.receiveShadow = true;
     instrumentGroup.add(basePlate);
 
-    // Main outer shell walls around optical cavity (open on top, covered by lid)
     const backWall = new THREE.Mesh(new THREE.BoxGeometry(3.86, 0.92, 0.22), bodyMat);
     backWall.position.set(0, 0.69, -0.98);
     backWall.castShadow = true;
@@ -320,7 +311,6 @@ export function SpectrophotometerViewer3D({
     rightWall.castShadow = true;
     instrumentGroup.add(rightWall);
 
-    // Front angled console housing + LCD screen
     const frontWall = new THREE.Mesh(new THREE.BoxGeometry(3.86, 0.64, 0.42), bodyMat);
     frontWall.position.set(0, 0.55, 0.96);
     frontWall.castShadow = true;
@@ -341,7 +331,6 @@ export function SpectrophotometerViewer3D({
     screenPlane.rotation.x = -0.52;
     instrumentGroup.add(screenPlane);
 
-    // Keypad buttons on right front panel
     const keyBtnGeo = new THREE.BoxGeometry(0.18, 0.06, 0.14);
     const accentBtnMat = new THREE.MeshStandardMaterial({
       color: 0x0284c7,
@@ -359,13 +348,11 @@ export function SpectrophotometerViewer3D({
       }
     }
 
-    // Optical bench interior floor (matte black anti-reflective baffle)
     const cavityFloor = new THREE.Mesh(new THREE.BoxGeometry(3.42, 0.08, 1.62), darkCavityMat);
     cavityFloor.position.set(0, 0.27, -0.05);
     cavityFloor.receiveShadow = true;
     instrumentGroup.add(cavityFloor);
 
-    // Hinged sample/optical compartment lid
     const lidPivot = new THREE.Group();
     lidPivot.position.set(0, 1.15, -0.88);
     instrumentGroup.add(lidPivot);
@@ -394,10 +381,8 @@ export function SpectrophotometerViewer3D({
     lidHandle.position.set(0.55, 0.11, 1.72);
     lidPivot.add(lidHandle);
 
-    // --- Optical Train Components (inside cavity, y_beam = 0.68) ---
     const BEAM_Y = 0.68;
 
-    // 1. Tungsten-Deuterium Lamp Source at (-1.35, BEAM_Y, -0.35)
     const lampHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.34, 24), anodizedMat);
     lampHousing.rotation.z = Math.PI / 2;
     lampHousing.position.set(-1.38, BEAM_Y, -0.35);
@@ -413,14 +398,12 @@ export function SpectrophotometerViewer3D({
     lampBulb.position.set(-1.18, BEAM_Y, -0.35);
     instrumentGroup.add(lampBulb);
 
-    // Entrance Slit Plate
     const slitLeft = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.32, 0.14), anodizedMat);
     slitLeft.position.set(-0.92, BEAM_Y, -0.45);
     const slitRight = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.32, 0.14), anodizedMat);
     slitRight.position.set(-0.92, BEAM_Y, -0.25);
     instrumentGroup.add(slitLeft, slitRight);
 
-    // 2. Rotating Diffraction Grating Monochromator at (-0.42, BEAM_Y, -0.35)
     const gratingMount = new THREE.Group();
     gratingMount.position.set(-0.42, BEAM_Y, -0.35);
     instrumentGroup.add(gratingMount);
@@ -440,7 +423,6 @@ export function SpectrophotometerViewer3D({
     gratingPlate.rotation.y = 0.48;
     gratingMount.add(gratingPlate);
 
-    // Collimating Mirror turning beam toward cuvette (0.45, BEAM_Y, 0.08)
     const mirrorPost = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.38, 18), anodizedMat);
     mirrorPost.position.set(-0.42, BEAM_Y - 0.22, 0.14);
     instrumentGroup.add(mirrorPost);
@@ -451,12 +433,10 @@ export function SpectrophotometerViewer3D({
     mirrorDisk.rotation.y = -Math.PI / 4;
     instrumentGroup.add(mirrorDisk);
 
-    // Exit slit before cuvette
     const exitBaffle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.44, 0.42), anodizedMat);
     exitBaffle.position.set(-0.08, BEAM_Y - 0.08, 0.14);
     instrumentGroup.add(exitBaffle);
 
-    // 3. Quartz Cuvette Holder + Removable Quartz Cuvette at (0.45, BEAM_Y, 0.14)
     const cuvetteHolder = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.26, 0.44), anodizedMat);
     cuvetteHolder.position.set(0.45, 0.43, 0.14);
     instrumentGroup.add(cuvetteHolder);
@@ -491,7 +471,6 @@ export function SpectrophotometerViewer3D({
     solutionMesh.position.set(0, -0.06, 0);
     cuvetteGroup.add(solutionMesh);
 
-    // PTFE cuvette cap
     const cuvetteCap = new THREE.Mesh(
       new THREE.BoxGeometry(0.34, 0.06, 0.34),
       new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 })
@@ -499,7 +478,6 @@ export function SpectrophotometerViewer3D({
     cuvetteCap.position.set(0, 0.33, 0);
     cuvetteGroup.add(cuvetteCap);
 
-    // 4. Photodiode Detector at (1.32, BEAM_Y, 0.14)
     const detectorBody = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.36, 0.34), anodizedMat);
     detectorBody.position.set(1.32, BEAM_Y - 0.04, 0.14);
     instrumentGroup.add(detectorBody);
@@ -519,8 +497,6 @@ export function SpectrophotometerViewer3D({
     detectorWindow.position.set(1.19, BEAM_Y, 0.14);
     instrumentGroup.add(detectorWindow);
 
-    // --- Light Beam Segments ---
-    // White beam: lamp (-1.18, BEAM_Y, -0.35) -> grating (-0.42, BEAM_Y, -0.35)
     const whiteBeamMat = new THREE.MeshBasicMaterial({
       color: 0xfef9c3,
       transparent: true,
@@ -534,7 +510,6 @@ export function SpectrophotometerViewer3D({
     whiteBeam.position.set(-0.8, BEAM_Y, -0.35);
     instrumentGroup.add(whiteBeam);
 
-    // Dispersed beam: grating (-0.42, BEAM_Y, -0.35) -> mirror (-0.42, BEAM_Y, 0.14)
     const monoBeamMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       transparent: true,
@@ -548,7 +523,6 @@ export function SpectrophotometerViewer3D({
     gratingToMirrorBeam.position.set(-0.42, BEAM_Y, -0.105);
     instrumentGroup.add(gratingToMirrorBeam);
 
-    // Incident beam I0: mirror (-0.42, BEAM_Y, 0.14) -> cuvette entry (0.29, BEAM_Y, 0.14)
     const incidentBeam = new THREE.Mesh(
       new THREE.CylinderGeometry(0.025, 0.025, 0.71, 12),
       monoBeamMat
@@ -557,7 +531,6 @@ export function SpectrophotometerViewer3D({
     incidentBeam.position.set(-0.065, BEAM_Y, 0.14);
     instrumentGroup.add(incidentBeam);
 
-    // Transmitted beam I: cuvette exit -> detector (1.19, BEAM_Y, 0.14)
     const transmittedBeamMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       transparent: true,
@@ -571,7 +544,6 @@ export function SpectrophotometerViewer3D({
     transmittedBeam.position.set(0.9, BEAM_Y, 0.14);
     instrumentGroup.add(transmittedBeam);
 
-    // Point light inside cuvette glowing softly in beam color
     const beamGlow = new THREE.PointLight(0x38bdf8, 0.65, 2.2);
     beamGlow.position.set(0.45, BEAM_Y + 0.1, 0.14);
     instrumentGroup.add(beamGlow);
@@ -599,11 +571,9 @@ export function SpectrophotometerViewer3D({
       solutionMat.opacity = 0.34 + (absorbClamped / 2.4) * 0.58;
       solutionMat.transmission = 0.72 - (absorbClamped / 2.4) * 0.52;
 
-      // Path length scaling along X axis (0.5 -> 0.65x, 1.0 -> 1.0x, 2.0 -> 1.5x)
       const pathScaleX = p.pathLengthCm === 0.5 ? 0.65 : p.pathLengthCm === 2 ? 1.48 : 1.0;
       cuvetteGroup.scale.set(pathScaleX, 1, 1);
 
-      // Rotate diffraction grating smoothly across [380, 750] nm
       const lambdaNorm = (p.wavelengthNm - 380) / (750 - 380);
       gratingMount.rotation.y = (lambdaNorm - 0.5) * 0.55;
 
@@ -770,7 +740,6 @@ export function SpectrophotometerViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="spectro-cam-preset" className="text-[11px] font-medium text-slate-400">

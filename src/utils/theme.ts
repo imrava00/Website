@@ -4,7 +4,7 @@ export type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme-preference';
 
-export function getInitialTheme(): ThemeMode {
+function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -12,7 +12,6 @@ export function getInitialTheme(): ThemeMode {
       return stored;
     }
   } catch {
-    // Ignore storage access errors
   }
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return 'dark';
@@ -20,7 +19,7 @@ export function getInitialTheme(): ThemeMode {
   return 'light';
 }
 
-export function applyThemeClass(theme: ThemeMode): void {
+function applyThemeClass(theme: ThemeMode): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   if (theme === 'dark') {
@@ -57,7 +56,6 @@ export function useTheme(): {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore storage access errors
     }
   }, []);
 
@@ -68,7 +66,6 @@ export function useTheme(): {
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
       } catch {
-        // Ignore storage access errors
       }
       return next;
     });

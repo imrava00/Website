@@ -20,7 +20,6 @@ function buildComplexFormulaTex(
   metalId: string,
   ligandId: string
 ): string {
-  // Compute net complex charge based on metal oxidation state and ligand charge
   const metalCharge =
     metalId === 'ti3' || metalId === 'v3' || metalId === 'cr3' || metalId === 'fe3' || metalId === 'co3'
       ? 3
@@ -103,7 +102,6 @@ export function CrystalFieldSection() {
     result.spinCrossoverApplicable ||
     (geometry === 'tetragonal-elongated' && activeMetal.dCount >= 4 && activeMetal.dCount <= 7);
 
-  // Scale bar for Δ vs. P comparison (max scale 45,000 cm⁻¹)
   const scaleMax = 45000;
   const deltaPct = Math.min(100, (result.effectiveSplitCmInv / scaleMax) * 100);
   const pairingPct = Math.min(100, (result.pairingEnergyCmInv / scaleMax) * 100);
@@ -112,7 +110,6 @@ export function CrystalFieldSection() {
   return (
     <section id="crystal-field" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="crystal-field" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
@@ -125,7 +122,6 @@ export function CrystalFieldSection() {
           </p>
         </div>
 
-        {/* Benchmark Complexes Strip with LaTeX Chemical Formulas */}
         <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Benchmark Complex Presets</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -160,11 +156,8 @@ export function CrystalFieldSection() {
           </div>
         </div>
 
-        {/* Main Split Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Complex Controls */}
           <div className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            {/* Active Complex Summary Card */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -180,7 +173,6 @@ export function CrystalFieldSection() {
               </p>
             </div>
 
-            {/* 1. Coordination Geometry */}
             <div>
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -219,7 +211,6 @@ export function CrystalFieldSection() {
               </p>
             </div>
 
-            {/* 2. Metal Ion (d1 - d9) */}
             <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -256,7 +247,6 @@ export function CrystalFieldSection() {
               </div>
             </div>
 
-            {/* 3. Spectrochemical Series Ligand */}
             <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 whitespace-nowrap dark:text-slate-100">
@@ -297,7 +287,6 @@ export function CrystalFieldSection() {
               </div>
             </div>
 
-            {/* 4. Spin-State Rule */}
             <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -347,7 +336,6 @@ export function CrystalFieldSection() {
             </div>
           </div>
 
-          {/* Right Column: Splitting Diagram + Jahn-Teller + Δ/P Gauge */}
           <div className="flex flex-col gap-5 lg:col-span-7">
             <CrystalFieldDiagram
               geometry={geometry}
@@ -356,7 +344,6 @@ export function CrystalFieldSection() {
               result={result}
             />
 
-            {/* Jahn–Teller Distortion Verdict Card */}
             <div
               className={`min-h-[6.75rem] rounded-xl border p-4 ${
                 result.jahnTellerStatus === 'strong'
@@ -397,7 +384,6 @@ export function CrystalFieldSection() {
               </div>
             </div>
 
-            {/* Δ vs Pairing Energy Comparison Bar */}
             <div className="min-h-[6.75rem] rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -438,7 +424,6 @@ export function CrystalFieldSection() {
               </div>
             </div>
 
-            {/* Optical d-d Absorption Spectrum & Complementary Solution Color */}
             <div className="min-h-[9.5rem] rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -454,7 +439,6 @@ export function CrystalFieldSection() {
                 </div>
               </div>
 
-              {/* Visible Spectrum Band (280 nm - 980 nm) with Gaussian Absorption Peak */}
               {(() => {
                 const minNm = 280;
                 const maxNm = 980;
@@ -498,7 +482,6 @@ export function CrystalFieldSection() {
                         </linearGradient>
                       </defs>
 
-                      {/* UV / Visible / Near-IR backdrop */}
                       <rect x="0" y="54" width={visStart} height="6" fill="var(--diagram-border)" rx="1" />
                       <rect
                         x={visStart}
@@ -517,10 +500,8 @@ export function CrystalFieldSection() {
                         rx="1"
                       />
 
-                      {/* Baseline */}
                       <line x1="0" y1="52" x2="520" y2="52" stroke="var(--diagram-border)" strokeWidth="1" />
 
-                      {/* Absorption Gaussian */}
                       <path
                         d={pts.join(' ')}
                         fill="none"
@@ -529,7 +510,6 @@ export function CrystalFieldSection() {
                         strokeLinecap="round"
                       />
 
-                      {/* Peak marker */}
                       <line
                         x1={peakX}
                         y1="52"
@@ -563,7 +543,6 @@ export function CrystalFieldSection() {
           </div>
         </div>
 
-        {/* Dedicated Separate Quantitative Readouts Box (Fixed Card Dimensions) */}
         <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex min-h-[6.25rem] flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">

@@ -101,12 +101,10 @@ function drawPotentiostatLcd(
   ctx.fillStyle = '#050e1d';
   ctx.fillRect(0, 0, w, h);
 
-  // Outer instrument frame
   ctx.strokeStyle = '#1e3a5f';
   ctx.lineWidth = 6;
   ctx.strokeRect(8, 8, w - 16, h - 16);
 
-  // Top telemetry bar
   ctx.fillStyle = '#0a1930';
   ctx.fillRect(14, 14, w - 28, 86);
 
@@ -139,7 +137,6 @@ function drawPotentiostatLcd(
     84
   );
 
-  // Plot frame
   const pL = 56;
   const pR = w - 42;
   const pT = 122;
@@ -152,7 +149,6 @@ function drawPotentiostatLcd(
   const mapX = (eV: number) => pL + ((eV - props.eMinV) / eSpan) * pW;
   const mapY = (iUa: number) => pT + ((maxY - iUa) / (2 * maxY)) * pH;
 
-  // Grid & zero current axis
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
   ctx.lineWidth = 2;
   for (let gx = 0; gx <= 4; gx += 1) {
@@ -170,7 +166,6 @@ function drawPotentiostatLcd(
     ctx.stroke();
   }
 
-  // Zero-current horizontal dashed line
   ctx.save();
   ctx.setLineDash([8, 6]);
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
@@ -180,7 +175,6 @@ function drawPotentiostatLcd(
   ctx.lineTo(pR, mapY(0));
   ctx.stroke();
 
-  // E0' formal potential vertical marker
   const xE0 = mapX(props.e0PrimeV);
   ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
   ctx.beginPath();
@@ -190,7 +184,6 @@ function drawPotentiostatLcd(
   ctx.restore();
 
   if (props.cvTrace.length > 1) {
-    // Full reference cycle
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -202,7 +195,6 @@ function drawPotentiostatLcd(
     });
     ctx.stroke();
 
-    // Active traced sweep
     const endIdx = Math.min(props.cvTrace.length - 1, Math.max(0, props.cursorIndex));
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 6;
@@ -217,7 +209,6 @@ function drawPotentiostatLcd(
     }
     ctx.stroke();
 
-    // Anodic / cathodic peak markers
     ctx.fillStyle = '#34d399';
     ctx.beginPath();
     ctx.arc(mapX(props.epaV), mapY(props.ipaUa), 7, 0, Math.PI * 2);
@@ -228,7 +219,6 @@ function drawPotentiostatLcd(
     ctx.arc(mapX(props.epcV), mapY(props.ipcUa), 7, 0, Math.PI * 2);
     ctx.fill();
 
-    // Live cursor
     const cur = props.cvTrace[endIdx];
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
@@ -239,7 +229,6 @@ function drawPotentiostatLcd(
     ctx.stroke();
   }
 
-  // Footer strip
   ctx.fillStyle = '#0a1930';
   ctx.fillRect(14, h - 58, w - 28, 44);
   ctx.fillStyle = '#cbd5e1';
@@ -489,14 +478,10 @@ export function CyclicVoltammetryViewer3D({
       side: THREE.DoubleSide,
     });
 
-    // =========================================================================
-    // 1. MAGNETIC STIRRER BASE & 5-NECK BOROSILICATE CELL AT x = -0.82
-    // =========================================================================
     const cellGroup = new THREE.Group();
     cellGroup.position.set(-0.82, 0, 0);
     scene.add(cellGroup);
 
-    // Magnetic stirrer housing
     const stirrerBody = new THREE.Mesh(
       new THREE.CylinderGeometry(0.84, 0.9, 0.18, 40),
       darkAnodizedMat
@@ -513,7 +498,6 @@ export function CyclicVoltammetryViewer3D({
     stirrerPlate.position.set(0, 0.19, 0);
     cellGroup.add(stirrerPlate);
 
-    // PTFE Stir bar inside bottom of glass cell (resting during quiescent CV)
     const stirBar = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.032, 0.18, 8, 12),
       ptfeMat
@@ -571,13 +555,11 @@ export function CyclicVoltammetryViewer3D({
     ptfeCap.castShadow = true;
     cellGroup.add(ptfeCap);
 
-    // Viton sealing ring under cap
     const capSeal = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.018, 10, 36), vitonMat);
     capSeal.rotation.x = Math.PI / 2;
     capSeal.position.set(0, 1.59, 0);
     cellGroup.add(capSeal);
 
-    // WORKING ELECTRODE (WE): Glassy Carbon Disk + 3-Layer Nernst Diffusion Plume
     const wePort = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.08, 18), vitonMat);
     wePort.position.set(0, 1.72, 0);
     cellGroup.add(wePort);
@@ -603,7 +585,6 @@ export function CyclicVoltammetryViewer3D({
     weCarbonTip.position.set(0, 0.65, 0);
     cellGroup.add(weCarbonTip);
 
-    // 3 nested concentric downward hemispherical diffusion shells representing C(x,t) gradient
     const diffusionLayers: Array<{ mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; baseScale: number }> = [];
     for (let i = 0; i < 3; i += 1) {
       const mat = new THREE.MeshStandardMaterial({
@@ -625,7 +606,6 @@ export function CyclicVoltammetryViewer3D({
       diffusionLayers.push({ mesh: hemi, mat, baseScale: 1 + i * 0.12 });
     }
 
-    // COUNTER ELECTRODE (CE): Pt Helical Wire
     const ceRod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 14), ptfeMat);
     ceRod.position.set(-0.32, 1.44, 0);
     cellGroup.add(ceRod);
@@ -655,7 +635,6 @@ export function CyclicVoltammetryViewer3D({
     );
     cellGroup.add(ceCoil);
 
-    // REFERENCE ELECTRODE (RE): Double-junction Ag/AgCl
     const reBody = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.15, 18), glassMat);
     reBody.position.set(0.28, 1.3, 0.08);
     reBody.renderOrder = 4;
@@ -682,7 +661,6 @@ export function CyclicVoltammetryViewer3D({
     reCap.position.set(0.28, 1.91, 0.08);
     cellGroup.add(reCap);
 
-    // N2 SPARGING CAPILLARY & BUBBLE STREAM
     const purgeTube = new THREE.Mesh(
       new THREE.CylinderGeometry(0.014, 0.014, 1.32, 10),
       ptfeMat
@@ -708,14 +686,10 @@ export function CyclicVoltammetryViewer3D({
       bubbleMeshes.push(b);
     }
 
-    // =========================================================================
-    // 2. RESEARCH-GRADE DIGITAL POTENTIOSTAT AT x = +1.36
-    // =========================================================================
     const potGroup = new THREE.Group();
     potGroup.position.set(1.36, 0, 0);
     scene.add(potGroup);
 
-    // Rubber feet
     for (const fx of [-0.58, 0.58]) {
       for (const fz of [-0.36, 0.36]) {
         const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.04, 14), vitonMat);
@@ -724,7 +698,6 @@ export function CyclicVoltammetryViewer3D({
       }
     }
 
-    // Main chassis + brushed aluminum side cheeks
     const potChassis = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.98, 0.92), darkAnodizedMat);
     potChassis.position.set(0, 0.53, 0);
     potChassis.castShadow = true;
@@ -746,7 +719,6 @@ export function CyclicVoltammetryViewer3D({
     potFace.position.set(0, 0.53, 0.462);
     potGroup.add(potFace);
 
-    // High-DPI 1024x512 Live OLED CanvasTexture
     const lcdCanvas = document.createElement('canvas');
     lcdCanvas.width = 1024;
     lcdCanvas.height = 512;
@@ -766,7 +738,6 @@ export function CyclicVoltammetryViewer3D({
     lcdBezel.position.set(-0.08, 0.62, 0.463);
     potGroup.add(lcdBezel);
 
-    // Right-side precision rotary potentiostat dials
     for (const knobY of [0.74, 0.51]) {
       const knob = new THREE.Mesh(
         new THREE.CylinderGeometry(0.056, 0.062, 0.045, 20),
@@ -777,7 +748,6 @@ export function CyclicVoltammetryViewer3D({
       potGroup.add(knob);
     }
 
-    // Banana jacks + flexible silicone leads + animated electron-flow pulses on WE/CE
     const leadSpecs: Array<{
       id: 'WE' | 'CE' | 'RE';
       jackX: number;
@@ -833,7 +803,6 @@ export function CyclicVoltammetryViewer3D({
       scene.add(cable);
     }
 
-    // Electron pulse carriers moving along WE & CE cables
     const electronPulses: Array<{ mesh: THREE.Mesh; curveIdx: number; phase: number }> = [];
     const pulseMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
     for (let cIdx = 0; cIdx < 2; cIdx += 1) {
@@ -949,7 +918,6 @@ export function CyclicVoltammetryViewer3D({
         }
       }
 
-      // Electron flow pulses along WE (curve 0) & CE (curve 1)
       const normI = THREE.MathUtils.clamp(p.normalizedCurrent, -1, 1);
       const flowSpeed = Math.abs(normI) * 0.75;
       for (const pulse of electronPulses) {
@@ -957,7 +925,6 @@ export function CyclicVoltammetryViewer3D({
           pulse.mesh.visible = false;
         } else {
           pulse.mesh.visible = true;
-          // Anodic (+I): electrons travel from WE -> Potentiostat (1 -> 0) and Potentiostat -> CE (0 -> 1)
           const dir =
             (pulse.curveIdx === 0 ? -1 : 1) * (normI >= 0 ? 1 : -1);
           pulse.phase = ((pulse.phase + dt * flowSpeed * dir) % 1 + 1) % 1;
@@ -1104,7 +1071,6 @@ export function CyclicVoltammetryViewer3D({
         )}
       </div>
 
-      {/* Unified Bottom Viewport Dock */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3.5 py-2.5">
         <div className="flex items-center gap-2">
           <label htmlFor="cv-cam-preset" className="text-[11px] font-medium text-slate-400">

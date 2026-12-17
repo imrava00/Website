@@ -26,7 +26,6 @@ export function ElectronConfigLatex({ config, className = '' }: ElectronConfigLa
   return (
     <span className={`font-latex inline-flex flex-wrap items-baseline gap-x-1.5 ${className}`}>
       {tokens.map((token, idx) => {
-        // Core noble gas bracket like [Ar], [Xe]
         if (token.startsWith('[') && token.endsWith(']')) {
           return (
             <span key={idx} className="tracking-tight">
@@ -35,7 +34,6 @@ export function ElectronConfigLatex({ config, className = '' }: ElectronConfigLa
           );
         }
 
-        // Subshell orbital like 3d¹⁰, 4s¹, 1s²
         const match = token.match(/^(\d+)([spdfg])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
         if (match) {
           const [, shell, orbital, supRaw] = match;

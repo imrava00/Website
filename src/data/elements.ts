@@ -25,10 +25,10 @@ export interface ChemicalElement {
   electronConfig: string;
   shells: number[];
   electronegativity: number | null;
-  ionizationEnergy: number | null; // kJ/mol (1st)
-  meltingPoint: number | null; // Kelvin
-  boilingPoint: number | null; // Kelvin
-  density: number | null; // g/cm^3 (or g/L for gases at STP noted in UI)
+  ionizationEnergy: number | null;
+  meltingPoint: number | null;
+  boilingPoint: number | null;
+  density: number | null;
   oxidationStates: string;
   discoveredBy: string;
   discoveryYear: string;
@@ -131,28 +131,28 @@ export const CATEGORY_META: Record<ElementCategory, CategoryMeta> = {
 };
 
 type RawTuple = [
-  number,         // 0: atomic number
-  string,         // 1: symbol
-  string,         // 2: name
-  number,         // 3: atomicMass
-  ElementCategory,// 4: category
-  number | null,  // 5: group
-  number,         // 6: period
-  number,         // 7: gridRow
-  number,         // 8: gridCol
-  ElementPhase,   // 9: phase
-  string,         // 10: electronConfig
-  number[],       // 11: shells
-  number | null,  // 12: electronegativity
-  number | null,  // 13: ionizationEnergy (kJ/mol)
-  number | null,  // 14: meltingPoint (K)
-  number | null,  // 15: boilingPoint (K)
-  number | null,  // 16: density (g/cm3)
-  string,         // 17: oxidationStates
-  string,         // 18: discoveredBy
-  string,         // 19: discoveryYear
-  string,         // 20: summary
-  string          // 21: applications
+  number,
+  string,
+  string,
+  number,
+  ElementCategory,
+  number | null,
+  number,
+  number,
+  number,
+  ElementPhase,
+  string,
+  number[],
+  number | null,
+  number | null,
+  number | null,
+  number | null,
+  number | null,
+  string,
+  string,
+  string,
+  string,
+  string
 ];
 
 const RAW_ELEMENTS: RawTuple[] = [

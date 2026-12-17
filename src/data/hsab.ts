@@ -7,25 +7,18 @@ export interface HsabSpecies {
   name: string;
   hsabClass: HsabClass;
   charge: number;
-  /** Pearson absolute electronegativity χ = (I + A)/2 in eV */
   chiEv: number;
-  /** Pearson chemical hardness η = (I - A)/2 in eV */
   etaEv: number;
-  /** Global softness S = 1/(2η) in eV^-1 */
   softnessEvInv: number;
-  /** Schematic frontier orbital energy (LUMO for acids, HOMO for bases) in eV */
   frontierOrbitalEv: number;
   frontierOrbitalTex: string;
-  /** Relative electrostatic charge-density factor (0..1) for Klopman–Salem Term 1 */
   electrostaticWeight: number;
-  /** Relative covalent orbital-overlap / polarizability factor (0..1) for Klopman–Salem Term 2 */
   covalentWeight: number;
   characteristicTex: string;
   description: string;
 }
 
 export const LEWIS_ACIDS: HsabSpecies[] = [
-  // Hard Acids
   {
     id: 'h_plus',
     role: 'acid',
@@ -135,7 +128,6 @@ export const LEWIS_ACIDS: HsabSpecies[] = [
       'High-valent $d^0$ early transition-metal acid lacking $d$-electrons for $\\pi$-backbonding; forms robust $\\mathrm{Ti\\text{–}O}$ and $\\mathrm{Ti\\text{–}F}$ bonds.',
   },
 
-  // Borderline Acids
   {
     id: 'fe_2plus',
     role: 'acid',
@@ -227,7 +219,6 @@ export const LEWIS_ACIDS: HsabSpecies[] = [
       'Neutral molecular Lewis acid with an accessible $\\pi^*$ orbital at sulfur; binds borderline amines and soft transition-metal centers.',
   },
 
-  // Soft Acids
   {
     id: 'cu_plus',
     role: 'acid',
@@ -339,7 +330,6 @@ export const LEWIS_ACIDS: HsabSpecies[] = [
 ];
 
 export const LEWIS_BASES: HsabSpecies[] = [
-  // Hard Bases
   {
     id: 'f_minus',
     role: 'base',
@@ -431,7 +421,6 @@ export const LEWIS_BASES: HsabSpecies[] = [
       'Hard oxygen base that favors E2 deprotonation or 1,2-carbonyl addition over $S_{\\mathrm{N}}2$ displacement at soft centers.',
   },
 
-  // Borderline Bases
   {
     id: 'cl_minus',
     role: 'base',
@@ -505,7 +494,6 @@ export const LEWIS_BASES: HsabSpecies[] = [
       'Resonance-stabilized $16$-electron triatomic anion with borderline softness and strong nucleophilicity at carbon.',
   },
 
-  // Soft Bases
   {
     id: 'i_minus',
     role: 'base',
@@ -626,25 +614,22 @@ export interface PairAnalysis {
   verdict: MatchVerdict;
   verdictLabel: string;
   controlRegime: string;
-  electrostaticScore: number; // 0..100 relative contribution
-  covalentScore: number; // 0..100 relative contribution
+  electrostaticScore: number;
+  covalentScore: number;
   fmoGapEv: number;
-  deltaN: number; // fractional electron transfer from base -> acid
+  deltaN: number;
   summaryText: string;
   mechanisticNote: string;
 }
 
 export function analyzeAcidBasePair(acid: HsabSpecies, base: HsabSpecies): PairAnalysis {
-  // Klopman–Salem balance estimate (normalized 0..100 for diagram clarity)
   const electrostaticRaw = acid.electrostaticWeight * base.electrostaticWeight;
   const covalentRaw = acid.covalentWeight * base.covalentWeight;
   const electrostaticScore = Math.round(Math.min(98, Math.max(8, electrostaticRaw * 100)));
   const covalentScore = Math.round(Math.min(98, Math.max(8, covalentRaw * 100)));
 
-  // Effective frontier orbital gap (positive when base HOMO lies below acid LUMO in vacuum, or small gap for soft-soft)
   const fmoGapEv = Math.max(1.2, Math.abs(acid.frontierOrbitalEv - base.frontierOrbitalEv) * 0.42);
 
-  // Conceptual DFT fractional charge transfer ΔN from base -> acid: (χ_A - χ_B) / [2(η_A + η_B)]
   const deltaN = (acid.chiEv - base.chiEv) / (2 * (acid.etaEv + base.etaEv));
 
   let verdict: MatchVerdict = 'borderline';

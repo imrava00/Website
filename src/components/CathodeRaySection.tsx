@@ -5,10 +5,10 @@ import { KatexInline } from './KatexInline';
 import { CathodeRayViewer3D, type CathodeRayPhysics } from './CathodeRayViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
-const E_OVER_M = 1.75882001076e11; // C/kg (CODATA)
-const PLATE_GAP_M = 0.02; // 2.0 cm plate separation
-const PLATE_LEN_M = 0.08; // 8.0 cm deflection region
-const DRIFT_LEN_M = 0.14; // 14.0 cm drift to ZnS screen
+const E_OVER_M = 1.75882001076e11;
+const PLATE_GAP_M = 0.02;
+const PLATE_LEN_M = 0.08;
+const DRIFT_LEN_M = 0.14;
 
 const CATHODE_MATERIALS = [
   { id: 'copper', name: 'Copper', symbolTex: '\\mathrm{Cu}', workFnTex: '4.65\\;\\mathrm{eV}' },
@@ -17,19 +17,18 @@ const CATHODE_MATERIALS = [
 ] as const;
 
 export function CathodeRaySection() {
-  const [acceleratingVoltage, setAcceleratingVoltage] = useState<number>(1500); // V
-  const [plateVoltage, setPlateVoltage] = useState<number>(60); // V (top - bottom)
-  const [magneticFieldMt, setMagneticFieldMt] = useState<number>(0); // mT (+z out of screen)
+  const [acceleratingVoltage, setAcceleratingVoltage] = useState<number>(1500);
+  const [plateVoltage, setPlateVoltage] = useState<number>(60);
+  const [magneticFieldMt, setMagneticFieldMt] = useState<number>(0);
   const [cathodeMaterial, setCathodeMaterial] = useState<string>('copper');
   const [showFieldVectors, setShowFieldVectors] = useState<boolean>(true);
 
   const physics = useMemo<CathodeRayPhysics>(() => {
-    const vx = Math.sqrt(2 * E_OVER_M * acceleratingVoltage); // m/s
-    const eField = plateVoltage / PLATE_GAP_M; // V/m (downward if plateVoltage > 0)
-    const bField = magneticFieldMt * 1e-3; // Tesla
+    const vx = Math.sqrt(2 * E_OVER_M * acceleratingVoltage);
+    const eField = plateVoltage / PLATE_GAP_M;
+    const bField = magneticFieldMt * 1e-3;
 
-    // Net vertical acceleration a_y = (e/m) * (E - vx * B)
-    const accelY = E_OVER_M * (eField - vx * bField); // m/s^2
+    const accelY = E_OVER_M * (eField - vx * bField);
     const tPlate = PLATE_LEN_M / vx;
     const tDrift = DRIFT_LEN_M / vx;
 
@@ -39,12 +38,10 @@ export function CathodeRaySection() {
     const yScreenM = yExitM + vyExit * tDrift;
     const yScreenMm = yScreenM * 1000;
 
-    // Clamped deflection for CRT screen visualization (+/- 46 mm physical tube radius)
     const hitPlate = Math.abs(yExitMm) >= 23.4;
     const clipped = Math.abs(yScreenMm) > 46;
     const clampedScreenMm = Math.max(-46, Math.min(46, yScreenMm));
 
-    // Balance magnetic field needed for zero deflection (E = vx * B)
     const balanceBMt = (eField / vx) * 1e3;
     const isBalanced =
       Math.abs(yScreenMm) < 0.35 && (Math.abs(plateVoltage) > 0 || Math.abs(magneticFieldMt) > 0);
@@ -79,7 +76,6 @@ export function CathodeRaySection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="cathode-ray" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -92,9 +88,7 @@ export function CathodeRaySection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Control Column */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -228,7 +222,6 @@ export function CathodeRaySection() {
           </label>
         </div>
 
-        {/* Right 3D Apparatus Viewport */}
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -256,7 +249,6 @@ export function CathodeRaySection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
           <div>

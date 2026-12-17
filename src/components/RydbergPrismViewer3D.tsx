@@ -12,7 +12,7 @@ export interface SpectralRay3D {
   nm: number;
   hex: string;
   intensity: number;
-  deviationDeg: number; // prism deviation angle in ~36..80 deg
+  deviationDeg: number;
   refractiveIndex: number;
 }
 
@@ -116,7 +116,6 @@ function createScreenScaleTexture(): THREE.CanvasTexture {
     ctx.lineWidth = 2;
     ctx.strokeRect(4, 4, 1016, 248);
 
-    // Angle scale strip along top edge (32 deg to 84 deg)
     ctx.fillStyle = '#94a3b8';
     ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.textAlign = 'center';
@@ -230,7 +229,6 @@ export function RydbergPrismViewer3D({
     rimLight.position.set(-4.0, 3.2, -3.6);
     scene.add(rimLight);
 
-    // Lab Bench & Contact Shadow
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8.5),
@@ -284,9 +282,6 @@ export function RydbergPrismViewer3D({
 
     const BEAM_Y = 0.96;
 
-    // =========================================================================
-    // 1. HIGH-VOLTAGE GEISSLER GAS DISCHARGE LAMP AT x = -2.35
-    // =========================================================================
     const lampGroup = new THREE.Group();
     lampGroup.position.set(-2.35, 0, 0);
     scene.add(lampGroup);
@@ -296,7 +291,6 @@ export function RydbergPrismViewer3D({
     lampStand.castShadow = true;
     lampGroup.add(lampStand);
 
-    // Compact 5 kV Power Supply box behind lamp stand
     const hvBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.36, 0.42), darkMetalMat);
     hvBox.position.set(-0.28, 0.18, -0.56);
     hvBox.castShadow = true;
@@ -355,9 +349,6 @@ export function RydbergPrismViewer3D({
     lampGlow.position.set(-2.15, BEAM_Y, 0);
     scene.add(lampGlow);
 
-    // =========================================================================
-    // 2. COLLIMATOR SLIT JAWS, BARREL & ACHROMATIC LENS (x = -1.72 -> -0.82)
-    // =========================================================================
     const collStand = new THREE.Mesh(
       new THREE.CylinderGeometry(0.036, 0.048, 0.88, 16),
       darkMetalMat
@@ -381,7 +372,6 @@ export function RydbergPrismViewer3D({
     collCollar.position.set(-1.68, BEAM_Y, 0);
     scene.add(collCollar);
 
-    // Adjustable slit jaws at x = -1.73
     const slitJawLeft = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.14, 0.06), darkMetalMat);
     slitJawLeft.position.set(-1.73, BEAM_Y, 0.04);
     scene.add(slitJawLeft);
@@ -390,7 +380,6 @@ export function RydbergPrismViewer3D({
     slitJawRight.position.set(-1.73, BEAM_Y, -0.04);
     scene.add(slitJawRight);
 
-    // Collimating lens at x = -0.82
     const collLensRing = new THREE.Mesh(
       new THREE.CylinderGeometry(0.086, 0.086, 0.05, 20),
       brassMat
@@ -405,18 +394,8 @@ export function RydbergPrismViewer3D({
     collLens.renderOrder = 3;
     scene.add(collLens);
 
-    // =========================================================================
-    // 3. SPECTROMETER TURNTABLE & 60-DEGREE EQUILATERAL PRISM AT (-0.15, BEAM_Y, 0)
-    // =========================================================================
     const PRISM_CENTER = new THREE.Vector3(-0.15, BEAM_Y, 0);
     const PRISM_RADIUS = 0.36;
-    // Rotate prism so left entry face inward normal is (+cos 56°, +sin 56°) and right face outward normal is at -4°
-    // In CylinderGeometry(..., 3), vertex 0 is at (0, R) -> outward face normals are at 60°, 180°, 300°.
-    // Applying rotation.y = -56° rotates outward normal 180° -> 180° + 56° = 236° (so inward = 56°!)
-    // Wait: Three.js rotation.y by theta maps (x, z) -> (x cos th + z sin th, -x sin th + z cos th).
-    // In XZ angle phi = atan2(z, x), positive rotation.y SUBTRACTS theta from phi!
-    // So to rotate outward normal from 180° to 236° (+56°), we set rotation.y = -(56 * Math.PI) / 180!
-    // Let's double check: at rotY = -56°, outward normals become 60+56=116°, 180+56=236°, 300+56=356° (-4°)!
     const PRISM_ROT_Y = (-56 * Math.PI) / 180;
 
     const goniometerBase = new THREE.Mesh(
@@ -477,35 +456,25 @@ export function RydbergPrismViewer3D({
     prismEdges.rotation.copy(prismMesh.rotation);
     scene.add(prismEdges);
 
-    // Exact prism face geometry for ray-triangle intersection in XZ
-    // Left face inward normal = (cos 56°, sin 56°), apothem = PRISM_RADIUS * 0.5 = 0.18 from PRISM_CENTER
     const INWARD_N1 = new THREE.Vector2(
       Math.cos((56 * Math.PI) / 180),
       Math.sin((56 * Math.PI) / 180)
     );
-    // Outward normal of left face is -INWARD_N1; entry plane satisfies (P - C) · (-INWARD_N1) = 0.18
-    // Along Z = 0, (x_entry - Cx) * (-INWARD_N1.x) = 0.18 => x_entry = Cx - 0.18 / INWARD_N1.x
     const apothem = PRISM_RADIUS * 0.5;
     const entryX = PRISM_CENTER.x - apothem / INWARD_N1.x;
     const pPrismEntry = new THREE.Vector3(entryX, BEAM_Y, 0);
 
-    // Right face outward normal is at -4° -> (+cos(-4°), +sin(-4°))
     const OUTWARD_N2 = new THREE.Vector2(
       Math.cos((-4 * Math.PI) / 180),
       Math.sin((-4 * Math.PI) / 180)
     );
 
-    // =========================================================================
-    // 4. +Z CURVED DETECTOR SCREEN ARC & SWIVELING TELESCOPE GONIOMETER ARM
-    // =========================================================================
     const ARC_RADIUS = 2.25;
     const MIN_ARC_DEG = 32;
     const MAX_ARC_DEG = 84;
     const minArcRad = (MIN_ARC_DEG * Math.PI) / 180;
     const maxArcRad = (MAX_ARC_DEG * Math.PI) / 180;
 
-    // CylinderGeometry uses x = r*sin(theta), z = r*cos(theta).
-    // Setting theta = pi/2 - phi maps exactly to (r*cos(phi), r*sin(phi)) on the +Z side!
     const screenScaleTex = createScreenScaleTexture();
     const screenArcGeo = new THREE.CylinderGeometry(
       ARC_RADIUS,
@@ -528,7 +497,6 @@ export function RydbergPrismViewer3D({
     screenArc.position.set(PRISM_CENTER.x, BEAM_Y, 0);
     scene.add(screenArc);
 
-    // Detector screen support pillars at both ends of the arc
     for (const arcDeg of [MIN_ARC_DEG + 4, MAX_ARC_DEG - 4]) {
       const aRad = (arcDeg * Math.PI) / 180;
       const sx = PRISM_CENTER.x + Math.cos(aRad) * (ARC_RADIUS + 0.04);
@@ -545,7 +513,6 @@ export function RydbergPrismViewer3D({
       scene.add(foot);
     }
 
-    // Swiveling Telescope Goniometer Arm pivoting around PRISM_CENTER
     const telescopePivot = new THREE.Group();
     telescopePivot.position.set(PRISM_CENTER.x, 0, 0);
     scene.add(telescopePivot);
@@ -599,7 +566,6 @@ export function RydbergPrismViewer3D({
     telObjectiveGlass.position.set(1.15, BEAM_Y, 0);
     telescopePivot.add(telObjectiveGlass);
 
-    // Incident collimated beam (lamp -> slit -> collimator -> prism left face)
     const incidentBeamMat = new THREE.MeshBasicMaterial({
       color: 0xf43f5e,
       transparent: true,
@@ -613,7 +579,6 @@ export function RydbergPrismViewer3D({
     orientBeamMesh(incidentBeam, pStart, pPrismEntry);
     scene.add(incidentBeam);
 
-    // Dispersed rays group (internal glass rays + exit refracted rays + screen lines)
     const raysGroup = new THREE.Group();
     scene.add(raysGroup);
 
@@ -624,7 +589,6 @@ export function RydbergPrismViewer3D({
     const syncOptics = () => {
       const p = propsRef.current;
 
-      // Update slit jaw separation visually
       const jawOffset = 0.022 + p.slitWidthMm * 0.036;
       slitJawLeft.position.z = jawOffset;
       slitJawRight.position.z = -jawOffset;
@@ -673,13 +637,10 @@ export function RydbergPrismViewer3D({
         const beamScale = 0.6 + p.slitWidthMm * 0.42;
 
         for (const ray of p.rays) {
-          // Exact internal refracted angle inside prism: theta1' = asin(sin(56°) / n)
           const th1p = Math.asin(Math.min(0.999, Math.sin((56 * Math.PI) / 180) / ray.refractiveIndex));
           const internalAngle = (56 * Math.PI) / 180 - th1p;
           const dInternal = new THREE.Vector2(Math.cos(internalAngle), Math.sin(internalAngle));
 
-          // Intersect internal ray P(t) = pPrismEntry + t * dInternal with right face:
-          // (P - C) · OUTWARD_N2 = apothem
           const relX = pPrismEntry.x - PRISM_CENTER.x;
           const relZ = pPrismEntry.z - PRISM_CENTER.z;
           const denom = dInternal.x * OUTWARD_N2.x + dInternal.y * OUTWARD_N2.y;
@@ -693,7 +654,6 @@ export function RydbergPrismViewer3D({
             pPrismEntry.z + dInternal.y * tExit
           );
 
-          // Internal prism ray
           const innerMat = new THREE.MeshBasicMaterial({
             color: ray.hex,
             transparent: true,
@@ -706,7 +666,6 @@ export function RydbergPrismViewer3D({
           orientBeamMesh(innerMesh, pPrismEntry, pExit, beamScale * 0.85);
           raysGroup.add(innerMesh);
 
-          // External dispersed ray landing directly on +Z detector screen arc
           const devRad = (ray.deviationDeg * Math.PI) / 180;
           _rayEnd.set(
             PRISM_CENTER.x + Math.cos(devRad) * (ARC_RADIUS - 0.02),
@@ -726,7 +685,6 @@ export function RydbergPrismViewer3D({
           orientBeamMesh(rayMesh, pExit, _rayEnd, beamScale);
           raysGroup.add(rayMesh);
 
-          // Crisp spectral emission bar projected onto the inner surface of the +Z screen arc
           const stripe = new THREE.Mesh(
             new THREE.BoxGeometry(0.018 * beamScale, 0.32, 0.014),
             new THREE.MeshBasicMaterial({
@@ -740,7 +698,6 @@ export function RydbergPrismViewer3D({
             BEAM_Y - 0.03,
             Math.sin(devRad) * (ARC_RADIUS - 0.018)
           );
-          // Tangent along arc is (-sin(devRad), 0, cos(devRad)); face normal points inward
           stripe.rotation.y = -devRad + Math.PI / 2;
           raysGroup.add(stripe);
         }
@@ -912,7 +869,6 @@ export function RydbergPrismViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="ryd-cam-preset" className="text-[11px] font-medium text-slate-400">

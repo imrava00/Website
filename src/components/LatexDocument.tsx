@@ -144,6 +144,32 @@ function enhanceLatexArrayTables(tex: string): string {
   return out;
 }
 
+function isStandaloneLatexTable(tex: string): boolean {
+  const trimmed = tex.replace(/\\label\{[^}]*\}/g, '').trim();
+  if (!trimmed.startsWith('\\begin{array}') || !trimmed.endsWith('\\end{array}')) {
+    return false;
+  }
+  let depth = 0;
+  let idx = 0;
+  while (idx < trimmed.length) {
+    const nextBegin = trimmed.indexOf('\\begin{array}', idx);
+    const nextEnd = trimmed.indexOf('\\end{array}', idx);
+    if (nextEnd === -1) return false;
+    if (nextBegin !== -1 && nextBegin < nextEnd) {
+      depth += 1;
+      idx = nextBegin + '\\begin{array}'.length;
+    } else {
+      depth -= 1;
+      const afterEnd = nextEnd + '\\end{array}'.length;
+      if (depth === 0) {
+        return afterEnd === trimmed.length;
+      }
+      idx = afterEnd;
+    }
+  }
+  return false;
+}
+
 function sanitizeMathTex(tex: string): string {
   const withoutLabels = tex.replace(/\\label\{[^}]*\}/g, '').trim();
   return enhanceLatexArrayTables(withoutLabels);
@@ -333,6 +359,21 @@ interface ParseState {
   eqCounter: number;
   problemCounter: number;
   theoremCounter: number;
+  enumerateAllEquations: boolean;
+}
+
+function assignMathEquationNumber(
+  tex: string,
+  inherentlyNumbered: boolean,
+  state: ParseState
+): { numbered: boolean; eqNumber?: number } {
+  const shouldNumber =
+    inherentlyNumbered || (state.enumerateAllEquations && !isStandaloneLatexTable(tex));
+  if (!shouldNumber) {
+    return { numbered: false };
+  }
+  state.eqCounter += 1;
+  return { numbered: true, eqNumber: state.eqCounter };
 }
 
 function findClosingBrace(str: string, openBraceIdx: number): number {
@@ -351,11 +392,6 @@ function findClosingBrace(str: string, openBraceIdx: number): number {
   return -1;
 }
 
-/**
- * Extracts a balanced `[...]` optional LaTeX argument starting at `startIdx`,
- * safely handling nested brackets inside `{...}` (e.g. `\ce{[Cu(H2O)6]^{2+}}`),
- * inline `$...$` intervals (`$[0, 1)$`), and escaped characters.
- */
 function extractOptionalBracketArg(
   source: string,
   startIdx: number
@@ -501,12 +537,7 @@ function splitLatexItems(content: string): Array<{ label?: string; body: string 
   return rawItems;
 }
 
-/**
- * Splits a buffered paragraph around any inline-appearing `$$...$$` or `\[...\]`
- * display math blocks (ignoring escaped sequences and `$...$` inline math),
- * ensuring display math never stays raw or puts `<div>` inside `<p>`.
- */
-function splitParagraphWithDisplayMath(rawParagraph: string): BlockNode[] {
+function splitParagraphWithDisplayMath(rawParagraph: string, state: ParseState): BlockNode[] {
   const out: BlockNode[] = [];
   let textStart = 0;
   let i = 0;
@@ -528,7 +559,8 @@ function splitParagraphWithDisplayMath(rawParagraph: string): BlockNode[] {
           pushPara(rawParagraph.slice(textStart, i));
           const mathTex = rawParagraph.slice(i + 2, closeIdx).trim();
           if (mathTex) {
-            out.push({ type: 'math', tex: mathTex, numbered: false });
+            const { numbered, eqNumber } = assignMathEquationNumber(mathTex, false, state);
+            out.push({ type: 'math', tex: mathTex, numbered, eqNumber });
           }
           i = closeIdx + 2;
           textStart = i;
@@ -556,7 +588,8 @@ function splitParagraphWithDisplayMath(rawParagraph: string): BlockNode[] {
           pushPara(rawParagraph.slice(textStart, i));
           const mathTex = rawParagraph.slice(i + 2, closeIdx).trim();
           if (mathTex) {
-            out.push({ type: 'math', tex: mathTex, numbered: false });
+            const { numbered, eqNumber } = assignMathEquationNumber(mathTex, false, state);
+            out.push({ type: 'math', tex: mathTex, numbered, eqNumber });
           }
           i = closeIdx + 2;
           textStart = i;
@@ -586,7 +619,7 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
   const flushParagraphBuffer = (buf: string[]) => {
     const joined = buf.join('\n').trim();
     if (!joined) return;
-    nodes.push(...splitParagraphWithDisplayMath(joined));
+    nodes.push(...splitParagraphWithDisplayMath(joined, state));
   };
 
   let paraBuf: string[] = [];
@@ -596,13 +629,11 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
     const rawLine = lineEnd === -1 ? text.slice(cursor) : text.slice(cursor, lineEnd);
     const trimmed = rawLine.trim();
 
-    // 0. Skip pure LaTeX comment lines
     if (trimmed.startsWith('%')) {
       cursor = lineEnd === -1 ? text.length : lineEnd + 1;
       continue;
     }
 
-    // 1. Check for \begin{env} at start of line
     const envBeginMatch = trimmed.match(/^\\begin\{([a-zA-Z*]+)\}/);
     if (envBeginMatch) {
       const envName = envBeginMatch[1];
@@ -637,20 +668,19 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
           const tex = spec.inner
             ? `\\begin{${spec.inner}}\n${innerRaw}\n\\end{${spec.inner}}`
             : innerRaw;
-          let eqNumber: number | undefined;
-          if (spec.numbered) {
-            state.eqCounter += 1;
-            eqNumber = state.eqCounter;
-          }
-          nodes.push({ type: 'math', tex, numbered: spec.numbered, eqNumber });
+          const { numbered, eqNumber } = assignMathEquationNumber(tex, spec.numbered, state);
+          nodes.push({ type: 'math', tex, numbered, eqNumber });
           continue;
         }
 
         if (DIRECT_KATEX_ENVS.has(envName)) {
+          const tex = `\\begin{${envName}}\n${innerRaw}\n\\end{${envName}}`;
+          const { numbered, eqNumber } = assignMathEquationNumber(tex, false, state);
           nodes.push({
             type: 'math',
-            tex: `\\begin{${envName}}\n${innerRaw}\n\\end{${envName}}`,
-            numbered: false,
+            tex,
+            numbered,
+            eqNumber,
           });
           continue;
         }
@@ -695,13 +725,11 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
           continue;
         }
 
-        // Fallback for unrecognized wrapper environments (e.g., center, quote, flushleft)
         nodes.push(...parseBlocks(innerRaw, state));
         continue;
       }
     }
 
-    // 2. Display math $$ ... $$ or \[ ... \] starting a line
     if (trimmed.startsWith('$$') || trimmed.startsWith('\\[')) {
       const isBracket = trimmed.startsWith('\\[');
       const openTok = isBracket ? '\\[' : '$$';
@@ -713,7 +741,8 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
         paraBuf = [];
         const mathContent = text.slice(openIdx + openTok.length, closeIdx).trim();
         if (mathContent) {
-          nodes.push({ type: 'math', tex: mathContent, numbered: false });
+          const { numbered, eqNumber } = assignMathEquationNumber(mathContent, false, state);
+          nodes.push({ type: 'math', tex: mathContent, numbered, eqNumber });
         }
         const afterClose = closeIdx + closeTok.length;
         const nextNl = text.indexOf('\n', afterClose);
@@ -729,7 +758,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       }
     }
 
-    // 3. Blank line
     if (!trimmed) {
       flushParagraphBuffer(paraBuf);
       paraBuf = [];
@@ -737,7 +765,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       continue;
     }
 
-    // 4. Horizontal rule
     if (trimmed === '---' || trimmed === '\\hrule') {
       flushParagraphBuffer(paraBuf);
       paraBuf = [];
@@ -746,7 +773,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       continue;
     }
 
-    // 4b. Chemical structure / reaction scheme diagram: \chemdiagram[optional caption]{diagram-id}
     if (trimmed.startsWith('\\chemdiagram')) {
       const cmdLen = '\\chemdiagram'.length;
       const optCaption = extractOptionalBracketArg(trimmed, cmdLen);
@@ -773,7 +799,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       }
     }
 
-    // 5. LaTeX section headings (supports nested braces such as \ce{...} or \frac{...}{...})
     const latexSecPrefix = trimmed.match(/^\\(section|subsection|subsubsection|paragraph)\*?\{/);
     if (latexSecPrefix) {
       const openBraceIdx = latexSecPrefix[0].length - 1;
@@ -800,7 +825,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       }
     }
 
-    // Markdown headings
     const mdHeadMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
     if (mdHeadMatch) {
       flushParagraphBuffer(paraBuf);
@@ -811,7 +835,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       continue;
     }
 
-    // 6. Markdown unordered / ordered lists
     if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
       flushParagraphBuffer(paraBuf);
       paraBuf = [];
@@ -831,7 +854,6 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       continue;
     }
 
-    // Otherwise accumulate paragraph line
     paraBuf.push(rawLine);
     cursor = lineEnd === -1 ? text.length : lineEnd + 1;
   }
@@ -854,7 +876,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
   };
 
   while (i < text.length) {
-    // Inline $...$
     if (text[i] === '$' && text[i + 1] !== '$') {
       let end = i + 1;
       while (end < text.length) {
@@ -880,7 +901,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // Inline \( ... \)
     if (text.startsWith('\\(', i)) {
       const end = text.indexOf('\\)', i + 2);
       if (end !== -1) {
@@ -898,7 +918,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // Inline \ce{...} or \pu{...} used directly in prose
     if (text.startsWith('\\ce{', i) || text.startsWith('\\pu{', i)) {
       const close = findClosingBrace(text, i + 3);
       if (close !== -1) {
@@ -916,7 +935,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // LaTeX text commands: \textbf{...}, \textit{...}, \emph{...}, \texttt{...}, \underline{...}
     const cmdMatch = text.slice(i).match(/^\\(textbf|textit|emph|texttt|underline)\{/);
     if (cmdMatch) {
       const cmd = cmdMatch[1];
@@ -959,7 +977,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // Markdown **bold**
     if (text.startsWith('**', i)) {
       const end = text.indexOf('**', i + 2);
       if (end !== -1 && end > i + 2) {
@@ -974,7 +991,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // Markdown `code`
     if (text[i] === '`') {
       const end = text.indexOf('`', i + 1);
       if (end !== -1 && end > i + 1) {
@@ -992,7 +1008,6 @@ function renderInlineRichText(text: string): React.ReactNode[] {
       }
     }
 
-    // Escaped LaTeX line break and symbols in prose
     if (text.startsWith('\\\\', i)) {
       flushText();
       nodes.push(<br key={`br-${keyIdx++}`} />);
@@ -1452,11 +1467,28 @@ function BlockList({
   );
 }
 
+export function countDisplayEquations(
+  source: string,
+  enumerateAllEquations = true
+): number {
+  if (!source) return 0;
+  const state: ParseState = {
+    eqCounter: 0,
+    problemCounter: 0,
+    theoremCounter: 0,
+    enumerateAllEquations,
+  };
+  parseBlocks(source, state);
+  return state.eqCounter;
+}
+
 interface LatexDocumentProps {
   source: string;
   defaultRevealSolutions?: boolean;
   activeProblemNumber?: number | null;
   onProblemCountChange?: (count: number) => void;
+  enumerateAllEquations?: boolean;
+  equationStartNumber?: number;
 }
 
 export const LatexDocument = memo(function LatexDocument({
@@ -1464,12 +1496,19 @@ export const LatexDocument = memo(function LatexDocument({
   defaultRevealSolutions = false,
   activeProblemNumber = null,
   onProblemCountChange,
+  enumerateAllEquations = false,
+  equationStartNumber = 1,
 }: LatexDocumentProps) {
   const { blocks, problemCount } = useMemo(() => {
-    const state: ParseState = { eqCounter: 0, problemCounter: 0, theoremCounter: 0 };
+    const state: ParseState = {
+      eqCounter: Math.max(0, equationStartNumber - 1),
+      problemCounter: 0,
+      theoremCounter: 0,
+      enumerateAllEquations,
+    };
     const parsed = parseBlocks(source, state);
     return { blocks: parsed, problemCount: state.problemCounter };
-  }, [source]);
+  }, [source, enumerateAllEquations, equationStartNumber]);
 
   useEffect(() => {
     onProblemCountChange?.(problemCount);

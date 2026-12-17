@@ -173,7 +173,6 @@ export function RadialWavefunctionPlot({
           </p>
         </div>
 
-        {/* Mode Selector */}
         <div className="flex items-center gap-1.5">
           <LatexSelect
             id="radial-mode-select"
@@ -206,7 +205,6 @@ export function RadialWavefunctionPlot({
           role="img"
           aria-label={`Radial plot for ${orbital.label}`}
         >
-          {/* Baseline / Zero Axis */}
           <line
             x1={chart.padL}
             y1={chart.zeroY}
@@ -215,7 +213,6 @@ export function RadialWavefunctionPlot({
             stroke="var(--diagram-muted)"
             strokeWidth="1.1"
           />
-          {/* Left Axis */}
           <line
             x1={chart.padL}
             y1={chart.padT}
@@ -225,7 +222,6 @@ export function RadialWavefunctionPlot({
             strokeWidth="1.1"
           />
 
-          {/* Expectation value <r> reference guide */}
           {meanR <= orbital.rMaxPlotA0 && (
             <line
               x1={meanX}
@@ -239,13 +235,11 @@ export function RadialWavefunctionPlot({
             />
           )}
 
-          {/* Positive & Negative Shaded Areas */}
           <path d={chart.posAreaPath} fill="var(--diagram-blue)" fillOpacity="0.13" />
           {chart.negAreaPath && (
             <path d={chart.negAreaPath} fill="var(--diagram-rose)" fillOpacity="0.14" />
           )}
 
-          {/* Main Curve */}
           <path
             d={chart.linePath}
             fill="none"
@@ -255,7 +249,6 @@ export function RadialWavefunctionPlot({
             strokeLinecap="round"
           />
 
-          {/* Radial Node Markers */}
           {orbital.radialNodePositionsA0.map((nodeR) => {
             const nx = chart.toX(nodeR);
             return (
@@ -275,7 +268,6 @@ export function RadialWavefunctionPlot({
             );
           })}
 
-          {/* Interactive Shell Probe Crosshair */}
           <line
             x1={probeX}
             y1={chart.padT}
@@ -288,7 +280,6 @@ export function RadialWavefunctionPlot({
           />
           <circle cx={probeX} cy={probeY} r="4" fill="var(--diagram-ink)" stroke="var(--diagram-surface)" strokeWidth="1.2" />
 
-          {/* X-axis ticks */}
           {chart.ticks.map((t) => {
             const x = chart.toX(t);
             return (
@@ -320,7 +311,6 @@ export function RadialWavefunctionPlot({
         </div>
       </div>
 
-      {/* Interactive Radial Shell Probe Slider */}
       <div className="mt-2.5 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2">
         <label htmlFor="radial-probe-slider" className="text-[11px] font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
           Shell Probe <KatexInline tex="r" />:

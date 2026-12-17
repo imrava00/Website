@@ -26,7 +26,6 @@ function ArgandConjugateVisual() {
     ? 'Inside Unit Circle'
     : 'Outside Unit Circle';
 
-  // 1:1 geometric aspect ratio on [-5.5, 5.5] x [-3.2, 3.2]
   const width = 640;
   const height = 340;
   const pad = { top: 20, right: 24, bottom: 26, left: 48 };
@@ -137,7 +136,6 @@ function ArgandConjugateVisual() {
               </defs>
 
               <g clipPath="url(#argand-plot-clip)">
-                {/* Square Gridlines */}
                 {xGrid.map((xv) => (
                   <line
                     key={`gx-${xv}`}
@@ -161,7 +159,6 @@ function ArgandConjugateVisual() {
                   />
                 ))}
 
-                {/* Unit Circle Reference */}
                 <circle
                   cx={cx}
                   cy={cy}
@@ -173,7 +170,6 @@ function ArgandConjugateVisual() {
                   opacity="0.7"
                 />
 
-                {/* Modulus Circle |w| = |z| */}
                 {modulus > 0.15 && (
                   <circle
                     cx={cx}
@@ -187,7 +183,6 @@ function ArgandConjugateVisual() {
                   />
                 )}
 
-                {/* Real & Imaginary Principal Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -205,7 +200,6 @@ function ArgandConjugateVisual() {
                   strokeWidth="1.4"
                 />
 
-                {/* Argument Angle Arc */}
                 {showArc && (
                   <path
                     d={`M ${cx + arcRadius} ${cy} A ${arcRadius} ${arcRadius} 0 0 ${arcSweep} ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
@@ -215,7 +209,6 @@ function ArgandConjugateVisual() {
                   />
                 )}
 
-                {/* Conjugate Reflection Dashed Segment */}
                 {overlayMode === 'conjugate' && Math.abs(imVal) > 0.05 && (
                   <line
                     x1={zx}
@@ -228,7 +221,6 @@ function ArgandConjugateVisual() {
                   />
                 )}
 
-                {/* Conjugate or Reciprocal Vector */}
                 {overlayMode === 'conjugate' ? (
                   <>
                     {modulus > 0.12 && (
@@ -279,7 +271,6 @@ function ArgandConjugateVisual() {
                   )
                 )}
 
-                {/* Primary Complex Vector z */}
                 {modulus > 0.12 && (
                   <line
                     x1={cx}
@@ -310,7 +301,6 @@ function ArgandConjugateVisual() {
                 </text>
               </g>
 
-              {/* Plot Frame */}
               <rect
                 x={pad.left}
                 y={pad.top}
@@ -321,7 +311,6 @@ function ArgandConjugateVisual() {
                 strokeWidth="1.2"
               />
 
-              {/* Numeric Axis Ticks */}
               {[-4, -2, 0, 2, 4].map((xv) => (
                 <text
                   key={`tx-${xv}`}
@@ -377,7 +366,6 @@ function ArgandConjugateVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -516,7 +504,7 @@ type EulerMode = 'demoivre' | 'roots';
 
 function EulerRootsUnityVisual() {
   const [mode, setMode] = useState<EulerMode>('demoivre');
-  const [thetaPi, setThetaPi] = useState(0.25); // angle in multiples of pi
+  const [thetaPi, setThetaPi] = useState(0.25);
   const [powerM, setPowerM] = useState(3);
   const [rootOrder, setRootOrder] = useState(6);
 
@@ -532,7 +520,7 @@ function EulerRootsUnityVisual() {
   const pad = { top: 20, right: 24, bottom: 26, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const unitPx = plotH / 2.8; // unit circle radius ~ 105px, range ~ [-1.4, 1.4] vertically
+  const unitPx = plotH / 2.8;
   const cx = pad.left + plotW / 2;
   const cy = pad.top + plotH / 2;
 
@@ -624,7 +612,6 @@ function EulerRootsUnityVisual() {
               </defs>
 
               <g clipPath="url(#euler-plot-clip)">
-                {/* Gridlines */}
                 {[-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2].map((xv) => (
                   <line
                     key={`egx-${xv}`}
@@ -648,7 +635,6 @@ function EulerRootsUnityVisual() {
                   />
                 ))}
 
-                {/* Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -666,7 +652,6 @@ function EulerRootsUnityVisual() {
                   strokeWidth="1.4"
                 />
 
-                {/* Unit Circle */}
                 <circle
                   cx={cx}
                   cy={cy}
@@ -679,7 +664,6 @@ function EulerRootsUnityVisual() {
 
                 {mode === 'demoivre' ? (
                   <>
-                    {/* Cosine & Sine Projections for z^m */}
                     <line
                       x1={scaleX(cosM)}
                       y1={scaleY(sinM)}
@@ -701,7 +685,6 @@ function EulerRootsUnityVisual() {
                       opacity="0.6"
                     />
 
-                    {/* Base e^{i theta} */}
                     <line
                       x1={cx}
                       y1={cy}
@@ -728,7 +711,6 @@ function EulerRootsUnityVisual() {
                       z
                     </text>
 
-                    {/* Powered e^{i m theta} */}
                     <line
                       x1={cx}
                       y1={cy}
@@ -759,7 +741,6 @@ function EulerRootsUnityVisual() {
                   </>
                 ) : (
                   <>
-                    {/* Regular n-gon connecting n-th roots of unity */}
                     <path
                       d={polygonPath}
                       fill="var(--diagram-blue)"
@@ -808,7 +789,6 @@ function EulerRootsUnityVisual() {
                 )}
               </g>
 
-              {/* Frame */}
               <rect
                 x={pad.left}
                 y={pad.top}
@@ -819,7 +799,6 @@ function EulerRootsUnityVisual() {
                 strokeWidth="1.2"
               />
 
-              {/* Numeric Ticks */}
               {[-2, -1, 0, 1, 2].map((xv) => (
                 <text
                   key={`ext-${xv}`}
@@ -878,7 +857,6 @@ function EulerRootsUnityVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -1071,19 +1049,16 @@ function ComplexLogHyperbolicVisual() {
   const lnR = Math.log(modR);
   const nearBranchCut = Math.abs(thetaPi) >= 0.9;
 
-  // Dual-panel geometry for Log mode (640 x 340)
   const width = 640;
   const height = 340;
 
-  // Left panel: z-plane (1:1 aspect)
   const zPanel = { left: 32, top: 28, size: 266 };
-  const zUnitPx = 42; // range ~ [-3.16, 3.16]
+  const zUnitPx = 42;
   const zCx = zPanel.left + zPanel.size / 2;
   const zCy = zPanel.top + zPanel.size / 2;
   const zScaleX = (x: number) => zCx + x * zUnitPx;
   const zScaleY = (y: number) => zCy - y * zUnitPx;
 
-  // Angle arc path in z-plane
   const arcRadius = Math.min(28, modR * zUnitPx * 0.55);
   const angleArcPath = useMemo(() => {
     const steps = 28;
@@ -1096,7 +1071,6 @@ function ComplexLogHyperbolicVisual() {
     }).join(' ');
   }, [theta, arcRadius, zCx, zCy]);
 
-  // Right panel: w = ln z plane (u = ln|z|, v = Im w)
   const wPanel = { left: 344, top: 28, width: 268, height: 266 };
   const uMin = -1.4;
   const uMax = 1.4;
@@ -1111,7 +1085,6 @@ function ComplexLogHyperbolicVisual() {
     v: theta + 2 * Math.PI * k,
   }));
 
-  // Hyperbolic bridge plot geometry (640 x 312)
   const hHeight = 312;
   const hPad = { top: 22, right: 24, bottom: 28, left: 48 };
   const hPlotW = width - hPad.left - hPad.right;
@@ -1230,7 +1203,6 @@ function ComplexLogHyperbolicVisual() {
                   </marker>
                 </defs>
 
-                {/* Panel Headers */}
                 <text
                   x={zPanel.left + zPanel.size / 2}
                   y={18}
@@ -1252,7 +1224,6 @@ function ComplexLogHyperbolicVisual() {
                   w = ln z plane (Sheets separated by 2&#960;i)
                 </text>
 
-                {/* LEFT PANEL: z-plane */}
                 <g clipPath="url(#log-z-clip)">
                   {[-2, -1, 0, 1, 2].map((gv) => (
                     <g key={`zg-${gv}`}>
@@ -1275,7 +1246,6 @@ function ComplexLogHyperbolicVisual() {
                     </g>
                   ))}
 
-                  {/* Axes */}
                   <line
                     x1={zPanel.left}
                     y1={zCy}
@@ -1293,7 +1263,6 @@ function ComplexLogHyperbolicVisual() {
                     strokeWidth="1.3"
                   />
 
-                  {/* Unit circle & modulus circle */}
                   <circle
                     cx={zCx}
                     cy={zCy}
@@ -1314,7 +1283,6 @@ function ComplexLogHyperbolicVisual() {
                     opacity="0.3"
                   />
 
-                  {/* Branch cut along (-infty, 0] */}
                   <line
                     x1={zPanel.left}
                     y1={zCy}
@@ -1333,7 +1301,6 @@ function ComplexLogHyperbolicVisual() {
                     strokeWidth="2"
                   />
 
-                  {/* Angle arc */}
                   {angleArcPath && (
                     <path
                       d={angleArcPath}
@@ -1343,7 +1310,6 @@ function ComplexLogHyperbolicVisual() {
                     />
                   )}
 
-                  {/* Vector z */}
                   <line
                     x1={zCx}
                     y1={zCy}
@@ -1408,9 +1374,7 @@ function ComplexLogHyperbolicVisual() {
                   </text>
                 ))}
 
-                {/* RIGHT PANEL: w = ln z plane */}
                 <g clipPath="url(#log-w-clip)">
-                  {/* Shaded principal strip (-pi, pi] */}
                   <rect
                     x={wPanel.left}
                     y={wScaleY(Math.PI)}
@@ -1420,7 +1384,6 @@ function ComplexLogHyperbolicVisual() {
                     fillOpacity="0.11"
                   />
 
-                  {/* Sheet boundary lines at -3pi, -pi, +pi, +3pi */}
                   {[-3, -1, 1, 3].map((mult) => (
                     <line
                       key={`wb-${mult}`}
@@ -1434,7 +1397,6 @@ function ComplexLogHyperbolicVisual() {
                     />
                   ))}
 
-                  {/* Zero axes in w-plane */}
                   <line
                     x1={wPanel.left}
                     y1={wScaleY(0)}
@@ -1452,7 +1414,6 @@ function ComplexLogHyperbolicVisual() {
                     strokeWidth="1.2"
                   />
 
-                  {/* Vertical line u = ln|z| */}
                   <line
                     x1={wScaleX(lnR)}
                     y1={wPanel.top}
@@ -1464,7 +1425,6 @@ function ComplexLogHyperbolicVisual() {
                     opacity="0.7"
                   />
 
-                  {/* Multi-valued dots k = -1, 0, +1 */}
                   {logSheets.map((sheet) => {
                     const px = wScaleX(lnR);
                     const py = wScaleY(sheet.v);
@@ -1574,7 +1534,6 @@ function ComplexLogHyperbolicVisual() {
                     />
                   ))}
 
-                  {/* Axes */}
                   <line
                     x1={hPad.left}
                     y1={hScaleY(0)}
@@ -1592,7 +1551,6 @@ function ComplexLogHyperbolicVisual() {
                     strokeWidth="1.3"
                   />
 
-                  {/* Bounded circular curves cos y and sin y */}
                   <path
                     d={cosPath}
                     fill="none"
@@ -1610,7 +1568,6 @@ function ComplexLogHyperbolicVisual() {
                     opacity="0.85"
                   />
 
-                  {/* Unbounded hyperbolic curves cosh y and sinh y */}
                   <path
                     d={coshPath}
                     fill="none"
@@ -1624,7 +1581,6 @@ function ComplexLogHyperbolicVisual() {
                     strokeWidth="2.4"
                   />
 
-                  {/* Vertical probe at y0 */}
                   <line
                     x1={hScaleX(probeY)}
                     y1={hPad.top}
@@ -1757,7 +1713,6 @@ function ComplexLogHyperbolicVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -1945,7 +1900,6 @@ function ComplexLogHyperbolicVisual() {
     </div>
   );
 }
-
 
 export default function Ch02Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

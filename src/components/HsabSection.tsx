@@ -103,7 +103,6 @@ export function HsabSection() {
   return (
     <section id="hsab" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="hsab" />
@@ -116,7 +115,6 @@ export function HsabSection() {
             </p>
           </div>
 
-          {/* Class Filter Tabs */}
           <div
             role="group"
             aria-label="Filter species by HSAB classification"
@@ -143,11 +141,8 @@ export function HsabSection() {
           </div>
         </div>
 
-        {/* Main Split Workbench */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Clickable Lewis Acid & Lewis Base Grids */}
           <div className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            {/* Lewis Acid Card Selector */}
             <div>
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -194,7 +189,6 @@ export function HsabSection() {
               </div>
             </div>
 
-            {/* Selected Acid Profile */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-950">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
@@ -218,7 +212,6 @@ export function HsabSection() {
               </div>
             </div>
 
-            {/* Lewis Base Card Selector */}
             <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -265,7 +258,6 @@ export function HsabSection() {
               </div>
             </div>
 
-            {/* Selected Base Profile */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-950">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
@@ -290,9 +282,7 @@ export function HsabSection() {
             </div>
           </div>
 
-          {/* Right Column: Live Klopman-Salem & Pearson Pairing Analyzer */}
           <div className="flex flex-col gap-5 lg:col-span-7">
-            {/* Pairing Verdict Card */}
             <div className={`rounded-xl border p-5 ${verdictStyle}`}>
               <div className="flex items-start gap-3">
                 <VerdictIcon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
@@ -310,14 +300,12 @@ export function HsabSection() {
               </p>
             </div>
 
-            {/* SVG Frontier Orbital & Charge/Orbital Diagram */}
             <HsabInteractionDiagram
               acid={activeAcid}
               base={activeBase}
               analysis={analysis}
             />
 
-            {/* Governing Equations (below Frontier Orbital & Perturbation Schematic) */}
             <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
               <div className="sm:col-span-7 sm:border-r sm:border-slate-200 sm:pr-4 dark:sm:border-slate-800">
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -338,7 +326,6 @@ export function HsabSection() {
               </div>
             </div>
 
-            {/* Quantitative Parr-Pearson Descriptor Comparison */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -399,7 +386,6 @@ export function HsabSection() {
               </div>
             </div>
 
-            {/* Interactive Competitive Partner Ranking & Displacement */}
             <HsabCompetitionPanel
               activeAcid={activeAcid}
               activeBase={activeBase}

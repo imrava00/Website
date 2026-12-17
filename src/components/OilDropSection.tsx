@@ -6,11 +6,11 @@ import { OilDropViewer3D } from './OilDropViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
 
 const G = 9.80665;
-const RHO_OIL = 860; // kg/m^3
-const RHO_AIR = 1.225; // kg/m^3
-const ETA_AIR = 1.81e-5; // Pa*s
-const PLATE_GAP_M = 0.016; // 1.60 cm
-const E_CHARGE = 1.602176634e-19; // C
+const RHO_OIL = 860;
+const RHO_AIR = 1.225;
+const ETA_AIR = 1.81e-5;
+const PLATE_GAP_M = 0.016;
+const E_CHARGE = 1.602176634e-19;
 
 interface DropletSpec {
   id: number;
@@ -37,10 +37,10 @@ const PRESET_DROPLETS: Array<{ radiusUm: number; quantumN: number }> = [
 export function OilDropSection() {
   const [dropletIndex, setDropletIndex] = useState(0);
   const [quantumN, setQuantumN] = useState(PRESET_DROPLETS[0].quantumN);
-  const [plateVoltage, setPlateVoltage] = useState(0); // 0 to 1200 V
+  const [plateVoltage, setPlateVoltage] = useState(0);
   const [fieldEnabled, setFieldEnabled] = useState(true);
   const [isRunning, setIsRunning] = useState(true);
-  const [dropYMm, setDropYMm] = useState(4.0); // 0 (top plate) to 16 (bottom plate)
+  const [dropYMm, setDropYMm] = useState(4.0);
   const [records, setRecords] = useState<RecordedMeasurement[]>([]);
 
   const activeDroplet: DropletSpec = useMemo(() => {
@@ -53,31 +53,28 @@ export function OilDropSection() {
   }, [dropletIndex, quantumN]);
 
   const physics = useMemo(() => {
-    const r = activeDroplet.radiusUm * 1e-6; // m
+    const r = activeDroplet.radiusUm * 1e-6;
     const volume = (4 / 3) * Math.PI * Math.pow(r, 3);
-    const effectiveMass = volume * (RHO_OIL - RHO_AIR); // kg
-    const weightN = effectiveMass * G; // downward force (N)
+    const effectiveMass = volume * (RHO_OIL - RHO_AIR);
+    const weightN = effectiveMass * G;
 
-    const q = activeDroplet.quantumN * E_CHARGE; // C
+    const q = activeDroplet.quantumN * E_CHARGE;
     const effectiveV = fieldEnabled ? plateVoltage : 0;
-    const eField = effectiveV / PLATE_GAP_M; // V/m
-    const electricForceN = q * eField; // upward force (N)
+    const eField = effectiveV / PLATE_GAP_M;
+    const electricForceN = q * eField;
 
-    // Net downward force: weight - electricForce; terminal velocity via Stokes drag 6*pi*eta*r*v = F_net
     const netDownwardN = weightN - electricForceN;
-    const terminalVelocityMs = netDownwardN / (6 * Math.PI * ETA_AIR * r); // + means falling down
+    const terminalVelocityMs = netDownwardN / (6 * Math.PI * ETA_AIR * r);
     const terminalVelocityMmS = terminalVelocityMs * 1000;
 
-    // Exact balance voltage: q * (V_bal / d) = m_eff * g
     const balanceVoltage = (weightN * PLATE_GAP_M) / q;
     const isBalanced = Math.abs(terminalVelocityMmS) < 0.008 && fieldEnabled;
 
-    // Inferred charge at current voltage assuming balance
     const inferredCharge =
       effectiveV > 1 ? (weightN * PLATE_GAP_M) / effectiveV : 0;
 
     return {
-      effectiveMassFg: effectiveMass * 1e18, // femtograms (10^-18 kg)
+      effectiveMassFg: effectiveMass * 1e18,
       weightN,
       electricForceN,
       terminalVelocityMmS,
@@ -87,12 +84,10 @@ export function OilDropSection() {
     };
   }, [activeDroplet, fieldEnabled, plateVoltage]);
 
-  // Animate vertical droplet position in chamber (0..16 mm)
   useEffect(() => {
     if (!isRunning) return;
     const timer = window.setInterval(() => {
       setDropYMm((prev) => {
-        // Exaggerate visual speed slightly for smooth interactive feedback while keeping sign & balance exact
         const stepMm = physics.terminalVelocityMmS * 0.25;
         let next = prev + stepMm;
         if (next >= 14.8) next = 1.6;
@@ -112,7 +107,6 @@ export function OilDropSection() {
   };
 
   const handleIonize = () => {
-    // Shift charge by +/- 1e (stay within 1..6e)
     setQuantumN((prev) => {
       const delta = prev >= 5 ? -1 : prev <= 1 ? 1 : Math.random() > 0.5 ? 1 : -1;
       return Math.max(1, Math.min(6, prev + delta));
@@ -141,7 +135,6 @@ export function OilDropSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="oil-drop" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -154,9 +147,7 @@ export function OilDropSection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <div>
@@ -259,7 +250,6 @@ export function OilDropSection() {
           </div>
         </div>
 
-        {/* Right Microscope Reticle & Quantization Plot */}
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -279,7 +269,6 @@ export function OilDropSection() {
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
-            {/* 3D Condenser Chamber + Reticle View */}
             <Viewer3DErrorBoundary viewerName="3D Millikan condenser chamber" className="md:col-span-7">
               <OilDropViewer3D
                 dropletId={activeDroplet.id}
@@ -294,7 +283,6 @@ export function OilDropSection() {
               />
             </Viewer3DErrorBoundary>
 
-            {/* Quantization Ledger */}
             <div className="flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 md:col-span-5">
               <div>
                 <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -351,7 +339,6 @@ export function OilDropSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

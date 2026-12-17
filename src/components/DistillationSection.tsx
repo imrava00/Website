@@ -150,7 +150,6 @@ function solveColumnPath(
   };
 }
 
-// Integrate batch Rayleigh-like depletion over collected distillate fraction [0..0.7]
 function simulatePotAtFraction(
   mix: BinaryMixture,
   initialXA: number,
@@ -209,7 +208,6 @@ export function DistillationSection() {
     [mix, currentPotXA, plates, pressureMmHg]
   );
 
-  // Compute full VLE curve across x_A in [0, 1]
   const vleCurve = useMemo(() => {
     const pts: Array<{ x: number; y: number; tempC: number }> = [];
     for (let i = 0; i <= 50; i += 1) {
@@ -222,7 +220,6 @@ export function DistillationSection() {
     return { pts, minT, maxT };
   }, [mix, pressureMmHg]);
 
-  // SVG layout
   const svgW = 540;
   const svgH = 236;
   const padL = 48;
@@ -249,7 +246,6 @@ export function DistillationSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="distillation-lab" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -263,11 +259,8 @@ export function DistillationSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
-          {/* Mixture Selection */}
           <div>
             <label htmlFor="dist-mix-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
               1. Binary Liquid Mixture
@@ -293,7 +286,6 @@ export function DistillationSection() {
             </p>
           </div>
 
-          {/* Column & Vacuum Parameters */}
           <div className="border-t border-slate-100 pt-4 space-y-3.5 dark:border-slate-800">
             <div>
               <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
@@ -355,7 +347,6 @@ export function DistillationSection() {
             </div>
           </div>
 
-          {/* Distillation Run Progress */}
           <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
             <div className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
               <span className="font-semibold">2. Distillate Collected</span>
@@ -418,7 +409,6 @@ export function DistillationSection() {
           </div>
         </div>
 
-        {/* Right 3D Apparatus & VLE Phase Diagram */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <Viewer3DErrorBoundary viewerName="3D fractional distillation viewer">
@@ -438,7 +428,6 @@ export function DistillationSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Interactive VLE Diagram */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <div className="flex items-center gap-2">
@@ -473,7 +462,6 @@ export function DistillationSection() {
               </div>
             </div>
 
-            {/* LaTeX Curve Legend */}
             <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700 dark:text-slate-300">
               {plotMode === 'txy' ? (
                 <>
@@ -508,7 +496,6 @@ export function DistillationSection() {
               )}
             </div>
 
-            {/* Plot with KaTeX X and Y axis titles */}
             <div className="relative mt-2 pl-7 pb-7">
               <div className="pointer-events-none absolute left-2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 {plotMode === 'txy' ? (
@@ -540,7 +527,6 @@ export function DistillationSection() {
                 role="img"
                 aria-label="Binary mixture vapor-liquid equilibrium diagram showing theoretical distillation stages"
               >
-                {/* Grid lines */}
                 {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
                   const y = padT + plotH - frac * plotH;
                   const yLabel =
@@ -592,7 +578,6 @@ export function DistillationSection() {
                   </g>
                 ))}
 
-                {/* Crisp axis baselines */}
                 <line
                   x1={padL}
                   x2={padL}
@@ -612,12 +597,9 @@ export function DistillationSection() {
 
               {plotMode === 'txy' ? (
                 <>
-                  {/* Dew-point vapor curve */}
                   <path d={dewPath} fill="none" stroke="#f97316" strokeWidth="2.2" />
-                  {/* Bubble-point liquid curve */}
                   <path d={bubblePath} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.2" />
 
-                  {/* Theoretical plate tie-lines from pot -> still head */}
                   {columnState.steps.map((st, idx) => (
                     <g key={idx}>
                       <line
@@ -642,7 +624,6 @@ export function DistillationSection() {
                     </g>
                   ))}
 
-                  {/* Pot point & Head distillate point */}
                   <circle
                     cx={mapX(currentPotXA)}
                     cy={mapYT(columnState.potTempC)}
@@ -662,7 +643,6 @@ export function DistillationSection() {
                 </>
               ) : (
                 <>
-                  {/* Diagonal y = x line */}
                   <line
                     x1={mapX(0)}
                     y1={mapYY(0)}
@@ -672,10 +652,8 @@ export function DistillationSection() {
                     strokeWidth="1.25"
                     strokeDasharray="4 3"
                   />
-                  {/* Equilibrium curve y_A(x_A) */}
                   <path d={xyPath} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.4" />
 
-                  {/* Plate enrichment staircase */}
                   {columnState.steps.map((st, idx) => (
                     <g key={idx}>
                       <line
@@ -722,7 +700,6 @@ export function DistillationSection() {
         </div>
       </div>
 
-      {/* Quantitative Readout */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

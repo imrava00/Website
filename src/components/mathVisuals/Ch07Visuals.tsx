@@ -190,7 +190,6 @@ function VectorTripleFrenetVisual() {
 
                 <path d={curvePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
 
-                {/* Unit Tangent T */}
                 <line
                   x1={sx(frenetData.x)}
                   y1={sy(frenetData.y)}
@@ -215,7 +214,6 @@ function VectorTripleFrenetVisual() {
                   T
                 </text>
 
-                {/* Unit Normal N */}
                 <line
                   x1={sx(frenetData.x)}
                   y1={sy(frenetData.y)}
@@ -256,7 +254,6 @@ function VectorTripleFrenetVisual() {
                 aria-label="Parallelepiped spanned by three vectors illustrating scalar triple product volume"
                 className="h-auto w-full select-none"
               >
-                {/* Base parallelogram */}
                 <polygon
                   points={`${pO[0]},${pO[1]} ${pA1[0]},${pA1[1]} ${p12[0]},${p12[1]} ${pA2[0]},${pA2[1]}`}
                   fill="var(--diagram-blue)"
@@ -264,7 +261,6 @@ function VectorTripleFrenetVisual() {
                   stroke="var(--diagram-blue)"
                   strokeWidth={1.3}
                 />
-                {/* Top parallelogram */}
                 <polygon
                   points={`${pA3[0]},${pA3[1]} ${p13[0]},${p13[1]} ${p123[0]},${p123[1]} ${p23[0]},${p23[1]}`}
                   fill="var(--diagram-emerald)"
@@ -272,7 +268,6 @@ function VectorTripleFrenetVisual() {
                   stroke="var(--diagram-emerald)"
                   strokeWidth={1.3}
                 />
-                {/* Vertical / slant edges */}
                 {[
                   [pA1, p13],
                   [p12, p123],
@@ -289,7 +284,6 @@ function VectorTripleFrenetVisual() {
                     strokeDasharray="4 3"
                   />
                 ))}
-                {/* Primary vectors */}
                 <line x1={pO[0]} y1={pO[1]} x2={pA1[0]} y2={pA1[1]} stroke="var(--diagram-blue)" strokeWidth={2.6} />
                 <line x1={pO[0]} y1={pO[1]} x2={pA2[0]} y2={pA2[1]} stroke="var(--diagram-emerald)" strokeWidth={2.6} />
                 <line x1={pO[0]} y1={pO[1]} x2={pA3[0]} y2={pA3[1]} stroke="var(--diagram-rose)" strokeWidth={2.6} />
@@ -614,7 +608,6 @@ function GradDivCurlVisual() {
                 </g>
               ))}
 
-              {/* Divergence test box or Curl loop around probe */}
               {mode === 'divergence' && (
                 <rect
                   x={sx(x0 - 0.25)}
@@ -640,7 +633,6 @@ function GradDivCurlVisual() {
                 />
               )}
 
-              {/* Probe vector */}
               <line
                 x1={sx(x0)}
                 y1={sy(y0)}
@@ -1173,7 +1165,6 @@ function GreensGaussStokesVisual() {
 
               {theorem === 'stokes' && (
                 <>
-                  {/* Base loop */}
                   <ellipse
                     cx={cx}
                     cy={cy + 44}
@@ -1184,7 +1175,6 @@ function GreensGaussStokesVisual() {
                     stroke="var(--diagram-emerald)"
                     strokeWidth={2.5}
                   />
-                  {/* Adjustable cap S */}
                   <path
                     d={`M ${cx - rPx} ${cy + 44} Q ${cx} ${cy + 44 - domeH * 115} ${cx + rPx} ${cy + 44}`}
                     fill="var(--diagram-blue)"
@@ -1426,7 +1416,6 @@ function CurvilinearDelOperatorsVisual() {
               aria-label="Moving orthonormal curvilinear basis vectors at point r"
               className="h-auto w-full select-none"
             >
-              {/* Cartesian axes */}
               <line x1={oPt[0]} y1={oPt[1]} x2={xAx[0]} y2={xAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
               <line x1={oPt[0]} y1={oPt[1]} x2={yAx[0]} y2={yAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
               <line x1={oPt[0]} y1={oPt[1]} x2={zAx[0]} y2={zAx[1]} stroke="var(--diagram-faint)" strokeWidth={1.2} />
@@ -1434,10 +1423,8 @@ function CurvilinearDelOperatorsVisual() {
               <text x={yAx[0] - 12} y={yAx[1]} fill="var(--diagram-muted)" fontSize={11}>y</text>
               <text x={zAx[0] + 6} y={zAx[1]} fill="var(--diagram-muted)" fontSize={11}>z</text>
 
-              {/* Position vector r */}
               <line x1={oPt[0]} y1={oPt[1]} x2={pPt[0]} y2={pPt[1]} stroke="var(--diagram-muted)" strokeWidth={1.6} strokeDasharray="4 3" />
 
-              {/* Rotating triad */}
               <line x1={pPt[0]} y1={pPt[1]} x2={e1Pt[0]} y2={e1Pt[1]} stroke="var(--diagram-blue)" strokeWidth={2.6} />
               <line x1={pPt[0]} y1={pPt[1]} x2={e2Pt[0]} y2={e2Pt[1]} stroke="var(--diagram-emerald)" strokeWidth={2.6} />
               <line x1={pPt[0]} y1={pPt[1]} x2={e3Pt[0]} y2={e3Pt[1]} stroke="var(--diagram-rose)" strokeWidth={2.6} />
@@ -1554,7 +1541,6 @@ function CurvilinearDelOperatorsVisual() {
     </div>
   );
 }
-
 
 export default function Ch07Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

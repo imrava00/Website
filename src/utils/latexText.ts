@@ -60,11 +60,6 @@ const LATEX_SYMBOLS: Array<[RegExp, string]> = [
   [/\\(?:degree|circ)\b/g, '°'],
 ];
 
-/**
- * Converts inline TeX/LaTeX strings into clean plain text suitable for
- * native HTML attributes (`title`, `aria-label`, `<option>`) where KaTeX
- * cannot render.
- */
 export function stripLatex(input: string): string {
   if (!input) return '';
 
@@ -75,12 +70,10 @@ export function stripLatex(input: string): string {
     .replace(/\\_/g, '_')
     .replace(/\\#/g, '#');
 
-  // Unwrap \dfrac{a}{b} and \frac{a}{b}
   for (let i = 0; i < 3; i += 1) {
     text = text.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2');
   }
 
-  // Unwrap common formatting/text wrappers
   for (let i = 0; i < 4; i += 1) {
     text = text
       .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
@@ -98,7 +91,6 @@ export function stripLatex(input: string): string {
     text = text.replace(pattern, symbol);
   }
 
-  // Remove math delimiters and any remaining command prefixes like \sin -> sin
   text = text
     .replace(/\$\$?/g, '')
     .replace(/\\(?:\(|\)|\[|\])/g, '')

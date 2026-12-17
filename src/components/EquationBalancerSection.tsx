@@ -131,7 +131,6 @@ export function EquationBalancerSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard restricted in iframe; ignore silently
     }
   };
 
@@ -140,7 +139,6 @@ export function EquationBalancerSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="equation-balancer" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -155,9 +153,7 @@ export function EquationBalancerSection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Input & Presets Column */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <div className="flex items-center justify-between">
@@ -201,7 +197,6 @@ export function EquationBalancerSection() {
             </div>
           )}
 
-          {/* Presets */}
           <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
             <label htmlFor="eq-preset-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Example Reaction Systems
@@ -241,7 +236,6 @@ export function EquationBalancerSection() {
             )}
           </div>
 
-          {/* Multi-Dimensional Null Space Weights (only shown when nullity >= 2) */}
           {result && result.nullity >= 2 && (
             <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -285,7 +279,6 @@ export function EquationBalancerSection() {
             </div>
           )}
 
-          {/* Matrix View Toggle */}
           <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
             <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
               <input
@@ -299,9 +292,7 @@ export function EquationBalancerSection() {
           </div>
         </div>
 
-        {/* Right Linear Algebra Analysis & Matrix Workbench */}
         <div className="space-y-5 lg:col-span-8">
-          {/* Balanced Result Banner Card */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -372,7 +363,6 @@ export function EquationBalancerSection() {
 
           {result && (
             <>
-              {/* Step 1: Conservation Equations & Element Matrix A */}
               <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -384,7 +374,6 @@ export function EquationBalancerSection() {
                   </span>
                 </div>
 
-                {/* Variable Assignment Key */}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {allSpecies.map((sp, idx) => {
                     const isReactant = idx < result.reactants.length;
@@ -406,7 +395,6 @@ export function EquationBalancerSection() {
                   })}
                 </div>
 
-                {/* Conservation Matrix Table (fixed geometry, scrollbar-free) */}
                 <div className="mt-4">
                   <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                     <thead>
@@ -450,7 +438,6 @@ export function EquationBalancerSection() {
                   </table>
                 </div>
 
-                {/* Linear Conservation Equations (wrapped cleanly below matrix) */}
                 <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
                   <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                     Conservation Equations
@@ -468,7 +455,6 @@ export function EquationBalancerSection() {
                 </div>
               </div>
 
-              {/* Step 2: Reduced Row Echelon Form (RREF) & Null Space Kernel */}
               {showRref && (
                 <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -497,7 +483,6 @@ export function EquationBalancerSection() {
                     </span>
                   </div>
 
-                  {/* Single Animated Step-by-Step Gauss-Jordan Player */}
                   {result.rrefSteps.length > 0 && (() => {
                     const currentStep =
                       clampedStepIndex === 0 ? null : result.rrefSteps[clampedStepIndex - 1];
@@ -590,7 +575,6 @@ export function EquationBalancerSection() {
                           </div>
                         </div>
 
-                        {/* Scrubber */}
                         <div className="mt-2.5 flex items-center gap-3">
                           <input
                             type="range"
@@ -607,7 +591,6 @@ export function EquationBalancerSection() {
                           />
                         </div>
 
-                        {/* Single Animated Matrix Display (fixed row height, never resizes, scrollbar-free) */}
                         <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/50 p-2 dark:border-slate-800 dark:bg-slate-950/60 sm:p-3">
                           <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                             <thead>
@@ -675,7 +658,6 @@ export function EquationBalancerSection() {
                     );
                   })()}
 
-                  {/* Final RREF Matrix (fixed row height, scrollbar-free) */}
                   <div className="mt-4">
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                       Final <KatexInline tex="\operatorname{RREF}(A)" />
@@ -747,7 +729,6 @@ export function EquationBalancerSection() {
                     </div>
                   </div>
 
-                  {/* Null Space Basis Vectors (wrapped, zero scrollbar) */}
                   {result.basisVectors.length > 0 && (
                     <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
                       <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -786,7 +767,6 @@ export function EquationBalancerSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

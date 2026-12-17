@@ -731,7 +731,6 @@ async function loadAdminCredential(): Promise<StoredAdminCredential | null> {
         return parsed as StoredAdminCredential;
       }
     } catch {
-      // Fall through to local check
     }
   }
   if (!fs.existsSync(ADMIN_AUTH_FILE)) return null;
@@ -938,7 +937,6 @@ export function createApiApp() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
-  // Never cache dynamic API reads or mutations across browser or edge CDN
   app.use('/api', (_req: Request, res: Response, next: NextFunction) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
@@ -946,12 +944,10 @@ export function createApiApp() {
     next();
   });
 
-  // Ensure initial seed file exists locally on boot when running without Postgres
   if (!getSql()) {
     void loadProblemSets();
   }
 
-  // Public read route: published problem sets only
   app.get(
     '/api/problem-sets',
     asyncRoute(async (_req: Request, res: Response) => {
@@ -1001,7 +997,6 @@ export function createApiApp() {
     next();
   });
 
-  // Admin auth status
   app.get(
     '/api/admin/status',
     asyncRoute(async (req: Request, res: Response) => {
@@ -1016,7 +1011,6 @@ export function createApiApp() {
     })
   );
 
-  // Admin login (server-side passcode verification with brute-force rate limiting)
   app.post(
     '/api/admin/login',
     asyncRoute(async (req: Request, res: Response) => {
@@ -1053,7 +1047,6 @@ export function createApiApp() {
     res.json({ ok: true });
   });
 
-  // Protected admin CRUD routes
   app.get(
     '/api/admin/problem-sets',
     requireAdmin,

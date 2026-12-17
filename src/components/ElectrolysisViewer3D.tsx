@@ -61,7 +61,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createGraduationTexture(maxAniso: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
@@ -250,7 +249,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     rimLight.position.set(-4.2, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(13, 0.4, 8),
@@ -304,19 +302,16 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
       depthWrite: false,
     });
 
-    // --- Electrolytic Cell Assembly at x = -0.58 ---
     const cellGroup = new THREE.Group();
     cellGroup.position.set(-0.58, 0, 0);
     scene.add(cellGroup);
 
-    // Pedestal base
     const cellBase = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.14, 1.32), darkChassisMat);
     cellBase.position.set(0, 0.07, 0);
     cellBase.castShadow = true;
     cellBase.receiveShadow = true;
     cellGroup.add(cellBase);
 
-    // Outer glass tank (rectangular aquarium-style electrolysis bath)
     const tankW = 1.76;
     const tankH = 1.36;
     const tankD = 1.06;
@@ -324,7 +319,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     tankMesh.position.set(0, 0.14 + tankH / 2, 0);
     cellGroup.add(tankMesh);
 
-    // Electrolyte solution volume inside tank
     const liqH = 1.06;
     const liquidMat = new THREE.MeshPhysicalMaterial({
       color: 0x0284c7,
@@ -341,13 +335,11 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     liquidMesh.position.set(0, 0.16 + liqH / 2, 0);
     cellGroup.add(liquidMesh);
 
-    // Top mounting bridge & clamp rails
     const bridgeBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.08, 0.34), darkChassisMat);
     bridgeBar.position.set(0, 1.54, 0);
     bridgeBar.castShadow = true;
     cellGroup.add(bridgeBar);
 
-    // Support stand rod for inverted gas collection burettes
     const standPole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.75, 16), steelMat);
     standPole.position.set(0, 1.51, -0.42);
     standPole.castShadow = true;
@@ -357,11 +349,9 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     clampArm.position.set(0, 2.52, -0.2);
     cellGroup.add(clampArm);
 
-    // Electrode positions
     const catX = -0.44;
     const anoX = 0.44;
 
-    // Cathode core (platinum/graphite substrate) + dynamic plating sleeve
     const cathodeCoreMat = new THREE.MeshStandardMaterial({
       color: 0x64748b,
       roughness: 0.35,
@@ -388,7 +378,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     platingSleeve.visible = false;
     cellGroup.add(platingSleeve);
 
-    // Anode bar (changes material & radius based on active metal vs inert Pt)
     const anodeMat = new THREE.MeshStandardMaterial({
       color: 0xcbd5e1,
       roughness: 0.25,
@@ -402,7 +391,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     anodeMesh.castShadow = true;
     cellGroup.add(anodeMesh);
 
-    // Outer terminal binding posts on bridge (- black cathode, + red anode) clear of Hofmann tubes
     const catPostX = -0.78;
     const anoPostX = 0.78;
 
@@ -444,13 +432,11 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     anoPlugAnchor.position.set(anoPostX, 1.74, 0);
     cellGroup.add(anoPlugAnchor);
 
-    // Twin Inverted Graduated Hofmann Gas-Collection Tubes (positioned cleanly above electrodes)
     const gradTex = createGraduationTexture(maxAniso);
     const tubeH = 1.62;
     const tubeR = 0.145;
-    const tubeCenterY = 1.98; // bottom sits at y = 1.17 (submerged just above electrode top/tip)
+    const tubeCenterY = 1.98;
 
-    // Rubber grommet collars where Hofmann tubes pass through the top mounting bridge
     const catGrommet = new THREE.Mesh(
       new THREE.CylinderGeometry(tubeR + 0.026, tubeR + 0.026, 0.1, 24),
       darkChassisMat
@@ -487,7 +473,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
       );
       tubeGroup.add(gradOverlay);
 
-      // Top stopcock cap
       const topCap = new THREE.Mesh(
         new THREE.CylinderGeometry(tubeR + 0.014, tubeR + 0.014, 0.08, 24),
         darkChassisMat
@@ -495,7 +480,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
       topCap.position.y = tubeH / 2 + 0.03;
       tubeGroup.add(topCap);
 
-      // Internal liquid column (fills tube when 0 gas, shrinks downward from top as gas accumulates)
       const colMat = new THREE.MeshPhysicalMaterial({
         color: 0x38bdf8,
         roughness: 0.15,
@@ -509,7 +493,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
       );
       tubeGroup.add(colMesh);
 
-      // Gas pocket tint at top of tube
       const gasMat = new THREE.MeshBasicMaterial({
         color: gasColor,
         transparent: true,
@@ -530,7 +513,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     const catTube = buildGasTube(catX, 0xf8fafc);
     const anoTube = buildGasTube(anoX, 0xd9f99d);
 
-    // Rising micro-bubbles inside cathode & anode columns
     const bubbleGeo = new THREE.SphereGeometry(0.018, 10, 10);
     const catBubbleMat = new THREE.MeshBasicMaterial({
       color: 0xf8fafc,
@@ -569,7 +551,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
       });
     }
 
-    // --- DC Benchtop Power Supply Console at (1.38, 0, 0.12) ---
     const psuGroup = new THREE.Group();
     psuGroup.position.set(1.38, 0, 0.12);
     scene.add(psuGroup);
@@ -626,7 +607,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     screenPlane.rotation.x = slopeAngleX;
     psuGroup.add(screenPlane);
 
-    // Current dial knob on front lower apron
     const dialKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.08, 24), steelMat);
     dialKnob.rotation.x = Math.PI / 2;
     dialKnob.position.set(0.36, 0.17, chassisD / 2 + 0.03);
@@ -639,7 +619,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     dialMarker.position.set(0, 0.035, 0.042);
     dialKnob.add(dialMarker);
 
-    // Banana jacks (- black, + red) & inserted plug boots on front left apron of PSU
     const blackLeadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
     const redLeadMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.55 });
 
@@ -693,7 +672,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     const anoTipWorld = new THREE.Vector3();
     anoPlugAnchor.getWorldPosition(anoTipWorld);
 
-    // Insulated Banana Leads routed completely outside the glass tank & cell base
     const catWireCurve = new THREE.CatmullRomCurve3([
       blackTipWorld.clone(),
       new THREE.Vector3(0.86, 0.08, 0.92),
@@ -729,12 +707,10 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
     const syncState = () => {
       const p = propsRef.current;
 
-      // Solution color
       liquidMat.color.set(p.solutionHex);
       catTube.colMat.color.set(p.solutionHex);
       anoTube.colMat.color.set(p.solutionHex);
 
-      // Cathode plating thickness scales smoothly with mass plated (up to ~3.5 g visual max)
       if (p.platedMetal !== 'none' && p.cathodeMassG > 0.002) {
         platingSleeve.visible = true;
         const massNorm = Math.min(1, p.cathodeMassG / 4.0);
@@ -753,7 +729,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
         platingSleeve.visible = false;
       }
 
-      // Anode color and dissolution thinning
       if (p.anodeType === 'active' && p.electrolyteId === 'cuso4') {
         anodeMat.color.setHex(0xd97706);
         const dissolve = Math.max(0.55, 1 - Math.min(0.42, p.cathodeMassG / 9.5));
@@ -767,7 +742,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
         anodeMesh.scale.set(1, 1, 1);
       }
 
-      // Gas collection pockets inside Hofmann tubes (max scale ~ 1100 mL full column)
       const maxTubeGasMl = 1100;
       const updateTubeGas = (
         tube: ReturnType<typeof buildGasTube>,
@@ -801,7 +775,6 @@ export function ElectrolysisViewer3D(props: ElectrolysisViewer3DProps) {
 
       anoBubbleMat.color.setHex(p.anodeGasType === 'cl2' ? 0xd9f99d : 0xe0f2fe);
 
-      // Rotate dial knob proportionally to current [0.2 .. 5.0 A]
       const currentNorm = Math.max(0, Math.min(1, (p.currentA - 0.2) / 4.8));
       dialKnob.rotation.z = (0.75 - currentNorm * 1.5) * Math.PI;
 

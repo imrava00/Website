@@ -16,7 +16,7 @@ export interface GalvanicCellViewer3DProps {
   rightMetalHex: string;
   rightSolutionHex: string;
   rightConcM: number;
-  cellPotentialV: number; // E_right - E_left (with sign)
+  cellPotentialV: number;
   saltBridgeConnected: boolean;
 }
 
@@ -49,7 +49,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     target: new THREE.Vector3(0, 1.98, -0.75),
   },
 };
-
 
 function createVoltmeterScreen(maxAniso: number): {
   texture: THREE.CanvasTexture;
@@ -209,7 +208,6 @@ export function GalvanicCellViewer3D({
     camera.position.copy(CAMERA_PRESETS.cell.position);
     controls.target.copy(CAMERA_PRESETS.cell.target);
 
-    // Lighting
     scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.72));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(4.5, 7.2, 4.8);
@@ -230,7 +228,6 @@ export function GalvanicCellViewer3D({
     rimLight.position.set(-4.0, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -325,7 +322,6 @@ export function GalvanicCellViewer3D({
     const leftBeaker = buildBeaker(-1.22);
     const rightBeaker = buildBeaker(1.22);
 
-    // --- U-Tube Salt Bridge ---
     const bridgeGroup = new THREE.Group();
     scene.add(bridgeGroup);
 
@@ -356,7 +352,6 @@ export function GalvanicCellViewer3D({
     );
     bridgeGroup.add(bridgeGel);
 
-    // Cotton porous plugs at both tips
     const plugGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.11, 14);
     const plugMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 });
     const plugL = new THREE.Mesh(plugGeo, plugMat);
@@ -365,7 +360,6 @@ export function GalvanicCellViewer3D({
     plugR.position.set(0.92, 0.72, 0.15);
     bridgeGroup.add(plugL, plugR);
 
-    // Ion beads inside salt bridge (K+ gold/amber & NO3- cyan)
     const cationBeads: Array<{ mesh: THREE.Mesh; offset: number }> = [];
     const anionBeads: Array<{ mesh: THREE.Mesh; offset: number }> = [];
     const ionGeo = new THREE.SphereGeometry(0.036, 10, 10);
@@ -392,7 +386,6 @@ export function GalvanicCellViewer3D({
       anionBeads.push({ mesh: am, offset: i / 6 });
     }
 
-    // --- Digital Voltmeter Stand & Console at (0, 0, -0.78) ---
     const meterGroup = new THREE.Group();
     meterGroup.position.set(0, 0, -0.78);
     scene.add(meterGroup);
@@ -421,7 +414,6 @@ export function GalvanicCellViewer3D({
     screenPlane.rotation.x = -0.22;
     meterGroup.add(screenPlane);
 
-    // Banana jack terminals on meter housing (left = black COM, right = red V+)
     const jackL = new THREE.Mesh(
       new THREE.CylinderGeometry(0.048, 0.048, 0.09, 14),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 })
@@ -436,7 +428,6 @@ export function GalvanicCellViewer3D({
     jackR.position.set(0.62, 1.56, 0.2);
     meterGroup.add(jackL, jackR);
 
-    // Insulated leads connecting electrodes -> voltmeter terminals
     const leftWireCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-1.48, 1.65, 0.15),
       new THREE.Vector3(-1.55, 2.22, -0.05),
@@ -473,7 +464,6 @@ export function GalvanicCellViewer3D({
       )
     );
 
-    // Electron beads along wire path
     const electronBeads: Array<{ mesh: THREE.Mesh; offset: number }> = [];
     const eGeo = new THREE.SphereGeometry(0.044, 12, 12);
     const eMat = new THREE.MeshStandardMaterial({
@@ -546,13 +536,12 @@ export function GalvanicCellViewer3D({
         const elapsed = clock.elapsedTime;
         const p = propsRef.current;
 
-        // Smooth salt bridge lift when disconnected
         const targetLift = p.saltBridgeConnected ? 0 : 0.78;
         currentBridgeLift += (targetLift - currentBridgeLift) * Math.min(1, dt * 8);
         bridgeGroup.position.y = currentBridgeLift;
 
         const hasCurrent = p.saltBridgeConnected && Math.abs(p.cellPotentialV) >= 0.005;
-        const dir = p.cellPotentialV >= 0 ? 1 : -1; // +1 = Left->Right, -1 = Right->Left
+        const dir = p.cellPotentialV >= 0 ? 1 : -1;
         const speed = 0.12 + Math.min(0.45, Math.abs(p.cellPotentialV) * 0.16);
 
         for (const e of electronBeads) {
@@ -563,7 +552,6 @@ export function GalvanicCellViewer3D({
           }
         }
 
-        // Cations (K+) move toward Cathode; Anions (NO3-) move toward Anode
         const ionSpeed = 0.08 + Math.min(0.22, Math.abs(p.cellPotentialV) * 0.08);
         for (const c of cationBeads) {
           c.mesh.visible = hasCurrent;
@@ -705,7 +693,6 @@ export function GalvanicCellViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="galvanic-cam-preset" className="text-[11px] font-medium text-slate-400">

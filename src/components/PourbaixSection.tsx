@@ -83,7 +83,6 @@ export function PourbaixSection() {
     return buildBoundaryReaction(first, second, log10Activity, tempK);
   }, [pointEval, log10Activity, tempK]);
 
-  // Compute domain centroids & boundary segments on a crisp 2D grid for the synchronized 2D Pourbaix plot
   const diagram2D = useMemo(() => {
     const nx = 160;
     const ny = 120;
@@ -118,7 +117,6 @@ export function PourbaixSection() {
       })
       .filter((item): item is NonNullable<typeof item> => item !== null);
 
-    // Draw crisp domain pixels into offscreen/live canvas via useEffect
     return {
       nx,
       ny,
@@ -208,7 +206,6 @@ export function PourbaixSection() {
   return (
     <section id="pourbaix-diagram" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="pourbaix-diagram" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -223,7 +220,6 @@ export function PourbaixSection() {
           </p>
         </div>
 
-        {/* Preset & Overview Bar */}
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
@@ -263,9 +259,7 @@ export function PourbaixSection() {
           </button>
         </div>
 
-        {/* Main Workspace Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Left Controls & Diagnostics */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
             <div className="space-y-4">
               <div>
@@ -357,7 +351,6 @@ export function PourbaixSection() {
               </div>
             </div>
 
-            {/* Active Regime Readout */}
             <div className={`rounded-lg border p-4 ${regimeMeta.badgeClass}`}>
               <div className="flex items-baseline justify-between gap-2">
                 <p className="text-xs font-semibold">{regimeMeta.title}</p>
@@ -370,7 +363,6 @@ export function PourbaixSection() {
               </p>
             </div>
 
-            {/* Water Window Diagnostic */}
             <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950/60">
               <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Water Stability Window (<KatexInline tex={`T = ${tempK.toFixed(0)}\\;\\mathrm{K}`} />)
@@ -425,9 +417,7 @@ export function PourbaixSection() {
             </p>
           </div>
 
-          {/* Right Stage: 3D Landscape + 2D Diagram + Stability Table */}
           <div className="flex flex-col gap-5 lg:col-span-8">
-            {/* 3D Viewer */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
@@ -469,7 +459,6 @@ export function PourbaixSection() {
               </Viewer3DErrorBoundary>
             </div>
 
-            {/* Nearest Phase Boundary Chemical Reaction above 2D Diagram */}
             {nearestBoundary && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -493,7 +482,6 @@ export function PourbaixSection() {
               </div>
             )}
 
-            {/* Synchronized 2D Interactive Pourbaix Map */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <div>
@@ -548,7 +536,6 @@ export function PourbaixSection() {
                       />
                     </foreignObject>
 
-                    {/* Grid Lines & Axis Ticks */}
                     {[0, 2, 4, 6, 8, 10, 12, 14].map((pTick) => {
                       const x = toX(pTick);
                       return (
@@ -601,7 +588,6 @@ export function PourbaixSection() {
                       );
                     })}
 
-                    {/* Water Stability Lines */}
                     <polyline
                       points={h2LinePoints}
                       fill="none"
@@ -617,7 +603,6 @@ export function PourbaixSection() {
                       strokeDasharray="6 4"
                     />
 
-                    {/* Species Domain Centroid Labels (over pastel canvas fill, keep crisp light halo) */}
                     {diagram2D.centroids.map((c) => (
                       <text
                         key={c.species.id}
@@ -636,7 +621,6 @@ export function PourbaixSection() {
                       </text>
                     ))}
 
-                    {/* Plot Frame */}
                     <rect
                       x={PAD_L}
                       y={PAD_T}
@@ -647,7 +631,6 @@ export function PourbaixSection() {
                       strokeWidth={1.2}
                     />
 
-                    {/* Active Crosshair (always drawn on pastel canvas, keep dark ink hairline) */}
                     <line
                       x1={toX(ph)}
                       y1={PAD_T}
@@ -685,7 +668,6 @@ export function PourbaixSection() {
               </div>
             </div>
 
-            {/* Thermodynamic Grand Potential Ranking Strip */}
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">

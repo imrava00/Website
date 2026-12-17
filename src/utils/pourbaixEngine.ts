@@ -6,21 +6,13 @@ export interface PourbaixSpecies {
   label: string;
   state: 's' | 'aq';
   regime: PourbaixRegime;
-  /** Number of metal atoms per formula unit (1 for mononuclear, 2 for Fe2O3, 3 for Fe3O4) */
   metalAtoms: number;
-  /** Standard Gibbs free energy of formation at 298.15 K (kJ/mol of formula unit) */
   deltaGfKj: number;
-  /** Oxygen atoms in the formula unit */
   oxygenCount: number;
-  /** Hydrogen atoms in the formula unit */
   hydrogenCount: number;
-  /** Net ionic charge of the formula unit */
   charge: number;
-  /** Display color hex for 2D & 3D domains */
   colorHex: string;
-  /** Lighter fill hex for 2D SVG regions */
   fillHex: string;
-  /** Subtle text color on 2D chart */
   textHex: string;
 }
 
@@ -36,9 +28,9 @@ export interface PourbaixMetalPreset {
   species: PourbaixSpecies[];
 }
 
-export const R_GAS = 8.314462618; // J / (mol K)
-export const FARADAY = 96485.33212; // C / mol
-const DG_H2O_298 = -237.13; // kJ / mol H2O(l)
+export const R_GAS = 8.314462618;
+export const FARADAY = 96485.33212;
+const DG_H2O_298 = -237.13;
 
 export const POURBAIX_PRESETS: PourbaixMetalPreset[] = [
   {
@@ -500,20 +492,15 @@ export const POURBAIX_PRESETS: PourbaixMetalPreset[] = [
 
 export interface SpeciesPotentialEval {
   species: PourbaixSpecies;
-  /** Grand chemical potential Phi (kJ per mol of metal atom) relative to pure M(s) + H2O */
   phiKjPerMolM: number;
-  /** Proton coefficient per mol M: M + b H2O -> species/nu + h H+ + n e- */
   hPerM: number;
-  /** Electron coefficient per mol M (oxidation state of M) */
   nPerM: number;
-  /** Water coefficient per mol M */
   bPerM: number;
 }
 
 export interface PourbaixPointEval {
   dominant: PourbaixSpecies;
   marginKj: number;
-  /** Stability energy above M(s) baseline (-min Phi, kJ/mol M) */
   stabilityReliefKj: number;
   waterH2PotentialV: number;
   waterO2PotentialV: number;
@@ -608,17 +595,12 @@ export interface BalancedCoupleReaction {
   equilibriumValue: string;
 }
 
-/**
- * Generates exact balanced reaction between dominant species A and runner-up species B
- * normalized to 1 mol of metal M.
- */
 export function buildBoundaryReaction(
   a: SpeciesPotentialEval,
   b: SpeciesPotentialEval,
   log10Activity: number,
   tempK: number
 ): BalancedCoupleReaction {
-  // Put higher oxidation state (larger nPerM) on the left (oxidized) if electrochemical
   const [ox, red] = a.nPerM >= b.nPerM ? [a, b] : [b, a];
   const dn = ox.nPerM - red.nPerM;
   const dh = ox.hPerM - red.hPerM;
@@ -647,7 +629,6 @@ export function buildBoundaryReaction(
   const lhs: string[] = [oxTerm];
   const rhs: string[] = [redTerm];
 
-  // Balance: ox_M + dh H+ + dn e- <-> red_M + db H2O
   if (dh > 1e-4) lhs.push(`${fmtCoeff(dh)}\\mathrm{H^+}`);
   else if (dh < -1e-4) rhs.push(`${fmtCoeff(dh)}\\mathrm{H^+}`);
 
@@ -666,7 +647,6 @@ export function buildBoundaryReaction(
   const actRed = red.species.state === 'aq' ? (rtKj * Math.LN10 * log10Activity) / red.species.metalAtoms : 0;
 
   if (Math.abs(dn) > 1e-4) {
-    // At boundary: Phi_ox = Phi_red => dn*(F/1000)*E = (gOx - gRed) - db*DG_H2O - dh*RTln10*pH
     const e0Intercept =
       (g0Ox + actOx - (g0Red + actRed) - db * DG_H2O_298) / ((dn * FARADAY) / 1000);
     const slope = -(dh / dn) * getNernstSlope(tempK);
@@ -685,7 +665,6 @@ export function buildBoundaryReaction(
     };
   }
 
-  // Chemical (vertical) acid-base precipitation boundary: dh * RTln10 * pH = (gOx - gRed - db*DG_H2O)
   const phEq =
     Math.abs(dh) > 1e-4
       ? (g0Ox + actOx - (g0Red + actRed) - db * DG_H2O_298) / (dh * rtKj * Math.LN10)

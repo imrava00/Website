@@ -168,7 +168,6 @@ function parseFormulaSegment(segment: string): Record<string, number> {
 }
 
 function formulaToTex(formula: string, charge: number, phase: string | null): string {
-  // Replace hydrate dots cleanly and format digits after symbols or closing brackets as subscripts
   const parts = formula.split(/[·.*]/);
   const formattedParts = parts.map((part) => {
     const leadMatch = part.match(/^(\d+)(.*)$/);
@@ -197,10 +196,8 @@ function parseSpecies(rawInput: string): ParsedSpecies {
     throw new Error('Empty species found near a "+" or reaction arrow.');
   }
 
-  // Strip optional leading integer stoichiometric coefficient if user pasted an existing one
   token = token.replace(/^\d+\s+/, '');
 
-  // Check optional state/phase suffix (s), (l), (g), (aq)
   let phase: string | null = null;
   const phaseMatch = token.match(/(\((?:s|l|g|aq)\))$/i);
   if (phaseMatch) {
@@ -208,9 +205,7 @@ function parseSpecies(rawInput: string): ParsedSpecies {
     token = token.slice(0, -phaseMatch[1].length).trim();
   }
 
-  // Parse trailing ionic charge
   let charge = 0;
-  // Special case: free electron e- or e^-
   if (/^e\^?-$/i.test(token)) {
     return {
       raw: rawInput.trim(),
@@ -222,7 +217,6 @@ function parseSpecies(rawInput: string): ParsedSpecies {
     };
   }
 
-  // Pattern 1: explicit caret charge like ^2-, ^-, ^3+, ^+, ^{2-}, ^{+3}
   const caretMatch = token.match(/\^\{?(\d*[+-]|[+-]\d*)\}?$/);
   if (caretMatch) {
     const qBody = caretMatch[1];
@@ -232,7 +226,6 @@ function parseSpecies(rawInput: string): ParsedSpecies {
     charge = sign * mag;
     token = token.slice(0, -caretMatch[0].length);
   } else {
-    // Pattern 2: parenthesized trailing charge like (2-), (3+), (+), (-)
     const parenChargeMatch = token.match(/\((\d*[+-])\)$/);
     if (parenChargeMatch) {
       const qBody = parenChargeMatch[1];
@@ -242,7 +235,6 @@ function parseSpecies(rawInput: string): ParsedSpecies {
       charge = sign * mag;
       token = token.slice(0, -parenChargeMatch[0].length);
     } else {
-      // Pattern 3: bare trailing + or - (e.g. H+, OH-, NH4+, MnO4-)
       const bareSignMatch = token.match(/([+-])$/);
       if (bareSignMatch) {
         charge = bareSignMatch[1] === '-' ? -1 : 1;
@@ -256,7 +248,6 @@ function parseSpecies(rawInput: string): ParsedSpecies {
     throw new Error(`Missing chemical formula in "${rawInput}"`);
   }
 
-  // Support hydrate dot notation (e.g. CuSO4·5H2O, CuSO4.5H2O, or CuSO4*5H2O)
   const segments = formulaClean.split(/[·.*]/);
   const totalAtoms: Record<string, number> = {};
   for (const seg of segments) {
@@ -284,7 +275,6 @@ function splitReactionSide(sideText: string): string[] {
   const trimmed = sideText.trim();
   if (!trimmed) return [];
 
-  // Split on "+" that separates distinct chemical species (never splitting inside ^2+ or {...} or (...+))
   const tokens: string[] = [];
   let current = '';
   let depth = 0;
@@ -305,11 +295,6 @@ function splitReactionSide(sideText: string): string[] {
     if (ch === '+' && depth === 0) {
       const prevChar = i > 0 ? trimmed[i - 1] : '';
       const rest = trimmed.slice(i + 1);
-      // Treat "+" as an ionic charge (not a species separator) when:
-      // 1. Immediately preceded by "^" (e.g. Fe^+2)
-      // 2. Trailing at the end of the reaction side (e.g. H+)
-      // 3. Followed (after optional whitespace) by another "+" (e.g. Fe^2+ + H+ or H++OH-)
-      // 4. Immediately followed by a phase state like (aq), (s), (l), (g)
       const isTrailingCharge =
         prevChar === '^' ||
         /^\s*$/.test(rest) ||
@@ -353,17 +338,17 @@ export interface RrefStep {
 export interface BalancedEquationResult {
   reactants: ParsedSpecies[];
   products: ParsedSpecies[];
-  rowLabels: string[]; // element symbols (+ optional 'Charge (q)')
-  matrix: Fraction[][]; // m rows x n cols (reactants +, products -)
+  rowLabels: string[];
+  matrix: Fraction[][];
   rrefMatrix: Fraction[][];
   rrefSteps: RrefStep[];
   pivotCols: number[];
   freeCols: number[];
   rank: number;
   nullity: number;
-  basisVectors: Fraction[][]; // exact rational basis vectors of ker(A)
-  basisIntegerVectors: bigint[][]; // normalized integer form of each basis vector
-  coefficients: bigint[] | null; // minimal positive integer solution if unique/found
+  basisVectors: Fraction[][];
+  basisIntegerVectors: bigint[][];
+  coefficients: bigint[] | null;
   linearEquationsTex: string[];
   balancedEquationTex: string | null;
   balancedEquationPlain: string | null;
@@ -386,7 +371,6 @@ function isNegOneFrac(a: Fraction): boolean {
 function vectorToMinPositiveIntegers(vec: Fraction[]): bigint[] | null {
   if (vec.every(isZeroFrac)) return null;
 
-  // Check if all non-zero entries share the same sign, and none are zero
   const hasZero = vec.some(isZeroFrac);
   const nonZeroSigns = new Set(vec.filter((v) => !isZeroFrac(v)).map((v) => (v.num > 0n ? 1 : -1)));
   if (nonZeroSigns.size !== 1) return null;
@@ -450,7 +434,6 @@ export function balanceEquationLinearAlgebra(
   const allSpecies = [...reactants, ...products];
   const nCols = allSpecies.length;
 
-  // Collect ordered unique element symbols
   const elementSet = new Set<string>();
   let hasCharge = false;
   for (const sp of allSpecies) {
@@ -485,7 +468,6 @@ export function balanceEquationLinearAlgebra(
     throw new Error('No conservable elements or charges detected.');
   }
 
-  // Construct exact conservation matrix A (reactants +, products -)
   const matrix: Fraction[][] = rowLabels.map((label) => {
     return allSpecies.map((sp, colIdx) => {
       const sideSign = colIdx < reactants.length ? 1 : -1;
@@ -494,7 +476,6 @@ export function balanceEquationLinearAlgebra(
     });
   });
 
-  // Format conservation equations in LaTeX
   const linearEquationsTex = rowLabels.map((label, rIdx) => {
     const lhsTerms: string[] = [];
     const rhsTerms: string[] = [];
@@ -508,7 +489,6 @@ export function balanceEquationLinearAlgebra(
         if (entry.num > 0n) lhsTerms.push(term);
         else rhsTerms.push(term);
       } else {
-        // matrix entry is -count for products
         if (entry.num < 0n) rhsTerms.push(term);
         else lhsTerms.push(term);
       }
@@ -519,7 +499,6 @@ export function balanceEquationLinearAlgebra(
     return `${rowName}:\\; ${lhsStr} = ${rhsStr}`;
   });
 
-  // Gauss-Jordan Elimination to Reduced Row Echelon Form (RREF)
   const rrefMatrix: Fraction[][] = cloneFracMatrix(matrix);
   const rrefSteps: RrefStep[] = [];
   const nRows = rrefMatrix.length;
@@ -536,7 +515,6 @@ export function balanceEquationLinearAlgebra(
     }
     if (bestRow === -1) continue;
 
-    // Swap rows
     if (bestRow !== pivotRow) {
       const tmp = rrefMatrix[pivotRow];
       rrefMatrix[pivotRow] = rrefMatrix[bestRow];
@@ -553,7 +531,6 @@ export function balanceEquationLinearAlgebra(
       });
     }
 
-    // Scale pivot row to 1
     const pivotVal = rrefMatrix[pivotRow][col];
     if (!isOneFrac(pivotVal)) {
       const invPivot = divFrac(makeFrac(1), pivotVal);
@@ -574,7 +551,6 @@ export function balanceEquationLinearAlgebra(
       });
     }
 
-    // Eliminate column in all other rows
     for (let r = 0; r < nRows; r += 1) {
       if (r === pivotRow || isZeroFrac(rrefMatrix[r][col])) continue;
       const factor = rrefMatrix[r][col];
@@ -609,7 +585,6 @@ export function balanceEquationLinearAlgebra(
   const rank = pivotCols.length;
   const nullity = freeCols.length;
 
-  // Compute null space basis vectors (one per free variable)
   const basisVectors: Fraction[][] = freeCols.map((freeCol) => {
     const vec: Fraction[] = Array.from({ length: nCols }, () => makeFrac(0));
     vec[freeCol] = makeFrac(1);
@@ -718,7 +693,6 @@ export function balanceEquationLinearAlgebra(
     };
   }
 
-  // Multi-dimensional null space (nullity >= 2): combine basis vectors using provided positive integer weights or [1, 1, ...]
   const combined: Fraction[] = Array.from({ length: nCols }, () => makeFrac(0));
   for (let bIdx = 0; bIdx < basisVectors.length; bIdx += 1) {
     const w = freeWeights && freeWeights[bIdx] !== undefined ? freeWeights[bIdx] : 1;

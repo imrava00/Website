@@ -98,7 +98,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
     const data = img.data;
 
     if (maxAbs < 1e-8) {
-      // Nodal plane identically zero everywhere in this slice
       const [nr, ng, nb] = isDark ? [15, 23, 42] : [248, 250, 252];
       for (let i = 0; i < data.length; i += 4) {
         data[i] = nr;
@@ -118,7 +117,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
     for (let i = 0; i < size * size; i++) {
       const val = grid[i];
       const norm = Math.min(1, Math.abs(val) / maxAbs);
-      // Gamma-enhanced perceptual stretch so faint outer shells (2s, 3s, 3p) stay visible
       const intensity =
         fieldMode === 'psi' ? Math.pow(norm, 0.55) : Math.pow(norm * norm, 0.45);
 
@@ -161,7 +159,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Slice Plane Selector */}
           <LatexSelect
             id="cs2d-plane-select"
             ariaLabel="Cross-section plane"
@@ -176,7 +173,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
             ]}
           />
 
-          {/* Field Mode Selector */}
           <LatexSelect
             id="cs2d-field-select"
             ariaLabel="2D slice field mode"
@@ -192,7 +188,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
         </div>
       </div>
 
-      {/* Canvas + Precision Coordinate Overlay */}
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
         <div className="relative mx-auto aspect-square w-full max-w-[236px] overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 sm:col-span-6">
           <canvas
@@ -204,11 +199,9 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
             viewBox={`0 0 ${svgSize} ${svgSize}`}
             className="pointer-events-none absolute inset-0 h-full w-full"
           >
-            {/* Coordinate Axes */}
             <line x1={0} y1={center} x2={svgSize} y2={center} stroke="var(--diagram-muted)" strokeWidth="0.7" strokeOpacity="0.45" />
             <line x1={center} y1={0} x2={center} y2={svgSize} stroke="var(--diagram-muted)" strokeWidth="0.7" strokeOpacity="0.45" />
 
-            {/* Radial Node Circles */}
             {orbital.radialNodePositionsA0.map((nr) => {
               const rad = rToPx(nr);
               if (rad >= svgSize / 2) return null;
@@ -227,7 +220,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
               );
             })}
 
-            {/* Live Radial Probe Ring */}
             {probePx > 2 && probePx < svgSize / 2 && (
               <circle
                 cx={center}
@@ -241,7 +233,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
               />
             )}
 
-            {/* Axis Labels */}
             <text x={svgSize - 10} y={center - 5} textAnchor="end" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold italic">
               +{axisLabels.h}
             </text>
@@ -251,7 +242,6 @@ export function OrbitalCrossSection2D({ orbital, probeR }: OrbitalCrossSection2D
           </svg>
         </div>
 
-        {/* Cross-section Legend & Nodal Explanation */}
         <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400 sm:col-span-6">
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3">
             <p className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Phase &amp; Density Key</p>

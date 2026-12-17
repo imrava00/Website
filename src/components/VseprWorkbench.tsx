@@ -140,7 +140,6 @@ export function VseprWorkbench() {
           </div>
         </div>
 
-        {/* Simple Molecule Presets Dropdown */}
         <div className="mt-6 flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
           <label
             htmlFor="vsepr-molecule-select"
@@ -177,10 +176,8 @@ export function VseprWorkbench() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: VSEPR Analysis & Domain Controls */}
           <div className="flex flex-col justify-between gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="space-y-5">
-              {/* Active Molecule / Model Header */}
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
                 <div>
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -203,7 +200,6 @@ export function VseprWorkbench() {
                 </div>
               </div>
 
-              {/* Electron vs Molecular Geometry */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
                   <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Molecular Geometry</p>
@@ -219,7 +215,6 @@ export function VseprWorkbench() {
                 </div>
               </div>
 
-              {/* Angles, Hybridization, Point Group */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
                   <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -249,7 +244,6 @@ export function VseprWorkbench() {
                 </div>
               </div>
 
-              {/* Polarity & Valence Breakdown */}
               {activePreset && (
                 <div className="space-y-2 rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-950">
                   <div className="flex items-center justify-between gap-2">
@@ -273,7 +267,6 @@ export function VseprWorkbench() {
                 </div>
               )}
 
-              {/* Interactive Bonding Pairs / Lone Pairs Stepper */}
               <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -344,7 +337,6 @@ export function VseprWorkbench() {
                   </div>
                 </div>
 
-                {/* Direct VSEPR class dropdown */}
                 <div className="pt-1">
                   <label
                     htmlFor="vsepr-class-select"
@@ -383,7 +375,6 @@ export function VseprWorkbench() {
             </p>
           </div>
 
-          {/* Right: 3D VSEPR Molecular Structure Viewer */}
           <div className="lg:col-span-7">
             <Viewer3DErrorBoundary viewerName="3D VSEPR geometry viewer" resetKey={viewerConfig.vseprId}>
               <VseprViewer3D
@@ -398,7 +389,6 @@ export function VseprWorkbench() {
           </div>
         </div>
 
-        {/* Bond Angle Deformation, Dipole Vector & Coulson Hybridization Explorer */}
         <VseprAnalyzerPanel
           vseprId={viewerConfig.vseprId}
           centralAtom={viewerConfig.centralAtom}

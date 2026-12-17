@@ -542,7 +542,6 @@ function OdeDrivenResonanceVisual() {
       gPts.push([r, gainFn(r, zeta)]);
     }
 
-    // Integrate y'' + 2*zeta*w0*y' + w0^2*y = w0^2 * cos(wDrive*t), y(0)=y'(0)=0 via RK4
     const tMax = 14;
     const steps = 280;
     const dt = tMax / steps;
@@ -650,13 +649,11 @@ function OdeDrivenResonanceVisual() {
                 Driven Trajectory y(t)
               </text>
 
-              {/* Left panel: resonance */}
               <line x1={34} y1={h - 38} x2={midX - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
               <line x1={34 + (1 / 2.4) * (midX - 54)} y1={32} x2={34 + (1 / 2.4) * (midX - 54)} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} strokeDasharray="4 4" />
               <path d={mapGain(gainPts)} fill="none" stroke="var(--diagram-emerald)" strokeWidth={2.4} />
               <circle cx={curPx} cy={curPy} r={5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
 
-              {/* Right panel: y(t) */}
               <line x1={midX + 24} y1={34 + 0.5 * (h - 72)} x2={w - 20} y2={34 + 0.5 * (h - 72)} stroke="var(--diagram-faint)" strokeWidth={1} />
               <path d={mapTime(timePts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.2} />
 
@@ -828,7 +825,6 @@ function OdeLaplacePolesVisual() {
   const h = 290;
   const midX = 270;
 
-  // s-plane bounds: re in [-2.6, 1.4], im in [-3.0, 3.0]
   const spX = (re: number) => 24 + ((re - (-2.6)) / 4.0) * (midX - 46);
   const spY = (im: number) => 34 + ((3.0 - im) / 6.0) * (h - 72);
 
@@ -885,7 +881,6 @@ function OdeLaplacePolesVisual() {
                 Time Response y(t)
               </text>
 
-              {/* LHP shaded */}
               <rect x={24} y={34} width={spX(0) - 24} height={h - 72} fill="var(--diagram-emerald)" fillOpacity={0.07} />
               <line x1={24} y1={spY(0)} x2={midX - 22} y2={spY(0)} stroke="var(--diagram-faint)" strokeWidth={1} />
               <line x1={spX(0)} y1={34} x2={spX(0)} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1.3} strokeDasharray="4 4" />
@@ -901,7 +896,6 @@ function OdeLaplacePolesVisual() {
                 );
               })}
 
-              {/* Time plot */}
               <line x1={midX + 24} y1={zeroPy} x2={w - 20} y2={zeroPy} stroke="var(--diagram-faint)" strokeWidth={1} />
               {forcing === 'delayed-kick' && (
                 <line
@@ -1418,7 +1412,6 @@ function OdeRungeKuttaVisual() {
     32 + ((yMax - y) / (yMax - yMin)) * (h - 70),
   ];
 
-  // Log-log plot bounds: log10(h) in [-1.35, -0.15], log10(err) in [-10.5, 1.0]
   const mapLog = (pts: Array<[number, number]>) =>
     pts
       .map(([lx, ly], i) => {
@@ -1487,7 +1480,6 @@ function OdeRungeKuttaVisual() {
                 Log-Log Global Error
               </text>
 
-              {/* Left panel: trajectories */}
               <line x1={38} y1={zeroY} x2={midX - 20} y2={zeroY} stroke="var(--diagram-faint)" strokeWidth={1} />
               <line x1={38} y1={30} x2={38} y2={h - 36} stroke="var(--diagram-faint)" strokeWidth={1} />
               <text x={32} y={zeroY + 4} textAnchor="end" fill="var(--diagram-muted)" fontSize={10}>0</text>
@@ -1520,7 +1512,6 @@ function OdeRungeKuttaVisual() {
                 )}
               </g>
 
-              {/* Right panel: log-log convergence */}
               <line x1={midX + 36} y1={h - 38} x2={w - 20} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
               <line x1={midX + 36} y1={32} x2={midX + 36} y2={h - 38} stroke="var(--diagram-faint)" strokeWidth={1} />
               {[-2, -6, -10].map((exp) => {
@@ -1665,7 +1656,6 @@ function OdeRungeKuttaVisual() {
     </div>
   );
 }
-
 
 export default function Ch09Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

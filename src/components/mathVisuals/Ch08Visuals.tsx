@@ -397,7 +397,6 @@ function FourierSymmetryGibbsVisual() {
               <path d={toPath(exactPts, extMode !== 'half-cosine')} fill="none" stroke="var(--diagram-muted)" strokeWidth={1.8} strokeDasharray="5 4" />
               <path d={toPath(seriesPts)} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
 
-              {/* Dirichlet midpoint marker at x = 0 */}
               {extMode === 'gibbs-zoom' && (
                 <>
                   <circle cx={sx(0)} cy={sy(0)} r={4.5} fill="var(--diagram-rose)" stroke="var(--diagram-surface)" strokeWidth={1.5} />
@@ -516,7 +515,6 @@ function FourierComplexParsevalVisual() {
         return { re: c0 * Math.cos(phase), im: c0 * Math.sin(phase) };
       }
       if (sigId === 'exponential') {
-        // f(x) = e^{-|x|} on [-pi, pi]
         const denom = 1 + n * n;
         const c0 = ((1 - Math.exp(-Math.PI) * (n % 2 === 0 ? 1 : -1)) / (Math.PI * denom));
         const phase = -n * shiftX0;
@@ -745,7 +743,6 @@ function FourierTransformPairsVisual() {
         const val = t >= 0 ? Math.exp(-decayA * t) * Math.cos(omega0 * t) : 0;
         tPts.push([t, val]);
         const w = -6 + (12 * i) / n;
-        // Real absorption part of 1/(a + i(w - w0)) + 1/(a + i(w + w0))
         const absPlus = decayA / (decayA * decayA + Math.pow(w - omega0, 2));
         const absMinus = decayA / (decayA * decayA + Math.pow(w + omega0, 2));
         fPts.push([w, 0.5 * (absPlus + absMinus)]);
@@ -757,7 +754,6 @@ function FourierTransformPairsVisual() {
       };
     }
 
-    // boxcar-sinc: rect of half-width T = 1 / decayA
     const halfT = Math.min(2.6, 1.4 / decayA);
     for (let i = 0; i <= n; i += 1) {
       const t = -3.2 + (6.4 * i) / n;
@@ -951,13 +947,11 @@ function FourierConvolutionUncertaintyVisual() {
       return { leftPts: lPts, rightPts: rPts };
     }
 
-    // Convolution: Rect[-1, 1] * Rect[-convWidth, convWidth] / (2*convWidth)
     const a = 1.0;
     const b = convWidth;
     for (let i = 0; i <= n; i += 1) {
       const t = -2.6 + (5.2 * i) / n;
       lPts.push([t, Math.abs(t) <= a ? 1 : 0]);
-      // Normalized box kernel smoothed output
       const lo = Math.max(-a, t - b);
       const hi = Math.min(a, t + b);
       const conv = hi > lo ? (hi - lo) / (2 * b) : 0;
@@ -1136,7 +1130,6 @@ function FourierConvolutionUncertaintyVisual() {
     </div>
   );
 }
-
 
 export default function Ch08Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

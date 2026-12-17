@@ -58,7 +58,6 @@ export function HsabCompetitionPanel({
         verdict: analyzeAcidBasePair(activeAcid, b).verdict,
       })).sort((a, b) => b.score - a.score);
 
-      // Keep top 2, middle 2, bottom 2 + always ensure activeBase is included cleanly (max 6 rows)
       const picked = new Map<string, (typeof candidates)[0]>();
       for (const item of [
         ...candidates.slice(0, 2),
@@ -165,7 +164,6 @@ export function HsabCompetitionPanel({
         </div>
       </div>
 
-      {/* Ranked Complementarity Bars */}
       <div className="space-y-2">
         {rankedEntries.map((entry) => {
           const isCurrent = entry.species.id === currentPartner.id;
@@ -235,7 +233,6 @@ export function HsabCompetitionPanel({
         })}
       </div>
 
-      {/* Live Displacement Outcome Box */}
       <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
           <ArrowRightLeft className="h-3.5 w-3.5 text-blue-700 shrink-0 dark:text-blue-400" aria-hidden="true" />

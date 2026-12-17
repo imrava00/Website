@@ -33,7 +33,7 @@ interface PrismGlassSpec {
   name: string;
   code: string;
   cauchyA: number;
-  cauchyB: number; // um^2
+  cauchyB: number;
   abbeV: number;
   glassHex: string;
 }
@@ -428,7 +428,6 @@ export function RydbergPrismSection() {
     }
   };
 
-  // Cauchy curve points across 380..720 nm for calibration plot
   const cauchySamples = useMemo(() => {
     const pts: Array<{ nm: number; n: number }> = [];
     for (let nm = 380; nm <= 720; nm += 10) {
@@ -437,7 +436,6 @@ export function RydbergPrismSection() {
     return pts;
   }, [glass]);
 
-  // Goniometer plate SVG geometry (34° to 82°)
   const svgW = 560;
   const svgH = 148;
   const padL = 36;
@@ -447,7 +445,6 @@ export function RydbergPrismSection() {
   const mapAngX = (deg: number) =>
     padL + ((deg - minAng) / (maxAng - minAng)) * (svgW - padL - padR);
 
-  // Cauchy dispersion SVG geometry
   const cW = 300;
   const cH = 156;
   const cPadL = 42;
@@ -463,7 +460,6 @@ export function RydbergPrismSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="rydberg-spectroscopy" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -477,9 +473,7 @@ export function RydbergPrismSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
             <label
@@ -624,7 +618,6 @@ export function RydbergPrismSection() {
           </div>
         </div>
 
-        {/* Right 3D Goniometer & Spectral Analysis */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <Viewer3DErrorBoundary viewerName="3D prism spectroscope viewer">
@@ -640,7 +633,6 @@ export function RydbergPrismSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Goniometer Detector Arc */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -743,9 +735,7 @@ export function RydbergPrismSection() {
             </div>
           </div>
 
-          {/* Interactive Cauchy Calibration & Rydberg Energy-Level Diagrams */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {/* Cauchy Dispersion Curve */}
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -823,7 +813,6 @@ export function RydbergPrismSection() {
               </svg>
             </div>
 
-            {/* Balmer / Hydrogenic Energy-Level Diagram */}
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -899,7 +888,6 @@ export function RydbergPrismSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

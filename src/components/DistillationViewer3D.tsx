@@ -57,7 +57,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createControllerScreen(maxAniso: number): {
   texture: THREE.CanvasTexture;
   update: (
@@ -211,7 +210,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     rimLight.position.set(-4.5, 4.0, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(14, 0.4, 8),
@@ -260,7 +258,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       depthWrite: false,
     });
 
-    // --- Support Retort Stands ---
     const potX = -1.25;
     const standLeft = new THREE.Group();
     const baseLeft = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.08, 0.85), darkMetalMat);
@@ -273,7 +270,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     rodLeft.castShadow = true;
     standLeft.add(rodLeft);
 
-    // Column bosshead clamp with rubber-lined ring collar
     const clampLeftArm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.44), darkMetalMat);
     clampLeftArm.position.set(potX, 1.95, -0.36);
     standLeft.add(clampLeftArm);
@@ -286,7 +282,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     standLeft.add(clampLeftRing);
     scene.add(standLeft);
 
-    // Condenser support stand (gripping condenser jacket cleanly around midpoint)
     const standMid = new THREE.Group();
     const baseMid = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.07, 0.72), darkMetalMat);
     baseMid.position.set(-0.22, 0.035, -0.35);
@@ -303,7 +298,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     standMid.add(clampMidArm);
     scene.add(standMid);
 
-    // --- Heating Mantle & Round-Bottom Boiling Flask (potX = -1.25) ---
     const mantleGroup = new THREE.Group();
     mantleGroup.position.set(potX, 0.08, 0);
     scene.add(mantleGroup);
@@ -331,14 +325,12 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     mantleLight.position.set(potX, 0.65, 0.15);
     scene.add(mantleLight);
 
-    // Round-bottom boiling flask centered at (potX, 0.95, 0)
     const potCenterY = 0.95;
     const potRadius = 0.48;
     const potGlass = new THREE.Mesh(new THREE.SphereGeometry(potRadius, 32, 24), glassMat);
     potGlass.position.set(potX, potCenterY, 0);
     scene.add(potGlass);
 
-    // Pot liquid hemisphere/sphere scaled with remaining pot volume
     const potLiquidMat = new THREE.MeshPhysicalMaterial({
       color: 0x38bdf8,
       roughness: 0.12,
@@ -353,7 +345,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     potLiquid.position.set(potX, potCenterY, 0);
     scene.add(potLiquid);
 
-    // Boiling bubbles inside pot
     const boilBubbleGeo = new THREE.SphereGeometry(0.02, 10, 10);
     const boilBubbleMat = new THREE.MeshBasicMaterial({
       color: 0xf8fafc,
@@ -373,7 +364,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       });
     }
 
-    // --- Vigreux Fractionating Column (potX, y = 1.42 .. 2.48) ---
     const colBottomY = 1.42;
     const colH = 1.06;
     const frostedJointMat = new THREE.MeshStandardMaterial({
@@ -384,7 +374,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       opacity: 0.68,
     });
 
-    // Ground-glass neck collar sealing boiling flask to column bottom
     const potNeckJoint = new THREE.Mesh(
       new THREE.CylinderGeometry(0.155, 0.175, 0.14, 24),
       frostedJointMat
@@ -399,7 +388,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     colGlass.position.set(potX, colBottomY + colH / 2, 0);
     scene.add(colGlass);
 
-    // Internal Vigreux packing rings (show up to 8 theoretical plate tiers)
     const vigreuxRings: THREE.Mesh[] = [];
     const ringMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
@@ -416,7 +404,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       vigreuxRings.push(ring);
     }
 
-    // Rising vapor particles ascending upward through the Vigreux column into the still head
     const vaporGeo = new THREE.SphereGeometry(0.026, 10, 10);
     const vaporMat = new THREE.MeshBasicMaterial({
       color: 0xf1f5f9,
@@ -437,7 +424,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       });
     }
 
-    // Ground-glass collar between column and distillation still head
     const headJoint = new THREE.Mesh(
       new THREE.CylinderGeometry(0.145, 0.145, 0.1, 24),
       frostedJointMat
@@ -445,7 +431,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     headJoint.position.set(potX, 2.48, 0);
     scene.add(headJoint);
 
-    // Still Head & Thermometer Probe at top of column (potX, y = 2.54)
     const headGlass = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.135, 0.28, 20, 1, true),
       glassMat
@@ -467,7 +452,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     thermoProbe.position.set(potX, 2.8, 0);
     scene.add(thermoProbe);
 
-    // Seamless bent glass take-off neck connecting still-head core directly into condenser tube
     const startPt = new THREE.Vector3(potX + 0.22, 2.49, 0);
     const endPt = new THREE.Vector3(0.46, 1.56, 0);
     const condVec = new THREE.Vector3().subVectors(endPt, startPt);
@@ -495,20 +479,17 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     stillToCondJoint.quaternion.copy(condQuat);
     scene.add(stillToCondJoint);
 
-    // --- Sloped Water-Jacketed Liebig Condenser ---
     const condenserGroup = new THREE.Group();
     condenserGroup.position.copy(condMid);
     condenserGroup.quaternion.copy(condQuat);
     scene.add(condenserGroup);
 
-    // Inner vapor/condensate tube
     const innerTube = new THREE.Mesh(
       new THREE.CylinderGeometry(0.042, 0.042, condLen, 16, 1, true),
       glassMat
     );
     condenserGroup.add(innerTube);
 
-    // Outer water cooling jacket with sealed glass end caps
     const jacketLen = condLen * 0.72;
     const outerJacket = new THREE.Mesh(
       new THREE.CylinderGeometry(0.115, 0.115, jacketLen, 22, 1, true),
@@ -526,7 +507,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       condenserGroup.add(jacketSeal);
     }
 
-    // Clamp ring gripping the Liebig condenser jacket from standMid
     const condClampRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.124, 0.02, 10, 24),
       darkMetalMat
@@ -534,7 +514,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     condClampRing.rotation.x = Math.PI / 2;
     condenserGroup.add(condClampRing);
 
-    // Coolant water fill inside jacket
     const coolantMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(0.102, 0.102, jacketLen - 0.04, 20),
       new THREE.MeshPhysicalMaterial({
@@ -547,7 +526,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     );
     condenserGroup.add(coolantMesh);
 
-    // Coolant water inlet (lower end +Y) & outlet (upper end -Y) nozzles + silicone hoses
     const coolantMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.45 });
     const nozzleIn = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 10), glassMat);
     nozzleIn.rotation.x = Math.PI / 2;
@@ -595,7 +573,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     );
     scene.add(coolantOutHose);
 
-    // Animated condensate droplets & upper-end vapor wisps flowing FROM still head (-Y) DOWN TO receiver (+Y)
     const dropGeo = new THREE.SphereGeometry(0.022, 10, 10);
     const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
     const condenserDrops: Array<{ mesh: THREE.Mesh; phase: number }> = [];
@@ -612,7 +589,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       condVapors.push({ mesh: vm, phase: i / 5 });
     }
 
-    // --- Continuous Vacuum Take-off Adapter & Graduated Receiving Flask (x = 0.62) ---
     const recX = 0.62;
     const condToAdapterJoint = new THREE.Mesh(
       new THREE.CylinderGeometry(0.056, 0.056, 0.09, 18),
@@ -622,7 +598,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     condToAdapterJoint.quaternion.copy(condQuat);
     scene.add(condToAdapterJoint);
 
-    // Curved glass bend connecting condenser exit directly down into receiving flask neck (y = 1.04)
     const adapterBendCurve = new THREE.CatmullRomCurve3([
       endPt.clone().addScaledVector(condDir, -0.02),
       new THREE.Vector3(recX - 0.04, 1.44, 0),
@@ -635,7 +610,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     );
     scene.add(adapterElbow);
 
-    // Ground-glass joint sealing adapter into receiving flask neck
     const recNeckJoint = new THREE.Mesh(
       new THREE.CylinderGeometry(0.095, 0.088, 0.13, 20),
       frostedJointMat
@@ -643,23 +617,19 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     recNeckJoint.position.set(recX, 1.04, 0);
     scene.add(recNeckJoint);
 
-    // Angled glass vacuum take-off side arm on adapter
     const vacBarb = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.18, 12), glassMat);
     vacBarb.rotation.z = -1.08;
     vacBarb.position.set(recX + 0.09, 1.28, -0.02);
     scene.add(vacBarb);
 
-    // Drip falling from adapter drip-tip inside receiving flask
     const dripDrop = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), dropMat);
     scene.add(dripDrop);
 
-    // Lab support jack block under receiving flask
     const jackBlock = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.12, 0.72), darkMetalMat);
     jackBlock.position.set(recX, 0.06, 0);
     jackBlock.receiveShadow = true;
     scene.add(jackBlock);
 
-    // Receiving Erlenmeyer-style flask (LatheGeometry)
     const flaskProfile = [
       new THREE.Vector2(0.01, 0),
       new THREE.Vector2(0.32, 0),
@@ -671,7 +641,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     recGlass.position.set(recX, 0.12, 0);
     scene.add(recGlass);
 
-    // Distillate liquid pool inside receiving flask
     const recLiquidMat = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd,
       roughness: 0.12,
@@ -687,7 +656,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     recLiquid.visible = false;
     scene.add(recLiquid);
 
-    // --- Digital Temperature & Vacuum Controller Console at (1.68, 0, 0.12) ---
     const consoleGroup = new THREE.Group();
     consoleGroup.position.set(1.68, 0, 0.12);
     scene.add(consoleGroup);
@@ -744,7 +712,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     screenPlane.rotation.x = slopeAngleX;
     consoleGroup.add(screenPlane);
 
-    // Thermocouple & vacuum ports on console rear/side
     const thermoJack = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.07, 14), steelMat);
     thermoJack.position.set(-0.32, 0.9, -0.3);
     consoleGroup.add(thermoJack);
@@ -758,7 +725,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     const thermoJackWorld = new THREE.Vector3(-0.32, 0.935, -0.3).applyMatrix4(consoleGroup.matrixWorld);
     const vacPortWorld = new THREE.Vector3(-0.68, 0.38, -0.18).applyMatrix4(consoleGroup.matrixWorld);
 
-    // Thermocouple sensor wire from still head top -> console top jack
     const sensorWireCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(potX, 3.08, 0),
       new THREE.Vector3(-0.62, 3.1, -0.38),
@@ -772,7 +738,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
     );
     scene.add(sensorWire);
 
-    // Vacuum line hose from adapter glass barb -> console side vacuum port
     const vacHoseCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(recX + 0.16, 1.32, -0.02),
       new THREE.Vector3(0.92, 1.12, -0.1),
@@ -791,16 +756,13 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
       potLiquidMat.color.set(p.liquidHex);
       recLiquidMat.color.set(p.distillateHex);
 
-      // Show Vigreux rings matching theoretical plates [1..8]
       for (let i = 0; i < vigreuxRings.length; i += 1) {
         vigreuxRings[i].visible = i < p.theoreticalPlates;
       }
 
-      // Scale pot volume subtly down as fractionCollected rises [0..0.7]
       const potScale = Math.max(0.45, 1.0 - p.fractionCollected * 0.55);
       potLiquid.scale.set(1, potScale, 1);
 
-      // Scale receiving flask distillate level smoothly
       if (p.fractionCollected > 0.01) {
         recLiquid.visible = true;
         const recScale = Math.min(1.05, Math.max(0.08, p.fractionCollected / 0.7));
@@ -810,7 +772,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
         recLiquid.visible = false;
       }
 
-      // Mantle heater glow
       heaterGlowMat.emissiveIntensity = p.isBoiling ? 1.15 : 0.35;
       mantleLight.intensity = p.isBoiling ? 1.25 : 0.35;
 
@@ -851,7 +812,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
         const elapsed = clock.elapsedTime;
         const p = propsRef.current;
 
-        // Pot boiling bubbles
         for (let i = 0; i < boilBubbles.length; i += 1) {
           const b = boilBubbles[i];
           b.mesh.visible = p.isBoiling;
@@ -863,7 +823,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
           }
         }
 
-        // Vapor rising upward through Vigreux column into still head
         for (let i = 0; i < columnVapors.length; i += 1) {
           const v = columnVapors[i];
           v.mesh.visible = p.isBoiling;
@@ -877,7 +836,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
           }
         }
 
-        // Condenser vapor wisps & condensate droplets flowing from still head (-Y) DOWN TO receiver (+Y)
         for (let i = 0; i < condVapors.length; i += 1) {
           const v = condVapors[i];
           v.mesh.visible = p.isBoiling;
@@ -899,7 +857,6 @@ export function DistillationViewer3D(props: DistillationViewer3DProps) {
           }
         }
 
-        // Drip falling from adapter drip-tip inside receiving flask neck down into liquid pool
         dripDrop.visible = p.isBoiling;
         if (p.isBoiling) {
           const dripCycle = (elapsed * 1.15) % 1;

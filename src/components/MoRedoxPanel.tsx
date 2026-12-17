@@ -41,7 +41,6 @@ export function MoRedoxPanel({
     [diatomic, activeFilling.effectiveSpMixing]
   );
 
-  // SVG Dimensions for Bond Order & Spin Trend across charge -2 -> +2
   const W = 500;
   const H = 164;
   const padL = 38;
@@ -65,7 +64,6 @@ export function MoRedoxPanel({
   const getSymLabel = (lvl: MoLevelSpec) =>
     diatomic.heteronuclear ? lvl.symmetryCinfV : lvl.symmetryDinfH;
 
-  // Polarization percentages on Atom A vs Atom B for the selected MO
   const cA = selectedMo.kind === 'bonding' ? diatomic.cABonding : diatomic.cBBonding;
   const cB = selectedMo.kind === 'bonding' ? diatomic.cBBonding : diatomic.cABonding;
   const normSq = cA * cA + cB * cB;
@@ -74,7 +72,6 @@ export function MoRedoxPanel({
 
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Left: Redox Ionization Series & Experimental Bond Data */}
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -97,7 +94,6 @@ export function MoRedoxPanel({
           </div>
         </div>
 
-        {/* SVG Trend Chart */}
         <div className="mt-3 rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
           <svg
             viewBox={`0 0 ${W} ${H}`}
@@ -112,7 +108,6 @@ export function MoRedoxPanel({
               </linearGradient>
             </defs>
 
-            {/* Horizontal Gridlines */}
             {[0, 1, 2, 3].map((bo) => {
               const y = toBoY(bo);
               return (
@@ -137,13 +132,11 @@ export function MoRedoxPanel({
               );
             })}
 
-            {/* Subtle Area Fill Under Bond Order Curve */}
             <polygon
               points={`${toX(0).toFixed(1)},${toBoY(0).toFixed(1)} ${boPolyline} ${toX(CHARGES.length - 1).toFixed(1)},${toBoY(0).toFixed(1)}`}
               fill="url(#mo-bo-area-grad)"
             />
 
-            {/* Vertical Dashed Crosshair for Active Charge (Behind Line & Markers) */}
             {redoxSeries.map((pt, idx) => {
               if (pt.charge !== activeCharge) return null;
               const cx = toX(idx);
@@ -162,7 +155,6 @@ export function MoRedoxPanel({
               );
             })}
 
-            {/* Bond Order Polyline */}
             <polyline
               points={boPolyline}
               fill="none"
@@ -171,7 +163,6 @@ export function MoRedoxPanel({
               strokeLinejoin="round"
             />
 
-            {/* Interactive Charge Columns & Data Markers */}
             {redoxSeries.map((pt, idx) => {
               const cx = toX(idx);
               const cyBo = toBoY(pt.summary.bondOrder);
@@ -195,7 +186,6 @@ export function MoRedoxPanel({
                     }
                   }}
                 >
-                  {/* Generous Transparent Click Hitbox */}
                   <rect
                     x={cx - 32}
                     y={padT - 8}
@@ -204,7 +194,6 @@ export function MoRedoxPanel({
                     fill="transparent"
                   />
 
-                  {/* Unpaired Electron Diamond */}
                   <polygon
                     points={`${diamondCx},${cyUnpaired - 4.5} ${diamondCx + 4.5},${cyUnpaired} ${diamondCx},${cyUnpaired + 4.5} ${diamondCx - 4.5},${cyUnpaired}`}
                     fill="var(--diagram-surface)"
@@ -212,7 +201,6 @@ export function MoRedoxPanel({
                     strokeWidth="1.5"
                   />
 
-                  {/* Active Halo Ring */}
                   {isSelected && (
                     <circle
                       cx={cx}
@@ -226,7 +214,6 @@ export function MoRedoxPanel({
                     />
                   )}
 
-                  {/* Bond Order Circle */}
                   <circle
                     cx={cx}
                     cy={cyBo}
@@ -236,7 +223,6 @@ export function MoRedoxPanel({
                     strokeWidth="2"
                   />
 
-                  {/* Value Label */}
                   <text
                     x={cx}
                     y={cyBo - 11}
@@ -250,7 +236,6 @@ export function MoRedoxPanel({
                       : pt.summary.bondOrder.toFixed(1)}
                   </text>
 
-                  {/* Active X-Axis Indicator Underline */}
                   {isSelected && (
                     <line
                       x1={cx - 12}
@@ -263,7 +248,6 @@ export function MoRedoxPanel({
                     />
                   )}
 
-                  {/* X-axis Charge Label */}
                   <text
                     x={cx}
                     y={H - 8}
@@ -280,7 +264,6 @@ export function MoRedoxPanel({
           </svg>
         </div>
 
-        {/* Redox Reference Table */}
         <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
@@ -344,7 +327,6 @@ export function MoRedoxPanel({
         </div>
       </div>
 
-      {/* Right: Symmetry, Polarization & Frontier Reactivity Inspector */}
       <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
@@ -361,7 +343,6 @@ export function MoRedoxPanel({
             </div>
           </div>
 
-          {/* Symmetry Cards */}
           <div className="grid grid-cols-3 gap-2.5">
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-950">
               <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">HOMO</p>
@@ -385,7 +366,6 @@ export function MoRedoxPanel({
             </div>
           </div>
 
-          {/* LCAO Atomic Partitioning Bar */}
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
             <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
               <span>
@@ -429,7 +409,6 @@ export function MoRedoxPanel({
           </div>
         </div>
 
-        {/* Frontier Chemistry Note */}
         <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
           <p className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Frontier Reactivity &amp; Spectroscopy</p>
           <p className="mt-1">

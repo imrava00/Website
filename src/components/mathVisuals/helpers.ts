@@ -1,4 +1,3 @@
-// Shared numerical and SVG path helpers for Math Foundation interactive visualizers.
 
 export function buildContourPathForLevel(
   fn: (x: number, y: number) => number,
@@ -129,7 +128,6 @@ export function ellipticKE(k: number): { K: number; E: number } {
 
 export function lowerGammaSimp(s: number, x: number): number {
   if (x <= 0) return 0;
-  // Substitution t = u^(1/s) removes t=0 singularity for all s > 0
   const uMax = Math.pow(x, s);
   const steps = 64;
   const h = uMax / steps;

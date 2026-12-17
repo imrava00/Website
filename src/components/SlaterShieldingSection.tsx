@@ -262,7 +262,6 @@ export function SlaterShieldingSection() {
     [occupancies]
   );
 
-  // Build 3D shell descriptors scaled physically by Bohr-Slater radius
   const viewerShells: SlaterShell3D[] = useMemo(() => {
     const raw = analysis.rows.map((row) => {
       const shellAnalysis = computeSlaterAnalysis(atomicNumber, occupancies, row.group.id);
@@ -285,7 +284,6 @@ export function SlaterShieldingSection() {
     return raw;
   }, [analysis.rows, atomicNumber, occupancies, activeGroupId]);
 
-  // STO radial distribution P(r) ~ r^(2n*) exp(-2 Z_eff r / n*) normalized to max=1
   const radialProfile = useMemo(() => {
     const nStar = analysis.targetGroup.nStar;
     const rPeakScreenedPm = analysis.bohrRadiusPm;
@@ -395,7 +393,6 @@ export function SlaterShieldingSection() {
 
   const ionLabelTex = formatIonTex(element.symbol, charge);
 
-  // Radial STO SVG coordinates
   const radW = 500;
   const radH = 200;
   const radPadL = 42;
@@ -423,7 +420,6 @@ export function SlaterShieldingSection() {
     )
     .join(' ');
 
-  // Periodicity dual-axis SVG coordinates
   const trW = 880;
   const trH = 228;
   const padL = 48;
@@ -445,7 +441,6 @@ export function SlaterShieldingSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Editorial Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="slater-shielding" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -461,9 +456,7 @@ export function SlaterShieldingSection() {
         </p>
       </div>
 
-      {/* Primary Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Dropdown Control Rail & Breakdown Table */}
         <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -562,7 +555,6 @@ export function SlaterShieldingSection() {
             </div>
           </div>
 
-          {/* Slater Rule Step-by-Step Breakdown Table */}
           <div className="border-t border-slate-100 pt-3.5 dark:border-slate-800">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -626,7 +618,6 @@ export function SlaterShieldingSection() {
           </div>
         </div>
 
-        {/* Right 3D Electrostatic Screening Chamber */}
         <div className="space-y-2.5 lg:col-span-8">
           <Viewer3DErrorBoundary viewerName="3D electrostatic screening viewer" resetKey={`${atomicNumber}-${charge}`}>
             <SlaterShieldingViewer3D
@@ -650,7 +641,6 @@ export function SlaterShieldingSection() {
         </div>
       </div>
 
-      {/* Full-Width 4-Column Quantitative KPI Strip */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100 dark:lg:divide-slate-800">
           <div className="lg:pr-6">
@@ -717,9 +707,7 @@ export function SlaterShieldingSection() {
         </div>
       </div>
 
-      {/* Lower Analytical Suite: Radial STO Profile + Ionization/Isoelectronic */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Radial Probability Density P(r) */}
         <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
@@ -800,7 +788,6 @@ export function SlaterShieldingSection() {
               />
               <path d={screenedStoPath} fill="none" stroke="var(--diagram-blue)" strokeWidth="2.3" />
 
-              {/* Peak vertical markers */}
               <line
                 x1={mapRadX(radialProfile.rPeakBarePm)}
                 x2={mapRadX(radialProfile.rPeakBarePm)}
@@ -853,7 +840,6 @@ export function SlaterShieldingSection() {
           </p>
         </div>
 
-        {/* Tabbed Ionization Ladder / Isoelectronic Contraction */}
         <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
@@ -1006,7 +992,6 @@ export function SlaterShieldingSection() {
         </div>
       </div>
 
-      {/* Periodicity Curve + Dynamic Conclusion */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">

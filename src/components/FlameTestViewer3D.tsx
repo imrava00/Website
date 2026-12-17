@@ -46,7 +46,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createSoftGlowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 64;
@@ -79,16 +78,13 @@ function buildFlameLatheGeometry(
     let r = 0;
     if (i < steps) {
       if (variant === 'inner') {
-        // Bullet/paraboloid Bunsen inner reduction cone with smooth rounded apex
         const swell = 1 + 0.08 * Math.sin(t * Math.PI * 0.9);
         r = baseRadius * swell * Math.pow(Math.max(0, 1 - t), 0.56);
       } else if (variant === 'outer') {
-        // Teardrop Bunsen outer mantle: slight expansion above barrel rim, then tapered plume
         const swell = 1 + 0.44 * Math.sin(Math.pow(t, 0.55) * Math.PI * 0.88);
         const taper = Math.pow(Math.max(0, 1 - t), 0.74);
         r = baseRadius * swell * taper;
       } else {
-        // Broader atmospheric ion-vapor envelope
         const swell = 1 + 0.56 * Math.sin(Math.pow(t, 0.52) * Math.PI * 0.9);
         const taper = Math.pow(Math.max(0, 1 - t), 0.68);
         r = baseRadius * swell * taper;
@@ -303,7 +299,6 @@ export function FlameTestViewer3D({
     camera.position.copy(CAMERA_PRESETS.bench.position);
     controls.target.copy(CAMERA_PRESETS.bench.target);
 
-    // Dimmed spectroscopy lab lighting so flame emission stands out
     scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x0f172a, 0.45));
     const keyLight = new THREE.DirectionalLight(0xe2e8f0, 1.35);
     keyLight.position.set(4.0, 6.8, 4.2);
@@ -320,7 +315,6 @@ export function FlameTestViewer3D({
     }
     scene.add(keyLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -364,7 +358,6 @@ export function FlameTestViewer3D({
       metalness: 0.94,
     });
 
-    // --- Bunsen Burner Assembly at (0, 0, 0) ---
     const burnerGroup = new THREE.Group();
     scene.add(burnerGroup);
 
@@ -378,7 +371,6 @@ export function FlameTestViewer3D({
     nozzleBase.position.set(0, 0.22, 0);
     burnerGroup.add(nozzleBase);
 
-    // Rotating air collar with vents
     const airCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.22, 20), brassMat);
     airCollar.position.set(0, 0.42, 0);
     burnerGroup.add(airCollar);
@@ -390,7 +382,6 @@ export function FlameTestViewer3D({
     airSlot.position.set(0, 0.42, 0);
     burnerGroup.add(airSlot);
 
-    // Barrel tube
     const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.92, 28), chromeMat);
     barrel.position.set(0, 0.98, 0);
     barrel.castShadow = true;
@@ -401,7 +392,6 @@ export function FlameTestViewer3D({
     barrelRim.position.set(0, 1.44, 0);
     burnerGroup.add(barrelRim);
 
-    // Gas hose inlet barb + rubber tubing
     const gasBarb = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.24, 14), brassMat);
     gasBarb.rotation.z = Math.PI / 2;
     gasBarb.position.set(-0.28, 0.2, 0);
@@ -420,7 +410,6 @@ export function FlameTestViewer3D({
       )
     );
 
-    // --- Volumetric Curved Bunsen Burner Flame Layers (seated inside barrel rim at y = 1.435) ---
     const innerConeGeo = buildFlameLatheGeometry(0.086, 0.50, 'inner');
     const innerConeMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -517,7 +506,6 @@ export function FlameTestViewer3D({
     emissionHalo.renderOrder = 4;
     burnerGroup.add(emissionHalo);
 
-    // Rising incandescent ion-vapor & micro-ember particles
     const sparkTex = createSoftGlowTexture();
     const SPARK_COUNT = 36;
     const sparkPositions = new Float32Array(SPARK_COUNT * 3);
@@ -548,7 +536,6 @@ export function FlameTestViewer3D({
     flameLight.position.set(0, 1.98, 0);
     scene.add(flameLight);
 
-    // --- Platinum Wire Inoculating Loop & Glass Handle ---
     const loopArmGroup = new THREE.Group();
     scene.add(loopArmGroup);
 
@@ -583,10 +570,8 @@ export function FlameTestViewer3D({
     ptLoop.position.set(-0.05, 0, 0);
     loopArmGroup.add(ptLoop);
 
-    // Position loop tip right in the outer flame cone at (0, 1.88, 0) when inserted
     loopArmGroup.position.set(0.05, 1.88, 0);
 
-    // --- Cobalt Blue Glass Filter Stand (slides in front of flame when enabled) ---
     const filterGroup = new THREE.Group();
     scene.add(filterGroup);
 
@@ -594,7 +579,7 @@ export function FlameTestViewer3D({
       new THREE.BoxGeometry(0.95, 0.95, 0.04),
       castIronMat
     );
-    filterFrame.visible = false; // frame edges below
+    filterFrame.visible = false;
     filterGroup.add(filterFrame);
 
     const cobaltPane = new THREE.Mesh(
@@ -624,7 +609,6 @@ export function FlameTestViewer3D({
 
     filterGroup.position.set(0, 0, propsRef.current.cobaltFilterOn ? 0.56 : 2.35);
 
-    // --- Sample Vial Rack on Right Bench ---
     const rackBase = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.14, 0.42), castIronMat);
     rackBase.position.set(1.45, 0.07, -0.68);
     rackBase.castShadow = true;
@@ -700,24 +684,20 @@ export function FlameTestViewer3D({
         const t = clock.elapsedTime;
         const p = propsRef.current;
 
-        // Smoothly move loop in/out of flame
         const targetLoop = p.loopInFlame ? 1 : 0;
         loopProgress += (targetLoop - loopProgress) * Math.min(1, dt * 8);
         loopArmGroup.position.set(0.05 + (1 - loopProgress) * 1.15, 1.88 + (1 - loopProgress) * 0.28, 0);
         ptWireMat.emissiveIntensity = loopProgress * (p.airCollarOpen ? 1.45 : 0.7);
 
-        // Smoothly slide cobalt glass filter in/out
         const targetFilterZ = p.cobaltFilterOn ? 0.56 : 2.25;
         filterZ += (targetFilterZ - filterZ) * Math.min(1, dt * 7);
         filterGroup.position.z = filterZ;
         filterGroup.visible = filterZ < 2.18;
 
-        // Organic volumetric Bunsen flame dynamics
         const airOpen = p.airCollarOpen ? 1.0 : 0.0;
         const flicker = 1 + Math.sin(t * 17) * 0.025 + Math.cos(t * 29) * 0.018;
         tmpIonColor.set(p.flameHex);
 
-        // Inner primary combustion cone (crisp blue bullet cone when collar open; shorter orange-yellow root when closed)
         innerConeMat.uniforms.uTime.value = t;
         innerConeMat.uniforms.uAirOpen.value = airOpen;
         innerConeMat.uniforms.uSwayAmp.value = p.airCollarOpen ? 0.016 : 0.036;
@@ -731,7 +711,6 @@ export function FlameTestViewer3D({
           p.airCollarOpen ? 1.0 : 1.12
         );
 
-        // Outer secondary oxidizing mantle + ion convection plume
         const mixAmt = loopProgress * 0.94;
         outerPlumeMat.uniforms.uTime.value = t;
         outerPlumeMat.uniforms.uAirOpen.value = airOpen;
@@ -750,7 +729,6 @@ export function FlameTestViewer3D({
           (p.airCollarOpen ? 1.0 : 1.18) + mixAmt * 0.08
         );
 
-        // Soft outer ion emission aura
         emissionHaloMat.uniforms.uTime.value = t;
         emissionHaloMat.uniforms.uAirOpen.value = airOpen;
         emissionHaloMat.uniforms.uLoopProgress.value = loopProgress;
@@ -762,7 +740,6 @@ export function FlameTestViewer3D({
         emissionHaloMat.uniforms.uCoreColor.value.copy(tmpIonColor).lerp(tmpCoreColor, 0.35);
         emissionHalo.scale.set(1.0 + loopProgress * 0.1, flicker * (1.02 + loopProgress * 0.14), 1.0 + loopProgress * 0.1);
 
-        // Update rising ion-vapor & micro-ember particles
         const posAttr = sparkGeo.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < SPARK_COUNT; i += 1) {
           const meta = sparkMeta[i];
@@ -899,7 +876,6 @@ export function FlameTestViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="flametest-cam-preset" className="text-[11px] font-medium text-slate-400">

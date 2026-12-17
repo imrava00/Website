@@ -411,7 +411,6 @@ export function buildSurfaceNetsWireframeMesh({
     registerEdge(i3, i0);
   };
 
-  // X-directed crossing edges
   for (let ix = 0; ix < nx; ix += 1) {
     for (let iy = 1; iy < ny; iy += 1) {
       for (let iz = 1; iz < nz; iz += 1) {
@@ -429,7 +428,6 @@ export function buildSurfaceNetsWireframeMesh({
     }
   }
 
-  // Y-directed crossing edges
   for (let ix = 1; ix < nx; ix += 1) {
     for (let iy = 0; iy < ny; iy += 1) {
       for (let iz = 1; iz < nz; iz += 1) {
@@ -447,7 +445,6 @@ export function buildSurfaceNetsWireframeMesh({
     }
   }
 
-  // Z-directed crossing edges
   for (let ix = 1; ix < nx; ix += 1) {
     for (let iy = 1; iy < ny; iy += 1) {
       for (let iz = 0; iz < nz; iz += 1) {
@@ -467,7 +464,6 @@ export function buildSurfaceNetsWireframeMesh({
 
   if (quadEdges.length === 0) return null;
 
-  // Volume-preserving Taubin smoothing so wireframe contours flow cleanly
   let pos = new Float32Array(vertCoords);
   let nextPos = new Float32Array(vertCoords.length);
   const taubinFactors = [0.45, -0.47, 0.45, -0.47];

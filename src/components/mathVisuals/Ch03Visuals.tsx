@@ -14,19 +14,16 @@ function formatMatrixVal(v: number): string {
 }
 
 function LinearSystemsRrefVisual() {
-  // Equation 1 fixed cleanly: 2x - y = 1
   const a11 = 2;
   const a12 = -1;
   const b1 = 1;
 
-  // Interactive Equation 2: a21 x + a22 y = b2
   const [a21, setA21] = useState(1);
   const [a22, setA22] = useState(1);
   const [b2, setB2] = useState(2);
 
   const det = a11 * a22 - a12 * a21;
 
-  // Compute exact 2x3 RREF of [[a11, a12, b1], [a21, a22, b2]]
   const { rrefRows, rankA, rankAug, nullityA, regime, solX, solY } = useMemo(() => {
     const eps = 1e-9;
     const mat = [
@@ -99,13 +96,12 @@ function LinearSystemsRrefVisual() {
     };
   }, [a21, a22, b2, det]);
 
-  // SVG Coordinate Geometry
   const width = 640;
   const height = 318;
   const pad = { top: 20, right: 24, bottom: 28, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const unitPx = plotH / 8.4; // y in [-4.2, 4.2], 1:1 aspect
+  const unitPx = plotH / 8.4;
   const cx = pad.left + plotW / 2;
   const cy = pad.top + plotH / 2;
   const scaleX = (x: number) => cx + x * unitPx;
@@ -212,7 +208,6 @@ function LinearSystemsRrefVisual() {
               </defs>
 
               <g clipPath="url(#linsys-plot-clip)">
-                {/* Gridlines */}
                 {[-6, -4, -2, 0, 2, 4, 6].map((xv) => (
                   <line
                     key={`lgx-${xv}`}
@@ -236,7 +231,6 @@ function LinearSystemsRrefVisual() {
                   />
                 ))}
 
-                {/* Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -254,7 +248,6 @@ function LinearSystemsRrefVisual() {
                   strokeWidth="1.4"
                 />
 
-                {/* Line 1: 2x - y = 1 */}
                 {seg1 && (
                   <line
                     x1={seg1.x1}
@@ -267,7 +260,6 @@ function LinearSystemsRrefVisual() {
                   />
                 )}
 
-                {/* Line 2: a21 x + a22 y = b2 */}
                 {seg2 && (
                   <line
                     x1={seg2.x1}
@@ -286,7 +278,6 @@ function LinearSystemsRrefVisual() {
                   />
                 )}
 
-                {/* Intersection Point when Unique */}
                 {regime === 'unique' && solX !== null && solY !== null && (
                   <>
                     <line
@@ -328,7 +319,6 @@ function LinearSystemsRrefVisual() {
                 )}
               </g>
 
-              {/* Frame */}
               <rect
                 x={pad.left}
                 y={pad.top}
@@ -397,7 +387,6 @@ function LinearSystemsRrefVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -596,19 +585,17 @@ function MatrixAlgebraVisual() {
     }
   };
 
-  // SVG coordinate setup (1:1 aspect ratio)
   const width = 640;
   const height = 318;
   const pad = { top: 20, right: 24, bottom: 28, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const unitPx = plotH / 5.4; // y in [-2.7, 2.7]
+  const unitPx = plotH / 5.4;
   const cx = pad.left + plotW / 2;
   const cy = pad.top + plotH / 2;
   const scaleX = (x: number) => cx + x * unitPx;
   const scaleY = (y: number) => cy - y * unitPx;
 
-  // Transformed vertices of unit square [0,1]^2: O, e1, e1+e2, e2
   const p0 = { x: 0, y: 0 };
   const p1 = { x: a11, y: a21 };
   const p2 = { x: a11 + a12, y: a21 + a22 };
@@ -699,7 +686,6 @@ function MatrixAlgebraVisual() {
               </defs>
 
               <g clipPath="url(#mat-plot-clip)">
-                {/* Gridlines */}
                 {[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((xv) => (
                   <line
                     key={`mgx-${xv}`}
@@ -723,7 +709,6 @@ function MatrixAlgebraVisual() {
                   />
                 ))}
 
-                {/* Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -741,7 +726,6 @@ function MatrixAlgebraVisual() {
                   strokeWidth="1.4"
                 />
 
-                {/* Reference Unit Square [0,1]^2 */}
                 <rect
                   x={scaleX(0)}
                   y={scaleY(1)}
@@ -754,7 +738,6 @@ function MatrixAlgebraVisual() {
                   strokeDasharray="4 3"
                 />
 
-                {/* Transformed Parallelogram A([0,1]^2) */}
                 <path
                   d={polyPath}
                   fill={isSingular ? 'var(--diagram-rose)' : 'var(--diagram-blue)'}
@@ -763,7 +746,6 @@ function MatrixAlgebraVisual() {
                   strokeWidth={isSingular ? '2.4' : '1.6'}
                 />
 
-                {/* Transformed Basis Vector A e1 */}
                 {(Math.abs(a11) > 1e-4 || Math.abs(a21) > 1e-4) && (
                   <>
                     <line
@@ -788,7 +770,6 @@ function MatrixAlgebraVisual() {
                   </>
                 )}
 
-                {/* Transformed Basis Vector A e2 */}
                 {(Math.abs(a12) > 1e-4 || Math.abs(a22) > 1e-4) && (
                   <>
                     <line
@@ -872,7 +853,6 @@ function MatrixAlgebraVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-3.5 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -1083,13 +1063,12 @@ function DeterminantsInnerProductsVisual() {
 
   const isCollinear = Math.abs(detVal) < 0.08;
 
-  // SVG setup (1:1 aspect ratio)
   const width = 640;
   const height = 318;
   const pad = { top: 20, right: 24, bottom: 28, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const unitPx = plotH / 6.8; // y in [-3.4, 3.4]
+  const unitPx = plotH / 6.8;
   const cx = pad.left + plotW / 2;
   const cy = pad.top + plotH / 2;
   const scaleX = (x: number) => cx + x * unitPx;
@@ -1104,7 +1083,6 @@ function DeterminantsInnerProductsVisual() {
     .map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${scaleX(pt.x).toFixed(1)} ${scaleY(pt.y).toFixed(1)}`)
     .join(' ') + ' Z';
 
-  // Right angle corner path between projection p and orthogonal v_perp
   const rightAnglePath = useMemo(() => {
     if (uNorm < 0.25 || perpNorm < 0.25) return '';
     const eps = 0.24;
@@ -1224,7 +1202,6 @@ function DeterminantsInnerProductsVisual() {
               </defs>
 
               <g clipPath="url(#det-gram-clip)">
-                {/* Gridlines */}
                 {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((xv) => (
                   <line
                     key={`dgx-${xv}`}
@@ -1248,7 +1225,6 @@ function DeterminantsInnerProductsVisual() {
                   />
                 ))}
 
-                {/* Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -1288,7 +1264,6 @@ function DeterminantsInnerProductsVisual() {
                   />
                 ) : (
                   <>
-                    {/* Line of span(u) */}
                     {uNorm > 1e-5 && (
                       <line
                         x1={scaleX((-8 * ux) / uNorm)}
@@ -1301,7 +1276,6 @@ function DeterminantsInnerProductsVisual() {
                         opacity="0.35"
                       />
                     )}
-                    {/* Orthogonal drop from v to proj_u(v) */}
                     <line
                       x1={scaleX(vx)}
                       y1={scaleY(vy)}
@@ -1311,7 +1285,6 @@ function DeterminantsInnerProductsVisual() {
                       strokeWidth="1.3"
                       strokeDasharray="3 3"
                     />
-                    {/* Projection vector p */}
                     <line
                       x1={cx}
                       y1={cy}
@@ -1320,7 +1293,6 @@ function DeterminantsInnerProductsVisual() {
                       stroke="var(--diagram-amber)"
                       strokeWidth="3"
                     />
-                    {/* Right-angle marker */}
                     {rightAnglePath && (
                       <path
                         d={rightAnglePath}
@@ -1329,7 +1301,6 @@ function DeterminantsInnerProductsVisual() {
                         strokeWidth="1.2"
                       />
                     )}
-                    {/* Orthogonal component v_perp from origin */}
                     {perpNorm > 0.08 && (
                       <>
                         <line
@@ -1356,7 +1327,6 @@ function DeterminantsInnerProductsVisual() {
                   </>
                 )}
 
-                {/* Vector u */}
                 {uNorm > 0.08 && (
                   <>
                     <line
@@ -1381,7 +1351,6 @@ function DeterminantsInnerProductsVisual() {
                   </>
                 )}
 
-                {/* Vector v */}
                 {vNorm > 0.08 && (
                   <>
                     <line
@@ -1481,7 +1450,6 @@ function DeterminantsInnerProductsVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-3.5 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -1663,7 +1631,6 @@ function solve2x2Eigen(a11: number, a12: number, a21: number, a22: number): Real
   const disc = trace * trace - 4 * det;
 
   const extractUnitNullVec = (b11: number, b12: number, b21: number, b22: number) => {
-    // Candidate vectors orthogonal to row 1 and row 2 of (A - lambda I)
     const n1 = Math.hypot(-b12, b11);
     const n2 = Math.hypot(b22, -b21);
     if (n1 >= n2 && n1 > 1e-6) {
@@ -1744,7 +1711,6 @@ function EigenDiagonalizationVisual() {
   const auy = a21 * ux + a22 * uy;
   const auNorm = Math.hypot(aux, auy);
 
-  // Measure collinearity between u and Au via |det([u Au])| = |ux*auy - uy*aux|
   const cross = Math.abs(ux * auy - uy * aux);
   const isAligned =
     eigen.kind !== 'complex' && (auNorm < 1e-4 || cross / Math.max(auNorm, 1e-4) < 0.055);
@@ -1791,13 +1757,12 @@ function EigenDiagonalizationVisual() {
     setThetaDeg(deg);
   };
 
-  // SVG coordinate setup (1:1 aspect ratio)
   const width = 640;
   const height = 318;
   const pad = { top: 20, right: 24, bottom: 28, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const unitPx = plotH / 5.4; // y in [-2.7, 2.7]
+  const unitPx = plotH / 5.4;
   const cx = pad.left + plotW / 2;
   const cy = pad.top + plotH / 2;
   const scaleX = (x: number) => cx + x * unitPx;
@@ -1894,7 +1859,6 @@ function EigenDiagonalizationVisual() {
               </defs>
 
               <g clipPath="url(#eig-plot-clip)">
-                {/* Gridlines */}
                 {[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((xv) => (
                   <line
                     key={`egx-${xv}`}
@@ -1918,7 +1882,6 @@ function EigenDiagonalizationVisual() {
                   />
                 ))}
 
-                {/* Axes */}
                 <line
                   x1={pad.left}
                   y1={cy}
@@ -1936,7 +1899,6 @@ function EigenDiagonalizationVisual() {
                   strokeWidth="1.4"
                 />
 
-                {/* Reference Unit Circle */}
                 <circle
                   cx={cx}
                   cy={cy}
@@ -1947,7 +1909,6 @@ function EigenDiagonalizationVisual() {
                   strokeDasharray="4 4"
                 />
 
-                {/* Eigenspace Direction Lines */}
                 {eigen.v1 && (
                   <line
                     x1={scaleX(-6 * eigen.v1.x)}
@@ -1973,7 +1934,6 @@ function EigenDiagonalizationVisual() {
                   />
                 )}
 
-                {/* Transformed Image Vector Au */}
                 {auNorm > 1e-4 && (
                   <>
                     <line
@@ -1998,7 +1958,6 @@ function EigenDiagonalizationVisual() {
                   </>
                 )}
 
-                {/* Probe Unit Vector u */}
                 <line
                   x1={cx}
                   y1={cy}
@@ -2095,7 +2054,6 @@ function EigenDiagonalizationVisual() {
           </div>
         </div>
 
-        {/* Interactive Control Deck */}
         <div className="space-y-3.5 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -2331,7 +2289,6 @@ function EigenDiagonalizationVisual() {
     </div>
   );
 }
-
 
 export default function Ch03Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

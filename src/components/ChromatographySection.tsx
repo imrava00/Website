@@ -14,9 +14,7 @@ interface AnalyteSpec {
   name: string;
   formulaTex: string;
   colorHex: string;
-  /** Base retention factor k' at 0% polar modifier (pure hexanes) */
   k0: number;
-  /** Solvent polarity sensitivity parameter */
   polarityBeta: number;
   amplitude: number;
 }
@@ -137,8 +135,8 @@ const MIXTURE_PRESETS: MixturePreset[] = [
   },
 ];
 
-const VOID_VOL_ML = 4.2; // V0 column dead volume
-const MAX_VE_ML = 40.0; // 8 fraction tubes * 5 mL/tube
+const VOID_VOL_ML = 4.2;
+const MAX_VE_ML = 40.0;
 const TUBE_VOL_ML = 5.0;
 
 export function ChromatographySection() {
@@ -161,7 +159,6 @@ export function ChromatographySection() {
     setIsRunning(true);
   };
 
-  // Advance mobile phase volume when running
   useEffect(() => {
     if (!isRunning) return;
     const interval = window.setInterval(() => {
@@ -177,11 +174,9 @@ export function ChromatographySection() {
     return () => window.clearInterval(interval);
   }, [isRunning, flowMlMin]);
 
-  // Van Deemter + Retention Physics
   const physics = useMemo(() => {
     const phi = modifierPct / 100;
-    // Van Deemter HETP (mm): H = A + B/u + C*u
-    const u = flowMlMin; // proportional to linear velocity
+    const u = flowMlMin;
     const hetpMm = 0.08 + 0.14 / Math.max(0.5, u) + 0.055 * u;
     const plateCountN = Math.round((columnLenCm * 10) / hetpMm);
 
@@ -203,14 +198,12 @@ export function ChromatographySection() {
       };
     });
 
-    // Resolution Rs between peak 1-2 and 2-3
     const b0 = computedBands[0];
     const b1 = computedBands[1];
     const b2 = computedBands[2];
     const rs12 = (2 * Math.abs(b1.vrMl - b0.vrMl)) / (4 * (b0.sigmaMl + b1.sigmaMl));
     const rs23 = (2 * Math.abs(b2.vrMl - b1.vrMl)) / (4 * (b1.sigmaMl + b2.sigmaMl));
 
-    // Compute 8 fraction tubes (0..5 mL each) by integrating peak absorbance across collected volume
     const activeTubeIndex = Math.min(7, Math.floor(elutedMl / TUBE_VOL_ML));
     const tubes: FractionTubeState[] = Array.from({ length: 8 }, (_, idx) => {
       const tStart = idx * TUBE_VOL_ML;
@@ -268,7 +261,6 @@ export function ChromatographySection() {
     [physics.computedBands]
   );
 
-  // Chromatogram SVG
   const W = 680;
   const H = 260;
   const padL = 56;
@@ -299,7 +291,6 @@ export function ChromatographySection() {
   return (
     <section id="chromatography-lab" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
           <ToolChapterKicker toolId="chromatography-lab" />
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -313,7 +304,6 @@ export function ChromatographySection() {
           </p>
         </div>
 
-        {/* Preset Toolbar */}
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <label
@@ -371,9 +361,7 @@ export function ChromatographySection() {
           </div>
         </div>
 
-        {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-          {/* Controls */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
             <div className="space-y-4">
               <div>
@@ -464,7 +452,6 @@ export function ChromatographySection() {
               </div>
             </div>
 
-            {/* Van Deemter Metrics */}
             <div className="grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs dark:border-slate-800">
               <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-800/60">
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -500,7 +487,6 @@ export function ChromatographySection() {
               </div>
             </div>
 
-            {/* Analyte Retention List */}
             <div className="space-y-2 border-t border-slate-200 pt-4 text-xs dark:border-slate-800">
               <p className="font-semibold text-slate-900 dark:text-slate-100">Analyte Retention &amp; TLC Readouts</p>
               {physics.computedBands.map((b) => (
@@ -529,7 +515,6 @@ export function ChromatographySection() {
             </p>
           </div>
 
-          {/* Right Stage: 3D Apparatus + Chromatogram */}
           <div className="flex flex-col gap-5 lg:col-span-8">
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -556,7 +541,6 @@ export function ChromatographySection() {
               </Viewer3DErrorBoundary>
             </div>
 
-            {/* UV Chromatogram */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <div>

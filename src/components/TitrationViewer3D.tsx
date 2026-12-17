@@ -8,11 +8,11 @@ import {
 } from '../utils/threeHelpers';
 
 export interface TitrationViewer3DProps {
-  addedVolumeMl: number; // 0 to 50 mL dispensed from burette
-  analyteVolumeMl: number; // initial analyte volume (e.g. 25 mL)
+  addedVolumeMl: number;
+  analyteVolumeMl: number;
   currentPh: number;
   indicatorHex: string;
-  indicatorOpacity: number; // 0.14 (nearly colorless) to 0.72 (saturated)
+  indicatorOpacity: number;
   isDripping: boolean;
   dropTriggerCount: number;
 }
@@ -47,11 +47,10 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-const BURETTE_TOP_Y = 4.28; // 0.00 mL mark
-const BURETTE_BOT_Y = 2.48; // 50.00 mL mark
+const BURETTE_TOP_Y = 4.28;
+const BURETTE_BOT_Y = 2.48;
 const BURETTE_TIP_Y = 2.02;
-const FLASK_BASE_Y = 0.34; // sits on top of magnetic stirrer plate
-
+const FLASK_BASE_Y = 0.34;
 
 function createBuretteScaleTexture(maxAniso: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -61,7 +60,6 @@ function createBuretteScaleTexture(maxAniso: number): THREE.CanvasTexture {
   if (ctx) {
     ctx.clearRect(0, 0, 256, 1024);
 
-    // Volumetric 0 to 50 mL graduation marks printed on front of glass cylinder
     ctx.strokeStyle = 'rgba(241, 245, 249, 0.9)';
     ctx.fillStyle = 'rgba(248, 250, 252, 0.95)';
     ctx.font = 'bold 20px "CMU Serif", "KaTeX_Main", Georgia, serif';
@@ -125,7 +123,6 @@ function drawPhMeterScreen(canvas: HTMLCanvasElement, ph: number, volMl: number)
 }
 
 function buildErlenmeyerGlassGeometry(): THREE.LatheGeometry {
-  // 250 mL Erlenmeyer flask profile around Y (0 at base)
   const pts: THREE.Vector2[] = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.46, 0.0),
@@ -140,7 +137,6 @@ function buildErlenmeyerGlassGeometry(): THREE.LatheGeometry {
 }
 
 function buildLiquidFlaskGeometry(fillFrac: number): THREE.LatheGeometry {
-  // fillFrac in [0.18..0.78], computes smooth truncated cone matching inner flask walls
   const maxH = THREE.MathUtils.clamp(fillFrac, 0.16, 0.78);
   const topR = THREE.MathUtils.lerp(0.54, 0.24, (maxH - 0.1) / 0.85);
   const pts: THREE.Vector2[] = [
@@ -224,7 +220,6 @@ export function TitrationViewer3D({
     camera.position.copy(CAMERA_PRESETS.stand.position);
     controls.target.copy(CAMERA_PRESETS.stand.target);
 
-    // Studio Lab Lighting
     const hemi = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.86);
     scene.add(hemi);
 
@@ -246,7 +241,6 @@ export function TitrationViewer3D({
     rimLight.position.set(-4.8, 4.0, -4.5);
     scene.add(rimLight);
 
-    // Textures
     const benchTex = createBenchTexture(maxAniso);
     const scaleTex = createBuretteScaleTexture(maxAniso);
     const contactShadowTex = createContactShadowTexture();
@@ -259,7 +253,6 @@ export function TitrationViewer3D({
     meterScreenTex.colorSpace = THREE.SRGBColorSpace;
     meterScreenTex.anisotropy = maxAniso;
 
-    // Shared PBR Materials
     const porcelainMat = new THREE.MeshPhysicalMaterial({
       color: 0xf1f5f9,
       roughness: 0.22,
@@ -310,7 +303,6 @@ export function TitrationViewer3D({
     const apparatusGroup = new THREE.Group();
     scene.add(apparatusGroup);
 
-    // 1. Benchtop & Contact Shadow
     const benchTop = new THREE.Mesh(
       new THREE.BoxGeometry(10.5, 0.26, 6.4),
       new THREE.MeshStandardMaterial({
@@ -336,7 +328,6 @@ export function TitrationViewer3D({
     shadowDecal.position.set(0.25, 0.004, 0);
     apparatusGroup.add(shadowDecal);
 
-    // 2. White Porcelain Titration Stand Base & Stainless Steel Retort Rod
     const standBase = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 1.85), porcelainMat);
     standBase.position.set(-0.22, 0.07, -0.05);
     standBase.castShadow = true;
@@ -351,7 +342,6 @@ export function TitrationViewer3D({
     retortRod.castShadow = true;
     apparatusGroup.add(retortRod);
 
-    // Double Burette Clamp Arm holding the 50 mL burette at (0, y, 0)
     const clampBoss = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.24, 0.2), darkAnodizedMat);
     clampBoss.position.set(-1.12, 3.32, -0.36);
     apparatusGroup.add(clampBoss);
@@ -375,7 +365,6 @@ export function TitrationViewer3D({
     clampRing.position.set(0, 3.32, 0);
     apparatusGroup.add(clampRing);
 
-    // 3. Magnetic Stirrer Plate (Centered at x = 0, z = 0 on Porcelain Stand)
     const stirrerBody = new THREE.Mesh(
       new THREE.BoxGeometry(1.38, 0.2, 1.48),
       darkAnodizedMat
@@ -393,7 +382,6 @@ export function TitrationViewer3D({
     stirrerTopPlate.receiveShadow = true;
     apparatusGroup.add(stirrerTopPlate);
 
-    // Front Stirrer Knob + Green Power LED
     const stirKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.06, 20), steelMat);
     stirKnob.rotation.x = Math.PI / 2;
     stirKnob.position.set(0.38, 0.23, 0.81);
@@ -406,7 +394,6 @@ export function TitrationViewer3D({
     stirLed.position.set(-0.42, 0.23, 0.805);
     apparatusGroup.add(stirLed);
 
-    // 4. 250 mL Erlenmeyer Flask, Spinning PTFE Stir Bar, & Dynamic Indicator Liquid
     const flaskGlass = new THREE.Mesh(buildErlenmeyerGlassGeometry(), glassMat);
     flaskGlass.position.set(0, FLASK_BASE_Y, 0);
     flaskGlass.renderOrder = 10;
@@ -442,7 +429,6 @@ export function TitrationViewer3D({
     let liquidMesh: THREE.Mesh | null = null;
     let lastFillKey = '';
 
-    // 5. Graduated 50 mL Glass Burette, Liquid Column, & Rotating PTFE Stopcock
     const buretteBodyHeight = BURETTE_TOP_Y - BURETTE_BOT_Y + 0.28;
     const buretteGlass = new THREE.Mesh(
       new THREE.CylinderGeometry(0.095, 0.095, buretteBodyHeight, 32, 1, true),
@@ -452,7 +438,6 @@ export function TitrationViewer3D({
     buretteGlass.renderOrder = 10;
     apparatusGroup.add(buretteGlass);
 
-    // Tapered Capillary Tip below stopcock
     const buretteTip = new THREE.Mesh(
       new THREE.CylinderGeometry(0.075, 0.022, 0.36, 20, 1, true),
       glassMat
@@ -461,7 +446,6 @@ export function TitrationViewer3D({
     buretteTip.renderOrder = 10;
     apparatusGroup.add(buretteTip);
 
-    // Graduation markings cylinder overlay
     const buretteScale = new THREE.Mesh(
       new THREE.CylinderGeometry(0.097, 0.097, BURETTE_TOP_Y - BURETTE_BOT_Y + 0.16, 32, 1, true),
       new THREE.MeshBasicMaterial({
@@ -476,7 +460,6 @@ export function TitrationViewer3D({
     buretteScale.renderOrder = 11;
     apparatusGroup.add(buretteScale);
 
-    // Burette Titrant Liquid Column
     const titrantLiquidMat = new THREE.MeshPhysicalMaterial({
       color: 0xe0f2fe,
       roughness: 0.1,
@@ -503,7 +486,6 @@ export function TitrationViewer3D({
     meniscusRing.renderOrder = 7;
     apparatusGroup.add(meniscusRing);
 
-    // PTFE Stopcock Plug & Handle
     const stopcockHousing = new THREE.Mesh(
       new THREE.CylinderGeometry(0.068, 0.068, 0.22, 16),
       ptfeMat
@@ -520,7 +502,6 @@ export function TitrationViewer3D({
     stopcockHandle.add(handleBar, handleCollar);
     apparatusGroup.add(stopcockHandle);
 
-    // 6. Benchtop Digital pH Meter (Two-Tone Laboratory Console) & Stand-Mounted Glass Electrode
     const meterGroup = new THREE.Group();
     meterGroup.position.set(1.78, 0, -0.02);
     meterGroup.rotation.y = -0.22;
@@ -534,7 +515,6 @@ export function TitrationViewer3D({
       clearcoatRoughness: 0.22,
     });
 
-    // Four rubber instrument feet raising chassis slightly off benchtop
     for (const [fx, fz] of [
       [-0.46, -0.34],
       [0.46, -0.34],
@@ -569,7 +549,6 @@ export function TitrationViewer3D({
     meterBody.receiveShadow = true;
     meterGroup.add(meterBody);
 
-    // Dark side/base trim apron
     const meterApron = new THREE.Mesh(
       new THREE.BoxGeometry(1.13, 0.055, 0.89),
       darkAnodizedMat
@@ -577,16 +556,15 @@ export function TitrationViewer3D({
     meterApron.position.set(0, 0.055, 0);
     meterGroup.add(meterApron);
 
-    // Exact slope angle & outward normal for flush screen placement on beveled face
-    const slopeDy = 0.52 - 0.15; // 0.37
-    const slopeDz = 0.42 - 0.02; // 0.40
+    const slopeDy = 0.52 - 0.15;
+    const slopeDz = 0.42 - 0.02;
     const slopeLen = Math.hypot(slopeDy, slopeDz);
     const slopeAngleX = -Math.atan2(slopeDz, slopeDy);
     const nY = slopeDz / slopeLen;
     const nZ = slopeDy / slopeLen;
-    const midY = (0.52 + 0.15) * 0.5; // 0.335
-    const midZ = (0.02 + 0.42) * 0.5; // 0.22
-    const faceOffset = 0.018; // accounts for extrude bevel thickness
+    const midY = (0.52 + 0.15) * 0.5;
+    const midZ = (0.02 + 0.42) * 0.5;
+    const faceOffset = 0.018;
 
     const meterBezel = new THREE.Mesh(
       new THREE.BoxGeometry(0.94, 0.44, 0.016),
@@ -604,7 +582,6 @@ export function TitrationViewer3D({
     meterFace.rotation.x = slopeAngleX;
     meterGroup.add(meterFace);
 
-    // Tactile membrane buttons along lower front lip of pH meter
     const btnColors = [0x0ea5e9, 0x334155, 0x334155, 0x10b981];
     for (let i = 0; i < 4; i += 1) {
       const btn = new THREE.Mesh(
@@ -615,7 +592,6 @@ export function TitrationViewer3D({
       meterGroup.add(btn);
     }
 
-    // Top-deck BNC connector & strain-relief boot where probe cable terminates
     const bncMount = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.03, 18), darkAnodizedMat);
     bncMount.position.set(-0.22, 0.545, -0.22);
     meterGroup.add(bncMount);
@@ -632,7 +608,6 @@ export function TitrationViewer3D({
     bncTipAnchor.position.set(-0.22, 0.688, -0.22);
     meterGroup.add(bncTipAnchor);
 
-    // Right-side pH meter electrode stand & articulated holder arm (below burette tip, clear of flask lip)
     const elecStandBase = new THREE.Mesh(
       new THREE.CylinderGeometry(0.115, 0.125, 0.055, 20),
       darkAnodizedMat
@@ -680,7 +655,6 @@ export function TitrationViewer3D({
     elecHolderGrip.rotation.z = -0.085;
     apparatusGroup.add(elecHolderGrip);
 
-    // Coaxial Combination Glass pH Electrode (tilted outward so top clears burette tip completely)
     const electrodeGroup = new THREE.Group();
     electrodeGroup.position.set(0.11, 1.28, -0.04);
     electrodeGroup.rotation.z = -0.085;
@@ -718,7 +692,6 @@ export function TitrationViewer3D({
     probeCableAnchor.position.set(0, 0.8, 0);
     electrodeGroup.add(probeCableAnchor);
 
-    // Compute exact world anchors for smooth bench-routed coaxial cable
     apparatusGroup.updateMatrixWorld(true);
     const cableStartWorld = new THREE.Vector3();
     const cableEndWorld = new THREE.Vector3();
@@ -746,7 +719,6 @@ export function TitrationViewer3D({
     probeCable.castShadow = true;
     apparatusGroup.add(probeCable);
 
-    // 7. Falling Droplet Pool + Splash Ripple Ring
     const DROP_POOL = 6;
     const drops: Array<{ mesh: THREE.Mesh; active: boolean; y: number; vy: number }> = [];
     const dropGeo = new THREE.SphereGeometry(0.028, 12, 12);
@@ -798,7 +770,6 @@ export function TitrationViewer3D({
         indicatorOpacity: op,
       } = propsRef.current;
 
-      // Update Burette Column Height (0 mL -> full to BURETTE_TOP_Y, 50 mL -> down to BURETTE_BOT_Y)
       const remainingFrac = THREE.MathUtils.clamp((50 - vAdd) / 50, 0.02, 1);
       const topY = BURETTE_BOT_Y + remainingFrac * (BURETTE_TOP_Y - BURETTE_BOT_Y);
       const colBottom = BURETTE_BOT_Y - 0.1;
@@ -807,7 +778,6 @@ export function TitrationViewer3D({
       titrantColumn.position.set(0, colBottom + colH * 0.5, 0);
       meniscusRing.position.set(0, topY, 0);
 
-      // Update Flask Liquid Volume & Indicator Color
       const totalMl = vAna + vAdd;
       const fillFrac = 0.22 + ((totalMl - 20) / 65) * 0.44;
       const fillKey = fillFrac.toFixed(2);
@@ -825,7 +795,6 @@ export function TitrationViewer3D({
       liquidMat.color.set(hex);
       liquidMat.opacity = op;
 
-      // Update 3D Digital pH Meter LCD CanvasTexture
       drawPhMeterScreen(meterCanvas, phVal, vAdd);
       meterScreenTex.needsUpdate = true;
     };
@@ -893,12 +862,10 @@ export function TitrationViewer3D({
           }
         }
 
-        // Spin PTFE magnetic stir bar
         if (!prefersReducedMotion) {
           stirBar.rotation.y += delta * 9.5;
         }
 
-        // Stopcock valve orientation & continuous drip stream when auto-titrating
         const dripping = propsRef.current.isDripping;
         const targetStopcockRot = dripping ? Math.PI * 0.5 : 0;
         stopcockHandle.rotation.x = THREE.MathUtils.damp(
@@ -916,7 +883,6 @@ export function TitrationViewer3D({
           }
         }
 
-        // Update falling droplets & surface splash ripple
         for (const d of drops) {
           if (!d.active) continue;
           d.vy -= 7.8 * delta;
@@ -1052,7 +1018,6 @@ export function TitrationViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="titration-cam-preset" className="text-[11px] font-medium text-slate-400">

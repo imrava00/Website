@@ -205,7 +205,6 @@ function CalculusTangentVisual() {
 
               <path d={fnPath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
 
-              {/* Secant line */}
               <line
                 x1={scaleX(secX1)}
                 y1={scaleY(clampPlotY(secY1))}
@@ -216,7 +215,6 @@ function CalculusTangentVisual() {
                 strokeDasharray="5 4"
               />
 
-              {/* Tangent line */}
               <line
                 x1={scaleX(tanX1)}
                 y1={scaleY(clampPlotY(tanY1))}
@@ -226,7 +224,6 @@ function CalculusTangentVisual() {
                 strokeWidth={2.2}
               />
 
-              {/* Probe & step points */}
               <circle
                 cx={scaleX(clampedX0)}
                 cy={scaleY(clampPlotY(y0))}
@@ -508,7 +505,6 @@ function CalculusRiemannFtcVisual() {
               aria-label="Riemann sum panels approximating area under curve"
               className="h-auto w-full select-none"
             >
-              {/* Baseline & vertical bound */}
               <line
                 x1={pad.left}
                 y1={scaleY(0)}
@@ -526,7 +522,6 @@ function CalculusRiemannFtcVisual() {
                 strokeWidth={1.1}
               />
 
-              {/* Quadrature panels */}
               {panels.map((p, idx) => {
                 const xL = scaleX(p.x0);
                 const xR = scaleX(p.x1);
@@ -546,10 +541,8 @@ function CalculusRiemannFtcVisual() {
                 );
               })}
 
-              {/* Function curve */}
               <path d={curvePath} fill="none" stroke="var(--diagram-rose)" strokeWidth={2.4} />
 
-              {/* Upper limit marker */}
               <line
                 x1={scaleX(clampedB)}
                 y1={pad.top}
@@ -847,7 +840,6 @@ function CalculusImproperGaussianVisual() {
               aria-label="Improper integral truncated area and asymptotic tail"
               className="h-auto w-full select-none"
             >
-              {/* Grid lines & Y-axis ticks */}
               {yTicks.map((yt) => (
                 <g key={yt}>
                   {yt > 0 && (
@@ -872,7 +864,6 @@ function CalculusImproperGaussianVisual() {
                 </g>
               ))}
 
-              {/* X-axis and Y-axis */}
               <line
                 x1={pad.left}
                 y1={scaleY(0)}
@@ -890,7 +881,6 @@ function CalculusImproperGaussianVisual() {
                 strokeWidth={1.1}
               />
 
-              {/* X-axis ticks */}
               {xTicks.map((xt) => (
                 <g key={xt}>
                   <line
@@ -913,15 +903,12 @@ function CalculusImproperGaussianVisual() {
                 </g>
               ))}
 
-              {/* Uncaptured tail highlight (p-integral) */}
               {tailFillPath && (
                 <path d={tailFillPath} fill="var(--diagram-amber)" fillOpacity={0.12} />
               )}
 
-              {/* Captured finite-cutoff area */}
               <path d={fillPath} fill="var(--diagram-blue)" fillOpacity={0.22} />
 
-              {/* Critical p=1 reference curve */}
               {mode === 'p-integral' && refHarmonicPath && (
                 <path
                   d={refHarmonicPath}
@@ -933,10 +920,8 @@ function CalculusImproperGaussianVisual() {
                 />
               )}
 
-              {/* Main integrand curve */}
               <path d={curvePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
 
-              {/* Cutoff markers */}
               {mode === 'gaussian' ? (
                 <>
                   {[-boundB, boundB].map((bx, idx) => (
@@ -1275,7 +1260,7 @@ const CYL_PRESETS: Record<CylPresetId, CylPreset> = {
 function CalculusPolarCylindricalVisual() {
   const [mode, setMode] = useState<'polar' | 'cylindrical'>('polar');
   const [polarPreset, setPolarPreset] = useState<PolarPresetId>('cardioid');
-  const [thetaMaxFrac, setThetaMaxFrac] = useState(0.75); // fraction of maxTheta
+  const [thetaMaxFrac, setThetaMaxFrac] = useState(0.75);
   const [sectorCount, setSectorCount] = useState(14);
 
   const [cylPreset, setCylPreset] = useState<CylPresetId>('cone');
@@ -1333,7 +1318,6 @@ function CalculusPolarCylindricalVisual() {
   const totalVol = cCfg.exactVolume(radiusR, heightH);
   const izOverRho = cCfg.exactIzOverRho(radiusR, heightH);
 
-  // Cylindrical SVG geometry: left panel = radial (r, z) cross-section, right panel = isometric shell
   const crossProfilePath = useMemo(() => {
     const ox = 158;
     const base = 248;
@@ -1444,7 +1428,6 @@ function CalculusPolarCylindricalVisual() {
                 aria-label="Cylindrical shell cross-section and 3D cylindrical shell volume element"
                 className="h-auto w-full select-none"
               >
-                {/* Left: Radial (r, z) Cross-section */}
                 <line x1={26} y1={248} x2={290} y2={248} stroke="var(--diagram-faint)" strokeWidth={1.1} />
                 <line x1={158} y1={34} x2={158} y2={260} stroke="var(--diagram-faint)" strokeWidth={1.1} />
 
@@ -1456,7 +1439,6 @@ function CalculusPolarCylindricalVisual() {
                   strokeWidth={2}
                 />
 
-                {/* Highlighted symmetric shell cross-section bars at ±r0 */}
                 {(() => {
                   const ox = 158;
                   const base = 248;
@@ -1500,10 +1482,8 @@ function CalculusPolarCylindricalVisual() {
                   r
                 </text>
 
-                {/* Divider */}
                 <line x1={314} y1={24} x2={314} y2={270} stroke="var(--diagram-faint)" strokeDasharray="4 4" />
 
-                {/* Right: 3D Isometric Cylindrical Shell */}
                 <ellipse
                   cx={isoCx}
                   cy={isoBaseY}
@@ -1516,7 +1496,6 @@ function CalculusPolarCylindricalVisual() {
                 />
                 <line x1={isoCx} y1={38} x2={isoCx} y2={248} stroke="var(--diagram-faint)" strokeWidth={1.1} />
 
-                {/* Shell outer & inner walls */}
                 <path
                   d={`M ${(isoCx - isoOuterRx).toFixed(1)} ${isoTopY.toFixed(1)} L ${(isoCx - isoOuterRx).toFixed(1)} ${isoBaseY} A ${isoOuterRx.toFixed(1)} ${isoOuterRy.toFixed(1)} 0 0 0 ${(isoCx + isoOuterRx).toFixed(1)} ${isoBaseY} L ${(isoCx + isoOuterRx).toFixed(1)} ${isoTopY.toFixed(1)} Z`}
                   fill="var(--diagram-emerald)"
@@ -1813,7 +1792,6 @@ function CalculusPolarCylindricalVisual() {
   );
 }
 
-
 type MvtPresetId = 'cubic' | 'exp' | 'gibbs';
 
 interface MvtPreset {
@@ -2066,7 +2044,6 @@ function CalculusMvtConvexityVisual() {
 
               {mode === 'mvt' ? (
                 <>
-                  {/* Secant chord between a and b */}
                   <line
                     x1={scaleX(a)}
                     y1={scaleY(clampY(fa))}
@@ -2077,7 +2054,6 @@ function CalculusMvtConvexityVisual() {
                     strokeDasharray="5 4"
                   />
 
-                  {/* MVT parallel tangent at c */}
                   {(() => {
                     const halfSpan = (cfgXMax - cfgXMin) * 0.25;
                     const tx1 = Math.max(cfgXMin, cMvt - halfSpan);
@@ -2096,7 +2072,6 @@ function CalculusMvtConvexityVisual() {
                     );
                   })()}
 
-                  {/* Jensen vertical gap at x_lambda */}
                   <line
                     x1={scaleX(xLam)}
                     y1={scaleY(clampY(fLam))}
@@ -2122,7 +2097,6 @@ function CalculusMvtConvexityVisual() {
                 </>
               ) : (
                 <>
-                  {/* Exact root marker */}
                   <circle
                     cx={scaleX(nCfg.exactRoot)}
                     cy={scaleY(0)}
@@ -2132,7 +2106,6 @@ function CalculusMvtConvexityVisual() {
                     strokeWidth={1.5}
                   />
 
-                  {/* Newton tangent iterations */}
                   {newtonSteps.map((st, idx) => {
                     const xClamped = Math.max(cfgXMin, Math.min(cfgXMax, st.x));
                     const nextClamped = Math.max(cfgXMin, Math.min(cfgXMax, st.nextX));
@@ -2437,7 +2410,6 @@ function CalculusMvtConvexityVisual() {
     </div>
   );
 }
-
 
 export default function Ch04Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

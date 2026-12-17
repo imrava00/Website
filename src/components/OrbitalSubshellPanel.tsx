@@ -143,7 +143,6 @@ export function OrbitalSubshellPanel({
 
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Left: Multi-Orbital Radial Penetration Overlay */}
       <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="flex flex-col gap-3">
@@ -264,7 +263,6 @@ export function OrbitalSubshellPanel({
               <KatexInline tex="r / a_0" />
             </div>
 
-            {/* Curve Legend */}
             <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-slate-100 px-1 pt-2 text-[11px] dark:border-slate-800">
               {chart.paths.map((curve) => {
                 const active = curve.subshell === activeOrbital.subshell;
@@ -301,7 +299,6 @@ export function OrbitalSubshellPanel({
         </p>
       </div>
 
-      {/* Right: Subshell Properties & Expectation Values Table */}
       <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">

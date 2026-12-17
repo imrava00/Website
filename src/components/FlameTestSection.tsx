@@ -9,7 +9,7 @@ type CationId = 'li' | 'na' | 'k' | 'ca' | 'sr' | 'ba' | 'cu';
 
 interface EmissionLine {
   nm: number;
-  intensity: number; // 0.1 to 1.0
+  intensity: number;
   hex: string;
   transitionTex: string;
 }
@@ -149,7 +149,6 @@ const CATIONS: CationSpec[] = [
   },
 ];
 
-// Photon energy E = hc / lambda in eV
 function nmToEv(nm: number): number {
   return 1239.84193 / nm;
 }
@@ -164,13 +163,11 @@ export function FlameTestSection() {
   const displayHex = cobaltFilterOn ? cation.cobaltFilteredHex : cation.flameHex;
   const photonEnergyEv = nmToEv(cation.dominantNm);
 
-  // Filter emission lines if cobalt glass is active (blocks ~540-630 nm yellow-orange Na region)
   const isLineTransmitted = (nm: number) => {
     if (!cobaltFilterOn) return true;
     return nm < 545 || nm > 635;
   };
 
-  // Spectroscope SVG coordinates
   const svgW = 540;
   const svgH = 148;
   const padL = 24;
@@ -180,7 +177,6 @@ export function FlameTestSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="flame-test" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -193,9 +189,7 @@ export function FlameTestSection() {
         </p>
       </div>
 
-      {/* Main Two-Column Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <label htmlFor="ft-cation-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -272,7 +266,6 @@ export function FlameTestSection() {
           </div>
         </div>
 
-        {/* Right 3D Viewer & Line Emission Spectroscope */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <Viewer3DErrorBoundary viewerName="3D flame test burner viewer">
@@ -287,7 +280,6 @@ export function FlameTestSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Atomic Emission Line Spectroscope */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -308,7 +300,6 @@ export function FlameTestSection() {
                 role="img"
                 aria-label="Atomic emission line spectrum"
               >
-                {/* Cobalt filter absorption band indicator */}
                 {cobaltFilterOn && (
                   <rect
                     x={mapNmX(545)}
@@ -321,7 +312,6 @@ export function FlameTestSection() {
                   />
                 )}
 
-                {/* Wavelength axis scale */}
                 {[400, 450, 500, 550, 600, 650, 700, 750].map((nm) => (
                   <g key={nm}>
                     <line
@@ -344,7 +334,6 @@ export function FlameTestSection() {
                   </g>
                 ))}
 
-                {/* Discrete emission lines */}
                 {loopInFlame &&
                   cation.lines.map((line, idx) => {
                     const visible = isLineTransmitted(line.nm);
@@ -401,7 +390,6 @@ export function FlameTestSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

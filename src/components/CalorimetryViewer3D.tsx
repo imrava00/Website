@@ -48,7 +48,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-
 function createThermometerScreen(maxAniso: number): {
   texture: THREE.CanvasTexture;
   update: (tempC: number, deltaT: number, experimentLabel: string) => void;
@@ -78,7 +77,6 @@ function createThermometerScreen(maxAniso: number): {
     ctx.textBaseline = 'middle';
     ctx.fillText('CALORIMETER THERMISTOR', 24, 34);
 
-    // Main Temperature readout
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 18px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillText('SOLUTION TEMP', 26, 86);
@@ -191,7 +189,6 @@ export function CalorimetryViewer3D({
     camera.position.copy(CAMERA_PRESETS.bench.position);
     controls.target.copy(CAMERA_PRESETS.bench.target);
 
-    // Lighting
     scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.72));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(4.5, 7.2, 4.8);
@@ -212,7 +209,6 @@ export function CalorimetryViewer3D({
     rimLight.position.set(-4.0, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -268,12 +264,10 @@ export function CalorimetryViewer3D({
       ior: 1.47,
     });
 
-    // --- Calorimeter Vessel Assembly at (-0.35, 0, 0) ---
     const vesselGroup = new THREE.Group();
     vesselGroup.position.set(-0.35, 0, 0);
     scene.add(vesselGroup);
 
-    // Outer insulated base + cutaway jacket
     const outerBase = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.98, 0.14, 36), darkMetalMat);
     outerBase.position.set(0, 0.07, 0);
     outerBase.castShadow = true;
@@ -287,7 +281,6 @@ export function CalorimetryViewer3D({
     outerJacket.position.set(0, 0.92, 0);
     vesselGroup.add(outerJacket);
 
-    // Top insulated lid rim + acrylic cover
     const lidRim = new THREE.Mesh(
       new THREE.TorusGeometry(0.9, 0.065, 16, 42),
       darkMetalMat
@@ -308,7 +301,6 @@ export function CalorimetryViewer3D({
     lidDisk.position.set(0, 1.71, 0);
     vesselGroup.add(lidDisk);
 
-    // Inner glass reaction cup
     const innerCup = new THREE.Mesh(
       new THREE.CylinderGeometry(0.68, 0.65, 1.38, 32, 1, true),
       glassMat
@@ -323,7 +315,6 @@ export function CalorimetryViewer3D({
     innerBottom.position.set(0, 0.2, 0);
     vesselGroup.add(innerBottom);
 
-    // Solution liquid column inside inner cup
     const liquidMat = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd,
       emissive: 0x0ea5e9,
@@ -342,13 +333,11 @@ export function CalorimetryViewer3D({
     thermalGlow.position.set(0, 0.8, 0);
     vesselGroup.add(thermalGlow);
 
-    // Motorized overhead stirrer shaft & symmetric 4-blade axial impeller
     const stirrerMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.26, 20), darkMetalMat);
     stirrerMotor.position.set(0, 2.1, 0);
     stirrerMotor.castShadow = true;
     vesselGroup.add(stirrerMotor);
 
-    // Lid bearing collar for stirrer shaft
     const shaftBushing = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.1, 16), darkMetalMat);
     shaftBushing.position.set(0, 1.71, 0);
     vesselGroup.add(shaftBushing);
@@ -369,7 +358,6 @@ export function CalorimetryViewer3D({
     impellerCap.position.set(0, 0.365, 0);
     stirrerShaftGroup.add(impellerCap);
 
-    // 4 identical radial blades pitched symmetrically around their own span axes
     const bladeGeo = new THREE.BoxGeometry(0.18, 0.072, 0.014);
     for (let i = 0; i < 4; i += 1) {
       const bladeHolder = new THREE.Group();
@@ -384,7 +372,6 @@ export function CalorimetryViewer3D({
       stirrerShaftGroup.add(bladeHolder);
     }
 
-    // Support stand rod behind vessel
     const standRod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.5, 16), steelMat);
     standRod.position.set(-0.95, 1.25, -0.78);
     standRod.castShadow = true;
@@ -395,7 +382,6 @@ export function CalorimetryViewer3D({
     standArm.rotation.y = -0.68;
     vesselGroup.add(standArm);
 
-    // Digital thermistor probe dipping cleanly through lid grommet into solution
     const probeGrommet = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.048, 0.095, 16), darkMetalMat);
     probeGrommet.position.set(0.36, 1.71, 0.18);
     vesselGroup.add(probeGrommet);
@@ -417,12 +403,10 @@ export function CalorimetryViewer3D({
     probeCableAnchor.position.set(0.36, 2.045, 0.18);
     vesselGroup.add(probeCableAnchor);
 
-    // Reagent addition funnel / drop capsule on left side of lid
     const funnelTube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.055, 0.42, 18), glassMat);
     funnelTube.position.set(-0.34, 1.88, 0.18);
     vesselGroup.add(funnelTube);
 
-    // Falling reagent / pellet droplet animation object
     const dropPellet = new THREE.Mesh(
       new THREE.SphereGeometry(0.065, 14, 12),
       new THREE.MeshStandardMaterial({
@@ -434,7 +418,6 @@ export function CalorimetryViewer3D({
     dropPellet.visible = false;
     vesselGroup.add(dropPellet);
 
-    // Gas bubbles pool for Mg + HCl
     const bubbles: BubbleParticle[] = [];
     const bubbleGeo = new THREE.SphereGeometry(0.024, 8, 8);
     const bubbleMat = new THREE.MeshPhysicalMaterial({
@@ -456,13 +439,11 @@ export function CalorimetryViewer3D({
       });
     }
 
-    // --- Digital Thermometer Console at (1.28, 0, 0.32) ---
     const consoleGroup = new THREE.Group();
     consoleGroup.position.set(1.28, 0, 0.32);
     consoleGroup.rotation.y = -0.32;
     scene.add(consoleGroup);
 
-    // Profile in XY: tall back deck at x = -0.48, sloped front face from (-0.04, 0.78) to (+0.48, 0.16)
     const consoleShape = new THREE.Shape();
     consoleShape.moveTo(-0.48, 0);
     consoleShape.lineTo(0.48, 0);
@@ -484,15 +465,14 @@ export function CalorimetryViewer3D({
     consoleGroup.add(consoleMesh);
 
     const screenApi = createThermometerScreen(maxAniso);
-    // Exact slope angle & outward normal for flush screen placement (no clipping)
-    const slopeDz = 0.48 - (-0.04); // 0.52
-    const slopeDy = 0.78 - 0.16; // 0.62
+    const slopeDz = 0.48 - (-0.04);
+    const slopeDy = 0.78 - 0.16;
     const slopeLen = Math.hypot(slopeDz, slopeDy);
     const slopeAngleX = -Math.atan2(slopeDz, slopeDy);
     const nY = slopeDz / slopeLen;
     const nZ = slopeDy / slopeLen;
-    const midY = (0.78 + 0.16) * 0.5; // 0.47
-    const midZ = (-0.04 + 0.48) * 0.5; // 0.22
+    const midY = (0.78 + 0.16) * 0.5;
+    const midZ = (-0.04 + 0.48) * 0.5;
 
     const screenBezel = new THREE.Mesh(
       new THREE.BoxGeometry(0.98, 0.64, 0.014),
@@ -510,7 +490,6 @@ export function CalorimetryViewer3D({
     screenPlane.rotation.x = slopeAngleX;
     consoleGroup.add(screenPlane);
 
-    // Top-deck BNC/DIN jack + rubber plug boot for thermistor cable
     const jackPlug = new THREE.Mesh(
       new THREE.CylinderGeometry(0.038, 0.042, 0.08, 16),
       steelMat
@@ -535,7 +514,6 @@ export function CalorimetryViewer3D({
     const jackTipWorld = new THREE.Vector3();
     jackCableAnchor.getWorldPosition(jackTipWorld);
 
-    // Probe cable routed UP over the calorimeter lid rim (clear of r=0.97) and smoothly down into the jack boot
     const cableCurve = new THREE.CatmullRomCurve3([
       probeTipWorld.clone(),
       new THREE.Vector3(probeTipWorld.x + 0.08, 2.24, probeTipWorld.z),
@@ -559,13 +537,11 @@ export function CalorimetryViewer3D({
 
     const syncState = () => {
       const p = propsRef.current;
-      // Scale liquid height cleanly with volume [50..250 mL]
       const volNorm = Math.max(0.25, Math.min(1.0, p.solutionVolumeMl / 220));
       const h = 0.4 + volNorm * 0.68;
       liquidMesh.scale.set(1, h, 1);
       liquidMesh.position.y = 0.22 + h * 0.5;
 
-      // Thermal color cue
       const heatNorm = Math.min(1, Math.abs(p.deltaTC) / 14);
       if (p.deltaTC > 0.2) {
         const c = new THREE.Color(0xbae6fd).lerp(new THREE.Color(0xfb923c), heatNorm * 0.68);
@@ -620,10 +596,8 @@ export function CalorimetryViewer3D({
         const elapsed = clock.elapsedTime;
         const p = propsRef.current;
 
-        // Spin propeller continuously
         stirrerShaftGroup.rotation.y += dt * (p.isMixing ? 11.5 : 4.2);
 
-        // Animate falling pellet/reagent drop
         if (dropTimer >= 0) {
           dropTimer += dt;
           const progress = Math.min(1, dropTimer / 0.55);
@@ -634,7 +608,6 @@ export function CalorimetryViewer3D({
           }
         }
 
-        // Animate H2 bubbles during Mg + HCl reaction
         const showBubbles = p.hasBubbles && Math.abs(p.deltaTC) > 0.25;
         const liquidTopY = liquidMesh.position.y + liquidMesh.scale.y * 0.48;
         for (let i = 0; i < bubbles.length; i += 1) {
@@ -775,7 +748,6 @@ export function CalorimetryViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="calorimetry-cam-preset" className="text-[11px] font-medium text-slate-400">

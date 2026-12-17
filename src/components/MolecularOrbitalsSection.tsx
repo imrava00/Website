@@ -55,7 +55,6 @@ export function MolecularOrbitalsSection() {
   return (
     <section id="molecular-orbitals" className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="molecular-orbitals" />
@@ -69,7 +68,6 @@ export function MolecularOrbitalsSection() {
             </p>
           </div>
 
-          {/* Charge Selector */}
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[160px]">
             <label htmlFor="mo-charge-select" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Species Charge
@@ -89,7 +87,6 @@ export function MolecularOrbitalsSection() {
           </div>
         </div>
 
-        {/* Diatomic Molecules Selector */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-3">
             <label htmlFor="mo-diatomic-select" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -116,9 +113,7 @@ export function MolecularOrbitalsSection() {
           </span>
         </div>
 
-        {/* Main Split */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Summary Metrics, MO Energy Diagram, LCAO Wavefunction */}
           <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
@@ -138,7 +133,6 @@ export function MolecularOrbitalsSection() {
               </div>
             </div>
 
-            {/* Key MO Readout Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Bond Order</p>
@@ -167,7 +161,6 @@ export function MolecularOrbitalsSection() {
               </div>
             </div>
 
-            {/* MO Electron Configuration */}
             <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
               <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 Valence MO Configuration
@@ -177,7 +170,6 @@ export function MolecularOrbitalsSection() {
               </div>
             </div>
 
-            {/* Interactive MO Energy Diagram */}
             <MoEnergyDiagram
               diatomic={diatomic}
               filling={filling}
@@ -187,7 +179,6 @@ export function MolecularOrbitalsSection() {
               onChangeSpMixingMode={setSpMixingMode}
             />
 
-            {/* Selected MO LCAO Equation Card (no scrollbars, uses \dfrac) */}
             <div className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
               <div>
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -210,7 +201,6 @@ export function MolecularOrbitalsSection() {
             </p>
           </div>
 
-          {/* Right Column: 3D LCAO Isosurface Viewer + Axial Profile */}
           <div className="lg:col-span-6">
             <Viewer3DErrorBoundary viewerName="3D molecular orbital viewer" resetKey={diatomic.id}>
               <MoViewer3D
@@ -229,7 +219,6 @@ export function MolecularOrbitalsSection() {
           </div>
         </div>
 
-        {/* Lower Analytical Band: Redox Ionization Series & Frontier Symmetry */}
         <MoRedoxPanel
           diatomic={diatomic}
           activeCharge={charge}

@@ -72,7 +72,6 @@ export function BohrModel({ element }: BohrModelProps) {
         aria-label={`Bohr atomic shell diagram for ${element.name} showing ${element.shells.join(', ')} electrons across ${shellCount} shells`}
         className="h-56 w-56 sm:h-60 sm:w-60"
       >
-        {/* Concentric electron shells */}
         {element.shells.map((electronCount, shellIdx) => {
           const radius = shellCount === 1 ? 56 : minRadius + shellIdx * step;
           const direction = shellIdx % 2 === 0 ? 1 : -1;
@@ -113,7 +112,6 @@ export function BohrModel({ element }: BohrModelProps) {
           );
         })}
 
-        {/* Nucleus */}
         <circle cx={130} cy={130} r={18} fill="#0F172A" stroke="var(--diagram-border)" strokeWidth={1.2} />
         <text
           x={130}

@@ -107,14 +107,13 @@ export interface LectureSubsectionBlock {
 export interface MathSectionEntry {
   id: string;
   chapterNumber: number;
-  sectionCode: string; // e.g. "1.1"
+  sectionCode: string;
   title: string;
   status: LectureSectionStatus;
   estimatedMinutes: number;
-  prerequisites: string[]; // section IDs
+  prerequisites: string[];
   chemistryConnections?: Array<{ pageId: PageId; label: string; context: string }>;
   learningObjectives: string[];
-  /** Present when status === 'published' */
   overviewTex?: string;
   lectureBlocks?: LectureSubsectionBlock[];
   visualId?: SectionVisualId;
@@ -130,7 +129,6 @@ export interface MathChapterGroup {
   subtitle: string;
   sections: MathSectionEntry[];
 }
-
 
 export interface MathSectionSummary {
   id: string;
@@ -3141,8 +3139,4 @@ export async function loadMathChapter(chapterNumber: number): Promise<MathChapte
 
   inflightLoads.set(chapterNumber, promise);
   return promise;
-}
-
-export async function loadAllMathChapters(): Promise<MathChapterGroup[]> {
-  return Promise.all(MATH_CHAPTER_INDEX.map((ch) => loadMathChapter(ch.number)));
 }

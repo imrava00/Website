@@ -59,7 +59,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-// World-space apparatus coordinates (1 unit ~ 4.5 cm, CRT axis along +X at Y = 1.68)
 const AXIS_Y = 1.68;
 const CATHODE_X = -2.85;
 const ANODE_1_X = -2.22;
@@ -67,8 +66,8 @@ const ANODE_2_X = -1.78;
 const PLATE_START_X = -1.12;
 const PLATE_END_X = 0.42;
 const SCREEN_BASE_X = 3.04;
-const PLATE_HALF_GAP_Y = 0.43; // Matches +/- 23.4 mm interception threshold
-const MM_TO_WORLD_Y = PLATE_HALF_GAP_Y / 23.4; // ~0.01838 units/mm -> 46 mm = 0.845 units
+const PLATE_HALF_GAP_Y = 0.43;
+const MM_TO_WORLD_Y = PLATE_HALF_GAP_Y / 23.4;
 
 const UP_VEC = new THREE.Vector3(0, 1, 0);
 const _scratchMat = new THREE.Matrix4();
@@ -79,7 +78,7 @@ const _scratchScale = new THREE.Vector3(1, 1, 1);
 function getCathodeMetalColor(materialId: string): number {
   if (materialId === 'platinum') return 0xd8dce3;
   if (materialId === 'aluminum') return 0xbec9d6;
-  return 0xd67c49; // copper
+  return 0xd67c49;
 }
 
 function createBenchWoodTexture(maxAniso: number): THREE.CanvasTexture {
@@ -91,7 +90,6 @@ function createBenchWoodTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.fillStyle = '#1d1916';
     ctx.fillRect(0, 0, 512, 512);
 
-    // Subtle dark laboratory phenolic/walnut benchtop grain
     for (let i = 0; i < 160; i += 1) {
       const y = (i / 160) * 512;
       const alpha = 0.04 + ((i * 37) % 10) * 0.008;
@@ -99,7 +97,6 @@ function createBenchWoodTexture(maxAniso: number): THREE.CanvasTexture {
       ctx.fillRect(0, y, 512, 2 + (i % 4));
     }
 
-    // Fine metric optical grid lines etched softly into bench surface
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
     ctx.lineWidth = 1;
     for (let x = 0; x <= 512; x += 64) {
@@ -141,7 +138,6 @@ function createBrassPlaqueTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.lineWidth = 6;
     ctx.strokeRect(12, 12, 744, 168);
 
-    // Corner rivet marks
     for (const [rx, ry] of [
       [30, 30],
       [738, 30],
@@ -173,7 +169,6 @@ function createPhosphorReticleTexture(maxAniso: number): THREE.CanvasTexture {
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    // Subtle translucent zinc sulfide coating
     const bg = ctx.createRadialGradient(256, 256, 20, 256, 256, 250);
     bg.addColorStop(0, 'rgba(16, 185, 129, 0.24)');
     bg.addColorStop(0.75, 'rgba(6, 95, 70, 0.20)');
@@ -183,16 +178,14 @@ function createPhosphorReticleTexture(maxAniso: number): THREE.CanvasTexture {
 
     const cx = 256;
     const cy = 256;
-    const mmScale = 4.35; // 46 mm -> ~200 px radius
+    const mmScale = 4.35;
 
-    // Concentric alignment ring
     ctx.strokeStyle = 'rgba(110, 231, 183, 0.42)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, 46 * mmScale, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Vertical & Horizontal axes
     ctx.strokeStyle = 'rgba(167, 243, 208, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -202,7 +195,6 @@ function createPhosphorReticleTexture(maxAniso: number): THREE.CanvasTexture {
     ctx.lineTo(cx + 48 * mmScale, cy);
     ctx.stroke();
 
-    // Millimeter tick graduations along Y axis
     ctx.font = 'bold 17px "CMU Serif", "KaTeX_Main", Georgia, serif';
     ctx.fillStyle = 'rgba(209, 250, 229, 0.85)';
     ctx.textBaseline = 'middle';
@@ -251,7 +243,6 @@ function createSpotGlowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-
 function buildSlottedDiscGeometry(outerR: number, holeR: number, thickness: number): THREE.ExtrudeGeometry {
   const shape = new THREE.Shape();
   shape.absarc(0, 0, outerR, 0, Math.PI * 2, false);
@@ -272,7 +263,6 @@ function buildSlottedDiscGeometry(outerR: number, holeR: number, thickness: numb
 }
 
 function buildGlassEnvelopeGeometry(): THREE.LatheGeometry {
-  // Profile points (radius, axialPosition) revolved around Y, then rotated so +Y maps to +X
   const pts: THREE.Vector2[] = [
     new THREE.Vector2(0.0, -3.38),
     new THREE.Vector2(0.24, -3.37),
@@ -336,7 +326,6 @@ function buildArrowMesh(
 
   return g;
 }
-
 
 export function CathodeRayViewer3D({
   acceleratingVoltage,
@@ -406,7 +395,6 @@ export function CathodeRayViewer3D({
     camera.position.copy(CAMERA_PRESETS.bench.position);
     controls.target.copy(CAMERA_PRESETS.bench.target);
 
-    // Studio Physics-Lab Lighting
     const hemi = new THREE.HemisphereLight(0xcbd5e1, 0x1e293b, 0.72);
     scene.add(hemi);
 
@@ -428,7 +416,6 @@ export function CathodeRayViewer3D({
     rimLight.position.set(-5.2, 4.0, -4.5);
     scene.add(rimLight);
 
-    // Local warm light from heated cathode filament & cool emerald bounce from ZnS impact
     const filamentLight = new THREE.PointLight(0xff8a2b, 1.4, 2.4, 2);
     filamentLight.position.set(CATHODE_X - 0.12, AXIS_Y, 0);
     scene.add(filamentLight);
@@ -437,14 +424,12 @@ export function CathodeRayViewer3D({
     impactLight.position.set(SCREEN_BASE_X, AXIS_Y, 0);
     scene.add(impactLight);
 
-    // Procedural Textures
     const benchWoodTex = createBenchWoodTexture(maxAniso);
     const brassPlaqueTex = createBrassPlaqueTexture(maxAniso);
     const reticleTex = createPhosphorReticleTexture(maxAniso);
     const spotGlowTex = createSpotGlowTexture();
     const contactShadowTex = createContactShadowTexture();
 
-    // Shared PBR Materials
     const brassMat = new THREE.MeshStandardMaterial({
       color: 0xc59b45,
       metalness: 0.88,
@@ -474,7 +459,6 @@ export function CathodeRayViewer3D({
     const apparatusGroup = new THREE.Group();
     scene.add(apparatusGroup);
 
-    // 1. Optical Laboratory Benchtop & Machined Optical Rail
     const benchTop = new THREE.Mesh(
       new THREE.BoxGeometry(11.5, 0.26, 6.2),
       new THREE.MeshStandardMaterial({
@@ -487,7 +471,6 @@ export function CathodeRayViewer3D({
     benchTop.receiveShadow = true;
     apparatusGroup.add(benchTop);
 
-    // Soft contact shadow decal under the optical rail
     const shadowDecal = new THREE.Mesh(
       new THREE.PlaneGeometry(8.2, 2.7),
       new THREE.MeshBasicMaterial({
@@ -501,14 +484,12 @@ export function CathodeRayViewer3D({
     shadowDecal.position.set(0.1, 0.004, 0);
     apparatusGroup.add(shadowDecal);
 
-    // Anodized Aluminum Optical Rail Base
     const railBase = new THREE.Mesh(new THREE.BoxGeometry(6.95, 0.14, 1.38), darkAnodizedMat);
     railBase.position.set(0.05, 0.07, 0);
     railBase.castShadow = true;
     railBase.receiveShadow = true;
     apparatusGroup.add(railBase);
 
-    // Machined top rail guide bars
     for (const zOff of [-0.34, 0.34]) {
       const guideRod = new THREE.Mesh(
         new THREE.CylinderGeometry(0.032, 0.032, 6.75, 16),
@@ -520,7 +501,6 @@ export function CathodeRayViewer3D({
       apparatusGroup.add(guideRod);
     }
 
-    // Engraved Brass Specification Plaque on Front Face of Optical Rail
     const plaque = new THREE.Mesh(
       new THREE.BoxGeometry(2.1, 0.42, 0.03),
       new THREE.MeshStandardMaterial({
@@ -534,19 +514,16 @@ export function CathodeRayViewer3D({
     plaque.castShadow = true;
     apparatusGroup.add(plaque);
 
-    // 2. Three Support Pedestals & Tube Cradles
     const buildCradle = (xPos: number, tubeRadius: number, openTop: boolean) => {
       const cradle = new THREE.Group();
       cradle.position.set(xPos, 0.14, 0);
 
-      // Base saddle block
       const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.94), darkAnodizedMat);
       saddle.position.y = 0.07;
       saddle.castShadow = true;
       saddle.receiveShadow = true;
       cradle.add(saddle);
 
-      // Vertical brass column
       const colHeight = AXIS_Y - 0.14 - tubeRadius * 0.85;
       const column = new THREE.Mesh(
         new THREE.CylinderGeometry(0.065, 0.08, Math.max(0.3, colHeight), 20),
@@ -556,7 +533,6 @@ export function CathodeRayViewer3D({
       column.castShadow = true;
       cradle.add(column);
 
-      // Ring / U-cradle clamp with inner rubber cushion
       const arc = openTop ? Math.PI * 1.15 : Math.PI * 2;
       const startAngle = openTop ? Math.PI * 0.92 : 0;
       const clampGeo = new THREE.TorusGeometry(tubeRadius + 0.04, 0.032, 14, 42, arc);
@@ -578,7 +554,6 @@ export function CathodeRayViewer3D({
       }
       cradle.add(liner);
 
-      // Knurled thumbscrew on side
       const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.16, 12), brassMat);
       screw.rotation.x = Math.PI / 2;
       screw.position.set(0, 0.09, 0.49);
@@ -591,12 +566,10 @@ export function CathodeRayViewer3D({
     apparatusGroup.add(buildCradle(-1.55, 0.47, false));
     apparatusGroup.add(buildCradle(2.28, 1.09, true));
 
-    // 3. Internal Electron Gun Assembly (Cathode, Heater Filament, Wehnelt, Dual Anodes)
     const gunGroup = new THREE.Group();
     gunGroup.position.set(0, AXIS_Y, 0);
     apparatusGroup.add(gunGroup);
 
-    // Rear glass stem pinch & external brass contact pins
     const stemTube = new THREE.Mesh(
       new THREE.CylinderGeometry(0.12, 0.16, 0.55, 20),
       ceramicMat
@@ -613,7 +586,6 @@ export function CathodeRayViewer3D({
       gunGroup.add(pin);
     }
 
-    // Helical incandescent heater coil behind cathode
     const helixPts: THREE.Vector3[] = [];
     for (let i = 0; i <= 48; i += 1) {
       const t = i / 48;
@@ -633,7 +605,6 @@ export function CathodeRayViewer3D({
     );
     gunGroup.add(filamentMesh);
 
-    // Selectable Cathode Metal Cap + Wehnelt Shield
     const cathodeCapMat = new THREE.MeshStandardMaterial({
       color: getCathodeMetalColor(cathodeMaterial),
       metalness: 0.92,
@@ -649,7 +620,6 @@ export function CathodeRayViewer3D({
     cathodeCap.position.set(CATHODE_X, 0, 0);
     gunGroup.add(cathodeCap);
 
-    // Wehnelt focusing cup
     const wehnelt = new THREE.Mesh(
       new THREE.CylinderGeometry(0.19, 0.19, 0.22, 28, 1, true),
       darkAnodizedMat
@@ -658,7 +628,6 @@ export function CathodeRayViewer3D({
     wehnelt.position.set(CATHODE_X + 0.06, 0, 0);
     gunGroup.add(wehnelt);
 
-    // Dual Collimating Anode Discs with Center Apertures + Ceramic Support Rods
     const anodeGeo1 = buildSlottedDiscGeometry(0.36, 0.042, 0.045);
     anodeGeo1.rotateY(Math.PI / 2);
     const anode1 = new THREE.Mesh(anodeGeo1, steelMat);
@@ -671,7 +640,6 @@ export function CathodeRayViewer3D({
     anode2.position.set(ANODE_2_X, 0, 0);
     gunGroup.add(anode2);
 
-    // Four ceramic alignment spacer rods tying gun elements together
     for (let i = 0; i < 4; i += 1) {
       const a = (i * Math.PI) / 2 + Math.PI / 4;
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.32, 10), ceramicMat);
@@ -680,12 +648,11 @@ export function CathodeRayViewer3D({
       gunGroup.add(rod);
     }
 
-    // 4. Parallel Electrostatic Deflection Plates + Ceramic Standoffs + External Terminals
     const platesGroup = new THREE.Group();
     platesGroup.position.set(0, AXIS_Y, 0);
     apparatusGroup.add(platesGroup);
 
-    const plateLength = PLATE_END_X - PLATE_START_X; // 1.54 units
+    const plateLength = PLATE_END_X - PLATE_START_X;
     const plateCenterX = (PLATE_START_X + PLATE_END_X) * 0.5;
     const plateThickness = 0.048;
 
@@ -718,7 +685,6 @@ export function CathodeRayViewer3D({
     bottomPlate.castShadow = true;
     platesGroup.add(bottomPlate);
 
-    // Ceramic insulator feed-through standoffs from top/bottom plates to glass wall
     for (const sx of [plateCenterX - 0.45, plateCenterX + 0.45]) {
       const topPost = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.26, 12), ceramicMat);
       topPost.position.set(sx, PLATE_HALF_GAP_Y + 0.16, 0);
@@ -729,7 +695,6 @@ export function CathodeRayViewer3D({
       platesGroup.add(botPost);
     }
 
-    // External color-coded binding posts on the front of the bench rail for Plate Voltage
     const buildBindingPost = (xPos: number, zPos: number, capMat: THREE.Material) => {
       const post = new THREE.Group();
       post.position.set(xPos, 0.14, zPos);
@@ -750,7 +715,6 @@ export function CathodeRayViewer3D({
     apparatusGroup.add(buildBindingPost(0.32, 0.52, amberCapMat));
     apparatusGroup.add(buildBindingPost(0.58, 0.52, amberCapMat));
 
-    // Curved insulated leads from plate binding posts to the deflection neck
     const leadRed = new THREE.Mesh(
       new THREE.TubeGeometry(
         new THREE.CatmullRomCurve3([
@@ -781,7 +745,6 @@ export function CathodeRayViewer3D({
     );
     apparatusGroup.add(leadRed, leadBlue);
 
-    // 5. Twin Helmholtz Magnetic Coils Flanking the Deflection Zone
     const helmholtzGroup = new THREE.Group();
     helmholtzGroup.position.set(plateCenterX, AXIS_Y, 0);
     apparatusGroup.add(helmholtzGroup);
@@ -801,7 +764,6 @@ export function CathodeRayViewer3D({
       const coilAssembly = new THREE.Group();
       coilAssembly.position.set(0, 0, zSign * coilOffsetZ);
 
-      // Outer & inner brass bobbin flanges
       for (const dz of [-0.085, 0.085]) {
         const flange = new THREE.Mesh(
           new THREE.TorusGeometry(coilRadius, 0.028, 14, 48),
@@ -812,7 +774,6 @@ export function CathodeRayViewer3D({
         coilAssembly.add(flange);
       }
 
-      // Layered enameled copper windings (3 concentric toroidal wraps for tactile wire depth)
       for (const dz of [-0.045, 0, 0.045]) {
         const wrap = new THREE.Mesh(
           new THREE.TorusGeometry(coilRadius - 0.01, 0.038, 16, 48),
@@ -823,7 +784,6 @@ export function CathodeRayViewer3D({
         coilAssembly.add(wrap);
       }
 
-      // Vertical brass support stem connecting coil down to the transverse yoke
       const stem = new THREE.Mesh(
         new THREE.CylinderGeometry(0.045, 0.055, AXIS_Y - coilRadius - 0.14, 14),
         brassMat
@@ -835,14 +795,12 @@ export function CathodeRayViewer3D({
       helmholtzGroup.add(coilAssembly);
     }
 
-    // Transverse base yoke bridging the two Helmholtz coils onto the optical rail
     const yoke = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 2.02), darkAnodizedMat);
     yoke.position.set(0, -(AXIS_Y - 0.21), 0);
     yoke.castShadow = true;
     yoke.receiveShadow = true;
     helmholtzGroup.add(yoke);
 
-    // 6. Fluorescent ZnS Screen Dome & Millimeter Reticle inside Front Bell
     const screenDisc = new THREE.Mesh(
       new THREE.CircleGeometry(1.02, 56),
       new THREE.MeshBasicMaterial({
@@ -858,7 +816,6 @@ export function CathodeRayViewer3D({
     screenDisc.renderOrder = 4;
     apparatusGroup.add(screenDisc);
 
-    // Phosphor Impact Spot (Bright core + soft radial glow halo)
     const impactSpotGroup = new THREE.Group();
     impactSpotGroup.position.set(SCREEN_BASE_X - 0.015, AXIS_Y, 0);
     impactSpotGroup.rotation.y = -Math.PI / 2;
@@ -886,7 +843,6 @@ export function CathodeRayViewer3D({
     impactCore.position.z = 0.002;
     impactSpotGroup.add(impactHalo, impactCore);
 
-    // 7. Cathode Ray Beam (Core + Outer Plasma Halo) & Flowing Electron Pulses
     const beamGroup = new THREE.Group();
     apparatusGroup.add(beamGroup);
 
@@ -925,12 +881,10 @@ export function CathodeRayViewer3D({
     pulseInstanced.renderOrder = 6;
     apparatusGroup.add(pulseInstanced);
 
-    // 8. Toggleable 3D E & B Field Vector Overlays
     const fieldGroup = new THREE.Group();
     fieldGroup.position.set(0, AXIS_Y, 0);
     apparatusGroup.add(fieldGroup);
 
-    // 9. Evacuated Glass Cathode Ray Tube Envelope (Rendered last for clean internal transparency)
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0xdbeafe,
       roughness: 0.05,
@@ -950,7 +904,6 @@ export function CathodeRayViewer3D({
     glassEnvelope.renderOrder = 10;
     apparatusGroup.add(glassEnvelope);
 
-    // Subtle specular glass rim ring around the phosphor face bezel
     const bellRim = new THREE.Mesh(
       new THREE.TorusGeometry(1.06, 0.018, 12, 64),
       new THREE.MeshStandardMaterial({
@@ -977,13 +930,11 @@ export function CathodeRayViewer3D({
         physics: phys,
       } = propsRef.current;
 
-      // Update cathode cap metal & filament glow intensity
       cathodeCapMat.color.setHex(getCathodeMetalColor(cMat));
       const vaccNorm = THREE.MathUtils.clamp((vacc - 500) / 2500, 0, 1);
       filamentMat.emissiveIntensity = 1.4 + vaccNorm * 2.1;
       filamentLight.intensity = 0.8 + vaccNorm * 1.4;
 
-      // Update plate colors & subtle glow based on polarity
       if (vp > 0) {
         topPlateMat.color.setHex(0xdc2626);
         topPlateMat.emissive.setHex(0x7f1d1d);
@@ -1005,12 +956,10 @@ export function CathodeRayViewer3D({
         bottomPlateMat.emissiveIntensity = 0;
       }
 
-      // Subtle energized sheen on Helmholtz coils when B is nonzero
       const bNorm = Math.min(1, Math.abs(bMt) / 2.5);
       coilRingMat.emissive.setHex(bMt >= 0 ? 0x1d4ed8 : 0x0284c7);
       coilRingMat.emissiveIntensity = bNorm * 0.16;
 
-      // Build exact 3D trajectory points
       const trajPts: THREE.Vector3[] = [
         new THREE.Vector3(CATHODE_X + 0.06, AXIS_Y, 0),
         new THREE.Vector3(ANODE_1_X, AXIS_Y, 0),
@@ -1075,7 +1024,6 @@ export function CathodeRayViewer3D({
       beamHaloMesh.renderOrder = 5;
       beamGroup.add(beamCoreMesh, beamHaloMesh);
 
-      // Update phosphor impact spot & green bounce light
       impactSpotGroup.position.set(hitX - 0.015, hitY, 0);
       impactLight.position.set(hitX - 0.12, hitY, 0);
       if (interceptedOnPlate) {
@@ -1089,7 +1037,6 @@ export function CathodeRayViewer3D({
         impactLight.intensity = 1.45 + vaccNorm * 0.7;
       }
 
-      // Rebuild 3D E and B field vector arrows cleanly
       while (fieldGroup.children.length > 0) {
         const child = fieldGroup.children[0];
         fieldGroup.remove(child);
@@ -1167,7 +1114,6 @@ export function CathodeRayViewer3D({
         const delta = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        // Smooth camera preset transition
         if (transitionActive) {
           camera.position.x = THREE.MathUtils.damp(camera.position.x, camTargetPos.x, 6.5, delta);
           camera.position.y = THREE.MathUtils.damp(camera.position.y, camTargetPos.y, 6.5, delta);
@@ -1185,7 +1131,6 @@ export function CathodeRayViewer3D({
           }
         }
 
-        // Advance flowing electron wave-packets along exact trajectory
         if (!prefersReducedMotion) {
           const speedScale = 0.55 + (propsRef.current.acceleratingVoltage / 3000) * 0.85;
           streamPhase = (streamPhase + delta * speedScale) % 1;
@@ -1306,7 +1251,6 @@ export function CathodeRayViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar (Opaque Slate Bar, No Overlays/Blur Over Canvas) */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="cathode-cam-preset" className="text-[11px] font-medium text-slate-400">

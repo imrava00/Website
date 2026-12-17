@@ -12,7 +12,7 @@ export interface KineticsViewer3DProps {
   temperatureK: number;
   solutionHex: string;
   solutionOpacity: number;
-  gasFraction: number; // 0 to 1 for syringe plunger displacement (H2O2 decomposition)
+  gasFraction: number;
   hasGasSyringe: boolean;
   isRunning: boolean;
   reactionTitle: string;
@@ -48,7 +48,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     target: new THREE.Vector3(1.38, 0.48, 0.28),
   },
 };
-
 
 function createChronometerScreen(maxAniso: number): {
   texture: THREE.CanvasTexture;
@@ -228,7 +227,6 @@ export function KineticsViewer3D({
     rimLight.position.set(-4.0, 3.8, -3.5);
     scene.add(rimLight);
 
-    // Benchtop
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.4, 8),
@@ -280,7 +278,6 @@ export function KineticsViewer3D({
       ior: 1.47,
     });
 
-    // --- Thermostatted Magnetic Stirrer Plate & Jacketed Flask at (-0.32, 0, 0) ---
     const reactorGroup = new THREE.Group();
     reactorGroup.position.set(-0.32, 0, 0);
     scene.add(reactorGroup);
@@ -301,7 +298,6 @@ export function KineticsViewer3D({
     topPlaten.position.set(0, 0.29, 0);
     reactorGroup.add(topPlaten);
 
-    // Reactor Flask (flat-bottom round cylinder + neck)
     const flaskWall = new THREE.Mesh(
       new THREE.CylinderGeometry(0.58, 0.58, 1.25, 36, 1, true),
       glassMat
@@ -320,7 +316,6 @@ export function KineticsViewer3D({
     flaskNeck.position.set(0, 1.78, 0);
     reactorGroup.add(flaskNeck);
 
-    // Rubber stopper + gas outlet tube
     const stopper = new THREE.Mesh(
       new THREE.CylinderGeometry(0.19, 0.15, 0.16, 20),
       new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.75 })
@@ -328,13 +323,11 @@ export function KineticsViewer3D({
     stopper.position.set(0, 1.98, 0);
     reactorGroup.add(stopper);
 
-    // Spinning magnetic stir bar at bottom of flask
     const stirBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.036, 0.26, 8, 16), ptfeMat);
     stirBar.rotation.z = Math.PI / 2;
     stirBar.position.set(0, 0.41, 0);
     reactorGroup.add(stirBar);
 
-    // Dynamic Solution Column inside Flask
     const solutionMat = new THREE.MeshPhysicalMaterial({
       color: 0xe0f2fe,
       roughness: 0.12,
@@ -347,7 +340,6 @@ export function KineticsViewer3D({
     solutionMesh.position.set(0, 0.8, 0);
     reactorGroup.add(solutionMesh);
 
-    // O2 bubbles for H2O2 catalytic decomposition
     const bubbles: BubbleDot[] = [];
     const bubbleGeo = new THREE.SphereGeometry(0.024, 8, 8);
     const bubbleMat = new THREE.MeshPhysicalMaterial({
@@ -369,7 +361,6 @@ export function KineticsViewer3D({
       });
     }
 
-    // --- Graduated Horizontal Gas Syringe on Left Stand ---
     const syringeGroup = new THREE.Group();
     scene.add(syringeGroup);
 
@@ -415,7 +406,6 @@ export function KineticsViewer3D({
     plungerCap.position.set(-1.2, 0, 0);
     plungerGroup.add(plungerCap);
 
-    // Delivery tubing connecting flask stopper -> syringe nozzle
     const deliveryCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-0.32, 2.04, 0),
       new THREE.Vector3(-0.22, 2.42, 0),
@@ -434,7 +424,6 @@ export function KineticsViewer3D({
       )
     );
 
-    // --- Sloped Digital Chronometer Console at (1.38, 0, 0.28) (flush screen geometry) ---
     const consoleGroup = new THREE.Group();
     consoleGroup.position.set(1.38, 0, 0.28);
     consoleGroup.rotation.y = -0.32;
@@ -545,12 +534,10 @@ export function KineticsViewer3D({
 
         stirBar.rotation.y += dt * (p.isRunning ? 14 : 6);
 
-        // Gas syringe plunger moves left (-0.35 -> -1.45) as O2 gas evolves
         const targetPlungerX = -0.35 - p.gasFraction * 1.1;
         currentPlungerX += (targetPlungerX - currentPlungerX) * Math.min(1, dt * 8);
         plungerGroup.position.x = currentPlungerX;
 
-        // O2 bubbles during H2O2 decomposition
         const showBubbles = p.hasGasSyringe && p.gasFraction > 0.01 && p.gasFraction < 0.985;
         for (let i = 0; i < bubbles.length; i += 1) {
           const b = bubbles[i];
@@ -687,7 +674,6 @@ export function KineticsViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="kinetics-cam-preset" className="text-[11px] font-medium text-slate-400">

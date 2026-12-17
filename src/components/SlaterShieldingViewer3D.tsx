@@ -64,7 +64,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-// Revolved cutaway angular span: leaves front-right wedge (0 .. 110 deg) open toward viewer
 const CUT_PHI_START = (108 * Math.PI) / 180;
 const CUT_PHI_END = (358 * Math.PI) / 180;
 
@@ -122,7 +121,6 @@ function createBenchPolarTexture(maxAniso: number): THREE.CanvasTexture {
     const cy = 512;
     ctx.clearRect(0, 0, 1024, 1024);
 
-    // Subtle radial coordinate rings on light bench
     const grad = ctx.createRadialGradient(cx, cy, 30, cx, cy, 480);
     grad.addColorStop(0, 'rgba(37, 99, 235, 0.08)');
     grad.addColorStop(0.6, 'rgba(148, 163, 184, 0.06)');
@@ -156,10 +154,6 @@ function createBenchPolarTexture(maxAniso: number): THREE.CanvasTexture {
   return tex;
 }
 
-/**
- * Builds a smooth 250-degree revolved cutaway solid with closed planar cross-section caps
- * from a radial height profile y(r).
- */
 function buildCutawayRevolvedSolid(
   rSamples: number[],
   yTopSamples: number[],
@@ -175,7 +169,6 @@ function buildCutawayRevolvedSolid(
   const nR = rSamples.length;
   const nPhi = 54;
 
-  // 1. Top curved surface of revolution
   const topPositions: number[] = [];
   const topColors: number[] = [];
   const topIndices: number[] = [];
@@ -248,7 +241,6 @@ function buildCutawayRevolvedSolid(
   topMesh.renderOrder = opacity < 0.95 ? 8 : 4;
   grp.add(topMesh);
 
-  // 2. Closed planar cross-section faces at phiStart & phiEnd + bold profile outline
   const buildCutWall = (phi: number) => {
     const cosP = Math.cos(phi);
     const sinP = Math.sin(phi);
@@ -409,7 +401,6 @@ export function SlaterShieldingViewer3D({
     fillLight.position.set(-4.5, 2.8, -3.5);
     scene.add(fillLight);
 
-    // Calibrated polar coordinate disc at y = -0.01
     const benchTex = createBenchPolarTexture(maxAniso);
     const benchDisc = new THREE.Mesh(
       new THREE.CircleGeometry(3.2, 64),
@@ -468,7 +459,6 @@ export function SlaterShieldingViewer3D({
         rGrid.push(0.08 + (i / radialSamples) * (rMaxWorld - 0.08));
       }
 
-      // 1. Central Nuclear Potential Spine (+Z axis column at r = 0, no Rutherford balls)
       const spineHeight = 0.85 + Math.min(0.85, p.atomicNumber * 0.018);
       const spineMat = new THREE.MeshStandardMaterial({
         color: 0x1e293b,
@@ -493,9 +483,7 @@ export function SlaterShieldingViewer3D({
       spineTip.position.y = spineHeight + 0.08;
       stageGroup.add(spineTip);
 
-      // 2. Upper Positive Relief (y >= 0): Revolved 250-deg Cutaway Radial Probability Ridges
       if (showDensity) {
-        // Core & inner screening shells (amber/terracotta wave ridges)
         const screeningShells = p.shells.filter((sh) => !sh.isTarget && sh.weight > 0);
         for (let sIdx = 0; sIdx < screeningShells.length; sIdx += 1) {
           const sh = screeningShells[sIdx];
@@ -516,7 +504,6 @@ export function SlaterShieldingViewer3D({
           stageGroup.add(solid);
         }
 
-        // Probed Slater Orbital Wavefunction Ridge (cobalt-blue cutaway solid)
         const targetAmp = 1.15;
         const yTarget = rGrid.map(
           (r) => targetAmp * evalStoDensity(r, rScreened, targetShell?.nStar ?? 2)
@@ -534,7 +521,6 @@ export function SlaterShieldingViewer3D({
         );
         stageGroup.add(targetRidge);
 
-        // Unscreened Bare-Nucleus Reference Ridge (amber wireframe ghost shifted inward to r_bare)
         if (p.showBareRef && p.sigma > 0.1) {
           const yBare = rGrid.map(
             (r) => targetAmp * 0.96 * evalStoDensity(r, rBare, targetShell?.nStar ?? 2)
@@ -552,7 +538,6 @@ export function SlaterShieldingViewer3D({
           );
           stageGroup.add(bareGhost);
 
-          // Highlighted bare radial curve along front cut plane (phiEnd)
           const bareCutPts = rGrid.map(
             (r, idx) =>
               new THREE.Vector3(Math.cos(CUT_PHI_END) * r, yBare[idx], Math.sin(CUT_PHI_END) * r)
@@ -566,7 +551,6 @@ export function SlaterShieldingViewer3D({
         }
       }
 
-      // 3. Lower Negative Relief (y <= 0): 3D Screened V_eff(r) vs Bare V_bare(r) Potential Well
       const evalPotentialY = (r: number, zVal: number) => {
         const scale = Math.max(0.2, zVal) / Math.max(1, p.atomicNumber);
         const drop = scale * (1 / (r + 0.34) - 1 / (rMaxWorld + 0.34)) * 0.92;
@@ -620,11 +604,9 @@ export function SlaterShieldingViewer3D({
         }
       }
 
-      // 4. Cutaway Cross-Section Alignment Guides (linking r_bare -> r_max and P(r) -> V_eff(r))
       const cutCos = Math.cos(CUT_PHI_END);
       const cutSin = Math.sin(CUT_PHI_END);
 
-      // Screened peak marker pin
       const topPeakY = showDensity ? 1.15 : 0.04;
       const botWellY = showPotential ? evalPotentialY(rScreened, p.zEff) : -0.02;
       const peakPinGeo = new THREE.BufferGeometry().setFromPoints([
@@ -654,7 +636,6 @@ export function SlaterShieldingViewer3D({
         stageGroup.add(wellNode);
       }
 
-      // Bare reference pin + outward shift indicator on the equatorial plane
       if (p.showBareRef && p.sigma > 0.1 && rScreened - rBare > 0.12) {
         const bareTopY = showDensity ? 1.1 : 0.04;
         const bareBotY = showPotential ? evalPotentialY(rBare, p.atomicNumber) : -0.02;
@@ -669,7 +650,6 @@ export function SlaterShieldingViewer3D({
           )
         );
 
-        // Equatorial arc connecting bare peak to screened peak in the cutaway wedge
         const arcPts: THREE.Vector3[] = [];
         for (let i = 0; i <= 24; i += 1) {
           const a = CUT_PHI_END + (i / 24) * (Math.PI * 0.24);
@@ -683,7 +663,6 @@ export function SlaterShieldingViewer3D({
         );
       }
 
-      // 5. Crisp Light-Theme Sprite Callouts
       if (p.showLabels) {
         const ionTxt =
           p.charge === 0
@@ -881,7 +860,6 @@ export function SlaterShieldingViewer3D({
         className="relative h-[400px] w-full cursor-grab active:cursor-grabbing sm:h-[450px]"
         aria-label="Interactive 3D Slater radial density and Coulomb potential topography cutaway"
       >
-        {/* Minimal Top-Left Key */}
         <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200/90 bg-white/92 px-3 py-1.5 text-[11px] text-slate-700 shadow-xs dark:border-slate-700/90 dark:bg-slate-900/92 dark:text-slate-200">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <span className="h-2.5 w-2.5 rounded-xs bg-blue-700 dark:bg-blue-500" />
@@ -911,7 +889,6 @@ export function SlaterShieldingViewer3D({
         )}
       </div>
 
-      {/* Unified Bottom Viewport Dock */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200 bg-white px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5">

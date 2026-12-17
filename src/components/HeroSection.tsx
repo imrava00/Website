@@ -178,7 +178,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 );
               })}
 
-              {/* Previous / Next Controls */}
               <button
                 type="button"
                 onClick={goToPrev}
@@ -197,7 +196,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              {/* Measured Scrim & Slide Indicators */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3.5 pt-10">
                 <p className="text-xs font-medium text-white/95 sm:text-[13px]">
                   <span>{currentSlide.caption}</span>

@@ -119,7 +119,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
   const [metric, setMetric] = useState<TrendMetric>('radius');
   const [axis, setAxis] = useState<TrendAxis>('period');
 
-  // If element lacks a group (f-block lanthanides/actinides), gracefully fall back to period
   const effectiveAxis: TrendAxis = axis === 'group' && element.group === null ? 'period' : axis;
 
   const seriesElements = useMemo(() => {
@@ -151,7 +150,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
   );
   const maxVal = validPoints.length > 0 ? Math.max(...validPoints.map((p) => p.val), 1) : 1;
 
-  // Resized chart geometry for clearer vertical separation and uncluttered labels
   const W = 820;
   const H = 292;
   const padL = 56;
@@ -259,7 +257,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Metric Switcher */}
           <div className="flex items-center gap-1.5">
             <label htmlFor="trend-metric-select" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Property
@@ -278,7 +275,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
             </select>
           </div>
 
-          {/* Period vs Group Dropdown */}
           <div className="flex items-center gap-1.5">
             <label htmlFor="trend-axis-select" className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Slice
@@ -298,7 +294,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
         </div>
       </div>
 
-      {/* Interactive Trend SVG + Side Explanation */}
       <div className="mt-4 grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-stretch">
         <div className="xl:col-span-8 relative flex flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-4 pl-8 dark:border-slate-800 dark:bg-slate-950/70">
           <div className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-medium text-slate-500 whitespace-nowrap dark:text-slate-400">
@@ -310,7 +305,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
             role="img"
             aria-label={`${meta.label} trend across ${scopeLabel}`}
           >
-            {/* Horizontal Gridlines & Y-Axis Ticks */}
             {yTicks.map((tickVal, idx) => {
               const y = toY(tickVal);
               const isZero = idx === 0;
@@ -339,12 +333,10 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
               );
             })}
 
-            {/* Subtle Area Under Curve */}
             {areaPaths.map((d, i) => (
               <path key={`area-${i}`} d={d} fill={meta.fill} className="opacity-45 dark:opacity-20" />
             ))}
 
-            {/* Trend Curve */}
             {segmentPaths.map((d, i) => (
               <path
                 key={i}
@@ -357,7 +349,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
               />
             ))}
 
-            {/* Data Points */}
             {points.map((pt, idx) => {
               const cx = toX(idx);
               const isSelected = pt.el.number === element.number;
@@ -469,7 +460,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
           </svg>
         </div>
 
-        {/* Physical & Periodic Explanation Deck */}
         <div className="xl:col-span-4 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/70">
           <div className="space-y-3">
             <div className="border-b border-slate-200 pb-2.5 dark:border-slate-800">
@@ -493,7 +483,6 @@ export function PeriodicTrendPanel({ element, onSelectElement }: PeriodicTrendPa
             </div>
           </div>
 
-          {/* Selected Element Readout & Range Summary */}
           <div className="border-t border-slate-200 pt-3 text-xs text-slate-700 space-y-1.5 tabular-nums dark:border-slate-800 dark:text-slate-300">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-medium text-slate-500 dark:text-slate-400">

@@ -57,7 +57,6 @@ export function VseprAnalyzerPanel({
 
   const isModified = Math.abs(liveAngle - defaultAngle) >= 0.25;
 
-  // Build Net Dipole vs. Bond Angle curve for adjustable geometries
   const curveData = useMemo(() => {
     if (!angleSpec.adjustable) return null;
     const samples = 48;
@@ -86,7 +85,6 @@ export function VseprAnalyzerPanel({
     []
   );
 
-  // SVG layout constants
   const W = 480;
   const H = 178;
   const padL = 44;
@@ -102,7 +100,6 @@ export function VseprAnalyzerPanel({
 
   return (
     <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-      {/* Header Row */}
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end dark:border-slate-800">
         <div>
           <h3 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
@@ -130,11 +127,8 @@ export function VseprAnalyzerPanel({
         )}
       </div>
 
-      {/* Main 2-Column Content */}
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: Live Slider + Curve + Coulson Metrics */}
         <div className="space-y-4 lg:col-span-6">
-          {/* Angle Slider or Symmetry Lock Notice */}
           <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
             {angleSpec.adjustable ? (
               <div>
@@ -190,7 +184,6 @@ export function VseprAnalyzerPanel({
             )}
           </div>
 
-          {/* SVG Curve or Symmetry Vector Projection */}
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950">
             {curveData ? (
               <>
@@ -213,7 +206,6 @@ export function VseprAnalyzerPanel({
                     role="img"
                     aria-label="Net dipole magnitude as a function of bond angle"
                   >
-                  {/* Baseline & Midlines */}
                   <line
                     x1={padL}
                     y1={toY(0, curveData.maxMag)}
@@ -259,7 +251,6 @@ export function VseprAnalyzerPanel({
                     0
                   </text>
 
-                  {/* Area under curve */}
                   <path
                     d={`${curveData.pts
                       .map(
@@ -280,7 +271,6 @@ export function VseprAnalyzerPanel({
                     fillOpacity="0.1"
                   />
 
-                  {/* Dipole curve path */}
                   <path
                     d={curveData.pts
                       .map(
@@ -297,7 +287,6 @@ export function VseprAnalyzerPanel({
                     strokeLinecap="round"
                   />
 
-                  {/* Equilibrium angle marker */}
                   <line
                     x1={toX(defaultAngle)}
                     y1={padT}
@@ -316,7 +305,6 @@ export function VseprAnalyzerPanel({
                     strokeWidth="1.6"
                   />
 
-                  {/* Active angle vertical guide & dot */}
                   <line
                     x1={toX(liveAngle)}
                     y1={padT}
@@ -335,7 +323,6 @@ export function VseprAnalyzerPanel({
                     strokeWidth="2"
                   />
 
-                  {/* X-axis ticks */}
                   {[0, 0.25, 0.5, 0.75, 1].map((t) => {
                     const ang = angleSpec.min + t * (angleSpec.max - angleSpec.min);
                     return (
@@ -426,7 +413,6 @@ export function VseprAnalyzerPanel({
             )}
           </div>
 
-          {/* 3-Card Live Readout */}
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Net Vector Sum</p>
@@ -487,7 +473,6 @@ export function VseprAnalyzerPanel({
           </div>
         </div>
 
-        {/* Right: Bond Electronegativity Table + Repulsion Benchmarks */}
         <div className="flex flex-col justify-between gap-4 lg:col-span-6">
           <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
             <div className="flex items-center justify-between gap-2">
@@ -560,7 +545,6 @@ export function VseprAnalyzerPanel({
             </div>
           </div>
 
-          {/* Lone-Pair Compression Benchmarks */}
           <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
             <label
               htmlFor="vsepr-benchmark-select"

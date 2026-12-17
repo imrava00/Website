@@ -416,7 +416,6 @@ export function ChemistryToolsSection({
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950">
-      {/* Dedicated Tool Sub-Navigation Bar */}
       {!isOverview && activeTool && (
         <div className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -517,7 +516,6 @@ export function ChemistryToolsSection({
                     aria-label="Quick experiment and tool switcher"
                     className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,720px)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg sm:left-auto sm:right-0 dark:border-slate-700 dark:bg-slate-900"
                   >
-                    {/* Top Search + Mobile Category Switch */}
                     <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                       <div className="relative flex-1 min-w-[180px]">
                         <Search
@@ -555,9 +553,7 @@ export function ChemistryToolsSection({
                       </select>
                     </div>
 
-                    {/* Two-Column Directory Grouped by Chapter */}
                     <div className="mt-3 max-h-[68vh] overflow-y-auto grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {/* Column 1: Lab Simulations */}
                       <div
                         className={`${
                           mobileGroupTab === 'lab' || normalizedQuery ? 'block' : 'hidden sm:block'
@@ -626,7 +622,6 @@ export function ChemistryToolsSection({
                         </div>
                       </div>
 
-                      {/* Column 2: Theoretical Simulations */}
                       <div
                         className={`${
                           mobileGroupTab === 'theoretical' || normalizedQuery
@@ -727,7 +722,6 @@ export function ChemistryToolsSection({
         </div>
       )}
 
-      {/* Tools Hub Overview vs. Dedicated Tool View */}
       {isOverview ? (
         <>
           <PageHeader
@@ -738,7 +732,6 @@ export function ChemistryToolsSection({
 
           <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 dark:border-slate-800 dark:bg-slate-950">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              {/* Category, Chapter, and Sort Dropdowns */}
               <div className="flex flex-wrap items-end gap-3">
                 <div className="flex w-full flex-col gap-1 sm:w-56">
                   <label

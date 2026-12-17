@@ -59,7 +59,7 @@ const TITRATION_SYSTEMS: TitrationSystem[] = [
     titrantFormula: 'HCl',
     titrantTex: '\\mathrm{HCl}',
     equationTex: '\\mathrm{NH_3} + \\mathrm{H_3O^+} \\rightleftharpoons \\mathrm{NH_4^+} + \\mathrm{H_2O}',
-    pKa1: 9.25, // pKa of conjugate acid NH4+
+    pKa1: 9.25,
     kind: 'weak-base',
   },
   {
@@ -124,7 +124,6 @@ const INDICATORS: IndicatorSpec[] = [
 
 const KW = 1.0e-14;
 
-// Exact charge-balance solver via bisection over pH in [0, 14]
 function solveExactPh(
   system: TitrationSystem,
   ca: number,
@@ -149,10 +148,8 @@ function solveExactPh(
       return h + cbDil - oh - caDil * (ka1 / (h + ka1));
     }
     if (system.kind === 'weak-base') {
-      // NH4+ + H+ = OH- + Cl-
       return h + caDil * (h / (h + ka1)) - oh - cbDil;
     }
-    // diprotic weak acid
     const denom = h * h + ka1 * h + ka1 * ka2;
     const negCharge = caDil * ((ka1 * h + 2 * ka1 * ka2) / denom);
     return h + cbDil - oh - negCharge;
@@ -224,7 +221,6 @@ function getIndicatorAppearance(
     };
   }
 
-  // Universal indicator spectrum pH 1..13
   const stops: Array<{ ph: number; rgb: [number, number, number]; label: string }> = [
     { ph: 1, rgb: [220, 38, 38], label: 'Crimson Red' },
     { ph: 3.5, rgb: [249, 115, 22], label: 'Orange' },
@@ -253,9 +249,9 @@ function getIndicatorAppearance(
 export function TitrationSection() {
   const [systemId, setSystemId] = useState<TitrationSystemId>('acetic-naoh');
   const [indicatorId, setIndicatorId] = useState<IndicatorId>('phenolphthalein');
-  const [analyteConc, setAnalyteConc] = useState<number>(0.1); // M
-  const [titrantConc, setTitrantConc] = useState<number>(0.1); // M
-  const [analyteVolMl] = useState<number>(25.0); // mL
+  const [analyteConc, setAnalyteConc] = useState<number>(0.1);
+  const [titrantConc, setTitrantConc] = useState<number>(0.1);
+  const [analyteVolMl] = useState<number>(25.0);
   const [addedVolumeMl, setAddedVolumeMl] = useState<number>(0.0);
   const [autoTitrate, setAutoTitrate] = useState<boolean>(false);
   const [dropTriggerCount, setDropTriggerCount] = useState<number>(0);
@@ -281,7 +277,6 @@ export function TitrationSection() {
     [indicatorId, currentPh]
   );
 
-  // Auto-titrate loop: drips faster far from equivalence, slows to single-drop precision near equivalence
   useEffect(() => {
     if (!autoTitrate) return;
     const timer = window.setInterval(() => {
@@ -315,7 +310,6 @@ export function TitrationSection() {
     setAddedVolumeMl(0);
   };
 
-  // Precompute titration curve polyline up to 50.0 mL
   const curveData = useMemo(() => {
     const plotLeft = 44;
     const plotRight = 564;
@@ -356,7 +350,6 @@ export function TitrationSection() {
     };
   }, [system, analyteConc, analyteVolMl, titrantConc, addedVolumeMl, currentPh]);
 
-  // Qualitative chemical regime label
   const regimeLabel = useMemo(() => {
     if (addedVolumeMl < 0.05) return `Initial $${system.analyteTex}$ Solution`;
     if (Math.abs(addedVolumeMl - eqVol1) < 0.15) return 'First Equivalence Point';
@@ -382,7 +375,6 @@ export function TitrationSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="titration" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -395,9 +387,7 @@ export function TitrationSection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <label htmlFor="tit-system-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -569,7 +559,6 @@ export function TitrationSection() {
           </div>
         </div>
 
-        {/* Right 3D Apparatus + Live Titration Curve */}
         <div className="space-y-5 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -595,7 +584,6 @@ export function TitrationSection() {
             </Viewer3DErrorBoundary>
           </div>
 
-          {/* Live pH vs. Volume Titration Curve */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -617,7 +605,6 @@ export function TitrationSection() {
                 role="img"
                 aria-label="Titration pH curve showing equivalence point and indicator transition band"
               >
-                {/* Indicator Transition Band */}
                 {indicatorId !== 'universal' && (
                   <rect
                     x={curveData.plotLeft}
@@ -631,7 +618,6 @@ export function TitrationSection() {
                   />
                 )}
 
-                {/* Grid Lines (pH 0, 7, 14) */}
                 {[0, 7, 14].map((phTick) => {
                   const y = curveData.toY(phTick);
                   return (
@@ -658,7 +644,6 @@ export function TitrationSection() {
                   );
                 })}
 
-                {/* X-axis Volume Ticks (0..50 mL) */}
                 {[0, 10, 20, 30, 40, 50].map((vTick) => {
                   const x = curveData.toX(vTick);
                   return (
@@ -684,7 +669,6 @@ export function TitrationSection() {
                   );
                 })}
 
-                {/* Axes Frame */}
                 <line
                   x1={curveData.plotLeft}
                   y1={curveData.plotTop}
@@ -702,7 +686,6 @@ export function TitrationSection() {
                   strokeWidth={1.2}
                 />
 
-                {/* Full Reference Curve (faint dashed) */}
                 <polyline
                   points={curveData.fullPolyline}
                   fill="none"
@@ -711,7 +694,6 @@ export function TitrationSection() {
                   strokeWidth={1.6}
                 />
 
-                {/* Active Swept Titration Curve */}
                 {curveData.activePolyline && (
                   <polyline
                     points={curveData.activePolyline}
@@ -722,7 +704,6 @@ export function TitrationSection() {
                   />
                 )}
 
-                {/* Equivalence Volume Vertical Reference(s) */}
                 {eqVol1 <= 50 && (
                   <line
                     x1={curveData.toX(eqVol1)}
@@ -746,7 +727,6 @@ export function TitrationSection() {
                   />
                 )}
 
-                {/* Current Operating Marker */}
                 <circle
                   cx={curveData.toX(addedVolumeMl)}
                   cy={curveData.toY(currentPh)}
@@ -764,7 +744,6 @@ export function TitrationSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>

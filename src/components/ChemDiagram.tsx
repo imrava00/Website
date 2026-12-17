@@ -352,10 +352,6 @@ function MoleculeCard({
   );
 }
 
-// ============================================================================
-// CURATED ORGANIC CHEMISTRY DIAGRAMS
-// ============================================================================
-
 function Ps007ElectrocyclicScheme() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 py-2">
@@ -447,7 +443,6 @@ function Ps007SigmatropicScheme() {
 function Ps009CascadeScheme() {
   return (
     <div className="flex flex-col gap-4 py-2">
-      {/* Row 1 */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         <OclMolecule
           smiles="CCC(=O)N1[C@@H](Cc2ccccc2)COC1=O"
@@ -472,7 +467,6 @@ function Ps009CascadeScheme() {
         <UnknownProduct label="3" />
       </div>
 
-      {/* Row 2 */}
       <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <UnknownProduct label="3" />
         <ReactionArrowBlock
@@ -668,7 +662,6 @@ function Ps022FelkinScheme() {
 function Ps022FelkinSolution() {
   return (
     <div className="flex flex-col gap-3 py-1.5">
-      {/* Row 1: Felkin-Anh pathway */}
       <div className="flex flex-wrap items-center justify-center gap-2.5 px-2 py-1.5">
         <OclMolecule
           smiles="C[C@@H](OCc1ccccc1)C=O"
@@ -690,7 +683,6 @@ function Ps022FelkinSolution() {
         />
       </div>
 
-      {/* Row 2: Cram-Chelate pathway */}
       <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 dark:border-slate-800 px-2 pt-3 pb-1.5">
         <OclMolecule
           smiles="C[C@@H](OCc1ccccc1)C=O"
@@ -970,7 +962,6 @@ function Ps031MobiusTopologyDiagram() {
 
   return (
     <div className="grid grid-cols-1 gap-3 py-1.5 sm:grid-cols-2">
-      {/* Hückel Cylinder */}
       <div className="flex flex-col items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2.5">
         <span className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">
           <KatexInline tex={String.raw`\text{Hückel Ring }(0\text{ half-twists, }4n+2)`} />
@@ -1056,7 +1047,6 @@ function Ps031MobiusTopologyDiagram() {
         </span>
       </div>
 
-      {/* Möbius Strip */}
       <div className="flex flex-col items-center rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/25 dark:bg-emerald-950/25 px-3 py-2.5">
         <span className="text-[11px] font-semibold text-emerald-950 dark:text-emerald-200">
           <KatexInline tex={String.raw`\text{Möbius Ring }(1\text{ half-twist, }4n)`} />

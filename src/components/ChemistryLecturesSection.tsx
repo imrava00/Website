@@ -16,6 +16,7 @@ import {
   Lightbulb,
   List,
   ListChecks,
+  PanelLeft,
   Search,
   X,
 } from 'lucide-react';
@@ -33,7 +34,7 @@ import {
 import type { ChemChapterGroup, ChemSectionEntry } from '../types/chemistryLectures';
 import { CHEM_VISUAL_TITLES, ChemistryLectureVisuals } from './ChemistryLectureVisuals';
 import { KatexInline } from './KatexInline';
-import { LatexDocument, LatexInlineText } from './LatexDocument';
+import { countDisplayEquations, LatexDocument, LatexInlineText } from './LatexDocument';
 import { PageHeader } from './PageHeader';
 import { stripLatex } from '../utils/latexText';
 
@@ -78,7 +79,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
 
   const [lectureMode, setLectureMode] = useState<LectureMode>('notes');
   const [syllabusQuery, setSyllabusQuery] = useState('');
-  const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>({});
   const [tocOpen, setTocOpen] = useState(false);
@@ -157,7 +158,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
         setOpenExampleSolutions({});
         setOpenPracticeHints({});
         setOpenPracticeSolutions({});
-        setMobileIndexOpen(false);
+        setSidebarOpen(false);
       }
     };
     window.addEventListener('hashchange', syncSectionFromHash);
@@ -172,7 +173,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
     try {
       window.localStorage.setItem(STORAGE_KEY_ACTIVE, activeSectionMeta.id);
     } catch {
-      // Ignore storage quota issues
     }
   }, [activeSectionMeta.id]);
 
@@ -184,7 +184,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
     setOpenExampleSolutions({});
     setOpenPracticeHints({});
     setOpenPracticeSolutions({});
-    setMobileIndexOpen(false);
+    setSidebarOpen(false);
     if (
       typeof window !== 'undefined' &&
       window.location.hash.toLowerCase().startsWith('#chemistry-lectures')
@@ -195,8 +195,23 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
   };
 
   useEffect(() => {
+    if (!sidebarOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [sidebarOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (e.key === 'Escape' && sidebarOpen) {
+        e.preventDefault();
+        setSidebarOpen(false);
+        return;
+      }
+      if (sidebarOpen) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -217,7 +232,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [prevSection, nextSection]);
+  }, [prevSection, nextSection, sidebarOpen]);
 
   const toggleChapter = (chapterNum: number) => {
     setExpandedChapters((prev) => ({ ...prev, [chapterNum]: !prev[chapterNum] }));
@@ -236,7 +251,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
       try {
         window.localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify([...next]));
       } catch {
-        // Ignore storage quota issues
       }
       return next;
     });
@@ -267,6 +281,32 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
 
   const workedExamples = activeSection?.workedExamples ?? [];
   const practiceProblems = activeSection?.practiceProblems ?? [];
+
+  const lectureBlockEquationStarts = useMemo(() => {
+    const starts: number[] = [];
+    let nextEq = 1 + countDisplayEquations(activeSection?.overviewTex ?? '', true);
+    for (const block of activeSection?.lectureBlocks ?? []) {
+      starts.push(nextEq);
+      nextEq += countDisplayEquations(block.bodyTex, true);
+    }
+    return starts;
+  }, [activeSection]);
+
+  const workedExampleSolutionStarts = useMemo(
+    () =>
+      workedExamples.map(
+        (example) => 1 + countDisplayEquations(example.promptTex, true)
+      ),
+    [workedExamples]
+  );
+
+  const practiceSolutionStarts = useMemo(
+    () =>
+      practiceProblems.map(
+        (problem) => 1 + countDisplayEquations(problem.promptTex, true)
+      ),
+    [practiceProblems]
+  );
   const allExamplesOpen =
     workedExamples.length > 0 && workedExamples.every((ex) => !!openExampleSolutions[ex.id]);
   const allPracticeSolutionsOpen =
@@ -321,209 +361,276 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
       <PageHeader
         kicker="Chemistry Curriculum"
         title="Chemistry Lectures"
-        description="Structured 28-chapter general chemistry curriculum covering foundational principles and modern applications, from stoichiometry, thermochemistry, and quantum structure to electrochemistry, coordination complexes, and organic and biological chemistry."
+        description="Structured 28-chapter general chemistry curriculum moving from stoichiometry, thermochemistry, and quantum structure to electrochemistry."
         printHidden
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 print:py-2">
-        <div className="mb-4 lg:hidden print:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileIndexOpen((v) => !v)}
-            aria-expanded={mobileIndexOpen}
-            className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
-          >
-            <span className="flex items-center gap-2 min-w-0">
-              <FlaskConical className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-              <span className="truncate">
-                Syllabus Index · § {activeSectionMeta.sectionCode} <LatexInlineText text={activeSectionMeta.title} />
-              </span>
-            </span>
-            <ChevronDown
-              className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
-                mobileIndexOpen ? 'rotate-180' : ''
-              }`}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[276px_minmax(0,1fr)] lg:items-start xl:grid-cols-[296px_minmax(0,1fr)] xl:gap-8">
-          {/* Left Sticky Course Syllabus Tree */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-50 flex print:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Chemistry course chapters and sections"
+        >
+          <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
           <aside
             aria-label="Chemistry course syllabus navigation"
-            className={`${
-              mobileIndexOpen ? 'block' : 'hidden lg:block'
-            } lg:sticky lg:top-20 print:hidden`}
+            className="relative z-10 flex h-full w-[340px] max-w-[88vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
-            <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-              <div className="border-b border-slate-200 p-3.5 dark:border-slate-800">
-                <div className="flex items-center justify-between gap-2 pb-2.5">
-                  <span className="text-[13px] font-semibold text-slate-900 dark:text-slate-100">
-                    Course Contents
-                  </span>
-                  <div className="flex items-center gap-2.5">
-                    {hasAnyExpandedChapter && (
-                      <button
-                        type="button"
-                        onClick={collapseAllChapters}
-                        className="text-xs font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
-                      >
-                        Collapse all
-                      </button>
-                    )}
-                    <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
-                      {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} completed
-                    </span>
-                  </div>
-                </div>
-                <div className="relative">
-                  <Search
-                    className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+            <div className="shrink-0 border-b border-slate-200 p-4 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2 pb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FlaskConical
+                    className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400"
                     aria-hidden="true"
                   />
-                  <input
-                    type="text"
-                    value={syllabusQuery}
-                    onChange={(e) => setSyllabusQuery(e.target.value)}
-                    placeholder="Search stoichiometry, Born–Haber, Nernst, CFT..."
-                    aria-label="Filter chemistry syllabus by topic, law, or section"
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
-                  />
-                  {syllabusQuery && (
+                  <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    Course Contents
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {hasAnyExpandedChapter && (
                     <button
                       type="button"
-                      onClick={() => setSyllabusQuery('')}
-                      aria-label="Clear syllabus search"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
+                      onClick={collapseAllChapters}
+                      className="text-xs font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                     >
-                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      Collapse all
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen(false)}
+                    aria-label="Close chapters sidebar"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
 
-              <nav className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800/80">
-                {filteredChapters.length === 0 ? (
-                  <p className="p-4 text-center text-[13px] text-slate-500 dark:text-slate-400">
-                    No matching sections found.
-                  </p>
-                ) : (
-                  filteredChapters.map((chapter) => {
-                    const isOpen = !!expandedChapters[chapter.number] || normalizedQuery.length > 0;
-                    const containsActive = chapter.number === activeSectionMeta.chapterNumber;
-                    return (
-                      <div key={chapter.number} className="py-1.5">
-                        <button
-                          type="button"
-                          onClick={() => toggleChapter(chapter.number)}
-                          aria-expanded={isOpen}
-                          className={`flex w-full items-start justify-between gap-2 px-3.5 py-2 text-left transition-colors cursor-pointer ${
-                            containsActive
-                              ? 'text-slate-950 dark:text-white'
-                              : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                              <span>Chapter {chapter.number}</span>
-                              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
-                                ·
-                              </span>
-                              <span className="font-normal text-slate-500 dark:text-slate-400">
-                                {chapter.sections.length} sections
-                              </span>
-                              {containsActive && !isOpen && (
-                                <>
-                                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
-                                    ·
-                                  </span>
-                                  <span className="font-semibold text-blue-700 dark:text-blue-400">
-                                    Current
-                                  </span>
-                                </>
-                              )}
-                            </p>
-                            <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
-                              <LatexInlineText text={chapter.title} />
-                            </p>
-                          </div>
-                          {isOpen ? (
-                            <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                          ) : (
-                            <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                          )}
-                        </button>
+              <div className="mb-3 flex items-center justify-between text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                <span>{CHEM_CHAPTER_INDEX.length} chapters</span>
+                <span>
+                  {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} completed
+                </span>
+              </div>
 
-                        {isOpen && (
-                          <div className="pb-1.5">
-                            {chapter.sections.map((section) => {
-                              const isSelected = section.id === activeSectionMeta.id;
-                              const done = completedIds.has(section.id);
-                              const isPublished = section.status === 'published';
-                              const titleMatched =
-                                !normalizedQuery ||
-                                normalizeSearchText(section.title).includes(normalizedQuery) ||
-                                section.sectionCode.toLowerCase().includes(normalizedQuery);
-                              const matchedTerm =
-                                !titleMatched && normalizedQuery
-                                  ? section.searchTerms.find((term) =>
-                                      normalizeSearchText(term).includes(normalizedQuery)
-                                    )
-                                  : undefined;
-
-                              return (
-                                <button
-                                  key={section.id}
-                                  type="button"
-                                  onClick={() => selectSection(section.id)}
-                                  className={`flex w-full items-start gap-2 px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? 'bg-blue-50/85 font-semibold text-blue-900 dark:bg-blue-950/60 dark:text-blue-100'
-                                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-100'
-                                  }`}
-                                >
-                                  <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                                    §{section.sectionCode}
-                                  </span>
-                                  <span className="min-w-0 flex-1 leading-snug">
-                                    <span className="block">
-                                      <LatexInlineText text={section.title} />
-                                    </span>
-                                    {matchedTerm && (
-                                      <span className="mt-0.5 block truncate text-[11px] font-normal text-blue-700 dark:text-blue-400">
-                                        {matchedTerm}
-                                      </span>
-                                    )}
-                                  </span>
-                                  <span className="mt-0.5 shrink-0">
-                                    {done ? (
-                                      <CheckCircle2
-                                        className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
-                                        aria-label="Completed"
-                                      />
-                                    ) : isPublished ? (
-                                      <span
-                                        className="block h-1.5 w-1.5 translate-y-1 rounded-full bg-blue-700 dark:bg-blue-400"
-                                        title="Full lecture available"
-                                      />
-                                    ) : null}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={syllabusQuery}
+                  onChange={(e) => setSyllabusQuery(e.target.value)}
+                  placeholder="Search stoichiometry, Born-Haber, Nernst, CFT..."
+                  aria-label="Filter chemistry syllabus by topic, law, or section"
+                  className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                />
+                {syllabusQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSyllabusQuery('')}
+                    aria-label="Clear syllabus search"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 )}
-              </nav>
+              </div>
             </div>
-          </aside>
 
-          {/* Right Progressive Lecture Manuscript */}
-          <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:p-0">
+            <nav className="flex-1 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800/80">
+              {filteredChapters.length === 0 ? (
+                <p className="p-4 text-center text-[13px] text-slate-500 dark:text-slate-400">
+                  No matching sections found.
+                </p>
+              ) : (
+                filteredChapters.map((chapter) => {
+                  const isOpen = !!expandedChapters[chapter.number] || normalizedQuery.length > 0;
+                  const containsActive = chapter.number === activeSectionMeta.chapterNumber;
+                  return (
+                    <div key={chapter.number} className="py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleChapter(chapter.number)}
+                        aria-expanded={isOpen}
+                        className={`flex w-full items-start justify-between gap-2 px-4 py-2 text-left transition-colors cursor-pointer ${
+                          containsActive
+                            ? 'text-slate-950 dark:text-white'
+                            : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                            <span>Chapter {chapter.number}</span>
+                            <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                              ·
+                            </span>
+                            <span className="font-normal text-slate-500 dark:text-slate-400">
+                              {chapter.sections.length} sections
+                            </span>
+                            {containsActive && !isOpen && (
+                              <>
+                                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                                  ·
+                                </span>
+                                <span className="font-semibold text-blue-700 dark:text-blue-400">
+                                  Current
+                                </span>
+                              </>
+                            )}
+                          </p>
+                          <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
+                            <LatexInlineText text={chapter.title} />
+                          </p>
+                        </div>
+                        {isOpen ? (
+                          <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                        ) : (
+                          <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div className="pb-1.5">
+                          {chapter.sections.map((section) => {
+                            const isSelected = section.id === activeSectionMeta.id;
+                            const done = completedIds.has(section.id);
+                            const isPublished = section.status === 'published';
+                            const titleMatched =
+                              !normalizedQuery ||
+                              normalizeSearchText(section.title).includes(normalizedQuery) ||
+                              section.sectionCode.toLowerCase().includes(normalizedQuery);
+                            const matchedTerm =
+                              !titleMatched && normalizedQuery
+                                ? section.searchTerms.find((term) =>
+                                    normalizeSearchText(term).includes(normalizedQuery)
+                                  )
+                                : undefined;
+
+                            return (
+                              <button
+                                key={section.id}
+                                type="button"
+                                onClick={() => selectSection(section.id)}
+                                className={`flex w-full items-start gap-2 px-4 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-blue-50/85 font-semibold text-blue-900 dark:bg-blue-950/60 dark:text-blue-100'
+                                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-100'
+                                }`}
+                              >
+                                <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                                  §{section.sectionCode}
+                                </span>
+                                <span className="min-w-0 flex-1 leading-snug">
+                                  <span className="block">
+                                    <LatexInlineText text={section.title} />
+                                  </span>
+                                  {matchedTerm && (
+                                    <span className="mt-0.5 block truncate text-[11px] font-normal text-blue-700 dark:text-blue-400">
+                                      {matchedTerm}
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="mt-0.5 shrink-0">
+                                  {done ? (
+                                    <CheckCircle2
+                                      className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                                      aria-label="Completed"
+                                    />
+                                  ) : isPublished ? (
+                                    <span
+                                      className="block h-1.5 w-1.5 translate-y-1 rounded-full bg-blue-700 dark:bg-blue-400"
+                                      title="Full lecture available"
+                                    />
+                                  ) : null}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      <section className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10 print:py-2">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-expanded={sidebarOpen}
+            aria-haspopup="dialog"
+            className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+          >
+            <PanelLeft className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            <span className="shrink-0">Chapters &amp; Sections</span>
+            <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
+              |
+            </span>
+            <span className="hidden truncate font-normal text-slate-600 sm:inline dark:text-slate-300">
+              Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
+              <LatexInlineText text={activeSectionMeta.title} />
+            </span>
+          </button>
+
+          <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+            <span className="hidden sm:inline">
+              {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} completed
+            </span>
+            <div className="inline-flex items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <button
+                type="button"
+                disabled={!prevSection}
+                onClick={() => prevSection && selectSection(prevSection.id)}
+                title={
+                  prevSection
+                    ? stripLatex(`Previous: § ${prevSection.sectionCode} ${prevSection.title}`)
+                    : 'No previous section'
+                }
+                aria-label="Previous section"
+                className="inline-flex h-8 items-center gap-1 px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">
+                  {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
+                </span>
+              </button>
+              <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
+              <button
+                type="button"
+                disabled={!nextSection}
+                onClick={() => nextSection && selectSection(nextSection.id)}
+                title={
+                  nextSection
+                    ? stripLatex(`Next: § ${nextSection.sectionCode} ${nextSection.title}`)
+                    : 'No next section'
+                }
+                aria-label="Next section"
+                className="inline-flex h-8 items-center gap-1 px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <span className="hidden md:inline">
+                  {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
+                </span>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <article className="w-full min-w-0 rounded-xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10 xl:px-12 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:p-0">
             <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -751,7 +858,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                   </div>
                 </div>
 
-                {/* MODE 1: LECTURE NOTES */}
                 {lectureMode === 'notes' && (
                   <div className="mt-6">
                     {tocOpen &&
@@ -818,14 +924,17 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                         </nav>
                       )}
 
-                    {/* Clean Overview + Compact Learning Objectives Disclosure */}
                     <section id="chem-overview" className="scroll-mt-24">
                       {activeSection.overviewTex && (
                         <div>
                           <h3 className="mb-3 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                             Overview
                           </h3>
-                          <LatexDocument source={activeSection.overviewTex} />
+                          <LatexDocument
+                            source={activeSection.overviewTex}
+                            enumerateAllEquations
+                            equationStartNumber={1}
+                          />
                         </div>
                       )}
 
@@ -867,7 +976,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                       )}
                     </section>
 
-                    {activeSection.lectureBlocks?.map((block) => (
+                    {activeSection.lectureBlocks?.map((block, blockIdx) => (
                       <section
                         key={block.id}
                         id={block.id}
@@ -876,7 +985,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                         <h3 className="mb-3.5 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                           <LatexInlineText text={block.heading} />
                         </h3>
-                        <LatexDocument source={block.bodyTex} />
+                        <LatexDocument
+                          source={block.bodyTex}
+                          enumerateAllEquations
+                          equationStartNumber={lectureBlockEquationStarts[blockIdx] ?? 1}
+                        />
                       </section>
                     ))}
 
@@ -904,8 +1017,9 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                         </div>
 
                         <div className="mt-4 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                          {workedExamples.map((example) => {
+                          {workedExamples.map((example, exampleIdx) => {
                             const isOpen = !!openExampleSolutions[example.id];
+                            const solutionStart = workedExampleSolutionStarts[exampleIdx] ?? 1;
                             return (
                               <div key={example.id} className="py-6">
                                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -918,7 +1032,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                                 </div>
 
                                 <div className="mt-3">
-                                  <LatexDocument source={example.promptTex} />
+                                  <LatexDocument
+                                    source={example.promptTex}
+                                    enumerateAllEquations
+                                    equationStartNumber={1}
+                                  />
                                 </div>
 
                                 {example.stepsNote && (
@@ -962,7 +1080,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                                     <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
                                       Step-by-Step Solution
                                     </p>
-                                    <LatexDocument source={example.solutionTex} />
+                                    <LatexDocument
+                                      source={example.solutionTex}
+                                      enumerateAllEquations
+                                      equationStartNumber={solutionStart}
+                                    />
                                   </div>
                                 )}
                               </div>
@@ -992,7 +1114,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                   </div>
                 )}
 
-                {/* MODE 2: PRACTICE PROBLEMS */}
                 {lectureMode === 'practice' && (
                   <div className="mt-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1038,9 +1159,10 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                     </div>
 
                     <div className="mt-6 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                      {practiceProblems.map((problem) => {
+                      {practiceProblems.map((problem, problemIdx) => {
                         const hintOpen = !!openPracticeHints[problem.id];
                         const solOpen = !!openPracticeSolutions[problem.id];
+                        const afterPromptStart = practiceSolutionStarts[problemIdx] ?? 1;
 
                         return (
                           <div key={problem.id} className="py-6">
@@ -1059,7 +1181,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                             </div>
 
                             <div className="mt-3">
-                              <LatexDocument source={problem.promptTex} />
+                              <LatexDocument
+                                source={problem.promptTex}
+                                enumerateAllEquations
+                                equationStartNumber={1}
+                              />
                             </div>
 
                             <div className="mt-4 flex flex-wrap items-center gap-2.5 print:hidden">
@@ -1109,7 +1235,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                                 <p className="mb-1.5 text-[13px] font-bold text-amber-800 dark:text-amber-400">
                                   Hint
                                 </p>
-                                <LatexDocument source={problem.hintTex} />
+                                <LatexDocument
+                                  source={problem.hintTex}
+                                  enumerateAllEquations
+                                  equationStartNumber={afterPromptStart}
+                                />
                               </div>
                             )}
 
@@ -1118,7 +1248,11 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                                 <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
                                   Full Solution
                                 </p>
-                                <LatexDocument source={problem.solutionTex} />
+                                <LatexDocument
+                                  source={problem.solutionTex}
+                                  enumerateAllEquations
+                                  equationStartNumber={afterPromptStart}
+                                />
                               </div>
                             )}
                           </div>
@@ -1142,7 +1276,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                   </div>
                 )}
 
-                {/* MODE 3: FORMULAS & COMMON MISTAKES */}
                 {lectureMode === 'formulas' && (
                   <div className="mt-6 space-y-8">
                     <div>
@@ -1196,7 +1329,6 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
               </>
             )}
 
-            {/* Sequential Section Stepper */}
             <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-slate-800 print:hidden">
               {prevSection ? (
                 <button
@@ -1232,8 +1364,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                 </button>
               )}
             </footer>
-          </article>
-        </div>
+        </article>
       </section>
     </div>
   );

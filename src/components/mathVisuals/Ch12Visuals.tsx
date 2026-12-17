@@ -29,7 +29,6 @@ function SpecGammaFactorialVisual() {
     const mapX = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
     const mapY = (y: number) => padT + ((yMax - y) / (yMax - yMin)) * plotH;
 
-    // Split curve across poles at -3, -2, -1, 0
     const segments: Array<[number, number]> = [
       [-3.55, -3.03],
       [-2.97, -2.03],
@@ -1039,7 +1038,6 @@ function SpecStirlingLaplaceVisual() {
     </div>
   );
 }
-
 
 export default function Ch12Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

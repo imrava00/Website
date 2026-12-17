@@ -12,7 +12,7 @@ interface TaylorVisualConfig {
   id: TaylorPresetId;
   labelTex: string;
   formulaTex: string;
-  radius: number | null; // null => Infinity
+  radius: number | null;
   radiusTex: string;
   xMin: number;
   xMax: number;
@@ -241,7 +241,6 @@ function TaylorApproximationVisual() {
         </div>
       </div>
 
-      {/* Two-zone Interactive Layout: Graph (Left) + Controls (Right) */}
       <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-8">
           <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
@@ -257,7 +256,6 @@ function TaylorApproximationVisual() {
                 </clipPath>
               </defs>
 
-              {/* Horizontal Grid Lines & Y Numeric Ticks */}
               {yTicks.map((val, idx) => {
                 const py = scaleY(val);
                 return (
@@ -283,7 +281,6 @@ function TaylorApproximationVisual() {
                 );
               })}
 
-              {/* Shaded Convergence Window when R = 1 */}
               {cfg.radius !== null && (
                 <g clipPath="url(#taylor-plot-clip)">
                   <rect
@@ -315,7 +312,6 @@ function TaylorApproximationVisual() {
                 </g>
               )}
 
-              {/* Axes Zero Crosshairs */}
               {zeroY >= pad.top && zeroY <= height - pad.bottom && (
                 <line
                   x1={pad.left}
@@ -337,7 +333,6 @@ function TaylorApproximationVisual() {
                 />
               )}
 
-              {/* Clipped Exact & Taylor Curves */}
               <g clipPath="url(#taylor-plot-clip)">
                 {exactPaths.map((d, idx) => (
                   <path
@@ -359,7 +354,6 @@ function TaylorApproximationVisual() {
                   />
                 ))}
 
-                {/* Probe Line & Discrepancy Segment */}
                 <line
                   x1={probePx}
                   y1={pad.top}
@@ -394,7 +388,6 @@ function TaylorApproximationVisual() {
                 )}
               </g>
 
-              {/* Axes Frame */}
               <line
                 x1={pad.left}
                 y1={pad.top}
@@ -412,7 +405,6 @@ function TaylorApproximationVisual() {
                 strokeWidth="1.2"
               />
 
-              {/* X Numeric Ticks */}
               {xTicks
                 .filter((_, idx) => xTicks.length <= 9 || idx % 2 === 0)
                 .map((xv) => (
@@ -433,7 +425,6 @@ function TaylorApproximationVisual() {
               Horizontal axis: evaluation coordinate <KatexInline tex="x" />
             </p>
 
-            {/* KaTeX Legend */}
             <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 px-2 pt-2.5 text-[13px] text-slate-600 dark:border-slate-800 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-emerald-700 dark:border-emerald-400" />
@@ -453,7 +444,6 @@ function TaylorApproximationVisual() {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           <div>
             <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -525,7 +515,6 @@ function TaylorApproximationVisual() {
             />
           </div>
 
-          {/* Numeric Readout Summary */}
           <div className="space-y-2 border-t border-slate-100 pt-3.5 text-[13px] tabular-nums dark:border-slate-800">
             <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
               <span>
@@ -578,7 +567,6 @@ function TaylorApproximationVisual() {
     </div>
   );
 }
-
 
 function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
   const isComparisonMode = visualId === 'convergence-tests-comparison';
@@ -635,7 +623,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
         for (let k = 1; k <= 2400; k += 1) {
           s += (k % 2 === 1 ? 1 : -1) / Math.pow(k, effectiveAltP);
         }
-        // Midpoint correction for alternating decreasing series
         s += 0.5 * ((2401 % 2 === 1 ? 1 : -1) / Math.pow(2401, effectiveAltP));
         approxLimit = s;
       }
@@ -702,7 +689,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
     };
   }, [isComparisonMode, isAlternatingMode, activeR, effectiveP, effectiveAltP, numTerms, dataPoints]);
 
-  // SVG Plot Geometry
   const width = 640;
   const height = 296;
   const pad = { top: 20, right: 24, bottom: 28, left: 52 };
@@ -795,7 +781,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
         </div>
       </div>
 
-      {/* Two-zone Interactive Layout: Graph (Left) + Controls (Right) */}
       <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-8">
           <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
@@ -805,7 +790,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
               aria-label="Coordinate plot of series terms and cumulative partial sums"
               className="h-auto w-full select-none"
             >
-              {/* Horizontal Grid Lines & Y Numeric Ticks */}
               {yTicks.map((val, idx) => {
                 const py = scaleY(val);
                 return (
@@ -831,7 +815,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 );
               })}
 
-              {/* Zero Baseline */}
               {zeroY >= pad.top && zeroY <= height - pad.bottom && (
                 <line
                   x1={pad.left}
@@ -843,7 +826,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 />
               )}
 
-              {/* Leibniz Error Corridor [S_N - |a_{N+1}|, S_N + |a_{N+1}|] */}
               {isAlternatingMode && latestPoint && leibnizNextMag !== null && (
                 (() => {
                   const nextSign = (numTerms + 1) % 2 === 1 ? 1 : -1;
@@ -863,7 +845,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 })()
               )}
 
-              {/* Exact / Asymptotic Limit Line */}
               {limitY !== null && exactLimit !== null && (
                 <line
                   x1={pad.left}
@@ -876,7 +857,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 />
               )}
 
-              {/* Optional Integral Curve in Comparison Mode */}
               {isComparisonMode && (
                 <path
                   d={Array.from({ length: 60 }, (_, idx) => {
@@ -892,7 +872,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 />
               )}
 
-              {/* Individual Terms */}
               {dataPoints.map((pt) => {
                 const px = scaleX(pt.n);
                 const py = scaleY(pt.term);
@@ -913,7 +892,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 );
               })}
 
-              {/* Partial Sum Sequence */}
               <path
                 d={partialPath}
                 fill="none"
@@ -932,7 +910,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 />
               ))}
 
-              {/* Axes Frame */}
               <line
                 x1={pad.left}
                 y1={pad.top}
@@ -950,7 +927,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
                 strokeWidth="1.2"
               />
 
-              {/* X Numeric Ticks */}
               {dataPoints
                 .filter((pt) => numTerms <= 12 || pt.n % 2 === 0 || pt.n === numTerms)
                 .map((pt) => (
@@ -971,7 +947,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
               Horizontal axis: term index <KatexInline tex="n" />
             </p>
 
-            {/* KaTeX Legend */}
             <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 px-2 pt-2.5 text-[13px] text-slate-600 dark:border-slate-800 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-blue-700 bg-white dark:border-blue-400 dark:bg-slate-900" />
@@ -1010,7 +985,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
           </div>
         </div>
 
-        {/* Interactive Parameter Deck */}
         <div className="space-y-4 lg:col-span-4">
           {isAlternatingMode ? (
             <div>
@@ -1225,7 +1199,6 @@ function SeriesPartialSumsVisual({ visualId }: { visualId: SectionVisualId }) {
             />
           </div>
 
-          {/* Numeric Readout Summary */}
           <div className="space-y-2 border-t border-slate-100 pt-3.5 text-[13px] tabular-nums dark:border-slate-800">
             <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
               <span>

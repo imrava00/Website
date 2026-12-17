@@ -22,10 +22,10 @@ export interface DewarChattViewer3DProps {
   metalColorHex: string;
   substituentId: DcdSubstituentId;
   substituentColorHex: string;
-  ccLengthAng: number; // ~1.337 to 1.535 A
-  bendBackDeg: number; // ~2.5 to 39 deg
-  sigmaWeight: number; // 0 to 1
-  backbondWeight: number; // 0 to 1
+  ccLengthAng: number;
+  bendBackDeg: number;
+  sigmaWeight: number;
+  backbondWeight: number;
   orbitalView: DcdOrbitalView;
   showFlowArrows: boolean;
 }
@@ -60,7 +60,6 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-// Module-scope scratch math objects to prevent GC churn
 const _dir = new THREE.Vector3();
 const _yAxis = new THREE.Vector3(0, 1, 0);
 const _subTarget = new THREE.Vector3();
@@ -96,7 +95,6 @@ function createCompactLobeGeometry(radius = 0.28, length = 0.92): THREE.LatheGeo
   return geo;
 }
 
-// Grid parameters for real MO wavefunction SurfaceNets extraction
 const NX = 42;
 const NY = 32;
 const NZ = 22;
@@ -162,12 +160,10 @@ function computeDcdOrbitalFields(
         const env1 = Math.exp(-alphaC * r1_2);
         const env2 = Math.exp(-alphaC * r2_2);
 
-        // Channel 1: sigma donation (alkene pi -> metal d_sigma along x-axis)
         const dSigma = (1.35 * xm2 - 0.52 * (y2 + z2)) * envM;
         const alkPi = -xc * (env1 + env2);
         sigmaField[idx] = wSigPi * alkPi + wSigD * dSigma;
 
-        // Channel 2: pi backbonding (metal d_xy -> alkene pi* with pyramidalization tilt)
         const dXy = 2.55 * xm * y * envM;
         const pC1 = (xc * u1x + yc1 * u1y) * env1;
         const pC2 = -(xc * u2x + yc2 * u2y) * env2;
@@ -196,7 +192,6 @@ function buildPhosphineGroup(
   orientBondCylinder(mpBond, metalPos, ligandPos);
   g.add(mpBond);
 
-  // Outward vector away from metal for 3 phenyl/alkyl caps
   const out = new THREE.Vector3().subVectors(ligandPos, metalPos).normalize();
   const ref = Math.abs(out.y) < 0.85 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
   const perp1 = new THREE.Vector3().crossVectors(out, ref).normalize();
@@ -350,7 +345,6 @@ export function DewarChattViewer3D({
     rimLight.position.set(-4.5, 3.0, -3.8);
     scene.add(rimLight);
 
-    // Subtle dark studio floor grid & contact shadow
     const gridHelper = new THREE.GridHelper(6.6, 12, 0x1e293b, 0x172033);
     gridHelper.position.set(-0.15, -1.68, 0);
     scene.add(gridHelper);
@@ -372,7 +366,6 @@ export function DewarChattViewer3D({
     shadowPlane.position.set(-0.1, -1.67, 0);
     scene.add(shadowPlane);
 
-    // Subtle Metal-Alkene XY orbital mirror plane guide
     const planeRing = new THREE.Mesh(
       new THREE.RingGeometry(1.88, 1.9, 64),
       new THREE.MeshBasicMaterial({
@@ -399,7 +392,6 @@ export function DewarChattViewer3D({
     metalSphere.castShadow = true;
     complexGroup.add(metalSphere);
 
-    // Shared CPK materials
     const bondGreyMat = new THREE.MeshStandardMaterial({
       color: 0xcbd5e1,
       roughness: 0.36,
@@ -436,7 +428,6 @@ export function DewarChattViewer3D({
       metalness: 0.12,
     });
 
-    // Dynamic Ancillary Ligand Scaffold Group
     const ancillaryGroup = new THREE.Group();
     complexGroup.add(ancillaryGroup);
 
@@ -449,7 +440,6 @@ export function DewarChattViewer3D({
 
       const id = propsRef.current.presetId;
       if (id === 'zeise') {
-        // Square-planar PtCl3^- in XZ plane (perpendicular to upright C=C along Y)
         const cls = [
           new THREE.Vector3(-2.42, 0, 0),
           new THREE.Vector3(-1.02, 0, 1.38),
@@ -467,7 +457,6 @@ export function DewarChattViewer3D({
           ancillaryGroup.add(sph, stick);
         }
       } else if (id === 'pt-tcne' || id === 'ni-ethylene') {
-        // Trigonal-planar d10 ML2(alkene): two PR3 ligands coplanar in XY plane
         const pPositions = [
           new THREE.Vector3(-1.95, 1.12, 0),
           new THREE.Vector3(-1.95, -1.12, 0),
@@ -484,7 +473,6 @@ export function DewarChattViewer3D({
           );
         }
       } else if (id === 'vaska-c2f4') {
-        // 5-coordinate IrCl(CO)(PPh3)2(C2F4): axial PPh3 along +/-Z, equatorial Cl & CO in XY
         for (const zSign of [1, -1]) {
           ancillaryGroup.add(
             buildPhosphineGroup(
@@ -516,7 +504,6 @@ export function DewarChattViewer3D({
           )
         );
       } else {
-        // [Cu(bpy)(C2H4)]+: bidentate chelating bipyridine in XZ plane
         const n1 = new THREE.Vector3(-2.08, 0, 0.78);
         const n2 = new THREE.Vector3(-2.08, 0, -0.78);
         const cBridge1 = new THREE.Vector3(-2.72, 0, 0.42);
@@ -552,14 +539,12 @@ export function DewarChattViewer3D({
       }
     };
 
-    // Alkene Carbons C1 (top) & C2 (bottom)
     const c1Sphere = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), carbonMat);
     const c2Sphere = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), carbonMat);
     c1Sphere.castShadow = true;
     c2Sphere.castShadow = true;
     complexGroup.add(c1Sphere, c2Sphere);
 
-    // Double-bond C=C cylinders
     const ccBondA = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 14), bondGreyMat);
     const ccBondBMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
@@ -570,7 +555,6 @@ export function DewarChattViewer3D({
     const ccBondB = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 1, 14), ccBondBMat);
     complexGroup.add(ccBondA, ccBondB);
 
-    // Metallocyclopropane M-C1 and M-C2 backbond links
     const mcBondMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       emissive: 0x0284c7,
@@ -583,7 +567,6 @@ export function DewarChattViewer3D({
     const mcBond2 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 14), mcBondMat);
     complexGroup.add(mcBond1, mcBond2);
 
-    // 4 Alkene Substituents X (with optional extension tips for -CN / -CH3)
     const subMat = new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
       roughness: 0.32,
@@ -611,9 +594,6 @@ export function DewarChattViewer3D({
       subTipBonds.push(tb);
     }
 
-    // =========================================================================
-    // ORBITAL ISOSURFACES (Dual-Channel Translucent Lobes + SurfaceNets)
-    // =========================================================================
     const orbitalSurfaceGroup = new THREE.Group();
     complexGroup.add(orbitalSurfaceGroup);
 
@@ -660,7 +640,6 @@ export function DewarChattViewer3D({
       side: THREE.DoubleSide,
     });
 
-    // Channel 1: Metal d_sigma (with yz-torus belt) + Alkene pi bonding cloud
     const sigmaCoreGroup = new THREE.Group();
     complexGroup.add(sigmaCoreGroup);
 
@@ -672,7 +651,6 @@ export function DewarChattViewer3D({
     dSigBack.position.copy(metalPos);
     dSigBack.rotation.z = Math.PI / 2;
 
-    // Characteristic negative yz-plane toroidal collar of d_sigma (d_x2-y2 / d_z2 symmetry)
     const dSigTorus = new THREE.Mesh(
       new THREE.TorusGeometry(0.42, 0.115, 16, 36),
       sigmaCoreNegMat
@@ -690,11 +668,9 @@ export function DewarChattViewer3D({
     );
     sigmaCoreGroup.add(dSigIn, dSigBack, dSigTorus, alkPiCoreIn, alkPiCoreOut);
 
-    // Channel 2: Metal d_pi (d_xy cloverleaf) + Tilted Alkene pi* lobes
     const piBackCoreGroup = new THREE.Group();
     complexGroup.add(piBackCoreGroup);
 
-    // 4 cloverleaf lobes on metal (+TR, -BR, -TL, +BL)
     const dXyTR = new THREE.Mesh(lobeGeo, piBackPosMat);
     dXyTR.position.copy(metalPos);
     dXyTR.rotation.z = -Math.PI / 4;
@@ -711,7 +687,6 @@ export function DewarChattViewer3D({
     dXyTL.position.copy(metalPos);
     dXyTL.rotation.z = Math.PI / 4;
 
-    // C1 & C2 pyramidalized p_x lobes forming alkene pi*
     const c1PiStarIn = new THREE.Mesh(lobeGeo, piBackPosMat);
     const c1PiStarOut = new THREE.Mesh(lobeGeo, piBackNegMat);
     const c2PiStarIn = new THREE.Mesh(lobeGeo, piBackNegMat);
@@ -728,14 +703,10 @@ export function DewarChattViewer3D({
       c2PiStarOut
     );
 
-    // Preallocated scalar grids for SurfaceNets
     const gridLen = (NX + 1) * (NY + 1) * (NZ + 1);
     const sigmaField = new Float32Array(gridLen);
     const backField = new Float32Array(gridLen);
 
-    // =========================================================================
-    // REWORKED SYNERGISTIC ELECTRON-DENSITY PULSES & CURVED FLUX STREAMS
-    // =========================================================================
     const fluxGroup = new THREE.Group();
     complexGroup.add(fluxGroup);
 
@@ -804,13 +775,11 @@ export function DewarChattViewer3D({
       return { curve, guideLine, pulses };
     };
 
-    // 2 inward sigma-donation arcs (upper & lower pi cloud -> metal d_sigma)
     const sigmaStreams: FluxStream[] = [
       createFluxStream(sigHeadMat, sigTailMat, 0x38bdf8, 2),
       createFluxStream(sigHeadMat, sigTailMat, 0x38bdf8, 2),
     ];
 
-    // 2 outward pi-backbonding arcs (metal d_xy -> upper & lower alkene pi*)
     const backStreams: FluxStream[] = [
       createFluxStream(backHeadMat, backTailMat, 0x2dd4bf, 3),
       createFluxStream(backHeadMat, backTailMat, 0x2dd4bf, 3),
@@ -837,7 +806,6 @@ export function DewarChattViewer3D({
       const p = propsRef.current;
       metalMat.color.set(p.metalColorHex);
 
-      // Map C=C length (1.337 - 1.535 A) cleanly into scene units (halfSpan 0.56 -> 0.74)
       const ccHalf = 0.56 + ((p.ccLengthAng - 1.337) / 0.198) * 0.18;
       const alkX = 0.86 - p.backbondWeight * 0.11;
       c1Pos.set(alkX, ccHalf, 0);
@@ -845,7 +813,6 @@ export function DewarChattViewer3D({
       c1Sphere.position.copy(c1Pos);
       c2Sphere.position.copy(c2Pos);
 
-      // C=C double bond rods
       ccA1.set(alkX - 0.048, ccHalf, 0);
       ccA2.set(alkX - 0.048, -ccHalf, 0);
       ccB1.set(alkX + 0.056, ccHalf, 0);
@@ -859,13 +826,11 @@ export function DewarChattViewer3D({
       );
       ccBondBMat.opacity = Math.max(0.1, 0.9 - p.backbondWeight * 0.78);
 
-      // M-C metallocyclopropane bonds grow thicker as backbonding increases
       const mcScale = 0.35 + p.backbondWeight * 0.95;
       orientBondCylinder(mcBond1, metalPos, c1Pos, mcScale);
       orientBondCylinder(mcBond2, metalPos, c2Pos, mcScale);
       mcBondMat.opacity = 0.22 + p.backbondWeight * 0.68;
 
-      // Substituent colors & geometry
       const isCn = p.substituentId === 'cn';
       const isMe = p.substituentId === 'me';
       subMat.color.set(isCn || isMe ? '#334155' : p.substituentColorHex);
@@ -906,7 +871,6 @@ export function DewarChattViewer3D({
         }
       }
 
-      // 1. Update sigma-donation orbital lobes (d_sigma + alkene pi cloud)
       const sigScale = 0.72 + p.sigmaWeight * 0.52;
       dSigIn.scale.set(0.78 * sigScale, 1.06 * sigScale, 0.78 * sigScale);
       dSigBack.scale.set(0.62 * sigScale, 0.84 * sigScale, 0.62 * sigScale);
@@ -921,7 +885,6 @@ export function DewarChattViewer3D({
       sigmaCoreNegMat.opacity = p.orbitalView === 'both' ? 0.1 + p.sigmaWeight * 0.12 : 0.16 + p.sigmaWeight * 0.18;
       sigmaCoreGroup.visible = p.orbitalView === 'both' || p.orbitalView === 'sigma';
 
-      // 2. Update pi-backbonding orbital lobes (metal d_xy + pyramidalized C1/C2 pi* orbitals)
       const backScale = 0.7 + p.backbondWeight * 0.56;
       const tilt = alphaRad * 0.58;
       dXyTR.scale.set(0.76 * backScale, 1.02 * backScale, 0.76 * backScale);
@@ -950,7 +913,6 @@ export function DewarChattViewer3D({
       piBackNegMat.opacity = p.orbitalView === 'both' ? 0.16 + p.backbondWeight * 0.2 : 0.22 + p.backbondWeight * 0.24;
       piBackCoreGroup.visible = p.orbitalView === 'both' || p.orbitalView === 'pi-back';
 
-      // 3. Refresh curved synergistic flux stream paths
       const midX = (metalPos.x + alkX) * 0.5;
       refreshStreamGeometry(sigmaStreams[0], [
         new THREE.Vector3(alkX - 0.14, 0.36, 0.12),
@@ -974,7 +936,6 @@ export function DewarChattViewer3D({
         new THREE.Vector3(alkX - 0.04, -(ccHalf + 0.16), -0.04),
       ]);
 
-      // 4. Rebuild smooth quantum SurfaceNets wireframe orbital contours
       while (orbitalSurfaceGroup.children.length > 0) {
         const ch = orbitalSurfaceGroup.children[0];
         orbitalSurfaceGroup.remove(ch);
@@ -1131,7 +1092,6 @@ export function DewarChattViewer3D({
       const showBackFlow =
         p.showFlowArrows && (p.orbitalView === 'both' || p.orbitalView === 'pi-back');
 
-      // Update inward sigma donation pulse streams
       const sigSpeed = 0.42 + p.sigmaWeight * 0.48;
       const sigPulseScale = 0.72 + p.sigmaWeight * 0.48;
       (sigTailMat as THREE.MeshBasicMaterial).opacity = 0.45 + p.sigmaWeight * 0.45;
@@ -1163,7 +1123,6 @@ export function DewarChattViewer3D({
         });
       }
 
-      // Update outward pi-backbonding pulse streams
       const backSpeed = 0.34 + p.backbondWeight * 0.62;
       const backPulseScale = 0.7 + p.backbondWeight * 0.55;
       (backTailMat as THREE.MeshBasicMaterial).opacity = 0.42 + p.backbondWeight * 0.5;
@@ -1322,7 +1281,6 @@ export function DewarChattViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="dcd-cam-preset" className="text-[11px] font-medium text-slate-400">

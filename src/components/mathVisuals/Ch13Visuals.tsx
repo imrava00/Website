@@ -379,7 +379,6 @@ function SeriesFrobeniusIndicialVisual() {
 
 type LegendreViewMode = 'legendre-poly' | 'spherical-harmonic';
 
-
 function evalRealYlmTheta(l: number, mAbs: number, theta: number): number {
   const c = Math.cos(theta);
   const s = Math.sin(theta);
@@ -640,7 +639,6 @@ function evalAssocLaguerre(q: number, k: number, x: number): number {
   }
   return sum;
 }
-
 
 function evalBesselY(nu: number, x: number): number {
   if (Math.abs(nu - Math.round(nu)) < 1e-4) {
@@ -926,7 +924,6 @@ function SeriesSturmLiouvilleVisual() {
       return Math.abs(x);
     };
 
-    // Numerical Gauss-like Riemann quadrature for clean general coefficients
     const quadSteps = 260;
     const coeffs: number[] = [];
     let captured = 0;
@@ -1099,7 +1096,6 @@ function SeriesSturmLiouvilleVisual() {
     </div>
   );
 }
-
 
 export default function Ch13Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

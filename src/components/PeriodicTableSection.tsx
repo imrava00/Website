@@ -224,7 +224,6 @@ function getOverlayCellStyle(
     };
   }
 
-  // Phase at 298 K
   if (el.phase === 'Gas') {
     return {
       bg: 'bg-sky-100 hover:bg-sky-200 dark:bg-sky-950/75 dark:hover:bg-sky-900/80',
@@ -250,7 +249,7 @@ function getOverlayCellStyle(
 }
 
 export function PeriodicTableSection() {
-  const [selectedNumber, setSelectedNumber] = useState<number>(6); // Carbon default
+  const [selectedNumber, setSelectedNumber] = useState<number>(6);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<ElementCategory | 'all'>('all');
   const [overlayMode, setOverlayMode] = useState<OverlayMode>('families');
@@ -288,7 +287,6 @@ export function PeriodicTableSection() {
   return (
     <section id="periodic-table" className="border-b border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 lg:flex-row lg:items-end dark:border-slate-800">
           <div className="max-w-3xl">
             <ToolChapterKicker toolId="periodic-table" />
@@ -302,7 +300,6 @@ export function PeriodicTableSection() {
             </p>
           </div>
 
-          {/* Search & Overlay Controls */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative">
               <Search
@@ -355,7 +352,6 @@ export function PeriodicTableSection() {
           </div>
         </div>
 
-        {/* Interactive Family Filter Dropdown */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-3">
             <label
@@ -390,11 +386,9 @@ export function PeriodicTableSection() {
           )}
         </div>
 
-        {/* 18-Column Periodic Table Matrix */}
         <div className="mt-6 rounded-xl border border-slate-200 bg-white p-3 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto pb-2">
             <div className="min-w-[960px]">
-              {/* Group Column Headers 1..18 */}
               <div className="mb-1.5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1 text-center font-latex text-xs font-medium text-slate-400 tabular-nums dark:text-slate-500">
                 {Array.from({ length: 18 }, (_, i) => (
                   <div key={i + 1}>{i + 1}</div>
@@ -445,7 +439,6 @@ export function PeriodicTableSection() {
                   );
                 })}
 
-                {/* Lanthanide / Actinide Reference Markers in main grid col 3 */}
                 <button
                   type="button"
                   onClick={() => setActiveCategory('lanthanide')}
@@ -465,7 +458,6 @@ export function PeriodicTableSection() {
                   <span className="text-[9px] font-medium">Ac–Lr</span>
                 </button>
 
-                {/* Spacer divider label row 8 */}
                 <div
                   style={{ gridRow: 8, gridColumn: '1 / span 18' }}
                   className="flex items-end pb-1 pt-2 text-[11px] font-medium text-slate-400 dark:text-slate-500"
@@ -478,7 +470,6 @@ export function PeriodicTableSection() {
             </div>
           </div>
 
-          {/* Empty Search State */}
           {matchingNumbers.size === 0 && (
             <div className="mt-4 flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50 py-6 text-center dark:border-slate-700 dark:bg-slate-950">
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -498,7 +489,6 @@ export function PeriodicTableSection() {
           )}
         </div>
 
-        {/* Selected Element Inspection Deck */}
         <div
           id="element-inspector"
           className="mt-8 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
@@ -593,12 +583,10 @@ export function PeriodicTableSection() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left: Bohr Orbital Model */}
             <div className="lg:col-span-4">
               <BohrModel element={selectedElement} />
             </div>
 
-            {/* Right: Physical Constants & Classroom Notes */}
             <div className="flex flex-col justify-between gap-6 lg:col-span-8">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/70">

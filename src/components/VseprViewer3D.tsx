@@ -308,7 +308,6 @@ function getDomainLayout(vseprId: VseprClassId, angleDegrees?: number): DomainLa
     };
   }
 
-  // AX4E2
   const bv = [
     new THREE.Vector3(d, 0, 0),
     new THREE.Vector3(0, 0, d),
@@ -404,7 +403,6 @@ function buildLonePairLobe(targetVec: THREE.Vector3): THREE.Group {
   _quat.setFromUnitVectors(UP_VEC, _dirVec);
   group.quaternion.copy(_quat);
 
-  // Teardrop orbital lobe rendered as a crisp quad wireframe mesh
   const nLat = 14;
   const nLon = 20;
   const rx = 0.36;
@@ -444,7 +442,6 @@ function buildLonePairLobe(targetVec: THREE.Vector3): THREE.Group {
   });
   group.add(new THREE.LineSegments(lobeGeo, lobeMat));
 
-  // Two paired nonbonding electrons inside the lobe
   const dotMat = new THREE.MeshStandardMaterial({
     color: 0xd97706,
     emissive: 0xb45309,
@@ -501,7 +498,6 @@ function buildDipoleArrowMesh(
   group.add(cone);
 
   if (withPlusTail) {
-    // Classic chemistry dipole "+" cross bar near the delta+ tail
     const crossBar = new THREE.Mesh(
       new THREE.CylinderGeometry(0.022, 0.022, 0.22, 10),
       mat
@@ -529,13 +525,11 @@ function buildDipoleVectorsGroup(
     angleDegrees
   );
 
-  // Individual bond dipoles offset parallel to each bond rod so they stay visible
   bondTerms.forEach((term, idx) => {
     const bv = bondVectors[idx];
     if (!bv || Math.abs(term.deltaChi) < 0.05) return;
 
     const bondDir = bv.clone().normalize();
-    // Pick a clean perpendicular offset direction
     const refUp = Math.abs(bondDir.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
     const perp = new THREE.Vector3().crossVectors(bondDir, refUp).normalize().multiplyScalar(0.28);
 
@@ -549,7 +543,6 @@ function buildDipoleVectorsGroup(
     group.add(buildDipoleArrowMesh(origin, arrowDir, arrowLen, 0x0284c7, true));
   });
 
-  // Resultant molecular net dipole arrow
   if (netMagnitude > 0.04) {
     const netDir = new THREE.Vector3(netVector[0], netVector[1], netVector[2]).normalize();
     const netLen = Math.min(2.35, 1.05 + netMagnitude * 0.48);
@@ -563,31 +556,29 @@ function buildDipoleVectorsGroup(
 function buildSymmetryOverlay(vseprId: VseprClassId, angleDegrees?: number): THREE.Group {
   const group = new THREE.Group();
 
-  // Principal rotation axis direction (C_n)
   let axisDir = new THREE.Vector3(0, 1, 0);
   let mirrorNormal: THREE.Vector3 | null = new THREE.Vector3(0, 0, 1);
 
   if (vseprId === 'AX2' && (angleDegrees === undefined || angleDegrees >= 179.9)) {
     axisDir = new THREE.Vector3(1, 0, 0);
-    mirrorNormal = new THREE.Vector3(1, 0, 0); // sigma_h perpendicular to molecular axis
+    mirrorNormal = new THREE.Vector3(1, 0, 0);
   } else if (vseprId === 'AX3' && (angleDegrees === undefined || angleDegrees >= 119.9)) {
-    axisDir = new THREE.Vector3(0, 0, 1); // C3 perpendicular to xy plane
-    mirrorNormal = new THREE.Vector3(0, 0, 1); // sigma_h molecular plane
+    axisDir = new THREE.Vector3(0, 0, 1);
+    mirrorNormal = new THREE.Vector3(0, 0, 1);
   } else if (vseprId === 'AX4') {
-    axisDir = new THREE.Vector3(1, 1, 1).normalize(); // one of the four C3 axes
-    mirrorNormal = new THREE.Vector3(0, 1, -1).normalize(); // sigma_d plane
+    axisDir = new THREE.Vector3(1, 1, 1).normalize();
+    mirrorNormal = new THREE.Vector3(0, 1, -1).normalize();
   } else if (vseprId === 'AX4E' || vseprId === 'AX3E2') {
-    axisDir = new THREE.Vector3(0, 0, 1); // C2 bisector axis along z
-    mirrorNormal = new THREE.Vector3(1, 0, 0); // sigma_v plane containing axial atoms
+    axisDir = new THREE.Vector3(0, 0, 1);
+    mirrorNormal = new THREE.Vector3(1, 0, 0);
   } else if (vseprId === 'AX5') {
-    axisDir = new THREE.Vector3(0, 1, 0); // C3 axial axis along y
-    mirrorNormal = new THREE.Vector3(0, 1, 0); // sigma_h equatorial plane
+    axisDir = new THREE.Vector3(0, 1, 0);
+    mirrorNormal = new THREE.Vector3(0, 1, 0);
   } else if (vseprId === 'AX6' || vseprId === 'AX4E2' || vseprId === 'AX5E') {
-    axisDir = new THREE.Vector3(0, 1, 0); // C4 axis along y
+    axisDir = new THREE.Vector3(0, 1, 0);
     mirrorNormal = vseprId === 'AX5E' ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
   }
 
-  // Dashed principal rotation axis rod
   const axisRadius = 2.45;
   const dashCount = 15;
   const dashPositions: number[] = [];
@@ -608,7 +599,6 @@ function buildSymmetryOverlay(vseprId: VseprClassId, angleDegrees?: number): THR
   });
   group.add(new THREE.LineSegments(axisGeo, axisMat));
 
-  // Small end beads on principal rotation axis
   const capGeo = new THREE.SphereGeometry(0.06, 12, 12);
   const capMat = new THREE.MeshBasicMaterial({ color: 0x7c3aed });
   const capA = new THREE.Mesh(capGeo, capMat);
@@ -617,7 +607,6 @@ function buildSymmetryOverlay(vseprId: VseprClassId, angleDegrees?: number): THR
   capB.position.copy(axisDir).multiplyScalar(-axisRadius);
   group.add(capA, capB);
 
-  // Principal mirror plane sigma (subtle translucent circle + wireframe ring)
   if (mirrorNormal) {
     const planeGroup = new THREE.Group();
     const planeQuat = new THREE.Quaternion().setFromUnitVectors(
@@ -1033,7 +1022,6 @@ export function VseprViewer3D({
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-      {/* Top-Left Minimal Spec Header */}
       <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
           <KatexInline tex={formulaTex} className="font-semibold text-slate-800 dark:text-slate-200" />
@@ -1066,7 +1054,6 @@ export function VseprViewer3D({
         )}
       </div>
 
-      {/* Isolated 3D WebGL Viewport */}
       <div
         ref={mountRef}
         className="relative h-[430px] w-full cursor-grab active:cursor-grabbing sm:h-[490px]"
@@ -1082,7 +1069,6 @@ export function VseprViewer3D({
         )}
       </div>
 
-      {/* Collapsible Bottom Control Dock (Zero Viewport Occlusion, No backdrop-filter) */}
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex w-[95%] max-w-2xl -translate-x-1/2 flex-col items-center">
         <button
           type="button"

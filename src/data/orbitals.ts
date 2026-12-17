@@ -46,7 +46,6 @@ export interface AtomicOrbitalSpec {
   radialValue: (rho: number) => number;
 }
 
-// Exact normalized hydrogenic radial wavefunctions R_{nl}(rho) in units of a_0^(-3/2), where rho = r / a_0
 export function evalRadialRnl(n: number, l: number, rho: number): number {
   if (n === 1 && l === 0) {
     return 2 * Math.exp(-rho);
@@ -590,12 +589,10 @@ export const ATOMIC_ORBITALS: AtomicOrbitalSpec[] = [
 
 export const SUBSHELL_ORDER: SubshellId[] = ['1s', '2s', '2p', '3s', '3p', '3d', '4f'];
 
-/** Exact hydrogenic expectation value <r> in units of a_0 */
 export function getMeanRadiusA0(n: number, l: number): number {
   return 0.5 * (3 * n * n - l * (l + 1));
 }
 
-/** Exact hydrogenic wavefunction psi_{n,l,m_l}(x, y, z) in units of a_0^(-3/2) */
 export function evalPsiCartesian(
   orbital: AtomicOrbitalSpec,
   xA0: number,
@@ -613,7 +610,6 @@ export function evalPsiCartesian(
   return radial * orbital.angularValue(theta, phi);
 }
 
-/** Cumulative probability P(r <= rTarget) = integral_0^{rTarget} r^2 R_{n,l}^2(r) dr */
 export function computeEnclosedProbability(
   orbital: AtomicOrbitalSpec,
   rTargetA0: number,

@@ -50,7 +50,7 @@ export interface SimpleMoleculePreset {
     bondOrder: 1 | 2 | 3;
   }>;
   experimentalAngleTex: string;
-  angleDegrees?: number; // primary bond angle in degrees for bent / distorted presets
+  angleDegrees?: number;
   polar: boolean;
   polarityNote: string;
   valenceBreakdown: string;
@@ -924,7 +924,6 @@ function getBondUnitVectors(
     ];
   }
 
-  // AX4E2
   return [
     [1, 0, 0],
     [0, 0, 1],

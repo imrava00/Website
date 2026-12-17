@@ -19,8 +19,6 @@ interface OrbitalViewer3DProps {
   orbital: AtomicOrbitalSpec;
 }
 
-// Map chemistry coordinates (x, y, z) -> Three.js right-handed world (y, z, x)
-// so chemistry +z points straight up (+Y), +x points front-left (+Z), +y points front-right (+X)
 function chemToWorld(cx: number, cy: number, cz: number): [number, number, number] {
   return [cy, cz, cx];
 }
@@ -289,7 +287,6 @@ function buildNodalSurfaces(orbital: AtomicOrbitalSpec): THREE.Group {
   const group = new THREE.Group();
   const id = orbital.id;
 
-  // Radial spherical nodes (for 2s, 3s, 3p) as subtle solid translucent shells
   const radialNodeMat = new THREE.MeshBasicMaterial({
     color: 0x64748b,
     transparent: true,
@@ -307,7 +304,6 @@ function buildNodalSurfaces(orbital: AtomicOrbitalSpec): THREE.Group {
     group.add(new THREE.Mesh(new THREE.SphereGeometry(1.05, 40, 28), radialNodeMat));
   }
 
-  // Angular nodal planes / cones
   if (id === '2pz' || id === '3pz') {
     group.add(buildNodalPlane([0, 0, 1]));
   } else if (id === '2px' || id === '3px') {
@@ -694,7 +690,6 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-      {/* Top-Left Minimal Wavefunction Overlay */}
       <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
           <KatexInline tex={`n=${orbital.n},\\; l=${orbital.l}`} />
@@ -716,7 +711,6 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
         </div>
       </div>
 
-      {/* Isolated 3D WebGL Viewport */}
       <div
         ref={mountRef}
         className="relative h-[430px] w-full cursor-grab active:cursor-grabbing sm:h-[490px]"
@@ -732,7 +726,6 @@ export function OrbitalViewer3D({ orbital }: OrbitalViewer3DProps) {
         )}
       </div>
 
-      {/* Collapsible Bottom Control Dock (Zero backdrop-filter over WebGL) */}
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex w-[94%] max-w-xl -translate-x-1/2 flex-col items-center">
         <button
           type="button"

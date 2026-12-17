@@ -59,8 +59,8 @@ const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
 };
 
-const MAP_WIDTH = 3.5; // X span for pH 0..14
-const MAP_DEPTH = 3.0; // Z span for E -2.0..+2.0 V
+const MAP_WIDTH = 3.5;
+const MAP_DEPTH = 3.0;
 const MAP_CENTER_X = -0.55;
 const MAP_CENTER_Z = 0.0;
 const BASE_Y = 0.14;
@@ -74,7 +74,6 @@ const E_MAX = 2.0;
 const PH_MIN = 0.0;
 const PH_MAX = 14.0;
 
-// Module-scope reusable scratch objects (zero per-frame GC)
 const tmpColor = new THREE.Color();
 const tmpScaleVec = new THREE.Vector3();
 
@@ -83,7 +82,6 @@ function phToX(ph: number): number {
 }
 
 function eToZ(eV: number): number {
-  // E = +2.0 V at back (-Z), E = -2.0 V at front (+Z)
   return MAP_CENTER_Z + MAP_DEPTH / 2 - ((eV - E_MIN) / (E_MAX - E_MIN)) * MAP_DEPTH;
 }
 
@@ -217,7 +215,6 @@ export function PourbaixViewer3D({
     rimLight.position.set(-4.5, 3.6, -4.0);
     scene.add(rimLight);
 
-    // Benchtop & Contact Shadows
     const benchTex = createBenchTexture(maxAniso);
     const bench = new THREE.Mesh(
       new THREE.BoxGeometry(12.5, 0.4, 8.5),
@@ -258,7 +255,6 @@ export function PourbaixViewer3D({
     cellShadow.position.set(2.48, 0.004, 0.05);
     scene.add(cellShadow);
 
-    // Pedestal Frame for Pourbaix Landscape
     const plinth = new THREE.Mesh(
       new THREE.BoxGeometry(MAP_WIDTH + 0.24, BASE_Y, MAP_DEPTH + 0.24),
       new THREE.MeshStandardMaterial({
@@ -271,7 +267,6 @@ export function PourbaixViewer3D({
     plinth.receiveShadow = true;
     scene.add(plinth);
 
-    // Grid lines on base floor
     const gridHelper = new THREE.Group();
     const gridLineMat = new THREE.LineBasicMaterial({
       color: 0x475569,
@@ -318,7 +313,6 @@ export function PourbaixViewer3D({
     gridHelper.add(xAxisTitle);
     scene.add(gridHelper);
 
-    // Vertical energy axis post at back-left corner
     const postMat = new THREE.MeshStandardMaterial({
       color: 0x64748b,
       roughness: 0.4,
@@ -334,7 +328,6 @@ export function PourbaixViewer3D({
     energyTitle.position.set(phToX(0) - 0.1, BASE_Y + HULL_MAX_HEIGHT + 0.46, eToZ(2.0));
     scene.add(energyTitle);
 
-    // Pre-allocated BufferGeometries for Base Floor Map & 3D Stability Hull
     const vertCount = (GRID_NX + 1) * (GRID_NZ + 1);
     const basePositions = new Float32Array(vertCount * 3);
     const baseColors = new Float32Array(vertCount * 3);
@@ -403,7 +396,6 @@ export function PourbaixViewer3D({
     hullMesh.castShadow = true;
     scene.add(hullMesh);
 
-    // Phase boundary wireframe lines on the 3D hull
     const boundaryLineMat = new THREE.LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -413,7 +405,6 @@ export function PourbaixViewer3D({
     const boundaryLines = new THREE.LineSegments(boundaryLineGeo, boundaryLineMat);
     scene.add(boundaryLines);
 
-    // Water stability window lines (H2 line + O2 line) on base & hull
     const h2LineGeo = new THREE.BufferGeometry();
     const o2LineGeo = new THREE.BufferGeometry();
     const h2BaseGeo = new THREE.BufferGeometry();
@@ -425,7 +416,6 @@ export function PourbaixViewer3D({
     scene.add(new THREE.Line(h2BaseGeo, h2Mat));
     scene.add(new THREE.Line(o2BaseGeo, o2Mat));
 
-    // Active (pH, E) Cursor Probe Pin & Ring
     const probeGroup = new THREE.Group();
     scene.add(probeGroup);
 
@@ -459,7 +449,6 @@ export function PourbaixViewer3D({
     probeRing.rotation.x = Math.PI / 2;
     probeGroup.add(probeRing);
 
-    // --- Right-Side 3D Electrochemical Specimen Immersion Cell at (2.48, 0, 0.05) ---
     const cellGroup = new THREE.Group();
     cellGroup.position.set(2.48, 0, 0.05);
     scene.add(cellGroup);
@@ -516,7 +505,6 @@ export function PourbaixViewer3D({
     electrolyteMesh.position.set(0, 0.74, 0);
     cellGroup.add(electrolyteMesh);
 
-    // Top Electrode Holder Bar + Pt Counter Rod + Reference Electrode
     const bridgeBar = new THREE.Mesh(
       new THREE.BoxGeometry(1.18, 0.07, 0.14),
       new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 })
@@ -538,7 +526,6 @@ export function PourbaixViewer3D({
     refTube.position.set(0.36, 1.2, 0);
     cellGroup.add(refTube);
 
-    // Working Metal Specimen Coupon in Center of Cell
     const couponGroup = new THREE.Group();
     couponGroup.position.set(0, 0.82, 0);
     cellGroup.add(couponGroup);
@@ -570,7 +557,6 @@ export function PourbaixViewer3D({
     patinaShell.visible = false;
     couponGroup.add(patinaShell);
 
-    // Animated Dissolved Ion Spheres (Corrosion) & Gas Bubbles (H2 / O2)
     const ionParticles: IonParticle[] = [];
     const ionGeo = new THREE.SphereGeometry(0.028, 10, 10);
     const ionMat = new THREE.MeshStandardMaterial({
@@ -614,7 +600,6 @@ export function PourbaixViewer3D({
       });
     }
 
-    // Track normalization scale of current surface so probe Y stays aligned
     let maxReliefScale = 240;
     const gridDomIds = new Array<string>(vertCount);
 
@@ -651,7 +636,6 @@ export function PourbaixViewer3D({
         tmpColor.set(res.dominant.colorHex);
         hullColAttr.setXYZ(vIdx, tmpColor.r, tmpColor.g, tmpColor.b);
 
-        // Desaturated/darker base map color for contrast
         baseColAttr.setXYZ(vIdx, tmpColor.r * 0.72, tmpColor.g * 0.72, tmpColor.b * 0.72);
       }
 
@@ -660,7 +644,6 @@ export function PourbaixViewer3D({
       baseColAttr.needsUpdate = true;
       hullGeo.computeVertexNormals();
 
-      // Build crisp boundary ridge lines where dominant phase changes
       const ridgePoints: number[] = [];
       for (let ix = 0; ix < GRID_NX; ix += 1) {
         for (let iz = 0; iz < GRID_NZ; iz += 1) {
@@ -688,7 +671,6 @@ export function PourbaixViewer3D({
         new THREE.Float32BufferAttribute(ridgePoints, 3)
       );
 
-      // Update Water Window Curves on Hull & Base
       const h2HullPts: THREE.Vector3[] = [];
       const o2HullPts: THREE.Vector3[] = [];
       const h2BasePts: THREE.Vector3[] = [];
@@ -727,7 +709,6 @@ export function PourbaixViewer3D({
       probeRing.position.set(0, yHull + 0.018, 0);
       (probeRing.material as THREE.MeshBasicMaterial).color.set(p.pointEval.dominant.colorHex);
 
-      // Update Working Specimen Appearance based on Regime
       const regime = p.pointEval.dominant.regime;
       couponMat.color.set(p.preset.metalHex);
       if (regime === 'immunity') {
@@ -746,7 +727,6 @@ export function PourbaixViewer3D({
         electrolyteMat.color.setHex(0xd1fae5);
         electrolyteMat.opacity = 0.38;
       } else {
-        // Corrosion: etched narrower metal + tinted ion solution
         couponMat.metalness = 0.45;
         couponMat.roughness = 0.68;
         couponCore.scale.set(0.84, 0.94, 0.78);
@@ -805,12 +785,10 @@ export function PourbaixViewer3D({
       const t = clock.elapsedTime;
       const p = propsRef.current;
 
-      // Subtle beacon pulse on active probe
       const pulse = 1 + Math.sin(t * 3.0) * 0.08;
       tmpScaleVec.set(pulse, 1, pulse);
       probeRing.scale.copy(tmpScaleVec);
 
-      // Animate dissolved ions during Corrosion
       const isCorroding = p.pointEval.dominant.regime === 'corrosion';
       for (let i = 0; i < ionParticles.length; i += 1) {
         const pt = ionParticles[i];
@@ -829,7 +807,6 @@ export function PourbaixViewer3D({
         }
       }
 
-      // Animate H2 / O2 micro-bubbles outside water stability window
       const showGas = p.pointEval.waterRegion !== 'water-stable';
       if (showGas) {
         bubbleMat.color.setHex(p.pointEval.waterRegion === 'h2-evolution' ? 0x7dd3fc : 0xfde68a);
@@ -963,7 +940,6 @@ export function PourbaixViewer3D({
         )}
       </div>
 
-      {/* Bottom Viewport Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2">
         <div className="flex items-center gap-2">
           <label htmlFor="pourbaix-cam-preset" className="text-[11px] font-medium text-slate-400">

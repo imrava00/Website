@@ -20,7 +20,7 @@ interface ComplexPresetMeta {
   metalColorHex: string;
   baseSigma: number;
   baseBackbond: number;
-  dPiLevel: number; // normalized energy coordinate (-1 low, +1 high)
+  dPiLevel: number;
   summary: string;
 }
 
@@ -29,8 +29,8 @@ interface SubstituentMeta {
   name: string;
   formulaTex: string;
   colorHex: string;
-  piOffset: number; // positive raises alkene pi/pi*
-  piStarDrop: number; // positive lowers alkene pi* (promotes backbonding)
+  piOffset: number;
+  piStarDrop: number;
   sigmaBoost: number;
   summary: string;
 }
@@ -196,9 +196,6 @@ export function DewarChattSection() {
     setShowFlowArrows(true);
   };
 
-  // Synergistic Dewar-Chatt-Duncanson coupling:
-  // Increasing sigma donation slightly raises metal electron density (assists backbonding);
-  // increasing metal d_pi donor strength / lower pi* enhances backbonding and lengthens C=C.
   const metrics = useMemo(() => {
     const rawSigma = preset.baseSigma + substituent.sigmaBoost + sigmaShift;
     const sigmaWeight = clamp(rawSigma, 0.18, 0.96);
@@ -213,7 +210,6 @@ export function DewarChattSection() {
 
     const backbondWeight = clamp(rawBackbond, 0.14, 0.96);
 
-    // Structural & spectroscopic observables
     const ccLengthAng = 1.337 + 0.198 * Math.pow(backbondWeight, 1.08);
     const bendBackDeg = 2.5 + 36.5 * Math.pow(backbondWeight, 1.06);
     const nuCC = Math.round(1623 - 265 * backbondWeight);
@@ -244,21 +240,16 @@ export function DewarChattSection() {
     };
   }, [preset, substituent, metalDonorShift, sigmaShift]);
 
-  // Compute SVG MO Energy Correlation coordinates (Y runs top=high energy, bottom=low energy)
-  // Modeled cleanly after HsabInteractionDiagram proportions with zero label overlap.
   const moDiagram = useMemo(() => {
     const svgW = 560;
     const svgH = 296;
 
-    // Metal orbitals (left column: x = 76..144)
     const dSigY = clamp(72 - sigmaShift * 36, 46, 102);
     const dPiY = clamp(188 - (preset.dPiLevel + metalDonorShift) * 44, 146, 224);
 
-    // Alkene orbitals (right column: x = 416..484)
     const piStarY = clamp(94 + substituent.piStarDrop * 64 - substituent.piOffset * 22, 54, 144);
     const piY = clamp(232 - substituent.piOffset * 36, 200, 256);
 
-    // Hybridized complex MOs (center column: x = 240..320)
     const sigmaStabilization = 12 + metrics.sigmaWeight * 22;
     const piStabilization = 12 + metrics.backbondWeight * 26;
 
@@ -267,7 +258,6 @@ export function DewarChattSection() {
     const piBackBondY = clamp(Math.max(dPiY, piStarY) + piStabilization * 0.65, 166, 214);
     const sigmaBondY = clamp(Math.max(piY, piBackBondY + 34) + sigmaStabilization * 0.45, 238, 272);
 
-    // Approximate eV gaps for display
     const deltaESigEv = Math.max(1.8, (piY - dSigY) * 0.048);
     const deltaEPiEv = Math.max(0.9, (dPiY - piStarY) * 0.045);
 
@@ -332,9 +322,7 @@ export function DewarChattSection() {
           </p>
         </div>
 
-        {/* Main 12-col Workbench */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Controls */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-5 dark:border-slate-800 dark:bg-slate-900">
               <div>
@@ -382,7 +370,6 @@ export function DewarChattSection() {
                 />
               </div>
 
-              {/* Electronic Sliders */}
               <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <div>
                   <div className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -432,7 +419,6 @@ export function DewarChattSection() {
                 </div>
               </div>
 
-              {/* Orbital Channel Filter & Flow Toggle */}
               <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   3D Orbital Symmetry Channel
@@ -469,7 +455,6 @@ export function DewarChattSection() {
               </div>
             </div>
 
-            {/* Structural & IR Observables */}
             <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -531,7 +516,6 @@ export function DewarChattSection() {
             </div>
           </div>
 
-          {/* Right 3D Orbital Workbench + 2D MO Correlation Diagram */}
           <div className="space-y-6 lg:col-span-7">
             <Viewer3DErrorBoundary viewerName="3D Dewar-Chatt-Duncanson viewer" resetKey={`${presetId}-${substituentId}`}>
               <DewarChattViewer3D
@@ -548,7 +532,6 @@ export function DewarChattSection() {
               />
             </Viewer3DErrorBoundary>
 
-            {/* Synchronized 2D Frontier MO & Synergistic Perturbation Diagram (HSAB-style) */}
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -561,7 +544,6 @@ export function DewarChattSection() {
                 </p>
               </div>
 
-              {/* 3-Column KaTeX Headers matching HSAB MO layout */}
               <div className="mb-1 grid grid-cols-3 pl-6 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">
                 <div>
                   Metal (<KatexInline tex={preset.metalConfigTex} />)
@@ -583,11 +565,9 @@ export function DewarChattSection() {
                   role="img"
                   aria-label="Dewar Chatt Duncanson frontier molecular orbital interaction diagram"
                 >
-                  {/* Energy Axis */}
                   <line x1="20" y1="274" x2="20" y2="18" stroke="var(--diagram-border)" strokeWidth="1.5" />
                   <polygon points="20,12 16,20 24,20" fill="var(--diagram-faint)" />
 
-                  {/* Sigma Donation Correlation Lines (Alkene pi -> d_sigma) */}
                   <line
                     x1="144"
                     y1={moDiagram.dSigY}
@@ -627,7 +607,6 @@ export function DewarChattSection() {
                     strokeDasharray="3 4"
                   />
 
-                  {/* Pi-Backbonding Correlation Lines (Metal d_pi -> Alkene pi*) */}
                   <line
                     x1="144"
                     y1={moDiagram.dPiY}
@@ -667,7 +646,6 @@ export function DewarChattSection() {
                     strokeDasharray="3 4"
                   />
 
-                  {/* Horizontal reference dashes to ΔE_σ (x = 186) & ΔE_π* (x = 374) gauges */}
                   <line
                     x1="144"
                     y1={moDiagram.dSigY}
@@ -709,7 +687,6 @@ export function DewarChattSection() {
                     opacity="0.65"
                   />
 
-                  {/* ΔE_σ Vertical Double-Headed Arrow (x = 186) */}
                   <line
                     x1="186"
                     y1={moDiagram.dSigY + 1.5}
@@ -735,7 +712,6 @@ export function DewarChattSection() {
                     strokeLinejoin="round"
                   />
 
-                  {/* ΔE_π* Vertical Double-Headed Arrow (x = 374) */}
                   <line
                     x1="374"
                     y1={moDiagram.piStarY + 1.5}
@@ -761,8 +737,6 @@ export function DewarChattSection() {
                     strokeLinejoin="round"
                   />
 
-                  {/* METAL LEVELS */}
-                  {/* d_sigma (vacant dashed) */}
                   <line
                     x1="76"
                     y1={moDiagram.dSigY}
@@ -774,7 +748,6 @@ export function DewarChattSection() {
                     strokeLinecap="round"
                   />
 
-                  {/* d_pi (filled solid + barbed spin arrows) */}
                   <line
                     x1="76"
                     y1={moDiagram.dPiY}
@@ -789,8 +762,6 @@ export function DewarChattSection() {
                   <line x1="116" y1={moDiagram.dPiY - 8} x2="116" y2={moDiagram.dPiY + 9} stroke="var(--diagram-ink)" strokeWidth="1.6" />
                   <polyline points="113,4 116,9 119,4" transform={`translate(0 ${moDiagram.dPiY})`} fill="none" stroke="var(--diagram-ink)" strokeWidth="1.4" />
 
-                  {/* ALKENE LEVELS */}
-                  {/* pi* LUMO (vacant dashed) */}
                   <line
                     x1="416"
                     y1={moDiagram.piStarY}
@@ -802,7 +773,6 @@ export function DewarChattSection() {
                     strokeLinecap="round"
                   />
 
-                  {/* pi HOMO (filled solid + barbed spin arrows) */}
                   <line
                     x1="416"
                     y1={moDiagram.piY}
@@ -817,8 +787,6 @@ export function DewarChattSection() {
                   <line x1="456" y1={moDiagram.piY - 8} x2="456" y2={moDiagram.piY + 9} stroke="var(--diagram-ink)" strokeWidth="1.6" />
                   <polyline points="453,4 456,9 459,4" transform={`translate(0 ${moDiagram.piY})`} fill="none" stroke="var(--diagram-ink)" strokeWidth="1.4" />
 
-                  {/* COMPLEX HYBRID LEVELS */}
-                  {/* sigma* (vacant) */}
                   <line
                     x1="240"
                     y1={moDiagram.sigmaAntiY}
@@ -829,7 +797,6 @@ export function DewarChattSection() {
                     strokeDasharray="6 4"
                   />
 
-                  {/* pi* - d_pi LUMO (vacant) */}
                   <line
                     x1="240"
                     y1={moDiagram.piBackAntiY}
@@ -840,7 +807,6 @@ export function DewarChattSection() {
                     strokeDasharray="6 4"
                   />
 
-                  {/* d_pi + pi* Backbond HOMO */}
                   <line
                     x1="240"
                     y1={moDiagram.piBackBondY}
@@ -855,7 +821,6 @@ export function DewarChattSection() {
                   <line x1="286" y1={moDiagram.piBackBondY - 8} x2="286" y2={moDiagram.piBackBondY + 9} stroke="var(--diagram-emerald)" strokeWidth="1.7" />
                   <polyline points="283,4 286,9 289,4" transform={`translate(0 ${moDiagram.piBackBondY})`} fill="none" stroke="var(--diagram-emerald)" strokeWidth="1.5" />
 
-                  {/* sigma Donation Bonding MO */}
                   <line
                     x1="240"
                     y1={moDiagram.sigmaBondY}
@@ -871,7 +836,6 @@ export function DewarChattSection() {
                   <polyline points="283,4 286,9 289,4" transform={`translate(0 ${moDiagram.sigmaBondY})`} fill="none" stroke="var(--diagram-blue)" strokeWidth="1.5" />
                 </svg>
 
-                {/* Crisp KaTeX Overlays matching HsabInteractionDiagram */}
                 <div
                   className="pointer-events-none absolute -translate-x-1/2 -translate-y-full text-[11px] font-semibold text-sky-800 whitespace-nowrap dark:text-sky-300"
                   style={{ left: `${(110 / moDiagram.svgW) * 100}%`, top: `${((moDiagram.dSigY - 5) / moDiagram.svgH) * 100}%` }}
@@ -923,7 +887,6 @@ export function DewarChattSection() {
                   <KatexInline tex="\sigma\,(\pi + d_\sigma)" />
                 </div>
 
-                {/* ΔE_σ and ΔE_π* Vertical Gauge Badges */}
                 <div
                   className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded border border-sky-200 bg-white px-1.5 py-0.5 text-[10.5px] font-semibold text-sky-800 whitespace-nowrap dark:border-sky-800 dark:bg-slate-900 dark:text-sky-300"
                   style={{
@@ -944,7 +907,6 @@ export function DewarChattSection() {
                 </div>
               </div>
 
-              {/* Bottom Note */}
               <p className="mt-2 text-center text-[11px] text-slate-600 dark:text-slate-400">
                 <KatexProse
                   text={
@@ -957,7 +919,6 @@ export function DewarChattSection() {
                 />
               </p>
 
-              {/* Two-Channel Synergistic Balance Bars (mirroring HSAB Term 1 / Term 2 bars) */}
               <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2 dark:border-slate-800">
                 <div>
                   <div className="flex items-center justify-between text-[11px]">

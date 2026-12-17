@@ -11,7 +11,6 @@ function DoubleIntegralFubiniVisual() {
   const [scaleA, setScaleA] = useState(1.4);
   const [probeFrac, setProbeFrac] = useState(0.55);
 
-  // SVG plot frame
   const w = 620;
   const h = 296;
   const pad = { top: 22, right: 26, bottom: 38, left: 48 };
@@ -22,11 +21,9 @@ function DoubleIntegralFubiniVisual() {
   const toX = (x: number) => pad.left + (x / maxCoord) * plotW;
   const toY = (y: number) => pad.top + (1 - y / maxCoord) * plotH;
 
-  // Domain bounds and exact integral values for f(x, y) = xy (clean analytic check) or e^(-x^2) note
   const info = useMemo(() => {
     const a = scaleA;
     if (regionId === 'triangle') {
-      // D: 0 <= y <= x <= a
       const exactXY = Math.pow(a, 4) / 8;
       const exactGauss = 0.5 * (1 - Math.exp(-a * a));
       const x0 = Math.max(0.05, Math.min(a - 0.02, probeFrac * a));
@@ -52,7 +49,6 @@ function DoubleIntegralFubiniVisual() {
       };
     }
     if (regionId === 'parabola') {
-      // D: x^2 / a <= y <= x for 0 <= x <= a
       const exactXY = Math.pow(a, 4) / 24;
       const x0 = Math.max(0.06, Math.min(a - 0.04, probeFrac * a));
       const y0 = Math.max(0.06, Math.min(a - 0.04, probeFrac * a));
@@ -73,7 +69,6 @@ function DoubleIntegralFubiniVisual() {
         analyticNote: 'Both iterated orders yield the identical Fubini volume under $z = xy$.',
       };
     }
-    // quarter-disk: x^2 + y^2 <= a^2, x >= 0, y >= 0
     const exactXY = Math.pow(a, 4) / 8;
     const x0 = Math.max(0.05, Math.min(a - 0.04, probeFrac * a));
     const y0 = Math.max(0.05, Math.min(a - 0.04, probeFrac * a));
@@ -145,7 +140,6 @@ function DoubleIntegralFubiniVisual() {
             role="img"
             aria-label="2D integration region and Fubini slicing strip"
           >
-            {/* Grid lines */}
             {[0, 0.5, 1.0, 1.5, 2.0].map((v) => (
               <g key={`g-${v}`}>
                 <line
@@ -185,7 +179,6 @@ function DoubleIntegralFubiniVisual() {
               </g>
             ))}
 
-            {/* Shaded Domain D */}
             <path
               d={regionPath}
               fill="rgba(37, 99, 235, 0.16)"
@@ -193,7 +186,6 @@ function DoubleIntegralFubiniVisual() {
               strokeWidth={2}
             />
 
-            {/* Active Slicing Strip */}
             {order === 'dydx' ? (
               <g>
                 <rect
@@ -367,15 +359,12 @@ type InertiaPresetId = 'shell-sphere' | 'cylinder' | 'inhomogeneous-rod';
 
 function TripleCentroidInertiaVisual() {
   const [preset, setPreset] = useState<InertiaPresetId>('shell-sphere');
-  const [shapeParam, setShapeParam] = useState(0.4); // inner radius fraction, H/R, or alpha
-  const [axisOffset, setAxisOffset] = useState(0.35); // parallel-axis shift d/R or d/L
+  const [shapeParam, setShapeParam] = useState(0.4);
+  const [axisOffset, setAxisOffset] = useState(0.35);
 
   const metrics = useMemo(() => {
-    const M = 1.0;
-    const R = 1.0;
     if (preset === 'shell-sphere') {
       const k = Math.max(0, Math.min(0.95, shapeParam));
-      // Spherical shell inner radius k*R, outer R: I_cm / (M R^2) = (2/5) * (1 - k^5) / (1 - k^3)
       const ratio =
         k < 0.01 ? 0.4 : (0.4 * (1 - Math.pow(k, 5))) / (1 - Math.pow(k, 3));
       const d = axisOffset;
@@ -399,7 +388,6 @@ function TripleCentroidInertiaVisual() {
     }
     if (preset === 'cylinder') {
       const hOverR = Math.max(0.2, Math.min(3.0, shapeParam));
-      // Transverse axis through CM of solid cylinder: I_cm / (M R^2) = 1/4 + (H/R)^2 / 12
       const ratio = 0.25 + (hOverR * hOverR) / 12;
       const d = axisOffset;
       const iTotal = ratio + d * d;
@@ -415,11 +403,10 @@ function TripleCentroidInertiaVisual() {
         note: 'Models prolate (rod-like) vs oblate (disk-like) molecular rotors.',
       };
     }
-    // inhomogeneous-rod: rho(x) = 1 + alpha*(x/L) on x in [0, 1], M = 1 + alpha/2
     const alpha = Math.max(0, Math.min(3.0, shapeParam));
     const mass = 1 + alpha / 2;
     const xBar = (0.5 + alpha / 3) / mass;
-    const iOrigin = (1 / 3 + alpha / 4) / mass; // I_0 / (M L^2)
+    const iOrigin = (1 / 3 + alpha / 4) / mass;
     const iCm = iOrigin - xBar * xBar;
     const d = axisOffset;
     const iTotal = iCm + d * d;
@@ -436,7 +423,6 @@ function TripleCentroidInertiaVisual() {
     };
   }, [preset, shapeParam, axisOffset]);
 
-  // Build parallel-axis parabola curve I(d) = I_cm + d^2
   const w = 620;
   const h = 296;
   const pad = { top: 24, right: 26, bottom: 38, left: 56 };
@@ -483,7 +469,6 @@ function TripleCentroidInertiaVisual() {
             role="img"
             aria-label="Parallel-axis moment of inertia parabola and geometry schematic"
           >
-            {/* Grid */}
             {[0, 0.5, 1.0, 1.5, 2.0, 2.5].map((v) => (
               <g key={`iy-${v}`}>
                 <line
@@ -528,7 +513,6 @@ function TripleCentroidInertiaVisual() {
               </g>
             ))}
 
-            {/* Baseline I_cm dashed */}
             <line
               x1={pad.left}
               y1={toY(metrics.iCm)}
@@ -539,14 +523,11 @@ function TripleCentroidInertiaVisual() {
               strokeDasharray="5 4"
             />
 
-            {/* Steiner Parabola */}
             <path d={curvePath} fill="none" stroke="#2563eb" strokeWidth={2.5} />
 
-            {/* CM minimum & shifted point */}
             <circle cx={toX(0)} cy={toY(metrics.iCm)} r={5} fill="#059669" />
             <circle cx={toX(axisOffset)} cy={toY(metrics.iTotal)} r={6} fill="#d97706" />
 
-            {/* Vertical M d^2 contribution */}
             <line
               x1={toX(axisOffset)}
               y1={toY(metrics.iCm)}
@@ -557,7 +538,6 @@ function TripleCentroidInertiaVisual() {
               strokeDasharray="3 3"
             />
 
-            {/* Schematic shape inset (top right of SVG) */}
             <g transform="translate(495, 58)">
               <rect
                 x={-55}
@@ -730,7 +710,6 @@ function CurvilinearMultipleIntegralsVisual() {
   const plotW = w - pad.left - pad.right;
   const plotH = h - pad.top - pad.bottom;
 
-  // Mode 1: Polar Gaussian radial shell density P(r) = 2 alpha r e^(-alpha r^2)
   const polarData = useMemo(() => {
     const rMax = 3.2;
     const toX = (r: number) => pad.left + (r / rMax) * plotW;
@@ -768,7 +747,6 @@ function CurvilinearMultipleIntegralsVisual() {
     };
   }, [alpha, cutoffR]);
 
-  // Mode 2: Hydrogenic radial probability density P_{nl}(r) = r^2 |R_{nl}(r)|^2 (in a_0 = 1 units)
   const orbitalData = useMemo(() => {
     const rMax = 14.0 / zCharge;
     const evalP = (r: number) => {
@@ -780,12 +758,10 @@ function CurvilinearMultipleIntegralsVisual() {
         const term = 2 - rho;
         return (Math.pow(zCharge, 3) / 8) * r * r * term * term * Math.exp(-rho);
       }
-      // 2p
       return (Math.pow(zCharge, 5) / 24) * Math.pow(r, 4) * Math.exp(-rho);
     };
 
     const cumP = (R: number) => {
-      // Numerical Simpson integration on [0, R] for exact enclosed probability
       const n = 120;
       const dr = R / n;
       let sum = evalP(0) + evalP(R);
@@ -869,7 +845,6 @@ function CurvilinearMultipleIntegralsVisual() {
             role="img"
             aria-label="Radial shell probability density integral"
           >
-            {/* Axis baseline */}
             <line
               x1={pad.left}
               y1={active.toY(0)}
@@ -889,13 +864,10 @@ function CurvilinearMultipleIntegralsVisual() {
               strokeWidth={1.5}
             />
 
-            {/* Filled enclosed area */}
             <path d={active.fillPath} fill="rgba(5, 150, 105, 0.22)" />
 
-            {/* Density curve */}
             <path d={active.curvePath} fill="none" stroke="#2563eb" strokeWidth={2.5} />
 
-            {/* Cutoff vertical marker */}
             <line
               x1={active.toX(mode === 'polar-gauss' ? cutoffR : orbitalData.rCap)}
               y1={pad.top}
@@ -906,7 +878,6 @@ function CurvilinearMultipleIntegralsVisual() {
               strokeDasharray="4 3"
             />
 
-            {/* Peak / Most Probable Radius */}
             <line
               x1={active.toX(mode === 'polar-gauss' ? polarData.rMode : orbitalData.rMostProb)}
               y1={pad.top + 14}
@@ -924,7 +895,6 @@ function CurvilinearMultipleIntegralsVisual() {
               r_mp = {(mode === 'polar-gauss' ? polarData.rMode : orbitalData.rMostProb).toFixed(2)}
             </text>
 
-            {/* X ticks */}
             {[0, 0.25, 0.5, 0.75, 1.0].map((frac) => {
               const rTick = frac * active.rMax;
               return (
@@ -1122,7 +1092,6 @@ function ParametricSurfaceAreaVisual() {
     const a = steepness;
     const r = Math.min(1.3, probeR);
     if (surfaceId === 'paraboloid') {
-      // z = a (x^2 + y^2) over x^2 + y^2 <= R^2
       const dzdr = 2 * a * r;
       const secGamma = Math.sqrt(1 + dzdr * dzdr);
       const areaExact = (Math.PI / (6 * a * a)) * (Math.pow(1 + 4 * a * a * r * r, 1.5) - 1);
@@ -1138,7 +1107,6 @@ function ParametricSurfaceAreaVisual() {
       };
     }
     if (surfaceId === 'cone') {
-      // z = a sqrt(x^2 + y^2) over r <= R
       const secGamma = Math.sqrt(1 + a * a);
       const flatArea = Math.PI * r * r;
       const areaExact = flatArea * secGamma;
@@ -1152,7 +1120,6 @@ function ParametricSurfaceAreaVisual() {
         slopeAtProbe: a,
       };
     }
-    // hemisphere cap: z = sqrt(R0^2 - r^2) with R0 = 1.6, capped at r <= probeR
     const R0 = 1.6;
     const rCap = Math.min(R0 - 0.05, r);
     const secGamma = R0 / Math.sqrt(R0 * R0 - rCap * rCap);
@@ -1194,14 +1161,12 @@ function ParametricSurfaceAreaVisual() {
 
   const rPx = Math.min(surfaceId === 'hemisphere-cap' ? 1.5 : 1.3, probeR);
   const zPx = info.profileY(rPx);
-  // Tangent patch half-width
   const dr = 0.16;
   const x1 = rPx - dr;
   const x2 = rPx + dr;
   const z1 = zPx + info.slopeAtProbe * -dr;
   const z2 = zPx + info.slopeAtProbe * dr;
 
-  // Normal direction (-slope, 1)
   const nLen = Math.hypot(info.slopeAtProbe, 1);
   const nx = -info.slopeAtProbe / nLen;
   const nz = 1 / nLen;
@@ -1230,7 +1195,6 @@ function ParametricSurfaceAreaVisual() {
             role="img"
             aria-label="Cross section showing base dx dy projected to surface element d sigma"
           >
-            {/* Base axis z = 0 and vertical axis r = 0 */}
             <line
               x1={pad.left}
               y1={toY(0)}
@@ -1250,10 +1214,8 @@ function ParametricSurfaceAreaVisual() {
               strokeWidth={1.5}
             />
 
-            {/* Surface profile */}
             <path d={profilePath} fill="none" stroke="#2563eb" strokeWidth={2.5} />
 
-            {/* Projected shadow on z = 0 */}
             <line
               x1={toX(x1)}
               y1={toY(0)}
@@ -1263,7 +1225,6 @@ function ParametricSurfaceAreaVisual() {
               strokeWidth={5}
             />
 
-            {/* Vertical projection rays */}
             <line
               x1={toX(x1)}
               y1={toY(0)}
@@ -1283,7 +1244,6 @@ function ParametricSurfaceAreaVisual() {
               strokeDasharray="3 3"
             />
 
-            {/* Tilted tangent patch d sigma */}
             <line
               x1={toX(x1)}
               y1={toY(z1)}
@@ -1293,7 +1253,6 @@ function ParametricSurfaceAreaVisual() {
               strokeWidth={5}
             />
 
-            {/* Vertical k reference and surface normal n */}
             <line
               x1={toX(rPx)}
               y1={toY(zPx)}
@@ -1427,7 +1386,6 @@ function ParametricSurfaceAreaVisual() {
     </div>
   );
 }
-
 
 export default function Ch06Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

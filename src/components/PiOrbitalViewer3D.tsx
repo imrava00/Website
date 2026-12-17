@@ -440,7 +440,6 @@ export function PiOrbitalViewer3D({
         controls.target.set(0, 0, 0);
       }
 
-      // 1. Carbon / Nitrogen Atoms
       const cGeo = new THREE.SphereGeometry(0.24, 24, 24);
       const cMat = new THREE.MeshPhysicalMaterial({
         color: 0x1e293b,
@@ -462,7 +461,6 @@ export function PiOrbitalViewer3D({
         moleculeGroup.add(mesh);
       }
 
-      // 2. Sigma/Pi Framework Bonds
       const bondMat = new THREE.MeshStandardMaterial({
         color: 0x64748b,
         metalness: 0.35,
@@ -490,7 +488,6 @@ export function PiOrbitalViewer3D({
         }
       }
 
-      // 3. Hydrogens
       if (hOn) {
         const hydrogens = computeHydrogenPositions(curAtoms, curBonds);
         const hGeo = new THREE.SphereGeometry(0.155, 18, 18);
@@ -519,7 +516,6 @@ export function PiOrbitalViewer3D({
         }
       }
 
-      // 4. 3D Pi-Orbital Wavefunction
       let maxAbs = 0;
       for (const a of curAtoms) {
         if (Math.abs(a.coeff) > maxAbs) maxAbs = Math.abs(a.coeff);
@@ -569,7 +565,6 @@ export function PiOrbitalViewer3D({
         }
       }
 
-      // 5. Nodal Planes (sign flips along bonds + zero-node atoms between opposite neighbors)
       if (nodesOn) {
         const bondNeighbors: number[][] = curAtoms.map(() => []);
         for (const b of curBonds) {
@@ -761,7 +756,6 @@ export function PiOrbitalViewer3D({
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
-      {/* Top-Left Minimal Spec Header */}
       <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-sm rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-xs dark:border-slate-700 dark:bg-slate-900/95">
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
           <span className="font-semibold text-slate-800 dark:text-slate-100">{moleculeName}</span>
@@ -795,7 +789,6 @@ export function PiOrbitalViewer3D({
         </div>
       </div>
 
-      {/* Isolated 3D WebGL Viewport */}
       <div
         ref={mountRef}
         className="relative h-[380px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"
@@ -811,7 +804,6 @@ export function PiOrbitalViewer3D({
         )}
       </div>
 
-      {/* Collapsible Bottom Control Dock */}
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex w-[95%] max-w-2xl -translate-x-1/2 flex-col items-center">
         <button
           type="button"

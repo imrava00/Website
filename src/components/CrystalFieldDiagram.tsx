@@ -25,7 +25,6 @@ function getLayoutForGeometry(
   geometry: CftGeometryId,
   occupancies: OrbitalOccupancy[]
 ): { baryY: number; rows: EnergyLevelRow[]; bracketTopY: number; bracketBottomY: number } {
-  // Group occupancies preserving energy order
   const groups: Array<{ symmetryGroup: string; energyUnitsDeltaO: number; items: OrbitalOccupancy[] }> = [];
   occupancies.forEach((occ) => {
     const existing = groups.find(
@@ -43,7 +42,6 @@ function getLayoutForGeometry(
   });
 
   if (geometry === 'octahedral') {
-    // [-0.4, +0.6]
     const baryY = 178;
     const rows = groups.map((g) => ({
       ...g,
@@ -53,7 +51,6 @@ function getLayoutForGeometry(
   }
 
   if (geometry === 'tetrahedral') {
-    // [-0.267, +0.178] -> visibly smaller splitting (~4/9 Δ_o)
     const baryY = 178;
     const rows = groups.map((g) => ({
       ...g,
@@ -63,7 +60,6 @@ function getLayoutForGeometry(
   }
 
   if (geometry === 'square-planar') {
-    // 4 distinct groups: -0.514 (eg), -0.428 (a1g), +0.228 (b2g), +1.228 (b1g)
     const baryY = 186;
     const yPositions = [284, 230, 146, 56];
     const sorted = [...groups].sort((a, b) => a.energyUnitsDeltaO - b.energyUnitsDeltaO);
@@ -74,7 +70,6 @@ function getLayoutForGeometry(
     return { baryY, rows, bracketTopY: 56, bracketBottomY: 284 };
   }
 
-  // tetragonal-elongated: 4 groups: -0.45 (eg), -0.30 (b2g), +0.45 (a1g), +0.75 (b1g)
   const baryY = 180;
   const yPositions = [280, 224, 126, 70];
   const sorted = [...groups].sort((a, b) => a.energyUnitsDeltaO - b.energyUnitsDeltaO);
@@ -82,7 +77,6 @@ function getLayoutForGeometry(
     ...g,
     y: yPositions[idx] ?? 180,
   }));
-  // In D4h elongation, Δ_o = E(b1g) - E(b2g)
   return { baryY, rows, bracketTopY: 70, bracketBottomY: 224 };
 }
 
@@ -159,7 +153,6 @@ export function CrystalFieldDiagram({
     result.occupancies
   );
 
-  // Free ion high-spin 5 orbital occupancy for left-side comparison
   const freeIonCounts = [0, 0, 0, 0, 0];
   let remFree = metal.dCount;
   for (let pass = 0; pass < 2; pass++) {
@@ -208,7 +201,6 @@ export function CrystalFieldDiagram({
         </p>
       </div>
 
-      {/* Column Headers */}
       <div className="mb-1 grid grid-cols-12 pl-6 text-center text-xs font-semibold text-slate-700 dark:text-slate-300">
         <div className="col-span-4">Free Ion (Spherical)</div>
         <div className="col-span-5 text-slate-900 dark:text-slate-100">Crystal Field Split Levels</div>
@@ -225,11 +217,9 @@ export function CrystalFieldDiagram({
           role="img"
           aria-label={`Crystal field d-orbital splitting energy diagram for ${metal.label} with ${ligand.label} ligands in ${geometry} geometry`}
         >
-          {/* Energy axis */}
           <line x1="20" y1="308" x2="20" y2="24" stroke="var(--diagram-border)" strokeWidth="1.5" />
           <polygon points="20,18 16,26 24,26" fill="var(--diagram-faint)" />
 
-        {/* Barycenter dashed reference segmented so it never collides with labels */}
         <line
           x1="70"
           y1={baryY}
@@ -257,7 +247,6 @@ export function CrystalFieldDiagram({
           Barycenter (0.00 <tspan fontStyle="italic">Δ</tspan><tspan dy="2" fontSize="8">o</tspan><tspan dy="-2">)</tspan>
         </text>
 
-        {/* 5 Degenerate free-ion d-orbital bars */}
         {freeIonCounts.map((cnt, idx) => {
           const xStart = 74 + idx * 27;
           const xEnd = xStart + 21;
@@ -278,7 +267,6 @@ export function CrystalFieldDiagram({
           );
         })}
 
-        {/* Correlation dashed lines from free ion right edge (x=208) to each split row */}
         {rows.map((row) => {
           const barWidth = 40;
           const gap = 16;
@@ -302,7 +290,6 @@ export function CrystalFieldDiagram({
                 strokeDasharray="4 4"
               />
 
-              {/* Individual orbital bars in this degenerate group */}
               {row.items.map((occ, itemIdx) => {
                 const bx1 = groupStartX + itemIdx * (barWidth + gap);
                 const bx2 = bx1 + barWidth;
@@ -332,7 +319,6 @@ export function CrystalFieldDiagram({
                 );
               })}
 
-              {/* Symmetry group label & relative energy to the right of the group */}
               <text
                 x={groupEndX + 10}
                 y={row.y + 3}
@@ -353,7 +339,6 @@ export function CrystalFieldDiagram({
           );
         })}
 
-        {/* Bracket reference lines cleanly past level labels to the Δ gauge */}
         <line
           x1={topRefStartX}
           y1={bracketTopY}
@@ -373,7 +358,6 @@ export function CrystalFieldDiagram({
           strokeDasharray="3 3"
         />
 
-        {/* Double-headed vertical splitting bracket */}
         <line
           x1={bracketX}
           y1={bracketTopY + 1.5}
@@ -400,7 +384,6 @@ export function CrystalFieldDiagram({
         />
         </svg>
 
-        {/* KaTeX Δ splitting badge */}
         <div
           className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-center shadow-xs whitespace-nowrap dark:border-slate-700 dark:bg-slate-900"
           style={{
@@ -419,7 +402,6 @@ export function CrystalFieldDiagram({
         </div>
       </div>
 
-      {/* Bottom pairing-energy / spin note */}
       <p className="mt-2 text-center text-[11px] leading-relaxed text-slate-600 tabular-nums dark:text-slate-400">
         <KatexProse text={bottomSpinNote} />
       </p>

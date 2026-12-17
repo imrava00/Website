@@ -11,10 +11,10 @@ interface RedoxAnalyteSpec {
   id: AnalyteId;
   name: string;
   coupleTex: string;
-  e0PrimeV: number; // V vs Ag/AgCl
+  e0PrimeV: number;
   nElectrons: number;
-  diffusionCm2s: number; // cm^2/s
-  defaultK0Cms: number; // cm/s
+  diffusionCm2s: number;
+  defaultK0Cms: number;
   eMinV: number;
   eMaxV: number;
   bulkHex: string;
@@ -89,8 +89,8 @@ const ANALYTES: RedoxAnalyteSpec[] = [
 const FARADAY = 96485.33212;
 const R_GAS = 8.314462618;
 const TEMP_K = 298.15;
-const ELECTRODE_AREA_CM2 = 0.0707; // 3.0 mm diameter glassy carbon disk
-const CDL_F_CM2 = 24e-6; // 24 uF/cm^2 double-layer capacitance
+const ELECTRODE_AREA_CM2 = 0.0707;
+const CDL_F_CM2 = 24e-6;
 
 function formatSciTex(val: number): string {
   if (val === 0) return '0';
@@ -159,7 +159,6 @@ function computeOxygenReductionUa(
   degassing: boolean
 ): number {
   if (degassing) return 0;
-  // Air-saturated aqueous [O2] ~ 0.25 mM irreversible 2e- reduction wave near -0.38 V
   const ePeakO2 = -0.38;
   const width = 0.105;
   const arg = (eEffV - ePeakO2) / width;
@@ -189,16 +188,13 @@ function simulateCyclicVoltammogram(
   const tHalf = eSpan / nuVs;
   const cBulkMolCm3 = concMm * 1e-6;
 
-  // True Matsuda-Ayabe kinetic reversibility parameter Lambda = k0 / sqrt(n F nu D / RT)
   const lambdaParam = k0Cms / Math.sqrt((n * FARADAY * nuVs * d) / (R_GAS * TEMP_K));
   const kappaHalf = k0Cms * Math.sqrt(tHalf / d);
   const currentScaleUa =
     n * FARADAY * ELECTRODE_AREA_CM2 * cBulkMolCm3 * Math.sqrt(d / tHalf) * 1e6;
 
-  // Capacitive background current I_dl = +- C_dl * A * nu (in uA)
   const capUa = CDL_F_CM2 * ELECTRODE_AREA_CM2 * nuVs * 1e6;
 
-  // Backward Euler 1D planar Fickian grid on x_tilde = x / sqrt(D * tHalf)
   const nStepsHalf = 150;
   const nStepsTotal = nStepsHalf * 2;
   const dTau = 2.0 / nStepsTotal;
@@ -221,7 +217,6 @@ function simulateCyclicVoltammogram(
   const points: CvPoint[] = [];
   let prevCurrentUa = 0;
 
-  // Sample spatial concentration indices up to ~150 um
   const sampleIndices = [0, 1, 2, 3, 5, 7, 10, 14, 18, 24, 32, 42, 54, 68, 84];
 
   for (let step = 0; step <= nStepsTotal; step += 1) {
@@ -232,7 +227,6 @@ function simulateCyclicVoltammogram(
       ? analyte.eMinV + frac * eSpan
       : analyte.eMaxV - frac * eSpan;
 
-    // Effective interfacial potential corrected for uncompensated resistance iR_u
     const effectivePotentialV = potentialV - prevCurrentUa * 1e-6 * ruOhm;
 
     const eta = n * fOverRT * (effectivePotentialV - analyte.e0PrimeV);
@@ -396,7 +390,6 @@ export function CyclicVoltammetrySection() {
       ? 'Quasi-Reversible'
       : 'Irreversible';
 
-  // Cyclic Voltammogram SVG coordinates (IUPAC: +E right, +I_a up)
   const cvW = 580;
   const cvH = 264;
   const padL = 56;
@@ -419,7 +412,6 @@ export function CyclicVoltammetrySection() {
     .map((pt, i) => `${i === 0 ? 'M' : 'L'}${mapX(pt.potentialV).toFixed(1)},${mapY(pt.currentUa).toFixed(1)}`)
     .join(' ');
 
-  // Concentration Profile C(x,t) SVG coordinates
   const cpW = 460;
   const cpH = 264;
   const cpPadL = 46;
@@ -450,7 +442,6 @@ export function CyclicVoltammetrySection() {
     )
     .join(' ');
 
-  // Randles-Sevcik SVG coordinates
   const rsW = 460;
   const rsH = 264;
   const rsPadL = 52;
@@ -468,7 +459,6 @@ export function CyclicVoltammetrySection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Editorial Header */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <ToolChapterKicker toolId="cyclic-voltammetry" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -484,9 +474,7 @@ export function CyclicVoltammetrySection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Control Panel */}
         <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4">
           <div>
             <label
@@ -693,7 +681,6 @@ export function CyclicVoltammetrySection() {
           </div>
         </div>
 
-        {/* Right 3D Electrochemical Bench */}
         <div className="space-y-2.5 lg:col-span-8">
           <Viewer3DErrorBoundary viewerName="3D electrochemical bench viewer" resetKey={analyte.id}>
             <CyclicVoltammetryViewer3D
@@ -731,7 +718,6 @@ export function CyclicVoltammetrySection() {
         </div>
       </div>
 
-      {/* Full-Width 4-Column Quantitative KPI Strip */}
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100 dark:lg:divide-slate-800">
           <div className="lg:pr-6">
@@ -796,9 +782,7 @@ export function CyclicVoltammetrySection() {
         </div>
       </div>
 
-      {/* Synchronized Dual-Plot Diagnostic Row */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: Cyclic Voltammogram (IUPAC Convention) */}
         <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -936,7 +920,6 @@ export function CyclicVoltammetrySection() {
           </div>
         </div>
 
-        {/* Right: Tabbed Live Concentration Profile C(x,t) & Randles-Sevcik Check */}
         <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">

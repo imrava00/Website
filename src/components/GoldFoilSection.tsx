@@ -28,10 +28,8 @@ function computeRutherfordAngleDeg(
   model: 'nuclear' | 'plum-pudding'
 ): number {
   if (model === 'plum-pudding') {
-    // Thomson diffuse sphere yields negligible deflections (< 0.05 deg)
     return Math.min(0.4, (0.04 * zTarget) / (energyMeV * 10));
   }
-  // r_min = 2 * Z * k_e * e^2 / K_alpha = 2 * Z * 1.44 MeV*fm / K_alpha
   const rMinFm = (2 * zTarget * 1.43996) / energyMeV;
   const absB = Math.max(0.25, Math.abs(bFm));
   const thetaRad = 2 * Math.atan(rMinFm / (2 * absB));
@@ -41,15 +39,15 @@ function computeRutherfordAngleDeg(
 export function GoldFoilSection() {
   const [model, setModel] = useState<'nuclear' | 'plum-pudding'>('nuclear');
   const [foilId, setFoilId] = useState<'au' | 'ag' | 'al'>('au');
-  const [energyMeV, setEnergyMeV] = useState<number>(5.5); // Ra/Po alpha energy
+  const [energyMeV, setEnergyMeV] = useState<number>(5.5);
   const [detectorAngle, setDetectorAngle] = useState<number>(15);
   const [isRunning, setIsRunning] = useState<boolean>(true);
 
   const [counts, setCounts] = useState({
     total: 0,
-    forward: 0, // < 5 deg
-    deflected: 0, // 5 - 90 deg
-    backscattered: 0, // > 90 deg
+    forward: 0,
+    deflected: 0,
+    backscattered: 0,
   });
 
   const [recentTracks, setRecentTracks] = useState<AlphaParticleTrack[]>([]);
@@ -57,7 +55,6 @@ export function GoldFoilSection() {
 
   const activeFoil = TARGET_FOILS.find((f) => f.id === foilId) ?? TARGET_FOILS[0];
 
-  // Distance of closest approach (head-on, b=0) in femtometers
   const closestApproachFm = useMemo(() => {
     return (2 * activeFoil.z * 1.43996) / energyMeV;
   }, [activeFoil.z, energyMeV]);
@@ -70,9 +67,6 @@ export function GoldFoilSection() {
       const spawned: AlphaParticleTrack[] = [];
 
       for (let i = 0; i < batchSize; i += 1) {
-        // Sample impact parameter across atomic lattice cross-section.
-        // Most alphas traverse far from the tiny nucleus, while a small fraction probe near it
-        // so students witness both the 99% straight-through majority and rare >90 deg rebounds.
         const u = Math.random();
         const bFm = u < 0.84 ? 900 + Math.random() * 8000 : 2 + Math.pow(Math.random(), 2.2) * 450;
         const angleDeg = computeRutherfordAngleDeg(bFm, activeFoil.z, energyMeV, model);
@@ -115,7 +109,6 @@ export function GoldFoilSection() {
     setRecentTracks([]);
   };
 
-  // Relative Rutherford differential cross-section at selected detector angle: csc^4(theta/2)
   const relativeIntensity = useMemo(() => {
     if (model === 'plum-pudding') {
       return detectorAngle < 2 ? 1.0 : 0.0;
@@ -127,7 +120,6 @@ export function GoldFoilSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <ToolChapterKicker toolId="gold-foil" />
         <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
@@ -141,9 +133,7 @@ export function GoldFoilSection() {
         </p>
       </div>
 
-      {/* Main Two-Zone Workbench */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Controls */}
         <div className="space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-4">
           <div>
             <label htmlFor="gf-model-select" className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -270,7 +260,6 @@ export function GoldFoilSection() {
           </div>
         </div>
 
-        {/* Right 3D Scattering Apparatus & Atomic Cross-Section */}
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -299,7 +288,6 @@ export function GoldFoilSection() {
         </div>
       </div>
 
-      {/* Fixed-Height Quantitative Readout Box */}
       <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           <div>

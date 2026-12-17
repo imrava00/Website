@@ -236,7 +236,6 @@ function ComplexCauchyContoursVisual() {
   const cy = h * 0.5;
   const scale = 68;
   const mapX = (x: number) => cx + x * scale;
-  const mapY = (y: number) => cy - y * scale;
 
   const hasPlus1 = Math.abs(1 - centerX) < radius - 1e-4;
   const hasMinus1 = Math.abs(-1 - centerX) < radius - 1e-4;

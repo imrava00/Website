@@ -71,7 +71,6 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
   return (
     <section id="research-cv" className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Profile & Credentials Header */}
         <div className="grid grid-cols-1 gap-8 border-b border-slate-200 pb-10 dark:border-slate-800 lg:grid-cols-12 lg:items-center">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center lg:col-span-7">
             <div className="h-32 w-32 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-700 sm:h-36 sm:w-36">
@@ -115,7 +114,6 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
             </div>
           </div>
 
-          {/* Education & Research Focus */}
           <div className="space-y-4 lg:col-span-5 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-8">
             <div>
               <h3 className="text-[13px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">Education</h3>
@@ -149,9 +147,7 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
           </div>
         </div>
 
-        {/* Publication & Teaching Experience Split */}
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Selected Publication */}
           <div className="lg:col-span-5">
             <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
               Selected Publication
@@ -181,7 +177,6 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
             </div>
           </div>
 
-          {/* Teaching & Olympiad Experience */}
           <div id="experience" className="lg:col-span-7 scroll-mt-20">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">

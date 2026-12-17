@@ -1,9 +1,5 @@
 const KJ_PER_MOL_PER_EV = 96.48533212;
 
-/**
- * Empirical single-bond covalent atomic radii (pm) for Z = 1..96 (Cordero et al., Dalton Trans. 2008).
- * Short-lived transcurium elements (Z >= 97) without measured radii are omitted (null).
- */
 const ATOMIC_RADIUS_PM: Record<number, number> = {
   1: 31,
   2: 28,
@@ -103,10 +99,6 @@ const ATOMIC_RADIUS_PM: Record<number, number> = {
   96: 169,
 };
 
-/**
- * Experimental atomic Electron Affinities (eV) for elements Z = 1..86 (NIST / CRC).
- * Positive values indicate exothermic electron attachment; <= 0 indicates an unbound gas-phase anion.
- */
 const ELECTRON_AFFINITY_EV: Record<number, number> = {
   1: 0.754,
   2: -0.5,

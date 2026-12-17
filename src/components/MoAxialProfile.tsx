@@ -113,7 +113,6 @@ export function MoAxialProfile({
         </div>
       </div>
 
-      {/* Internuclear Separation Slider (Synced with 3D Viewer) */}
       <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
         <label htmlFor="mo-bond-distance" className="text-[11px] font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
           Separation <KatexInline tex="R" />:
@@ -147,7 +146,6 @@ export function MoAxialProfile({
         )}
       </div>
 
-      {/* 1D Axial SVG Plot */}
       <div className="mt-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -155,11 +153,9 @@ export function MoAxialProfile({
           role="img"
           aria-label={`Wavefunction profile for ${diatomic.name} ${moLevel.id}`}
         >
-          {/* Grid & Zero Axis */}
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--diagram-border)" strokeWidth="1" />
           <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="var(--diagram-muted)" strokeWidth="1" />
 
-          {/* Nuclear Positions */}
           <line
             x1={nucAX}
             y1={padT}
@@ -179,14 +175,12 @@ export function MoAxialProfile({
             strokeDasharray="3 3"
           />
 
-          {/* Shaded MO Region */}
           <path
             d={areaPath}
             fill={isBonding ? 'var(--diagram-blue)' : 'var(--diagram-rose)'}
             fillOpacity={plotMode === 'density' ? 0.16 : 0.11}
           />
 
-          {/* Atomic Orbital Components (in Amplitude mode) */}
           {plotMode === 'amplitude' && (
             <>
               <path
@@ -208,7 +202,6 @@ export function MoAxialProfile({
             </>
           )}
 
-          {/* Resultant MO Curve */}
           <path
             d={psiPath}
             fill="none"
@@ -217,7 +210,6 @@ export function MoAxialProfile({
             strokeLinejoin="round"
           />
 
-          {/* Nuclear Markers on Baseline */}
           <circle cx={nucAX} cy={zeroY} r="4.5" fill={diatomic.atomAColor} stroke="var(--diagram-surface)" strokeWidth="1.2" />
           <circle cx={nucBX} cy={zeroY} r="4.5" fill={diatomic.atomBColor} stroke="var(--diagram-surface)" strokeWidth="1.2" />
           <text x={nucAX} y={H - 12} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-semibold">
@@ -227,7 +219,6 @@ export function MoAxialProfile({
             {diatomic.atomBSymbol} (+R/2)
           </text>
 
-          {/* Y-Axis Labels */}
           <text x={padL - 6} y={padT + 8} textAnchor="end" className="fill-slate-400 dark:fill-slate-500 text-[9px] tabular-nums">
             {yMax.toFixed(2)}
           </text>
@@ -240,7 +231,6 @@ export function MoAxialProfile({
             </text>
           )}
 
-          {/* Nodal Plane Callout for Antibonding */}
           {!isBonding && (
             <g>
               <line

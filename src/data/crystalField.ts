@@ -12,8 +12,8 @@ export interface MetalIonSpec {
   label: string;
   series: '3d' | '4d' | '5d';
   dCount: number;
-  gFactorCmInv: number; // Jorgensen g-factor (10^3 cm^-1 * 1000 -> cm^-1)
-  pairingEnergyCmInv: number; // Mean pairing energy P in cm^-1
+  gFactorCmInv: number;
+  pairingEnergyCmInv: number;
   note: string;
 }
 
@@ -21,7 +21,7 @@ export interface LigandSpec {
   id: string;
   formulaTex: string;
   label: string;
-  fFactor: number; // Jorgensen f-factor relative to H2O = 1.00
+  fFactor: number;
   fieldClass: 'Weak-Field (π-Donor)' | 'Intermediate' | 'Strong-Field (π-Acceptor)';
 }
 
@@ -29,8 +29,8 @@ export interface OrbitalLevelDef {
   id: string;
   label: string;
   symmetryGroup: string;
-  energyUnitsDeltaO: number; // in units of Delta_o (relative to barycenter 0)
-  subIndex: number; // horizontal offset index when degenerate
+  energyUnitsDeltaO: number;
+  subIndex: number;
   groupSize: number;
 }
 
@@ -221,8 +221,6 @@ export const SPECTROCHEMICAL_LIGANDS: LigandSpec[] = [
   { id: 'co', formulaTex: '\\mathrm{CO}', label: 'CO', fFactor: 1.95, fieldClass: 'Strong-Field (π-Acceptor)' },
 ];
 
-// Experimental octahedral Δ_o values (cm^-1) from spectroscopic data (Huheey, Housecroft & Sharpe, Miessler-Tarr)
-// Accounts for π-backbonding stabilization in low-valent CN⁻ / bpy / CO complexes where Jorgensen's σ-only f·g underestimates Δ_o.
 const EXPERIMENTAL_DELTA_O: Record<string, number> = {
   'ti3:h2o': 20300,
   'v3:h2o': 17850,
@@ -354,7 +352,6 @@ function getGeometryLevels(geometry: CftGeometryId): OrbitalLevelDef[] {
     ];
   }
   if (geometry === 'tetrahedral') {
-    // Delta_t = 4/9 Delta_o (~0.444 Delta_o); e at -0.6 Delta_t = -0.267 Delta_o, t2 at +0.4 Delta_t = +0.178 Delta_o
     const scale = 4 / 9;
     return [
       { id: 'dz2', label: 'd_z²', symmetryGroup: 'e', energyUnitsDeltaO: -0.6 * scale, subIndex: 0, groupSize: 2 },
@@ -373,7 +370,6 @@ function getGeometryLevels(geometry: CftGeometryId): OrbitalLevelDef[] {
       { id: 'dx2y2', label: 'd_x²−y²', symmetryGroup: 'b₁g', energyUnitsDeltaO: 1.228, subIndex: 0, groupSize: 1 },
     ];
   }
-  // tetragonal-elongated (Jahn-Teller z-elongation)
   return [
     { id: 'dxz', label: 'd_xz', symmetryGroup: 'e_g', energyUnitsDeltaO: -0.45, subIndex: 0, groupSize: 2 },
     { id: 'dyz', label: 'd_yz', symmetryGroup: 'e_g', energyUnitsDeltaO: -0.45, subIndex: 1, groupSize: 2 },
@@ -385,14 +381,14 @@ function getGeometryLevels(geometry: CftGeometryId): OrbitalLevelDef[] {
 
 export interface OrbitalOccupancy {
   orbital: OrbitalLevelDef;
-  electrons: number; // 0, 1, or 2
+  electrons: number;
 }
 
 export type JahnTellerStatus = 'strong' | 'weak' | 'none' | 'distorted';
 
 export interface CrystalFieldResult {
   deltaOCmInv: number;
-  effectiveSplitCmInv: number; // Delta_o or Delta_t
+  effectiveSplitCmInv: number;
   splitLabel: string;
   splitTex: string;
   deltaEv: number;
@@ -450,7 +446,6 @@ export function computeCrystalFieldState(
 ): CrystalFieldResult {
   const levels = getGeometryLevels(geometry);
   const expKey = `${metal.id}:${ligand.id}`;
-  // Fallback uses Jorgensen f·g, enhanced for π-backbonding when strong π-acceptors pair with d5–d9 metals
   const piBoost =
     (ligand.id === 'cn' || ligand.id === 'co') && metal.dCount >= 5
       ? 1.55
@@ -482,7 +477,6 @@ export function computeCrystalFieldState(
   const dCount = metal.dCount;
   const pairingCmInv = metal.pairingEnergyCmInv;
 
-  // Spin crossover applies classically to Oh d4..d7 (or we let tetrahedral always be high-spin)
   const spinCrossoverApplicable =
     geometry === 'octahedral' && dCount >= 4 && dCount <= 7;
 
@@ -506,12 +500,10 @@ export function computeCrystalFieldState(
         : spinPreference;
   }
 
-  // Group orbitals by energy level (within 0.005)
   const counts = new Array(levels.length).fill(0) as number[];
   const freeIonPairs = Math.max(0, dCount - 5);
 
   if (effectiveSpin === 'low-spin') {
-    // Fill lowest-energy groups completely (Hund's rule within degenerate subshell) before moving up
     let rem = dCount;
     let idx = 0;
     while (idx < levels.length && rem > 0) {
@@ -521,14 +513,12 @@ export function computeCrystalFieldState(
         groupIndices.push(idx);
         idx++;
       }
-      // First pass: 1 e- per orbital in subshell
       for (const gi of groupIndices) {
         if (rem > 0) {
           counts[gi] += 1;
           rem--;
         }
       }
-      // Second pass: pair within same subshell
       for (const gi of groupIndices) {
         if (rem > 0) {
           counts[gi] += 1;
@@ -537,7 +527,6 @@ export function computeCrystalFieldState(
       }
     }
   } else {
-    // High-spin: Hund's rule across all orbitals first unless splitting > pairing (tetrahedral / unique always single-fill first)
     let rem = dCount;
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < levels.length; i++) {
@@ -560,7 +549,6 @@ export function computeCrystalFieldState(
   const spinTotalS = unpairedCount * 0.5;
   const muEffBohr = Math.sqrt(unpairedCount * (unpairedCount + 2));
 
-  // CFSE relative to spherical field (negative = stabilizing)
   const cfseDeltaO = occupancies.reduce(
     (sum, occ) => sum + occ.electrons * occ.orbital.energyUnitsDeltaO,
     0
@@ -568,7 +556,6 @@ export function computeCrystalFieldState(
   const cfseCmInv = cfseDeltaO * deltaOCmInv + extraPairedCount * pairingCmInv;
   const cfseKjMol = cfseCmInv * 0.0119627;
 
-  // Build readable configuration string grouped by symmetryGroup
   const groupTotals: Array<{ sym: string; n: number }> = [];
   occupancies.forEach((occ) => {
     const prev = groupTotals[groupTotals.length - 1];
@@ -598,7 +585,6 @@ export function computeCrystalFieldState(
     .map((g) => `${symToTex(g.sym)}^{${g.n}}`)
     .join('\\,');
 
-  // Jahn-Teller evaluation across geometries
   let jahnTellerStatus: JahnTellerStatus = 'none';
   let jahnTellerLabel = 'No Jahn–Teller Distortion';
   let jahnTellerNote = 'Orbitally non-degenerate ground state with symmetric subshell occupancy.';

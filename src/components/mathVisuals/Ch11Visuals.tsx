@@ -284,7 +284,6 @@ function TensorCartesianTransformVisual() {
   const th = (thetaDeg * Math.PI) / 180;
   const c = Math.cos(th);
   const s = Math.sin(th);
-  // T' = R T R^T for rotated frame x' = R x
   const tp11 = c * c * base.t11 + 2 * c * s * base.t12 + s * s * base.t22;
   const tp22 = s * s * base.t11 - 2 * c * s * base.t12 + c * c * base.t22;
   const tp12 = (base.t22 - base.t11) * c * s + (c * c - s * s) * base.t12;
@@ -293,7 +292,6 @@ function TensorCartesianTransformVisual() {
   const det = base.t11 * base.t22 - base.t12 * base.t12;
   const principalAng = 0.5 * Math.atan2(2 * base.t12, base.t11 - base.t22);
 
-  // Representation quadric u^T T u = 1 => radius r(phi) = 1 / sqrt(t11 cos^2 + 2 t12 cos sin + t22 sin^2)
   const w = 640;
   const h = 290;
   const cx = 310;
@@ -352,11 +350,9 @@ function TensorCartesianTransformVisual() {
                 </clipPath>
               </defs>
               <g clipPath="url(#ten2-clip)">
-                {/* Lab Axes */}
                 <line x1={60} y1={cy} x2={560} y2={cy} stroke="var(--diagram-faint)" strokeWidth={1.1} />
                 <line x1={cx} y1={22} x2={cx} y2={h - 22} stroke="var(--diagram-faint)" strokeWidth={1.1} />
 
-                {/* Principal Axes */}
                 <line
                   x1={cx - 140 * Math.cos(principalAng)}
                   y1={cy + 140 * Math.sin(principalAng)}
@@ -376,10 +372,8 @@ function TensorCartesianTransformVisual() {
                   strokeDasharray="3 4"
                 />
 
-                {/* Fixed Representation Quadric */}
                 <path d={ellipsePath} fill="var(--diagram-emerald)" fillOpacity={0.08} stroke="var(--diagram-emerald)" strokeWidth={2.4} />
 
-                {/* Rotated Coordinate Frame */}
                 <line x1={cx - 145 * c} y1={cy + 145 * s} x2={cx + 145 * c} y2={cy - 145 * s} stroke="var(--diagram-blue)" strokeWidth={2.1} strokeDasharray="6 4" />
                 <line x1={cx + 125 * s} y1={cy + 125 * c} x2={cx - 125 * s} y2={cy - 125 * c} stroke="var(--diagram-rose)" strokeWidth={2.1} strokeDasharray="6 4" />
                 <text x={cx + 150 * c} y={cy - 150 * s} fill="var(--diagram-blue)" fontSize={11.5} fontWeight={700}>x&apos;</text>
@@ -463,7 +457,6 @@ function TensorGeneralMetricVisual() {
   const e1 = [1.0, 0.0];
   const e2 = [lenB * Math.cos(gRad), lenB * Math.sin(gRad)];
 
-  // Metric g_ij = e_i . e_j
   const g11 = 1.0;
   const g12 = lenB * Math.cos(gRad);
   const g22 = lenB * lenB;
@@ -472,16 +465,13 @@ function TensorGeneralMetricVisual() {
   const gi12 = -g12 / detG;
   const gi22 = g11 / detG;
 
-  // Dual reciprocal basis e^1, e^2
   const eu1 = [gi11 * e1[0] + gi12 * e2[0], gi11 * e1[1] + gi12 * e2[1]];
   const eu2 = [gi12 * e1[0] + gi22 * e2[0], gi12 * e1[1] + gi22 * e2[1]];
 
   const vx = 1.25 * Math.cos(vRad);
   const vy = 1.25 * Math.sin(vRad);
-  // Covariant components v_i = v . e_i
   const vSub1 = vx * e1[0] + vy * e1[1];
   const vSub2 = vx * e2[0] + vy * e2[1];
-  // Contravariant components v^i = v . e^i
   const vSup1 = vx * eu1[0] + vy * eu1[1];
   const vSup2 = vx * eu2[0] + vy * eu2[1];
   const normSq = vSub1 * vSup1 + vSub2 * vSup2;
@@ -526,23 +516,19 @@ function TensorGeneralMetricVisual() {
                 </clipPath>
               </defs>
               <g clipPath="url(#ten3-clip)">
-                {/* Parallelogram contravariant decomposition lines */}
                 <line x1={cx + vSup1 * e1[0] * sc} y1={cy - vSup1 * e1[1] * sc} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-emerald)" strokeWidth={1.4} strokeDasharray="4 4" />
                 <line x1={cx + vSup2 * e2[0] * sc} y1={cy - vSup2 * e2[1] * sc} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-emerald)" strokeWidth={1.4} strokeDasharray="4 4" />
 
-                {/* Covariant basis e1, e2 */}
                 <line x1={cx} y1={cy} x2={cx + e1[0] * sc} y2={cy - e1[1] * sc} stroke="var(--diagram-emerald)" strokeWidth={2.5} />
                 <line x1={cx} y1={cy} x2={cx + e2[0] * sc} y2={cy - e2[1] * sc} stroke="var(--diagram-emerald)" strokeWidth={2.5} />
                 <text x={cx + e1[0] * sc + 8} y={cy - e1[1] * sc + 14} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>e₁</text>
                 <text x={cx + e2[0] * sc - 16} y={cy - e2[1] * sc - 6} fill="var(--diagram-emerald)" fontSize={12} fontWeight={700}>e₂</text>
 
-                {/* Dual contravariant basis e^1, e^2 */}
                 <line x1={cx} y1={cy} x2={cx + eu1[0] * sc} y2={cy - eu1[1] * sc} stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="5 3" />
                 <line x1={cx} y1={cy} x2={cx + eu2[0] * sc} y2={cy - eu2[1] * sc} stroke="var(--diagram-amber)" strokeWidth={2.2} strokeDasharray="5 3" />
                 <text x={cx + eu1[0] * sc + 6} y={cy - eu1[1] * sc + 4} fill="var(--diagram-amber)" fontSize={12} fontWeight={700}>e¹ (⊥ e₂)</text>
                 <text x={cx + eu2[0] * sc - 26} y={cy - eu2[1] * sc - 8} fill="var(--diagram-amber)" fontSize={12} fontWeight={700}>e² (⊥ e₁)</text>
 
-                {/* Probe Vector v */}
                 <line x1={cx} y1={cy} x2={cx + vx * sc} y2={cy - vy * sc} stroke="var(--diagram-blue)" strokeWidth={2.8} />
                 <circle cx={cx + vx * sc} cy={cy - vy * sc} r={4.2} fill="var(--diagram-blue)" />
                 <text x={cx + vx * sc + 10} y={cy - vy * sc - 6} fill="var(--diagram-blue)" fontSize={12.5} fontWeight={700}>v</text>
@@ -599,11 +585,10 @@ function TensorCovariantDerivativeVisual() {
   const [sweepPhiDeg, setSweepPhiDeg] = useState(180);
 
   const th = (thetaDeg * Math.PI) / 180;
-  // Constant planar vector v = (1, 0) in polar coords: v^r = cos th, v^th = -sin th / r
   const vr = Math.cos(th);
   const vth = -Math.sin(th) / radiusR;
   const gammaRtt = -radiusR;
-  const covDeriv = -Math.sin(th) + gammaRtt * vth; // d(v^r)/dth + Gamma^r_{th,th} v^th -> wait: 0 + 0 = 0! Actually d_th v^r + Gamma^r_{th,th} v^th = -sin(th) + (-r)(-sin(th)/r) = 0!
+  const covDeriv = -Math.sin(th) + gammaRtt * vth;
   const latRad = (latDeg * Math.PI) / 180;
   const holonomyRad = ((sweepPhiDeg * Math.PI) / 180) * (1 - Math.cos(latRad));
   const holonomyDeg = (holonomyRad * 180) / Math.PI;
@@ -616,7 +601,6 @@ function TensorCovariantDerivativeVisual() {
   const ptX = cx + pxR * Math.cos(th);
   const ptY = cy - pxR * Math.sin(th);
 
-  // Spherical orthographic projection from 22 deg elevation
   const spR = 98;
   const tilt = (22 * Math.PI) / 180;
   const projSphere = (theta: number, phi: number): [number, number] => {
@@ -694,13 +678,11 @@ function TensorCovariantDerivativeVisual() {
                     <circle cx={cx} cy={cy} r={pxR} fill="none" stroke="var(--diagram-faint)" strokeWidth={1.3} strokeDasharray="4 4" />
                     <line x1={cx} y1={cy} x2={ptX} y2={ptY} stroke="var(--diagram-faint)" strokeWidth={1.3} />
 
-                    {/* Local polar basis at (r, theta) */}
                     <line x1={ptX} y1={ptY} x2={ptX + 44 * Math.cos(th)} y2={ptY - 44 * Math.sin(th)} stroke="var(--diagram-emerald)" strokeWidth={2.2} />
                     <line x1={ptX} y1={ptY} x2={ptX - 44 * Math.sin(th)} y2={ptY - 44 * Math.cos(th)} stroke="var(--diagram-amber)" strokeWidth={2.2} />
                     <text x={ptX + 48 * Math.cos(th)} y={ptY - 48 * Math.sin(th)} fill="var(--diagram-emerald)" fontSize={11} fontWeight={700}>ê_r</text>
                     <text x={ptX - 48 * Math.sin(th)} y={ptY - 48 * Math.cos(th)} fill="var(--diagram-amber)" fontSize={11} fontWeight={700}>ê_θ</text>
 
-                    {/* Constant transported vector v = (1, 0) */}
                     <line x1={ptX} y1={ptY} x2={ptX + 68} y2={ptY} stroke="var(--diagram-blue)" strokeWidth={2.8} />
                     <circle cx={ptX} cy={ptY} r={4} fill="var(--diagram-rose)" />
                     <text x={ptX + 74} y={ptY + 4} fill="var(--diagram-blue)" fontSize={12} fontWeight={700}>v (constant)</text>
@@ -713,9 +695,7 @@ function TensorCovariantDerivativeVisual() {
                     <circle cx={sStartX} cy={sStartY} r={4} fill="var(--diagram-emerald)" />
                     <circle cx={sEndX} cy={sEndY} r={4.5} fill="var(--diagram-rose)" />
 
-                    {/* Initial tangent arrow at phi = 0 */}
                     <line x1={sStartX} y1={sStartY} x2={sStartX} y2={sStartY - 42} stroke="var(--diagram-emerald)" strokeWidth={2.4} />
-                    {/* Rotated parallel-transported vector */}
                     <line
                       x1={sEndX}
                       y1={sEndY}
@@ -819,9 +799,6 @@ function TensorCovariantDerivativeVisual() {
     </div>
   );
 }
-
-// ---------- Chapter 12: Special Functions Visualizers ----------
-
 
 export default function Ch11Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {

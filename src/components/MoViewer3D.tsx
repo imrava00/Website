@@ -20,9 +20,6 @@ interface MoViewer3DProps {
   halfBond?: number;
 }
 
-// Diatomic lies along chemistry z-axis (Atom A at -d, Atom B at +d)
-// Mapped into Three.js right-handed world: chem (x, y, z) -> Three.js (z, x, y)
-// Check right-handedness: e_Y x e_Z = +e_X. Exact!
 function chemToWorld(cx: number, cy: number, cz: number): [number, number, number] {
   return [cz, cx, cy];
 }
@@ -201,7 +198,6 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
 
       const { diatomic: dia, moLevel: lvl, showNodes: nodesOn, halfBond: hb } = propsRef.current;
 
-      // Nuclei spheres & bond cylinder along bond axis (z = -hb and +hb)
       const nucGeo = new THREE.SphereGeometry(0.22, 24, 24);
       const nucA = new THREE.Mesh(
         nucGeo,
@@ -235,7 +231,6 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
       );
       bondStick.rotation.z = Math.PI / 2;
 
-      // Subtle internuclear axis extension
       const axisGeo = new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(...chemToWorld(0, 0, -3.1)),
         new THREE.Vector3(...chemToWorld(0, 0, 3.1)),
@@ -471,7 +466,6 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-      {/* Top-Left Minimal Spec Header */}
       <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 shadow-xs">
         <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
           <KatexInline tex={diatomic.formulaTex} className="font-semibold text-slate-800 dark:text-slate-200" />
@@ -496,7 +490,6 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
         </div>
       </div>
 
-      {/* Isolated 3D WebGL Viewport */}
       <div
         ref={mountRef}
         className="relative h-[430px] w-full cursor-grab active:cursor-grabbing sm:h-[490px]"
@@ -512,7 +505,6 @@ export function MoViewer3D({ diatomic, moLevel, halfBond = 1.1 }: MoViewer3DProp
         )}
       </div>
 
-      {/* Collapsible Bottom Control Dock (Zero backdrop-filter over WebGL) */}
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex w-[94%] max-w-xl -translate-x-1/2 flex-col items-center">
         <button
           type="button"
