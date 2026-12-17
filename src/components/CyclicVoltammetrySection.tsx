@@ -686,7 +686,7 @@ export function CyclicVoltammetrySection() {
                 </span>
               ) : (
                 <span>
-                  <KatexInline tex="\mathrm{N_2}" /> Off — Air-Saturated (<KatexInline tex="\mathrm{O_2}" /> Wave)
+                  <KatexInline tex="\mathrm{N_2}" /> Off: Air-Saturated (<KatexInline tex="\mathrm{O_2}" /> Wave)
                 </span>
               )}
             </button>

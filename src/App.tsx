@@ -35,6 +35,12 @@ const MathFoundationSection = lazy(() =>
   }))
 );
 
+const ChemistryLecturesSection = lazy(() =>
+  import('./components/ChemistryLecturesSection').then((m) => ({
+    default: m.ChemistryLecturesSection,
+  }))
+);
+
 const AdminSection = lazy(() =>
   import('./components/AdminSection').then((m) => ({
     default: m.AdminSection,
@@ -45,7 +51,8 @@ export type PageId =
   | 'about'
   | 'mentorship'
   | 'problem-sets'
-  | 'math-foundation'
+  | 'math-lectures'
+  | 'chemistry-lectures'
   | 'admin'
   | 'chemistry-tools'
   | 'periodic-table'
@@ -83,7 +90,8 @@ const VALID_PAGES = new Set<PageId>([
   'about',
   'mentorship',
   'problem-sets',
-  'math-foundation',
+  'math-lectures',
+  'chemistry-lectures',
   'admin',
   'chemistry-tools',
   'periodic-table',
@@ -122,7 +130,21 @@ export function getMathSectionFromHash(): string | null {
   if (typeof window === 'undefined') return null;
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pagePart, query = ''] = raw.split('?');
-  if (pagePart.toLowerCase() !== 'math-foundation' || !query) return null;
+  const normalized = pagePart.toLowerCase();
+  if ((normalized !== 'math-lectures' && normalized !== 'math-foundation') || !query) {
+    return null;
+  }
+  const section = new URLSearchParams(query).get('section');
+  return section ? section.trim() : null;
+}
+
+export function getChemistrySectionFromHash(): string | null {
+  if (typeof window === 'undefined') return null;
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [pagePart, query = ''] = raw.split('?');
+  if (pagePart.toLowerCase() !== 'chemistry-lectures' || !query) {
+    return null;
+  }
   const section = new URLSearchParams(query).get('section');
   return section ? section.trim() : null;
 }
@@ -132,7 +154,13 @@ function getPageFromHash(): PageId {
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pagePart] = raw.split('?');
   const normalized = pagePart.toLowerCase();
-  const hash = (normalized === 'competitions' ? 'mentorship' : normalized) as PageId;
+  const hash = (
+    normalized === 'competitions'
+      ? 'mentorship'
+      : normalized === 'math-foundation'
+      ? 'math-lectures'
+      : normalized
+  ) as PageId;
   return VALID_PAGES.has(hash) ? hash : 'about';
 }
 
@@ -150,13 +178,19 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    if (window.location.hash.replace(/^#\/?/, '').toLowerCase() === 'competitions') {
-      window.history.replaceState(null, '', '#mentorship');
-    }
-    const syncFromLocation = () => {
-      if (window.location.hash.replace(/^#\/?/, '').toLowerCase() === 'competitions') {
+    const canonicalizeHash = () => {
+      const raw = window.location.hash.replace(/^#\/?/, '');
+      const [pagePart, query] = raw.split('?');
+      const normalized = pagePart.toLowerCase();
+      if (normalized === 'competitions') {
         window.history.replaceState(null, '', '#mentorship');
+      } else if (normalized === 'math-foundation') {
+        window.history.replaceState(null, '', query ? `#math-lectures?${query}` : '#math-lectures');
       }
+    };
+    canonicalizeHash();
+    const syncFromLocation = () => {
+      canonicalizeHash();
       setActivePage(getPageFromHash());
       window.scrollTo({ top: 0 });
     };
@@ -198,8 +232,10 @@ export default function App() {
                 <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
-              ) : activePage === 'math-foundation' ? (
+              ) : activePage === 'math-lectures' ? (
                 <MathFoundationSection onNavigate={handleNavigate} />
+              ) : activePage === 'chemistry-lectures' ? (
+                <ChemistryLecturesSection onNavigate={handleNavigate} />
               ) : activePage === 'admin' ? (
                 <AdminSection
                   adminToken={adminToken}

@@ -651,7 +651,7 @@ export function RydbergPrismSection() {
                 {lampId === 'mercury'
                   ? mercuryPairResolved
                     ? 'Hg 577.0 / 579.1 nm doublet resolved'
-                    : 'Hg yellow doublet blurred — narrow slit or use SF11'
+                    : 'Hg yellow doublet blurred: narrow slit or use SF11'
                   : `Reticle at ${telescopeAngleDeg.toFixed(2)}°`}
               </span>
             </div>

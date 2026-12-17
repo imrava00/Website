@@ -51,7 +51,7 @@ const METRIC_META: Record<TrendMetric, MetricMeta> = {
     periodMechanism:
       'Across a period, increasing $Z_{\\mathrm{eff}}$ and shrinking atomic radius stabilize an incoming electron, making $\\mathrm{EA}_1$ (energy released upon $X(\\mathrm{g}) + e^- \\to X^-(\\mathrm{g})$) generally more exothermic toward the halogens.',
     groupMechanism:
-      'Down a group, an added electron occupies a larger, higher-$n$ orbital farther from the nucleus, so $\\mathrm{EA}_1$ typically becomes less exothermic—except from Period 2 to Period 3, where compact $2p$ orbitals suffer strong electron–electron repulsion (making $\\mathrm{Cl} > \\mathrm{F}$ and $\\mathrm{S} > \\mathrm{O}$).',
+      'Down a group, an added electron occupies a larger, higher-$n$ orbital farther from the nucleus, so $\\mathrm{EA}_1$ typically becomes less exothermic, except from Period 2 to Period 3, where compact $2p$ orbitals suffer strong electron–electron repulsion (making $\\mathrm{Cl} > \\mathrm{F}$ and $\\mathrm{S} > \\mathrm{O}$).',
     fBlockMechanism:
       'Lanthanide and actinide electron affinities stay relatively small because added electrons enter shielded $5d/6s$ or $4f/5f$ levels with weak net stabilization; half-filled $f^7$ and closed $f^{14}$ configurations resist electron attachment.',
     anomalyNote:

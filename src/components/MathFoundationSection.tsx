@@ -13,6 +13,7 @@ import {
   FileText,
   FlaskConical,
   Lightbulb,
+  List,
   ListChecks,
   Search,
   Sparkles,
@@ -43,13 +44,17 @@ interface MathFoundationSectionProps {
 
 type LectureMode = 'notes' | 'practice' | 'formulas';
 
-const STORAGE_KEY_COMPLETED = 'math_foundation_completed_sections_v1';
-const STORAGE_KEY_ACTIVE = 'math_foundation_active_section_v1';
+const STORAGE_KEY_COMPLETED = 'math_lectures_completed_sections_v1';
+const STORAGE_KEY_ACTIVE = 'math_lectures_active_section_v1';
+const LEGACY_STORAGE_KEY_COMPLETED = 'math_foundation_completed_sections_v1';
+const LEGACY_STORAGE_KEY_ACTIVE = 'math_foundation_active_section_v1';
 
 function loadCompletedSet(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY_COMPLETED);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY_COMPLETED) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY_COMPLETED);
     if (!raw) return new Set();
     const parsed = JSON.parse(raw) as unknown;
     return Array.isArray(parsed)
@@ -72,7 +77,9 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     if (typeof window === 'undefined') return '1-1';
     const fromHash = getMathSectionFromHash();
     if (fromHash && getMathSectionSummaryById(fromHash)) return fromHash;
-    const saved = window.localStorage.getItem(STORAGE_KEY_ACTIVE);
+    const saved =
+      window.localStorage.getItem(STORAGE_KEY_ACTIVE) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY_ACTIVE);
     return saved && getMathSectionSummaryById(saved) ? saved : '1-1';
   });
 
@@ -80,24 +87,9 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
   const [syllabusQuery, setSyllabusQuery] = useState('');
   const [mobileIndexOpen, setMobileIndexOpen] = useState(false);
 
-  const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>(() => ({
-    1: true,
-    2: true,
-    3: true,
-    4: true,
-    5: true,
-    6: true,
-    7: true,
-    8: true,
-    9: true,
-    10: true,
-    11: true,
-    12: true,
-    13: true,
-    14: true,
-    15: true,
-    16: true,
-  }));
+  const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>({});
+  const [tocOpen, setTocOpen] = useState(false);
+  const [objectivesOpen, setObjectivesOpen] = useState(false);
 
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
 
@@ -165,7 +157,7 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
       ? ALL_MATH_SECTION_SUMMARIES[activeLinearIndex + 1]
       : undefined;
 
-  // Sync section if URL hash specifies #math-foundation?section=...
+  // Sync section if URL hash specifies #math-lectures?section=...
   useEffect(() => {
     const syncSectionFromHash = () => {
       const fromHash = getMathSectionFromHash();
@@ -185,32 +177,30 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     };
   }, []);
 
-  // Ensure active chapter stays expanded & persist active section
+  // Persist active section without forcing chapter dropdowns open
   useEffect(() => {
-    setExpandedChapters((prev) =>
-      prev[activeSectionMeta.chapterNumber]
-        ? prev
-        : { ...prev, [activeSectionMeta.chapterNumber]: true }
-    );
     try {
       window.localStorage.setItem(STORAGE_KEY_ACTIVE, activeSectionMeta.id);
     } catch {
       // Ignore storage quota issues
     }
-  }, [activeSectionMeta.id, activeSectionMeta.chapterNumber]);
+  }, [activeSectionMeta.id]);
 
   const selectSection = (sectionId: string, preferredMode: LectureMode = 'notes') => {
     setActiveSectionId(sectionId);
     setLectureMode(preferredMode);
+    setTocOpen(false);
+    setObjectivesOpen(false);
     setOpenExampleSolutions({});
     setOpenPracticeHints({});
     setOpenPracticeSolutions({});
     setMobileIndexOpen(false);
     if (
       typeof window !== 'undefined' &&
-      window.location.hash.toLowerCase().startsWith('#math-foundation')
+      (window.location.hash.toLowerCase().startsWith('#math-lectures') ||
+        window.location.hash.toLowerCase().startsWith('#math-foundation'))
     ) {
-      window.history.replaceState(null, '', `#math-foundation?section=${sectionId}`);
+      window.history.replaceState(null, '', `#math-lectures?section=${sectionId}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -243,6 +233,11 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
 
   const toggleChapter = (chapterNum: number) => {
     setExpandedChapters((prev) => ({ ...prev, [chapterNum]: !prev[chapterNum] }));
+  };
+
+  const hasAnyExpandedChapter = Object.values(expandedChapters).some(Boolean);
+  const collapseAllChapters = () => {
+    setExpandedChapters({});
   };
 
   const toggleCompleted = (sectionId: string) => {
@@ -344,8 +339,8 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {/* Header */}
       <PageHeader
-        kicker="Progressive Lecture Notes"
-        title="Mathematical Foundation"
+        kicker="Mathematics Curriculum"
+        title="Math Lectures"
         description="Step-by-step mathematical methods organized by chapter and section, moving from foundational proofs to worked examples and practice sets."
         printHidden
       />
@@ -385,13 +380,24 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
           >
             <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
               <div className="border-b border-slate-200 p-3.5 dark:border-slate-800">
-                <div className="flex items-center justify-between pb-2.5">
+                <div className="flex items-center justify-between gap-2 pb-2.5">
                   <span className="text-[13px] font-semibold text-slate-900 dark:text-slate-100">
                     Course Contents
                   </span>
-                  <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
-                    {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    {hasAnyExpandedChapter && (
+                      <button
+                        type="button"
+                        onClick={collapseAllChapters}
+                        className="text-xs font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
+                      >
+                        Collapse all
+                      </button>
+                    )}
+                    <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                      {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
+                    </span>
+                  </div>
                 </div>
                 <div className="relative">
                   <Search
@@ -441,8 +447,24 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
-                              Chapter {chapter.number}
+                            <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
+                              <span>Chapter {chapter.number}</span>
+                              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                                ·
+                              </span>
+                              <span className="font-normal text-slate-500 dark:text-slate-400">
+                                {chapter.sections.length} sections
+                              </span>
+                              {containsActive && !isOpen && (
+                                <>
+                                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                                    ·
+                                  </span>
+                                  <span className="font-semibold text-blue-700 dark:text-blue-400">
+                                    Current
+                                  </span>
+                                </>
+                              )}
                             </p>
                             <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
                               <LatexInlineText text={chapter.title} />
@@ -689,109 +711,165 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     </button>
                   </div>
 
-                  {hasAnySolutions && lectureMode !== 'formulas' && (
-                    <button
-                      type="button"
-                      onClick={toggleAllSectionSolutions}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      {allSectionSolutionsOpen ? (
-                        <>
-                          <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                          Collapse All Solutions
-                        </>
-                      ) : (
-                        <>
-                          <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                          Expand All Solutions
-                        </>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {lectureMode === 'notes' &&
+                      ((activeSection.lectureBlocks?.length ?? 0) > 1 ||
+                        Boolean(activeSection.visualId) ||
+                        workedExamples.length > 0) && (
+                        <button
+                          type="button"
+                          onClick={() => setTocOpen((v) => !v)}
+                          aria-expanded={tocOpen}
+                          className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                            tocOpen
+                              ? 'border-blue-300 bg-blue-50/70 text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+                              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                          }`}
+                        >
+                          <List className="h-3.5 w-3.5" aria-hidden="true" />
+                          On This Page
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform ${tocOpen ? 'rotate-180' : ''}`}
+                            aria-hidden="true"
+                          />
+                        </button>
                       )}
-                    </button>
-                  )}
+
+                    {hasAnySolutions && lectureMode !== 'formulas' && (
+                      <button
+                        type="button"
+                        onClick={toggleAllSectionSolutions}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        {allSectionSolutionsOpen ? (
+                          <>
+                            <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                            Collapse All Solutions
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                            Expand All Solutions
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {/* MODE 1: LECTURE NOTES */}
                 {lectureMode === 'notes' && (
                   <div className="mt-6">
-                    {/* Compact Quick-Jump Table of Contents */}
-                    {((activeSection.lectureBlocks?.length ?? 0) > 1 ||
-                      Boolean(activeSection.visualId) ||
-                      workedExamples.length > 0) && (
-                      <nav
-                        aria-label="Section table of contents"
-                        className="mb-6 rounded-lg border border-slate-200/80 bg-slate-50/75 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60 print:hidden"
-                      >
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                          On This Page
-                        </p>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
-                          <a
-                            href="#lecture-overview"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              jumpToElement('lecture-overview');
-                            }}
-                            className="font-medium text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"
-                          >
-                            Overview
-                          </a>
-                          {activeSection.lectureBlocks?.map((block) => (
+                    {/* Collapsible Quick-Jump Table of Contents */}
+                    {tocOpen &&
+                      ((activeSection.lectureBlocks?.length ?? 0) > 1 ||
+                        Boolean(activeSection.visualId) ||
+                        workedExamples.length > 0) && (
+                        <nav
+                          aria-label="Section table of contents"
+                          className="mb-6 border-b border-slate-200 pb-4 dark:border-slate-800 print:hidden"
+                        >
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
                             <a
-                              key={block.id}
-                              href={`#${block.id}`}
+                              href="#lecture-overview"
                               onClick={(e) => {
                                 e.preventDefault();
-                                jumpToElement(block.id);
+                                setTocOpen(false);
+                                jumpToElement('lecture-overview');
                               }}
-                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                              className="font-medium text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"
                             >
-                              <LatexInlineText text={block.heading} />
+                              Overview
                             </a>
-                          ))}
-                          {activeSection.visualId && (
-                            <a
-                              href="#lecture-visual"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                jumpToElement('lecture-visual');
-                              }}
-                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
-                            >
-                              Visual Intuition
-                            </a>
-                          )}
-                          {workedExamples.length > 0 && (
-                            <a
-                              href="#lecture-examples"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                jumpToElement('lecture-examples');
-                              }}
-                              className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
-                            >
-                              Worked Examples ({workedExamples.length})
-                            </a>
-                          )}
-                        </div>
-                      </nav>
-                    )}
+                            {activeSection.lectureBlocks?.map((block) => (
+                              <a
+                                key={block.id}
+                                href={`#${block.id}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  setTocOpen(false);
+                                  jumpToElement(block.id);
+                                }}
+                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                              >
+                                <LatexInlineText text={block.heading} />
+                              </a>
+                            ))}
+                            {activeSection.visualId && (
+                              <a
+                                href="#lecture-visual"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  setTocOpen(false);
+                                  jumpToElement('lecture-visual');
+                                }}
+                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                              >
+                                Visual Intuition
+                              </a>
+                            )}
+                            {workedExamples.length > 0 && (
+                              <a
+                                href="#lecture-examples"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  setTocOpen(false);
+                                  jumpToElement('lecture-examples');
+                                }}
+                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
+                              >
+                                Worked Examples ({workedExamples.length})
+                              </a>
+                            )}
+                          </div>
+                        </nav>
+                      )}
 
-                    {/* Learning Goals & Overview */}
+                    {/* Clean Overview + Compact Learning Objectives Disclosure */}
                     <section id="lecture-overview" className="scroll-mt-24">
-                      <p className="text-[13px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                        Learning Objectives
-                      </p>
-                      <ul className="mt-2.5 list-disc space-y-1.5 pl-6 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                        {activeSection.learningObjectives.map((obj, idx) => (
-                          <li key={idx}>
-                            <LatexInlineText text={obj} />
-                          </li>
-                        ))}
-                      </ul>
-
                       {activeSection.overviewTex && (
-                        <div className="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
+                        <div>
+                          <h3 className="mb-3 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
+                            Overview
+                          </h3>
                           <LatexDocument source={activeSection.overviewTex} />
+                        </div>
+                      )}
+
+                      {activeSection.learningObjectives.length > 0 && (
+                        <div className={activeSection.overviewTex ? 'mt-5' : ''}>
+                          <button
+                            type="button"
+                            onClick={() => setObjectivesOpen((v) => !v)}
+                            aria-expanded={objectivesOpen}
+                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600 hover:text-blue-700 transition-colors cursor-pointer dark:text-slate-300 dark:hover:text-blue-400 print:hidden"
+                          >
+                            {objectivesOpen ? (
+                              <ChevronDown className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                            ) : (
+                              <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                            )}
+                            <span>
+                              Learning Objectives ({activeSection.learningObjectives.length})
+                            </span>
+                          </button>
+
+                          <div
+                            className={`${
+                              objectivesOpen || !activeSection.overviewTex ? 'block' : 'hidden print:block'
+                            } mt-2.5 rounded-lg bg-slate-50/75 px-4 py-3.5 dark:bg-slate-800/40`}
+                          >
+                            <p className="mb-2 hidden text-[13px] font-semibold text-slate-800 dark:text-slate-200 print:block">
+                              Learning Objectives
+                            </p>
+                            <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+                              {activeSection.learningObjectives.map((obj, idx) => (
+                                <li key={idx}>
+                                  <LatexInlineText text={obj} />
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
                       )}
                     </section>

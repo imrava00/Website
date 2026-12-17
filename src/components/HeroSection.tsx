@@ -95,14 +95,24 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 Problem Sets
               </a>
               <a
-                href="#math-foundation"
+                href="#math-lectures"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('math-foundation');
+                  onNavigate('math-lectures');
                 }}
                 className="inline-flex min-h-10 items-center rounded-lg bg-slate-900 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
               >
-                Math Foundation
+                Math Lectures
+              </a>
+              <a
+                href="#chemistry-lectures"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('chemistry-lectures');
+                }}
+                className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-[15px] font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+              >
+                Chemistry Lectures
               </a>
               <a
                 href="#chemistry-tools"
