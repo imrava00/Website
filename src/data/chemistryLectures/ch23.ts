@@ -12,7 +12,7 @@ const chapter: ChemChapterGroup = {
       title: 'Periodic Properties of Transition Metals, Lanthanide Contraction, and Oxidation States',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-9-1', 'chem-9-3'],
+      prerequisites: ['chem-9-1', 'chem-9-3', 'chem-9-4'],
       toolConnections: [
         {
           pageId: 'periodic-table',
@@ -51,7 +51,7 @@ Notice across the $3d$ row, maximum oxidation state peaks at **Group 7 ($\ce{MnO
           solutionTex: String.raw`(a)
 - $\ce{Ti^{3+}}$ ($Z=22$, $22-3=19\;e^-$): $[\mathrm{Ar}]3d^1 \implies n=1 \implies \mu_{\mathrm{so}} = \sqrt{1(3)} = 1.73\;\mu_B$.
 - $\ce{Mn^{2+}}$ ($Z=25$, $22\;e^-$): $[\mathrm{Ar}]3d^5 \implies n=5 \implies \mu_{\mathrm{so}} = \sqrt{5(7)} = 5.92\;\mu_B$.
-- $\ce{Zn^{2+}}$ ($Z=30$, $28\;e^-$): $[\mathrm{Ar}]3d^{10} \implies n=0 \implies \mu_{\mathrm{so}} = 0$ (diamagnetic!).
+- $\ce{Zn^{2+}}$ ($Z=30$, $28\;e^-$): $[\mathrm{Ar}]3d^{10} \implies n=0 \implies \mu_{\mathrm{so}} = 0$ (diamagnetic).
 
 (b) Between $\ce{La}$ ($Z=57$) and $\ce{Hf}$ ($Z=72$), $14$ protons are added while electrons fill diffuse, poorly shielding $4f$ orbitals. The resulting jump in $Z_{\mathrm{eff}}$ (**lanthanide contraction**) cancels the expected $4d \to 5d$ shell expansion completely, making $\ce{Hf}$ nearly identical in radius to $\ce{Zr}$ and nearly twice as dense.`,
         },
@@ -75,7 +75,7 @@ Notice across the $3d$ row, maximum oxidation state peaks at **Group 7 ($\ce{MnO
         },
       ],
       commonMistakes: [
-        'Writing Fe2+ as [Ar] 3d4 4s2 instead of [Ar] 3d6; 4s electrons ALWAYS ionize before 3d electrons!',
+        'Writing Fe2+ as [Ar] 3d4 4s2 instead of [Ar] 3d6; 4s electrons ALWAYS ionize before 3d electrons.',
       ],
     },
     {
@@ -100,11 +100,11 @@ Notice across the $3d$ row, maximum oxidation state peaks at **Group 7 ($\ce{MnO
 \begin{equation}
 \ce{Fe2O3(s) + 3 CO(g) -> 2 Fe(l) + 3 CO2(g)}, \qquad \ce{CaO(s) + SiO2(s) -> CaSiO3(l)\;(slag)}.
 \end{equation}
-In aqueous $\ce{Cr(VI)}$ chemistry, shifting $\mathrm{pH}$ reversibly interconverts yellow tetrahedral chromate and orange dimeric dichromate (NO oxidation-state change!):
+In aqueous $\ce{Cr(VI)}$ chemistry, shifting $\mathrm{pH}$ reversibly interconverts yellow tetrahedral chromate and orange dimeric dichromate (NO oxidation-state change):
 \begin{equation}
 \ce{2 CrO4^{2-}(aq) + 2 H^+(aq) <=> Cr2O7^{2-}(aq) + H2O(l)}.
 \end{equation}
-On a **Frost diagram** ($nE^\circ$ in volts vs. oxidation state $N$), the **slope** between any two states equals their standard reduction potential $E^\circ = \dfrac{\Delta(nE^\circ)}{\Delta N}$: thus any convex upward peak ($\ce{MnO4^{2-}}$, $\ce{Cu^+}$) is unstable toward disproportionation into its lower-lying neighbors!`,
+On a **Frost diagram** ($nE^\circ$ in volts vs. oxidation state $N$), the **slope** between any two states equals their standard reduction potential $E^\circ = \dfrac{\Delta(nE^\circ)}{\Delta N}$: thus any convex upward peak ($\ce{MnO4^{2-}}$, $\ce{Cu^+}$) is unstable toward disproportionation into its lower-lying neighbors.`,
         },
       ],
       workedExamples: [
@@ -141,7 +141,7 @@ $$\ce{3 MnO4^{2-}(aq) + 4 H^+(aq) -> 2 MnO4^-(aq) + MnO2(s) + 2 H2O(l)}.$$`,
         },
       ],
       commonMistakes: [
-        'Treating CrO4^2- <-> Cr2O7^2- interconversion as a redox reaction; both species hold Cr strictly in the +6 oxidation state!',
+        'Treating CrO4^2- <-> Cr2O7^2- interconversion as a redox reaction; both species hold Cr strictly in the +6 oxidation state.',
       ],
     },
     {
@@ -151,7 +151,7 @@ $$\ce{3 MnO4^{2-}(aq) + 4 H^+(aq) -> 2 MnO4^-(aq) + MnO2(s) + 2 H2O(l)}.$$`,
       title: 'Transition-Metal Catalysis and Organometallic Bonding: 18-Electron Rule & Backbonding',
       status: 'published',
       estimatedMinutes: 35,
-      prerequisites: ['chem-11-2', 'chem-23-1'],
+      prerequisites: ['chem-11-4', 'chem-23-1'],
       toolConnections: [
         {
           pageId: 'dewar-chatt-duncanson',
@@ -172,7 +172,7 @@ $$\ce{3 MnO4^{2-}(aq) + 4 H^+(aq) -> 2 MnO4^-(aq) + MnO2(s) + 2 H2O(l)}.$$`,
         String.raw`Explain **Dewar–Chatt–Duncanson** $\pi$-acceptor backbonding ($M\;d_\pi \to \pi^*_{\ce{CO}}\text{ or }\pi^*_{\ce{C=C}}$) from $\mathrm{IR}$ stretching shifts $\nu(\ce{CO})$ and $\ce{C=C}$ bond lengthening.`,
         String.raw`Trace key steps of homogeneous catalytic cycles (**oxidative addition**, **migratory insertion**, **reductive elimination**).`,
       ],
-      overviewTex: String.raw`Transition metals dominate industrial and biological catalysis (Haber $\ce{Fe}$, Wilkinson's $\ce{Rh}$, Ziegler–Natta $\ce{Ti}$, nitrogenase $\ce{FeMo}$) because accessible $d$ orbitals allow reversible redox shuttling and **synergistic $\sigma$-donation / $\pi$-backbonding**. Filling all nine valence orbitals ($1s + 3p + 5d$) gives the **18-electron rule**, the $d$-block counterpart to the main-group octet rule!`,
+      overviewTex: String.raw`Transition metals dominate industrial and biological catalysis (Haber $\ce{Fe}$, Wilkinson's $\ce{Rh}$, Ziegler–Natta $\ce{Ti}$, nitrogenase $\ce{FeMo}$) because accessible $d$ orbitals allow reversible redox shuttling and **synergistic $\sigma$-donation / $\pi$-backbonding**. Filling all nine valence orbitals ($1s + 3p + 5d$) gives the **18-electron rule**, the $d$-block counterpart to the main-group octet rule.`,
       lectureBlocks: [
         {
           id: 'chem-23-3-18e-dcd',
@@ -185,7 +185,7 @@ N_{e^-} = \text{Metal valence }e^- + \sum (\text{neutral ligand electrons}) - q_
 
 In **Dewar–Chatt–Duncanson (DCD)** bonding of $\ce{CO}$ or $\eta^2$-alkenes:
 1. Ligand $\sigma/\pi$ $\mathrm{HOMO}$ donates electron density into an empty metal $d_\sigma$ orbital.
-2. Electron-rich metal $d_\pi$ orbitals **backbond** into the ligand's empty $\pi^*$ antibonding orbital, strengthening $\ce{M-C}$ while **weakening** $\ce{C#O}$ or $\ce{C=C}$ (lowering $\nu_{\mathrm{CO}}$ in $\mathrm{IR}$ spectra!).`,
+2. Electron-rich metal $d_\pi$ orbitals **backbond** into the ligand's empty $\pi^*$ antibonding orbital, strengthening $\ce{M-C}$ while **weakening** $\ce{C#O}$ or $\ce{C=C}$ (lowering $\nu_{\mathrm{CO}}$ in $\mathrm{IR}$ spectra.).`,
         },
       ],
       workedExamples: [
@@ -198,7 +198,7 @@ In **Dewar–Chatt–Duncanson (DCD)** bonding of $\ce{CO}$ or $\eta^2$-alkenes:
           solutionTex: String.raw`(a)
 - $\ce{Cr(CO)6}$: $6\;(\ce{Cr}) + 6(2) = 18\;e^-$.
 - $\ce{Fe(\eta^5-C5H5)2}$: $8\;(\ce{Fe}) + 2(5) = 18\;e^-$.
-- $[\ce{PtCl3(\eta^2-C2H4)}]^-$: $10\;(\ce{Pt}) + 3(1) + 1(2) + 1\;(\text{charge}) = 16\;e^-$ (classic square-planar $d^8$ $\ce{Pt(II)}$ $16e^-$ complex!).
+- $[\ce{PtCl3(\eta^2-C2H4)}]^-$: $10\;(\ce{Pt}) + 3(1) + 1(2) + 1\;(\text{charge}) = 16\;e^-$ (classic square-planar $d^8$ $\ce{Pt(II)}$ $16e^-$ complex.).
 
 (b) Negative charge on $[\ce{V(CO)6}]^-$ maximizes $d_\pi \to \pi^*(\ce{CO})$ backdonation, populating antibonding $\pi^*(\ce{CO})$ most strongly; positive $[\ce{Mn(CO)6}]^+$ backbonds least:
 $$\nu(\ce{CO}):\quad [\ce{V(CO)6}]^-\;(1858\;\mathrm{cm^{-1}}) < \ce{Cr(CO)6}\;(2000\;\mathrm{cm^{-1}}) < [\ce{Mn(CO)6}]^+\;(2090\;\mathrm{cm^{-1}}).$$`,

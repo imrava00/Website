@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Droplets, Pause, Play, RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { TitrationViewer3D } from './TitrationViewer3D';
@@ -385,6 +385,7 @@ export function TitrationSection() {
           digital <KatexInline tex="\mathrm{pH}" /> monitoring, exact charge-balance equilibrium curves, and authentic indicator
           color transitions.
         </p>
+        <ToolLectureLinks toolId="titration" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

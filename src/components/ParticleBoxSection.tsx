@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -637,6 +637,7 @@ export function ParticleBoxSection() {
                 }
               />
             </p>
+            <ToolLectureLinks toolId="particle-box" />
           </div>
           <button
             type="button"

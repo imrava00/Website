@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import {
   CATEGORY_META,
@@ -298,6 +298,7 @@ export function PeriodicTableSection() {
               affinity, ionization energy, and electronegativity. Switch property overlays to
               visualize periodic trends.
             </p>
+            <ToolLectureLinks toolId="periodic-table" />
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

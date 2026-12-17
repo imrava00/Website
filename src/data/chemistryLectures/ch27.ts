@@ -53,7 +53,7 @@ A **negative $\rho$** diagnoses positive-charge buildup ($\mathrm{S_N1}$ benzyli
           solutionTex: String.raw`(a)
 - $(R)$-$2$-bromobutane + $\ce{NaCN}/\mathrm{DMSO}$: $\mathrm{CN^-}$ is an excellent non-basic nucleophile in polar aprotic $\mathrm{DMSO}$ $\implies$ clean **$\mathrm{S_N2}$ backside attack**, inverting stereochemistry to **$(S)$-$2$-methylbutanenitrile**.
 - $3^\circ$ $t$-butyl bromide + strong base $\ce{KOEt}$: backside $\mathrm{S_N2}$ is sterically blocked $\implies$ fast **$\mathrm{E2}$ elimination** giving $2$-methylpropene ($\ce{(CH3)2C=CH2}$).
-(b) A strongly negative slope ($\rho = -4.5$) means electron-donating groups ($\sigma < 0$) dramatically **accelerate** reaction, proving large **positive carbocation charge buildup ($\delta^+$)** at the benzylic carbon in the rate-determining transition state (**$\mathrm{S_N1}$ mechanism**)!`,
+(b) A strongly negative slope ($\rho = -4.5$) means electron-donating groups ($\sigma < 0$) strongly **accelerate** the reaction, proving large **positive carbocation charge buildup ($\delta^+$)** at the benzylic carbon in the rate-determining transition state (**$\mathrm{S_N1}$ mechanism**).`,
         },
       ],
       practiceProblems: [
@@ -100,7 +100,7 @@ A **negative $\rho$** diagnoses positive-charge buildup ($\mathrm{S_N1}$ benzyli
           heading: '1. Markovnikov/EAS Directing Rules & Felkin–Anh Carbonyl Control',
           bodyTex: String.raw`- **Alkene Electrophilic Addition:** Protonation forms the more substituted carbocation ($3^\circ > 2^\circ > 1^\circ$, **Markovnikov**); $\ce{BH3\cdot THF}$ adds $\ce{H}$ and $\ce{B}$ **syn** to the less-hindered carbon (**anti-Markovnikov** alcohol after $\ce{H2O2/OH^-}$).
 - **EAS Aromatic Directing:** Resonance donors ($\ce{-OH, -OR, -NH2}$) and alkyl groups stabilize *ortho/para* arenium $\sigma$-complexes and **activate** the ring; halogens ($\ce{-F,-Cl,-Br,-I}$) are inductively deactivating yet **o/p-directing** via lone-pair donation; $\ce{-NO2, -C#N, -COR}$ strongly deactivate and direct **meta**.
-- **Felkin–Anh Stereocontrol:** When a nucleophile approaches a chiral $\alpha$-carbonyl along the $107^\circ$ **Bürgi–Dunitz trajectory**, placing the **largest or lowest-$\sigma^*$ acceptor group ($L$) perpendicular** to $\ce{C=O}$ minimizes steric clash and aligns $\sigma^*_{\mathrm{C-L}}$ hyperconjugatively, steering nucleophilic attack opposite $L$ over the smallest group $S$!`,
+- **Felkin–Anh Stereocontrol:** When a nucleophile approaches a chiral $\alpha$-carbonyl along the $107^\circ$ **Bürgi–Dunitz trajectory**, placing the **largest or lowest-$\sigma^*$ acceptor group ($L$) perpendicular** to $\ce{C=O}$ minimizes steric clash and aligns $\sigma^*_{\mathrm{C-L}}$ hyperconjugatively, steering nucleophilic attack opposite $L$ over the smallest group $S$.`,
         },
       ],
       workedExamples: [
@@ -109,10 +109,10 @@ A **negative $\rho$** diagnoses positive-charge buildup ($\mathrm{S_N1}$ benzyli
           number: 'Example 27.2.1',
           title: 'EAS Synthesis Design & Acyl Reactivity Ladder',
           promptTex: String.raw`(a) Propose a two-step synthesis converting benzene into **$p$-nitrobenzoic acid** vs. **$m$-nitrobenzoic acid** using Friedel–Crafts alkylation/oxidation and nitration ($\ce{HNO3/H2SO4}$). (b) Rank acid chlorides ($\ce{RCOCl}$), esters ($\ce{RCOOR'}$), and amides ($\ce{RCONH2}$) in decreasing order of hydrolysis rate.`,
-          stepsNote: String.raw`In (a), decide whether to install the o/p-directing $\ce{-CH3}$ first or oxidize it to meta-directing $\ce{-COOH}$ first!`,
+          stepsNote: String.raw`In (a), decide whether to install the o/p-directing $\ce{-CH3}$ first or oxidize it to meta-directing $\ce{-COOH}$ first.`,
           solutionTex: String.raw`(a)
 - **For *para*-nitrobenzoic acid:** (1) Friedel–Crafts methylation ($\ce{CH3Cl/AlCl3} \to$ toluene, $o/p$-director); (2) nitrate ($\ce{HNO3/H2SO4} \to p$-nitrotoluene, separate from $o$-); (3) oxidize $\ce{-CH3 -> -COOH}$ with hot $\ce{KMnO4}$.
-- **For *meta*-nitrobenzoic acid:** Reverse steps (2) and (3): first oxidize toluene to **benzoic acid** ($m$-director!), then nitrate $\to$ **$m$-nitrobenzoic acid**!
+- **For *meta*-nitrobenzoic acid:** Reverse steps (2) and (3): first oxidize toluene to **benzoic acid** ($m$-director.), then nitrate $\to$ **$m$-nitrobenzoic acid**.
 (b) Leaving-group basicity + resonance stabilization gives reactivity order:
 $$\ce{RCOCl}\;(\text{weakest base }\ce{Cl^-}) \gg \ce{RCOOR'}\;(\ce{RO^-}) > \ce{RCONH2}\;(\text{strong N lone-pair }\pi\text{ resonance}).$$`,
         },
@@ -136,7 +136,7 @@ $$\ce{RCOCl}\;(\text{weakest base }\ce{Cl^-}) \gg \ce{RCOOR'}\;(\ce{RO^-}) > \ce
         },
       ],
       commonMistakes: [
-        'Trying to run a Friedel–Crafts alkylation or acylation on strongly deactivated rings like nitrobenzene (no reaction; AlCl3 complexes or ring is too electron-poor!).',
+        'Trying to run a Friedel–Crafts alkylation or acylation on strongly deactivated rings like nitrobenzene (no reaction; AlCl3 complexes or ring is too electron-poor).',
       ],
     },
     {
@@ -146,7 +146,7 @@ $$\ce{RCOCl}\;(\text{weakest base }\ce{Cl^-}) \gg \ce{RCOOR'}\;(\ce{RO^-}) > \ce
       title: 'Polymerization Chemistry (Step-Growth vs. Chain-Growth) and Pericyclic Selection Rules',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-11-3', 'chem-27-2'],
+      prerequisites: ['chem-11-6', 'chem-27-2'],
       toolConnections: [
         {
           pageId: 'huckel-mo',
@@ -170,9 +170,9 @@ $$\ce{RCOCl}\;(\text{weakest base }\ce{Cl^-}) \gg \ce{RCOOR'}\;(\ce{RO^-}) > \ce
 \begin{equation}
 \overline{X}_n = \dfrac{1}{1 - p}.
 \end{equation}
-Reaching $\overline{X}_n = 100$ repeat units demands $p = 0.990$ ($99\%$ conversion)! By contrast, radical chain-growth creates $\overline{X}_n > 10^3$ polymer chains even at $p = 5\%$.
+Reaching $\overline{X}_n = 100$ repeat units demands $p = 0.990$ ($99\%$ conversion). By contrast, radical chain-growth creates $\overline{X}_n > 10^3$ polymer chains even at $p = 5\%$.
 
-In concerted **pericyclic reactions** ($[4+2]$ Diels–Alder or electrocyclic ring closures), thermal transitions occur cleanly when the cyclic transition state has **$(4n+2)$ Hückel** (zero or even phase inversions, suprafacial/disrotatory for $6\pi$) or **$4n$ Möbius** (odd phase inversion, conrotatory for $4\pi$) aromatic stabilization!`,
+In concerted **pericyclic reactions** ($[4+2]$ Diels–Alder or electrocyclic ring closures), thermal transitions occur cleanly when the cyclic transition state has **$(4n+2)$ Hückel** (zero or even phase inversions, suprafacial/disrotatory for $6\pi$) or **$4n$ Möbius** (odd phase inversion, conrotatory for $4\pi$) aromatic stabilization.`,
         },
       ],
       workedExamples: [
@@ -183,8 +183,8 @@ In concerted **pericyclic reactions** ($[4+2]$ Diels–Alder or electrocyclic ri
           promptTex: String.raw`(a) Nylon-$6,6$ forms by condensing adipic acid ($\ce{HOOC(CH2)4COOH}$) and hexamethylenediamine ($\ce{H2N(CH2)6NH2}$), losing $\ce{H2O}$ per amide link. What conversion $p$ is required to reach number-average degree of polymerization $\overline{X}_n = 250$? (b) Predict whether thermal electrocyclic ring closure of $(2E,4Z,6E)$-octatriene ($6\;\pi\;e^-$) proceeds **disrotatory** or **conrotatory**, and whether it gives a *cis* or *trans* cyclohexadiene.`,
           stepsNote: String.raw`Use $\overline{X}_n = \dfrac{1}{1-p}$ in (a) and recall $6\pi$ thermal Hückel ring closure requires matching terminal $p_z$ signs (**disrotatory**).`,
           solutionTex: String.raw`(a) Solving Carothers' equation for $p$:
-$$250 = \dfrac{1}{1 - p} \implies 1 - p = 0.0040 \implies p = 0.9960\;(99.60\%\text{ conversion!}).$$
-(b) A $6\;\pi$-electron hexatriene ($\mathrm{HOMO}\;\psi_3$) has terminal $p_z$ lobes **in phase** on the top face: thermal suprafacial overlap requires **disrotatory** closure (opposite rotations of the two ends). Rotating $(E,E)$ outer methyls in opposite directions turns BOTH methyls up (or both down) $\implies$ **cis**-$5,6$-dimethylcyclohexa-$1,3$-diene!`,
+$$250 = \dfrac{1}{1 - p} \implies 1 - p = 0.0040 \implies p = 0.9960\;(99.60\%\text{ conversion}).$$
+(b) A $6\;\pi$-electron hexatriene ($\mathrm{HOMO}\;\psi_3$) has terminal $p_z$ lobes **in phase** on the top face: thermal suprafacial overlap requires **disrotatory** closure (opposite rotations of the two ends). Rotating $(E,E)$ outer methyls in opposite directions turns BOTH methyls up (or both down) $\implies$ **cis**-$5,6$-dimethylcyclohexa-$1,3$-diene.`,
         },
       ],
       practiceProblems: [
@@ -206,7 +206,7 @@ $$250 = \dfrac{1}{1 - p} \implies 1 - p = 0.0040 \implies p = 0.9960\;(99.60\%\t
         },
       ],
       commonMistakes: [
-        'Expecting step-growth condensations to give high molecular weight at 70–80% conversion (at p = 0.80, average chain length is only 5 units!).',
+        'Expecting step-growth condensations to give high molecular weight at 70–80% conversion (at p = 0.80, average chain length is only 5 units).',
       ],
     },
   ],

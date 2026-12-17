@@ -12,13 +12,13 @@ const chapter: ChemChapterGroup = {
       title: 'Spontaneity, Boltzmann Entropy, and the Second and Third Laws',
       status: 'published',
       estimatedMinutes: 35,
-      prerequisites: ['chem-7-3', 'chem-12-2'],
+      prerequisites: ['chem-7-2', 'chem-7-5', 'chem-12-3'],
       mathConnections: [
         {
           sectionId: '12-4',
           sectionCode: '12.4',
           label: 'Stirling Asymptotics & Microstates',
-          context: 'Apply ln N! ≈ N ln N − N to connect Boltzmann multiplicity W to molar entropy.',
+          context: 'Apply ln N. ≈ N ln N − N to connect Boltzmann multiplicity W to molar entropy.',
         },
         {
           sectionId: '16-3',
@@ -47,7 +47,7 @@ At constant temperature and pressure in the surroundings ($\Delta S_{\mathrm{sur
 \begin{equation}
 \Delta S_{\mathrm{univ}} = \Delta S_{\mathrm{sys}} - \dfrac{\Delta H_{\mathrm{sys}}}{T} > 0.
 \end{equation}
-Because the **Third Law** assigns absolute entropy $S^\circ(0\;\mathrm{K}) = 0$ to perfect crystals, every substance at $298.15\;\mathrm{K}$ possesses a strictly positive tabulated **standard molar entropy** $S^\circ$ (including elements!).`,
+Because the **Third Law** assigns absolute entropy $S^\circ(0\;\mathrm{K}) = 0$ to perfect crystals, every substance at $298.15\;\mathrm{K}$ possesses a strictly positive tabulated **standard molar entropy** $S^\circ$ (including elements).`,
         },
       ],
       workedExamples: [
@@ -61,7 +61,7 @@ Because the **Third Law** assigns absolute entropy $S^\circ(0\;\mathrm{K}) = 0$ 
 $$\Delta S_{\mathrm{surr}} = -\dfrac{-5620\;\mathrm{J\cdot mol^{-1}}}{263.15\;\mathrm{K}} = +21.36\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}.$$
 Summing system and surroundings:
 $$\Delta S_{\mathrm{univ}} = -20.5 + 21.36 = +0.86\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}} > 0.$$
-Although ordering water into crystal ice reduces $\Delta S_{\mathrm{sys}}$, exothermic heat dispersal increases the surroundings' entropy by more, making freezing spontaneous at $-10^\circ\mathrm{C}$!`,
+Although ordering water into crystal ice reduces $\Delta S_{\mathrm{sys}}$, exothermic heat dispersal increases the surroundings' entropy by more, making freezing spontaneous at $-10^\circ\mathrm{C}$.`,
         },
       ],
       practiceProblems: [
@@ -88,7 +88,7 @@ Although ordering water into crystal ice reduces $\Delta S_{\mathrm{sys}}$, exot
         },
       ],
       commonMistakes: [
-        'Assuming S° of pure elements in standard states is zero (only Δ_f H° and Δ_f G° are zero for reference elements!).',
+        'Assuming S° of pure elements in standard states is zero (only Δ_f H° and Δ_f G° are zero for reference elements).',
         'Evaluating ΔS_sys alone to test spontaneity without adding ΔS_surr = −ΔH_sys/T.',
       ],
     },
@@ -215,7 +215,7 @@ At thermodynamic equilibrium, $\Delta_{\mathrm{r}} G = 0$ and $Q = K$:
 \begin{equation}
 \Delta_{\mathrm{r}} G^\circ = -RT\ln K \iff K = \exp\!\left(-\dfrac{\Delta_{\mathrm{r}} G^\circ}{RT}\right).
 \end{equation}
-Every $-5.71\;\mathrm{kJ\cdot mol^{-1}}$ drop in $\Delta_{\mathrm{r}} G^\circ$ at $298.15\;\mathrm{K}$ multiplies $K$ by a factor of $10$!`,
+Every $-5.71\;\mathrm{kJ\cdot mol^{-1}}$ drop in $\Delta_{\mathrm{r}} G^\circ$ at $298.15\;\mathrm{K}$ multiplies $K$ by a factor of $10$.`,
         },
       ],
       workedExamples: [

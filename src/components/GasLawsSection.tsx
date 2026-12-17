@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Gauge } from 'lucide-react';
 import { GasLawsViewer3D } from './GasLawsViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
@@ -138,6 +138,7 @@ export function GasLawsSection() {
           <KatexInline tex="PV = nRT" /> against the Van der Waals equation{' '}
           <KatexInline tex="\left(P + \dfrac{an^2}{V^2}\right)(V - nb) = nRT" />.
         </p>
+        <ToolLectureLinks toolId="gas-laws" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

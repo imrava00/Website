@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import {
   DIATOMICS,
   MO_LEVELS,
@@ -66,6 +66,7 @@ export function MolecularOrbitalsSection() {
               <KatexInline tex="2s\text{–}2p" /> mixing, axial wavefunction overlap, frontier{' '}
               <KatexInline tex="\mathrm{HOMO/LUMO}" /> symmetry, and redox bond trends.
             </p>
+            <ToolLectureLinks toolId="molecular-orbitals" />
           </div>
 
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[160px]">

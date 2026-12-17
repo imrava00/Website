@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import {
   ATOMIC_ORBITALS,
   SUBSHELL_ORDER,
@@ -67,6 +67,7 @@ export function AtomicOrbitalsSection() {
               <KatexInline tex="\psi_{n,l,m_l}(r,\theta,\phi) = R_{n,l}(r)\,Y_l^{m_l}(\theta,\phi)" />,
               radial distribution &amp; shell penetration, 2D nodal slices, and 3D phase lobes.
             </p>
+            <ToolLectureLinks toolId="atomic-orbitals" />
           </div>
 
           <div className="flex flex-col gap-1 self-start sm:self-auto sm:min-w-[170px]">

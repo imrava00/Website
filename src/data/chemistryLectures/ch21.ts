@@ -12,7 +12,7 @@ const chapter: ChemChapterGroup = {
       title: 'Groups 1 and 2: Alkali & Alkaline-Earth Metals, Diagonal Relationships, and Water Hardness',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-9-2', 'chem-10-1', 'chem-19-1'],
+      prerequisites: ['chem-9-3', 'chem-9-6', 'chem-10-1', 'chem-19-1'],
       toolConnections: [
         {
           pageId: 'periodic-table',
@@ -35,7 +35,7 @@ const chapter: ChemChapterGroup = {
         {
           id: 'chem-21-1-sblock',
           heading: '1. Diagonal Charge-to-Radius Ratio, Oxygen Speciation & Solvay Process',
-          bodyTex: String.raw`Moving down Group 1, standard reduction potential becomes remarkably negative even for tiny $\ce{Li^+}$ ($E^\circ(\ce{Li^+/Li}) = -3.04\;\mathrm{V} < E^\circ(\ce{Na^+/Na}) = -2.71\;\mathrm{V}$) because $\ce{Li^+}$ has the highest hydration energy ($\Delta_{\mathrm{hyd}} H^\circ = -520\;\mathrm{kJ\cdot mol^{-1}}$), overcoming its higher $I_1$!
+          bodyTex: String.raw`Moving down Group 1, standard reduction potential becomes strongly negative even for tiny $\ce{Li^+}$ ($E^\circ(\ce{Li^+/Li}) = -3.04\;\mathrm{V} < E^\circ(\ce{Na^+/Na}) = -2.71\;\mathrm{V}$) because $\ce{Li^+}$ has the highest hydration energy ($\Delta_{\mathrm{hyd}} H^\circ = -520\;\mathrm{kJ\cdot mol^{-1}}$), overcoming its higher $I_1$.
 
 In oxygen combustion:
 - **$\ce{Li}$:** forms normal oxide $\ce{Li2O}$ ($\ce{O^{2-}}$) stabilized by high lattice energy.
@@ -54,7 +54,7 @@ In oxygen combustion:
 $$\ce{Ca^{2+}(aq) + 2 HCO3^-(aq) ->[\Delta] CaCO3(s) + H2O(l) + CO2(g)}.$$
 Permanent $\ce{CaSO4}$ lacks $\ce{HCO3^-}$ and is precipitated by adding carbonate:
 $$\ce{Ca^{2+}(aq) + CO3^{2-}(aq) -> CaCO3(s)}.$$
-(b) Small $\ce{Li^+}$ ($r = 76\;\mathrm{pm}$) resembles $\ce{Mg^{2+}}$ ($72\;\mathrm{pm}$) in high polarizing power: converting bulky $\ce{CO3^{2-}}$ into tiny $\ce{O^{2-}}$ gives a massive lattice-energy jump in $\ce{Li2O}$ and $\ce{MgO}$ that offsets $\ce{CO2}$ loss, whereas large $\ce{Na^+}$ ($102\;\mathrm{pm}$) gains far less lattice stabilization.`,
+(b) Small $\ce{Li^+}$ ($r = 76\;\mathrm{pm}$) resembles $\ce{Mg^{2+}}$ ($72\;\mathrm{pm}$) in high polarizing power: converting bulky $\ce{CO3^{2-}}$ into tiny $\ce{O^{2-}}$ gives a large lattice-energy gain in $\ce{Li2O}$ and $\ce{MgO}$ that offsets $\ce{CO2}$ loss, whereas large $\ce{Na^+}$ ($102\;\mathrm{pm}$) gains far less lattice stabilization.`,
         },
       ],
       practiceProblems: [
@@ -87,7 +87,7 @@ $$\ce{Ca^{2+}(aq) + CO3^{2-}(aq) -> CaCO3(s)}.$$
       title: 'Group 13: Boron Electron-Deficient Hydrides, Borates, and Aluminum Metallurgy',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-10-2', 'chem-19-3', 'chem-21-1'],
+      prerequisites: ['chem-10-3', 'chem-10-4', 'chem-19-3', 'chem-21-1'],
       learningObjectives: [
         String.raw`Explain **three-center two-electron ($\mathrm{3c\text{–}2e}$)** banana bridging bonds in diborane ($\ce{B2H6}$) and why boron forms covalent network/cluster solids ($\ce{B12}$ icosahedra) rather than simple $\ce{B^{3+}}$ salts.`,
         String.raw`Write acid–base and Lewis-adduct reactions of boric acid ($\ce{B(OH)3 + 2 H2O <=> [B(OH)4]^- + H3O^+}$) and borax.`,
@@ -98,7 +98,7 @@ $$\ce{Ca^{2+}(aq) + CO3^{2-}(aq) -> CaCO3(s)}.$$
         {
           id: 'chem-21-2-boron-al',
           heading: '1. Diborane 3c–2e Bridging & Hall–Héroult Electrolysis',
-          bodyTex: String.raw`In **diborane ($\ce{B2H6}$)** ($12$ total valence electrons, too few for $7$ conventional $2\mathrm{c\text{–}2e}$ bonds!), four terminal $\ce{B-H}$ bonds use $8\;e^-$, leaving $4\;e^-$ to form two **three-center two-electron ($\ce{B-H-B}$)** banana bridges across the central plane.
+          bodyTex: String.raw`In **diborane ($\ce{B2H6}$)** ($12$ total valence electrons, too few for $7$ conventional $2\mathrm{c\text{–}2e}$ bonds.), four terminal $\ce{B-H}$ bonds use $8\;e^-$, leaving $4\;e^-$ to form two **three-center two-electron ($\ce{B-H-B}$)** banana bridges across the central plane.
 
 Industrial aluminum extraction dissolves purified bauxite ($\ce{Al2O3}$, $\mathrm{mp} = 2050^\circ\mathrm{C}$) in molten cryolite ($\ce{Na3AlF6}$) at $950^\circ\mathrm{C}$ using sacrificial carbon anodes:
 \begin{equation}
@@ -138,7 +138,7 @@ $$m_{\ce{Al}} = (0.920)\,\dfrac{(1.296\times 10^{10}\;\mathrm{C})(26.98\;\mathrm
         },
       ],
       commonMistakes: [
-        'Drawing B2H6 with a direct B–B single bond and 6 terminal H atoms like ethane (ethane has 14 valence electrons; B2H6 has only 12!).',
+        'Drawing B2H6 with a direct B–B single bond and 6 terminal H atoms like ethane (ethane has 14 valence electrons; B2H6 has only 12).',
       ],
     },
     {
@@ -148,13 +148,13 @@ $$m_{\ce{Al}} = (0.920)\,\dfrac{(1.296\times 10^{10}\;\mathrm{C})(26.98\;\mathrm
       title: 'Group 14: Carbon Allotropes, Silicates & Zeolites, and the Inert-Pair Effect',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-11-3', 'chem-12-3', 'chem-21-2'],
+      prerequisites: ['chem-11-6', 'chem-12-5', 'chem-21-2'],
       learningObjectives: [
         String.raw`Contrast the bonding, hybridization, and conductivity of **diamond** ($sp^3$ 3D network), **graphite** ($sp^2$ delocalized sheets), **fullerenes ($\ce{C60}$)**, **carbon nanotubes**, and **graphene**.`,
         String.raw`Classify **silicate** architectures by corner-shared $\ce{SiO4^{4-}}$ oxygen vertices (orthosilicates, pyroxene chains, amphibole ribbons, mica sheets, 3D quartz/aluminosilicate **zeolites**).`,
         String.raw`Explain the **inert-pair effect** ($ns^2$ stabilization due to relativistic contraction and poor $d/f$ shielding) making $+2$ dominate over $+4$ in $\ce{Pb}$ ($\ce{PbO2}$ strong oxidant) and $+1$ over $+3$ in $\ce{Tl}$.`,
       ],
-      overviewTex: String.raw`Group 14 ($ns^2 np^2$) spans carbon's unmatched **catenation** ($\ce{C-C}$, $\ce{C=C}$, $\ce{C#C}$ networks), semiconductor **silicon/germanium** crystals, Earth's crust **silicate** and **zeolite** frameworks, and heavy metals **tin** and **lead**. Descending the group reveals two dramatic shifts: $p_\pi\text{–}p_\pi$ multiple bonding collapses (making $\ce{CO2}$ a gas but $\ce{SiO2}$ a refractory quartz network), and the **$6s^2$ inert-pair effect** stabilizes $\ce{Pb^{2+}}$ over $\ce{Pb^{4+}}$.`,
+      overviewTex: String.raw`Group 14 ($ns^2 np^2$) spans carbon's extensive **catenation** ($\ce{C-C}$, $\ce{C=C}$, $\ce{C#C}$ networks), semiconductor **silicon/germanium** crystals, Earth's crust **silicate** and **zeolite** frameworks, and heavy metals **tin** and **lead**. Descending the group reveals two main shifts: $p_\pi\text{–}p_\pi$ multiple bonding collapses (making $\ce{CO2}$ a gas but $\ce{SiO2}$ a refractory quartz network), and the **$6s^2$ inert-pair effect** stabilizes $\ce{Pb^{2+}}$ over $\ce{Pb^{4+}}$.`,
       lectureBlocks: [
         {
           id: 'chem-21-3-silicates-inert',
@@ -165,7 +165,7 @@ $$m_{\ce{Al}} = (0.920)\,\dfrac{(1.296\times 10^{10}\;\mathrm{C})(26.98\;\mathrm
 - **$3$ shared O:** $(\ce{Si2O5^{2-}})_n$ 2D sheets (clays, talc, mica).
 - **$4$ shared O:** $(\ce{SiO2})_n$ 3D network (quartz); substituting $\ce{Al^{3+}}$ for $\ce{Si^{4+}}$ creates anionic microporous **zeolites** used in water softening and shape-selective catalysis.
 
-For $\ce{Pb}$ ($[\mathrm{Xe}]4f^{14}5d^{10}6s^2 6p^2$), poor shielding by $4f/5d$ plus relativistic $6s$ contraction leaves $6s^2$ reluctant to oxidize: thus $\ce{Sn^{2+}}$ is a **reducing agent** ($\ce{Sn^{2+} -> Sn^{4+}}$), whereas $\ce{Pb^{IV}O2}$ is a **powerful oxidizing agent** ($\ce{PbO2 -> Pb^{2+}}$, driving the lead-acid battery!).`,
+For $\ce{Pb}$ ($[\mathrm{Xe}]4f^{14}5d^{10}6s^2 6p^2$), poor shielding by $4f/5d$ plus relativistic $6s$ contraction leaves $6s^2$ reluctant to oxidize: thus $\ce{Sn^{2+}}$ is a **reducing agent** ($\ce{Sn^{2+} -> Sn^{4+}}$), whereas $\ce{Pb^{IV}O2}$ is a **powerful oxidizing agent** ($\ce{PbO2 -> Pb^{2+}}$, driving the lead-acid battery.).`,
         },
       ],
       workedExamples: [

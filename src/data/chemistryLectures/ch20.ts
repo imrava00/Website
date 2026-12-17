@@ -111,7 +111,7 @@ $$k = \dfrac{12\;\mathrm{M\cdot s^{-1}}}{(0.10\;\mathrm{M})^2(0.10\;\mathrm{M})}
       ],
       learningObjectives: [
         String.raw`Integrate $-\dfrac{d[\ce{A}]}{dt} = k[\ce{A}]^p$ for $p = 0, 1, 2$ to obtain linearized plots ($[\ce{A}]$ vs. $t$, $\ln[\ce{A}]$ vs. $t$, $\dfrac{1}{[\ce{A}]}$ vs. $t$).`,
-        String.raw`Contrast **half-life** dependence on initial concentration: $t_{1/2}^{(0)} = \dfrac{[\ce{A}]_0}{2k}$, $t_{1/2}^{(1)} = \dfrac{\ln 2}{k}$ (constant!), and $t_{1/2}^{(2)} = \dfrac{1}{k[\ce{A}]_0}$ (doubles each half-life!).`,
+        String.raw`Contrast **half-life** dependence on initial concentration: $t_{1/2}^{(0)} = \dfrac{[\ce{A}]_0}{2k}$, $t_{1/2}^{(1)} = \dfrac{\ln 2}{k}$ (constant), and $t_{1/2}^{(2)} = \dfrac{1}{k[\ce{A}]_0}$ (doubles each half-life).`,
         String.raw`Analyze **pseudo-first-order** isolation ($[\ce{B}]_0 \gg [\ce{A}]_0$) in hydrolysis and solvolysis experiments.`,
       ],
       overviewTex: String.raw`Integrating differential rate laws turns instantaneous concentration measurements into exact functions of time $t$ and linear graphical diagnostics. Notably, **first-order kinetics** exhibits a constant concentration-independent half-life $t_{1/2} = \dfrac{\ln 2}{k}$, whereas **second-order** half-lives lengthen at lower concentration and **zero-order** reactions proceed linearly to depletion.`,
@@ -137,7 +137,7 @@ $$\begin{array}{clll}
           title: 'Diagnosing Order via Successive Half-Lives & Second-Order Decay',
           promptTex: String.raw`Decomposition of $\ce{NO2(g)}$ at $300^\circ\mathrm{C}$ starts at $[\ce{NO2}]_0 = 0.0100\;\mathrm{M}$. It drops to $0.00500\;\mathrm{M}$ in $185\;\mathrm{s}$ and then to $0.00250\;\mathrm{M}$ after an **additional** $370\;\mathrm{s}$ (total $t = 555\;\mathrm{s}$). Identify the reaction order, determine $k$, and find $[\ce{NO2}]$ at $t = 1000\;\mathrm{s}$.`,
           stepsNote: String.raw`Check how the second half-life ($370\;\mathrm{s}$) compares to the first ($185\;\mathrm{s}$).`,
-          solutionTex: String.raw`When $[\ce{NO2}]$ halved from $0.0100$ to $0.00500\;\mathrm{M}$, the next half-life **doubled** ($185\;\mathrm{s} \to 370\;\mathrm{s}$), the unique signature of **second-order** kinetics ($t_{1/2} = \dfrac{1}{k[\ce{A}]_0}$)!
+          solutionTex: String.raw`When $[\ce{NO2}]$ halved from $0.0100$ to $0.00500\;\mathrm{M}$, the next half-life **doubled** ($185\;\mathrm{s} \to 370\;\mathrm{s}$), the unique signature of **second-order** kinetics ($t_{1/2} = \dfrac{1}{k[\ce{A}]_0}$).
 Solving for $k$ from the first half-life:
 $$k = \dfrac{1}{(185\;\mathrm{s})(0.0100\;\mathrm{M})} = 0.541\;\mathrm{M^{-1}\cdot s^{-1}}.$$
 At $t = 1000\;\mathrm{s}$:
@@ -163,7 +163,7 @@ $$\dfrac{1}{[\ce{NO2}]_{1000}} = \dfrac{1}{0.0100} + (0.541)(1000) = 100 + 541 =
         },
       ],
       commonMistakes: [
-        'Plotting 1/[A] vs. t and taking −k as the slope; the second-order slope is +k!',
+        'Plotting 1/[A] vs. t and taking −k as the slope; the second-order slope is +k.',
         'Assuming half-life is constant for zero-order or second-order reactions.',
       ],
     },
@@ -222,7 +222,7 @@ In **Eyring Transition-State Theory**, $k = \dfrac{k_B T}{h} \exp\!\left(-\dfrac
 $$[\ce{N2O2}] = \dfrac{k_1[\ce{NO}]^2}{k_{-1} + k_2[\ce{O2}]} \implies r = \dfrac{1}{2}\dfrac{d[\ce{NO2}]}{dt} = k_2[\ce{N2O2}][\ce{O2}] = \dfrac{k_1 k_2[\ce{NO}]^2[\ce{O2}]}{k_{-1} + k_2[\ce{O2}]}.$$
 When $k_{-1} \gg k_2[\ce{O2}]$ (pre-equilibrium limit):
 $$r \approx \left(\dfrac{k_1 k_2}{k_{-1}}\right)[\ce{NO}]^2[\ce{O2}],$$
-matching the observed third-order rate law without requiring a three-body collision!
+matching the observed third-order rate law without requiring a three-body collision.
 
 (b) Two-point Arrhenius equation:
 $$\ln(3.00) = 1.0986 = -\dfrac{E_a}{8.3145}\!\left(\dfrac{1}{313} - \dfrac{1}{298}\right) = \dfrac{E_a}{8.3145}(1.608\times 10^{-4})$$
@@ -254,7 +254,7 @@ $$E_a = \dfrac{(1.0986)(8.3145)}{1.608\times 10^{-4}} = 5.68\times 10^4\;\mathrm
       ],
       commonMistakes: [
         'Leaving a reactive intermediate (like N2O2 or ES) in the final derived rate law.',
-        'Confusing reaction Δ_r H with activation barrier E_a; catalysts lower E_a (both forward and reverse equally!) and NEVER change Δ_r H, Δ_r G, or K_eq.',
+        'Confusing reaction Δ_r H with activation barrier E_a; catalysts lower E_a (both forward and reverse equally) and NEVER change Δ_r H, Δ_r G, or K_eq.',
       ],
     },
   ],

@@ -109,7 +109,7 @@ For $\ce{Na2B4O7\cdot 10H2O}$: $2\;\ce{Na}$, $4\;\ce{B}$, $7 + 10(1) = 17\;\ce{O
           title: 'Molecular vs. Empirical Formula Identification',
           difficulty: 'Foundational',
           promptTex: String.raw`Identify whether each formula can represent a stable ionic formula unit or a molecular/empirical pair: (a) $\ce{N2O4}$, (b) $\ce{Mg3N2}$, (c) $\ce{C6H6}$, and (d) $\ce{BaO2}$. Give the empirical formula for each.`,
-          hintTex: String.raw`Watch out for polyatomic peroxide ion $\ce{O2^{2-}}$ in barium peroxide ($\ce{Ba^{2+}}$ + $\ce{O2^{2-}}$)!`,
+          hintTex: String.raw`Watch out for polyatomic peroxide ion $\ce{O2^{2-}}$ in barium peroxide ($\ce{Ba^{2+}}$ + $\ce{O2^{2-}}$).`,
           solutionTex: String.raw`(a) $\ce{N2O4}$ is molecular (empirical $\ce{NO2}$).
 (b) $\ce{Mg3N2}$ is an ionic formula unit ($\ce{3 Mg^{2+}}$ and $\ce{2 N^{3-}}$, already empirical $\ce{Mg3N2}$).
 (c) $\ce{C6H6}$ is molecular (empirical $\ce{CH}$).
@@ -411,7 +411,7 @@ $$m_{\ce{O}} = 0.5000 - 0.2045 - 0.02289 = 0.2726\;\mathrm{g} \implies n_{\ce{O}
 
 \textbf{Step 3: Empirical, molecular formulas, and $\mathrm{IHD}$.}
 Dividing by $0.01703$ gives $\ce{C} : \ce{H} : \ce{O} = 1.000 : 1.334 : 1.001$. Multiplying by $3$ gives empirical formula **$\ce{C3H4O3}$** ($M_{\mathrm{emp}} = 88.06\;\mathrm{g\cdot mol^{-1}}$). Since $\dfrac{176.1}{88.06} = 2.000$, the molecular formula is **$\ce{C6H8O6}$**.
-Check $\mathrm{IHD} = 6 + 1 - \dfrac{8}{2} = 3$ (matching vitamin C's $5$-membered lactone ring, one $\ce{C=O}$, and one $\ce{C=C}$ bond!).`,
+Check $\mathrm{IHD} = 6 + 1 - \dfrac{8}{2} = 3$ (matching vitamin C's $5$-membered lactone ring, one $\ce{C=O}$, and one $\ce{C=C}$ bond.).`,
         },
         {
           id: 'chem-ex-3-4-2',
@@ -420,7 +420,7 @@ Check $\mathrm{IHD} = 6 + 1 - \dfrac{8}{2} = 3$ (matching vitamin C's $5$-member
           promptTex: String.raw`Acetaminophen contains $\ce{C, H, N, O}$ and has $M = 151.17\;\mathrm{g\cdot mol^{-1}}$.
 (a) Burning a $0.4000\;\mathrm{g}$ sample yields $0.9316\;\mathrm{g}\;\ce{CO2}$ and $0.2145\;\mathrm{g}\;\ce{H2O}$.
 (b) A separate $0.3000\;\mathrm{g}$ sample undergoes Kjeldahl digestion, converting all nitrogen into $0.03380\;\mathrm{g}$ of $\ce{NH3}$ ($M = 17.031\;\mathrm{g\cdot mol^{-1}}$). Determine the molecular formula of acetaminophen.`,
-          stepsNote: String.raw`Because Runs (a) and (b) use different sample masses ($0.4000\;\mathrm{g}$ vs. $0.3000\;\mathrm{g}$), convert all elements to **mass percents** first before combining!`,
+          stepsNote: String.raw`Because Runs (a) and (b) use different sample masses ($0.4000\;\mathrm{g}$ vs. $0.3000\;\mathrm{g}$), convert all elements to **mass percents** first before combining.`,
           solutionTex: String.raw`\textbf{Step 1: Carbon and hydrogen mass percents from Run (a) ($0.4000\;\mathrm{g}$).}
 $$n_{\ce{C}} = \dfrac{0.9316}{44.010} = 0.021168\;\mathrm{mol} \implies m_{\ce{C}} = 0.25425\;\mathrm{g} \implies \%_m(\ce{C}) = \dfrac{0.25425}{0.4000} \times 100\% = 63.56\%,$$
 $$n_{\ce{H}} = 2\left(\dfrac{0.2145}{18.015}\right) = 0.023813\;\mathrm{mol} \implies m_{\ce{H}} = 0.02400\;\mathrm{g} \implies \%_m(\ce{H}) = \dfrac{0.02400}{0.4000} \times 100\% = 6.00\%.$$
@@ -455,7 +455,7 @@ $$x = \dfrac{0.09992}{0.01999} = 5.00 \implies \ce{CuSO4\cdot 5H2O}.$$`,
           solutionTex: String.raw`(a) $\mathrm{IHD}(\ce{C13H18O2}) = 13 + 1 - \dfrac{18}{2} = 5$.
 (b) $\mathrm{IHD}(\ce{C5H5N}) = 5 + 1 - \dfrac{5 - 1}{2} = 4$.
 (c) $\mathrm{IHD}(\ce{C11H12Cl2N2O5}) = 11 + 1 - \dfrac{12 + 2 - 2}{2} = 6$.
-For $\ce{C4H7NO}$, $\mathrm{IHD} = 4 + 1 - \dfrac{7-1}{2} = 2$ (valid integer); for $\ce{C4H8NO}$, $\mathrm{IHD} = 4 + 1 - \dfrac{8-1}{2} = 1.5$ (half-integer, **impossible** as a closed-shell molecule, violating the Nitrogen Rule!).`,
+For $\ce{C4H7NO}$, $\mathrm{IHD} = 4 + 1 - \dfrac{7-1}{2} = 2$ (valid integer); for $\ce{C4H8NO}$, $\mathrm{IHD} = 4 + 1 - \dfrac{8-1}{2} = 1.5$ (half-integer, **impossible** as a closed-shell molecule, violating the Nitrogen Rule).`,
         },
       ],
       formulaSheet: [
@@ -516,7 +516,7 @@ $$\begin{array}{lll}
           bodyTex: String.raw`Algebraic rule application on $\sum_i \nu_i\,\mathrm{OS}_i = q$ gives an **average** oxidation state whenever chemically distinct atoms of the same element coexist in one formula. Consider three classic cases:
 \begin{itemize}
 \item **Ammonium nitrate ($\ce{NH4NO3}$):** Treating both nitrogens together gives $+1$ average, yet $\ce{NH4^+}$ holds $\mathrm{OS}(\ce{N}) = -3$ while $\ce{NO3^-}$ holds $\mathrm{OS}(\ce{N}) = +5$.
-\item **Peroxymonosulfuric acid ($\ce{H2SO5}$, Caro's acid):** Blindly setting all $5$ oxygens to $-2$ would yield an impossible $\mathrm{OS}(\ce{S}) = +8$ (sulfur only has $6$ valence electrons!). Because $\ce{H2SO5}$ contains one peroxo $\ce{-O-O-}$ bridge ($\mathrm{OS} = -1$ each) and three regular oxygens ($\mathrm{OS} = -2$), sulfur sits at $+6$.
+\item **Peroxymonosulfuric acid ($\ce{H2SO5}$, Caro's acid):** Blindly setting all $5$ oxygens to $-2$ would yield an impossible $\mathrm{OS}(\ce{S}) = +8$ (sulfur only has $6$ valence electrons.). Because $\ce{H2SO5}$ contains one peroxo $\ce{-O-O-}$ bridge ($\mathrm{OS} = -1$ each) and three regular oxygens ($\mathrm{OS} = -2$), sulfur sits at $+6$.
 \item **Tetrathionate ($\ce{S4O6^{2-}}$) and Magnetite ($\ce{Fe3O4}$):** Algebraic averaging yields fractional oxidation numbers ($+\dfrac{5}{2}$ for $\ce{S}$ in $\ce{S4O6^{2-}}$ from two terminal $+5$ sulfurs and two central $0$-valent $\ce{S-S}$ atoms; $+\dfrac{8}{3}$ for $\ce{Fe}$ in $\ce{Fe^{II}Fe^{III}_2O4}$).
 \end{itemize}`,
         },
@@ -660,7 +660,7 @@ For **hydrates**, name the anhydrous ionic salt followed by *(Greek prefix)hydra
           title: 'Inorganic Name-to-Formula & Formula-to-Name Check',
           difficulty: 'Foundational',
           promptTex: String.raw`(a) Name $\ce{Fe2(SO4)3}$, $\ce{Cl2O7}$, and $\ce{Mg3N2}$. (b) Write formulas for manganese(IV) oxide, potassium permanganate, and silicon tetrachloride.`,
-          hintTex: String.raw`Check whether $\ce{Mg}$ (Group $2$) needs a Roman numeral (it does NOT!).`,
+          hintTex: String.raw`Check whether $\ce{Mg}$ (Group $2$) needs a Roman numeral (it does NOT).`,
           solutionTex: String.raw`(a) Iron(III) sulfate; dichlorine heptoxide; magnesium nitride.
 (b) $\ce{MnO2}$, $\ce{KMnO4}$, and $\ce{SiCl4}$.`,
         },
@@ -788,7 +788,7 @@ Partially neutralized polyprotic acids form **acid salts** named with explicit *
           number: '3.14',
           title: 'Organic Functional Group and Longest-Chain Drill',
           difficulty: 'Standard',
-          promptTex: String.raw`Give IUPAC names for $\ce{CH3CH2CH2CH2COOH}$, $\ce{BrCH2CH2CH3}$, and $\ce{CH3CH(CH3)CH2OH}$ (number from the $-\ce{OH}$ end!).`,
+          promptTex: String.raw`Give IUPAC names for $\ce{CH3CH2CH2CH2COOH}$, $\ce{BrCH2CH2CH3}$, and $\ce{CH3CH(CH3)CH2OH}$ (number from the $-\ce{OH}$ end.).`,
           hintTex: String.raw`Count the carbonyl carbon in $-\ce{COOH}$ as $\mathrm{C1}$, and assign $\mathrm{C1}$ to the $-\ce{OH}$-bearing carbon in alcohols.`,
           solutionTex: String.raw`$\ce{CH3CH2CH2CH2COOH}$ ($5\;\ce{C}$): **pentanoic acid**.
 $\ce{BrCH2CH2CH3}$ ($3\;\ce{C}$, $\ce{Br}$ on $\mathrm{C1}$): **$1$-bromopropane**.

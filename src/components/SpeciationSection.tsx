@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 
@@ -436,6 +436,7 @@ export function SpeciationSection() {
             crossovers, charge-balance titration equivalents, and Van Slyke buffer capacity{' '}
             <KatexInline tex="\beta(\mathrm{pH})" />.
           </p>
+          <ToolLectureLinks toolId="speciation-equilibria" />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">

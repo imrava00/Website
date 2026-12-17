@@ -40,7 +40,7 @@ Differentiating the charge-balance curve yields the exact **van Slyke buffer cap
 \begin{equation}
 \beta = 2.303\!\left([\ce{H3O^+}] + [\ce{OH^-}] + \dfrac{C_{\mathrm{tot}} K_a [\ce{H3O^+}]}{(K_a + [\ce{H3O^+}])^2}\right),
 \end{equation}
-which attains its maximum $\beta_{\max} \approx 0.576\,C_{\mathrm{tot}}$ at **$[\ce{H3O^+}] = K_a$** ($\mathrm{pH} = \mathrm{p}K_a$, $1:1$ molar ratio)!`,
+which attains its maximum $\beta_{\max} \approx 0.576\,C_{\mathrm{tot}}$ at **$[\ce{H3O^+}] = K_a$** ($\mathrm{pH} = \mathrm{p}K_a$, $1:1$ molar ratio).`,
         },
       ],
       workedExamples: [
@@ -101,7 +101,7 @@ $$K_a = \dfrac{x(0.100 + x)}{0.100 - x} \approx x = 1.8\times 10^{-5}\;\mathrm{M
 \end{equation}
 **Two-Step Buffer Spike Protocol:**
 1. **Stoichiometry (100% completion, in moles):** Strong base converts $\ce{HA -> A^-}$; strong acid converts $\ce{A^- -> HA}$.
-2. **Equilibrium (Henderson–Hasselbalch):** Plug updated $n_{\ce{A^-}}/n_{\ce{HA}}$ into $\mathrm{pH} = \mathrm{p}K_a + \log_{10}(n_{\ce{A^-}}/n_{\ce{HA}})$ (assuming neither component was wiped out!).`,
+2. **Equilibrium (Henderson–Hasselbalch):** Plug updated $n_{\ce{A^-}}/n_{\ce{HA}}$ into $\mathrm{pH} = \mathrm{p}K_a + \log_{10}(n_{\ce{A^-}}/n_{\ce{HA}})$ (assuming neither component was wiped out).`,
         },
       ],
       workedExamples: [
@@ -116,7 +116,7 @@ $$7.40 = 7.21 + \log_{10}\!\left(\dfrac{[\ce{HPO4^{2-}}]}{[\ce{H2PO4^-}]}\right)
 (b) Step 1 (stoichiometry with $0.020\;\mathrm{mol}\;\ce{H^+}$):
 $$n_{\ce{HPO4^{2-}}} = 0.155 - 0.020 = 0.135\;\mathrm{mol}, \qquad n_{\ce{H2PO4^-}} = 0.100 + 0.020 = 0.120\;\mathrm{mol}.$$
 Step 2 (equilibrium):
-$$\mathrm{pH} = 7.21 + \log_{10}\!\left(\dfrac{0.135}{0.120}\right) = 7.21 + 0.051 = 7.26\quad (\Delta\mathrm{pH} = -0.14\text{ vs. }1.70\text{ in pure water!}).$$`,
+$$\mathrm{pH} = 7.21 + \log_{10}\!\left(\dfrac{0.135}{0.120}\right) = 7.21 + 0.051 = 7.26\quad (\Delta\mathrm{pH} = -0.14\text{ vs. }1.70\text{ in pure water}).$$`,
         },
       ],
       practiceProblems: [
@@ -167,10 +167,10 @@ $$\mathrm{pH} = 7.21 + \log_{10}\!\left(\dfrac{0.135}{0.120}\right) = 7.21 + 0.0
       ],
       learningObjectives: [
         String.raw`Contrast the shape, buffer plateau, half-equivalence point ($\mathrm{pH} = \mathrm{p}K_a$), and equivalence $\mathrm{pH}$ of **strong–strong** vs. **weak acid–strong base** and **weak base–strong acid** titrations.`,
-        String.raw`Calculate exact $\mathrm{pH}$ across all four titration regimes: (1) initial, (2) buffer region, (3) equivalence point (hydrolysis!), and (4) excess titrant.`,
+        String.raw`Calculate exact $\mathrm{pH}$ across all four titration regimes: (1) initial, (2) buffer region, (3) equivalence point (hydrolysis), and (4) excess titrant.`,
         String.raw`Select an acid–base **indicator** whose color-change window ($\mathrm{p}K_{\mathrm{In}} \pm 1$) straddles the steep equivalence inflection.`,
       ],
-      overviewTex: String.raw`Plotting $\mathrm{pH}$ against added titrant volume $V$ maps out four distinct chemical regimes culminating in a sharp inflection at the **equivalence point** ($n_{\mathrm{H^+}} = n_{\mathrm{OH^-}}$). Whereas strong–strong titrations reach equivalence strictly at $\mathrm{pH} = 7.00$, titrating a weak acid with strong base lands in the **basic** regime ($\mathrm{pH}_{\mathrm{eq}} > 7$) because only the conjugate base $\ce{A^-}$ remains, making phenolphthalein ideal and methyl orange disastrous!`,
+      overviewTex: String.raw`Plotting $\mathrm{pH}$ against added titrant volume $V$ maps out four distinct chemical regimes culminating in a sharp inflection at the **equivalence point** ($n_{\mathrm{H^+}} = n_{\mathrm{OH^-}}$). Whereas strong–strong titrations reach equivalence strictly at $\mathrm{pH} = 7.00$, titrating a weak acid with strong base lands in the **basic** regime ($\mathrm{pH}_{\mathrm{eq}} > 7$) because only the conjugate base $\ce{A^-}$ remains, making phenolphthalein ideal and methyl orange disastrous.`,
       lectureBlocks: [
         {
           id: 'chem-17-3-titration-regimes',
@@ -179,7 +179,7 @@ $$\mathrm{pH} = 7.21 + \log_{10}\!\left(\dfrac{0.135}{0.120}\right) = 7.21 + 0.0
 1. **$V_b = 0$:** Weak acid RICE problem ($[\ce{H3O^+}] \approx \sqrt{K_a C_a}$).
 2. **$0 < V_b < V_{\mathrm{eq}}$ (Buffer Plateau):** Henderson–Hasselbalch:
 \begin{equation}
-\mathrm{pH} = \mathrm{p}K_a + \log_{10}\!\left(\dfrac{V_b}{V_{\mathrm{eq}} - V_b}\right) \implies \text{at } V_b = \dfrac{1}{2}V_{\mathrm{eq}},\quad \mathrm{pH} = \mathrm{p}K_a!
+\mathrm{pH} = \mathrm{p}K_a + \log_{10}\!\left(\dfrac{V_b}{V_{\mathrm{eq}} - V_b}\right) \implies \text{at } V_b = \dfrac{1}{2}V_{\mathrm{eq}},\quad \mathrm{pH} = \mathrm{p}K_a.
 \end{equation}
 3. **$V_b = V_{\mathrm{eq}}$ (Equivalence):** Zero $\ce{HA}$ remains; diluted conjugate base $[\ce{A^-}]_{\mathrm{eq}} = \dfrac{C_a V_a}{V_a + V_{\mathrm{eq}}}$ hydrolyzes with $K_b = \dfrac{K_w}{K_a}$ ($\mathrm{pH}_{\mathrm{eq}} > 7$).
 4. **$V_b > V_{\mathrm{eq}}$:** Excess strong base sets $[\ce{OH^-}] = \dfrac{C_b(V_b - V_{\mathrm{eq}})}{V_a + V_b}$.`,
@@ -191,13 +191,13 @@ $$\mathrm{pH} = 7.21 + \log_{10}\!\left(\dfrac{0.135}{0.120}\right) = 7.21 + 0.0
           number: 'Example 17.3.1',
           title: 'Complete Weak Acid–Strong Base Equivalence pH Calculation',
           promptTex: String.raw`$25.00\;\mathrm{mL}$ of $0.100\;\mathrm{M}\;\ce{CH3COOH}$ ($K_a = 1.8\times 10^{-5}$, $\mathrm{p}K_a = 4.74$) is titrated with $0.100\;\mathrm{M}\;\ce{NaOH}$. Calculate $\mathrm{pH}$ at (a) $V_b = 12.50\;\mathrm{mL}$ (half-equivalence) and (b) $V_b = 25.00\;\mathrm{mL}$ (equivalence), and choose between methyl orange ($\mathrm{pH}\;3.1\text{–}4.4$) and phenolphthalein ($\mathrm{pH}\;8.2\text{–}10.0$).`,
-          stepsNote: String.raw`Remember total volume at equivalence is $25.00 + 25.00 = 50.00\;\mathrm{mL}$, cutting $[\ce{CH3COO^-}]_{\mathrm{eq}}$ in half!`,
+          stepsNote: String.raw`Remember total volume at equivalence is $25.00 + 25.00 = 50.00\;\mathrm{mL}$, cutting $[\ce{CH3COO^-}]_{\mathrm{eq}}$ in half.`,
           solutionTex: String.raw`(a) At $V_b = 12.50\;\mathrm{mL} = \dfrac{1}{2}V_{\mathrm{eq}}$, half the acid is converted to $\ce{CH3COO^-}$ ($n_{\ce{A^-}} = n_{\ce{HA}}$):
 $$\mathrm{pH} = \mathrm{p}K_a = 4.74.$$
 (b) At equivalence ($V_b = 25.00\;\mathrm{mL}$), total volume $= 50.00\;\mathrm{mL}$:
 $$[\ce{CH3COO^-}]_{\mathrm{eq}} = \dfrac{(0.100)(25.00)}{50.00} = 0.0500\;\mathrm{M}, \qquad K_b = \dfrac{1.0\times 10^{-14}}{1.8\times 10^{-5}} = 5.56\times 10^{-10}.$$
 $$[\ce{OH^-}] = \sqrt{(5.56\times 10^{-10})(0.0500)} = 5.27\times 10^{-6}\;\mathrm{M} \implies \mathrm{pOH} = 5.28 \implies \mathrm{pH}_{\mathrm{eq}} = 8.72.$$
-Choose **phenolphthalein** ($\mathrm{pH}\;8.2\text{–}10.0$), which matches the steep rise around $\mathrm{pH}\;8.72$; methyl orange would change color prematurely inside the buffer plateau!`,
+Choose **phenolphthalein** ($\mathrm{pH}\;8.2\text{–}10.0$), which matches the steep rise around $\mathrm{pH}\;8.72$; methyl orange would change color prematurely inside the buffer plateau.`,
         },
       ],
       practiceProblems: [
@@ -219,7 +219,7 @@ Choose **phenolphthalein** ($\mathrm{pH}\;8.2\text{–}10.0$), which matches the
         },
       ],
       commonMistakes: [
-        'Assuming every titration equivalence point sits at pH 7.00; only strong acid + strong base gives pH_eq = 7.00!',
+        'Assuming every titration equivalence point sits at pH 7.00; only strong acid + strong base gives pH_eq = 7.00.',
         'Forgetting to divide moles of conjugate ion by the COMBINED volume V_a + V_b at equivalence.',
       ],
     },

@@ -116,7 +116,7 @@ $$I = \dfrac{1}{2}\Bigl[(0.120)(+1)^2 + (0.0600)(-2)^2 + (0.0600)(+2)^2 + (0.120
 \end{align*}
 
 \textbf{(b) Barium hydroxide with sulfuric acid (simultaneous precipitation and neutralization):}
-Every species on the product side is either insoluble ($\ce{BaSO4(s)}$) or a molecular liquid ($\ce{H2O(l)}$), so there are zero spectator ions! Taking $\ce{H2SO4}$ as completely ionized for the first proton and driven to full neutralization by excess strong base (stoichiometric $1:1$ molar ratio):
+Every species on the product side is either insoluble ($\ce{BaSO4(s)}$) or a molecular liquid ($\ce{H2O(l)}$), so there are zero spectator ions. Taking $\ce{H2SO4}$ as completely ionized for the first proton and driven to full neutralization by excess strong base (stoichiometric $1:1$ molar ratio):
 \begin{align*}
 \text{Molecular:} \quad & \ce{Ba(OH)2(aq) + H2SO4(aq) -> BaSO4(s) + 2 H2O(l)} \\
 \text{Net ionic:} \quad & \ce{Ba^{2+}(aq) + 2 OH^-(aq) + 2 H^+(aq) + SO4^{2-}(aq) -> BaSO4(s) + 2 H2O(l)}
@@ -351,7 +351,7 @@ Because $\ce{OH^-}$ and $\ce{HCO3^-}$ cannot coexist at high concentration ($\ce
 \text{Molecular:} \quad & \ce{2 CH3COOH(aq) + CaCO3(s) -> Ca(CH3COO)2(aq) + H2O(l) + CO2(g)} \\
 \text{Net ionic:} \quad & \ce{2 CH3COOH(aq) + CaCO3(s) -> Ca^{2+}(aq) + 2 CH3COO^-(aq) + H2O(l) + CO2(g)}
 \end{align*}
-Notice $\ce{CH3COOH}$ is a weak acid and $\ce{CaCO3}$ is insoluble, so neither separates into ions on the left!
+Notice $\ce{CH3COOH}$ is a weak acid and $\ce{CaCO3}$ is insoluble, so neither separates into ions on the left.
 
 \textbf{(b) Sodium sulfite with nitric acid:}
 \begin{align*}
@@ -546,7 +546,7 @@ When a single element occupies chemically inequivalent sites, the formal average
 \item **Balance hydrogen atoms** by adding $\ce{H^+}$ to the hydrogen-deficient side.
 \item **Balance total electric charge** by adding electrons ($\ce{e^-}$) to the more positive side. Verify that the number of electrons added equals $\Delta(\text{oxidation number}) \times (\text{number of oxidized/reduced atoms})$.
 \item **Equalize electron transfer** by multiplying each half-reaction by integers so $n_{e^-,\text{lost}} = n_{e^-,\text{gained}} = \mathrm{lcm}(n_{e^-,\text{ox}}, n_{e^-,\text{red}})$, add the two half-reactions, and cancel electrons plus any common $\ce{H2O}$ or $\ce{H^+}$ across both sides.
-\item **Convert to basic medium (if required):** For every remaining $\ce{H^+}$ (say $k\;\ce{H^+}$), add $k\;\ce{OH^-}$ to **both sides**. Combine $\ce{H^+ + OH^- -> H2O}$ on the acidic side, then cancel net $\ce{H2O}$ molecules across the equation. (Equivalently, directly balance excess $\ce{O}$ atoms in Step $2/3$ by adding $2\;\ce{OH^-}$ for each needed $\ce{O}$ and $1\;\ce{H2O}$ to the opposite side, though neutralizing acidic form is far less error-prone!)
+\item **Convert to basic medium (if required):** For every remaining $\ce{H^+}$ (say $k\;\ce{H^+}$), add $k\;\ce{OH^-}$ to **both sides**. Combine $\ce{H^+ + OH^- -> H2O}$ on the acidic side, then cancel net $\ce{H2O}$ molecules across the equation. (Equivalently, directly balance excess $\ce{O}$ atoms in Step $2/3$ by adding $2\;\ce{OH^-}$ for each needed $\ce{O}$ and $1\;\ce{H2O}$ to the opposite side, though neutralizing acidic form is far less error-prone.)
 \end{enumerate}`,
         },
         {
@@ -556,10 +556,10 @@ When a single element occupies chemically inequivalent sites, the formal average
 \begin{itemize}
 \item **Disproportionation (auto-oxidation-reduction):** One reactant species at an intermediate oxidation state simultaneously acts as both oxidizing and reducing agent, splitting into one higher and one lower oxidation state:
 $$\ce{Cl2(g) + 2 OH^-(aq) -> Cl^-(aq) + ClO^-(aq) + H2O(l)} \qquad (0 \to -1 \text{ and } +1).$$
-Simply place the same starting species ($\ce{Cl2}$) on the reactant side of **both** half-reactions!
+Simply place the same starting species ($\ce{Cl2}$) on the reactant side of **both** half-reactions.
 \item **Comproportionation:** The exact reverse of disproportionation, where two oxidation states of the same element converge to one intermediate oxidation state:
 $$\ce{IO3^-(aq) + 5 I^-(aq) + 6 H^+(aq) -> 3 I2(s) + 3 H2O(l)} \qquad (+5 \text{ and } -1 \to 0).$$
-\item **Multi-atom oxidation in a single formula unit:** In sulfide minerals such as $\ce{As2S3}$, $\ce{FeS2}$, or $\ce{Cu2S}$, **multiple elements** inside the same reactant formula oxidize together (e.g., $\ce{As(III) -> As(V)}$ AND $\ce{S(-II) -> S(VI)}$). Keep the entire formula unit $\ce{As2S3}$ intact inside the single oxidation half-reaction, balance both $\ce{As}$ and $\ce{S}$ atoms first, then let $\ce{H2O}$, $\ce{H^+}$, and $\ce{e^-}$ balance automatically without ever breaking $\ce{As2S3}$ apart!
+\item **Multi-atom oxidation in a single formula unit:** In sulfide minerals such as $\ce{As2S3}$, $\ce{FeS2}$, or $\ce{Cu2S}$, **multiple elements** inside the same reactant formula oxidize together (e.g., $\ce{As(III) -> As(V)}$ AND $\ce{S(-II) -> S(VI)}$). Keep the entire formula unit $\ce{As2S3}$ intact inside the single oxidation half-reaction, balance both $\ce{As}$ and $\ce{S}$ atoms first, then let $\ce{H2O}$, $\ce{H^+}$, and $\ce{e^-}$ balance automatically without ever breaking $\ce{As2S3}$ apart.
 \end{itemize}`,
         },
       ],
@@ -572,7 +572,7 @@ $$\ce{IO3^-(aq) + 5 I^-(aq) + 6 H^+(aq) -> 3 I2(s) + 3 H2O(l)} \qquad (+5 \text{
 (a) chromium(VI) peroxide $\ce{CrO5}$ (which contains two peroxo $\ce{O2^{2-}}$ ligands and one oxo $\ce{O^{2-}}$ ligand);
 (b) potassium ferrate $\ce{K2FeO4}$;
 (c) the average carbon oxidation state change in $\ce{CH3CH2OH -> CH3COOH}$.`,
-          stepsNote: String.raw`Blindly setting $\ce{O} = -2$ in $\ce{CrO5}$ would yield an impossible $+10$ state for chromium, exceeding its $6$ valence electrons! Always check structural peroxo linkages.`,
+          stepsNote: String.raw`Blindly setting $\ce{O} = -2$ in $\ce{CrO5}$ would yield an impossible $+10$ state for chromium, exceeding its $6$ valence electrons. Always check structural peroxo linkages.`,
           solutionTex: String.raw`\textbf{(a) Chromium(VI) peroxide $\ce{CrO5}$:}
 Because chromium only possesses $6$ valence electrons, $+10$ is chemically impossible. $\ce{CrO5}$ has a butterfly structure containing two peroxo bridges ($\ce{-O-O-}$, four oxygens at $-1$) and one terminal oxo ($\ce{=O}$ at $-2$):
 $$x_{\ce{Cr}} + 4(-1) + 1(-2) = 0 \implies x_{\ce{Cr}} = +6.$$
@@ -709,12 +709,12 @@ Multiply reduction by $(2k - 1)$ and add oxidation:
 $$2k\,\ce{Cl2} + 2k\,\ce{H2O} \to 2(2k - 1)\,\ce{Cl^-} + 2\,\ce{ClO_k^-} + 4k\,\ce{H^+}.$$
 Adding $4k\,\ce{OH^-}$ to both sides ($4k\,\ce{H2O}$ formed on the right, cancel $2k\,\ce{H2O}$) and dividing by $2$:
 $$k\,\ce{Cl2(g)} + 2k\,\ce{OH^-(aq)} \to (2k - 1)\,\ce{Cl^-(aq)} + \ce{ClO_k^-(aq)} + k\,\ce{H2O(l)}.$$
-Check $k = 1$: $\ce{Cl2 + 2 OH^- -> Cl^- + ClO^- + H2O}$; check $k = 3$: $\ce{3 Cl2 + 6 OH^- -> 5 Cl^- + ClO3^- + 3 H2O}$!
+Check $k = 1$: $\ce{Cl2 + 2 OH^- -> Cl^- + ClO^- + H2O}$; check $k = 3$: $\ce{3 Cl2 + 6 OH^- -> 5 Cl^- + ClO3^- + 3 H2O}$.
 
 \textbf{(b) Sulfur disproportionation:}
 Reduction ($16\;\mathrm{e^-}$): $\ce{S8 + 16 e^- -> 8 S^{2-}}$.
 Oxidation ($16\;\mathrm{e^-}$, since $\ce{S}: 0 \to +2$): $\ce{S8 + 12 H2O -> 4 S2O3^{2-} + 24 H^+ + 16 e^-}$.
-Adding both directly (electron counts already match at $16\;\mathrm{e^-}$!), adding $24\,\ce{OH^-}$ to both sides, canceling $12\,\ce{H2O}$, and dividing by $\gcd = 2$:
+Adding both directly (electron counts already match at $16\;\mathrm{e^-}$.), adding $24\,\ce{OH^-}$ to both sides, canceling $12\,\ce{H2O}$, and dividing by $\gcd = 2$:
 $$\ce{S8(s) + 12 OH^-(aq) -> 4 S^{2-}(aq) + 2 S2O3^{2-}(aq) + 6 H2O(l)}.$$`,
         },
       ],
@@ -828,7 +828,7 @@ Letting $\xi$ be the molar extent of this balanced equation, $b\,\xi$ moles of $
 \begin{equation}
 \Delta m = (a\,M_B - b\,M_A)\,\xi.
 \end{equation}
-Measuring $\Delta m$ on an analytical balance therefore determines $\xi$, the exact mass of deposited $B$ ($m_B = a\,\xi\,M_B$), and the moles of $B^{b+}$ removed from solution without any titration! Note that $\Delta m$ can be positive (e.g., $\ce{Zn}$ plating heavy $\ce{Ag}$) or negative (e.g., $\ce{Cu}$ losing mass while plating lighter $\ce{Ni}$ if spontaneous, or $\ce{Zn}$ plating lighter $\ce{Cu}$).`,
+Measuring $\Delta m$ on an analytical balance therefore determines $\xi$, the exact mass of deposited $B$ ($m_B = a\,\xi\,M_B$), and the moles of $B^{b+}$ removed from solution without any titration. Note that $\Delta m$ can be positive (e.g., $\ce{Zn}$ plating heavy $\ce{Ag}$) or negative (e.g., $\ce{Cu}$ losing mass while plating lighter $\ce{Ni}$ if spontaneous, or $\ce{Zn}$ plating lighter $\ce{Cu}$).`,
         },
       ],
       workedExamples: [
@@ -976,7 +976,7 @@ $$\dfrac{M_B}{b} > \dfrac{M_A}{a}.$$`,
         },
       ],
       commonMistakes: [
-        String.raw`Predicting $\ce{H2(g)}$ evolution when copper, silver, or mercury dissolves in $\ce{HNO3}$ or hot concentrated $\ce{H2SO4}$ (oxidizing acids evolve $\ce{NO}$, $\ce{NO2}$, or $\ce{SO2}$, never $\ce{H2}$!).`,
+        String.raw`Predicting $\ce{H2(g)}$ evolution when copper, silver, or mercury dissolves in $\ce{HNO3}$ or hot concentrated $\ce{H2SO4}$ (oxidizing acids evolve $\ce{NO}$, $\ce{NO2}$, or $\ce{SO2}$, never $\ce{H2}$.).`,
         String.raw`Assuming iron oxidizes directly to $\ce{Fe^{3+}}$ in dilute $\ce{HCl}$ ($\ce{H^+}$ oxidizes $\ce{Fe}$ only to $\ce{Fe^{2+}}$).`,
         String.raw`Forgetting that cold concentrated $\ce{HNO3}$ **passivates** $\ce{Al}$, $\ce{Fe}$, and $\ce{Cr}$ via a protective oxide layer, or forgetting that $\ce{Al}$ and $\ce{Zn}$ dissolve in aqueous $\ce{NaOH}$ to yield $\ce{H2(g)}$.`,
         String.raw`Equating the mass of plated metal directly to the strip's mass change $\Delta m$ instead of recognizing $\Delta m = m_{\text{plated}} - m_{\text{dissolved}}$.`,
@@ -998,7 +998,7 @@ $$\dfrac{M_B}{b} > \dfrac{M_A}{a}.$$`,
       ],
       overviewTex: String.raw`Just as acid-base titrations track proton equivalents between burette and flask, **redox titrations** track exact electron equivalents. Because standard oxidizing titrants such as permanganate ($\ce{MnO4^-}$) and dichromate ($\ce{Cr2O7^{2-}}$) undergo vivid electronic transitions, they either act as their own endpoint indicators or pair cleanly with redox indicators.
 
-Among all quantitative redox methodologies, **iodometry** stands out for its versatility: any oxidizing analyte strong enough to convert excess iodide ($\ce{I^-}$) into iodine/triiodide ($\ce{I2}/\ce{I3^-}$) can be quantified precisely with standardized sodium thiosulfate ($\ce{Na2S2O3}$) using the unmistakable deep-blue starch-triiodide complex.`,
+Among all quantitative redox methodologies, **iodometry** stands out for its versatility: any oxidizing analyte strong enough to convert excess iodide ($\ce{I^-}$) into iodine/triiodide ($\ce{I2}/\ce{I3^-}$) can be quantified precisely with standardized sodium thiosulfate ($\ce{Na2S2O3}$) using the distinct deep-blue starch-triiodide complex.`,
       lectureBlocks: [
         {
           id: 'chem-5-5-redox-titrants',
@@ -1033,7 +1033,7 @@ Chemists distinguish two complementary iodine-based titration architectures:
 \ce{I3^-(aq) + 2 S2O3^{2-}(aq) -> 3 I^-(aq) + S4O6^{2-}(aq)} \qquad (1\;\mathrm{mol}\;\ce{I2} \equiv 2\;\mathrm{mol}\;\ce{S2O3^{2-}}).
 \end{equation}
 \end{itemize}
-In indirect iodometry, starch indicator is added **only just before the endpoint**, once the brown $\ce{I3^-}$ color has faded to pale straw-yellow; adding starch too early traps iodine tightly inside amylose helices and blurs the transition from deep blue back to colorless. Notice also that $\ce{S2O3^{2-}}$ is oxidized uniquely to $\ce{S4O6^{2-}}$ by $\ce{I2}/\ce{I3^-}$, whereas strong oxidants like $\ce{MnO4^-}$ or $\ce{OCl^-}$ would over-oxidize thiosulfate all the way to $\ce{SO4^{2-}}$ if titrated directly without excess $\ce{I^-}$!`,
+In indirect iodometry, starch indicator is added **only just before the endpoint**, once the brown $\ce{I3^-}$ color has faded to pale straw-yellow; adding starch too early traps iodine tightly inside amylose helices and blurs the transition from deep blue back to colorless. Notice also that $\ce{S2O3^{2-}}$ is oxidized uniquely to $\ce{S4O6^{2-}}$ by $\ce{I2}/\ce{I3^-}$, whereas strong oxidants like $\ce{MnO4^-}$ or $\ce{OCl^-}$ would over-oxidize thiosulfate all the way to $\ce{SO4^{2-}}$ if titrated directly without excess $\ce{I^-}$.`,
         },
         {
           id: 'chem-5-5-orthogonal',
@@ -1162,7 +1162,7 @@ Subtracting the first equation from the second immediately isolates $y$:
 $$2y = 10(n_2 - n_1) \implies y = 5(n_2 - n_1).$$
 Substituting $y$ into $3x = 10n_1 - 6y$:
 $$3x = 10n_1 - 30(n_2 - n_1) = 40n_1 - 30n_2 \implies x = \dfrac{40n_1 - 30n_2}{3}.$$
-Since $y \ge 0$, $n_2 - n_1 = \dfrac{y}{5} \ge 0 \implies n_2 \ge n_1$ always holds!`,
+Since $y \ge 0$, $n_2 - n_1 = \dfrac{y}{5} \ge 0 \implies n_2 \ge n_1$ always holds.`,
         },
       ],
       formulaSheet: [

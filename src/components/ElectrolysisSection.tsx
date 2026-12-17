@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Pause, Play, RotateCcw, Zap } from 'lucide-react';
 import { ElectrolysisViewer3D } from './ElectrolysisViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
@@ -238,6 +238,7 @@ export function ElectrolysisSection() {
           using <KatexInline tex="Q = I t" /> and{' '}
           <KatexInline tex="m = \dfrac{M I t}{z F}" />.
         </p>
+        <ToolLectureLinks toolId="electrolysis-lab" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

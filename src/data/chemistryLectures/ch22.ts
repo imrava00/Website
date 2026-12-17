@@ -12,7 +12,7 @@ const chapter: ChemChapterGroup = {
       title: 'Hydrogen, Hydride Classes, and Group 18 Noble-Gas Chemistry',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-10-3', 'chem-11-2'],
+      prerequisites: ['chem-10-4', 'chem-10-5', 'chem-11-5'],
       learningObjectives: [
         String.raw`Classify binary hydrides into **ionic/saline** ($\ce{NaH, CaH2}$), **covalent molecular** ($\ce{CH4, NH3, HCl}$), and **metallic/interstitial** ($\ce{PdH_x}$), plus track kinetic isotope effects ($\ce{^1H, ^2H\;(D), ^3H\;(T)}$).`,
         String.raw`Compare industrial hydrogen synthesis via steam methane reforming ($\ce{CH4 + H2O -> CO + 3 H2}$) and water-gas shift.`,
@@ -30,7 +30,7 @@ const chapter: ChemChapterGroup = {
 In Group 18, xenon ($I_1 = 1170\;\mathrm{kJ\cdot mol^{-1}}$, comparable to $\ce{O2}$) forms covalent fluorides ($\ce{Xe + F2}$ at $400^\circ\mathrm{C}$) and explosive $\ce{XeO3}$ upon hydrolysis:
 - **$\ce{XeF2}$ ($\mathrm{AX_2E_3}$):** $3$ equatorial lone pairs $\implies$ **linear** ($180^\circ$).
 - **$\ce{XeF4}$ ($\mathrm{AX_4E_2}$):** $2$ axial lone pairs $\implies$ **square-planar** ($90^\circ$).
-- **$\ce{XeO3}$ ($\mathrm{AX_3E}$):** $1$ lone pair $\implies$ **trigonal pyramidal** (shock-sensitive explosive!).
+- **$\ce{XeO3}$ ($\mathrm{AX_3E}$):** $1$ lone pair $\implies$ **trigonal pyramidal** (shock-sensitive explosive).
 - **$\ce{XeOF4}$ ($\mathrm{AX_5E}$):** **square pyramidal**.`,
         },
       ],
@@ -43,7 +43,7 @@ In Group 18, xenon ($I_1 = 1170\;\mathrm{kJ\cdot mol^{-1}}$, comparable to $\ce{
           stepsNote: String.raw`Check xenon oxidation state ($+6$) before and after hydrolysis.`,
           solutionTex: String.raw`(a) Balanced hydrolysis:
 $$\ce{XeF6(s) + 3 H2O(l) -> XeO3(aq) + 6 HF(aq)}.$$
-Because $\ce{Xe}$ remains in oxidation state $+6$ throughout, this is a **non-redox** nucleophilic substitution (contrast $\ce{XeF4}$ hydrolysis, which disproportionates to $\ce{Xe(0) + XeO3(+6)}$!).
+Because $\ce{Xe}$ remains in oxidation state $+6$ throughout, this is a **non-redox** nucleophilic substitution (contrast $\ce{XeF4}$ hydrolysis, which disproportionates to $\ce{Xe(0) + XeO3(+6)}$.).
 (b) Moles of $\ce{CaH2}$: $n = \dfrac{8.42}{42.09} = 0.200\;\mathrm{mol}$. Since $1\;\mathrm{mol}\;\ce{CaH2}$ yields $2\;\mathrm{mol}\;\ce{H2}$:
 $$V_{\ce{H2}} = (0.400\;\mathrm{mol})(22.71\;\mathrm{L\cdot mol^{-1}}) = 9.08\;\mathrm{L}.$$`,
         },
@@ -83,12 +83,12 @@ $$V_{\ce{H2}} = (0.400\;\mathrm{mol})(22.71\;\mathrm{L\cdot mol^{-1}}) = 9.08\;\
         String.raw`Predict disproportionation of $\ce{Cl2, Br2, I2}$ in cold vs. hot aqueous $\ce{OH^-}$ ($\ce{ClO^-}$ bleach vs. $\ce{ClO3^-}$).`,
         String.raw`Apply VSEPR to **interhalogens** ($\ce{ClF3}$, $\ce{BrF5}$, $\ce{IF7}$) and explain halogen **oxoacid** trends ($\ce{HClO < HClO2 < HClO3 < HClO4}$).`,
       ],
-      overviewTex: String.raw`The halogens ($ns^2 np^5$) exhibit the highest electronegativities and electron affinities in the periodic table, functioning as potent oxidants whose strength decreases down the group ($\ce{F2 > Cl2 > Br2 > I2}$). In positive oxidation states ($+1,+3,+5,+7$), halogens form hypervalent **interhalogens** ($\ce{XY_n}$) and powerful **oxoacids/oxoanions** ($\ce{ClO^-}$ to $\ce{ClO4^-}$) whose acidity and disproportionation depend dramatically on $\mathrm{pH}$ and temperature.`,
+      overviewTex: String.raw`The halogens ($ns^2 np^5$) exhibit the highest electronegativities and electron affinities in the periodic table, functioning as potent oxidants whose strength decreases down the group ($\ce{F2 > Cl2 > Br2 > I2}$). In positive oxidation states ($+1,+3,+5,+7$), halogens form hypervalent **interhalogens** ($\ce{XY_n}$) and powerful **oxoacids/oxoanions** ($\ce{ClO^-}$ to $\ce{ClO4^-}$) whose acidity and disproportionation depend strongly on $\mathrm{pH}$ and temperature.`,
       lectureBlocks: [
         {
           id: 'chem-22-2-halogens',
           heading: '1. Halogen Oxidizing Power, Bleach Disproportionation & Interhalogens',
-          bodyTex: String.raw`Standard reduction potentials drop steadily down Group 17: $E^\circ(\ce{F2/F^-}) = +2.87\;\mathrm{V} > \ce{Cl2}\;(+1.36\;\mathrm{V}) > \ce{Br2}\;(+1.07\;\mathrm{V}) > \ce{I2}\;(+0.54\;\mathrm{V})$. Thus $\ce{Cl2}$ cleanly displaces $\ce{Br^-}$ and $\ce{I^-}$ from seawater brines!
+          bodyTex: String.raw`Standard reduction potentials drop steadily down Group 17: $E^\circ(\ce{F2/F^-}) = +2.87\;\mathrm{V} > \ce{Cl2}\;(+1.36\;\mathrm{V}) > \ce{Br2}\;(+1.07\;\mathrm{V}) > \ce{I2}\;(+0.54\;\mathrm{V})$. Thus $\ce{Cl2}$ cleanly displaces $\ce{Br^-}$ and $\ce{I^-}$ from seawater brines.
 
 In base, elemental halogens disproportionate:
 - **Cold $\ce{NaOH}$:** $\ce{Cl2(g) + 2 OH^-(aq) -> Cl^-(aq) + ClO^-(aq) + H2O(l)}$ (household bleach).
@@ -102,8 +102,8 @@ In base, elemental halogens disproportionate:
           title: 'Chlorine Disproportionation Thermodynamics in Acid vs. Base',
           promptTex: String.raw`Given $E^\circ(\ce{ClO^-/Cl2}) = +0.42\;\mathrm{V}$ and $E^\circ(\ce{Cl2/Cl^-}) = +1.36\;\mathrm{V}$ in basic solution ($\mathrm{pH}\;14$ for $\ce{ClO^-}$), write the balanced disproportionation in $\ce{OH^-}$ vs. acid ($\ce{HOCl/Cl2} = +1.63\;\mathrm{V}$), and explain why $\ce{Cl2}$ can be stored safely in acidic water but disproportionates completely in base.`,
           stepsNote: String.raw`Compare $E^\circ_{\mathrm{right}} - E^\circ_{\mathrm{left}}$ in a Latimer diagram: spontaneous disproportionation requires $E^\circ_{\mathrm{reduction}} > E^\circ_{\mathrm{oxidation}}$.`,
-          solutionTex: String.raw`- **In base ($\mathrm{pH}=14$):** $E^\circ_{\mathrm{disp}} = E^\circ(\ce{Cl2/Cl^-}) - E^\circ(\ce{ClO^-/Cl2}) = 1.36 - 0.42 = +0.94\;\mathrm{V} > 0$ (**spontaneous**!).
-- **In strong acid ($\mathrm{pH}=0$):** $E^\circ_{\mathrm{disp}} = E^\circ(\ce{Cl2/Cl^-}) - E^\circ(\ce{HOCl/Cl2}) = 1.36 - 1.63 = -0.27\;\mathrm{V} < 0$ (**nonspontaneous**!), so acidic $\ce{HOCl + Cl^-}$ actually **comproportionates** back to $\ce{Cl2(g)}$: the chemical hazard of mixing household bleach with acid cleaners!`,
+          solutionTex: String.raw`- **In base ($\mathrm{pH}=14$):** $E^\circ_{\mathrm{disp}} = E^\circ(\ce{Cl2/Cl^-}) - E^\circ(\ce{ClO^-/Cl2}) = 1.36 - 0.42 = +0.94\;\mathrm{V} > 0$ (**spontaneous**).
+- **In strong acid ($\mathrm{pH}=0$):** $E^\circ_{\mathrm{disp}} = E^\circ(\ce{Cl2/Cl^-}) - E^\circ(\ce{HOCl/Cl2}) = 1.36 - 1.63 = -0.27\;\mathrm{V} < 0$ (**nonspontaneous**), so acidic $\ce{HOCl + Cl^-}$ actually **comproportionates** back to $\ce{Cl2(g)}$: the chemical hazard of mixing household bleach with acid cleaners.`,
         },
       ],
       practiceProblems: [
@@ -125,7 +125,7 @@ In base, elemental halogens disproportionate:
         },
       ],
       commonMistakes: [
-        'Forgetting that F2 has a weaker single bond than Cl2 due to intense 2p lone-pair repulsion, yet is the strongest oxidant due to massive F− hydration energy.',
+        'Forgetting that F2 has a weaker single bond than Cl2 due to intense 2p lone-pair repulsion, yet is the strongest oxidant due to large F− hydration energy.',
       ],
     },
     {
@@ -135,7 +135,7 @@ In base, elemental halogens disproportionate:
       title: 'Group 16 (O, S) and Group 15 (N, P): Allotropes, Contact Process, and Nitrogen/Phosphorus Cycles',
       status: 'published',
       estimatedMinutes: 35,
-      prerequisites: ['chem-11-2', 'chem-15-3', 'chem-19-1'],
+      prerequisites: ['chem-11-4', 'chem-15-3', 'chem-19-1'],
       learningObjectives: [
         String.raw`Contrast $\ce{O2}/\ce{O3}$ photochemistry with sulfur catenation ($\ce{S8}$ rings, plastic sulfur) and trace the industrial **Contact process** for $\ce{H2SO4}$ manufacture ($\ce{SO2 -> SO3 -> H2S2O7 -> H2SO4}$).`,
         String.raw`Compare $\ce{N#N}$ triple-bond kinetic inertness against white phosphorus ($\ce{P4}$, strained $60^\circ$ tetrahedron) and red/black phosphorus allotropes.`,
@@ -162,12 +162,12 @@ In base, elemental halogens disproportionate:
           number: 'Example 22.3.1',
           title: 'White Phosphorus (P4) Strain & Hypophosphorous Acid Basicity',
           promptTex: String.raw`(a) Why does white phosphorus ($\ce{P4}$) ignite spontaneously in air whereas red phosphorus and $\ce{N2}$ are kinetically inert? (b) Why is phosphoric acid ($\ce{H3PO4}$) triprotic, phosphorous acid ($\ce{H3PO3}$) only **diprotic**, and hypophosphorous acid ($\ce{H3PO2}$) only **monoprotic**?`,
-          stepsNote: String.raw`In phosphorus oxoacids, ONLY protons bonded to oxygen ($\ce{P-O-H}$) are acidic; hydrogens bonded directly to phosphorus ($\ce{P-H}$) do NOT ionize in water!`,
-          solutionTex: String.raw`(a) Each $\ce{P}$ in tetrahedral $\ce{P4}$ is forced into an acute **$60^\circ$** $\ce{P-P-P}$ bond angle (far below $90^\circ\text{–}109.5^\circ$), storing huge ring-strain energy, whereas $\ce{N2}$ possesses an exceptionally strong $945\;\mathrm{kJ\cdot mol^{-1}}$ triple bond and red phosphorus has polymeric relaxed chains.
+          stepsNote: String.raw`In phosphorus oxoacids, ONLY protons bonded to oxygen ($\ce{P-O-H}$) are acidic; hydrogens bonded directly to phosphorus ($\ce{P-H}$) do NOT ionize in water.`,
+          solutionTex: String.raw`(a) Each $\ce{P}$ in tetrahedral $\ce{P4}$ is forced into an acute **$60^\circ$** $\ce{P-P-P}$ bond angle (far below $90^\circ\text{–}109.5^\circ$), storing high ring-strain energy, whereas $\ce{N2}$ possesses an exceptionally strong $945\;\mathrm{kJ\cdot mol^{-1}}$ triple bond and red phosphorus has polymeric relaxed chains.
 (b) All three oxoacids share one $\ce{P=O}$ bond and tetrahedral phosphorus:
 - $\ce{H3PO4}$: $\ce{O=P(OH)3} \implies 3\;\ce{O-H}$ groups (**triprotic**).
-- $\ce{H3PO3}$: $\ce{O=PH(OH)2} \implies 2\;\ce{O-H}$ groups + $1\;\ce{P-H}$ (**diprotic**!).
-- $\ce{H3PO2}$: $\ce{O=PH2(OH)} \implies 1\;\ce{O-H}$ group + $2\;\ce{P-H}$ (**monoprotic**!).`,
+- $\ce{H3PO3}$: $\ce{O=PH(OH)2} \implies 2\;\ce{O-H}$ groups + $1\;\ce{P-H}$ (**diprotic**).
+- $\ce{H3PO2}$: $\ce{O=PH2(OH)} \implies 1\;\ce{O-H}$ group + $2\;\ce{P-H}$ (**monoprotic**).`,
         },
       ],
       practiceProblems: [
@@ -190,7 +190,7 @@ In base, elemental halogens disproportionate:
         },
       ],
       commonMistakes: [
-        'Assuming H3PO3 is triprotic just because it contains three hydrogen atoms; one H is locked as a non-acidic P–H bond!',
+        'Assuming H3PO3 is triprotic just because it contains three hydrogen atoms; one H is locked as a non-acidic P–H bond.',
       ],
     },
   ],

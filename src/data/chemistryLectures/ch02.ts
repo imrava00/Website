@@ -229,7 +229,7 @@ $$K = \dfrac{1.64 \times 10^{-17}\;\mathrm{J}}{1.6022 \times 10^{-19}\;\mathrm{J
           solutionTex: String.raw`\textbf{Step 1: Droplet mass and suspended charge in (a).}
 $$m_{\mathrm{drop}} = \dfrac{4}{3}\pi (1.20 \times 10^{-6}\;\mathrm{m})^3 (920\;\mathrm{kg\cdot m^{-3}}) = 6.659 \times 10^{-15}\;\mathrm{kg},$$
 $$q = \dfrac{m_{\mathrm{drop}} g d}{V} = \dfrac{(6.659 \times 10^{-15}\;\mathrm{kg})(9.807\;\mathrm{m\cdot s^{-2}})(0.0150\;\mathrm{m})}{2040\;\mathrm{V}} = 4.802 \times 10^{-19}\;\mathrm{C}.$$
-Dividing by $e = 1.602 \times 10^{-19}\;\mathrm{C}$ gives **$n = 3$** excess electrons!
+Dividing by $e = 1.602 \times 10^{-19}\;\mathrm{C}$ gives **$n = 3$** excess electrons.
 
 \textbf{Step 2: Greatest common divisor across the four readings in (b).}
 $$q_2 - q_1 = 4.806 \times 10^{-19} - 3.204 \times 10^{-19} = 1.602 \times 10^{-19}\;\mathrm{C},$$
@@ -254,7 +254,7 @@ Thus $e = 1.602 \times 10^{-19}\;\mathrm{C}$ and the droplets carry $n_1 = 2$, $
           difficulty: 'Foundational',
           promptTex: String.raw`Four oil droplets yield charges $3.20 \times 10^{-19}\;\mathrm{C}$, $6.41 \times 10^{-19}\;\mathrm{C}$, $9.61 \times 10^{-19}\;\mathrm{C}$, and $1.28 \times 10^{-18}\;\mathrm{C}$. Could you prove from these four values alone that $e = 1.60 \times 10^{-19}\;\mathrm{C}$ rather than $3.20 \times 10^{-19}\;\mathrm{C}$? Explain carefully.`,
           hintTex: String.raw`Check the greatest common divisor of $\{2, 4, 6, 8\}$ vs. odd multiples.`,
-          solutionTex: String.raw`No! Those four readings are all even multiples ($1, 2, 3, 4$) of $3.20 \times 10^{-19}\;\mathrm{C}$. Proving $e = 1.60 \times 10^{-19}\;\mathrm{C}$ requires measuring an odd-multiple droplet (such as $n = 3$ or $n = 5$, i.e. $4.81 \times 10^{-19}\;\mathrm{C}$ or $8.01 \times 10^{-19}\;\mathrm{C}$) or acquiring a large statistical dataset spanning many consecutive integers.`,
+          solutionTex: String.raw`No. Those four readings are all even multiples ($1, 2, 3, 4$) of $3.20 \times 10^{-19}\;\mathrm{C}$. Proving $e = 1.60 \times 10^{-19}\;\mathrm{C}$ requires measuring an odd-multiple droplet (such as $n = 3$ or $n = 5$, i.e. $4.81 \times 10^{-19}\;\mathrm{C}$ or $8.01 \times 10^{-19}\;\mathrm{C}$) or acquiring a large statistical dataset spanning many consecutive integers.`,
         },
       ],
       formulaSheet: [
@@ -302,14 +302,14 @@ Thus $e = 1.602 \times 10^{-19}\;\mathrm{C}$ and the droplets carry $n_1 = 2$, $
         String.raw`Use Rutherford's scattering law ($N(\theta) \propto \sin^{-4}(\theta/2)$) and head-on Coulomb energy conservation to bound nuclear radius ($r_{\mathrm{nuc}} \sim 10^{-15}\;\mathrm{m}$ vs. $r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$).`,
         String.raw`Explain how Rutherford identified the **proton** and how James Chadwick ($1932$) discovered the **neutron** using elastic recoil kinematics.`,
       ],
-      overviewTex: String.raw`Once electrons were shown to be light, negatively charged particles, physicists needed a structural picture explaining how neutral atoms balance positive charge and mass. In $1909\text{–}1911$, Geiger, Marsden, and Rutherford fired energetic $\alpha$ particles through ultra-thin gold foil and observed occasional dramatic $>90^\circ$ rebounds, proving that $>99.95\%$ of atomic mass and all positive charge sit compressed inside a femtometer-scale **nucleus**.`,
+      overviewTex: String.raw`Once electrons were shown to be light, negatively charged particles, physicists needed a structural picture explaining how neutral atoms balance positive charge and mass. In $1909\text{–}1911$, Geiger, Marsden, and Rutherford fired energetic $\alpha$ particles through ultra-thin gold foil and observed occasional $>90^\circ$ rebounds, proving that $>99.95\%$ of atomic mass and all positive charge sit compressed inside a femtometer-scale **nucleus**.`,
       lectureBlocks: [
         {
           id: 'chem-2-3-rutherford-scattering',
           heading: '1. Rutherford–Geiger–Marsden Alpha Scattering and Nuclear Scale',
-          bodyTex: String.raw`Under Thomson's diffuse "plum-pudding" model, positive charge spread across an atomic radius $R_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$ could exert only weak electric fields, deflecting massive $5.5\;\mathrm{MeV}$ $\alpha$ particles ($\ce{^{4}_{2}He^{2+}}$) by tiny fractions of a degree. Instead, Hans Geiger and Ernest Marsden observed that while $\sim 99.99\%$ of $\alpha$ particles passed nearly straight through gold foil, roughly $1$ in $20000$ bounced backward past $90^\circ$!
+          bodyTex: String.raw`Under Thomson's diffuse "plum-pudding" model, positive charge spread across an atomic radius $R_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$ could exert only weak electric fields, deflecting massive $5.5\;\mathrm{MeV}$ $\alpha$ particles ($\ce{^{4}_{2}He^{2+}}$) by tiny fractions of a degree. Instead, Hans Geiger and Ernest Marsden observed that while $\sim 99.99\%$ of $\alpha$ particles passed nearly straight through gold foil, roughly $1$ in $20000$ bounced backward past $90^\circ$.
 
-Modeling the nucleus as a point-like positive charge $+Z e$ interacting via Coulomb repulsion $F(r) = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 r^2}$ ($z_\alpha = 2$) predicts the exact relationship between impact parameter $b$ and scattering angle $\theta$, as well as the celebrated **Rutherford differential scattering law**:
+Modeling the nucleus as a point-like positive charge $+Z e$ interacting via Coulomb repulsion $F(r) = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 r^2}$ ($z_\alpha = 2$) predicts the exact relationship between impact parameter $b$ and scattering angle $\theta$, as well as the **Rutherford differential scattering law**:
 \begin{equation}
 b = \dfrac{z_\alpha Z e^2}{8\pi \varepsilon_0 K_\alpha}\,\cot\!\left(\dfrac{\theta}{2}\right), \qquad N(\theta) \propto \dfrac{Z^2}{K_\alpha^2\,\sin^{4}\!\left(\dfrac{\theta}{2}\right)}.
 \end{equation}
@@ -317,7 +317,7 @@ For a direct head-on collision ($\theta = 180^\circ$, $b = 0$), equating initial
 \begin{equation}
 K_\alpha = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 r_{\min}} \implies r_{\min} = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 K_\alpha}.
 \end{equation}
-Nuclear radii scale across mass number $A$ approximately as $R_{\mathrm{nuc}} \approx R_0 A^{1/3}$ ($R_0 \approx 1.25\;\mathrm{fm} = 1.25 \times 10^{-15}\;\mathrm{m}$), roughly $10^{4}\text{–}10^{5}$ times smaller in diameter than the surrounding electron cloud ($r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$), giving nuclear matter an extraordinary density near $2 \times 10^{14}\;\mathrm{g\cdot cm^{-3}}$.`,
+Nuclear radii scale across mass number $A$ approximately as $R_{\mathrm{nuc}} \approx R_0 A^{1/3}$ ($R_0 \approx 1.25\;\mathrm{fm} = 1.25 \times 10^{-15}\;\mathrm{m}$), roughly $10^{4}\text{–}10^{5}$ times smaller in diameter than the surrounding electron cloud ($r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$), giving nuclear matter a high density near $2 \times 10^{14}\;\mathrm{g\cdot cm^{-3}}$.`,
         },
         {
           id: 'chem-2-3-protons-neutrons',
@@ -328,7 +328,7 @@ In $1932$, James Chadwick bombarded beryllium with $\alpha$ particles ($\ce{^{9}
 \begin{equation}
 v_T = \dfrac{2 m_n}{m_n + m_T}\,v_n, \qquad \dfrac{K_T}{K_n} = \dfrac{4 m_n m_T}{(m_n + m_T)^2}.
 \end{equation}
-Matching both $\mathrm{H}$ ($m_T = m_p$) and $\mathrm{N}$ ($m_T \approx 14 m_p$) recoil energies simultaneously required an uncharged particle of mass $m_n \approx m_p$: the **neutron**!
+Matching both $\mathrm{H}$ ($m_T = m_p$) and $\mathrm{N}$ ($m_T \approx 14 m_p$) recoil energies simultaneously required an uncharged particle of mass $m_n \approx m_p$: the **neutron**.
 
 $$\begin{array}{lllll}
 \textbf{Particle} & \textbf{Symbol} & \textbf{Charge ($e$)} & \textbf{Mass ($\mathrm{kg}$)} & \textbf{Mass ($\mathrm{u}$)} \\
@@ -364,7 +364,7 @@ $$\rho_{\mathrm{nuc}} = \dfrac{3.271 \times 10^{-22}\;\mathrm{g}}{1.61 \times 10
           solutionTex: String.raw`\textbf{Step 1: Equate initial kinetic energy to Coulomb repulsion at turning point $r_{\min}$.}
 $$r_{\min} = \dfrac{z_\alpha Z e^2}{4\pi\varepsilon_0 K_\alpha} = \dfrac{(2)(79)(1.60218 \times 10^{-19}\;\mathrm{C})^2(8.98755 \times 10^9\;\mathrm{N\cdot m^2\cdot C^{-2}})}{8.812 \times 10^{-13}\;\mathrm{J}}$$
 $$r_{\min} = 4.14 \times 10^{-14}\;\mathrm{m} = 41.4\;\mathrm{fm}.$$
-Because $41.4\;\mathrm{fm} > 7.27\;\mathrm{fm}$, $5.50\;\mathrm{MeV}$ $\alpha$ particles turn around strictly outside the nuclear strong-force boundary, ensuring pure Rutherford Coulomb scattering!`,
+Because $41.4\;\mathrm{fm} > 7.27\;\mathrm{fm}$, $5.50\;\mathrm{MeV}$ $\alpha$ particles turn around strictly outside the nuclear strong-force boundary, ensuring pure Rutherford Coulomb scattering.`,
         },
       ],
       practiceProblems: [
@@ -386,7 +386,7 @@ Roughly $56$ times fewer $\alpha$ particles scatter to $90^\circ$ than to $30^\c
           promptTex: String.raw`In a head-on elastic collision of a neutron (mass $m_n$) with a stationary target nucleus of mass $m_T$, show that the fraction of kinetic energy transferred is $\dfrac{K_T}{K_n} = \dfrac{4 m_n m_T}{(m_n + m_T)^2}$, and evaluate it for a proton target ($m_T \approx m_n$) vs. a nitrogen-14 nucleus ($m_T \approx 14 m_n$).`,
           hintTex: String.raw`Substitute $v_T = \dfrac{2 m_n}{m_n + m_T}v_n$ into $\dfrac{\dfrac{1}{2} m_T v_T^2}{\dfrac{1}{2} m_n v_n^2}$.`,
           solutionTex: String.raw`$$\dfrac{K_T}{K_n} = \dfrac{m_T}{m_n}\left(\dfrac{2 m_n}{m_n + m_T}\right)^2 = \dfrac{4 m_n m_T}{(m_n + m_T)^2}.$$
-For hydrogen ($m_T = m_n$), $\dfrac{K_p}{K_n} = \dfrac{4}{4} = 1.00$ ($100\%$ energy transfer!). For nitrogen ($m_T = 14 m_n$), $\dfrac{K_{\ce{N}}}{K_n} = \dfrac{4(14)}{15^2} = \dfrac{56}{225} = 0.249$ ($24.9\%$).`,
+For hydrogen ($m_T = m_n$), $\dfrac{K_p}{K_n} = \dfrac{4}{4} = 1.00$ ($100\%$ energy transfer.). For nitrogen ($m_T = 14 m_n$), $\dfrac{K_{\ce{N}}}{K_n} = \dfrac{4(14)}{15^2} = \dfrac{56}{225} = 0.249$ ($24.9\%$).`,
         },
       ],
       formulaSheet: [
@@ -402,7 +402,7 @@ For hydrogen ($m_T = m_n$), $\dfrac{K_p}{K_n} = \dfrac{4}{4} = 1.00$ ($100\%$ en
         },
       ],
       commonMistakes: [
-        String.raw`Confusing **atomic radius** ($\sim 10^{-10}\;\mathrm{m} = 100\;\mathrm{pm}$) with **nuclear radius** ($\sim 10^{-15}\;\mathrm{m} = 1\;\mathrm{fm}$): the nucleus is $10^{5}$ times smaller linearly and $10^{15}$ times smaller in volume!`,
+        String.raw`Confusing **atomic radius** ($\sim 10^{-10}\;\mathrm{m} = 100\;\mathrm{pm}$) with **nuclear radius** ($\sim 10^{-15}\;\mathrm{m} = 1\;\mathrm{fm}$): the nucleus is $10^{5}$ times smaller linearly and $10^{15}$ times smaller in volume.`,
         String.raw`Forgetting the half-angle factor $\dfrac{\theta}{2}$ inside Rutherford's $\sin^{-4}\!\left(\dfrac{\theta}{2}\right)$ distribution.`,
       ],
     },
@@ -503,7 +503,7 @@ $$r_{22} = 11.52\;\mathrm{cm} \times \sqrt{\dfrac{21.9914}{19.9924}} = 12.08\;\m
           promptTex: String.raw`Compare the magnetic deflection radii of $\ce{^{235}UF6^+}$ ($m_1 = 349.034\;\mathrm{u}$) and $\ce{^{238}UF6^+}$ ($m_2 = 352.041\;\mathrm{u}$) accelerated through identical $V$ and $B$. By what percentage does $r_2$ exceed $r_1$?`,
           hintTex: String.raw`Evaluate $\left(\sqrt{\dfrac{m_2}{m_1}} - 1\right) \times 100\%$.`,
           solutionTex: String.raw`$$\dfrac{r_2}{r_1} = \sqrt{\dfrac{352.041}{349.034}} = 1.00430 \implies \text{radius separation} = +0.430\%.$$
-This tiny $0.43\%$ radius shift demonstrates why electromagnetic calutrons required immense collector resolution.`,
+This tiny $0.43\%$ radius shift demonstrates why electromagnetic calutrons required high collector resolution.`,
         },
       ],
       formulaSheet: [
@@ -565,7 +565,7 @@ A_r(X) = \sum_{i=1}^{k} f_i m_i.
 \begin{equation}
 (p + q)^2 = \underbrace{p^2}_{\ce{^{35}Cl2}\;(m/z\;70)} + \underbrace{2pq}_{\ce{^{35}Cl^{37}Cl}\;(m/z\;72)} + \underbrace{q^2}_{\ce{^{37}Cl2}\;(m/z\;74)}.
 \end{equation}
-Notice the combinatorial factor of **$2$** on the mixed peak ($\ce{^{35}Cl-^{37}Cl}$ plus $\ce{^{37}Cl-^{35}Cl}$), creating the famous $9:6:1$ chlorine fingerprint!`,
+Notice the combinatorial factor of **$2$** on the mixed peak ($\ce{^{35}Cl-^{37}Cl}$ plus $\ce{^{37}Cl-^{35}Cl}$), creating the characteristic $9:6:1$ chlorine pattern.`,
         },
       ],
       workedExamples: [
@@ -581,7 +581,7 @@ Thus boron is **$19.9\%\;\ce{^{10}B}$** and **$80.1\%\;\ce{^{11}B}$**.
 
 \textbf{Step 2: Bromine isotope fractions.}
 $$x = \dfrac{80.9163 - 79.904}{80.9163 - 78.9183} = \dfrac{1.0123}{1.9980} = 0.5067.$$
-Thus natural bromine is **$50.67\%\;\ce{^{79}Br}$** and **$49.33\%\;\ce{^{81}Br}$** (nearly $50:50$!).`,
+Thus natural bromine is **$50.67\%\;\ce{^{79}Br}$** and **$49.33\%\;\ce{^{81}Br}$** (nearly $50:50$.).`,
         },
         {
           id: 'chem-ex-2-5-2',
@@ -617,7 +617,7 @@ Hence natural gallium contains **$60.11\%\;\ce{^{69}Ga}$** and **$39.89\%\;\ce{^
           promptTex: String.raw`Assuming $\ce{^{12}C}$ ($100\%$) and $\ce{^{1}H}$ ($100\%$) with $f(\ce{^{79}Br}) = 0.5069$ and $f(\ce{^{81}Br}) = 0.4931$, compute the relative molecular ion peak intensities at $m/z = 172$, $174$, and $176$ for $\ce{CH2Br2}$.`,
           hintTex: String.raw`Expand $(p + q)^2$ for the two bromine positions in $\ce{CH2Br2}$.`,
           solutionTex: String.raw`$$P(172) = (0.5069)^2 = 0.2569, \qquad P(174) = 2(0.5069)(0.4931) = 0.4999, \qquad P(176) = (0.4931)^2 = 0.2431.$$
-Notice the clean symmetric **$1 : 2 : 1$** triplet pattern characteristic of any dibromo compound!`,
+Notice the clean symmetric **$1 : 2 : 1$** triplet pattern characteristic of any dibromo compound.`,
         },
       ],
       formulaSheet: [
@@ -662,7 +662,7 @@ Notice the clean symmetric **$1 : 2 : 1$** triplet pattern characteristic of any
         {
           id: 'chem-2-6-mendeleev-moseley',
           heading: '1. From Mendeleev’s Periodic Law to Moseley’s Atomic-Number Proof',
-          bodyTex: String.raw`Dmitri Mendeleev ($1869$) and Lothar Meyer independently tabulated known elements by increasing atomic mass while preserving vertical chemical families, famously leaving gaps for undiscovered elements (*eka-silicon* $\to$ $\ce{Ge}$, *eka-aluminum* $\to$ $\ce{Ga}$) and boldly swapping a few pairs (such as $\ce{Te}$ before $\ce{I}$) where mass order clashed with chemical properties.
+          bodyTex: String.raw`Dmitri Mendeleev ($1869$) and Lothar Meyer independently tabulated known elements by increasing atomic mass while preserving vertical chemical families, leaving gaps for undiscovered elements (*eka-silicon* $\to$ $\ce{Ge}$, *eka-aluminum* $\to$ $\ce{Ga}$) and swapping a few pairs (such as $\ce{Te}$ before $\ce{I}$) where mass order clashed with chemical properties.
 
 In $1913$, Henry Moseley measured characteristic inner-shell $K_\alpha$ X-ray frequencies $\nu$ across metal targets and discovered a crisp linear law:
 \begin{equation}
@@ -737,7 +737,7 @@ $\ce{Al}$ sits in Group $13$ ($\ce{Al^{3+}}$); $\ce{S}$ sits $2$ steps left of G
           promptTex: String.raw`Using Moseley's relation $\sqrt{\nu} \propto (Z - 1)$ for $K_\alpha$ lines, compute the predicted frequency ratio $\dfrac{\nu(\ce{Co})}{\nu(\ce{Fe})}$ between cobalt ($Z = 27$) and iron ($Z = 26$).`,
           hintTex: String.raw`Square the ratio $\dfrac{Z_{\ce{Co}} - 1}{Z_{\ce{Fe}} - 1}$.`,
           solutionTex: String.raw`$$\dfrac{\nu(\ce{Co})}{\nu(\ce{Fe})} = \left(\dfrac{27 - 1}{26 - 1}\right)^2 = \left(\dfrac{26}{25}\right)^2 = 1.0816.$$
-Cobalt's $K_\alpha$ X-ray frequency is $8.16\%$ higher than iron's despite cobalt and nickel having an inverted atomic-mass pair!`,
+Cobalt's $K_\alpha$ X-ray frequency is $8.16\%$ higher than iron's despite cobalt and nickel having an inverted atomic-mass pair.`,
         },
       ],
       formulaSheet: [

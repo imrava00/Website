@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import {
   ChromatographyViewer3D,
@@ -302,6 +302,7 @@ export function ChromatographySection() {
             chromatogram governed by <KatexInline tex="V_R = V_0(1 + k')" /> and Van Deemter plate
             efficiency <KatexInline tex="N = L/H" />.
           </p>
+          <ToolLectureLinks toolId="chromatography-lab" />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">

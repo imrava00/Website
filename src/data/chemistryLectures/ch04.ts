@@ -491,7 +491,7 @@ Since $\xi_{\ce{N2}} < \xi_{\ce{H2}}$, **$\ce{N2}$ is limiting** ($\xi_{\max} = 
 \end{align*}
 
 \textbf{Step 2: Identify minimum extent and calculate $\ce{HCN}$ yield.}
-Because $\xi_{\ce{O2}} = 1.0001\;\mathrm{mol}$ is smallest, **$\ce{O2}$ is the limiting reactant**, even though its raw mass ($96.0\;\mathrm{g}$) and raw moles ($3.00\;\mathrm{mol}$) were the largest! Thus:
+Because $\xi_{\ce{O2}} = 1.0001\;\mathrm{mol}$ is smallest, **$\ce{O2}$ is the limiting reactant**, even though its raw mass ($96.0\;\mathrm{g}$) and raw moles ($3.00\;\mathrm{mol}$) were the largest. Thus:
 $$n_{\ce{HCN}} = 2(1.0001) = 2.0002\;\mathrm{mol} \implies m_{\ce{HCN}} = (2.0002)(27.026) = 54.06\;\mathrm{g}.$$`,
         },
       ],

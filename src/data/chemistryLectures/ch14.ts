@@ -64,7 +64,7 @@ Even endothermic salts ($\ce{NH4NO3}$, $\Delta_{\mathrm{soln}} H^\circ = +25.7\;
         {
           name: 'Molality & Mole Fraction',
           formulaTex: String.raw`m = \dfrac{n_{\mathrm{solute}}}{m_{\mathrm{solvent}}\;(\mathrm{kg})}, \qquad x_i = \dfrac{n_i}{n_{\mathrm{total}}}`,
-          conditionNote: 'Divide by solvent mass ONLY in molality (not total solution mass!).',
+          conditionNote: 'Divide by solvent mass ONLY in molality (not total solution mass).',
         },
       ],
       commonMistakes: [

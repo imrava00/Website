@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -360,6 +360,7 @@ export function MorseOscillatorSection() {
             <KatexInline tex="V(r) = D_e(1 - e^{-a(r - r_e)})^2" />, inspect asymmetric vibrational
             eigenfunctions, and observe isotopic mass shifts under the Born–Oppenheimer surface.
           </p>
+          <ToolLectureLinks toolId="morse-oscillator" />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-slate-900">

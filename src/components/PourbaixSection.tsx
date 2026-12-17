@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { PourbaixViewer3D } from './PourbaixViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
@@ -218,6 +218,7 @@ export function PourbaixSection() {
             <KatexInline tex="\Phi_i(\mathrm{pH}, E) = \Delta G_{f,i}^{\circ\,\prime} - h_i (RT\ln 10)\,\mathrm{pH} - n_i F E_{\mathrm{SHE}}" />{' '}
             across immunity, oxide passivation, and aqueous corrosion regimes.
           </p>
+          <ToolLectureLinks toolId="pourbaix-diagram" />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">

@@ -203,7 +203,7 @@ Classify each cited property or process as (i) physical vs. chemical and (ii) in
 \textbf{Step 3: Observation (3).}
 \begin{itemize}
 \item Reactivity with water ($\ce{2 Na + 2 H2O -> 2 NaOH + H2}$) is a **chemical property/change**.
-\item The total heat liberated ($q = 18.4\;\mathrm{kJ}$) scales linearly with sample mass, so $q$ is **extensive**, whereas the molar enthalpy $\Delta_{\mathrm{r}} H = -\dfrac{18.4\;\mathrm{kJ}}{0.100\;\mathrm{mol}} = -184\;\mathrm{kJ\cdot mol^{-1}}$ is **intensive**!
+\item The total heat liberated ($q = 18.4\;\mathrm{kJ}$) scales linearly with sample mass, so $q$ is **extensive**, whereas the molar enthalpy $\Delta_{\mathrm{r}} H = -\dfrac{18.4\;\mathrm{kJ}}{0.100\;\mathrm{mol}} = -184\;\mathrm{kJ\cdot mol^{-1}}$ is **intensive**.
 \end{itemize}`,
         },
         {
@@ -216,7 +216,7 @@ Classify each cited property or process as (i) physical vs. chemical and (ii) in
 $$R_{\mathrm{series}} = \rho_e \dfrac{2L}{A} = 2R = 6.72\times 10^{-2}\;\Omega.$$
 \textbf{Step 2: Parallel bundle ($L$ fixed, $A \to 2A$).}
 $$R_{\mathrm{parallel}} = \rho_e \dfrac{L}{2A} = \dfrac{1}{2}R = 1.68\times 10^{-2}\;\Omega.$$
-\textbf{Conclusion:} Because $R$ depends on sample geometry ($L$ and $A$), resistance $R$ is **extensive / geometry-dependent**, whereas the intrinsic material constant $\rho_e = R\dfrac{A}{L} = 1.68\times 10^{-8}\;\Omega\cdot\mathrm{m}$ remains strictly **intensive**!`,
+\textbf{Conclusion:} Because $R$ depends on sample geometry ($L$ and $A$), resistance $R$ is **extensive / geometry-dependent**, whereas the intrinsic material constant $\rho_e = R\dfrac{A}{L} = 1.68\times 10^{-8}\;\Omega\cdot\mathrm{m}$ remains strictly **intensive**.`,
         },
       ],
       practiceProblems: [
@@ -340,7 +340,7 @@ Because dye $A$ advances much more slowly ($R_f(A) < R_f(B)$), dye $A$ adsorbs *
 \textbf{Step 2: Liquid–Liquid Extraction Balance.}
 With equal phase volumes ($V_{\mathrm{org}} = V_{\mathrm{aq}} = 50.0\;\mathrm{mL}$), concentration ratio equals mass ratio:
 $$K_D = \dfrac{m_{\mathrm{org}} / V_{\mathrm{org}}}{m_{\mathrm{aq}} / V_{\mathrm{aq}}} = \dfrac{m_{\mathrm{org}}}{0.400 - m_{\mathrm{org}}} = 4.00 \implies m_{\mathrm{org}} = 1.600 - 4.00\,m_{\mathrm{org}} \implies 5.00\,m_{\mathrm{org}} = 1.600.$$
-Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extracted in a single pass!).`,
+Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extracted in a single pass.).`,
         },
       ],
       practiceProblems: [
@@ -359,10 +359,10 @@ Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extr
           title: 'Multiple-Pass Extraction Efficiency',
           difficulty: 'Standard',
           promptTex: String.raw`Using $K_D = 4.00$ from Example 1.3.2 on $50.0\;\mathrm{mL}$ aqueous $X$ ($0.400\;\mathrm{g}$), show why extracting **twice** with $25.0\;\mathrm{mL}$ fresh ether portions recovers *more* solute than one $50.0\;\mathrm{mL}$ extraction.`,
-          hintTex: String.raw`Remaining aqueous fraction after one extraction is $f_{\mathrm{rem}} = \dfrac{V_{\mathrm{aq}}}{V_{\mathrm{aq}} + K_D V_{\mathrm{org}}}$; square it for two passes!`,
+          hintTex: String.raw`Remaining aqueous fraction after one extraction is $f_{\mathrm{rem}} = \dfrac{V_{\mathrm{aq}}}{V_{\mathrm{aq}} + K_D V_{\mathrm{org}}}$; square it for two passes.`,
           solutionTex: String.raw`After each $25.0\;\mathrm{mL}$ pass, the unextracted aqueous fraction is:
 $$f_1 = \dfrac{50.0}{50.0 + 4.00(25.0)} = \dfrac{50.0}{150.0} = \dfrac{1}{3}.$$
-After two sequential $25.0\;\mathrm{mL}$ passes, only $\left(\dfrac{1}{3}\right)^2 = \dfrac{1}{9}$ remains in water, so $\dfrac{8}{9}\times 0.400 = 0.356\;\mathrm{g}$ ($88.9\%$) is extracted, beating the $80.0\%$ single $50.0\;\mathrm{mL}$ pass!`,
+After two sequential $25.0\;\mathrm{mL}$ passes, only $\left(\dfrac{1}{3}\right)^2 = \dfrac{1}{9}$ remains in water, so $\dfrac{8}{9}\times 0.400 = 0.356\;\mathrm{g}$ ($88.9\%$) is extracted, beating the $80.0\%$ single $50.0\;\mathrm{mL}$ pass.`,
         },
       ],
       formulaSheet: [
@@ -523,7 +523,7 @@ $$R = 8.31446\;\dfrac{\mathrm{J}}{\mathrm{mol\cdot K}} \times \dfrac{1\;\mathrm{
       ],
       commonMistakes: [
         String.raw`Forgetting to cube linear conversion factors when converting volumes (e.g., using $10^2$ instead of $10^6$ for $\mathrm{m^3 \to cm^3}$).`,
-        String.raw`Writing $10^{-3}\;\mathrm{kg} = 1\;\mathrm{mg}$ instead of $1\;\mathrm{g}$ (remember $\mathrm{kilo}$ already holds $10^3\;\mathrm{g}$, so $1\;\mathrm{mg} = 10^{-6}\;\mathrm{kg}$!).`,
+        String.raw`Writing $10^{-3}\;\mathrm{kg} = 1\;\mathrm{mg}$ instead of $1\;\mathrm{g}$ (remember $\mathrm{kilo}$ already holds $10^3\;\mathrm{g}$, so $1\;\mathrm{mg} = 10^{-6}\;\mathrm{kg}$.).`,
       ],
     },
     {
@@ -550,7 +550,7 @@ $$R = 8.31446\;\dfrac{\mathrm{J}}{\mathrm{mol\cdot K}} \times \dfrac{1\;\mathrm{
 \end{equation}
 An object immersed in a fluid of density $\rho_{\mathrm{fluid}}$ sinks if $\rho_{\mathrm{obj}} > \rho_{\mathrm{fluid}}$ and floats if $\rho_{\mathrm{obj}} < \rho_{\mathrm{fluid}}$. For an irregular insoluble solid placed in a graduated cylinder or pycnometer, its volume equals the displaced liquid volume $V_{\mathrm{solid}} = V_{\mathrm{final}} - V_{\mathrm{initial}}$.
 
-Because heating increases thermal vibration amplitude, most substances expand upon warming ($\Delta V > 0$), causing $\rho(T)$ to decrease slightly with temperature. Water displays a famous anomaly: hydrogen-bonded open tetrahedral clustering makes liquid water reach maximum density $\rho_{\max} = 0.99997\;\mathrm{g\cdot cm^{-3}}$ at $3.98^\circ\mathrm{C}$, while hexagonal ice ($\rho = 0.917\;\mathrm{g\cdot cm^{-3}}$ at $0^\circ\mathrm{C}$) floats on liquid water.`,
+Because heating increases thermal vibration amplitude, most substances expand upon warming ($\Delta V > 0$), causing $\rho(T)$ to decrease slightly with temperature. Water displays a notable anomaly: hydrogen-bonded open tetrahedral clustering makes liquid water reach maximum density $\rho_{\max} = 0.99997\;\mathrm{g\cdot cm^{-3}}$ at $3.98^\circ\mathrm{C}$, while hexagonal ice ($\rho = 0.917\;\mathrm{g\cdot cm^{-3}}$ at $0^\circ\mathrm{C}$) floats on liquid water.`,
         },
         {
           id: 'chem-1-5-percent-comp',
@@ -614,7 +614,7 @@ $$V_{\mathrm{sol}} = 125.0\;\mathrm{g\;\ce{H2SO4}} \times \dfrac{100.0\;\mathrm{
           number: 'Example 1.5.3',
           title: 'Temperature Points vs. Temperature Intervals Across K, °C, and °F',
           promptTex: String.raw`(a) Liquid nitrogen boils at $T_b = 77.36\;\mathrm{K}$ at $1\;\mathrm{atm}$. Express this boiling point in $^\circ\mathrm{C}$ and $^\circ\mathrm{F}$. (b) A calorimeter water bath warms from $21.40^\circ\mathrm{C}$ to $28.90^\circ\mathrm{C}$. Express the temperature rise $\Delta t$ in $\mathrm{K}$, $^\circ\mathrm{C}$, and $^\circ\mathrm{F}$.`,
-          stepsNote: String.raw`In (b), do NOT add $32$ or $273.15$ to a *temperature difference* $\Delta t$!`,
+          stepsNote: String.raw`In (b), do NOT add $32$ or $273.15$ to a *temperature difference* $\Delta t$.`,
           solutionTex: String.raw`\textbf{Step 1: Part (a) Boiling point conversion.}
 $$t_{^\circ\mathrm{C}} = 77.36 - 273.15 = -195.79^\circ\mathrm{C}, \qquad t_{^\circ\mathrm{F}} = \dfrac{9}{5}(-195.79) + 32 = -320.42^\circ\mathrm{F}.$$
 
@@ -713,7 +713,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \end{equation}
 \begin{itemize}
 \item **Precision** measures reproducibility among replicates (small $s$; governed by **random error**, reduced as $\dfrac{s}{\sqrt{N}}$ by averaging more trials).
-\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates NEVER eliminates!).
+\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates NEVER eliminates.).
 \end{itemize}`,
         },
         {
@@ -723,7 +723,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \begin{itemize}
 \item All nonzero digits ($1\text{–}9$) and **captive zeros** between nonzero digits ($1004 \implies 4\;\text{SF}$) are significant.
 \item **Leading zeros** ($0.00420 \implies 3\;\text{SF}$) merely locate the decimal point and are *never* significant.
-\item **Trailing zeros** are significant *only* if a decimal point is explicitly present ($12.00 \implies 4\;\text{SF}$; $1.20\times 10^3 \implies 3\;\text{SF}$; ambiguous "$1200$" should be written in scientific notation!).
+\item **Trailing zeros** are significant *only* if a decimal point is explicitly present ($12.00 \implies 4\;\text{SF}$; $1.20\times 10^3 \implies 3\;\text{SF}$; ambiguous "$1200$" should be written in scientific notation.).
 \item **Exact numbers** (counted objects: $12$ atoms; defined constants: $1\;\mathrm{in} \equiv 2.54\;\mathrm{cm}$, $1000\;\mathrm{mL} \equiv 1\;\mathrm{L}$, stoichiometric integers) have $\infty$ sig figs and never limit rounding.
 \end{itemize}
 
@@ -731,8 +731,8 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \begin{enumerate}
 \item **Addition / Subtraction:** Retain the **fewest decimal places** (align decimal columns, e.g. $14.28 - 14.01 = 0.27$).
 \item **Multiplication / Division:** Retain the **fewest total significant figures**.
-\item **Logarithms ($\log_{10} x$) & Antilogarithms ($10^y$):** The number of significant figures in $x$ equals the number of **decimal places (mantissa digits)** in $y = \log_{10} x$ (the integer characteristic sets the power of $10$, not precision!).
-\item **Multi-Step Guard Digits:** Retain $1\text{–}2$ extra guard digits through all intermediate steps and round **only once** at the end!
+\item **Logarithms ($\log_{10} x$) & Antilogarithms ($10^y$):** The number of significant figures in $x$ equals the number of **decimal places (mantissa digits)** in $y = \log_{10} x$ (the integer characteristic sets the power of $10$, not precision.).
+\item **Multi-Step Guard Digits:** Retain $1\text{–}2$ extra guard digits through all intermediate steps and round **only once** at the end.
 \end{enumerate}`,
         },
         {
@@ -772,7 +772,7 @@ Analyst 1 has **high accuracy** ($\bar{x}_1 = \mu_{\mathrm{true}}$) and **good p
 
 \textbf{Step 2: Analyst 2 statistics.}
 $$\bar{x}_2 = 97.120\%, \qquad s_2 = \sqrt{\dfrac{0 + (-0.02)^2 + (0.02)^2 + 0}{3}} = 0.016\%.$$
-Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor **accuracy** ($-2.38\%$ systematic bias, likely an unstandardized titrant or leaky burette!).`,
+Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor **accuracy** ($-2.38\%$ systematic bias, likely an unstandardized titrant or leaky burette.).`,
         },
         {
           id: 'chem-ex-1-6-2',
@@ -786,7 +786,7 @@ Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor 
 \end{enumerate}`,
           stepsNote: String.raw`Track decimal places across subtraction in (1), mantissa digits in (2), and inverse mantissa digits in (3).`,
           solutionTex: String.raw`\textbf{Step 1: Mixed subtraction/division ($y_1$).}
-Subtraction first: $14.28 - 14.01 = 0.27\;\mathrm{g}$ (two decimal places $\implies$ only **$2$ significant figures** remain!). Dividing:
+Subtraction first: $14.28 - 14.01 = 0.27\;\mathrm{g}$ (two decimal places $\implies$ only **$2$ significant figures** remain.). Dividing:
 $$y_1 = \dfrac{0.27\;\mathrm{g}}{2.456\;\mathrm{mL}} = 0.10993\;\mathrm{g\cdot mL^{-1}} \longrightarrow 0.11\;\mathrm{g\cdot mL^{-1}}\quad (2\;\text{SF}).$$
 
 \textbf{Step 2: Base-$10$ logarithm ($\mathrm{pH}$).}
@@ -794,7 +794,7 @@ $4.18 \times 10^{-3}$ carries **$3$ significant figures**, so $\mathrm{pH}$ keep
 $$\mathrm{pH} = -\log_{10}(4.18 \times 10^{-3}) = 2.3788 \longrightarrow 2.379.$$
 
 \textbf{Step 3: Antilogarithm ($[\ce{H^+}]$).}
-$\mathrm{pH} = 5.42$ has **$2$ decimal places** after the decimal point (the "$5$" is purely the exponent characteristic!), so $[\ce{H^+}]$ carries **$2$ significant figures**:
+$\mathrm{pH} = 5.42$ has **$2$ decimal places** after the decimal point (the "$5$" is purely the exponent characteristic.), so $[\ce{H^+}]$ carries **$2$ significant figures**:
 $$[\ce{H^+}] = 10^{-5.42} = 3.802 \times 10^{-6}\;\mathrm{M} \longrightarrow 3.8 \times 10^{-6}\;\mathrm{M}.$$`,
         },
         {
@@ -802,7 +802,7 @@ $$[\ce{H^+}] = 10^{-5.42} = 3.802 \times 10^{-6}\;\mathrm{M} \longrightarrow 3.8
           number: 'Example 1.6.3',
           title: 'Cylinder Density & Propagated Uncertainty (Squaring Variable Errors)',
           promptTex: String.raw`A solid brass cylinder has mass $m = 52.34 \pm 0.01\;\mathrm{g}$, diameter $d = 1.600 \pm 0.005\;\mathrm{cm}$, and height $h = 3.05 \pm 0.01\;\mathrm{cm}$. Using $\rho = \dfrac{m}{\pi (d/2)^2 h} = \dfrac{4m}{\pi d^2 h}$, calculate $\rho$ and its propagated uncertainty $\sigma_\rho$.`,
-          stepsNote: String.raw`Because $\rho \propto d^{-2}$, the relative diameter error $\dfrac{\sigma_d}{d}$ gets multiplied by **$2$** inside the quadrature sum!`,
+          stepsNote: String.raw`Because $\rho \propto d^{-2}$, the relative diameter error $\dfrac{\sigma_d}{d}$ gets multiplied by **$2$** inside the quadrature sum.`,
           solutionTex: String.raw`\textbf{Step 1: Nominal density.}
 $$\rho = \dfrac{4(52.34\;\mathrm{g})}{\pi (1.600\;\mathrm{cm})^2 (3.05\;\mathrm{cm})} = \dfrac{209.36}{24.5296} = 8.535\;\mathrm{g\cdot cm^{-3}}.$$
 
@@ -845,7 +845,7 @@ Thus $\sigma_{[\ce{H^+}]} = (3.162\times 10^{-5})(0.0461) = 0.15\times 10^{-5}\;
           promptTex: String.raw`For a cylinder of volume $V = \dfrac{\pi}{4} d^2 h$ measured with equal fractional tolerances $\dfrac{\sigma_d}{d} = \dfrac{\sigma_h}{h} = \epsilon$, prove what fraction of the total squared relative variance $\left(\dfrac{\sigma_V}{V}\right)^2$ comes from diameter vs. height.`,
           hintTex: String.raw`Substitute $\dfrac{\sigma_d}{d} = \dfrac{\sigma_h}{h} = \epsilon$ into $\left(2\dfrac{\sigma_d}{d}\right)^2 + \left(\dfrac{\sigma_h}{h}\right)^2$.`,
           solutionTex: String.raw`$$\left(\dfrac{\sigma_V}{V}\right)^2 = (2\epsilon)^2 + \epsilon^2 = 4\epsilon^2 + \epsilon^2 = 5\epsilon^2.$$
-Thus **$\dfrac{4}{5} = 80\%$** of the variance comes from the squared diameter $d^2$, while only **$\dfrac{1}{5} = 20\%$** comes from height $h$, justifying micrometer calipers for $d$!`,
+Thus **$\dfrac{4}{5} = 80\%$** of the variance comes from the squared diameter $d^2$, while only **$\dfrac{1}{5} = 20\%$** comes from height $h$, justifying micrometer calipers for $d$.`,
         },
       ],
       formulaSheet: [

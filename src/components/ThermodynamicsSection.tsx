@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -443,6 +443,7 @@ export function ThermodynamicsSection() {
             <KatexInline tex="\left(\dfrac{\partial G}{\partial \xi}\right)_{T,P} = \Delta_r G" />{' '}
             vanishes at equilibrium.
           </p>
+          <ToolLectureLinks toolId="thermodynamics-phase" />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900 lg:flex-row lg:items-center lg:justify-between">

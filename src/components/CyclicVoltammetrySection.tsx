@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, Layers, Pause, Play, RotateCcw, Wind } from 'lucide-react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { CyclicVoltammetryViewer3D } from './CyclicVoltammetryViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
@@ -472,6 +472,7 @@ export function CyclicVoltammetrySection() {
           <KatexInline tex="I_p \propto \nu^{1/2}" />), Butler–Volmer <KatexInline tex="k^0" />{' '}
           reversibility, and uncompensated resistance <KatexInline tex="I R_u" />.
         </p>
+        <ToolLectureLinks toolId="cyclic-voltammetry" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

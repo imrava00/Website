@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { GoldFoilViewer3D, type AlphaTrack3D } from './GoldFoilViewer3D';
@@ -131,6 +131,7 @@ export function GoldFoilSection() {
           observing rare wide-angle rebounds and <KatexInline tex="\csc^4(\theta/2)" />{' '}
           scattering.
         </p>
+        <ToolLectureLinks toolId="gold-foil" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

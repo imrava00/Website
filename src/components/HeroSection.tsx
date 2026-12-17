@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react';
-import type { PageId } from '../App';
-
-interface HeroSectionProps {
-  onNavigate: (page: PageId) => void;
-}
 
 interface HeroSlide {
   src: string;
@@ -30,7 +25,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-export function HeroSection({ onNavigate }: HeroSectionProps) {
+export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
@@ -72,59 +67,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               Investigating molecular architecture, electronic structure and chemical bonding through
               conceptual DFT, and elementary pathways in organometallic catalysis.
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#mentorship"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('mentorship');
-                }}
-                className="inline-flex min-h-10 items-center rounded-lg bg-emerald-700 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-              >
-                Mentorship
-              </a>
-              <a
-                href="#problem-sets"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('problem-sets');
-                }}
-                className="inline-flex min-h-10 items-center rounded-lg bg-amber-700 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
-              >
-                Problem Sets
-              </a>
-              <a
-                href="#math-lectures"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('math-lectures');
-                }}
-                className="inline-flex min-h-10 items-center rounded-lg bg-slate-900 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-              >
-                Math Lectures
-              </a>
-              <a
-                href="#chemistry-lectures"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('chemistry-lectures');
-                }}
-                className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-[15px] font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-              >
-                Chemistry Lectures
-              </a>
-              <a
-                href="#chemistry-tools"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('chemistry-tools');
-                }}
-                className="inline-flex min-h-10 items-center rounded-lg bg-blue-700 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-              >
-                Chemistry Tools
-              </a>
-            </div>
           </div>
 
           <div className="lg:col-span-6">

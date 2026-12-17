@@ -27,7 +27,7 @@ const chapter: ChemChapterGroup = {
 \begin{equation}
 \mathrm{pH} = -\log_{10}[\ce{H3O^+}], \qquad \mathrm{pOH} = -\log_{10}[\ce{OH^-}], \qquad \mathrm{pH} + \mathrm{pOH} = \mathrm{p}K_w = 14.00.
 \end{equation}
-Because water autoionization is endothermic ($\Delta H^\circ = +55.8\;\mathrm{kJ\cdot mol^{-1}}$), heating water to $50^\circ\mathrm{C}$ raises $K_w \approx 5.48\times 10^{-14}$, making **neutral** water at $50^\circ\mathrm{C}$ sit at $\mathrm{pH} = \mathrm{pOH} = 6.63$ ($[\ce{H3O^+}] = [\ce{OH^-}]$)!
+Because water autoionization is endothermic ($\Delta H^\circ = +55.8\;\mathrm{kJ\cdot mol^{-1}}$), heating water to $50^\circ\mathrm{C}$ raises $K_w \approx 5.48\times 10^{-14}$, making **neutral** water at $50^\circ\mathrm{C}$ sit at $\mathrm{pH} = \mathrm{pOH} = 6.63$ ($[\ce{H3O^+}] = [\ce{OH^-}]$).
 
 For ultra-dilute strong acid ($C_a \le 10^{-6}\;\mathrm{M}$), neglecting water autoionization gives nonsensical $\mathrm{pH} > 7$; exact **charge balance** ($[\ce{H3O^+}] = C_a + \dfrac{K_w}{[\ce{H3O^+}]}$) solves $[\ce{H3O^+}]$ cleanly.`,
         },
@@ -38,7 +38,7 @@ For ultra-dilute strong acid ($C_a \le 10^{-6}\;\mathrm{M}$), neglecting water a
           number: 'Example 16.1.1',
           title: 'Exact pH of Ultra-Dilute 1.0 × 10−7 M HCl via Charge Balance',
           promptTex: String.raw`Calculate the exact $\mathrm{pH}$ of $1.0\times 10^{-7}\;\mathrm{M}\;\ce{HCl(aq)}$ at $25^\circ\mathrm{C}$ ($K_w = 1.00\times 10^{-14}$).`,
-          stepsNote: String.raw`Why can't $\mathrm{pH}$ be $-\log(10^{-7}) = 7.00$? An acid solution must have $\mathrm{pH} < 7.00$! Solve the charge-balance quadratic.`,
+          stepsNote: String.raw`Why can't $\mathrm{pH}$ be $-\log(10^{-7}) = 7.00$? An acid solution must have $\mathrm{pH} < 7.00$. Solve the charge-balance quadratic.`,
           solutionTex: String.raw`Electroneutrality requires $[\ce{H3O^+}] = [\ce{Cl^-}] + [\ce{OH^-}]$. Writing $x = [\ce{H3O^+}]$ and $[\ce{OH^-}] = \dfrac{K_w}{x}$:
 $$x = 1.0\times 10^{-7} + \dfrac{1.00\times 10^{-14}}{x} \implies x^2 - 1.0\times 10^{-7} x - 1.00\times 10^{-14} = 0.$$
 Positive root:
@@ -90,7 +90,7 @@ $$x = \dfrac{1.0\times 10^{-7} + \sqrt{1.0\times 10^{-14} + 4.0\times 10^{-14}}}
 \begin{equation}
 K_a = \dfrac{x^2}{C_a - x}, \qquad x \approx \sqrt{K_a C_a}\quad \text{whenever } \dfrac{x}{C_a} < 0.05\;\;(C_a > 400 K_a).
 \end{equation}
-Percent ionization obeys $\%\text{ ionization} = \dfrac{x}{C_a}\times 100\% \approx \sqrt{\dfrac{K_a}{C_a}}\times 100\%$, rising as $C_a^{-1/2}$ upon dilution!
+Percent ionization obeys $\%\text{ ionization} = \dfrac{x}{C_a}\times 100\% \approx \sqrt{\dfrac{K_a}{C_a}}\times 100\%$, rising as $C_a^{-1/2}$ upon dilution.
 
 Multiplying the acid dissociation of $\ce{HA}$ by the base hydrolysis of $\ce{A^-}$ yields water autoionization, proving for every conjugate pair:
 \begin{equation}
@@ -131,7 +131,7 @@ $$x = [\ce{OH^-}] = 7.88\times 10^{-3}\;\mathrm{M} \implies \mathrm{pOH} = 2.10 
         },
       ],
       commonMistakes: [
-        'Taking −log([OH−]) and reporting pOH directly as pH for a weak base!',
+        'Taking −log([OH−]) and reporting pOH directly as pH for a weak base.',
       ],
     },
     {
@@ -176,7 +176,7 @@ $$x = [\ce{OH^-}] = 7.88\times 10^{-3}\;\mathrm{M} \implies \mathrm{pOH} = 2.10 
 \begin{equation}
 \alpha_0 = \dfrac{[\ce{H^+}]^2}{D}, \qquad \alpha_1 = \dfrac{K_{a1}[\ce{H^+}]}{D}, \qquad \alpha_2 = \dfrac{K_{a1}K_{a2}}{D}.
 \end{equation}
-For pure amphiprotic salt $\ce{NaHA}$ (e.g., $\ce{NaHCO3}$), $\alpha_1$ peaks exactly where $\mathrm{pH} \approx \dfrac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2})$! Notice also that in $\ce{H2A(aq)}$, whenever $K_{a1} \gg K_{a2}$, $[\ce{A^{2-}}] \approx K_{a2}$ regardless of acid concentration $C_a$.
+For pure amphiprotic salt $\ce{NaHA}$ (e.g., $\ce{NaHCO3}$), $\alpha_1$ peaks exactly where $\mathrm{pH} \approx \dfrac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2})$. Notice also that in $\ce{H2A(aq)}$, whenever $K_{a1} \gg K_{a2}$, $[\ce{A^{2-}}] \approx K_{a2}$ regardless of acid concentration $C_a$.
 
 Molecular acid strength rises with:
 1. **Binary hydrides ($\ce{HX}$):** across a period, $\mathrm{p}K_a$ drops with electronegativity ($\ce{CH4 < NH3 < H2O < HF}$); down a group, $\mathrm{p}K_a$ drops rapidly as the $\ce{H-X}$ bond weakens ($\ce{HF \ll HCl < HBr < HI}$).
@@ -194,7 +194,7 @@ Molecular acid strength rises with:
 - $\ce{KBr}$: strong-base cation ($\ce{K^+}$) + strong-acid anion ($\ce{Br^-}$) $\implies$ **neutral** ($\mathrm{pH}=7$).
 - $\ce{NH4Cl}$: weak acid $\ce{NH4^+}$ + neutral $\ce{Cl^-}$ $\implies$ **acidic**.
 - $\ce{NaCN}$: neutral $\ce{Na^+}$ + weak base $\ce{CN^-}$ $\implies$ **basic**.
-- $\ce{NH4F}$: $K_b(\ce{F^-}) = \dfrac{1.0\times 10^{-14}}{6.8\times 10^{-4}} = 1.5\times 10^{-11} < K_a(\ce{NH4^+})\;(5.6\times 10^{-10}) \implies$ **acidic**!
+- $\ce{NH4F}$: $K_b(\ce{F^-}) = \dfrac{1.0\times 10^{-14}}{6.8\times 10^{-4}} = 1.5\times 10^{-11} < K_a(\ce{NH4^+})\;(5.6\times 10^{-10}) \implies$ **acidic**.
 
 (b) Acetate hydrolysis $\ce{CH3COO^- + H2O <=> CH3COOH + OH^-}$:
 $$K_b(\ce{CH3COO^-}) = \dfrac{1.0\times 10^{-14}}{1.8\times 10^{-5}} = 5.56\times 10^{-10}.$$

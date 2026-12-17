@@ -983,14 +983,15 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-2-2', sectionCode: '2.2', label: 'Millikan Charge Quantization', tooltip: 'Determining the fundamental electron charge e and electron mass' },
   ],
   'flame-test': [
-    { sectionId: 'chem-8-1', sectionCode: '8.1', label: 'Quantized Atomic Emission', tooltip: 'Discrete atomic emission lines from quantized electronic transitions' },
+    { sectionId: 'chem-8-1', sectionCode: '8.1', label: 'Electromagnetic Radiation & Photons', tooltip: 'Wavelength-frequency duality and quantized photon emission' },
+    { sectionId: 'chem-8-2', sectionCode: '8.2', label: 'Atomic Line Spectra & Bohr-Rydberg Levels', tooltip: 'Discrete atomic emission lines from quantized electronic transitions' },
   ],
   spectrophotometry: [
     { sectionId: 'chem-20-1', sectionCode: '20.1', label: 'Beer–Lambert Rate Tracking', tooltip: 'Using absorbance A = εbc to monitor reaction concentration vs. time' },
     { sectionId: 'chem-24-3', sectionCode: '24.3', label: 'Transition-Metal UV-Vis Color', tooltip: 'Connecting d–d absorption λ_max to crystal field splitting Δ_o' },
   ],
   'rydberg-spectroscopy': [
-    { sectionId: 'chem-8-1', sectionCode: '8.1', label: 'Bohr–Rydberg Spectra & Isotope Shift', tooltip: 'Hydrogen/deuterium spectral series and reduced-mass correction' },
+    { sectionId: 'chem-8-2', sectionCode: '8.2', label: 'Bohr-Rydberg Spectra & Isotope Shift', tooltip: 'Hydrogen/deuterium spectral series and reduced-mass correction' },
   ],
   titration: [
     { sectionId: 'chem-17-3', sectionCode: '17.3', label: 'Acid–Base Titration Curves', tooltip: 'Four titration regimes, half-equivalence pH = pK_a, and indicator selection' },
@@ -999,18 +1000,20 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
   'distillation-lab': [
     { sectionId: 'chem-1-3', sectionCode: '1.3', label: 'Classification & Physical Separation of Mixtures', tooltip: 'Separating miscible liquids via boiling-point and vapor-pressure contrasts' },
     { sectionId: 'chem-14-2', sectionCode: '14.2', label: 'Raoult’s Law & Vapor–Liquid Equilibria', tooltip: 'Ideal binary vapor enrichment y_i > x_i and azeotropes' },
-    { sectionId: 'chem-12-2', sectionCode: '12.2', label: 'Clausius–Clapeyron Vapor Pressure', tooltip: 'Boiling-point shifts under reduced vacuum pressure' },
+    { sectionId: 'chem-12-3', sectionCode: '12.3', label: 'Clausius–Clapeyron Vapor Pressure', tooltip: 'Boiling-point shifts under reduced vacuum pressure' },
   ],
   'chromatography-lab': [
     { sectionId: 'chem-1-3', sectionCode: '1.3', label: 'TLC Retention Factor & Extraction Partitioning', tooltip: 'Rf = d_solute / d_solvent and interfacial partitioning in mixture separation' },
     { sectionId: 'chem-14-2', sectionCode: '14.2', label: 'Solution Partition Equilibria', tooltip: 'Phase partitioning underlying chromatographic retention and separation' },
   ],
   'gas-laws': [
-    { sectionId: 'chem-6-1', sectionCode: '6.1', label: 'Ideal Gas Law & Piston Compression', tooltip: 'Boyle, Charles, Avogadro, and ideal gas PV = nRT transformations' },
-    { sectionId: 'chem-6-3', sectionCode: '6.3', label: 'Kinetic Molecular Theory & Real Gases', tooltip: 'Maxwell–Boltzmann speeds and van der Waals non-ideal corrections' },
+    { sectionId: 'chem-6-2', sectionCode: '6.2', label: 'Ideal Gas Law & Molar Volume', tooltip: 'Ideal gas PV = nRT, gas density, and Dumas vapor molar mass' },
+    { sectionId: 'chem-6-5', sectionCode: '6.5', label: 'Kinetic Molecular Theory & Effusion', tooltip: 'Maxwell-Boltzmann speeds, Graham effusion, and mean free path' },
+    { sectionId: 'chem-6-6', sectionCode: '6.6', label: 'Real Gases & van der Waals Equation', tooltip: 'Compressibility Z, Boyle temperature, and van der Waals critical constants' },
   ],
   calorimetry: [
-    { sectionId: 'chem-7-2', sectionCode: '7.2', label: 'Calorimetry (q_V & q_P) and Enthalpy', tooltip: 'Coffee-cup vs. bomb calorimetry and ΔH = ΔU + Δ(PV)' },
+    { sectionId: 'chem-7-1', sectionCode: '7.1', label: 'Specific Heat & Thermal Equilibrium', tooltip: 'Heat capacity, Dulong-Petit law, and multi-stage phase-transition heating curves' },
+    { sectionId: 'chem-7-3', sectionCode: '7.3', label: 'Enthalpy & Calorimetry (q_V and q_P)', tooltip: 'Coffee-cup vs. bomb calorimetry and ΔH = ΔU + Δn_gas RT' },
   ],
   'kinetics-lab': [
     { sectionId: 'chem-20-2', sectionCode: '20.2', label: 'Integrated Rate Laws & Half-Lives', tooltip: 'Zero-, first-, and second-order concentration decays' },
@@ -1028,33 +1031,36 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
   ],
   'periodic-table': [
     { sectionId: 'chem-2-6', sectionCode: '2.6', label: 'Introduction to the Periodic Table', tooltip: 'Mendeleev/Moseley ordering, periods, groups, metals/nonmetals, and main-group ions' },
-    { sectionId: 'chem-9-1', sectionCode: '9.1', label: 'Periodic Shells & Configurations', tooltip: 'Periodic classification, core vs. valence orbitals, and blocks' },
+    { sectionId: 'chem-9-1', sectionCode: '9.1', label: 'Periodic Law & Valence Architecture', tooltip: 'Moseley X-ray law, atomic blocks, core vs. valence shells, and ion motifs' },
+    { sectionId: 'chem-9-3', sectionCode: '9.3', label: 'Atomic & Ionic Radii and Contractions', tooltip: 'Covalent, metallic, van der Waals, and ionic radii plus d-block and lanthanide contractions' },
   ],
   'equation-balancer': [
     { sectionId: 'chem-4-1', sectionCode: '4.1', label: 'Stoichiometry & Matrix Balancing', tooltip: 'Atom-conservation null space for chemical equation coefficients' },
   ],
   'slater-shielding': [
-    { sectionId: 'chem-9-2', sectionCode: '9.2', label: 'Slater Screening & Z_eff', tooltip: 'Computing Slater shielding σ, effective nuclear charge, and radii' },
+    { sectionId: 'chem-9-2', sectionCode: '9.2', label: 'Slater Screening & Z_eff', tooltip: 'Slater screening constants σ, effective nuclear charge Z_eff, and radial penetration' },
   ],
   'particle-box': [
-    { sectionId: 'chem-8-2', sectionCode: '8.2', label: 'de Broglie Waves & Particle in a Box', tooltip: 'Quantized well eigenstates and polyene FEMO HOMO–LUMO gaps' },
+    { sectionId: 'chem-8-4', sectionCode: '8.4', label: 'Schrodinger Equation & Particle in a Box', tooltip: 'Quantized well eigenstates, tunneling, and conjugated dye FEMO gaps' },
   ],
   'atomic-orbitals': [
-    { sectionId: 'chem-8-3', sectionCode: '8.3', label: 'Hydrogenic Orbitals & Nodal Counting', tooltip: 'Radial (n−l−1) and angular (l) nodes in ψ_nlm' },
+    { sectionId: 'chem-8-5', sectionCode: '8.5', label: 'Hydrogenic Orbitals & Nodal Geometry', tooltip: 'Radial (n-l-1) and angular (l) nodes and radial distribution functions' },
   ],
   'morse-oscillator': [
-    { sectionId: 'chem-10-3', sectionCode: '10.3', label: 'Covalent Bond Energies & Potential Wells', tooltip: 'Bond dissociation enthalpy D_e and equilibrium bond lengths' },
+    { sectionId: 'chem-10-6', sectionCode: '10.6', label: 'Morse Potential & Bond Enthalpies', tooltip: 'Equilibrium well depth D_e, zero-point energy D_0, and bond dissociation thermochemistry' },
     { sectionId: 'chem-26-3', sectionCode: '26.3', label: 'Functional-Group IR Bond Stretching', tooltip: 'Hooke/Morse bond stiffness across C=O, O–H, and C≡N bonds' },
   ],
   'molecular-geometry': [
-    { sectionId: 'chem-10-3', sectionCode: '10.3', label: 'VSEPR Geometry & Dipole Vectors', tooltip: 'Steric domains, Bent’s rule, and molecular polarity cancellation' },
+    { sectionId: 'chem-10-5', sectionCode: '10.5', label: 'VSEPR Geometry & Dipole Vectors', tooltip: 'Steric domains, Bent’s rule, and 3D molecular polarity cancellation' },
+    { sectionId: 'chem-11-1', sectionCode: '11.1', label: 'Valence Bond & Hybridization', tooltip: 'Orthonormal sp/sp2/sp3 hybrids, Coulson angles, and Bent’s rule' },
     { sectionId: 'chem-26-2', sectionCode: '26.2', label: 'Chirality & Symmetry Planes', tooltip: 'Testing improper axes S_n and mirror symmetry in chiral molecules' },
   ],
   'molecular-orbitals': [
-    { sectionId: 'chem-11-2', sectionCode: '11.2', label: 'LCAO-MO Theory & s–p Mixing', tooltip: 'Diatomic MO diagrams for B2–Ne2, CO, NO, and redox bond orders' },
+    { sectionId: 'chem-11-3', sectionCode: '11.3', label: 'LCAO Secular Equations & Period 1', tooltip: 'Variational 2x2 MO splitting, overlap asymmetry, and g/u parity' },
+    { sectionId: 'chem-11-4', sectionCode: '11.4', label: 'Period 2 MO Diagrams & 2s-2p Mixing', tooltip: 'Diatomic MO diagrams for Li2 to Ne2, CO, NO, HF, and redox bond orders' },
   ],
   'huckel-mo': [
-    { sectionId: 'chem-11-3', sectionCode: '11.3', label: 'Delocalized π Orbitals & Frost Circles', tooltip: 'Hückel eigenvalue polygons and 4n+2 aromaticity' },
+    { sectionId: 'chem-11-6', sectionCode: '11.6', label: 'Hückel π Orbitals, Frost Circles & Bands', tooltip: 'Linear/cyclic Hückel eigenvalues, 4n+2 aromaticity, and band theory' },
     { sectionId: 'chem-27-3', sectionCode: '27.3', label: 'Pericyclic Frontier Orbital Symmetry', tooltip: 'Thermal vs. photochemical Hückel/Möbius cyclization rules' },
   ],
   'crystal-field': [

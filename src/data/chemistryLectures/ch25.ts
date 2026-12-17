@@ -41,7 +41,7 @@ Step 2 ($\beta^-$): $A = 234$, $Z = 90 - (-1) = 91 \implies Y = \ce{^{234}_{91}P
 (b)
 - $\ce{^{14}_6C}$ ($N=8, Z=6$, above $N/Z=1$): **$\beta^-$ emission** ($\to \ce{^{14}_7N}$).
 - $\ce{^{11}_6C}$ ($N=5, Z=6$, below $N/Z=1$): **$\beta^+$ emission** (or $\mathrm{EC} \to \ce{^{11}_5B}$).
-- $\ce{^{210}_{84}Po}$ ($Z > 83$): **$\alpha$ decay** ($\to \ce{^{206}_{82}Pb}$, doubly magic!).`,
+- $\ce{^{210}_{84}Po}$ ($Z > 83$): **$\alpha$ decay** ($\to \ce{^{206}_{82}Pb}$, doubly magic.).`,
         },
       ],
       practiceProblems: [
@@ -108,7 +108,7 @@ t = \dfrac{t_{1/2}}{\ln 2}\ln\!\left(1 + \dfrac{N_{\ce{Pb}}}{N_{\ce{U}}}\right).
           number: 'Example 25.2.1',
           title: 'Carbon-14 Archaeological Age & Zircon U–Pb Rock Dating',
           promptTex: String.raw`(a) A wooden beam from an ancient tomb shows a $\ce{^{14}C}$ specific activity of $8.20\;\mathrm{dpm\cdot g^{-1}\;C}$, compared with $15.3\;\mathrm{dpm\cdot g^{-1}\;C}$ in modern living wood ($t_{1/2} = 5730\;\mathrm{yr}$). Calculate the sample's age. (b) An igneous zircon crystal contains $0.350\;\mathrm{mg}\;\ce{^{206}Pb}$ per $1.00\;\mathrm{mg}\;\ce{^{238}U}$ ($t_{1/2} = 4.47\times 10^9\;\mathrm{yr}$). Estimate the rock's crystallization age.`,
-          stepsNote: String.raw`In (b), convert mass ratio $\dfrac{m_{\ce{Pb}}}{m_{\ce{U}}}$ to **atom/mole ratio** $\dfrac{N_{\ce{Pb}}}{N_{\ce{U}}} = \dfrac{m_{\ce{Pb}}/206}{m_{\ce{U}}/238}$!`,
+          stepsNote: String.raw`In (b), convert mass ratio $\dfrac{m_{\ce{Pb}}}{m_{\ce{U}}}$ to **atom/mole ratio** $\dfrac{N_{\ce{Pb}}}{N_{\ce{U}}} = \dfrac{m_{\ce{Pb}}/206}{m_{\ce{U}}/238}$.`,
           solutionTex: String.raw`(a) $\lambda = \dfrac{\ln 2}{5730\;\mathrm{yr}} = 1.210\times 10^{-4}\;\mathrm{yr^{-1}}$:
 $$t = \dfrac{1}{1.210\times 10^{-4}}\ln\!\left(\dfrac{15.3}{8.20}\right) = 5155\;\mathrm{yr}.$$
 (b) Mole ratio $\dfrac{N_{\ce{Pb}}}{N_{\ce{U}}} = \dfrac{0.350 / 206}{1.00 / 238} = 0.4044$:
@@ -130,7 +130,7 @@ $$t = \dfrac{4.47\times 10^9}{\ln 2}\ln(1 + 0.4044) = (6.449\times 10^9)(0.3396)
         {
           name: 'Radiometric Decay & Age',
           formulaTex: String.raw`\mathcal{A}_t = \lambda N_t, \qquad t = \dfrac{t_{1/2}}{\ln 2}\ln\!\left(\dfrac{\mathcal{A}_0}{\mathcal{A}_t}\right)`,
-          conditionNote: 'Match time units of t_1/2 and λ (convert to s^-1 for Becquerels!).',
+          conditionNote: 'Match time units of t_1/2 and λ (convert to s^-1 for Becquerels).',
         },
       ],
       commonMistakes: [
@@ -147,7 +147,7 @@ $$t = \dfrac{4.47\times 10^9}{\ln 2}\ln(1 + 0.4044) = (6.449\times 10^9)(0.3396)
       prerequisites: ['chem-2-5', 'chem-25-1'],
       learningObjectives: [
         String.raw`Calculate **mass defect** $\Delta m = Z m_{\ce{^1H}} + N m_n - m_{\text{atom}}$ and **nuclear binding energy** $\Delta E = \Delta m c^2$ ($1\;\mathrm{u} = 931.494\;\mathrm{MeV}$).`,
-        String.raw`Explain why **binding energy per nucleon** ($\mathrm{BE}/A$) peaks near $\ce{^{56}Fe}$ ($8.79\;\mathrm{MeV}$), making both **fission** of heavy nuclei ($A > 200$) and **fusion** of light nuclei ($A < 10$) massively exothermic.`,
+        String.raw`Explain why **binding energy per nucleon** ($\mathrm{BE}/A$) peaks near $\ce{^{56}Fe}$ ($8.79\;\mathrm{MeV}$), making both **fission** of heavy nuclei ($A > 200$) and **fusion** of light nuclei ($A < 10$) strongly exothermic.`,
         String.raw`Understand critical mass, neutron moderation/control rods in fission reactors, and magnetic/inertial confinement challenges in $\mathrm{D\text{–}T}$ fusion.`,
       ],
       overviewTex: String.raw`Assembling $Z$ protons and $N$ neutrons into a bound nucleus weighs measurably less than the sum of its separated nucleons (**mass defect** $\Delta m$). By Einstein's $E = mc^2$, this missing mass equals the **nuclear binding energy** holding the nucleus together, peaking near iron-$56$ and driving both heavy-element **fission** and stellar **fusion**.`,
@@ -155,11 +155,11 @@ $$t = \dfrac{4.47\times 10^9}{\ln 2}\ln(1 + 0.4044) = (6.449\times 10^9)(0.3396)
         {
           id: 'chem-25-3-binding-energy',
           heading: '1. Einstein Mass–Energy Equivalence & Binding Energy Curve',
-          bodyTex: String.raw`Using neutral atomic mass $m({}^A_Z\mathrm{X})$ and hydrogen atom mass $m(\ce{^1_1H}) = 1.007825\;\mathrm{u}$ (which automatically cancels electron masses cleanly!):
+          bodyTex: String.raw`Using neutral atomic mass $m({}^A_Z\mathrm{X})$ and hydrogen atom mass $m(\ce{^1_1H}) = 1.007825\;\mathrm{u}$ (which automatically cancels electron masses cleanly):
 \begin{equation}
 \Delta m = Z m(\ce{^1_1H}) + (A - Z) m_n - m(\ce{^A_Z X}), \qquad \mathrm{BE}\;(\mathrm{MeV}) = 931.494\,\Delta m\;(\mathrm{u}),
 \end{equation}
-where $m_n = 1.008665\;\mathrm{u}$ and $1\;\mathrm{MeV/nucleon} \approx 9.6485\times 10^{7}\;\mathrm{kJ\cdot mol^{-1}}$. Because moving inward toward the $\ce{^{56}Fe/^{62}Ni}$ peak increases $\mathrm{BE}/A$, splitting $\ce{^{235}U}$ (**fission**) releases $\sim 200\;\mathrm{MeV/event}$ while fusing deuterium + tritium (**fusion**) releases $17.6\;\mathrm{MeV}$ per $5$ nucleons ($\sim 3.5\times$ higher energy density per gram!).`,
+where $m_n = 1.008665\;\mathrm{u}$ and $1\;\mathrm{MeV/nucleon} \approx 9.6485\times 10^{7}\;\mathrm{kJ\cdot mol^{-1}}$. Because moving inward toward the $\ce{^{56}Fe/^{62}Ni}$ peak increases $\mathrm{BE}/A$, splitting $\ce{^{235}U}$ (**fission**) releases $\sim 200\;\mathrm{MeV/event}$ while fusing deuterium + tritium (**fusion**) releases $17.6\;\mathrm{MeV}$ per $5$ nucleons ($\sim 3.5\times$ higher energy density per gram.).`,
         },
       ],
       workedExamples: [
@@ -185,7 +185,7 @@ $$Q_{\mathrm{event}} = (0.018883)(931.494) = 17.59\;\mathrm{MeV}, \qquad Q_{\mat
           difficulty: 'Foundational',
           promptTex: String.raw`Burning $1.00\;\mathrm{mol}$ of $\ce{CH4}$ ($16.0\;\mathrm{g}$) releases $890\;\mathrm{kJ}$, whereas $\mathrm{D\text{–}T}$ fusion of $1.00\;\mathrm{mol}$ ($\sim 5.0\;\mathrm{g}$) releases $1.70\times 10^9\;\mathrm{kJ}$. Compute the energy-per-gram ratio of nuclear fusion vs. methane combustion.`,
           hintTex: String.raw`Divide both energies by their respective reactant molar masses ($16.0\;\mathrm{g}$ vs. $5.03\;\mathrm{g}$).`,
-          solutionTex: String.raw`Fusion: $3.38\times 10^8\;\mathrm{kJ\cdot g^{-1}}$ vs. methane: $55.6\;\mathrm{kJ\cdot g^{-1}}$ $\implies \sim \mathbf{6.1\times 10^6}$ times higher energy per gram!`,
+          solutionTex: String.raw`Fusion: $3.38\times 10^8\;\mathrm{kJ\cdot g^{-1}}$ vs. methane: $55.6\;\mathrm{kJ\cdot g^{-1}}$ $\implies \sim \mathbf{6.1\times 10^6}$ times higher energy per gram.`,
         },
       ],
       formulaSheet: [
@@ -196,7 +196,7 @@ $$Q_{\mathrm{event}} = (0.018883)(931.494) = 17.59\;\mathrm{MeV}, \qquad Q_{\mat
         },
       ],
       commonMistakes: [
-        'Using bare proton mass m_p instead of atomic H-1 mass when subtracting atomic nuclide mass, leaving Z electron masses uncancelled!',
+        'Using bare proton mass m_p instead of atomic H-1 mass when subtracting atomic nuclide mass, leaving Z electron masses uncancelled.',
       ],
     },
   ],

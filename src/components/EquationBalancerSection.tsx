@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import {
   Check,
   ChevronLeft,
@@ -151,6 +151,7 @@ export function EquationBalancerSection() {
           exact rational Reduced Row Echelon Form (RREF), and scaling the basis of{' '}
           <KatexInline tex="\ker(A)" />.
         </p>
+        <ToolLectureLinks toolId="equation-balancer" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

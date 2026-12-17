@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect, type LatexSelectOption } from './LatexSelect';
 import {
@@ -320,6 +320,7 @@ export function DewarChattSection() {
           <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
             <KatexProse text="Inspect synergistic $\pi \to d_\sigma$ forward donation and $d_\pi \to \pi^*$ backbonding in 3D, linking frontier orbital energy gaps directly to $\mathrm{C=C}$ bond elongation, substituent pyramidalization $\alpha$, and $\nu_{\mathrm{C=C}}$ stretching shifts." />
           </p>
+          <ToolLectureLinks toolId="dewar-chatt-duncanson" />
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">

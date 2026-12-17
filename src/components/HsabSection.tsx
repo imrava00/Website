@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { AlertTriangle, CheckCircle2, GitCompareArrows } from 'lucide-react';
 import {
   LEWIS_ACIDS,
@@ -113,6 +113,7 @@ export function HsabSection() {
               Evaluate Lewis acid–base complementarity using Parr–Pearson chemical hardness,
               softness, and Klopman–Salem charge- versus frontier-orbital control.
             </p>
+            <ToolLectureLinks toolId="hsab" />
           </div>
 
           <div

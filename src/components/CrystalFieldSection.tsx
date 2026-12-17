@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { AlertTriangle, CheckCircle2, GitCompareArrows } from 'lucide-react';
 import {
   CFT_BENCHMARKS,
@@ -120,6 +120,7 @@ export function CrystalFieldSection() {
             series govern <KatexInline tex="d" />-orbital splitting, spin-pairing competition,
             magnetic moments, and <KatexInline tex="d\text{–}d" /> optical transitions.
           </p>
+          <ToolLectureLinks toolId="crystal-field" />
         </div>
 
         <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">

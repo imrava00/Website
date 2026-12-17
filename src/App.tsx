@@ -223,7 +223,7 @@ export default function App() {
         <main className="flex-1">
           {activePage === 'about' ? (
             <>
-              <HeroSection onNavigate={handleNavigate} />
+              <HeroSection />
               <AboutCvSection onNavigate={handleNavigate} />
             </>
           ) : (

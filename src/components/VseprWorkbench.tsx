@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Minus, Plus } from 'lucide-react';
 import {
   ATOMS,
@@ -116,6 +116,7 @@ export function VseprWorkbench() {
               ), comparing electron-domain arrangements, orbital hybridization, lone-pair repulsion,
               and molecular polarity.
             </p>
+            <ToolLectureLinks toolId="molecular-geometry" />
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">

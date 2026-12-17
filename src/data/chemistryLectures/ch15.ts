@@ -12,7 +12,7 @@ const chapter: ChemChapterGroup = {
       title: 'Dynamic Equilibrium, Equilibrium Constants Kc and Kp, and Reaction Quotient Q',
       status: 'published',
       estimatedMinutes: 30,
-      prerequisites: ['chem-6-1', 'chem-13-3'],
+      prerequisites: ['chem-6-2', 'chem-6-4', 'chem-13-3'],
       toolConnections: [
         {
           pageId: 'thermodynamics-phase',
@@ -106,7 +106,7 @@ $$K_c = \dfrac{K_p}{RT} = \dfrac{3.4\times 10^{-2}}{(0.082057)(1000)} = 4.14\tim
 \begin{equation}
 \dfrac{|x|}{C_0} \times 100\% \le 5\%.
 \end{equation}
-Conversely, when **$K \gg 1$** ($>10^4$), first push the limiting reagent $100\%$ to products, then run the RICE table **backward** by small $x$ from the product-rich side, turning a numerically ill-conditioned quadratic into a trivial small-$x$ calculation!`,
+Conversely, when **$K \gg 1$** ($>10^4$), first push the limiting reagent $100\%$ to products, then run the RICE table **backward** by small $x$ from the product-rich side, turning a numerically ill-conditioned quadratic into a trivial small-$x$ calculation.`,
         },
       ],
       workedExamples: [
@@ -125,7 +125,7 @@ $$\dfrac{x^2}{0.250 - x} = 0.0420 \implies x^2 + 0.0420\,x - 0.0105 = 0.$$
 Quadratic root ($x > 0$):
 $$x = \dfrac{-0.0420 + \sqrt{(0.0420)^2 + 4(0.0105)}}{2} = \dfrac{-0.0420 + 0.2092}{2} = 0.0836\;\mathrm{M}.$$
 Thus $[\ce{PCl3}] = [\ce{Cl2}] = 0.0836\;\mathrm{M}$ and $[\ce{PCl5}] = 0.250 - 0.0836 = 0.166\;\mathrm{M}$.
-Verification: $\dfrac{(0.0836)^2}{0.1664} = 0.0420$ (exact!).`,
+Verification: $\dfrac{(0.0836)^2}{0.1664} = 0.0420$ (exact).`,
         },
       ],
       practiceProblems: [
@@ -135,7 +135,7 @@ Verification: $\dfrac{(0.0836)^2}{0.1664} = 0.0420$ (exact!).`,
           title: 'Perfect-Square RICE Equilibrium for HI Formation',
           difficulty: 'Foundational',
           promptTex: String.raw`At $700\;\mathrm{K}$, $\ce{H2(g) + I2(g) <=> 2 HI(g)}$ has $K_c = 54.3$. Starting from $[\ce{H2}]_0 = [\ce{I2}]_0 = 0.400\;\mathrm{M}$ and $[\ce{HI}]_0 = 0$, calculate equilibrium $[\ce{HI}]$.`,
-          hintTex: String.raw`Write $\dfrac{(2x)^2}{(0.400-x)^2} = 54.3$ and take the square root of both sides!`,
+          hintTex: String.raw`Write $\dfrac{(2x)^2}{(0.400-x)^2} = 54.3$ and take the square root of both sides.`,
           solutionTex: String.raw`$$\dfrac{2x}{0.400 - x} = \sqrt{54.3} = 7.369 \implies 2x = 2.948 - 7.369x \implies x = 0.3146\;\mathrm{M} \implies [\ce{HI}] = 2x = 0.629\;\mathrm{M}.$$`,
         },
       ],
@@ -225,7 +225,7 @@ $$K_2 = 0.148\,e^{3.418} = 4.51.$$`,
       ],
       commonMistakes: [
         'Thinking a catalyst shifts equilibrium toward products or that inert gas at constant volume compresses partial pressures.',
-        'Claiming high pressure raises K_p; changing pressure shifts Q, NOT K_p (only T changes K)!',
+        'Claiming high pressure raises K_p; changing pressure shifts Q, NOT K_p (only T changes K).',
       ],
     },
   ],

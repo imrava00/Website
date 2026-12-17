@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Activity, Layers, TrendingUp } from 'lucide-react';
 import { ELEMENTS } from '../data/elements';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { SlaterShieldingViewer3D, type SlaterShell3D } from './SlaterShieldingViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
@@ -454,6 +454,7 @@ export function SlaterShieldingSection() {
           <KatexInline tex="E_{nl} = -13.61\left(\dfrac{Z_{\mathrm{eff}}}{n^*}\right)^2\;\mathrm{eV}" />{' '}
           to periodic trends and core-shell ionization jumps.
         </p>
+        <ToolLectureLinks toolId="slater-shielding" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

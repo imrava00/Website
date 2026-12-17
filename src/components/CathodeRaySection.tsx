@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw, Scale } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { CathodeRayViewer3D, type CathodeRayPhysics } from './CathodeRayViewer3D';
@@ -86,6 +86,7 @@ export function CathodeRaySection() {
           and deflect under crossed electric and magnetic fields, confirming a universal
           charge-to-mass ratio independent of cathode material.
         </p>
+        <ToolLectureLinks toolId="cathode-ray" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

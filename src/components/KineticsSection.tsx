@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Clock, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { KineticsViewer3D } from './KineticsViewer3D';
@@ -220,6 +220,7 @@ export function KineticsSection() {
           <KatexInline tex="E_a" /> from the Arrhenius relation{' '}
           <KatexInline tex="\ln k = \ln A - \dfrac{E_a}{RT}" />.
         </p>
+        <ToolLectureLinks toolId="kinetics-lab" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

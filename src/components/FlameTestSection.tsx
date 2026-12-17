@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Flame, FlaskConical, Glasses, Wind } from 'lucide-react';
 import { FlameTestViewer3D } from './FlameTestViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
@@ -187,6 +187,7 @@ export function FlameTestSection() {
           discrete atomic emission lines (<KatexInline tex="\Delta E = hc/\lambda" />), and test
           interference filtering using cobalt blue glass.
         </p>
+        <ToolLectureLinks toolId="flame-test" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

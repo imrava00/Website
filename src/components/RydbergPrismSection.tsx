@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Crosshair, Eye, Power, Sparkles } from 'lucide-react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { KatexInline, KatexProse } from './KatexInline';
 import { RydbergPrismViewer3D, type SpectralRay3D } from './RydbergPrismViewer3D';
 import { Viewer3DErrorBoundary } from './ErrorBoundary';
@@ -471,6 +471,7 @@ export function RydbergPrismSection() {
           align the rotating goniometer telescope on <KatexInline tex="\delta(\lambda)" />, and
           verify the Balmer Rydberg constant and <KatexInline tex="\mathrm{H/D}" /> isotope shift.
         </p>
+        <ToolLectureLinks toolId="rydberg-spectroscopy" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

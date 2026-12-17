@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Eye, EyeOff, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { SpectrophotometerViewer3D } from './SpectrophotometerViewer3D';
@@ -307,6 +307,7 @@ export function SpectrophotometrySection() {
           <KatexInline tex="A = \varepsilon(\lambda)\,b\,c" /> by scanning absorption spectra and
           building a linear Beer-Lambert calibration curve.
         </p>
+        <ToolLectureLinks toolId="spectrophotometry" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

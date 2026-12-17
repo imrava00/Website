@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Flame, Pause, Play, RotateCcw, Snowflake } from 'lucide-react';
 import { CalorimetryViewer3D } from './CalorimetryViewer3D';
 import { KatexInline, KatexProse } from './KatexInline';
@@ -235,6 +235,7 @@ export function CalorimetrySection() {
           <KatexInline tex="q_{\text{rxn}} = -(m_{\text{soln}} c_p + C_{\text{cal}})\,\Delta T" />{' '}
           and molar enthalpy <KatexInline tex="\Delta H^\circ_{\text{rxn}}" />.
         </p>
+        <ToolLectureLinks toolId="calorimetry" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

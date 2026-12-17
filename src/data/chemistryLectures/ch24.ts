@@ -12,24 +12,24 @@ const chapter: ChemChapterGroup = {
       title: 'Werner’s Coordination Theory, Ligands, Chelate Effect, and Isomerism',
       status: 'published',
       estimatedMinutes: 35,
-      prerequisites: ['chem-10-3', 'chem-18-3', 'chem-23-1'],
+      prerequisites: ['chem-10-5', 'chem-18-3', 'chem-23-1'],
       learningObjectives: [
         String.raw`Distinguish primary valence (**oxidation state**) from secondary valence (**coordination number** $\mathrm{CN}$) and write/name IUPAC coordination formulas.`,
         String.raw`Classify monodentate, bidentate ($\ce{en}$, $\ce{ox^{2-}}$), and hexadentate ($\ce{EDTA^{4-}}$) ligands, and explain the entropically driven **chelate effect** ($\Delta_{\mathrm{r}} S^\circ > 0$).`,
         String.raw`Identify **structural isomers** (ionization, hydrate, linkage, coordination) and **stereoisomers** (cis/trans, fac/mer, and chiral $\Lambda/\Delta$ optical enantiomers).`,
       ],
-      overviewTex: String.raw`Alfred Werner proved that metal salts like $\ce{CoCl3\cdot 6NH3}$ form discrete inner-sphere **coordination complexes** ($[\ce{Co(NH3)6}]^{3+}$) surrounded by outer-sphere counterions. Multidentate **chelating ligands** ($\ce{en}$, $\ce{EDTA^{4-}}$) bind orders of magnitude more tightly than monodentate analogs because displacing multiple coordinated $\ce{H2O}$ molecules creates a massive **entropy gain**, while $4$- and $6$-coordinate geometries exhibit rich geometric and chiral isomerism.`,
+      overviewTex: String.raw`Alfred Werner proved that metal salts like $\ce{CoCl3\cdot 6NH3}$ form discrete inner-sphere **coordination complexes** ($[\ce{Co(NH3)6}]^{3+}$) surrounded by outer-sphere counterions. Multidentate **chelating ligands** ($\ce{en}$, $\ce{EDTA^{4-}}$) bind orders of magnitude more tightly than monodentate analogs because displacing multiple coordinated $\ce{H2O}$ molecules creates a large **entropy gain**, while $4$- and $6$-coordinate geometries exhibit rich geometric and chiral isomerism.`,
       lectureBlocks: [
         {
           id: 'chem-24-1-werner-isomers',
           heading: '1. Coordination Geometry, Chelate Entropy & Stereoisomerism',
-          bodyTex: String.raw`- **$\mathrm{CN}=4$:** Tetrahedral ($T_d$: $d^0, d^{10}$, $\ce{[CoCl4]^{2-}}$) vs. Square-planar ($D_{4h}$: $d^8$ $\ce{Pt^{II}, Pd^{II}, Au^{III}}$; supports **cis/trans** isomerism like cisplatin $\text{cis-}[\ce{Pt(NH3)2Cl2}]$!).
+          bodyTex: String.raw`- **$\mathrm{CN}=4$:** Tetrahedral ($T_d$: $d^0, d^{10}$, $\ce{[CoCl4]^{2-}}$) vs. Square-planar ($D_{4h}$: $d^8$ $\ce{Pt^{II}, Pd^{II}, Au^{III}}$; supports **cis/trans** isomerism like cisplatin $\text{cis-}[\ce{Pt(NH3)2Cl2}]$.).
 - **$\mathrm{CN}=6$ (Octahedral):**
   - $[\ce{MA4B2}]$: **cis** ($90^\circ$ $B\text{–}M\text{–}B$) vs. **trans** ($180^\circ$ $B\text{–}M\text{–}B$).
   - $[\ce{MA3B3}]$: **fac** (three $B$ ligands share one triangular face, all $90^\circ$) vs. **mer** (one $B\text{–}M\text{–}B$ $180^\circ$ meridian).
   - $[\ce{M(en)3}]^{n+}$ and $\text{cis-}[\ce{M(en)2X2}]^{n+}$: lack any mirror plane or inversion center $\implies$ non-superimposable **optical enantiomers** ($\Delta$ and $\Lambda$).
 
-Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases free particle count from $2 \to 7$, producing the huge thermodynamic **chelate effect** ($\Delta_{\mathrm{r}} S^\circ \gg 0$).`,
+Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases free particle count from $2 \to 7$, producing the large thermodynamic **chelate effect** ($\Delta_{\mathrm{r}} S^\circ \gg 0$).`,
         },
       ],
       workedExamples: [
@@ -42,7 +42,7 @@ Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases 
           solutionTex: String.raw`(a) Precipitating $3\;\mathrm{Cl^-}$ puts all three chlorides outside the octahedron: $[\ce{Co(NH3)5(H2O)}]\ce{Cl3}$. Precipitating $2\;\mathrm{Cl^-}$ puts one chloride inside: $[\ce{Co(NH3)5Cl}]\ce{Cl2\cdot H2O}$ (**hydrate / coordination-sphere isomers**).
 (b) $[\ce{Co(en)2Cl2}]^+$ has **three** stereoisomers total:
 1. **trans**-$[\ce{Co(en)2Cl2}]^+$ (contains mirror planes and inversion center $i \implies$ achiral, optically inactive).
-2 & 3. **cis**-$[\ce{Co(en)2Cl2}]^+$ lacks all improper rotation axes ($S_n$) and exists as a chiral **$\Delta/\Lambda$ enantiomeric pair** (both optically active)!`,
+2 & 3. **cis**-$[\ce{Co(en)2Cl2}]^+$ lacks all improper rotation axes ($S_n$) and exists as a chiral **$\Delta/\Lambda$ enantiomeric pair** (both optically active).`,
         },
       ],
       practiceProblems: [
@@ -64,7 +64,7 @@ Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases 
         },
       ],
       commonMistakes: [
-        'Drawing trans-[Co(en)2Cl2]+ as chiral; it has inversion and mirror symmetry; ONLY the cis isomer is chiral!',
+        'Drawing trans-[Co(en)2Cl2]+ as chiral; it has inversion and mirror symmetry; ONLY the cis isomer is chiral.',
       ],
     },
     {
@@ -74,7 +74,7 @@ Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases 
       title: 'Crystal Field Theory: Octahedral/Tetrahedral/Square-Planar Splitting, CFSE, and Spin States',
       status: 'published',
       estimatedMinutes: 40,
-      prerequisites: ['chem-8-3', 'chem-23-1', 'chem-24-1'],
+      prerequisites: ['chem-8-5', 'chem-8-6', 'chem-23-1', 'chem-24-1'],
       toolConnections: [
         {
           pageId: 'crystal-field',
@@ -107,9 +107,9 @@ Replacing six monodentate ligands by one hexadentate $\ce{EDTA^{4-}}$ increases 
 - **$d^1, d^2, d^3, d^8, d^9, d^{10}$:** Have only **one** ground-state spin configuration regardless of $\Delta_o$.
 - **$d^4, d^5, d^6, d^7$:**
   - **Weak-field ($\Delta_o < P$, e.g. $\ce{F^-, H2O}$ on $3d$):** Maximize unpaired spins (**high spin**).
-  - **Strong-field ($\Delta_o > P$, e.g. $\ce{CN^-, CO}$, or ANY $4d/5d$ metal!):** Pair electrons in $t_{2g}$ first (**low spin**).
+  - **Strong-field ($\Delta_o > P$, e.g. $\ce{CN^-, CO}$, or ANY $4d/5d$ metal.):** Pair electrons in $t_{2g}$ first (**low spin**).
 
-In **tetrahedral ($T_d$)** complexes, the $t_2$ ($d_{xy},d_{xz},d_{yz}$) set points closer to ligands than $e$ ($d_{z^2},d_{x^2-y^2}$), inverting splitting with only $\Delta_t \approx \dfrac{4}{9}\Delta_o$, so $T_d$ $3d$ complexes are **virtually always high spin**!`,
+In **tetrahedral ($T_d$)** complexes, the $t_2$ ($d_{xy},d_{xz},d_{yz}$) set points closer to ligands than $e$ ($d_{z^2},d_{x^2-y^2}$), inverting splitting with only $\Delta_t \approx \dfrac{4}{9}\Delta_o$, so $T_d$ $3d$ complexes are **virtually always high spin**.`,
         },
       ],
       workedExamples: [
@@ -121,7 +121,7 @@ In **tetrahedral ($T_d$)** complexes, the $t_2$ ($d_{xy},d_{xz},d_{yz}$) set poi
           stepsNote: String.raw`Notice $\ce{H2O}$ is weak-field for $\ce{Fe^{2+}}$ ($\Delta_o < P$) whereas $\ce{CN^-}$ is strong-field ($\Delta_o > P$).`,
           solutionTex: String.raw`- **$[\ce{Fe(H2O)6}]^{2+}$ (high-spin $d^6$):** $t_{2g}^4 e_g^2$, **$n = 4$** unpaired $e^-$:
   $$\mathrm{CFSE} = (-0.4\times 4 + 0.6\times 2)\Delta_o = -0.4\,\Delta_o\quad (\text{1 pair, same as spherical}), \qquad \mu_{\mathrm{so}} = \sqrt{4(6)} = 4.90\;\mu_B.$$
-- **$[\ce{Fe(CN)6}]^{4-}$ (low-spin $d^6$):** $t_{2g}^6 e_g^0$, **$n = 0$** unpaired $e^-$ (**diamagnetic!**):
+- **$[\ce{Fe(CN)6}]^{4-}$ (low-spin $d^6$):** $t_{2g}^6 e_g^0$, **$n = 0$** unpaired $e^-$ (**diamagnetic.**):
   $$\mathrm{CFSE} = (-0.4\times 6)\Delta_o + 2P = -2.4\,\Delta_o + 2P, \qquad \mu_{\mathrm{so}} = 0\;\mu_B.$$
 Notice $2$ extra electron pairs form in $t_{2g}^6$ compared with high-spin $t_{2g}^4 e_g^2$, so low spin wins whenever $\Delta_o > P$.`,
         },
@@ -192,7 +192,7 @@ Notice $2$ extra electron pairs form in $t_{2g}^6$ compared with high-spin $t_{2
 \begin{equation}
 \Delta_o\;(\mathrm{kJ\cdot mol^{-1}}) = \dfrac{N_A h c}{\lambda_{\max}} = \dfrac{1.196\times 10^5\;\mathrm{kJ\cdot nm\cdot mol^{-1}}}{\lambda_{\max}\;(\mathrm{nm})}.
 \end{equation}
-In **Jahn–Teller distortion**, a $d^9$ octahedral ion like $[\ce{Cu(H2O)6}]^{2+}$ ($t_{2g}^6 e_g^3$) puts two electrons in $d_{z^2}$ and one in $d_{x^2-y^2}$, **elongating axial ligands** along $z$ to lower $d_{z^2}$ energy cleanly!
+In **Jahn–Teller distortion**, a $d^9$ octahedral ion like $[\ce{Cu(H2O)6}]^{2+}$ ($t_{2g}^6 e_g^3$) puts two electrons in $d_{z^2}$ and one in $d_{x^2-y^2}$, **elongating axial ligands** along $z$ to lower $d_{z^2}$ energy cleanly.
 
 Kinetically, complexes with large $\mathrm{CFSE}$ drops upon passing through a $5$-coordinate or $7$-coordinate transition state, specifically **$d^3$ ($\ce{Cr^{3+}}$)** and **low-spin $d^6$ ($\ce{Co^{3+}, Ru^{2+}}$)**, are **inert** (slow ligand exchange), whereas Jahn–Teller-distorted $d^9$ $\ce{Cu^{2+}}$ is ultra-**labile**.`,
         },
@@ -204,7 +204,7 @@ Kinetically, complexes with large $\mathrm{CFSE}$ drops upon passing through a $
           title: 'Extracting Δ_o from [Ti(H2O)6]3+ Absorption & Jahn–Teller in Cu2+',
           promptTex: String.raw`(a) Aqueous $[\ce{Ti(H2O)6}]^{3+}$ ($d^1$) exhibits a broad absorption band centered at $\lambda_{\max} = 493\;\mathrm{nm}$ (green–blue). Predict its observed solution color and calculate $\Delta_o$ in $\mathrm{kJ\cdot mol^{-1}}$ and $\mathrm{cm^{-1}}$. (b) Why are axial $\ce{Cu-O}$ bonds ($238\;\mathrm{pm}$) in $[\ce{Cu(H2O)6}]^{2+}$ markedly longer than equatorial $\ce{Cu-O}$ bonds ($197\;\mathrm{pm}$)?`,
           stepsNote: String.raw`Wavenumber $\tilde{\nu} = \dfrac{1}{\lambda\;(\mathrm{cm})} = \dfrac{10^7}{\lambda\;(\mathrm{nm})}$.`,
-          solutionTex: String.raw`(a) Absorbing green–blue ($493\;\mathrm{nm}$) transmits the complementary **red–violet (purple)** color!
+          solutionTex: String.raw`(a) Absorbing green–blue ($493\;\mathrm{nm}$) transmits the complementary **red–violet (purple)** color.
 $$\tilde{\nu} = \dfrac{10^7}{493} = 20\,280\;\mathrm{cm^{-1}}, \qquad \Delta_o = \dfrac{1.196\times 10^5}{493} = 243\;\mathrm{kJ\cdot mol^{-1}}.$$
 (b) $[\ce{Cu(H2O)6}]^{2+}$ is $d^9$ ($t_{2g}^6 e_g^3$), creating electronic degeneracy between $(d_{z^2})^2(d_{x^2-y^2})^1$ and $(d_{z^2})^1(d_{x^2-y^2})^2$. **Jahn–Teller** $z$-axis elongation stabilizes $(d_{z^2})^2(d_{x^2-y^2})^1$ by $1\delta_1/2$, breaking degeneracy and stretching the two axial water ligands.`,
         },
@@ -228,7 +228,7 @@ $$\tilde{\nu} = \dfrac{10^7}{493} = 20\,280\;\mathrm{cm^{-1}}, \qquad \Delta_o =
         },
       ],
       commonMistakes: [
-        'Assuming a complex appears the SAME color as the light it absorbs; it exhibits the COMPLEMENTARY color!',
+        'Assuming a complex appears the SAME color as the light it absorbs; it exhibits the COMPLEMENTARY color.',
         'Confusing thermodynamic stability (large K_f) with kinetic inertness (slow ligand substitution).',
       ],
     },

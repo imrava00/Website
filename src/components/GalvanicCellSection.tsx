@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { ArrowLeftRight, Unplug, Zap } from 'lucide-react';
 import { GalvanicCellViewer3D } from './GalvanicCellViewer3D';
 import { KatexInline } from './KatexInline';
@@ -191,6 +191,7 @@ export function GalvanicCellSection() {
           cell potentials via the Nernst equation{' '}
           <KatexInline tex="E_{\text{cell}} = E^\circ_{\text{cell}} - \dfrac{RT}{nF}\ln Q" />.
         </p>
+        <ToolLectureLinks toolId="galvanic-cell" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

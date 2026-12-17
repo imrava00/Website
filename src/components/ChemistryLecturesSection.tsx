@@ -650,7 +650,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                 {(activeSectionMeta.prerequisites.length > 0 ||
                   (activeSectionMeta.toolConnections && activeSectionMeta.toolConnections.length > 0) ||
                   (activeSectionMeta.mathConnections && activeSectionMeta.mathConnections.length > 0)) && (
-                  <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-slate-600 dark:text-slate-300">
+                  <div className="mt-3.5 flex flex-col gap-1.5 text-[13px] text-slate-600 dark:text-slate-300">
                     {activeSectionMeta.prerequisites.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
@@ -1024,7 +1024,7 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                               <div key={example.id} className="py-6">
                                 <div className="flex flex-wrap items-baseline gap-2.5">
                                   <span className="text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                                    {example.number}
+                                    {example.number.startsWith('Example') ? example.number : `Example ${example.number}`}
                                   </span>
                                   <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
                                     <LatexInlineText text={example.title} />
@@ -1329,37 +1329,29 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
               </>
             )}
 
-            <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-slate-800 print:hidden">
+            <footer className="mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-slate-800 print:hidden">
               {prevSection ? (
                 <button
                   type="button"
                   onClick={() => selectSection(prevSection.id)}
-                  title={stripLatex(`Previous section: § ${prevSection.sectionCode} ${prevSection.title} (Left Arrow)`)}
-                  className="inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300"
+                  title={stripLatex(`Previous section: § ${prevSection.sectionCode} ${prevSection.title}`)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">
-                    Previous: § {prevSection.sectionCode} <LatexInlineText text={prevSection.title} />
-                  </span>
+                  <span>Previous (§ {prevSection.sectionCode})</span>
                 </button>
               ) : (
                 <div />
               )}
 
-              <span className="hidden text-xs text-slate-400 dark:text-slate-500 xl:inline">
-                Use ← / → keys to step sections
-              </span>
-
               {nextSection && (
                 <button
                   type="button"
                   onClick={() => selectSection(nextSection.id)}
-                  title={stripLatex(`Next section: § ${nextSection.sectionCode} ${nextSection.title} (Right Arrow)`)}
-                  className="ml-auto inline-flex max-w-full items-center gap-1.5 text-[15px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 transition-colors cursor-pointer dark:text-blue-400 dark:hover:text-blue-300 xl:ml-0"
+                  title={stripLatex(`Next section: § ${nextSection.sectionCode} ${nextSection.title}`)}
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
-                  <span className="truncate">
-                    Next: § {nextSection.sectionCode} <LatexInlineText text={nextSection.title} />
-                  </span>
+                  <span>Next (§ {nextSection.sectionCode})</span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               )}

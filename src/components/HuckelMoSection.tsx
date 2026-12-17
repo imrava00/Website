@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { RotateCcw } from 'lucide-react';
 import { KatexInline, KatexProse } from './KatexInline';
 import { LatexSelect } from './LatexSelect';
@@ -589,6 +589,7 @@ export function HuckelMoSection() {
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <KatexProse text={'Diagonalize exact topological $H_{\\pi}$ matrices ($H_{rr} = \\alpha + h_r\\beta$, $H_{rs} = k_{rs}\\beta$) to visualize Frost–Musulin circles, delocalization energy $\\mathrm{DE}_\\pi$, LCAO $p_z$ phase lobes, and Coulson $\\pi$-bond orders.'} />
             </p>
+            <ToolLectureLinks toolId="huckel-mo" />
           </div>
           <button
             type="button"

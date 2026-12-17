@@ -331,7 +331,7 @@ type BlockNode =
   | { type: 'hr' }
   | { type: 'math'; tex: string; numbered: boolean; eqNumber?: number }
   | { type: 'chemdiagram'; diagramId: string; caption?: string }
-  | { type: 'list'; ordered: boolean; items: ListItemNode[] }
+  | { type: 'list'; ordered: boolean; start?: number; items: ListItemNode[] }
   | {
       type: 'env';
       kind: EnvKind;
@@ -838,19 +838,47 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
     if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
       flushParagraphBuffer(paraBuf);
       paraBuf = [];
-      const ordered = /^\d+\.\s+/.test(trimmed);
-      const items: ListItemNode[] = [];
-      let listCursor = cursor;
-      while (listCursor < text.length) {
-        const nl = text.indexOf('\n', listCursor);
-        const ln = (nl === -1 ? text.slice(listCursor) : text.slice(listCursor, nl)).trim();
-        const itemMatch = ordered ? ln.match(/^\d+\.\s+(.+)$/) : ln.match(/^[-*]\s+(.+)$/);
-        if (!itemMatch) break;
-        items.push({ blocks: [{ type: 'paragraph', text: itemMatch[1].trim() }] });
-        listCursor = nl === -1 ? text.length : nl + 1;
-      }
-      nodes.push({ type: 'list', ordered, items });
-      cursor = listCursor;
+      const parseMdList = (
+        startPos: number,
+        baseIndent: number
+      ): { node: Extract<BlockNode, { type: 'list' }>; nextPos: number } => {
+        const firstNl = text.indexOf('\n', startPos);
+        const firstRaw = firstNl === -1 ? text.slice(startPos) : text.slice(startPos, firstNl);
+        const firstMatch = firstRaw.match(/^(\s*)(?:([-*])|(\d+)\.)\s+(.+)$/);
+        const ordered = Boolean(firstMatch && firstMatch[3] !== undefined);
+        const start =
+          ordered && firstMatch?.[3] ? Number.parseInt(firstMatch[3], 10) : undefined;
+        const items: ListItemNode[] = [];
+        let listCursor = startPos;
+
+        while (listCursor < text.length) {
+          const nl = text.indexOf('\n', listCursor);
+          const rawLn = nl === -1 ? text.slice(listCursor) : text.slice(listCursor, nl);
+          const m = rawLn.match(/^(\s*)(?:([-*])|(\d+)\.)\s+(.+)$/);
+          if (!m) break;
+          const indent = m[1].length;
+          const lineOrdered = m[3] !== undefined;
+
+          if (indent < baseIndent) break;
+          if (indent > baseIndent) {
+            if (items.length === 0) break;
+            const child = parseMdList(listCursor, indent);
+            items[items.length - 1].blocks.push(child.node);
+            listCursor = child.nextPos;
+            continue;
+          }
+          if (lineOrdered !== ordered) break;
+
+          items.push({ blocks: [{ type: 'paragraph', text: m[4].trim() }] });
+          listCursor = nl === -1 ? text.length : nl + 1;
+        }
+        return { node: { type: 'list', ordered, start, items }, nextPos: listCursor };
+      };
+
+      const initialIndent = rawLine.match(/^(\s*)/)?.[1].length ?? 0;
+      const parsed = parseMdList(cursor, initialIndent);
+      nodes.push(parsed.node);
+      cursor = parsed.nextPos;
       continue;
     }
 
@@ -987,6 +1015,46 @@ function renderInlineRichText(text: string): React.ReactNode[] {
           </strong>
         );
         i = end + 2;
+        continue;
+      }
+    }
+
+    if (
+      text[i] === '*' &&
+      text[i + 1] !== '*' &&
+      text[i + 1] !== undefined &&
+      !/\s/.test(text[i + 1])
+    ) {
+      let end = i + 1;
+      let inInlineMath = false;
+      while (end < text.length) {
+        if (text[end] === '\\') {
+          end += 2;
+          continue;
+        }
+        if (text[end] === '$' && text[end + 1] !== '$') {
+          inInlineMath = !inInlineMath;
+          end += 1;
+          continue;
+        }
+        if (
+          !inInlineMath &&
+          text[end] === '*' &&
+          text[end + 1] !== '*' &&
+          text[end - 1] !== '*'
+        ) {
+          break;
+        }
+        end += 1;
+      }
+      if (end < text.length && text[end] === '*' && end > i + 1 && !/\s/.test(text[end - 1])) {
+        flushText();
+        nodes.push(
+          <em key={`mi-${keyIdx++}`} className="italic">
+            {renderInlineRichText(text.slice(i + 1, end))}
+          </em>
+        );
+        i = end + 1;
         continue;
       }
     }
@@ -1328,10 +1396,12 @@ function BlockList({
   nodes,
   defaultRevealSolutions,
   activeProblemNumber = null,
+  nested = false,
 }: {
   nodes: BlockNode[];
   defaultRevealSolutions: boolean;
   activeProblemNumber?: number | null;
+  nested?: boolean;
 }) {
   const entries = useMemo(() => {
     const grouped = groupRenderEntries(nodes);
@@ -1410,42 +1480,52 @@ function BlockList({
           );
         }
         if (node.type === 'list') {
-          const Tag = node.ordered ? 'ol' : 'ul';
+          const listClass = `${nested ? 'my-1.5 space-y-1.5' : 'my-3 space-y-2.5'} pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
+            node.ordered ? 'list-decimal' : nested ? 'list-[circle]' : 'list-disc'
+          }`;
+          const listChildren = node.items.map((item, itemIdx) => {
+            if (item.blocks.length === 1 && item.blocks[0].type === 'paragraph') {
+              return (
+                <li key={itemIdx}>
+                  {item.label && (
+                    <strong className="mr-1.5 font-semibold text-slate-900 dark:text-slate-100">
+                      {renderInlineRichText(item.label)}
+                    </strong>
+                  )}
+                  {renderInlineRichText(item.blocks[0].text)}
+                </li>
+              );
+            }
+            return (
+              <li key={itemIdx}>
+                {item.label && (
+                  <div className="mb-1 font-semibold text-slate-900 dark:text-slate-100">
+                    {renderInlineRichText(item.label)}
+                  </div>
+                )}
+                <BlockList
+                  nodes={item.blocks}
+                  defaultRevealSolutions={defaultRevealSolutions}
+                  nested
+                />
+              </li>
+            );
+          });
+          if (node.ordered) {
+            return (
+              <ol
+                key={idx}
+                start={node.start && node.start !== 1 ? node.start : undefined}
+                className={listClass}
+              >
+                {listChildren}
+              </ol>
+            );
+          }
           return (
-            <Tag
-              key={idx}
-              className={`my-3 space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
-                node.ordered ? 'list-decimal' : 'list-disc'
-              }`}
-            >
-              {node.items.map((item, itemIdx) => {
-                if (item.blocks.length === 1 && item.blocks[0].type === 'paragraph') {
-                  return (
-                    <li key={itemIdx}>
-                      {item.label && (
-                        <strong className="mr-1.5 font-semibold text-slate-900 dark:text-slate-100">
-                          {renderInlineRichText(item.label)}
-                        </strong>
-                      )}
-                      {renderInlineRichText(item.blocks[0].text)}
-                    </li>
-                  );
-                }
-                return (
-                  <li key={itemIdx}>
-                    {item.label && (
-                      <div className="mb-1 font-semibold text-slate-900 dark:text-slate-100">
-                        {renderInlineRichText(item.label)}
-                      </div>
-                    )}
-                    <BlockList
-                      nodes={item.blocks}
-                      defaultRevealSolutions={defaultRevealSolutions}
-                    />
-                  </li>
-                );
-              })}
-            </Tag>
+            <ul key={idx} className={listClass}>
+              {listChildren}
+            </ul>
           );
         }
         if (node.type === 'env') {

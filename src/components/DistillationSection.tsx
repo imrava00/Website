@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { Flame, Pause, Play, RotateCcw } from 'lucide-react';
 import { DistillationViewer3D } from './DistillationViewer3D';
 import { KatexInline } from './KatexInline';
@@ -257,6 +257,7 @@ export function DistillationSection() {
           <KatexInline tex="y_i P = x_i \gamma_i P_i^{\text{sat}}(T)" />, theoretical plate enrichment,
           and azeotropic limits.
         </p>
+        <ToolLectureLinks toolId="distillation-lab" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

@@ -820,15 +820,15 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 6,
     "title": "Gases",
-    "subtitle": "Barometric pressure, simple gas laws, the ideal gas equation, Dalton partial pressures, kinetic molecular theory, Graham effusion, and the van der Waals equation.",
+    "subtitle": "Hydrostatic pressure, barometry and manometry, empirical gas laws, the ideal gas equation, molar volume and vapor density, gas-phase stoichiometry, Dalton's law and wet-gas collection, kinetic molecular theory, Maxwell-Boltzmann speed distributions, Graham effusion, collision dynamics, and real-gas equations of state.",
     "sections": [
       {
         "id": "chem-6-1",
         "chapterNumber": 6,
         "sectionCode": "6.1",
-        "title": "Gas Pressure, Simple Gas Laws, and the Ideal Gas Equation",
+        "title": "Properties of Gases, Pressure Measurement, and Simple Gas Laws",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-1-5",
           "chem-4-2"
@@ -837,7 +837,44 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           {
             "pageId": "gas-laws",
             "label": "Gas Laws & Piston Compression Lab",
-            "context": "Vary piston volume, temperature, and moles to compare P–V isotherms."
+            "context": "Vary piston volume, temperature, and moles to compare isothermal $P$-$V$ hyperbolas and isobaric $V$-$T$ lines."
+          }
+        ],
+        "searchTerms": [
+          "Define gas pressure as normal force per unit area $P = \\dfrac{F}{A}$ and convert accurately among $\\mathrm{Pa}$, $\\mathrm{kPa}$, $\\mathrm{bar}$, $\\mathrm{atm}$, $\\mathrm{Torr}$, and $\\mathrm{mmHg}$.",
+          "Derive hydrostatic fluid pressure $P = \\rho g h$ and analyze mercury barometers, alternative-liquid columns ($\\rho_1 h_1 = \\rho_2 h_2$), and closed- or open-end manometers.",
+          "Apply Boyle's law ($PV = k_1$), Charles's law ($\\dfrac{V}{T} = k_2$), Amontons's law ($\\dfrac{P}{T} = k_3$), and Avogadro's law ($\\dfrac{V}{n} = k_4$) using strictly absolute Kelvin temperatures.",
+          "Combine the empirical gas laws into $\\dfrac{P_1 V_1}{T_1} = \\dfrac{P_2 V_2}{T_2}$ to solve multi-variable state changes and capillary hydrostatic equilibrium problems.",
+          "1. Macroscopic Properties of Gases and Pressure Units",
+          "2. Hydrostatic Pressure, Barometers, and Manometers",
+          "3. Empirical Simple Gas Laws: Boyle, Charles, Amontons, and Avogadro",
+          "4. The Combined Gas Law and Response Coefficients",
+          "Hydrostatic Fluid Pressure",
+          "Open-End Manometer Relation",
+          "Boyle’s & Charles’s Laws",
+          "Amontons’s & Avogadro’s Laws",
+          "Combined Gas Law",
+          "Multi-Fluid Barometer Column and Open-End Manometer Reading",
+          "Boyle’s Law with a Mercury-Trapped Capillary Column",
+          "Combined Gas Law Expansion of a Stratospheric Weather Balloon",
+          "Gas Laws & Piston Compression Lab"
+        ]
+      },
+      {
+        "id": "chem-6-2",
+        "chapterNumber": 6,
+        "sectionCode": "6.2",
+        "title": "The Ideal Gas Equation, Molar Volume, Gas Density, and Vapor Molar Mass",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-6-1"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "gas-laws",
+            "label": "Ideal Gas State-Space Explorer",
+            "context": "Inspect how $PV = nRT$ links pressure, molar volume, and density across STP and SATP conditions."
           }
         ],
         "mathConnections": [
@@ -845,56 +882,107 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "5-1",
             "sectionCode": "5.1",
             "label": "Equation-of-State Differentials",
-            "context": "Partial derivatives of P(V, T, n) along isothermal, isobaric, and isochoric paths."
+            "context": "Partial derivatives of $P(V, T, n)$ along isothermal, isobaric, and isochoric paths."
           }
         ],
         "searchTerms": [
-          "Convert gas pressures across $\\mathrm{Pa}$, $\\mathrm{bar}$, $\\mathrm{atm}$, and $\\mathrm{mmHg}$ ($\\mathrm{Torr}$) and compute hydrostatic column heights $P = \\rho g h$.",
-          "Combine Boyle's, Charles's, and Avogadro's laws into $PV = nRT$ and solve state-change problems $\\dfrac{P_1 V_1}{n_1 T_1} = \\dfrac{P_2 V_2}{n_2 T_2}$.",
-          "Extract gas molar mass $M = \\dfrac{\\rho_{\\mathrm{gas}} R T}{P}$ directly from Dumas vapor density measurements.",
-          "1. Hydrostatic Pressure & Ideal Gas Equation of State",
-          "Ideal Gas Law",
-          "Gas Density & Molar Mass",
-          "Determining Vapor Molar Mass via Dumas Bulb Density",
-          "Gas Laws & Piston Compression Lab",
+          "Synthesize Boyle's, Charles's, and Avogadro's laws into the ideal gas equation $PV = nRT$ and select the exact unit-matched value of the universal gas constant $R$.",
+          "Distinguish IUPAC STP ($273.15\\;\\mathrm{K}$, $1\\;\\mathrm{bar}$, $V_m^\\circ = 22.711\\;\\mathrm{L\\cdot mol^{-1}}$), traditional STP ($1\\;\\mathrm{atm}$, $V_m = 22.414\\;\\mathrm{L\\cdot mol^{-1}}$), and SATP ($298.15\\;\\mathrm{K}$, $1\\;\\mathrm{bar}$, $V_m = 24.790\\;\\mathrm{L\\cdot mol^{-1}}$).",
+          "Compute gas density $\\rho = \\dfrac{PM}{RT}$, determine unknown vapor molar masses $M = \\dfrac{\\rho RT}{P}$ via Dumas experiments, and evaluate Archimedes gas buoyancy.",
+          "Relate apparent vapor molar mass $M_{\\mathrm{app}}$ to the degree of thermal dissociation $\\alpha$ for gas-phase equilibria such as $\\ce{N2O4(g) <=> 2 NO2(g)}$ and $\\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$.",
+          "1. Synthesis of the Ideal Gas Equation and the Universal Gas Constant",
+          "2. Standard Reference States: IUPAC STP, Traditional STP, and SATP",
+          "3. Gas Density, Dumas Molar Mass Determination, and Buoyancy",
+          "4. Apparent Molar Mass of Thermally Dissociating Vapors",
+          "Ideal Gas Equation of State",
+          "Universal Gas Constant",
+          "Ideal Gas Density",
+          "Dumas Vapor Molar Mass",
+          "Net Buoyant Lift Mass",
+          "Degree of Thermal Dissociation from Vapor Density",
+          "Dumas Bulb Vapor Density and Molecular Formula Determination",
+          "Comparing Buoyant Lift of a Helium Airship and a Hot-Air Balloon",
+          "Degree of Dissociation of Dinitrogen Tetroxide from Vapor Density",
+          "Ideal Gas State-Space Explorer",
           "Equation-of-State Differentials"
-        ]
-      },
-      {
-        "id": "chem-6-2",
-        "chapterNumber": 6,
-        "sectionCode": "6.2",
-        "title": "Gas Mixtures, Dalton’s Law of Partial Pressures, and Gas Stoichiometry",
-        "status": "published",
-        "estimatedMinutes": 25,
-        "prerequisites": [
-          "chem-6-1"
-        ],
-        "searchTerms": [
-          "Compute partial pressures $P_i = x_i P_{\\text{tot}}$ via **Dalton's law** and mole fractions $x_i = \\dfrac{n_i}{n_{\\text{tot}}}$.",
-          "Correct gas volumes collected over water using tabulated aqueous vapor pressure $P_{\\ce{H2O}}(T)$.",
-          "Couple $PV = nRT$ directly to reaction stoichiometry for gas-evolving and gas-consuming processes.",
-          "1. Partial Pressures, Mole Fractions & Wet-Gas Collection",
-          "Dalton’s Partial Pressure Law",
-          "Hydrogen Collected Over Water from Zinc–Acid Reaction"
         ]
       },
       {
         "id": "chem-6-3",
         "chapterNumber": 6,
         "sectionCode": "6.3",
-        "title": "Kinetic Molecular Theory, Effusion, and the van der Waals Equation",
+        "title": "Gases in Chemical Reactions and Gas-Phase Stoichiometry",
+        "status": "published",
+        "estimatedMinutes": 30,
+        "prerequisites": [
+          "chem-6-2",
+          "chem-4-2"
+        ],
+        "searchTerms": [
+          "Couple the ideal gas equation $n = \\dfrac{PV}{RT}$ directly to balanced chemical equations for gas-evolving and gas-consuming reactions, including percent yield and purity.",
+          "Apply Gay-Lussac's law of combining volumes ($\\dfrac{V_A}{V_B} = \\dfrac{\\nu_A}{\\nu_B}$) to gas reactions conducted at identical temperature and pressure.",
+          "Determine limiting reagents, final partial pressures, and total pressure changes $\\Delta P = \\Delta n_{\\mathrm{gas}} \\dfrac{RT}{V}$ inside rigid constant-volume reactors.",
+          "Deduce unknown molecular formulas of combustible gases from eudiometric volume contractions and selective chemical absorption (such as $\\ce{KOH(aq)}$ absorbing $\\ce{CO2}$).",
+          "1. Coupling Ideal Gas State Variables to Reaction Stoichiometry",
+          "2. Gay-Lussac’s Law of Combining Volumes",
+          "3. Rigid Constant-Volume Reactors and Eudiometric Gas Analysis",
+          "Gas-to-Mole Stoichiometry Bridge",
+          "Gay-Lussac’s Law of Combining Volumes",
+          "Constant-Volume Reactor Pressure Change",
+          "Eudiometric Hydrocarbon Relations",
+          "Manometric Conversion Formula",
+          "Automotive Airbag Inflation from Sodium Azide",
+          "Limiting-Reagent Oxidation of Nitric Oxide in a Rigid Vessel",
+          "Eudiometric Combustion and Selective Absorption of an Unknown Hydrocarbon"
+        ]
+      },
+      {
+        "id": "chem-6-4",
+        "chapterNumber": 6,
+        "sectionCode": "6.4",
+        "title": "Mixtures of Gases, Dalton’s Law of Partial Pressures, and Wet-Gas Collection",
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-6-1",
-          "chem-6-2"
+          "chem-6-2",
+          "chem-6-3"
+        ],
+        "searchTerms": [
+          "Compute partial pressures $P_i = x_i P_{\\mathrm{tot}}$, mole fractions $x_i = \\dfrac{n_i}{n_{\\mathrm{tot}}}$, average molar mass $\\overline{M} = \\sum_i x_i M_i$, and mixture density using Dalton's law.",
+          "Solve connected multi-bulb gas-mixing problems under both isothermal ($P_f = \\dfrac{\\sum P_i V_i}{\\sum V_i}$) and two-temperature ($T_1 \\neq T_2$) mechanical equilibrium.",
+          "Correct gas samples collected over water using tabulated aqueous vapor pressures $P_{\\ce{H2O}}(T)$ and hydrostatic water-column offsets $\\rho_{\\ce{H2O}} g \\Delta h$.",
+          "Analyze relative humidity, dew point, and isothermal compression of moist air beyond the saturation vapor pressure where liquid water condenses.",
+          "1. Dalton’s Law, Mole Fractions, Average Molar Mass, and Amagat’s Law",
+          "2. Connected Multi-Bulb Mixing: Isothermal and Two-Temperature Systems",
+          "3. Collection of Gases Over Water and Hydrostatic Level Correction",
+          "4. Relative Humidity, Dew Point, and Condensation Under Compression",
+          "Dalton’s Law of Partial Pressures",
+          "Average Molar Mass & Mixture Density",
+          "Isothermal Multi-Bulb Mixing",
+          "Non-Isothermal Two-Bulb Equilibrium",
+          "Wet-Gas Collection Pressure Correction",
+          "Relative Humidity",
+          "Three-Bulb Isothermal Gas Mixing and Average Molar Mass",
+          "Hydrogen Collected Over Water with Non-Leveled Hydrostatic Correction",
+          "Isothermal Compression of Moist Air Beyond Water Saturation"
+        ]
+      },
+      {
+        "id": "chem-6-5",
+        "chapterNumber": 6,
+        "sectionCode": "6.5",
+        "title": "Kinetic Molecular Theory, Maxwell-Boltzmann Distributions, Effusion, and Collision Dynamics",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "chem-6-2",
+          "chem-6-4"
         ],
         "toolConnections": [
           {
             "pageId": "gas-laws",
-            "label": "Ideal vs. van der Waals Simulator",
-            "context": "Compare ideal isotherms against real gas compressibility deviations."
+            "label": "Maxwell-Boltzmann & Kinetic Theory Simulator",
+            "context": "Explore how temperature and molar mass reshape $f(u)$, $u_{\\mathrm{mp}}$, $\\overline{u}$, and $u_{\\mathrm{rms}}$."
           }
         ],
         "mathConnections": [
@@ -902,28 +990,91 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "12-3",
             "sectionCode": "12.3",
             "label": "Gaussian Tail Integrals",
-            "context": "Integrating the Maxwell–Boltzmann speed distribution over activation thresholds."
+            "context": "Integrating the high-speed tail of the Maxwell-Boltzmann distribution above an energy threshold."
           },
           {
             "sectionId": "16-2",
             "sectionCode": "16.2",
             "label": "Moments & Speeds",
-            "context": "Deriving v_mp, v_avg, and v_rms from probability density moments."
+            "context": "Deriving $u_{\\mathrm{mp}}$, $\\overline{u}$, and $u_{\\mathrm{rms}}$ directly from continuous probability moments."
           }
         ],
         "searchTerms": [
-          "Derive $PV = \\dfrac{1}{3}N m \\overline{u^2}$ and prove average molar translational energy $\\overline{E}_k = \\dfrac{3}{2}RT$ depends solely on $T$.",
-          "Calculate root-mean-square speed $u_{\\mathrm{rms}} = \\sqrt{\\dfrac{3RT}{M}}$ and Graham effusion rate ratio $\\dfrac{r_A}{r_B} = \\sqrt{\\dfrac{M_B}{M_A}}$.",
-          "Interpret compressibility $Z = \\dfrac{PV_m}{RT}$ and **van der Waals** constants $a$ (intermolecular attraction) and $b$ (excluded molecular volume).",
-          "1. Maxwell–Boltzmann Speeds & Graham’s Law of Effusion",
-          "2. Real Gases, Compressibility Z, and van der Waals Corrections",
-          "RMS Molecular Speed",
-          "Graham’s Law of Effusion",
-          "van der Waals Equation",
-          "Root-Mean-Square Speed & Unknown Molar Mass via Graham Effusion",
-          "Ideal vs. van der Waals Simulator",
+          "Derive $PV = \\dfrac{1}{3} N m \\overline{u^2}$ from the five postulates of Kinetic Molecular Theory and prove that average translational kinetic energy $\\overline{E}_{k,\\mathrm{mol}} = \\dfrac{3}{2} RT$ depends solely on $T$.",
+          "Analyze the Maxwell-Boltzmann speed distribution $f(u)$ and compute the most probable ($u_{\\mathrm{mp}}$), mean ($\\overline{u}$), and root-mean-square ($u_{\\mathrm{rms}}$) speeds in SI units.",
+          "Derive Graham's law of effusion $\\dfrac{r_A}{r_B} = \\sqrt{\\dfrac{M_B}{M_A}}$ from wall collision flux $Z_W$ and solve unequal-pressure effusion and multi-stage isotope enrichment ($\\ce{^{235}UF6}/\\ce{^{238}UF6}$) problems.",
+          "Calculate molecular collision cross-section $\\sigma = \\pi d^2$, collision frequency $z$, and mean free path $\\lambda = \\dfrac{k_B T}{\\sqrt{2}\\pi d^2 P}$ across atmospheric and ultra-high-vacuum regimes.",
+          "1. Postulates of Kinetic Molecular Theory and Microscopic Pressure Derivation",
+          "2. The Maxwell-Boltzmann Speed Distribution and Characteristic Speeds",
+          "3. Wall Collision Flux, Graham’s Law of Effusion, and Isotope Enrichment",
+          "4. Intermolecular Collision Frequency and Mean Free Path",
+          "Microscopic Kinetic Pressure & Translational Energy",
+          "Maxwell-Boltzmann Speed Distribution",
+          "Characteristic Molecular Speeds",
+          "Graham’s Law of Effusion (Generalized)",
+          "Multi-Stage Isotope Enrichment",
+          "Collision Frequency & Mean Free Path",
+          "Characteristic Speeds and Kinetic Energy of Nitrogen vs. Helium",
+          "Unknown Molar Mass by Graham Effusion and Multi-Stage $\\ce{UF6}$ Enrichment",
+          "Mean Free Path and Collision Frequency of Nitrogen Across Pressure Regimes",
+          "Maxwell-Boltzmann & Kinetic Theory Simulator",
           "Gaussian Tail Integrals",
           "Moments & Speeds"
+        ]
+      },
+      {
+        "id": "chem-6-6",
+        "chapterNumber": 6,
+        "sectionCode": "6.6",
+        "title": "Real Gases, Compressibility Factor, Virial Expansion, and the van der Waals Equation",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "chem-6-2",
+          "chem-6-5"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "gas-laws",
+            "label": "Ideal vs. van der Waals Simulator",
+            "context": "Compare ideal isotherms against van der Waals compressibility curves $Z(P)$ and critical behavior."
+          }
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "1-4",
+            "sectionCode": "1.4",
+            "label": "Power Series & Virial Expansions",
+            "context": "Expanding the van der Waals excluded-volume denominator into a virial power series in $\\dfrac{1}{V_m}$."
+          },
+          {
+            "sectionId": "5-2",
+            "sectionCode": "5.2",
+            "label": "Implicit Differentiation & Critical Inflection",
+            "context": "Solving $\\left(\\dfrac{\\partial P}{\\partial V_m}\\right)_{T_c} = 0$ and $\\left(\\dfrac{\\partial^2 P}{\\partial V_m^2}\\right)_{T_c} = 0$ for critical constants."
+          }
+        ],
+        "searchTerms": [
+          "Quantify non-ideal gas behavior via the compressibility factor $Z = \\dfrac{P V_m}{R T}$ and diagnose attractive ($Z < 1$) versus repulsive/excluded-volume ($Z > 1$) dominance.",
+          "Relate the virial equation of state $Z = 1 + \\dfrac{B(T)}{V_m} + \\dfrac{C(T)}{V_m^2} + \\cdots$ to pairwise intermolecular forces and define the Boyle temperature $T_B$ where $B(T_B) = 0$.",
+          "Apply the van der Waals equation $\\left(P + \\dfrac{n^2 a}{V^2}\\right)(V - nb) = nRT$, interpret the microscopic origins of $a$ and $b = 4 N_A V_{\\mathrm{mol}}$, and derive $B(T) = b - \\dfrac{a}{RT}$ and $T_B = \\dfrac{a}{Rb}$.",
+          "Derive the van der Waals critical constants ($V_c = 3b$, $P_c = \\dfrac{a}{27b^2}$, $T_c = \\dfrac{8a}{27Rb}$, $Z_c = \\dfrac{3}{8}$) and apply the Law of Corresponding States using reduced coordinates $(P_r, V_r, T_r)$.",
+          "1. Deviations from Ideality and the Compressibility Factor",
+          "2. The Virial Equation of State and the Boyle Temperature",
+          "3. The van der Waals Equation: Microscopic Origin and Virial Expansion",
+          "4. Critical Phenomena and the Law of Corresponding States",
+          "Compressibility Factor",
+          "Virial Equation of State",
+          "van der Waals Equation of State",
+          "van der Waals Second Virial Coefficient & Boyle Temperature",
+          "van der Waals Critical Constants",
+          "Reduced van der Waals Equation (Corresponding States)",
+          "Ideal vs. van der Waals Pressure on a Supercritical $\\ce{CO2}$ Isotherm",
+          "Boyle Temperature, Second Virial Coefficient, and Molecular Radius of $\\ce{N2}$",
+          "Critical Constants of Methane and Corresponding States Scaling",
+          "Ideal vs. van der Waals Simulator",
+          "Power Series & Virial Expansions",
+          "Implicit Differentiation & Critical Inflection"
         ]
       }
     ]
@@ -931,52 +1082,98 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 7,
     "title": "Thermochemistry",
-    "subtitle": "First law of thermodynamics, P–V expansion work, heat capacities, coffee-cup and bomb calorimetry, Hess’s law, and standard enthalpies of formation.",
+    "subtitle": "Energy and heat transfer, specific and molar heat capacities, phase-transition heating curves, mechanical P-V work, the First Law of Thermodynamics, adiabatic processes, enthalpy, coffee-cup and bomb calorimetry, Hess's law, standard enthalpies of formation, Kirchhoff's law, bond enthalpies, fuel energetics, and adiabatic flame temperature.",
     "sections": [
       {
         "id": "chem-7-1",
         "chapterNumber": 7,
         "sectionCode": "7.1",
-        "title": "Heat, Expansion Work, Heat Capacity, and the First Law of Thermodynamics",
+        "title": "Energy, Heat, Specific Heat Capacity, and Thermal Equilibrium",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-6-1"
-        ],
-        "mathConnections": [
-          {
-            "sectionId": "5-1",
-            "sectionCode": "5.1",
-            "label": "Exact Differentials",
-            "context": "Contrasting state function dU against path-dependent inexact differentials δq and δw."
-          }
+          "chem-6-2"
         ],
         "searchTerms": [
-          "Contrast **state functions** ($U, H, P, V, T$) from path-dependent energy transfers ($q$ heat and $w$ work).",
-          "Compute irreversible constant-pressure expansion work $w = -P_{\\mathrm{ext}}\\Delta V$ and reversible isothermal gas work $w_{\\mathrm{rev}} = -nRT\\ln\\!\\left(\\dfrac{V_2}{V_1}\\right)$.",
-          "Apply the First Law ($\\Delta U = q + w$) with strict IUPAC sign convention (positive into system).",
-          "1. Internal Energy Conservation & Mechanical P–V Work",
-          "First Law of Thermodynamics",
-          "Constant-Pressure & Reversible Work",
-          "Irreversible vs. Reversible Isothermal Expansion Work & ΔU",
-          "Exact Differentials"
+          "Classify thermodynamic systems (open, closed, isolated) and apply the IUPAC sign convention ($q > 0$ and $w > 0$ into the system) along with exact energy unit conversions ($1\\;\\mathrm{cal} = 4.184\\;\\mathrm{J}$).",
+          "Distinguish heat capacity $C$, specific heat capacity $c_s = \\dfrac{C}{m}$, and molar heat capacity $C_m = \\dfrac{C}{n}$, and relate solid metallic heat capacities to the Dulong-Petit law ($C_m \\approx 3R$).",
+          "Construct complete multi-segment heating curves combining sensible heat ($q = m c_s \\Delta T$) and latent heats of fusion ($\\Delta_{\\mathrm{fus}} H$) and vaporization ($\\Delta_{\\mathrm{vap}} H$), and solve adiabatic thermal-equilibrium problems including partial vs. complete phase melting.",
+          "Integrate temperature-dependent molar heat capacities $C_{p,m}(T) = a + bT + \\dfrac{c}{T^2}$ across wide temperature intervals to evaluate exact constant-pressure heat transfers.",
+          "1. Thermodynamic Systems, Internal Energy, and Sign Conventions",
+          "2. Heat Capacity, Specific Heat, and the Dulong-Petit Relation",
+          "3. Adiabatic Thermal Equilibrium and Phase-Transition Heating Curves",
+          "4. Temperature-Dependent Heat Capacity and Integral Heat Transfer",
+          "Sensible Heat Transfer",
+          "Dulong-Petit Law for Solid Metals",
+          "Adiabatic Thermal Equilibrium",
+          "Latent Heat of Phase Change",
+          "Temperature-Dependent Heat Integral",
+          "Specific Heat Capacity and Dulong-Petit Identification of a Metal",
+          "Five-Stage Heating Curve from Subzero Ice to Superheated Steam",
+          "Complete vs. Partial Melting in Ice-Water Thermal Equilibrium"
         ]
       },
       {
         "id": "chem-7-2",
         "chapterNumber": 7,
         "sectionCode": "7.2",
-        "title": "Enthalpy, Heat Capacities, and Bomb vs. Coffee-Cup Calorimetry",
+        "title": "Mechanical P-V Work, State Functions, and the First Law of Thermodynamics",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-7-1"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "5-1",
+            "sectionCode": "5.1",
+            "label": "Exact Differentials",
+            "context": "Contrasting the exact state differential $dU$ against path-dependent inexact differentials $\\delta q$ and $\\delta w$."
+          },
+          {
+            "sectionId": "4-2",
+            "sectionCode": "4.2",
+            "label": "Definite Integrals & Work Areas",
+            "context": "Computing mechanical work $w = -\\int_{V_1}^{V_2} P_{\\mathrm{ext}}\\,dV$ as the signed area beneath a $P$-$V$ trajectory."
+          }
+        ],
+        "searchTerms": [
+          "Derive mechanical pressure-volume work $w = -\\int_{V_1}^{V_2} P_{\\mathrm{ext}}\\,dV$ and evaluate free expansion, constant-pressure irreversible steps, multi-step expansions, and reversible isothermal ideal-gas work $w_{\\mathrm{rev}} = -nRT\\ln\\!\\left(\\dfrac{V_2}{V_1}\\right)$.",
+          "State the First Law of Thermodynamics ($\\Delta U = q + w$) and distinguish path-independent **state functions** ($U, H, P, V, T$) from path-dependent **process quantities** ($q, w$).",
+          "Apply $\\Delta U = n C_{V,m}\\Delta T$ and equipartition heat capacities ($C_{V,m} = \\dfrac{3}{2}R$ monatomic, $\\dfrac{5}{2}R$ rigid diatomic) to closed thermodynamic cycles.",
+          "Derive and apply the reversible adiabatic ideal-gas relations ($T V^{\\gamma - 1} = \\text{const.}$, $P V^\\gamma = \\text{const.}$, $w_{\\mathrm{ad}} = n C_{V,m}\\Delta T$) and compare adiabatic versus isothermal expansions.",
+          "1. Mechanical Pressure-Volume Work and Unit Conversions",
+          "2. Reversible Isothermal Expansion and Maximum Work",
+          "3. The First Law of Thermodynamics: State vs. Path Functions",
+          "4. Constant-Volume Heat Capacity and Reversible Adiabatic Processes",
+          "First Law of Thermodynamics",
+          "Mechanical P-V Work (General & Isobaric)",
+          "Reversible Isothermal Ideal-Gas Work",
+          "Internal Energy Change of an Ideal Gas",
+          "Poisson Reversible Adiabatic Laws",
+          "Adiabatic Work",
+          "One-Step, Two-Step, and Reversible Isothermal Expansion Work",
+          "First Law Ledger for a Three-Step Closed Thermodynamic Cycle",
+          "Reversible Adiabatic vs. Isothermal Expansion of Argon",
+          "Exact Differentials",
+          "Definite Integrals & Work Areas"
+        ]
+      },
+      {
+        "id": "chem-7-3",
+        "chapterNumber": 7,
+        "sectionCode": "7.3",
+        "title": "Enthalpy, Heat Capacities at Constant Pressure, and Calorimetry",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-7-2"
         ],
         "toolConnections": [
           {
             "pageId": "calorimetry",
             "label": "Calorimetry & Enthalpy Workbench",
-            "context": "Measure temperature rises in insulated calorimeters and extract molar ΔH_rxn."
+            "context": "Measure temperature rises in insulated coffee-cup and bomb calorimeters to extract molar $\\Delta_{\\mathrm{r}} H$ and $\\Delta_c U$."
           }
         ],
         "mathConnections": [
@@ -984,39 +1181,122 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "5-3",
             "sectionCode": "5.3",
             "label": "Thermodynamic Derivatives",
-            "context": "Connecting constant-volume C_V and constant-pressure C_p heat capacities."
+            "context": "Connecting constant-volume $C_V$ and constant-pressure $C_p$ heat capacities via Legendre transformation $H = U + PV$."
           }
         ],
         "searchTerms": [
-          "Define enthalpy $H \\equiv U + PV$ and prove $q_P = \\Delta H$ at constant pressure (vs. $q_V = \\Delta U$ in a bomb calorimeter).",
-          "Relate $\\Delta H$ and $\\Delta U$ for gas reactions via $\\Delta H = \\Delta U + \\Delta n_{\\mathrm{gas}} R T$.",
-          "Solve **bomb calorimeter** (calibration constant $C_{\\mathrm{cal}}$) and **coffee-cup calorimeter** thermal balances cleanly.",
-          "1. Coffee-Cup (q_P = ΔH) vs. Bomb (q_V = ΔU) & Heat Capacity",
+          "Define enthalpy $H \\equiv U + PV$ and prove rigorously that constant-pressure heat transfer equals the enthalpy change ($q_P = \\Delta H$) when only $P$-$V$ work occurs.",
+          "Convert between internal energy change $\\Delta U$ and enthalpy change $\\Delta H$ via $\\Delta H = \\Delta U + \\Delta n_{\\mathrm{gas}} R T$, and derive Mayer's relation $C_{p,m} - C_{V,m} = R$ for an ideal gas.",
+          "Analyze constant-pressure **coffee-cup calorimetry** for aqueous neutralizations, precipitations, and salt dissolutions, accounting for limiting reagents and vessel heat capacity.",
+          "Calibrate a constant-volume **bomb calorimeter** using benzoic acid and convert experimental $\\Delta_c U$ values accurately to constant-pressure $\\Delta_c H$.",
+          "1. Definition of Enthalpy and Constant-Pressure Heat Flow",
+          "2. Exact Relation Between $\\Delta H$ and $\\Delta U$, and Mayer’s Relation",
+          "3. Constant-Pressure (Coffee-Cup) Solution Calorimetry",
+          "4. Constant-Volume (Bomb) Calorimetry and Calibration",
+          "Definition of Enthalpy & Constant-P Heat",
+          "Enthalpy-Internal Energy Conversion",
+          "Mayer’s Relation",
+          "Coffee-Cup Calorimetry (Constant P)",
           "Bomb Calorimetry (Constant V)",
-          "Enthalpy–Internal Energy Link",
-          "Extracting Molar Δ_c U and Δ_c H of Naphthalene from Bomb Calorimetry",
+          "Benzoic Acid Bomb Standard",
+          "Benzoic Acid Calibration and Bomb Calorimetry of Naphthalene",
+          "Coffee-Cup Calorimetry of Acid-Base Neutralization with Limiting Reagent",
+          "Endothermic Dissolution Enthalpy of an Ammonium Nitrate Cold Pack",
           "Calorimetry & Enthalpy Workbench",
           "Thermodynamic Derivatives"
         ]
       },
       {
-        "id": "chem-7-3",
+        "id": "chem-7-4",
         "chapterNumber": 7,
-        "sectionCode": "7.3",
-        "title": "Hess’s Law, Standard Enthalpies of Formation, and Kirchhoff’s Equation",
+        "sectionCode": "7.4",
+        "title": "Hess’s Law and Algebraic Manipulation of Thermochemical Equations",
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-7-2"
+          "chem-7-3"
         ],
         "searchTerms": [
-          "Combine known thermochemical steps via **Hess's law** (reversing flips sign; scaling multiplies $\\Delta H$).",
-          "Evaluate standard reaction enthalpies $\\Delta_{\\mathrm{r}} H^\\circ = \\sum \\nu_P \\Delta_f H^\\circ(\\text{prod}) - \\sum \\nu_R \\Delta_f H^\\circ(\\text{react})$ recognizing $\\Delta_f H^\\circ(\\text{reference element}) \\equiv 0$.",
-          "Adjust reaction enthalpies to non-standard temperatures via Kirchhoff's law $\\Delta_{\\mathrm{r}} H^\\circ(T_2) = \\Delta_{\\mathrm{r}} H^\\circ(T_1) + \\int_{T_1}^{T_2} \\Delta_{\\mathrm{r}} C_p^\\circ\\,dT$.",
-          "1. Standard Enthalpies of Formation & Kirchhoff Temperature Dependence",
-          "Standard Enthalpy of Reaction",
-          "Kirchhoff’s Equation",
-          "Indirect Determination of Enthalpy of Formation of Methane via Hess’s Law"
+          "State **Hess's law of constant heat summation** as a direct consequence of enthalpy being a state function and apply its three algebraic operations (scaling, reversal, summation).",
+          "Construct systematic multi-step linear combinations of thermochemical equations to solve for inaccessible reaction enthalpies, verifying cancellation of every intermediate species and physical state.",
+          "Determine enthalpies of reactions impossible to measure directly in a calorimeter, including incomplete combustion ($\\ce{CO}$), allotropic transitions ($\\ce{C(gr) -> C(diamond)}$), and salt hydration ($\\ce{CuSO4 -> CuSO4\\cdot 5 H2O}$).",
+          "Derive and apply the combustion-based Hess's law formula $\\Delta_{\\mathrm{r}} H^\\circ = \\sum \\nu_R \\Delta_c H^\\circ(\\text{react}) - \\sum \\nu_P \\Delta_c H^\\circ(\\text{prod})$ and contrast its sign convention with enthalpies of formation.",
+          "1. Path Independence and the Three Algebraic Rules of Hess’s Law",
+          "2. The Anchor-Species Strategy for Multi-Step Cycles",
+          "3. Indirect Calorimetry: Allotropes, Combustion Cycles, and Salt Hydration",
+          "Hess’s Law of Constant Heat Summation",
+          "Combustion-Cycle Reaction Enthalpy",
+          "Allotropic Transition Enthalpy",
+          "Salt Hydration via Solution Calorimetry",
+          "Indirect Determination of the Formation Enthalpy of Methane",
+          "Four-Step Hess’s Law Synthesis of Diborane",
+          "Enthalpy of Hydration of Anhydrous Copper(II) Sulfate"
+        ]
+      },
+      {
+        "id": "chem-7-5",
+        "chapterNumber": 7,
+        "sectionCode": "7.5",
+        "title": "Standard Enthalpies of Formation, Ionic Solutions, and Kirchhoff’s Law",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-7-4"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "4-2",
+            "sectionCode": "4.2",
+            "label": "Definite Integrals & Kirchhoff Integration",
+            "context": "Integrating $\\Delta_{\\mathrm{r}} C_p^\\circ(T)$ between $T_1$ and $T_2$ to shift standard reaction enthalpies across temperature."
+          }
+        ],
+        "searchTerms": [
+          "Define IUPAC standard states ($P^\\circ = 1\\;\\mathrm{bar}$, $c^\\circ = 1\\;\\mathrm{mol\\cdot L^{-1}}$) and write exact formation reactions for $1\\;\\mathrm{mol}$ of any compound from elements in their reference states ($\\Delta_f H^\\circ \\equiv 0$).",
+          "Compute standard reaction enthalpies $\\Delta_{\\mathrm{r}} H^\\circ = \\sum \\nu_P \\Delta_f H^\\circ(\\text{prod}) - \\sum \\nu_R \\Delta_f H^\\circ(\\text{react})$ and invert the relation to extract unknown $\\Delta_f H^\\circ$ values from calorimetry.",
+          "Apply the aqueous ion reference convention ($\\Delta_f H^\\circ(\\ce{H+(aq)}) \\equiv 0$) to evaluate ionic formation enthalpies and net ionic reaction enthalpies.",
+          "Derive and apply **Kirchhoff's law** $\\Delta_{\\mathrm{r}} H^\\circ(T_2) = \\Delta_{\\mathrm{r}} H^\\circ(T_1) + \\int_{T_1}^{T_2} \\Delta_{\\mathrm{r}} C_p^\\circ\\,dT$, including latent heat corrections across phase transitions.",
+          "1. Standard States and Standard Enthalpies of Formation",
+          "2. Computing Standard Reaction Enthalpies via Hess’s Law",
+          "3. Standard Enthalpies of Formation of Aqueous Ions",
+          "4. Kirchhoff’s Law: Temperature Dependence of Reaction Enthalpy",
+          "Standard Reaction Enthalpy from Formation Values",
+          "Aqueous Proton Reference Convention",
+          "Kirchhoff’s Law (Integral & Constant-$C_p$ Forms)",
+          "Reaction Heat Capacity Change",
+          "Strong Acid-Strong Base Neutralization Benchmark",
+          "Extracting Standard Enthalpy of Formation of Ethanol from Combustion Data",
+          "Aqueous Ion Formation Enthalpies and Silver Chloride Precipitation",
+          "Kirchhoff’s Law for Haber-Bosch Ammonia Synthesis at 700 K",
+          "Definite Integrals & Kirchhoff Integration"
+        ]
+      },
+      {
+        "id": "chem-7-6",
+        "chapterNumber": 7,
+        "sectionCode": "7.6",
+        "title": "Bond Enthalpies, Fuel Energy Density, and Adiabatic Flame Temperature",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-7-5"
+        ],
+        "searchTerms": [
+          "Distinguish exact homolytic bond dissociation enthalpies from average bond enthalpies and estimate gas-phase reaction enthalpies via $\\Delta_{\\mathrm{r}} H^\\circ \\approx \\sum D(\\text{bonds broken}) - \\sum D(\\text{bonds formed})$.",
+          "Diagnose why bond-enthalpy estimates deviate from exact $\\Delta_f H^\\circ$ calculations for resonance-stabilized molecules (such as benzene) or condensed-phase reactions.",
+          "Evaluate and compare fuels by gravimetric specific energy ($\\mathrm{kJ\\cdot g^{-1}}$), volumetric energy density ($\\mathrm{MJ\\cdot L^{-1}}$), and carbon intensity ($\\mathrm{g}\\;\\ce{CO2}\\cdot\\mathrm{MJ}^{-1}$).",
+          "Calculate the **adiabatic flame temperature** $T_{\\mathrm{ad}}$ for constant-pressure combustion in pure $\\ce{O2}$ versus stoichiometric air, explaining the thermal ballast effect of atmospheric $\\ce{N2}$.",
+          "1. Bond Dissociation Enthalpies and Gas-Phase Reaction Estimates",
+          "2. Fuel Energy Density, Carbon Intensity, and Food Calorimetry",
+          "3. Adiabatic Flame Temperature",
+          "Bond-Enthalpy Reaction Estimate",
+          "Gravimetric & Volumetric Fuel Density",
+          "Carbon Emission Intensity",
+          "Adiabatic Flame Temperature (Constant-P)",
+          "Linear-$C_p$ Quadratic Flame Temperature",
+          "Bond-Enthalpy Estimate vs. Exact Formation Enthalpy for Ethyne Hydrogenation",
+          "Specific Energy and Carbon Intensity of Hydrogen, Methane, and Isooctane",
+          "Adiabatic Flame Temperature of Methane in Pure Oxygen vs. Stoichiometric Air"
         ]
       }
     ]
@@ -1024,29 +1304,24 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 8,
     "title": "Electrons in Atoms",
-    "subtitle": "Electromagnetic radiation, Planck–Einstein quantization, Bohr–Rydberg spectra, de Broglie waves, particle in a box, and hydrogenic quantum orbitals ψ_nlm.",
+    "subtitle": "Electromagnetic radiation, blackbody quantization, the photoelectric effect, Compton scattering, atomic line spectra, the Bohr-Rydberg hydrogenic model and isotope shifts, de Broglie matter waves, the Heisenberg uncertainty principle, the Schrodinger wave equation, particle-in-a-box and tunneling models, hydrogenic orbitals and radial distribution functions, electron spin, shielding and penetration, and ground-state multielectron configurations.",
     "sections": [
       {
         "id": "chem-8-1",
         "chapterNumber": 8,
         "sectionCode": "8.1",
-        "title": "Electromagnetic Radiation, Photoelectric Effect, and the Bohr–Rydberg Atom",
+        "title": "Electromagnetic Radiation, Blackbody Quantization, and the Photoelectric Effect",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-2-2",
           "chem-2-3"
         ],
         "toolConnections": [
           {
-            "pageId": "rydberg-spectroscopy",
-            "label": "Prism Goniometer & Rydberg Lab",
-            "context": "Measure hydrogen and deuterium Balmer emission lines and extract R_∞."
-          },
-          {
             "pageId": "flame-test",
             "label": "Flame Test & Emission Spectroscope",
-            "context": "Inspect discrete atomic line emissions across metal chloride salts."
+            "context": "Inspect discrete visible atomic line emissions across wavelengths and frequencies."
           }
         ],
         "mathConnections": [
@@ -1054,18 +1329,26 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "8-4",
             "sectionCode": "8.4",
             "label": "Spectral Decomposition",
-            "context": "Frequency–wavelength duality and discrete line spectra."
+            "context": "Frequency-wavelength duality and harmonic wave superposition."
           }
         ],
         "searchTerms": [
-          "Relate light frequency $\\nu$, wavelength $\\lambda = \\dfrac{c}{\\nu}$, and photon energy $E = h\\nu = \\dfrac{hc}{\\lambda}$ across the electromagnetic spectrum.",
-          "Apply Einstein's photoelectric equation $K_{\\max} = h\\nu - \\Phi$ to threshold wavelengths and stopping potentials.",
-          "Derive Bohr radii $r_n$ and hydrogenic energies $E_n = -\\dfrac{Z^2 R_H}{n^2}$ to predict Lyman, Balmer, and Paschen spectral series.",
-          "1. Photons & Quantized Hydrogenic Energy Levels",
-          "Photoelectric Equation",
-          "Hydrogenic Rydberg Formula",
-          "Balmer Transition Wavelength and He+ Analog",
-          "Prism Goniometer & Rydberg Lab",
+          "Relate wavelength $\\lambda$, frequency $\\nu$, wavenumber $\\tilde{\\nu} = \\dfrac{1}{\\lambda}$, and speed of light $c = \\lambda\\nu$ across all regions of the electromagnetic spectrum.",
+          "Apply Wien's displacement law ($\\lambda_{\\max} T = b$), the Stefan-Boltzmann law ($I = \\sigma T^4$), and Planck's energy quantization ($E = n h\\nu$) to explain why classical physics failed on blackbody radiation.",
+          "Use Einstein's photoelectric equation $K_{\\max} = e V_{\\mathrm{stop}} = h\\nu - \\Phi$ to compute stopping potentials, maximum photoelectron speeds, threshold frequencies $\\nu_0$, and threshold wavelengths $\\lambda_0$.",
+          "Calculate single-photon energies, molar photon energies ($E_m = N_A h\\nu$) for photochemical bond cleavage, laser photon fluxes, and Compton wavelength shifts $\\Delta\\lambda = \\lambda_C (1 - \\cos\\theta)$.",
+          "1. Wave Properties of Electromagnetic Radiation and the Spectrum",
+          "2. Blackbody Radiation and Planck’s Quantum Hypothesis",
+          "3. Einstein’s Photons, the Photoelectric Effect, and Photochemical Energies",
+          "4. Photon Momentum and Compton Scattering",
+          "Wave Speed and Wavenumber",
+          "Wien Displacement and Stefan-Boltzmann Laws",
+          "Photon and Molar Photon Energy",
+          "Einstein Photoelectric Equation",
+          "Photon Momentum and Compton Shift",
+          "Blackbody Peak Emission and Laser Photon Flux",
+          "Photoelectric Effect on Cesium: Stopping Potential, Speed, and Threshold",
+          "Photochemical Bond Cleavage of $\\ce{Cl2}$ and Compton Backscattering",
           "Flame Test & Emission Spectroscope",
           "Spectral Decomposition"
         ]
@@ -1074,17 +1357,106 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "id": "chem-8-2",
         "chapterNumber": 8,
         "sectionCode": "8.2",
-        "title": "de Broglie Matter Waves, Uncertainty Principle, and Particle in a Box",
+        "title": "Atomic Line Spectra and the Bohr-Rydberg Model of Hydrogenic Atoms",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-8-1"
         ],
         "toolConnections": [
           {
+            "pageId": "rydberg-spectroscopy",
+            "label": "Prism Goniometer & Rydberg Lab",
+            "context": "Measure hydrogen and deuterium Balmer emission lines and extract the Rydberg constant."
+          },
+          {
+            "pageId": "flame-test",
+            "label": "Flame Test & Emission Spectroscope",
+            "context": "Compare discrete atomic emission lines across excited elements."
+          }
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "8-4",
+            "sectionCode": "8.4",
+            "label": "Spectral Decomposition",
+            "context": "Discrete spectral series, Ritz combination sums, and convergence limits."
+          }
+        ],
+        "searchTerms": [
+          "Distinguish continuous spectra from discrete atomic emission and absorption line spectra, and identify the Lyman, Balmer, Paschen, Brackett, and Pfund series of hydrogen.",
+          "Derive Bohr's quantized radii $r_n = \\dfrac{n^2 a_0}{Z}$, orbital speeds $v_n = \\dfrac{Z\\alpha c}{n}$, and energies $E_n = -\\dfrac{Z^2 R_H}{n^2}$ for one-electron (hydrogenic) species using Coulomb mechanics, quantized angular momentum, and the virial theorem.",
+          "Apply the reduced-mass correction $\\mu = \\dfrac{m_e M_{\\mathrm{nuc}}}{m_e + M_{\\mathrm{nuc}}}$ to calculate spectroscopic isotope shifts between hydrogen ($\\ce{^1H}$) and deuterium ($\\ce{^2D}$) as well as exotic atoms like positronium.",
+          "Predict series convergence limits, ionization energies from ground or excited states, and total emission line counts $\\binom{n}{2} = \\dfrac{n(n-1)}{2}$, while identifying the exact physical failures of Bohr's model.",
+          "1. Atomic Line Spectra and the Empirical Balmer-Rydberg Equation",
+          "2. Derivation of Bohr’s Quantized Orbits and Hydrogenic Energy Levels",
+          "3. Reduced Mass, Deuterium Isotope Shifts, and Ionization",
+          "4. Successes and Fundamental Failures of the Bohr Model",
+          "Hydrogenic Bohr Radii and Speeds",
+          "Hydrogenic Energy Levels and Virial Theorem",
+          "Generalized Rydberg Wavenumber Equation",
+          "Two-Body Reduced Mass",
+          "Cascade Emission Line Count",
+          "Hydrogen vs. Deuterium Balmer-$\\alpha$ Isotope Shift and Series Limits",
+          "Bohr Mechanics and Ultraviolet Emission of Hydrogenic $\\ce{Li^{2+}}$",
+          "Photoionization from Excited Hydrogen and Cascade Line Counting",
+          "Prism Goniometer & Rydberg Lab",
+          "Flame Test & Emission Spectroscope",
+          "Spectral Decomposition"
+        ]
+      },
+      {
+        "id": "chem-8-3",
+        "chapterNumber": 8,
+        "sectionCode": "8.3",
+        "title": "Wave-Particle Duality, de Broglie Matter Waves, and the Heisenberg Uncertainty Principle",
+        "status": "published",
+        "estimatedMinutes": 30,
+        "prerequisites": [
+          "chem-8-2"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "8-4",
+            "sectionCode": "8.4",
+            "label": "Spectral Decomposition",
+            "context": "Fourier transform reciprocity between spatial localization and wavevector bandwidth."
+          }
+        ],
+        "searchTerms": [
+          "Compute **de Broglie wavelengths** $\\lambda = \\dfrac{h}{p}$ for electrons accelerated across voltages ($p = \\sqrt{2 m_e e \\Delta V}$), thermal neutrons, and macroscopic objects, and explain Bragg crystal diffraction ($n\\lambda = 2 d \\sin\\theta$).",
+          "Derive Bohr's angular momentum quantization ($L = n\\hbar$) directly from de Broglie's circular standing-wave closure condition $2\\pi r = n\\lambda$.",
+          "Apply Heisenberg's **position-momentum uncertainty principle** ($\\Delta x\\,\\Delta p_x \\ge \\dfrac{\\hbar}{2}$) to prove that confined particles possess nonzero kinetic energy and that electrons cannot reside permanently inside atomic nuclei.",
+          "Apply the **energy-time uncertainty relation** ($\\Delta E\\,\\Delta t \\ge \\dfrac{\\hbar}{2}$) to estimate natural spectral linewidths ($\\Delta\\nu \\ge \\dfrac{1}{4\\pi\\tau}$) of excited atomic states and ultrashort laser pulses.",
+          "1. de Broglie Matter Waves and Electron Diffraction",
+          "2. Circular Standing Waves and Quantization of Angular Momentum",
+          "3. The Heisenberg Uncertainty Principle and Confinement Energy",
+          "4. Energy-Time Uncertainty and Natural Spectral Line Broadening",
+          "de Broglie Matter-Wave Relation",
+          "Thermal de Broglie Wavelength",
+          "Bragg Diffraction and Circular Standing-Wave Closure",
+          "Heisenberg Uncertainty Relations",
+          "de Broglie Wavelengths Across Scales and Bragg Electron Diffraction",
+          "Heisenberg Confinement Energy: Atom vs. Atomic Nucleus",
+          "Natural Linewidth of Sodium $3p$ Emission vs. a Femtosecond Laser Pulse",
+          "Spectral Decomposition"
+        ]
+      },
+      {
+        "id": "chem-8-4",
+        "chapterNumber": 8,
+        "sectionCode": "8.4",
+        "title": "Wave Mechanics, the Schrödinger Equation, and Particle-in-a-Box Models",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "chem-8-3"
+        ],
+        "toolConnections": [
+          {
             "pageId": "particle-box",
             "label": "Particle in a Box & Polyene FEMO",
-            "context": "Inspect quantized eigenstates ψ_n, zero-point energy, tunneling, and conjugated polyene gaps."
+            "context": "Inspect quantized eigenstates, probability densities, zero-point energy, tunneling, and conjugated dye gaps."
           }
         ],
         "mathConnections": [
@@ -1092,43 +1464,53 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "9-2",
             "sectionCode": "9.2",
             "label": "Second-Order Boundary ODEs",
-            "context": "Solving −(ℏ²/2m) ψ″ = Eψ under Dirichlet wall conditions."
+            "context": "Solving the 1D time-independent Schrodinger boundary-value problem."
           },
           {
             "sectionId": "14-1",
             "sectionCode": "14.1",
             "label": "Standing Wave Eigenmodes",
-            "context": "Nodal counting and dispersion across 1D/2D/3D boxes."
+            "context": "Nodal counting, orthogonality, and degeneracies in 1D, 2D, and 3D boxes."
           }
         ],
         "searchTerms": [
-          "Calculate de Broglie wavelengths $\\lambda = \\dfrac{h}{p}$ for electrons and macroscopic particles, explaining why circular standing waves satisfy $2\\pi r = n\\lambda$.",
-          "Enforce Heisenberg's uncertainty relation $\\Delta x\\,\\Delta p_x \\ge \\dfrac{\\hbar}{2}$ to explain why localized electrons possess nonzero kinetic energy.",
-          "Solve the 1D particle-in-a-box eigenvalue problem ($\\psi_n, E_n = \\dfrac{n^2 h^2}{8mL^2}$) and model conjugated $\\pi$-electron absorption gaps.",
-          "1. Schrödinger Equation & 1D Particle-in-a-Box Eigenstates",
-          "de Broglie & Heisenberg Relations",
-          "1D Infinite Box Eigenstates",
-          "Free-Electron Molecular Orbital (FEMO) Prediction for 1,3,5-Hexatriene",
+          "State the **Born probability interpretation** of $\\psi(x)$ ($|\\psi(x)|^2 dx$), enforce normalization ($\\int |\\psi|^2 dx = 1$) and orthogonality, and evaluate expectation values $\\langle A \\rangle = \\int \\psi^* \\hat{A} \\psi\\,dx$.",
+          "Solve the 1D **time-independent Schrödinger equation** for an infinite square well of length $L$, deriving $\\psi_n(x) = \\sqrt{\\dfrac{2}{L}}\\sin\\!\\left(\\dfrac{n\\pi x}{L}\\right)$, $E_n = \\dfrac{n^2 h^2}{8 m L^2}$, zero-point energy, subinterval probabilities, and nodal counts.",
+          "Apply the **Free-Electron Molecular Orbital (FEMO)** particle-in-a-box model to predict $\\mathrm{HOMO \\to LUMO}$ electronic absorption wavelengths in conjugated polyenes and symmetric cyanine dyes.",
+          "Extend confinement to 2D/3D boxes (distinguishing symmetry vs. accidental **degeneracy**) and quantify exponential **quantum tunneling** ($T \\approx e^{-2\\kappa a}$) in scanning tunneling microscopy and proton transfer.",
+          "1. The Schrödinger Equation, Operators, and Born’s Probability Rule",
+          "2. Exact Solution of the 1D Infinite Square Well (Particle in a Box)",
+          "3. Free-Electron Molecular Orbital (FEMO) Model for Conjugated Dyes",
+          "4. Multidimensional Boxes, Degeneracy, and Quantum Tunneling",
+          "1D Time-Independent Schrödinger Equation",
+          "1D Infinite Box Wavefunctions and Energies",
+          "1D Box Subinterval Probability",
+          "Conjugated Polyene / Cyanine FEMO Optical Gap",
+          "3D Rectangular Box Energies",
+          "Wide-Barrier Quantum Tunneling Probability",
+          "Subinterval Probabilities in the 1D Box for $n = 1$ and $n = 2$",
+          "FEMO Optical Gap Across a Homologous Series of Symmetric Cyanine Dyes",
+          "Exponential Height Sensitivity of a Scanning Tunneling Microscope (STM)",
           "Particle in a Box & Polyene FEMO",
           "Second-Order Boundary ODEs",
           "Standing Wave Eigenmodes"
         ]
       },
       {
-        "id": "chem-8-3",
+        "id": "chem-8-5",
         "chapterNumber": 8,
-        "sectionCode": "8.3",
-        "title": "Hydrogenic Orbitals ψ_nlm, Quantum Numbers, Radial Nodes, and Electron Spin",
+        "sectionCode": "8.5",
+        "title": "Quantum Numbers, Hydrogenic Orbitals, Radial Distribution Functions, and Nodal Geometry",
         "status": "published",
-        "estimatedMinutes": 35,
+        "estimatedMinutes": 40,
         "prerequisites": [
-          "chem-8-2"
+          "chem-8-4"
         ],
         "toolConnections": [
           {
             "pageId": "atomic-orbitals",
             "label": "Hydrogenic Atomic Orbitals 3D",
-            "context": "Visualize 3D orbital isosurfaces, cross-sections, and radial nodal shells."
+            "context": "Visualize 3D orbital isosurfaces, phase signs, angular planes, and radial nodal shells."
           }
         ],
         "mathConnections": [
@@ -1136,25 +1518,85 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "13-3",
             "sectionCode": "13.3",
             "label": "Spherical Harmonics",
-            "context": "Angular nodal planes and Legendre lobes Y_lm(θ, φ)."
+            "context": "Angular eigenfunctions, Legendre lobes, and angular nodal surfaces."
           },
           {
             "sectionId": "13-4",
             "sectionCode": "13.4",
             "label": "Associated Laguerre States",
-            "context": "Exact radial wavefunctions R_nl(r) and radial node roots."
+            "context": "Exact radial wavefunctions and polynomial roots locating radial nodes."
           }
         ],
         "searchTerms": [
-          "Apply quantum number constraints ($n \\ge 1$; $0 \\le l \\le n - 1$; $-l \\le m_l \\le +l$; $m_s = \\pm \\dfrac{1}{2}$) and count orbital degeneracies.",
-          "Count **radial nodes** ($n - l - 1$), **angular nodes** ($l$), and total nodes ($n - 1$) across $s, p, d, f$ orbitals.",
-          "Distinguish orbital wavefunction $\\psi(r,\\theta,\\phi)$, electron density $|\\psi|^2$, and spherical-shell **radial distribution function** $P(r) = 4\\pi r^2 |R_{nl}(r)|^2$.",
-          "1. Quantum Number Rules, Nodal Geometry & Radial Distribution P(r)",
-          "Orbital Nodal Counts",
+          "Explain how separating the 3D hydrogenic Schrödinger equation in spherical coordinates $(r, \\theta, \\phi)$ yields quantized spatial numbers $(n, l, m_l)$, angular momentum magnitudes $|\\mathbf{L}| = \\sqrt{l(l+1)}\\,\\hbar$, and $z$-projections $L_z = m_l \\hbar$.",
+          "Apply exact quantum number rules ($n \\ge 1$, $0 \\le l \\le n - 1$, $-l \\le m_l \\le +l$) to classify $s, p, d, f$ subshells and count spatial orbitals per subshell ($2l + 1$) and per shell ($n^2$).",
+          "Distinguish 3D electron density $|\\psi(r,\\theta,\\phi)|^2$ from the spherical-shell **radial distribution function** $P_{nl}(r) = r^2 |R_{nl}(r)|^2$, and locate exact radial nodes ($n - l - 1$), angular nodes ($l$), most probable radii $r_{\\mathrm{mp}}$, and expectation radii $\\langle r \\rangle_{nl}$.",
+          "Sketch and recognize the shapes, algebraic symmetries, phase signs, and nodal planes or cones of $s$, $p_x$, $p_y$, $p_z$, and the five real $d$ orbitals ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}, d_{z^2}$).",
+          "1. Separation of Variables and the Three Spatial Quantum Numbers",
+          "2. Explicit Hydrogenic Radial Wavefunctions and Radial Distribution $P_{nl}(r)$",
+          "3. Nodal Counting and Real Angular Shapes ($s, p, d, f$ Orbitals)",
+          "Spatial Quantum Number Constraints",
+          "Orbital Angular Momentum Quantization",
+          "Orbital Nodal Topology",
           "Radial Distribution Function",
-          "Locating the Radial Node of 2s and Maximum Shell Probability of 1s",
+          "Hydrogenic Expectation Radius",
+          "Radial Nodes of $2s$ and $3s$ and Dual Peaks of $P_{2s}(r)$",
+          "Exact Cumulative Probability Within Spheres for a Hydrogen $1s$ Electron",
+          "Comparing Size, Nodes, and Angular Momentum Across $3s$, $3p$, and $3d$",
           "Hydrogenic Atomic Orbitals 3D",
           "Spherical Harmonics",
+          "Associated Laguerre States"
+        ]
+      },
+      {
+        "id": "chem-8-6",
+        "chapterNumber": 8,
+        "sectionCode": "8.6",
+        "title": "Electron Spin, Multielectron Shielding and Penetration, and Ground-State Electron Configurations",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-8-5"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "periodic-table",
+            "label": "Periodic Table of the Elements",
+            "context": "Inspect ground-state electron configurations, orbital blocks, and unpaired spins across 118 elements."
+          },
+          {
+            "pageId": "atomic-orbitals",
+            "label": "Hydrogenic Atomic Orbitals 3D",
+            "context": "Compare inner radial penetration lobes of s, p, and d orbitals."
+          }
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "13-4",
+            "sectionCode": "13.4",
+            "label": "Associated Laguerre States",
+            "context": "How inner radial lobes lift hydrogenic l-degeneracy via core penetration."
+          }
+        ],
+        "searchTerms": [
+          "Explain the **Stern-Gerlach experiment**, intrinsic electron spin ($s = \\dfrac{1}{2}$, $|\\mathbf{S}| = \\dfrac{\\sqrt{3}}{2}\\hbar$, $m_s = \\pm\\dfrac{1}{2}$), and compute spin-only magnetic moments $\\mu_{\\mathrm{so}} = \\sqrt{n(n+2)}\\,\\mu_B$ to classify diamagnetic vs. paramagnetic species.",
+          "Apply the **Pauli exclusion principle** and explain how inner-core **shielding** ($Z_{\\mathrm{eff}} = Z - \\sigma$) and **orbital penetration** ($ns > np > nd > nf$) lift hydrogenic $l$-degeneracy in multielectron atoms ($E_{ns} < E_{np} < E_{nd} < E_{nf}$).",
+          "Construct complete and condensed noble-gas **ground-state electron configurations** and orbital box diagrams using the Aufbau/Madelung $(n + l)$ rule and **Hund's rule of maximum multiplicity**, including classic $d$-block anomalies ($\\ce{Cr}, \\ce{Cu}, \\ce{Mo}, \\ce{Ag}, \\ce{Pd}$) and cation ionization ($ns$ removed before $(n-1)d$).",
+          "Apply electric-dipole **selection rules** ($\\Delta l = \\pm 1$, $\\Delta m_l = 0, \\pm 1$, $\\Delta s = 0$) to identify optically allowed vs. forbidden atomic transitions.",
+          "1. The Stern-Gerlach Experiment, Intrinsic Electron Spin, and Magnetism",
+          "2. Pauli Exclusion, Core Shielding, and Orbital Penetration",
+          "3. Aufbau Principle, Hund’s Rule, Exceptions, and Ion Configurations",
+          "4. Electric-Dipole Selection Rules in Atomic Spectroscopy",
+          "Intrinsic Electron Spin Quantization",
+          "Spin-Only Magnetic Moment",
+          "Effective Nuclear Charge and Multielectron Penetration",
+          "Madelung Subshell Filling Rule",
+          "Electric-Dipole Selection Rules",
+          "Configurations, Unpaired Spins, and Spin-Only Magnetic Moments",
+          "Extracting Effective Nuclear Charge $Z_{\\mathrm{eff}}$ from Alkali Ionization Energies",
+          "Exchange Stabilization in $d^5$ vs. $d^4$ and Electric-Dipole Selection Rules",
+          "Periodic Table of the Elements",
+          "Hydrogenic Atomic Orbitals 3D",
           "Associated Laguerre States"
         ]
       }
@@ -1163,59 +1605,67 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 9,
     "title": "The Periodic Table and Some Atomic Properties",
-    "subtitle": "Aufbau filling & exceptions, Pauli exclusion, Hund’s rule, Slater shielding & effective nuclear charge Z_eff, atomic/ionic radii, ionization energy, and electron affinity.",
+    "subtitle": "Mendeleev, Meyer, and Moseley's periodic law, orbital block architecture and ion configurations, Slater shielding rules and effective nuclear charge, covalent/metallic/van der Waals and ionic radii, isoelectronic series, scandide and lanthanide contractions, ionization energies and photoelectron spectra, electron affinity, Mulliken and Allred-Rochow electronegativity, polarizability, oxide acid-base trends, diagonal relationships, and relativistic inert-pair effects.",
     "sections": [
       {
         "id": "chem-9-1",
         "chapterNumber": 9,
         "sectionCode": "9.1",
-        "title": "Multielectron Configurations, Pauli Exclusion, Hund’s Rule, and Periodic Structure",
+        "title": "Classifying the Elements: The Periodic Law, Atomic Blocks, and Valence Architecture",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-8-3"
+          "chem-8-5",
+          "chem-8-6"
         ],
         "toolConnections": [
           {
             "pageId": "periodic-table",
             "label": "Periodic Table of the Elements",
-            "context": "Inspect ground-state configurations, blocks, and shell filling across all 118 elements."
+            "context": "Inspect ground-state configurations, blocks, molar volumes, and shell filling across all 118 elements."
           }
         ],
         "mathConnections": [
           {
             "sectionId": "13-4",
             "sectionCode": "13.4",
-            "label": "Hydrogenic Shell States",
-            "context": "Breaking l-degeneracy via electron–electron screening and orbital penetration."
+            "label": "Associated Laguerre States",
+            "context": "Subshell filling, radial screening, and periodic shell closure."
           }
         ],
         "searchTerms": [
-          "Contrast hydrogenic degeneracy ($E_n$ depends only on $n$) with multielectron subshell splitting ($E_{ns} < E_{np} < E_{nd} < E_{nf}$) driven by $s > p > d > f$ core penetration.",
-          "Write ground-state configurations for neutral atoms and ions (removing $ns$ electrons BEFORE $(n-1)d$ upon transition-metal cationization!).",
-          "Enforce Pauli exclusion ($2$ electrons max per orbital) and Hund's maximum multiplicity rule to predict paramagnetism.",
-          "1. Madelung (n + l) Ordering, Anomalies & Cation Ionization",
-          "Madelung Subshell Rule",
-          "Configurations & Unpaired Electron Counts for Cr, Fe3+, and Pd",
+          "Connect Dmitri Mendeleev's periodic predictions and Lothar Meyer's atomic-volume curve ($V_m = \\dfrac{M}{\\rho}$) to Henry Moseley's X-ray proof of atomic number ordering ($\\tilde{\\nu}_{K_\\alpha} \\approx \\dfrac{3}{4} R_\\infty (Z - 1)^2$).",
+          "Map the four orbital blocks ($s$, $p$, $d$, $f$) of the periodic table directly to valence subshell occupancy and distinguish **noble-gas**, **pseudo-noble-gas** ($(n-1)d^{10}$), and **$(18+2)$** ion configurations.",
+          "Construct ground-state electron configurations and spin-only magnetic moments ($\\mu_{\\mathrm{so}} = \\sqrt{n_{\\mathrm{unp}}(n_{\\mathrm{unp}}+2)}\\,\\mu_B$) for main-group, $d$-block, and $f$-block neutral atoms and ions.",
+          "Explain why $d$-block cations always ionize outermost $ns$ electrons before $(n-1)d$ electrons and why lanthanides primarily adopt the $+3$ oxidation state.",
+          "1. From Mendeleev and Meyer to Moseley’s X-Ray Periodic Law",
+          "2. Orbital Blocks, Shell Capacities, and Valence Electron Architecture",
+          "3. Ion Electronic Configurations: Noble-Gas, Pseudo-Noble-Gas, and $(18+2)$ Cores",
+          "Moseley’s $K_\\alpha$ X-Ray Law",
+          "Molar Atomic Volume (Meyer Curve)",
+          "Spin-Only Magnetic Moment",
+          "Moseley’s $K_\\alpha$ X-Ray Law: Predicting $\\ce{Cu}$ and Identifying an Unknown Metal",
+          "Configurations, Core Types, and Magnetism of $\\ce{Cr}$, $\\ce{Fe^{3+}}$, $\\ce{Pd}$, $\\ce{Pb^{2+}}$, and $\\ce{Gd^{3+}}$",
+          "Lothar Meyer’s Molar Volume Curve Across Period 3 and Heavy Metals",
           "Periodic Table of the Elements",
-          "Hydrogenic Shell States"
+          "Associated Laguerre States"
         ]
       },
       {
         "id": "chem-9-2",
         "chapterNumber": 9,
         "sectionCode": "9.2",
-        "title": "Slater’s Rules, Effective Nuclear Charge Z_eff, and Atomic/Ionic Radii",
+        "title": "Effective Nuclear Charge, Slater’s Screening Rules, and Radial Penetration",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-9-1"
         ],
         "toolConnections": [
           {
             "pageId": "slater-shielding",
-            "label": "Slater’s Rules & Z_eff Explorer",
-            "context": "Compute σ and Z_eff across periods, ions, and radial probability profiles."
+            "label": "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer",
+            "context": "Compute shielding constants, effective nuclear charge, and orbital screening profiles across the periodic table."
           }
         ],
         "mathConnections": [
@@ -1223,17 +1673,25 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
             "sectionId": "1-2",
             "sectionCode": "1.2",
             "label": "Asymptotic Screening",
-            "context": "Exponential decay of Slater-type radial envelopes."
+            "context": "Exponential decay of Slater-type radial orbital envelopes."
           }
         ],
         "searchTerms": [
-          "Calculate empirical **Slater shielding** $\\sigma$ and effective nuclear charge $Z_{\\mathrm{eff}} = Z - \\sigma$ for $ns/np$ and $nd/nf$ electrons.",
-          "Explain why atomic radius decreases left-to-right across a period ($Z_{\\mathrm{eff}}$ rises) and increases down a group ($n$ rises), plus the **lanthanide contraction**.",
-          "Order **isoelectronic ion series** (e.g., $\\ce{N^{3-} > O^{2-} > F^- > Na^+ > Mg^{2+} > Al^{3+}}$) cleanly by nuclear charge $Z$.",
-          "1. Slater’s Empirical Shielding Rules",
+          "Define **effective nuclear charge** $Z_{\\mathrm{eff}} = Z - \\sigma$ and explain quantitatively why $Z_{\\mathrm{eff}}$ climbs rapidly across a period ($\\Delta Z_{\\mathrm{eff}} \\approx +0.65$ per step) while changing gradually down a group.",
+          "Apply **Slater's empirical shielding rules** cleanly to any $(1s)$, $(ns, np)$, $(nd)$, or $(nf)$ target electron, computing $\\sigma$, $Z_{\\mathrm{eff}}$, Slater orbital energies $E \\approx -\\dfrac{Z_{\\mathrm{eff}}^2 R_H}{(n^*)^2}$, and approximate radii $r \\approx \\dfrac{(n^*)^2 a_0}{Z_{\\mathrm{eff}}}$.",
+          "Explain why Slater's rules separate $(ns, np)$ from $(nd)$ and $(nf)$ brackets and why Clementi-Raimondi self-consistent field (SCF) calculations further differentiate $Z_{\\mathrm{eff}}(ns) > Z_{\\mathrm{eff}}(np)$ via core penetration.",
+          "Quantify the screening deficit of $3d^{10}$ and $4f^{14}$ subshells to explain the **$d$-block (scandide) contraction** ($\\ce{Al \\to Ga}$) and **lanthanide ($4f$) contraction**.",
+          "1. Effective Nuclear Charge $Z_{\\mathrm{eff}}$ and Radial Penetration",
+          "2. Slater’s Empirical Shielding Rules and Orbital Scaling",
+          "3. Slater vs. Clementi-Raimondi SCF Values and the $d$-/$f$-Block Screening Deficit",
           "Effective Nuclear Charge",
-          "Slater Screening Z_eff for Valence Oxygen vs. 3d vs. 4s in Zinc",
-          "Slater’s Rules & Z_eff Explorer",
+          "Slater Shielding Weights for $(ns, np)$",
+          "Slater Shielding Weights for $(nd)$ and $(nf)$",
+          "Slater Orbital Energy and Radius Estimates",
+          "Slater Screening $Z_{\\mathrm{eff}}$ for Oxygen $2p$, Zinc $4s$ vs. $3d$, and the $\\ce{Al}$/$\\ce{Ga}$ Jump",
+          "Why Iron Ionizes $4s$ Before $3d$: Slater Energies of $\\ce{Fe}$",
+          "Period 2 Linear Contraction via Slater Radius Scaling",
+          "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer",
           "Asymptotic Screening"
         ]
       },
@@ -1241,19 +1699,134 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "id": "chem-9-3",
         "chapterNumber": 9,
         "sectionCode": "9.3",
-        "title": "Ionization Energy, Electron Affinity, and Periodic Reactivity Trends",
+        "title": "Atomic Radii, Ionic Radii, Isoelectronic Series, and Contraction Effects",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-9-2"
         ],
+        "toolConnections": [
+          {
+            "pageId": "periodic-table",
+            "label": "Periodic Table of the Elements",
+            "context": "Compare covalent, metallic, and van der Waals radii across periods and groups."
+          },
+          {
+            "pageId": "slater-shielding",
+            "label": "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer",
+            "context": "Link atomic size contractions directly to rising effective nuclear charge."
+          }
+        ],
         "searchTerms": [
-          "Interpret first and successive **ionization energies** ($I_1 < I_2 \\ll I_{\\text{core}}$) to locate valence electron counts and core-shell jumps.",
-          "Explain subshell dips in $I_1$ across Period 2 ($\\ce{B < Be}$ due to $2p$ vs. $2s$; $\\ce{O < N}$ due to $2p^4$ interelectronic spin-pairing repulsion).",
-          "Contrast exothermic/endothermic **electron affinities** ($A$) across halogens, noble gases, and Group 15 ($\\ce{N}$ vs. $\\ce{C}$).",
-          "1. Ionization Energy Anomalies & Successive Shell Jumps",
-          "First Ionization vs. Core Jump",
-          "Identifying an Unknown Period 3 Element from Successive Ionization Energies"
+          "Distinguish **covalent radius**, **metallic radius**, and **van der Waals radius** ($r_{\\mathrm{cov}} < r_{\\mathrm{met}} < r_{\\mathrm{vdW}}$) and predict heteronuclear bond lengths using covalent additivity and the Schomaker-Stevenson polarity correction.",
+          "Explain periodic trends in atomic radius across main-group periods, down groups, and across transition series, including the quantitative impact of the **scandide ($3d$)** and **lanthanide ($4f$)** contractions on atomic radii and metallic densities.",
+          "Explain why cations shrink ($r_{\\mathrm{cat}} < r_{\\mathrm{atom}}$) and anions expand ($r_{\\mathrm{an}} > r_{\\mathrm{atom}}$) relative to neutral parents, and how **coordination number** affects crystal ionic radii.",
+          "Rank any **isoelectronic series** of atoms and ions monotonically by nuclear charge $Z$.",
+          "1. Operational Definitions: Covalent, Metallic, and van der Waals Radii",
+          "2. Periodic Trends and the Scandide ($3d$) and Lanthanide ($4f$) Contractions",
+          "3. Ionic Radii, Coordination Number, and Isoelectronic Series",
+          "Covalent Radius and Schomaker-Stevenson Correction",
+          "Radii Hierarchy for a Neutral Element",
+          "Isoelectronic Radius Trend",
+          "Isostructural Metallic Density Scaling",
+          "Predicting Covalent Bond Lengths with the Schomaker-Stevenson Polarity Correction",
+          "Predicting the Density of Hafnium from Zirconium via the Lanthanide Contraction",
+          "Ordering Mixed Isoelectronic and Non-Isoelectronic Species",
+          "Periodic Table of the Elements",
+          "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer"
+        ]
+      },
+      {
+        "id": "chem-9-4",
+        "chapterNumber": 9,
+        "sectionCode": "9.4",
+        "title": "Ionization Energies, Subshell Anomalies, and Successive Core-Shell Jumps",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-9-3"
+        ],
+        "searchTerms": [
+          "Define first and successive gas-phase **ionization energies** ($I_1, I_2, \\dots > 0$) and relate orbital binding energies measured by **photoelectron spectroscopy (PES)** directly to Koopmans' theorem ($I_k \\approx -\\varepsilon_k$).",
+          "Explain both the global periodic rise of $I_1$ (tracking $\\dfrac{Z_{\\mathrm{eff}}^2}{(n^*)^2}$) and the exact quantum mechanisms behind the recurring **Group $2 \\to 13$** ($\\ce{Be > B}$, $\\ce{Mg > Al}$) and **Group $15 \\to 16$** ($\\ce{N > O}$, $\\ce{P > S}$) dips.",
+          "Explain heavy-element $I_1$ inversions ($\\ce{Ga > Al}$, $\\ce{Tl > In}$, $\\ce{Au > Ag}$) using the $d$-block contraction, lanthanide contraction, and relativistic $6s$ stabilization.",
+          "Diagnose valence electron counts and identify unknown elements from order-of-magnitude core-shell discontinuities in **successive ionization energies** ($I_1 < I_2 < \\dots < I_v \\ll I_{v+1}$).",
+          "1. Gas-Phase Ionization Energies and Photoelectron Spectroscopy (PES)",
+          "2. Periodic Trends and Subshell Anomalies in First Ionization Energy",
+          "3. Successive Ionization Energies and Core-Shell Discontinuities",
+          "Gas-Phase Ionization Steps",
+          "Photoelectron Spectroscopy and Koopmans’ Theorem",
+          "Ionization Energy Scaling and Unit Conversion",
+          "Identifying an Unknown Main-Group Element from Successive Ionization Energies",
+          "Photoelectron Spectroscopy (PES) of Atomic Oxygen: Valence and Core Peaks",
+          "Predicting Second Ionization Energy ($I_2$) Ordering Across Period 2"
+        ]
+      },
+      {
+        "id": "chem-9-5",
+        "chapterNumber": 9,
+        "sectionCode": "9.5",
+        "title": "Electron Affinity, Electronegativity Scales, and Atomic Polarizability",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-9-4"
+        ],
+        "searchTerms": [
+          "Define **electron affinity** ($A = -\\Delta_{\\mathrm{ea}} H^\\circ$ for $\\ce{X(g) + e^- -> X^-(g)}$) unambiguously across both thermodynamic and spectroscopic sign conventions, and explain why Group 2, Group 18, and nitrogen resist electron capture while halogens release the most energy.",
+          "Explain why Period 3 nonmetals ($\\ce{Cl}, \\ce{S}, \\ce{P}, \\ce{Si}$) exhibit more exothermic electron affinities than their Period 2 congeners ($\\ce{F}, \\ce{O}, \\ce{N}, \\ce{C}$), and why every **second electron affinity** ($\\ce{O^-(g) + e^- -> O^{2-}(g)}$) is strongly endothermic in the gas phase.",
+          "Calculate **Mulliken absolute electronegativity** ($\\chi_M = \\dfrac{I_1 + A}{2}$), **Parr-Pearson chemical hardness** ($\\eta = \\dfrac{I_1 - A}{2}$), and **Allred-Rochow electrostatic electronegativity** ($\\chi_{\\mathrm{AR}} = \\dfrac{0.359\\,Z_{\\mathrm{eff}}}{r_{\\mathrm{cov}}^2} + 0.744$).",
+          "Relate **electric dipole polarizability** ($\\alpha \\propto r^3$) to atomic volume, periodic position, and soft vs. hard ion behavior.",
+          "1. Electron Affinity, Sign Conventions, and Period 2 vs. Period 3 Crowding",
+          "2. Quantitative Electronegativity Scales and Chemical Hardness",
+          "3. Atomic Electric Dipole Polarizability",
+          "Electron Affinity vs. Electron-Gain Enthalpy",
+          "Mulliken Electronegativity and Chemical Hardness",
+          "Allred-Rochow Electrostatic Electronegativity",
+          "Electric Dipole Polarizability",
+          "Mulliken Electronegativity and Chemical Hardness of $\\ce{F}$, $\\ce{Cl}$, and $\\ce{Na}$",
+          "Allred-Rochow Electronegativity: Reproducing the $\\ce{Ga} > \\ce{Al}$ Inversion",
+          "Gas-Phase Thermochemistry of $\\ce{O^{2-}(g)}$ and $\\ce{Na^+(g) + Cl^-(g)}$ Formation"
+        ]
+      },
+      {
+        "id": "chem-9-6",
+        "chapterNumber": 9,
+        "sectionCode": "9.6",
+        "title": "Periodic Chemical Trends: Metallic Character, Acid-Base Oxides, Diagonal Relationships, and Relativistic Effects",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-9-5"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "periodic-table",
+            "label": "Periodic Table of the Elements",
+            "context": "Trace the metal-metalloid-nonmetal boundary, diagonal pairs, and Period 6 heavy-element anomalies."
+          },
+          {
+            "pageId": "slater-shielding",
+            "label": "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer",
+            "context": "Link low ionization energy and screening trends directly to metallic and oxide reactivity."
+          }
+        ],
+        "searchTerms": [
+          "Relate **metallic vs. nonmetallic character** quantitatively to atomic radius, $I_1$, and $\\chi$, predicting periodic trends in alkali-metal reducing strength and halogen oxidizing strength.",
+          "Predict whether an elemental oxide or hydroxide is **basic**, **amphoteric**, or **acidic** across a period and across oxidation states of a single element using the **ionic potential** $\\phi = \\dfrac{z}{r}$.",
+          "Explain **diagonal relationships** ($\\ce{Li \\sim Mg}$, $\\ce{Be \\sim Al}$, $\\ce{B \\sim Si}$) via matching ionic potentials and electronegativities, alongside **Period 2 uniqueness** ($p\\pi$-$p\\pi$ multiple bonding and the $4$-orbital octet ceiling).",
+          "Quantify **relativistic $1s$/$6s$ orbital contraction** ($\\gamma = \\dfrac{1}{\\sqrt{1 - (Z\\alpha)^2}}$) to explain the **inert-pair effect** ($\\ce{Tl^+}, \\ce{Pb^{2+}}, \\ce{Bi^{3+}}$), the golden color of $\\ce{Au}$, and the liquid state of $\\ce{Hg}$ at room temperature.",
+          "1. Metallic Character, Reducing/Oxidizing Strength, and Oxide Acid-Base Trends",
+          "2. Diagonal Relationships and Period 2 Uniqueness",
+          "3. Relativistic Orbital Contraction and the Period 6 Inert-Pair Effect",
+          "Cation Ionic Potential (Oxide Acid-Base Predictor)",
+          "Relativistic Lorentz Contraction Factor",
+          "Diagonal Relationship Principle",
+          "Using Ionic Potential $\\phi = \\dfrac{z}{r}$ to Predict Oxide Acidity and Diagonal Match",
+          "Quantifying Relativistic $1s$ Contraction in Silver ($Z = 47$) vs. Gold ($Z = 79$) and Lead ($Z = 82$)",
+          "Balanced Acid-Base Reactions Across Period 3 Oxides",
+          "Periodic Table of the Elements",
+          "Slater’s Rules & $Z_{\\mathrm{eff}}$ Explorer"
         ]
       }
     ]
@@ -1261,67 +1834,130 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 10,
     "title": "Chemical Bonding I: Basic Concepts",
-    "subtitle": "Lewis structures, ionic lattice energy & Born–Haber cycles, covalent electronegativity, formal charge & resonance, VSEPR 3D shapes, dipoles, and bond energies.",
+    "subtitle": "Lewis valence theory, ionic bonding, Born-Lande and Kapustinskii lattice energies, Born-Haber cycles and Fajans polarization rules, covalent bond polarity, Pauling electronegativity and dipole moments, systematic Lewis structures, formal charge and resonance delocalization, octet exceptions and 3c-4e hypercoordination, VSEPR 3D geometry and Bent’s rule, and Morse potential curves with bond-enthalpy thermochemistry.",
     "sections": [
       {
         "id": "chem-10-1",
         "chapterNumber": 10,
         "sectionCode": "10.1",
-        "title": "Lewis Theory, Ionic Bonding, Lattice Energy, and the Born–Haber Cycle",
+        "title": "Lewis Theory, Ionic Bonding, Lattice Energy, and the Born-Haber Cycle",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-7-3",
-          "chem-9-3"
+          "chem-7-4",
+          "chem-7-5",
+          "chem-9-4",
+          "chem-9-5"
         ],
         "searchTerms": [
-          "Represent main-group valence electrons via Lewis symbols and ionic octet transfer.",
-          "Construct complete **Born–Haber thermochemical cycles** to extract experimental crystal **lattice energies** $U_L$ from sublimation, bond dissociation, $I$, $A$, and $\\Delta_f H^\\circ$.",
-          "Compare electrostatic lattice magnitudes via Coulomb–Madelung scaling $U_L \\propto \\dfrac{|z_+ z_-|}{r_+ + r_-}$.",
-          "1. Born–Haber Cycle & Coulomb–Kapustinskii Lattice Scaling",
-          "Born–Haber Energy Conservation",
-          "Extracting NaCl Lattice Energy via the Born–Haber Cycle"
+          "Represent main-group valence electrons with Lewis symbols and explain why isolated gas-phase electron transfer ($\\ce{Na(g) + Cl(g) -> Na^+(g) + Cl^-(g)}$) is endothermic, whereas 3D crystal **lattice energy** $U_L$ makes ionic solids strongly exothermic.",
+          "Compute theoretical ionic lattice energies with the **Born-Landé** equation $U_L = -\\dfrac{N_A M |z_+ z_-| e^2}{4\\pi\\varepsilon_0 r_0}\\left(1 - \\dfrac{1}{n}\\right)$ and the **Kapustinskii** equation, relating $|U_L|$ directly to melting points and hardness.",
+          "Construct complete **Born-Haber thermochemical cycles** via Hess's law for $\\ce{MX}$, $\\ce{MX2}$, and $\\ce{M2O}$ solids to extract experimental lattice energies or endothermic second electron affinities.",
+          "Apply **Fajans' polarization rules** to explain why experimental Born-Haber lattice energies exceed purely ionic predictions in covalent-leaning salts such as $\\ce{AgI}$ and $\\ce{LiI}$.",
+          "1. Lewis Symbols, Octet Transfer, and Ion-Pair vs. Crystal Thermodynamics",
+          "2. Born-Landé and Kapustinskii Electrostatic Lattice Energy Models",
+          "3. The Born-Haber Cycle and Fajans’ Polarization Rules",
+          "Born-Haber Energy Conservation",
+          "Born-Landé Lattice Energy Equation",
+          "Kapustinskii Lattice Energy Equation",
+          "Born-Haber Cycles for $\\ce{NaCl(s)}$ and $\\ce{MgCl2(s)}$",
+          "Born-Landé Calculation for Rock-Salt $\\ce{NaCl}$ vs. $\\ce{MgO}$",
+          "Diagnosing Covalent Stabilization in $\\ce{AgI}$ via Kapustinskii and Fajans’ Rules"
         ]
       },
       {
         "id": "chem-10-2",
         "chapterNumber": 10,
         "sectionCode": "10.2",
-        "title": "Covalent Bonding, Electronegativity, Formal Charge, and Resonance",
+        "title": "Covalent Bonding, Electronegativity, Bond Polarity, and Partial Ionic Character",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-10-1"
         ],
         "searchTerms": [
-          "Use Pauling electronegativity differences $\\Delta\\chi$ to classify nonpolar covalent, polar covalent, and predominantly ionic bonds.",
-          "Draw valid Lewis structures, locate optimal **formal charges** $\\mathrm{FC} = V - N_{\\mathrm{nonbond}} - \\dfrac{1}{2}N_{\\mathrm{bond}}$, and select dominant **resonance** contributors.",
-          "Handle incomplete octets (\\ce{BF3}, \\ce{BeCl2}), odd-electron radicals (\\ce{NO}, \\ce{NO2}), and expanded hypervalent shells (\\ce{SF6}, \\ce{PO4^{3-}}).",
-          "1. Formal Charge Optimization & Resonance Delocalization",
-          "Formal Charge",
-          "Selecting the Dominant Resonance Contributor of Thiocyanate (SCN−)"
+          "Describe covalent bonding as shared electron pairs (single, double, triple, and **coordinate covalent** bonds) and relate **bond order** qualitatively to bond length and strength.",
+          "Calculate **Pauling electronegativity** differences $|\\chi_A - \\chi_B| = 0.102\\sqrt{\\Delta}$ directly from thermochemical bond dissociation energies.",
+          "Quantify diatomic **bond polarity** from experimental electric dipole moments $\\mu = q d$, partial charges $\\delta = \\dfrac{\\mu}{e d}$, and **percent ionic character** $\\%\\,\\mathrm{IC} = 100 \\times \\dfrac{\\mu_{\\mathrm{obs}}}{\\mu_{\\mathrm{ionic}}}$.",
+          "Classify bonding across the continuous covalent-polar-ionic-metallic spectrum using Pauling's $\\%\\,\\mathrm{IC}$ curve and the **van Arkel-Ketelaar bond triangle**.",
+          "1. Shared-Pair Covalent Bonds, Bond Order, and Coordinate Covalent Bonds",
+          "2. Pauling Electronegativity and the Bond-Polarity Continuum",
+          "3. Electric Dipole Moments, Percent Ionic Character, and Bond Triangles",
+          "Pauling Electronegativity Difference",
+          "Electric Dipole Moment and Partial Charge",
+          "Experimental and Pauling Percent Ionic Character",
+          "Calculating Pauling Electronegativity of Chlorine from Bond Energies",
+          "Partial Charges and Percent Ionic Character Across the Hydrogen Halides",
+          "Why Even Gas-Phase $\\ce{KCl(g)}$ Is Not $100\\%$ Ionic"
         ]
       },
       {
         "id": "chem-10-3",
         "chapterNumber": 10,
         "sectionCode": "10.3",
-        "title": "VSEPR Molecular Geometry, Dipole Moments, and Bond Energies",
+        "title": "Systematic Lewis Structures, Formal Charge Optimization, and Resonance Delocalization",
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
           "chem-10-2"
+        ],
+        "searchTerms": [
+          "Apply a fail-safe electron-accounting algorithm to construct valid Lewis structures for neutral molecules, polyatomic ions, oxoacids, and organic skeletons.",
+          "Calculate **formal charge** $\\mathrm{FC} = V - N_{\\mathrm{lp}} - \\dfrac{1}{2}N_{\\mathrm{b}}$ on every atom, contrast formal charge against **oxidation state**, and select preferred skeletal connectivity and Lewis structures.",
+          "Identify **resonance** situations, weight non-equivalent resonance contributors systematically, and explain why the true electronic state is a single lower-energy **resonance hybrid** rather than rapidly interconverting structures.",
+          "Compute fractional **average bond orders** and fractional **formal charges** for equivalent resonance hybrids ($\\ce{CO3^{2-}}$, $\\ce{NO3^-}$, $\\ce{O3}$, $\\ce{C6H6}$) and quantify **resonance stabilization energy**.",
+          "1. Systematic Algorithm for Constructing Valid Lewis Structures",
+          "2. Formal Charge vs. Oxidation State and Skeletal Isomer Selection",
+          "3. Resonance Hybrids, Fractional Bond Orders, and Delocalization Energy",
+          "Formal Charge and Sum Rule",
+          "Average Resonance Bond Order",
+          "Resonance Stabilization Energy",
+          "Dominant Resonance Contributors of Thiocyanate ($\\ce{SCN^-}$) and Nitrous Oxide ($\\ce{N2O}$)",
+          "Equivalent Resonance Hybrid of Nitrate ($\\ce{NO3^-}$)",
+          "Contrasting Formal Charge vs. Oxidation State in $\\ce{CO2}$, $\\ce{NH4^+}$, and $\\ce{ClO4^-}$"
+        ]
+      },
+      {
+        "id": "chem-10-4",
+        "chapterNumber": 10,
+        "sectionCode": "10.4",
+        "title": "Exceptions to the Octet Rule: Electron-Deficient, Odd-Electron, and Hypercoordinate Species",
+        "status": "published",
+        "estimatedMinutes": 30,
+        "prerequisites": [
+          "chem-10-3"
+        ],
+        "searchTerms": [
+          "Recognize **electron-deficient** molecules ($\\ce{BeCl2}$, $\\ce{BF3}$, $\\ce{AlCl3}$) and explain how they relieve electron deficiency via Lewis acid-base adduct formation, dimerization, or partial $\\pi$ back-donation.",
+          "Construct Lewis structures for **odd-electron free radicals** ($\\ce{NO}$, $\\ce{NO2}$, $\\ce{ClO2}$, $\\ce{OH}$), identify where the unpaired electron resides via formal charge, and explain radical paramagnetism and dimerization ($2\\ce{NO2 <=> N2O4}$).",
+          "Draw and interpret **hypercoordinate (expanded-valence)** Period 3+ molecules and oxoanions ($\\ce{PCl5}$, $\\ce{SF6}$, $\\ce{XeF4}$, $\\ce{I3^-}$, $\\ce{SO4^{2-}}$, $\\ce{PO4^{3-}}$).",
+          "Explain the modern quantum resolution of hypercoordination: why $3d$ orbital participation is minimal and how **three-center four-electron ($3\\mathrm{c}\\text{-}4\\mathrm{e}$)** ionic resonance satisfies the octet rule while explaining why $\\ce{SF6}$ exists whereas $\\ce{SH6}$ and $\\ce{NF5}$ do not.",
+          "1. Electron-Deficient Molecules, Adducts, and Partial $\\pi$ Back-Donation",
+          "2. Odd-Electron Free Radicals, Paramagnetism, and Dimerization",
+          "3. Hypercoordinate Species: Expanded Octets vs. $3\\mathrm{c}\\text{-}4\\mathrm{e}$ Ionic Resonance",
+          "Three-Center Four-Electron ($3\\mathrm{c}\\text{-}4\\mathrm{e}$) Bond Order",
+          "Period 2 Strict Octet Ceiling",
+          "Electron-Deficient Adduct Stabilization",
+          "Incomplete Octet vs. $\\pi$ Back-Donation in $\\ce{BF3}$ and Adduct Formation",
+          "Lewis Structure, Formal Charges, and Dimerization of $\\ce{NO2}$",
+          "Octet-Compliant Ionic Resonance vs. Minimized-FC Structures of $\\ce{SO4^{2-}}$ and $\\ce{SF6}$"
+        ]
+      },
+      {
+        "id": "chem-10-5",
+        "chapterNumber": 10,
+        "sectionCode": "10.5",
+        "title": "VSEPR Theory, Three-Dimensional Molecular Geometry, Bent’s Rule, and Dipole Moments",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-10-4"
         ],
         "toolConnections": [
           {
             "pageId": "molecular-geometry",
             "label": "Molecular Geometry & Dipole Explorer",
             "context": "Manipulate 3D AX_mE_n VSEPR shapes, dipole vectors, and point-group symmetry."
-          },
-          {
-            "pageId": "morse-oscillator",
-            "label": "Morse Potential & Bond Energy",
-            "context": "Connect covalent potential-well depth D_e to bond enthalpy and vibration."
           }
         ],
         "mathConnections": [
@@ -1333,16 +1969,54 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Predict electron-group vs. molecular geometries across $\\mathrm{AX_2\\text{–}AX_6}$ and lone-pair variants ($\\mathrm{AX_4E}$ seesaw, $\\mathrm{AX_3E_2}$ T-shaped, $\\mathrm{AX_4E_2}$ square-planar) plus angle compressions ($\\mathrm{LP\\text{–}LP > LP\\text{–}BP > BP\\text{–}BP}$).",
-          "Vector-sum bond dipoles to judge molecular polarity ($\\ce{NH3}$ vs. $\\ce{NF3}$, $\\ce{SF4}$ vs. $\\ce{XeF4}$).",
-          "Estimate reaction enthalpies from mean bond dissociation energies: $\\Delta_{\\mathrm{r}} H \\approx \\sum D(\\text{broken}) - \\sum D(\\text{formed})$.",
-          "1. Steric Domains, Bent’s Rule & Bond-Enthalpy Enthalpy Estimates",
-          "Bond-Energy Reaction Enthalpy",
-          "Molecular Dipole Vector",
-          "VSEPR Geometry, Polarity & Why NF3 Has a Smaller Dipole Than NH3",
+          "Determine the **steric number** ($\\mathrm{SN} = m + n$), **electron-domain geometry**, and **molecular geometry** across all $\\mathrm{AX}_m\\mathrm{E}_n$ families from $\\mathrm{SN} = 2$ through $\\mathrm{SN} = 6$, including multi-center organic molecules.",
+          "Predict quantitative bond-angle distortions using the domain repulsion hierarchy ($\\mathrm{LP\\text{-}LP} > \\mathrm{LP\\text{-}BP} > \\mathrm{BP\\text{-}BP}$ and multiple bond $>$ single bond) and **Bent's rule** in trigonal bipyramidal frameworks.",
+          "Perform 3D **vector addition of bond and lone-pair dipoles** ($\\vec{\\mu}_{\\mathrm{net}} = \\sum_i \\vec{\\mu}_i$) to distinguish polar vs. nonpolar molecules, *cis*/*trans* isomers, and the classic $\\ce{NH3}$ vs. $\\ce{NF3}$ dipole inversion.",
+          "1. Steric Numbers $\\mathrm{SN} = 2$ to $6$: Electron-Domain vs. Molecular Geometries",
+          "2. Repulsion Hierarchy, Angle Compression, and Bent’s Rule",
+          "3. Vector Addition of Bond and Lone-Pair Dipoles in 3D",
+          "VSEPR Steric Number",
+          "VSEPR Repulsion Hierarchy",
+          "Polyatomic Vector Dipole and Bent Resultant",
+          "VSEPR Geometry, Bent’s Rule, and Polarity of $\\ce{SF4}$, $\\ce{ClF3}$, $\\ce{XeF4}$, and $\\ce{PCl3F2}$",
+          "Why $\\ce{NH3}$ ($1.47\\;\\mathrm{D}$) Is Six Times More Polar Than $\\ce{NF3}$ ($0.24\\;\\mathrm{D}$)",
+          "Multi-Center Local VSEPR Geometries in Acetic Acid ($\\ce{CH3COOH}$)",
           "Molecular Geometry & Dipole Explorer",
-          "Morse Potential & Bond Energy",
           "Metric & Bond Vectors"
+        ]
+      },
+      {
+        "id": "chem-10-6",
+        "chapterNumber": 10,
+        "sectionCode": "10.6",
+        "title": "Bond Lengths, Bond Dissociation Enthalpies, Morse Potential Curves, and Reaction Thermochemistry",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-10-5"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "morse-oscillator",
+            "label": "Morse Potential & Bond Energy",
+            "context": "Connect covalent potential-well depth D_e to bond enthalpy and anharmonic vibration."
+          }
+        ],
+        "searchTerms": [
+          "Interpret covalent potential-energy curves via the **Morse potential** $V(r) = D_e\\left(1 - e^{-a(r - r_e)}\\right)^2$, distinguishing equilibrium well depth $D_e$ from $0\\;\\mathrm{K}$ dissociation energy $D_0 = D_e - \\dfrac{1}{2}h\\nu_0$ and explaining zero-point isotope effects ($\\ce{D2}$ vs. $\\ce{H2}$).",
+          "Relate **bond order** and atomic radii to systematic trends in **bond length** and **bond dissociation enthalpy**, explaining why $\\ce{N#N}$ is exceptionally strong while $\\ce{F-F}$ and $\\ce{O-O}$ are anomalously weak.",
+          "Distinguish **stepwise bond dissociation enthalpies** from **mean bond enthalpies** and extract mean bond enthalpies from gas-phase atomization cycles.",
+          "Estimate gas-phase reaction enthalpies using $\\Delta_{\\mathrm{r}} H^\\circ \\approx \\sum D(\\text{broken}) - \\sum D(\\text{formed})$ and diagnose sources of error (phase changes, resonance, and ring strain).",
+          "1. Covalent Potential Energy Wells and the Morse Oscillator",
+          "2. Bond Order, Bond Length, Anomalies, and Mean vs. Stepwise Bond Enthalpies",
+          "3. Estimating Gas-Phase Reaction Enthalpies from Mean Bond Enthalpies",
+          "Morse Potential and Harmonic Curvature",
+          "Zero-Point Energy Correction ($D_0$ vs. $D_e$)",
+          "Bond-Enthalpy Reaction Estimator",
+          "Morse Zero-Point Energy and Why $\\ce{D2}$ Has a Stronger Bond Than $\\ce{H2}$",
+          "Bond-Enthalpy Estimates vs. Exact $\\Delta_f H^\\circ$: Ethylene Hydrogenation and Methane Combustion",
+          "Extracting Mean $\\ce{O-H}$ and $\\ce{C-H}$ Bond Enthalpies from Atomization Cycles",
+          "Morse Potential & Bond Energy"
         ]
       }
     ]
@@ -1350,51 +2024,48 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 11,
     "title": "Chemical Bonding II: Valence Bond and Molecular Orbital Theories",
-    "subtitle": "Valence bond overlap and sp/sp2/sp3 hybridization, sigma vs. pi multiple bonding, LCAO-MO diatomic diagrams with s–p mixing, and delocalized Hückel pi molecular orbitals.",
+    "subtitle": "Valence bond spin pairing, orthonormal sp/sp2/sp3 hybridization, Coulson’s theorem and Bent’s rule, sigma/pi/delta multiple bonding and rotational barriers, LCAO-MO secular equations, Period 1 and Period 2 homonuclear diatomics with 2s-2p mixing, heteronuclear MO polarity, polyatomic SALCs and 3c-2e/3c-4e delocalized bonding, and Hückel pi molecular orbitals extending to solid-state energy bands.",
     "sections": [
       {
         "id": "chem-11-1",
         "chapterNumber": 11,
         "sectionCode": "11.1",
-        "title": "Valence Bond Theory, Hybridization of Atomic Orbitals, and Multiple Bonds",
+        "title": "Valence Bond Theory, Heitler-London Spin Pairing, and Hybridization of Atomic Orbitals",
         "status": "published",
-        "estimatedMinutes": 35,
+        "estimatedMinutes": 40,
         "prerequisites": [
-          "chem-8-3",
-          "chem-10-3"
+          "chem-8-5",
+          "chem-10-5"
         ],
         "toolConnections": [
           {
             "pageId": "molecular-geometry",
             "label": "Molecular Geometry & Dipole Explorer",
-            "context": "Relate steric electron domains directly to sp, sp2, and sp3 hybridization angles."
+            "context": "Relate VSEPR steric electron domains directly to $sp$, $sp^2$, and $sp^3$ hybridization angles and Bent's rule distortions."
           }
         ],
         "mathConnections": [
           {
             "sectionId": "3-3",
             "sectionCode": "3.3",
-            "label": "Orthogonal Basis & Inner Products",
-            "context": "Construct orthonormal sp^n hybrid orbitals from orthogonal s and p basis functions."
+            "label": "Determinants, Vector Spaces, and Inner Products",
+            "context": "Construct orthonormal $sp^{\\lambda}$ hybrid orbitals as orthogonal linear combinations of $s$ and $p$ basis functions."
           }
         ],
         "searchTerms": [
-          "Construct normalized $sp$, $sp^2$, and $sp^3$ hybrid orbitals as orthogonal linear combinations of $s$ and $p$ valence atomic orbitals.",
-          "Match VSEPR steric number $\\mathrm{SN} = \\text{bonds} + \\text{lone pairs}$ to orbital hybridization ($sp \\to 180^\\circ$, $sp^2 \\to 120^\\circ$, $sp^3 \\to 109.5^\\circ$, $sp^3d$, $sp^3d^2$).",
-          "Distinguish cylindrical $\\sigma$ head-on overlap (free single-bond rotation) from side-by-side $\\pi$ overlap (locked planarity and cis/trans isomerism).",
-          "1. Orthonormal Hybrid Orbitals & Fractional s-Character",
-          "2. Sigma ($sigma$) vs. Pi ($pi$) Framework & Restricted Rotation",
-          "Coulson Hybridization Angle",
-          "Hybridization, Sigma/Pi Counting, and Non-Equivalent Hybrids in CH2Cl2",
+          "Valence Bond theory, Heitler-London singlet/triplet wavefunction, exchange integral K, overlap S",
+          "Orthonormal sp, sp2, and sp3 hybrid orbitals and s-character conservation",
+          "Coulson's theorem, Bent's rule, H2O, NH3, CH2F2, and cyclopropane bent banana bonds",
+          "Hybridization electronegativity, C-H acidity, and sp3d/sp3d2 vs modern 3c-4e bonding",
           "Molecular Geometry & Dipole Explorer",
-          "Orthogonal Basis & Inner Products"
+          "Determinants, Vector Spaces, and Inner Products"
         ]
       },
       {
         "id": "chem-11-2",
         "chapterNumber": 11,
         "sectionCode": "11.2",
-        "title": "Molecular Orbital Theory: LCAO Diatomics, s–p Mixing, and Heteronuclear Bonds",
+        "title": "Multiple Covalent Bonds: Sigma ($\\sigma$), Pi ($\\pi$), and Delta ($\\delta$) Frameworks, Conjugation, and Rotational Barriers",
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
@@ -1402,65 +2073,149 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "toolConnections": [
           {
-            "pageId": "molecular-orbitals",
-            "label": "Diatomic Molecular Orbitals",
-            "context": "Inspect 2s–2p mixing, MO correlation diagrams from H2 to Ne2, CO, NO, and redox bond orders."
-          }
-        ],
-        "mathConnections": [
-          {
-            "sectionId": "3-4",
-            "sectionCode": "3.4",
-            "label": "Matrix Diagonalization & Eigenvalues",
-            "context": "Solve the 2x2 secular determinant det(H - ES) = 0 for bonding/antibonding splitting."
+            "pageId": "molecular-geometry",
+            "label": "Molecular Geometry & Dipole Explorer",
+            "context": "Visualize planar alkene $sp^2$ frameworks, linear alkyne $sp$ geometry, and restricted cis/trans arrangements."
           }
         ],
         "searchTerms": [
-          "Construct linear combinations of atomic orbitals $\\psi_{\\pm} = c_A\\phi_A \\pm c_B\\phi_B$ and rationalize bonding ($\\sigma,\\pi$) vs. antibonding ($\\sigma^*,\\pi^*$) energy splitting.",
-          "Compute bond order $\\mathrm{BO} = \\dfrac{n_{\\mathrm{b}} - n_{\\mathrm{a}}}{2}$ and magnetic character (paramagnetic vs. diamagnetic) across Period 1 and Period 2 homonuclear diatomics.",
-          "Explain why $2s\\text{–}2p$ mixing inverts $\\sigma_{2p}$ above $\\pi_{2p}$ for $\\ce{B2, C2, N2}$, and construct polarized MO diagrams for $\\ce{CO}$, $\\ce{NO}$, and $\\ce{HF}$.",
-          "1. Bond Order, Magnetic Moment & Second-Period s–p Mixing",
-          "2. Heteronuclear Diatomics (CO, NO, CN−)",
-          "MO Bond Order",
-          "Redox Trends in O2+, O2, O2−, and O22− Bond Lengths",
-          "Diatomic Molecular Orbitals",
-          "Matrix Diagonalization & Eigenvalues"
+          "Sigma, pi, and delta covalent overlaps, Re2Cl8^2- quadruple bond, and double-bond rule (CO2 vs SiO2, N2 vs P4)",
+          "Restricted alkene rotation, cis/trans E/Z isomerism, allene perpendicular pi planes, and butatriene",
+          "Resonance-enforced rehybridization in amides, peptide bond barrier, pyridine vs pyrrole lone pairs",
+          "Acrylonitrile and formamide sigma/pi counting",
+          "Molecular Geometry & Dipole Explorer"
         ]
       },
       {
         "id": "chem-11-3",
         "chapterNumber": 11,
         "sectionCode": "11.3",
-        "title": "Delocalized Molecular Orbitals, Aromaticity, and Band Theory Preview",
+        "title": "Molecular Orbital Theory Foundations: LCAO Secular Equations, Overlap, and First-Period Diatomics",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 40,
         "prerequisites": [
-          "chem-11-2"
+          "chem-8-4",
+          "chem-8-5",
+          "chem-11-1"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "molecular-orbitals",
+            "label": "Diatomic Molecular Orbitals",
+            "context": "Explore bonding and antibonding LCAO splitting, overlap $S$, and Period $1$ to $2$ diatomic configurations."
+          }
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "3-4",
+            "sectionCode": "3.4",
+            "label": "Eigenvalues, Eigenvectors, and Similarity Diagonalization",
+            "context": "Solve the generalized $2 \\times 2$ secular determinant $\\det(\\mathbf{H} - E\\mathbf{S}) = 0$ for MO energies and coefficients."
+          }
+        ],
+        "searchTerms": [
+          "Rayleigh-Ritz LCAO variational principle, 2x2 secular determinant, Coulomb alpha, resonance beta, overlap S",
+          "Antibonding vs bonding asymmetry (1+S)/(1-S) and Pauli closed-shell repulsion in He2",
+          "Gerade (g) and ungerade (u) inversion symmetry, sigma_g, sigma_u*, pi_u, pi_g*",
+          "MO bond order, spin-only magnetic moment, H2+, H2, He2+, He2",
+          "Diatomic Molecular Orbitals",
+          "Eigenvalues, Eigenvectors, and Similarity Diagonalization"
+        ]
+      },
+      {
+        "id": "chem-11-4",
+        "chapterNumber": 11,
+        "sectionCode": "11.4",
+        "title": "Period 2 Homonuclear Diatomics, $2s$-$2p$ Orbital Mixing, and Heteronuclear MO Diagrams",
+        "status": "published",
+        "estimatedMinutes": 45,
+        "prerequisites": [
+          "chem-11-3"
+        ],
+        "toolConnections": [
+          {
+            "pageId": "molecular-orbitals",
+            "label": "Diatomic Molecular Orbitals",
+            "context": "Inspect $2s$-$2p$ orbital crossover from $\\ce{Li2}$ through $\\ce{Ne2}$, heteronuclear $\\ce{CO}$, $\\ce{NO}$, and $\\ce{HF}$, and dioxygen redox bond orders."
+          }
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "3-4",
+            "sectionCode": "3.4",
+            "label": "Eigenvalues, Eigenvectors, and Similarity Diagonalization",
+            "context": "Diagonalize asymmetric $2 \\times 2$ heteronuclear Hamiltonians to extract MO polarization weights $c_A^2$ and $c_B^2$."
+          }
+        ],
+        "searchTerms": [
+          "Period 2 homonuclear diatomics Li2 to Ne2, 2s-2p orbital mixing crossover between N2 and O2",
+          "Paramagnetic B2 and O2, pure pi double bond C2, dioxygen redox series O2+, O2, O2-, O2^2-",
+          "Heteronuclear 2x2 secular determinant, orbital polarization weights, HF nonbonding lone pairs",
+          "Carbon monoxide CO carbon-localized HOMO, anomalous dipole, pi* backbonding, NO, CN-",
+          "Diatomic Molecular Orbitals",
+          "Eigenvalues, Eigenvectors, and Similarity Diagonalization"
+        ]
+      },
+      {
+        "id": "chem-11-5",
+        "chapterNumber": 11,
+        "sectionCode": "11.5",
+        "title": "Polyatomic Molecular Orbitals, Symmetry-Adapted Linear Combinations (SALCs), and Multi-Center Bonding",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "chem-10-4",
+          "chem-11-4"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "3-3",
+            "sectionCode": "3.3",
+            "label": "Determinants, Vector Spaces, and Inner Products",
+            "context": "Project ligand orbitals onto orthogonal symmetry-adapted group orbitals (SALCs) to block-diagonalize polyatomic Hamiltonians."
+          }
+        ],
+        "searchTerms": [
+          "Canonical delocalized MOs vs localized VB orbitals and UV photoelectron spectroscopy (PES) of CH4 and H2O",
+          "Symmetry-Adapted Linear Combinations (SALCs) for BeH2 and H2O and Walsh bending diagrams",
+          "Three-center two-electron (3c-2e) bonding in diborane B2H6 and H3+",
+          "Three-center four-electron (3c-4e) hypercoordinate bonding in XeF2, I3-, PF5, and SF6 without 3d orbitals",
+          "Determinants, Vector Spaces, and Inner Products"
+        ]
+      },
+      {
+        "id": "chem-11-6",
+        "chapterNumber": 11,
+        "sectionCode": "11.6",
+        "title": "Conjugated $\\pi$ Systems, Hückel Molecular Orbital Theory, Aromaticity, and Solid-State Band Theory",
+        "status": "published",
+        "estimatedMinutes": 45,
+        "prerequisites": [
+          "chem-11-2",
+          "chem-11-4"
         ],
         "toolConnections": [
           {
             "pageId": "huckel-mo",
             "label": "Hückel Molecular Orbital Explorer",
-            "context": "Diagonalize conjugated pi systems for Frost polygons, delocalization energy, and 4n+2 aromaticity."
+            "context": "Diagonalize linear and cyclic conjugated $\\pi$ systems for Frost polygons, bond orders, delocalization energy, and $4n+2$ aromaticity."
           }
         ],
         "mathConnections": [
           {
             "sectionId": "2-2",
             "sectionCode": "2.2",
-            "label": "Roots of Unity & Frost Polygons",
-            "context": "Derive cyclic polyene eigenvalues E_k = alpha + 2 beta cos(2 pi k / N) from roots of unity."
+            "label": "Euler's Formula, De Moivre's Theorem, and Roots of Unity",
+            "context": "Derive cyclic polyene eigenvalues $E_k = \\alpha + 2\\beta\\cos\\!\\left(\\dfrac{2\\pi k}{N}\\right)$ directly from complex $N$-th roots of unity."
           }
         ],
         "searchTerms": [
-          "Contrast localized Lewis resonance descriptions of $\\ce{O3}$, $\\ce{NO3^-}$, and benzene with single delocalized $\\pi$ molecular orbitals.",
-          "Apply the **Hückel $4n+2$ rule** and Frost circle eigenvalue formula $E_k = \\alpha + 2\\beta\\cos\\!\\left(\\dfrac{2\\pi k}{N}\\right)$ to classify aromatic vs. antiaromatic rings.",
-          "Understand how $N \\to \\infty$ orbital delocalization in metals creates continuous valence and conduction **energy bands**.",
-          "1. Delocalized Pi MOs & Hückel 4n+2 Aromaticity",
-          "Frost–Hückel Cyclic Eigenvalues",
-          "Benzene Pi Delocalization Energy via Hückel Eigenvalues",
+          "Hückel Molecular Orbital (HMO) theory for linear polyenes, 1,3-butadiene mobile pi bond orders, HOMO-LUMO gap",
+          "Frost-Hückel cyclic polygon eigenvalues, Hückel 4n+2 aromaticity vs 4n antiaromaticity (C6H6, C5H5-, C4H4)",
+          "Tight-binding 1D energy band dispersion E(k) = alpha + 2 beta cos(ka), Fermi energy, metals vs insulators",
+          "Intrinsic semiconductors Si band gap, optical absorption edge, n-type and p-type extrinsic doping",
           "Hückel Molecular Orbital Explorer",
-          "Roots of Unity & Frost Polygons"
+          "Euler's Formula, De Moivre's Theorem, and Roots of Unity"
         ]
       }
     ]
@@ -1468,35 +2223,68 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 12,
     "title": "Intermolecular Forces: Liquids and Solids",
-    "subtitle": "Dispersion, dipole–dipole, and hydrogen-bonding interactions, surface tension and viscosity, Clausius–Clapeyron vapor pressure and phase diagrams, and crystalline unit cells with Bragg diffraction.",
+    "subtitle": "Van der Waals potentials (Keesom, Debye, London dispersion), polarizability and Lennard-Jones interactions, directional hydrogen bonding and water anomalies, surface tension, capillarity, Young-Laplace pressure and viscosity, Clapeyron/Clausius-Clapeyron vapor pressure and phase diagrams, cubic close packing and interstitial voids, ionic lattices and crystal defects, and Miller indices with Bragg X-ray powder diffraction.",
     "sections": [
       {
         "id": "chem-12-1",
         "chapterNumber": 12,
         "sectionCode": "12.1",
-        "title": "Intermolecular Forces, Liquid Properties, Surface Tension, and Viscosity",
+        "title": "Intermolecular Forces: Van der Waals Potentials, Polarizability, Hydrogen Bonding, and Lennard-Jones Interactions",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 40,
         "prerequisites": [
-          "chem-10-3"
+          "chem-10-5",
+          "chem-10-6"
         ],
         "searchTerms": [
-          "Rank and quantify **ion–dipole**, **hydrogen bonding**, **dipole–dipole** (Keesom), and **London dispersion** forces ($\\propto \\alpha^2 r^{-6}$) by polarizability and molecular shape.",
-          "Explain anomalous high boiling points and ice density in $\\ce{H2O}$, $\\ce{NH3}$, and $\\ce{HF}$ from directional $\\ce{X-H\\cdots :Y}$ hydrogen-bonding networks.",
-          "Connect cohesive vs. adhesive forces to liquid **surface tension** ($\\gamma$), **capillary rise** $h = \\dfrac{2\\gamma\\cos\\theta}{\\rho g r}$, and temperature-dependent **viscosity** $\\eta(T)$.",
-          "1. London Scaling, Hydrogen Bonding & Capillary Equilibrium",
-          "Capillary Rise Equation",
-          "Boiling-Point Trends & Capillary Rise of Water"
+          "Rank and quantify **ion-dipole**, **Keesom dipole-dipole**, **Debye dipole-induced dipole**, and **London dispersion** interactions by their radial distance laws ($r^{-2}$ vs. $r^{-6}$) and typical molar energies.",
+          "Apply London's dispersion formula $V_{\\mathrm{disp}} = -\\dfrac{3}{4}\\dfrac{I_1 \\alpha^2}{(4\\pi\\varepsilon_0)^2 r^6}$ to explain why polarizability $\\alpha$ and molecular surface area frequently outweigh permanent dipole moments in boiling-point trends.",
+          "Analyze the **Lennard-Jones 12-6 potential** $V_{\\mathrm{LJ}}(r) = 4\\varepsilon\\left[\\left(\\dfrac{\\sigma}{r}\\right)^{12} - \\left(\\dfrac{\\sigma}{r}\\right)^6\\right]$ to derive the equilibrium separation $r_m = 2^{1/6}\\sigma$ and well depth $-\\varepsilon$.",
+          "Explain the directional electrostatic and $n \\to \\sigma^*$ character of **hydrogen bonding** ($\\ce{D-H\\cdots :A}$) and account for the anomalous boiling points of $\\ce{H2O}$, $\\ce{HF}$, and $\\ce{NH3}$, the low density of ice $I_h$, and intramolecular vs. intermolecular H-bonding.",
+          "1. Quantitative Hierarchy of Electrostatic and Van der Waals Forces",
+          "2. Polarizability, Molecular Shape, and the Lennard-Jones 12-6 Potential",
+          "3. Hydrogen Bonding: Directionality, Water Anomalies, and Intramolecular Chelation",
+          "London Dispersion Potential",
+          "Lennard-Jones 12-6 Potential",
+          "Quantitative London Dispersion Ratio: Argon vs. Xenon",
+          "Lennard-Jones Equilibrium Separation, Well Depth, and Potential Energy of Argon",
+          "Ice Expansion Calculation and Boiling-Point Diagnostics Across $\\ce{H2O}$, $\\ce{HF}$, $\\ce{HCl}$, $\\ce{HBr}$, and $\\ce{HI}$"
         ]
       },
       {
         "id": "chem-12-2",
         "chapterNumber": 12,
         "sectionCode": "12.2",
-        "title": "Vaporization, the Clausius–Clapeyron Equation, and Phase Diagrams",
+        "title": "Properties of Liquids: Surface Tension, Wetting, Young-Laplace Pressure, Capillarity, and Viscosity",
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
+          "chem-12-1"
+        ],
+        "searchTerms": [
+          "Define liquid **surface tension** $\\gamma = \\left(\\dfrac{\\partial G}{\\partial A}\\right)_{T,P}$ microscopically from unbalanced surface cohesive forces and apply **Young's wetting equation** $\\gamma_{\\mathrm{SV}} = \\gamma_{\\mathrm{SL}} + \\gamma_{\\mathrm{LV}}\\cos\\theta$.",
+          "Derive and apply the **Young-Laplace equation** ($\\Delta P = \\dfrac{2\\gamma}{R}$ for droplets; $\\Delta P = \\dfrac{4\\gamma}{R}$ for soap bubbles) and **Jurin's capillary-rise equation** $h = \\dfrac{2\\gamma\\cos\\theta}{\\rho g r}$.",
+          "Explain liquid **viscosity** $\\eta$ from intermolecular attraction and chain entanglement, apply **Hagen-Poiseuille** capillary flow $Q = \\dfrac{\\pi r^4 \\Delta P}{8\\eta L}$, and model exponential thermal thinning via $\\eta(T) = A\\exp\\!\\left(\\dfrac{E_{\\mathrm{visc}}}{RT}\\right)$.",
+          "1. Surface Tension, Cohesive vs. Adhesive Forces, and Young’s Wetting Equation",
+          "2. Curved Interfaces: Young-Laplace Pressure and Jurin’s Capillary Law",
+          "3. Liquid Viscosity, Hagen-Poiseuille Flow, and Exponential Thermal Thinning",
+          "Young Wetting & Young-Laplace Pressure",
+          "Jurin Capillary Rise",
+          "Hagen-Poiseuille & Andrade Viscosity",
+          "Capillary Rise of Water vs. Capillary Depression of Mercury",
+          "Young-Laplace Overpressure in Cloud Droplets vs. Raindrops",
+          "Activation Energy of Viscous Flow in Liquid Water"
+        ]
+      },
+      {
+        "id": "chem-12-3",
+        "chapterNumber": 12,
+        "sectionCode": "12.3",
+        "title": "Phase Transitions, Vapor Pressure, the Clapeyron and Clausius-Clapeyron Equations, and Phase Diagrams",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "chem-7-1",
           "chem-7-3",
           "chem-12-1"
         ],
@@ -1504,47 +2292,118 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           {
             "pageId": "distillation-lab",
             "label": "Fractional & Vacuum Distillation",
-            "context": "Relate Clausius–Clapeyron pure-component vapor pressures to distillation boiling curves."
+            "context": "Relate Clausius-Clapeyron pure-component vapor pressures to distillation boiling-point reductions under vacuum."
           }
         ],
         "mathConnections": [
           {
             "sectionId": "9-1",
             "sectionCode": "9.1",
-            "label": "Separable Differential Equations",
-            "context": "Integrate dP/dT = ΔH / (T ΔV) using ideal gas vapor approximation to obtain Clausius–Clapeyron."
+            "label": "First-Order Separable, Exact, and Linear Integrating-Factor ODEs",
+            "context": "Integrate the separable Clapeyron ODE dP/dT = Δ_vap H° · P / (R T²) to derive the Clausius-Clapeyron equation."
           }
         ],
         "searchTerms": [
-          "Integrate the **Clausius–Clapeyron equation** $\\ln\\!\\left(\\dfrac{P_2}{P_1}\\right) = -\\dfrac{\\Delta_{\\mathrm{vap}} H^\\circ}{R}\\!\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)$ to determine $\\Delta_{\\mathrm{vap}} H^\\circ$ or boiling temperature under reduced pressure.",
-          "Apply **Trouton's rule** ($\\Delta_{\\mathrm{vap}} S^\\circ \\approx 88\\;\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$) and identify positive deviations in hydrogen-bonded liquids.",
-          "Interpret **phase diagrams** ($P\\text{–}T$ coexistence curves, triple point, critical point, supercritical fluid, and negative $\\dfrac{dP}{dT}$ fusion slope of $\\ce{H2O}$ vs. $\\ce{CO2}$).",
-          "1. Clapeyron Slope & Clausius–Clapeyron Vapor Equation",
-          "Clausius–Clapeyron Equation",
-          "Clapeyron Coexistence Slope",
-          "Vacuum Distillation Boiling Point via Clausius–Clapeyron",
+          "Explain dynamic vapor-liquid equilibrium, compute total heat across multi-stage **heating curves**, and apply **Trouton's rule** ($\\Delta_{\\mathrm{vap}} S^\\circ \\approx 88\\;\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$) to diagnose liquid-phase ordering or vapor association.",
+          "Derive and apply the exact **Clapeyron equation** $\\dfrac{dP}{dT} = \\dfrac{\\Delta H_m}{T\\,\\Delta V_m}$ to quantify pressure shifts of melting points (including water's anomalous negative slope).",
+          "Integrate the **Clausius-Clapeyron equation** $\\ln\\!\\left(\\dfrac{P_2}{P_1}\\right) = -\\dfrac{\\Delta_{\\mathrm{vap}} H^\\circ}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)$ to calculate vapor pressures, vacuum boiling points, and enthalpies of vaporization or sublimation.",
+          "Interpret one-component $P$-$T$ **phase diagrams** using the **Gibbs phase rule** ($F = C - P + 2$), locating triple points, critical points ($T_c, P_c$), and supercritical fluid regimes for $\\ce{H2O}$ and $\\ce{CO2}$.",
+          "1. Dynamic Vapor Equilibrium, Heating Curves, and Trouton’s Rule",
+          "2. The Clapeyron Equation and Clausius-Clapeyron Integration",
+          "3. Phase Diagrams, Gibbs Phase Rule, and Supercritical Fluids",
+          "Clapeyron Equation & Gibbs Phase Rule",
+          "Clausius-Clapeyron & Trouton Rule",
+          "Vacuum Distillation Boiling Point via Clausius-Clapeyron",
+          "Clapeyron Fusion Slope of Water and the Ice-Skating Pressure Myth",
+          "Locating the Triple Point and $\\Delta_{\\mathrm{fus}} H^\\circ$ from Sublimation and Vaporization Curves",
           "Fractional & Vacuum Distillation",
-          "Separable Differential Equations"
+          "First-Order Separable, Exact, and Linear Integrating-Factor ODEs"
         ]
       },
       {
-        "id": "chem-12-3",
+        "id": "chem-12-4",
         "chapterNumber": 12,
-        "sectionCode": "12.3",
-        "title": "Crystal Structure, Unit Cells, Packing Efficiency, and X-Ray Diffraction",
+        "sectionCode": "12.4",
+        "title": "Crystalline Architecture: Bravais Lattices, Cubic Unit Cells, Close Packing, and Metallic Density",
         "status": "published",
-        "estimatedMinutes": 35,
+        "estimatedMinutes": 40,
         "prerequisites": [
           "chem-12-1"
         ],
         "searchTerms": [
-          "Count atoms per unit cell ($Z = 1\\;\\text{SC},\\;2\\;\\text{BCC},\\;4\\;\\text{FCC}$) using corner ($\\dfrac{1}{8}$), face ($\\dfrac{1}{2}$), and edge ($\\dfrac{1}{4}$) sharing rules.",
-          "Relate edge length $a$ to atomic radius $r$ ($a_{\\mathrm{SC}}=2r$, $a_{\\mathrm{BCC}}=\\dfrac{4r}{\\sqrt{3}}$, $a_{\\mathrm{FCC}}=2\\sqrt{2}\\,r$) to compute theoretical crystal density $\\rho = \\dfrac{Z M}{N_A a^3}$.",
-          "Apply **Bragg's law** $n\\lambda = 2d\\sin\\theta$ and classify ionic lattices ($\\ce{NaCl}$, $\\ce{CsCl}$, $\\ce{ZnS}$), network covalent, molecular, and metallic solids.",
-          "1. Cubic Unit Cells, Packing Efficiency & Bragg Diffraction",
-          "Unit-Cell Crystal Density",
-          "Bragg Diffraction Law",
-          "Copper FCC Atomic Radius from Density & X-Ray Bragg Angle"
+          "Distinguish crystalline long-range order from amorphous solids and count exact unit-cell atom occupancy $Z = N_{\\mathrm{int}} + \\dfrac{1}{2}N_{\\mathrm{face}} + \\dfrac{1}{4}N_{\\mathrm{edge}} + \\dfrac{1}{8}N_{\\mathrm{corner}}$.",
+          "Derive edge-radius contact relations and packing efficiencies for **SC** ($Z = 1$, $a = 2r$, $52.36\\%$), **BCC** ($Z = 2$, $a = \\dfrac{4r}{\\sqrt{3}}$, $68.02\\%$), and **FCC/ccp** ($Z = 4$, $a = 2\\sqrt{2}\\,r$, $74.05\\%$).",
+          "Contrast **hcp ($ABAB\\dots$)** and **ccp/FCC ($ABCABC\\dots$)** close packing and derive the exact count ($N$ octahedral, $2N$ tetrahedral) and radius limits ($0.414\\,R$ and $0.225\\,R$) of interstitial voids.",
+          "Apply $\\rho = \\dfrac{Z M}{N_A a^3}$ to compute atomic radii, crystal densities, Avogadro's constant, and allotropic phase-transition volume changes (such as $\\alpha$-Fe $\\to$ $\\gamma$-Fe).",
+          "1. Bravais Lattices, Unit-Cell Occupancy, and Cubic Packing Geometry",
+          "2. Close-Packed Layers (hcp vs. ccp) and Interstitial Voids",
+          "3. Crystal Density, Allotropic Volume Transitions, and Hume-Rothery Alloys",
+          "Unit-Cell Occupancy & Crystal Density",
+          "Close-Packed Interstitial Hole Limits",
+          "Copper FCC Unit-Cell Edge, Metallic Radius, and Packing Verification",
+          "Identifying an Unknown Cubic Lattice from X-Ray Cell Edge and Density",
+          "Allotropic Volume Contraction in the $\\alpha$-Fe (BCC) to $\\gamma$-Fe (FCC) Transition"
+        ]
+      },
+      {
+        "id": "chem-12-5",
+        "chapterNumber": 12,
+        "sectionCode": "12.5",
+        "title": "Ionic Crystal Structures, Radius-Ratio Rules, Classes of Solids, and Point Defects",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-10-1",
+          "chem-12-4"
+        ],
+        "searchTerms": [
+          "Contrast the bonding forces, structural motifs, thermal/electrical conductivities, and melting points across the four classes of crystalline solids: **molecular**, **metallic**, **ionic**, and **covalent network**.",
+          "Construct archetypal ionic crystal structures ($\\ce{NaCl}$, $\\ce{CsCl}$, zinc blende $\\ce{ZnS}$, fluorite $\\ce{CaF2}$, antifluorite $\\ce{Na2O}$, and perovskite $\\ce{CaTiO3}$) by filling octahedral or tetrahedral holes in close-packed anion lattices and compute unit-cell stoichiometry and density.",
+          "Apply **Pauling's radius-ratio rules** ($\\dfrac{r_+}{r_-}$ thresholds at $0.225$, $0.414$, and $0.732$) to predict cation coordination numbers while recognizing limitations from covalent character and polarization.",
+          "Quantify equilibrium **Schottky** and **Frenkel** intrinsic point-defect concentrations using Boltzmann statistics and connect vacancies and $F$-centers to ionic conductivity and crystal coloration.",
+          "1. The Four Classes of Crystalline Solids",
+          "2. Archetypal Ionic Lattices from Close-Packed Hole Filling",
+          "3. Pauling Radius-Ratio Rules and Intrinsic Point Defects",
+          "Pauling Radius-Ratio Boundaries",
+          "Equilibrium Schottky Defect Fraction",
+          "Rock-Salt ($\\ce{NaCl}$) Theoretical Density and Perovskite ($\\ce{CaTiO3}$) Stoichiometry",
+          "Predicting Ionic Structures via Pauling Radius Ratios and Testing Their Limits",
+          "Temperature Dependence of Schottky Vacancy Concentration in $\\ce{NaCl}$"
+        ]
+      },
+      {
+        "id": "chem-12-6",
+        "chapterNumber": 12,
+        "sectionCode": "12.6",
+        "title": "X-Ray Crystallography: Miller Indices, Bragg’s Law, and Systematic Absences in Powder Diffraction",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-8-1",
+          "chem-12-4"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "3-3",
+            "sectionCode": "3.3",
+            "label": "Determinants, Vector Spaces, and Inner Products",
+            "context": "Relate crystal lattice vectors, Miller plane normals, and interplanar spacing d_hkl through 3D Euclidean inner products."
+          }
+        ],
+        "searchTerms": [
+          "Assign **Miller indices $(hkl)$** to any crystallographic plane from its fractional unit-cell intercepts and compute cubic and orthorhombic interplanar spacings $d_{hkl}$.",
+          "Derive and apply **Bragg's law** ($n\\lambda = 2 d_{hkl} \\sin\\theta$) to link X-ray diffraction angles $2\\theta$ to unit-cell dimensions $a$ and atomic radii.",
+          "Evaluate the **geometric structure factor** $F_{hkl} = \\sum_j f_j e^{2\\pi i(h x_j + k y_j + l z_j)}$ to derive exact **systematic absence (selection) rules** for SC, BCC, and FCC lattices.",
+          "Index an experimental cubic **powder X-ray diffraction (PXRD)** pattern from $\\sin^2\\theta$ ratios to identify the Bravais lattice, calculate $a$, and determine theoretical crystal density.",
+          "1. Crystallographic Planes, Miller Indices (hkl), and Interplanar Spacing",
+          "2. Bragg’s Law and the Cubic Powder Diffraction Equation",
+          "3. Geometric Structure Factor and Systematic Absences",
+          "Cubic Interplanar Spacing & Bragg’s Law",
+          "Cubic PXRD Master Equation & Structure Factor",
+          "Predicting Copper FCC Powder Diffraction Angles for (111) and (200)",
+          "Indexing a Complete Cubic Powder XRD Pattern to Identify an Unknown Metal",
+          "Assigning Miller Indices from Fractional Intercepts and Comparing $d_{hkl}$",
+          "Determinants, Vector Spaces, and Inner Products"
         ]
       }
     ]
@@ -1562,8 +2421,9 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-7-3",
-          "chem-12-2"
+          "chem-7-2",
+          "chem-7-5",
+          "chem-12-3"
         ],
         "mathConnections": [
           {
@@ -1767,7 +2627,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-6-1",
+          "chem-6-2",
+          "chem-6-4",
           "chem-13-3"
         ],
         "toolConnections": [
@@ -2023,7 +2884,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "searchTerms": [
           "Contrast the shape, buffer plateau, half-equivalence point ($\\mathrm{pH} = \\mathrm{p}K_a$), and equivalence $\\mathrm{pH}$ of **strong–strong** vs. **weak acid–strong base** and **weak base–strong acid** titrations.",
-          "Calculate exact $\\mathrm{pH}$ across all four titration regimes: (1) initial, (2) buffer region, (3) equivalence point (hydrolysis!), and (4) excess titrant.",
+          "Calculate exact $\\mathrm{pH}$ across all four titration regimes: (1) initial, (2) buffer region, (3) equivalence point (hydrolysis), and (4) excess titrant.",
           "Select an acid–base **indicator** whose color-change window ($\\mathrm{p}K_{\\mathrm{In}} \\pm 1$) straddles the steep equivalence inflection.",
           "1. Four Titration Regimes & Exact Half-Equivalence Rule",
           "Half-Equivalence Titration Identity",
@@ -2297,7 +3158,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "searchTerms": [
           "Integrate $-\\dfrac{d[\\ce{A}]}{dt} = k[\\ce{A}]^p$ for $p = 0, 1, 2$ to obtain linearized plots ($[\\ce{A}]$ vs. $t$, $\\ln[\\ce{A}]$ vs. $t$, $\\dfrac{1}{[\\ce{A}]}$ vs. $t$).",
-          "Contrast **half-life** dependence on initial concentration: $t_{1/2}^{(0)} = \\dfrac{[\\ce{A}]_0}{2k}$, $t_{1/2}^{(1)} = \\dfrac{\\ln 2}{k}$ (constant!), and $t_{1/2}^{(2)} = \\dfrac{1}{k[\\ce{A}]_0}$ (doubles each half-life!).",
+          "Contrast **half-life** dependence on initial concentration: $t_{1/2}^{(0)} = \\dfrac{[\\ce{A}]_0}{2k}$, $t_{1/2}^{(1)} = \\dfrac{\\ln 2}{k}$ (constant), and $t_{1/2}^{(2)} = \\dfrac{1}{k[\\ce{A}]_0}$ (doubles each half-life).",
           "Analyze **pseudo-first-order** isolation ($[\\ce{B}]_0 \\gg [\\ce{A}]_0$) in hydrolysis and solvolysis experiments.",
           "1. Summary of 0th, 1st, and 2nd Order Integrated Laws",
           "First-Order Decay & Half-Life",
@@ -2359,7 +3220,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-9-2",
+          "chem-9-3",
+          "chem-9-6",
           "chem-10-1",
           "chem-19-1"
         ],
@@ -2394,7 +3256,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-10-2",
+          "chem-10-3",
+          "chem-10-4",
           "chem-19-3",
           "chem-21-1"
         ],
@@ -2415,8 +3278,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-11-3",
-          "chem-12-3",
+          "chem-11-6",
+          "chem-12-5",
           "chem-21-2"
         ],
         "searchTerms": [
@@ -2443,8 +3306,9 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-10-3",
-          "chem-11-2"
+          "chem-10-4",
+          "chem-10-5",
+          "chem-11-5"
         ],
         "searchTerms": [
           "Classify binary hydrides into **ionic/saline** ($\\ce{NaH, CaH2}$), **covalent molecular** ($\\ce{CH4, NH3, HCl}$), and **metallic/interstitial** ($\\ce{PdH_x}$), plus track kinetic isotope effects ($\\ce{^1H, ^2H\\;(D), ^3H\\;(T)}$).",
@@ -2483,7 +3347,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-11-2",
+          "chem-11-4",
           "chem-15-3",
           "chem-19-1"
         ],
@@ -2512,7 +3376,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "estimatedMinutes": 30,
         "prerequisites": [
           "chem-9-1",
-          "chem-9-3"
+          "chem-9-3",
+          "chem-9-4"
         ],
         "toolConnections": [
           {
@@ -2559,7 +3424,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-11-2",
+          "chem-11-4",
           "chem-23-1"
         ],
         "toolConnections": [
@@ -2603,7 +3468,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-10-3",
+          "chem-10-5",
           "chem-18-3",
           "chem-23-1"
         ],
@@ -2624,7 +3489,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 40,
         "prerequisites": [
-          "chem-8-3",
+          "chem-8-5",
+          "chem-8-6",
           "chem-23-1",
           "chem-24-1"
         ],
@@ -2765,7 +3631,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "searchTerms": [
           "Calculate **mass defect** $\\Delta m = Z m_{\\ce{^1H}} + N m_n - m_{\\text{atom}}$ and **nuclear binding energy** $\\Delta E = \\Delta m c^2$ ($1\\;\\mathrm{u} = 931.494\\;\\mathrm{MeV}$).",
-          "Explain why **binding energy per nucleon** ($\\mathrm{BE}/A$) peaks near $\\ce{^{56}Fe}$ ($8.79\\;\\mathrm{MeV}$), making both **fission** of heavy nuclei ($A > 200$) and **fusion** of light nuclei ($A < 10$) massively exothermic.",
+          "Explain why **binding energy per nucleon** ($\\mathrm{BE}/A$) peaks near $\\ce{^{56}Fe}$ ($8.79\\;\\mathrm{MeV}$), making both **fission** of heavy nuclei ($A > 200$) and **fusion** of light nuclei ($A < 10$) strongly exothermic.",
           "Understand critical mass, neutron moderation/control rods in fission reactors, and magnetic/inertial confinement challenges in $\\mathrm{D\\text{–}T}$ fusion.",
           "1. Einstein Mass–Energy Equivalence & Binding Energy Curve",
           "Mass–Energy Conversion",
@@ -2787,7 +3653,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-10-3",
+          "chem-10-5",
           "chem-11-1"
         ],
         "searchTerms": [
@@ -2807,7 +3673,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-10-3",
+          "chem-10-5",
           "chem-26-1"
         ],
         "toolConnections": [
@@ -2835,7 +3701,8 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-11-3",
+          "chem-11-2",
+          "chem-11-6",
           "chem-26-2"
         ],
         "toolConnections": [
@@ -2925,7 +3792,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "status": "published",
         "estimatedMinutes": 30,
         "prerequisites": [
-          "chem-11-3",
+          "chem-11-6",
           "chem-27-2"
         ],
         "toolConnections": [
@@ -2980,7 +3847,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "searchTerms": [
           "Represent $\\alpha$-amino acids ($\\mathrm{L}$-configuration, mostly $(S)$) as dipolar **zwitterions** ($\\ce{H3N^+-CHR-COO^-}$) near neutral $\\mathrm{pH}$ and explain their salt-like high melting points.",
-          "Calculate the **isoelectric point ($\\mathrm{p}I$)** for neutral amino acids ($\\mathrm{p}I = \\dfrac{\\mathrm{p}K_{a1} + \\mathrm{p}K_{a2}}{2}$) and acidic/basic side-chain amino acids (averaging the two $\\mathrm{p}K_a$ values flanking the neutral zwitterion!).",
+          "Calculate the **isoelectric point ($\\mathrm{p}I$)** for neutral amino acids ($\\mathrm{p}I = \\dfrac{\\mathrm{p}K_{a1} + \\mathrm{p}K_{a2}}{2}$) and acidic/basic side-chain amino acids (averaging the two $\\mathrm{p}K_a$ values flanking the neutral zwitterion).",
           "Draw planar resonance-stabilized **peptide (amide) bonds** ($\\sim 40\\%$ $\\ce{C=N}$ double-bond character) linking N-terminus to C-terminus.",
           "1. Zwitterionic Speciation, pI Selection & Peptide Bond Planarity",
           "Isoelectric Point Formula",

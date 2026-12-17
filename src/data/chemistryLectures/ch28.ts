@@ -30,7 +30,7 @@ const chapter: ChemChapterGroup = {
       ],
       learningObjectives: [
         String.raw`Represent $\alpha$-amino acids ($\mathrm{L}$-configuration, mostly $(S)$) as dipolar **zwitterions** ($\ce{H3N^+-CHR-COO^-}$) near neutral $\mathrm{pH}$ and explain their salt-like high melting points.`,
-        String.raw`Calculate the **isoelectric point ($\mathrm{p}I$)** for neutral amino acids ($\mathrm{p}I = \dfrac{\mathrm{p}K_{a1} + \mathrm{p}K_{a2}}{2}$) and acidic/basic side-chain amino acids (averaging the two $\mathrm{p}K_a$ values flanking the neutral zwitterion!).`,
+        String.raw`Calculate the **isoelectric point ($\mathrm{p}I$)** for neutral amino acids ($\mathrm{p}I = \dfrac{\mathrm{p}K_{a1} + \mathrm{p}K_{a2}}{2}$) and acidic/basic side-chain amino acids (averaging the two $\mathrm{p}K_a$ values flanking the neutral zwitterion.).`,
         String.raw`Draw planar resonance-stabilized **peptide (amide) bonds** ($\sim 40\%$ $\ce{C=N}$ double-bond character) linking N-terminus to C-terminus.`,
       ],
       overviewTex: String.raw`Proteins are linear polyamides assembled from $20$ chiral $\mathrm{L}$-$\alpha$-amino acids. Because each monomer carries both an acidic carboxylic acid ($\mathrm{p}K_{a1}\approx 2$) and a basic amine ($\mathrm{p}K_{a2}\approx 9.5$), amino acids exist in blood and water as net-neutral **zwitterions** whose zero-migration **isoelectric point** $\mathrm{p}I$ separates them cleanly via electrophoresis and ion-exchange chromatography.`,
@@ -42,7 +42,7 @@ const chapter: ChemChapterGroup = {
 \begin{equation}
 \mathrm{p}I = \dfrac{\mathrm{p}K_a(\text{low}) + \mathrm{p}K_a(\text{high})}{2},
 \end{equation}
-where for **acidic** (Asp, Glu: $+1 \to 0 \to -1 \to -2$) or **basic** (Lys, Arg, His: $+2 \to +1 \to 0 \to -1$) side chains, you MUST average strictly the **two $\mathrm{p}K_a$ values that bracket the zero-charge species**!
+where for **acidic** (Asp, Glu: $+1 \to 0 \to -1 \to -2$) or **basic** (Lys, Arg, His: $+2 \to +1 \to 0 \to -1$) side chains, you MUST average strictly the **two $\mathrm{p}K_a$ values that bracket the zero-charge species**.
 
 In polypeptides, $\mathrm{N}$ lone-pair delocalization into $\ce{C=O}$ creates a planar **trans** peptide bond ($\omega = 180^\circ$) with restricted $\ce{C-N}$ rotation, setting the rigid backbone for protein folding.`,
         },
@@ -81,7 +81,7 @@ If a mixture of all three is buffered at $\mathrm{pH} = 6.00$ in an electric fie
         {
           name: 'Isoelectric Point Formula',
           formulaTex: String.raw`\mathrm{p}I = \dfrac{\mathrm{p}K_a(\text{into }0) + \mathrm{p}K_a(\text{out of }0)}{2}`,
-          conditionNote: 'Average ONLY the two pK_a values bracketing the neutral (net charge 0) species!',
+          conditionNote: 'Average ONLY the two pK_a values bracketing the neutral (net charge 0) species.',
         },
       ],
       commonMistakes: [
@@ -117,8 +117,8 @@ If a mixture of all three is buffered at $\mathrm{pH} = 6.00$ in an electric fie
 \begin{equation}
 \dfrac{1}{v_0} = \left(\dfrac{K_M}{V_{\max}}\right)\dfrac{1}{[\ce{S}]} + \dfrac{1}{V_{\max}}.
 \end{equation}
-- **Competitive inhibitor** (binds active site $\ce{E}$): raises apparent $K_M$ ($K_M^{\mathrm{app}} = \alpha K_M$), leaves **$V_{\max}$ unchanged** (lines intersect on the $y$-axis!).
-- **Pure noncompetitive inhibitor** (binds both $\ce{E}$ and $\ce{ES}$ equally): lowers $V_{\max}^{\mathrm{app}} = \dfrac{V_{\max}}{\alpha'}$, leaves **$K_M$ unchanged** (lines intersect on the $x$-axis!).
+- **Competitive inhibitor** (binds active site $\ce{E}$): raises apparent $K_M$ ($K_M^{\mathrm{app}} = \alpha K_M$), leaves **$V_{\max}$ unchanged** (lines intersect on the $y$-axis.).
+- **Pure noncompetitive inhibitor** (binds both $\ce{E}$ and $\ce{ES}$ equally): lowers $V_{\max}^{\mathrm{app}} = \dfrac{V_{\max}}{\alpha'}$, leaves **$K_M$ unchanged** (lines intersect on the $x$-axis.).
 
 In cyclic hexoses, flipping $\mathrm{C1}$ hydroxyl configuration ($\alpha$-axial vs. $\beta$-equatorial) interconverts in water via open-chain aldehyde (**mutarotation**), locking $\beta$-$\ce{D}$-glucose into flat hydrogen-bonded **cellulose** sheets vs. helical digestible **amylose**.`,
         },
@@ -135,7 +135,7 @@ $$k_{\mathrm{cat}} = \dfrac{V_{\max}}{[\ce{E}]_{\mathrm{tot}}} = \dfrac{4.0\time
 (b) At $[\ce{S}] = 5.0\times 10^{-4}\;\mathrm{M}$:
 - **Uninhibited:** $v_0 = \dfrac{(4.0\times 10^{-5})(5.0\times 10^{-4})}{5.0\times 10^{-4} + 5.0\times 10^{-4}} = \dfrac{1}{2}V_{\max} = 2.0\times 10^{-5}\;\mathrm{M\cdot s^{-1}}$.
 - **Inhibited ($K_M^{\mathrm{app}} = 1.50\times 10^{-3}\;\mathrm{M}$):**
-  $$v_0^{\mathrm{inh}} = \dfrac{(4.0\times 10^{-5})(5.0\times 10^{-4})}{1.50\times 10^{-3} + 5.0\times 10^{-4}} = 1.0\times 10^{-5}\;\mathrm{M\cdot s^{-1}}\;(50\%\text{ drop!}).$$`,
+  $$v_0^{\mathrm{inh}} = \dfrac{(4.0\times 10^{-5})(5.0\times 10^{-4})}{1.50\times 10^{-3} + 5.0\times 10^{-4}} = 1.0\times 10^{-5}\;\mathrm{M\cdot s^{-1}}\;(50\%\text{ drop}).$$`,
         },
       ],
       practiceProblems: [
@@ -200,13 +200,13 @@ Cellular metabolism powers endergonic steps by coupling them chemically to $\ce{
           number: 'Example 28.3.1',
           title: 'Chargaff Base Composition, Melting Point & Cellular ATP Phosphorylation Potential',
           promptTex: String.raw`(a) A bacterial double-stranded $\ce{DNA}$ genome contains $22.0\;\mathrm{mol}\%$ adenine ($\mathrm{A}$). Compute the percentages of $\mathrm{T}$, $\mathrm{G}$, and $\mathrm{C}$, and write the complementary strand to $5'\text{-}\ce{ATGCCTGA}\text{-}3'$. (b) In a resting hepatocyte at $310\;\mathrm{K}$ ($37^\circ\mathrm{C}$), $[\ce{ATP}] = 3.5\;\mathrm{mM}$, $[\ce{ADP}] = 1.2\;\mathrm{mM}$, and $[\ce{P_i}] = 5.0\;\mathrm{mM}$. Using $\Delta G^{\circ\prime} = -30.5\;\mathrm{kJ\cdot mol^{-1}}$, calculate the actual cellular free energy $\Delta G'$ of $\ce{ATP}$ hydrolysis.`,
-          stepsNote: String.raw`In (b), remember standard biochemical state defines $1\;\mathrm{M}$ concentrations for $\ce{ATP, ADP, P_i}$ (convert $\mathrm{mM}$ to $\mathrm{M}$!).`,
+          stepsNote: String.raw`In (b), remember standard biochemical state defines $1\;\mathrm{M}$ concentrations for $\ce{ATP, ADP, P_i}$ (convert $\mathrm{mM}$ to $\mathrm{M}$.).`,
           solutionTex: String.raw`(a) By Chargaff's rules: $\%T = \%A = 22.0\%$; remaining $100\% - 44.0\% = 56.0\%$ splits evenly: $\%G = \%C = 28.0\%$.
 Antiparallel complementary strand:
 $$3'\text{-}\ce{TACGGACT}\text{-}5' \iff 5'\text{-}\ce{TCAGGCAT}\text{-}3'.$$
 (b) Reaction quotient $Q' = \dfrac{[\ce{ADP}][\ce{P_i}]}{[\ce{ATP}]} = \dfrac{(1.2\times 10^{-3})(5.0\times 10^{-3})}{3.5\times 10^{-3}} = 1.71\times 10^{-3}$:
 $$\Delta G' = -30.5 + \left(\dfrac{8.3145\times 310}{1000}\right)\ln(1.71\times 10^{-3}) = -30.5 + 2.578(-6.369) = -46.9\;\mathrm{kJ\cdot mol^{-1}}$$
-(far more negative than standard $-30.5\;\mathrm{kJ\cdot mol^{-1}}$ because cells keep $[\ce{ATP}] \gg [\ce{ADP}][\ce{P_i}]$!).`,
+(far more negative than standard $-30.5\;\mathrm{kJ\cdot mol^{-1}}$ because cells keep $[\ce{ATP}] \gg [\ce{ADP}][\ce{P_i}]$.).`,
         },
       ],
       practiceProblems: [
@@ -234,7 +234,7 @@ $$\Delta G' = -30.5 + \left(\dfrac{8.3145\times 310}{1000}\right)\ln(1.71\times 
       ],
       commonMistakes: [
         'Forgetting to reverse the 5′→3′ strand orientation when writing a complementary DNA or mRNA sequence.',
-        'Leaving mM units inside Q′ when evaluating ΔG′ for ATP hydrolysis (leaving a missing 10^-3 factor!).',
+        'Leaving mM units inside Q′ when evaluating ΔG′ for ATP hydrolysis (leaving a missing 10^-3 factor).',
       ],
     },
   ],

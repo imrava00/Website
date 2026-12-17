@@ -18,7 +18,7 @@ const chapter: ChemChapterGroup = {
         String.raw`Convert cleanly between **molar solubility** $s$ ($\mathrm{mol\cdot L^{-1}}$) and $K_{\mathrm{sp}} = (as)^a(bs)^b = a^a b^b s^{a+b}$ across $1:1$, $1:2$, $1:3$, and $2:3$ salts.`,
         String.raw`Predict precipitate formation upon mixing solutions via the **ion product** $Q_{\mathrm{sp}}$ vs. $K_{\mathrm{sp}}$.`,
       ],
-      overviewTex: String.raw`Even "insoluble" ionic solids establish a dynamic saturated equilibrium with their aqueous ions governed by the **solubility product** $K_{\mathrm{sp}}$. Because $K_{\mathrm{sp}}$ omits the pure solid, comparing $Q_{\mathrm{sp}}$ after dilution against $K_{\mathrm{sp}}$ immediately forecasts whether crystallization occurs, while comparing $s$ directly between salts requires matching the stoichiometry exponent $a+b$!`,
+      overviewTex: String.raw`Even "insoluble" ionic solids establish a dynamic saturated equilibrium with their aqueous ions governed by the **solubility product** $K_{\mathrm{sp}}$. Because $K_{\mathrm{sp}}$ omits the pure solid, comparing $Q_{\mathrm{sp}}$ after dilution against $K_{\mathrm{sp}}$ immediately forecasts whether crystallization occurs, while comparing $s$ directly between salts requires matching the stoichiometry exponent $a+b$.`,
       lectureBlocks: [
         {
           id: 'chem-18-1-ksp',
@@ -32,7 +32,7 @@ K_{\mathrm{sp}} = [\ce{M^{z+}}]^a [\ce{X^{y-}}]^b = a^a b^b\, s^{a+b}.
 - **$1:3$ ($\ce{Fe(OH)3}$):** $K_{\mathrm{sp}} = s(3s)^3 = 27s^4 \implies s = \left(\dfrac{K_{\mathrm{sp}}}{27}\right)^{1/4}$.
 - **$2:3$ ($\ce{Ca3(PO4)2}$):** $K_{\mathrm{sp}} = (3s)^3(2s)^2 = 108s^5$.
 
-Notice you can compare $K_{\mathrm{sp}}$ directly ONLY for salts of **identical stoichiometry** ($a+b$); otherwise solve for $s$!`,
+Notice you can compare $K_{\mathrm{sp}}$ directly ONLY for salts of **identical stoichiometry** ($a+b$); otherwise solve for $s$.`,
         },
       ],
       workedExamples: [
@@ -45,11 +45,11 @@ Notice you can compare $K_{\mathrm{sp}}$ directly ONLY for salts of **identical 
           solutionTex: String.raw`(a) Solving $s$ for each:
 - $s(\ce{AgCl}) = \sqrt{1.8\times 10^{-10}} = 1.34\times 10^{-5}\;\mathrm{M}$.
 - $s(\ce{Ag2CrO4}) = \left(\dfrac{1.1\times 10^{-12}}{4}\right)^{1/3} = 6.50\times 10^{-5}\;\mathrm{M}$.
-Despite its smaller $K_{\mathrm{sp}}$, **$\ce{Ag2CrO4}$ is nearly $5\times$ more soluble** in pure water!
+Despite its smaller $K_{\mathrm{sp}}$, **$\ce{Ag2CrO4}$ is nearly $5\times$ more soluble** in pure water.
 
 (b) Diluted concentrations in $100.0\;\mathrm{mL}$: $[\ce{Pb^{2+}}]_0 = 1.0\times 10^{-3}\;\mathrm{M}$, $[\ce{I^-}]_0 = 3.0\times 10^{-3}\;\mathrm{M}$.
 $$Q_{\mathrm{sp}} = [\ce{Pb^{2+}}][\ce{I^-}]^2 = (1.0\times 10^{-3})(3.0\times 10^{-3})^2 = 9.0\times 10^{-9} < K_{\mathrm{sp}}\;(9.8\times 10^{-9}).$$
-Because $Q_{\mathrm{sp}} < K_{\mathrm{sp}}$, **no precipitate forms**!`,
+Because $Q_{\mathrm{sp}} < K_{\mathrm{sp}}$, **no precipitate forms**.`,
         },
       ],
       practiceProblems: [
@@ -67,7 +67,7 @@ Because $Q_{\mathrm{sp}} < K_{\mathrm{sp}}$, **no precipitate forms**!`,
         {
           name: 'General K_sp – Solubility Relation',
           formulaTex: String.raw`K_{\mathrm{sp}} = a^a b^b \, s^{a+b} \quad (\ce{M_aX_b})`,
-          conditionNote: 'For 1:2/2:1 salts, K_sp = 4s^3; NEVER double s again inside (2s)^2 if you already used 4s^3!',
+          conditionNote: 'For 1:2/2:1 salts, K_sp = 4s^3; NEVER double s again inside (2s)^2 if you already used 4s^3.',
         },
       ],
       commonMistakes: [
@@ -113,13 +113,13 @@ By contrast, $\ce{AgCl}$, $\ce{AgBr}$, $\ce{AgI}$, and $\ce{BaSO4}$ contain negl
           stepsNote: String.raw`In (b), find $[\ce{Ag^+}]$ required to trigger $\ce{AgCl}$, then compute residual $[\ce{I^-}]$ at that exact $[\ce{Ag^+}]$.`,
           solutionTex: String.raw`(a) Let $s' = [\ce{Pb^{2+}}]$; then $[\ce{I^-}] = 0.10 + 2s' \approx 0.10\;\mathrm{M}$:
 $$s'(0.10)^2 = 9.8\times 10^{-9} \implies s' = 9.8\times 10^{-7}\;\mathrm{M}$$
-(a $>1300\times$ drop from pure water's $s = 1.35\times 10^{-3}\;\mathrm{M}$!).
+(a $>1300\times$ drop from pure water's $s = 1.35\times 10^{-3}\;\mathrm{M}$.).
 
 (b) Threshold $[\ce{Ag^+}]$ to initiate $\ce{AgCl}$ precipitation:
 $$[\ce{Ag^+}]_{\ce{AgCl}} = \dfrac{1.8\times 10^{-10}}{0.050} = 3.6\times 10^{-9}\;\mathrm{M}.$$
 Residual $[\ce{I^-}]$ at that moment:
 $$[\ce{I^-}]_{\mathrm{rem}} = \dfrac{8.5\times 10^{-17}}{3.6\times 10^{-9}} = 2.36\times 10^{-8}\;\mathrm{M} \implies \%\;\ce{I^-}\;\text{left} = \dfrac{2.36\times 10^{-8}}{0.050}\times 100\% = 4.7\times 10^{-5}\%$$
-($99.99995\%$ of iodide separates cleanly before a single crystal of $\ce{AgCl}$ forms!).`,
+($99.99995\%$ of iodide separates cleanly before a single crystal of $\ce{AgCl}$ forms.).`,
         },
       ],
       practiceProblems: [
@@ -130,7 +130,7 @@ $$[\ce{I^-}]_{\mathrm{rem}} = \dfrac{8.5\times 10^{-17}}{3.6\times 10^{-9}} = 2.
           difficulty: 'Foundational',
           promptTex: String.raw`Compute the molar solubility of $\ce{Mg(OH)2}$ ($K_{\mathrm{sp}} = 5.6\times 10^{-12}$) buffered at $\mathrm{pH} = 9.00$.`,
           hintTex: String.raw`At buffered $\mathrm{pH} = 9.00$, $[\ce{OH^-}]$ is fixed at $1.0\times 10^{-5}\;\mathrm{M}$.`,
-          solutionTex: String.raw`$$[\ce{Mg^{2+}}] = \dfrac{5.6\times 10^{-12}}{(1.0\times 10^{-5})^2} = 5.6\times 10^{-2}\;\mathrm{M}\quad (500\times\text{ more soluble than pure water!}).$$`,
+          solutionTex: String.raw`$$[\ce{Mg^{2+}}] = \dfrac{5.6\times 10^{-12}}{(1.0\times 10^{-5})^2} = 5.6\times 10^{-2}\;\mathrm{M}\quad (500\times\text{ more soluble than pure water}).$$`,
         },
       ],
       formulaSheet: [
@@ -166,7 +166,7 @@ $$[\ce{I^-}]_{\mathrm{rem}} = \dfrac{8.5\times 10^{-17}}{3.6\times 10^{-9}} = 2.
 \begin{equation}
 \ce{MX(s) + n L(aq) <=> [ML_n]^+(aq) + X^-(aq)}, \qquad K_{\mathrm{net}} = K_{\mathrm{sp}} \cdot K_f.
 \end{equation}
-Because $K_f$ is enormous ($10^7\text{–}10^{30}$), start equilibrium algebra by converting nearly all initial $\ce{M^{z+}}$ into $[\ce{ML_n}]^{z+}$ first, then solve backward for trace free $[\ce{M^{z+}}]$ via $K_d = \dfrac{1}{K_f}$!
+Because $K_f$ is very large ($10^7\text{–}10^{30}$), start equilibrium algebra by converting nearly all initial $\ce{M^{z+}}$ into $[\ce{ML_n}]^{z+}$ first, then solve backward for trace free $[\ce{M^{z+}}]$ via $K_d = \dfrac{1}{K_f}$.
 
 Similarly, amphoteric hydroxides ($\ce{Al(OH)3}$, $\ce{Zn(OH)2}$, $\ce{Cr(OH)3}$) dissolve at low $\mathrm{pH}$ as $\ce{M^{3+}}$ and at high $\mathrm{pH}$ as hydroxo anions $[\ce{Al(OH)4}]^-$ or $[\ce{Zn(OH)4}]^{2-}$.`,
         },
@@ -182,11 +182,11 @@ Similarly, amphoteric hydroxides ($\ce{Al(OH)3}$, $\ce{Zn(OH)2}$, $\ce{Cr(OH)3}$
 $$K_{\mathrm{net}} = (1.8\times 10^{-10})(1.6\times 10^7) = 2.88\times 10^{-3} = \dfrac{s^2}{(1.0 - 2s)^2}.$$
 Taking the square root:
 $$\dfrac{s}{1.0 - 2s} = \sqrt{2.88\times 10^{-3}} = 0.0537 \implies s = \dfrac{0.0537}{1 + 2(0.0537)} = 0.0485\;\mathrm{M}.$$
-Solubility jumps $>3600\times$!
+Solubility jumps $>3600\times$.
 
 For **$\ce{AgI}$**:
 $$K_{\mathrm{net}} = (8.5\times 10^{-17})(1.6\times 10^7) = 1.36\times 10^{-9} \implies s \approx \sqrt{1.36\times 10^{-9}} = 3.7\times 10^{-5}\;\mathrm{M},$$
-so $\ce{AgI}$ remains virtually insoluble in $1.0\;\mathrm{M}\;\ce{NH3}$, enabling clean separation of $\ce{Cl^-}$ from $\ce{I^-}$!`,
+so $\ce{AgI}$ remains virtually insoluble in $1.0\;\mathrm{M}\;\ce{NH3}$, enabling clean separation of $\ce{Cl^-}$ from $\ce{I^-}$.`,
         },
       ],
       practiceProblems: [

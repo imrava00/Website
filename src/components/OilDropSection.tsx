@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ToolChapterKicker } from './ToolChapterKicker';
+import { ToolChapterKicker, ToolLectureLinks } from './ToolChapterKicker';
 import { CheckCircle2, Pause, Play, Plus, RotateCcw, Zap } from 'lucide-react';
 import { KatexInline } from './KatexInline';
 import { OilDropViewer3D } from './OilDropViewer3D';
@@ -145,6 +145,7 @@ export function OilDropSection() {
           Stokes&apos; law, then tune the plate voltage to suspend the charged oil droplet and
           observe quantization in integer multiples of <KatexInline tex="e" />.
         </p>
+        <ToolLectureLinks toolId="oil-drop" />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

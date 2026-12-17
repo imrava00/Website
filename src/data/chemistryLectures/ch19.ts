@@ -46,7 +46,7 @@ When two sequential reduction steps of the same element ($n_1$ electrons at $E_1
 \begin{equation}
 E_3^\circ = \dfrac{n_1 E_1^\circ + n_2 E_2^\circ}{n_1 + n_2}.
 \end{equation}
-Never simply average or add half-cell reduction potentials unless $n_1 = n_2$ (and in a full balanced redox cell, electrons cancel!).`,
+Never simply average or add half-cell reduction potentials unless $n_1 = n_2$ (and in a full balanced redox cell, electrons cancel).`,
         },
       ],
       workedExamples: [
@@ -119,7 +119,7 @@ $$E^\circ(\ce{Fe^{3+}/Fe}) = \dfrac{1(+0.771) + 2(-0.447)}{1 + 2} = \dfrac{-0.12
         String.raw`Measure $K_{\mathrm{sp}}$ or unknown $\mathrm{pH}$ potentiometrically from cell voltages.`,
         String.raw`Read **Pourbaix ($E_{\mathrm{SHE}}\text{–}\mathrm{pH}$) diagrams**: vertical pH-only boundaries, horizontal redox-only boundaries, and sloped $E = E^\circ - \dfrac{0.05916\,m}{n}\mathrm{pH}$ lines alongside water's stability window.`,
       ],
-      overviewTex: String.raw`Dividing $\Delta_{\mathrm{r}} G = \Delta_{\mathrm{r}} G^\circ + RT\ln Q$ by $-nF$ produces the **Nernst equation**, turning any galvanic cell into a sensitive chemical probe of ion activity, $K_{\mathrm{sp}}$, and $\mathrm{pH}$ (the glass $\mathrm{pH}$ meter!). Plotting Nernst boundaries involving $\ce{H^+}$ on an $E_{\mathrm{SHE}}\text{–}\mathrm{pH}$ **Pourbaix diagram** maps metal **corrosion**, **passivation**, and **immunity** across aqueous environments.`,
+      overviewTex: String.raw`Dividing $\Delta_{\mathrm{r}} G = \Delta_{\mathrm{r}} G^\circ + RT\ln Q$ by $-nF$ produces the **Nernst equation**, turning any galvanic cell into a sensitive chemical probe of ion activity, $K_{\mathrm{sp}}$, and $\mathrm{pH}$ (the glass $\mathrm{pH}$ meter.). Plotting Nernst boundaries involving $\ce{H^+}$ on an $E_{\mathrm{SHE}}\text{–}\mathrm{pH}$ **Pourbaix diagram** maps metal **corrosion**, **passivation**, and **immunity** across aqueous environments.`,
       lectureBlocks: [
         {
           id: 'chem-19-2-nernst-pourbaix',
