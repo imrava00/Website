@@ -576,14 +576,14 @@ export function SlaterShieldingSection() {
               <table className="w-full text-left text-[11px] tabular-nums">
                 <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                   <tr>
-                    <th className="py-1.5 pr-2 font-semibold">Group</th>
-                    <th className="px-2 py-1.5 font-semibold text-right">
+                    <th className="py-2 pr-2 font-semibold">Group</th>
+                    <th className="px-2 py-2 font-semibold text-right">
                       <KatexInline tex="N_i" />
                     </th>
-                    <th className="px-2 py-1.5 font-semibold text-right">
+                    <th className="px-2 py-2 font-semibold text-right">
                       <KatexInline tex="s_i" />
                     </th>
-                    <th className="py-1.5 pl-2 font-semibold text-right">
+                    <th className="py-2 pl-2 font-semibold text-right">
                       <KatexInline tex="\Delta\sigma_i" />
                     </th>
                   </tr>
@@ -596,16 +596,16 @@ export function SlaterShieldingSection() {
                         row.group.id === activeGroupId ? 'bg-blue-50/70 font-semibold dark:bg-blue-950/40' : ''
                       }
                     >
-                      <td className="py-1.5 pr-2 text-slate-800 dark:text-slate-200">
+                      <td className="py-2 pr-2 text-slate-800 dark:text-slate-200">
                         <KatexInline tex={row.group.tex} />
                       </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
+                      <td className="px-2 py-2 text-right font-mono text-slate-600 dark:text-slate-400">
                         {row.shieldingCount}
                       </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
+                      <td className="px-2 py-2 text-right font-mono text-slate-600 dark:text-slate-400">
                         {row.weight.toFixed(2)}
                       </td>
-                      <td className="py-1.5 pl-2 text-right font-mono text-slate-900 dark:text-slate-100">
+                      <td className="py-2 pl-2 text-right font-mono text-slate-900 dark:text-slate-100">
                         {row.contribution.toFixed(2)}
                       </td>
                     </tr>
@@ -613,10 +613,10 @@ export function SlaterShieldingSection() {
                 </tbody>
                 <tfoot className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
                   <tr>
-                    <td colSpan={3} className="py-1.5 pr-2">
+                    <td colSpan={3} className="py-2 pr-2">
                       Total Screening <KatexInline tex="\sigma" />
                     </td>
-                    <td className="py-1.5 pl-2 text-right font-mono text-blue-700 dark:text-blue-400">
+                    <td className="py-2 pl-2 text-right font-mono text-blue-700 dark:text-blue-400">
                       {analysis.sigma.toFixed(2)}
                     </td>
                   </tr>
@@ -945,17 +945,17 @@ export function SlaterShieldingSection() {
                 <table className="w-full text-left text-xs tabular-nums">
                   <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400">
                     <tr>
-                      <th className="py-1.5 pr-2 font-semibold">Ion</th>
-                      <th className="px-2 py-1.5 font-semibold text-right">
+                      <th className="py-2 pr-2 font-semibold">Ion</th>
+                      <th className="px-2 py-2 font-semibold text-right">
                         <KatexInline tex="Z" />
                       </th>
-                      <th className="px-2 py-1.5 font-semibold text-right">
+                      <th className="px-2 py-2 font-semibold text-right">
                         <KatexInline tex="\sigma" />
                       </th>
-                      <th className="px-2 py-1.5 font-semibold text-right">
+                      <th className="px-2 py-2 font-semibold text-right">
                         <KatexInline tex="Z_{\mathrm{eff}}" />
                       </th>
-                      <th className="py-1.5 pl-2 font-semibold text-right">
+                      <th className="py-2 pl-2 font-semibold text-right">
                         <KatexInline tex="\langle r \rangle\;(\mathrm{pm})" />
                       </th>
                     </tr>
@@ -975,19 +975,19 @@ export function SlaterShieldingSection() {
                             isActive ? 'bg-blue-50 font-semibold dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-900'
                           }`}
                         >
-                          <td className="py-1.5 pr-2 text-slate-900 dark:text-slate-100">
+                          <td className="py-2 pr-2 text-slate-900 dark:text-slate-100">
                             <KatexInline tex={row.ionTex} />
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
+                          <td className="px-2 py-2 text-right font-mono text-slate-600 dark:text-slate-400">
                             {row.z}
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-slate-600 dark:text-slate-400">
+                          <td className="px-2 py-2 text-right font-mono text-slate-600 dark:text-slate-400">
                             {row.sigma.toFixed(2)}
                           </td>
-                          <td className="px-2 py-1.5 text-right font-mono text-blue-700 dark:text-blue-400">
+                          <td className="px-2 py-2 text-right font-mono text-blue-700 dark:text-blue-400">
                             {row.zEff.toFixed(2)}
                           </td>
-                          <td className="py-1.5 pl-2 text-right font-mono text-emerald-700 dark:text-emerald-400">
+                          <td className="py-2 pl-2 text-right font-mono text-emerald-700 dark:text-emerald-400">
                             {row.radiusPm.toFixed(1)}
                           </td>
                         </tr>

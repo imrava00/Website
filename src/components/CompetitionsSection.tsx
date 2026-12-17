@@ -197,13 +197,13 @@ export function CompetitionsSection() {
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                  <th className="px-5 py-3">Year</th>
-                  <th className="px-5 py-3">Olympiad</th>
-                  <th className="px-5 py-3">Subject</th>
-                  <th className="px-4 py-3 text-center whitespace-nowrap">Absolute</th>
-                  <th className="px-4 py-3 text-center">Gold</th>
-                  <th className="px-4 py-3 text-center">Silver</th>
-                  <th className="px-4 py-3 text-center">Bronze</th>
+                  <th className="px-5 py-3.5">Year</th>
+                  <th className="px-5 py-3.5">Olympiad</th>
+                  <th className="px-5 py-3.5">Subject</th>
+                  <th className="px-4 py-3.5 text-center whitespace-nowrap">Absolute</th>
+                  <th className="px-4 py-3.5 text-center">Gold</th>
+                  <th className="px-4 py-3.5 text-center">Silver</th>
+                  <th className="px-4 py-3.5 text-center">Bronze</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -219,20 +219,20 @@ export function CompetitionsSection() {
                       key={`${row.year}-${row.competition}`}
                       className="hover:bg-slate-50/70 transition-colors dark:hover:bg-slate-800/50"
                     >
-                      <td className="px-5 py-3.5 font-mono text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap dark:text-slate-300">
+                      <td className="px-5 py-4 font-mono text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap dark:text-slate-300">
                         {row.year}
                       </td>
-                      <td className="px-5 py-3.5">
+                      <td className="px-5 py-4">
                         <p className="font-medium text-slate-900 dark:text-slate-100">{row.competition}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">{row.fullName}</p>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-600 whitespace-nowrap dark:text-slate-300">
+                      <td className="px-5 py-4 text-xs text-slate-600 whitespace-nowrap dark:text-slate-300">
                         {row.tier} · {row.discipline}
                       </td>
                       {cells.map((count, idx) => (
                         <td
                           key={idx}
-                          className={`px-4 py-3.5 text-center font-mono text-sm tabular-nums ${
+                          className={`px-4 py-4 text-center font-mono text-sm tabular-nums ${
                             count ? 'font-semibold text-slate-900 dark:text-slate-100' : 'text-slate-300 dark:text-slate-600'
                           }`}
                         >

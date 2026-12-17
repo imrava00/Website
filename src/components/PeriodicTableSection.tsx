@@ -401,7 +401,7 @@ export function PeriodicTableSection() {
                 ))}
               </div>
 
-              <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] grid-rows-[repeat(10,minmax(56px,auto))] gap-1">
+              <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] grid-rows-[repeat(10,minmax(62px,auto))] gap-1">
                 {ELEMENTS.map((el) => {
                   const isMatch = matchingNumbers.has(el.number);
                   const isSelected = el.number === selectedNumber;
@@ -418,7 +418,7 @@ export function PeriodicTableSection() {
                       }}
                       aria-label={`${el.name}, atomic number ${el.number}, symbol ${el.symbol}`}
                       aria-pressed={isSelected}
-                      className={`group relative flex flex-col justify-between rounded-md border p-1 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-700 ${style.bg} ${style.border} ${style.text} ${
+                      className={`group relative flex flex-col justify-between rounded-md border px-1 py-1.5 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-700 ${style.bg} ${style.border} ${style.text} ${
                         isSelected
                           ? 'ring-2 ring-blue-700 ring-offset-1 z-10 shadow-sm dark:ring-blue-400 dark:ring-offset-slate-900'
                           : ''
@@ -450,7 +450,7 @@ export function PeriodicTableSection() {
                   type="button"
                   onClick={() => setActiveCategory('lanthanide')}
                   style={{ gridRow: 6, gridColumn: 3 }}
-                  className="flex flex-col items-center justify-center rounded-md border border-dashed border-orange-300 bg-orange-50/70 p-1 text-center text-orange-900 hover:bg-orange-100 transition-colors cursor-pointer dark:border-orange-700/80 dark:bg-orange-950/60 dark:text-orange-200 dark:hover:bg-orange-900/70"
+                  className="flex flex-col items-center justify-center rounded-md border border-dashed border-orange-300 bg-orange-50/70 px-1 py-1.5 text-center text-orange-900 hover:bg-orange-100 transition-colors cursor-pointer dark:border-orange-700/80 dark:bg-orange-950/60 dark:text-orange-200 dark:hover:bg-orange-900/70"
                 >
                   <span className="font-latex text-[11px] font-semibold tabular-nums">57–71</span>
                   <span className="text-[9px] font-medium">La–Lu</span>
@@ -459,7 +459,7 @@ export function PeriodicTableSection() {
                   type="button"
                   onClick={() => setActiveCategory('actinide')}
                   style={{ gridRow: 7, gridColumn: 3 }}
-                  className="flex flex-col items-center justify-center rounded-md border border-dashed border-stone-300 bg-stone-100/80 p-1 text-center text-stone-800 hover:bg-stone-200 transition-colors cursor-pointer dark:border-stone-600 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:bg-stone-800"
+                  className="flex flex-col items-center justify-center rounded-md border border-dashed border-stone-300 bg-stone-100/80 px-1 py-1.5 text-center text-stone-800 hover:bg-stone-200 transition-colors cursor-pointer dark:border-stone-600 dark:bg-stone-900/80 dark:text-stone-200 dark:hover:bg-stone-800"
                 >
                   <span className="font-latex text-[11px] font-semibold tabular-nums">89–103</span>
                   <span className="text-[9px] font-medium">Ac–Lr</span>

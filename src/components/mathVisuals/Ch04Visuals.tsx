@@ -725,29 +725,31 @@ function CalculusImproperGaussianVisual() {
   const gaussCapturedPct = Math.min(100, (gaussFinite / gaussExact) * 100);
 
   const pFinite = useMemo(() => {
-    if (Math.abs(pExp - 1) < 0.01) return Math.log(pBound);
+    if (Math.abs(pExp - 1) < 0.005) return Math.log(pBound);
     return (Math.pow(pBound, 1 - pExp) - 1) / (1 - pExp);
   }, [pExp, pBound]);
-  const pConvergent = pExp > 1;
+  const pConvergent = Number(pExp.toFixed(2)) > 1;
   const pExact = pConvergent ? 1 / (pExp - 1) : null;
 
   const width = 640;
-  const height = 286;
-  const pad = { top: 20, right: 24, bottom: 28, left: 48 };
+  const height = 296;
+  const pad = { top: 20, right: 24, bottom: 32, left: 48 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
   const xMin = mode === 'gaussian' ? -3.6 : 1.0;
-  const xMax = mode === 'gaussian' ? 3.6 : 16.0;
-  const yMax = mode === 'gaussian' ? 1.15 : 1.15;
+  const xMax = mode === 'gaussian' ? 3.6 : 30.0;
+  const yMax = 1.15;
 
   const scaleX = (x: number) => pad.left + ((x - xMin) / (xMax - xMin)) * plotW;
   const scaleY = (y: number) => pad.top + (1 - y / yMax) * plotH;
 
-  const { curvePath, fillPath } = useMemo(() => {
-    const steps = 120;
+  const { curvePath, fillPath, tailFillPath, refHarmonicPath } = useMemo(() => {
+    const steps = 160;
     const pts: string[] = [];
     const fillPts: string[] = [];
+    const tailPts: string[] = [];
+    const refPts: string[] = [];
     const fn =
       mode === 'gaussian'
         ? (x: number) => Math.exp(-alpha * x * x)
@@ -757,11 +759,14 @@ function CalculusImproperGaussianVisual() {
       const x = xMin + ((xMax - xMin) * i) / steps;
       const y = fn(x);
       pts.push(`${i === 0 ? 'M' : 'L'} ${scaleX(x).toFixed(1)} ${scaleY(y).toFixed(1)}`);
+      if (mode === 'p-integral') {
+        refPts.push(`${i === 0 ? 'M' : 'L'} ${scaleX(x).toFixed(1)} ${scaleY(1 / x).toFixed(1)}`);
+      }
     }
 
     const lo = mode === 'gaussian' ? -boundB : 1.0;
     const hi = mode === 'gaussian' ? boundB : Math.min(xMax, pBound);
-    const fSteps = 80;
+    const fSteps = 90;
     fillPts.push(`M ${scaleX(lo).toFixed(1)} ${scaleY(0).toFixed(1)}`);
     for (let i = 0; i <= fSteps; i += 1) {
       const x = lo + ((hi - lo) * i) / fSteps;
@@ -769,8 +774,26 @@ function CalculusImproperGaussianVisual() {
     }
     fillPts.push(`L ${scaleX(hi).toFixed(1)} ${scaleY(0).toFixed(1)} Z`);
 
-    return { curvePath: pts.join(' '), fillPath: fillPts.join(' ') };
+    if (mode === 'p-integral' && hi < xMax) {
+      tailPts.push(`M ${scaleX(hi).toFixed(1)} ${scaleY(0).toFixed(1)}`);
+      const tSteps = 50;
+      for (let i = 0; i <= tSteps; i += 1) {
+        const x = hi + ((xMax - hi) * i) / tSteps;
+        tailPts.push(`L ${scaleX(x).toFixed(1)} ${scaleY(fn(x)).toFixed(1)}`);
+      }
+      tailPts.push(`L ${scaleX(xMax).toFixed(1)} ${scaleY(0).toFixed(1)} Z`);
+    }
+
+    return {
+      curvePath: pts.join(' '),
+      fillPath: fillPts.join(' '),
+      tailFillPath: tailPts.join(' '),
+      refHarmonicPath: refPts.join(' '),
+    };
   }, [mode, alpha, boundB, pExp, pBound, xMin, xMax]);
+
+  const xTicks = mode === 'gaussian' ? [-3, -2, -1, 0, 1, 2, 3] : [1, 5, 10, 15, 20, 25, 30];
+  const yTicks = [0, 0.5, 1.0];
 
   return (
     <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -824,6 +847,32 @@ function CalculusImproperGaussianVisual() {
               aria-label="Improper integral truncated area and asymptotic tail"
               className="h-auto w-full select-none"
             >
+              {/* Grid lines & Y-axis ticks */}
+              {yTicks.map((yt) => (
+                <g key={yt}>
+                  {yt > 0 && (
+                    <line
+                      x1={pad.left}
+                      y1={scaleY(yt)}
+                      x2={width - pad.right}
+                      y2={scaleY(yt)}
+                      stroke="var(--diagram-grid)"
+                      strokeWidth={1}
+                    />
+                  )}
+                  <text
+                    x={pad.left - 8}
+                    y={scaleY(yt) + 3.5}
+                    textAnchor="end"
+                    fill="var(--diagram-muted)"
+                    fontSize={10.5}
+                  >
+                    {yt.toFixed(1)}
+                  </text>
+                </g>
+              ))}
+
+              {/* X-axis and Y-axis */}
               <line
                 x1={pad.left}
                 y1={scaleY(0)}
@@ -832,19 +881,145 @@ function CalculusImproperGaussianVisual() {
                 stroke="var(--diagram-faint)"
                 strokeWidth={1.1}
               />
-              {mode === 'gaussian' && (
-                <line
-                  x1={scaleX(0)}
-                  y1={pad.top}
-                  x2={scaleX(0)}
-                  y2={scaleY(0)}
-                  stroke="var(--diagram-faint)"
-                  strokeWidth={1.1}
+              <line
+                x1={mode === 'gaussian' ? scaleX(0) : pad.left}
+                y1={pad.top}
+                x2={mode === 'gaussian' ? scaleX(0) : pad.left}
+                y2={scaleY(0)}
+                stroke="var(--diagram-faint)"
+                strokeWidth={1.1}
+              />
+
+              {/* X-axis ticks */}
+              {xTicks.map((xt) => (
+                <g key={xt}>
+                  <line
+                    x1={scaleX(xt)}
+                    y1={scaleY(0)}
+                    x2={scaleX(xt)}
+                    y2={scaleY(0) + 4}
+                    stroke="var(--diagram-faint)"
+                    strokeWidth={1}
+                  />
+                  <text
+                    x={scaleX(xt)}
+                    y={scaleY(0) + 15}
+                    textAnchor="middle"
+                    fill="var(--diagram-muted)"
+                    fontSize={10.5}
+                  >
+                    {xt}
+                  </text>
+                </g>
+              ))}
+
+              {/* Uncaptured tail highlight (p-integral) */}
+              {tailFillPath && (
+                <path d={tailFillPath} fill="var(--diagram-amber)" fillOpacity={0.12} />
+              )}
+
+              {/* Captured finite-cutoff area */}
+              <path d={fillPath} fill="var(--diagram-blue)" fillOpacity={0.22} />
+
+              {/* Critical p=1 reference curve */}
+              {mode === 'p-integral' && refHarmonicPath && (
+                <path
+                  d={refHarmonicPath}
+                  fill="none"
+                  stroke="var(--diagram-rose)"
+                  strokeWidth={1.5}
+                  strokeDasharray="5 4"
+                  strokeOpacity={0.7}
                 />
               )}
-              <path d={fillPath} fill="var(--diagram-blue)" fillOpacity={0.22} />
+
+              {/* Main integrand curve */}
               <path d={curvePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+
+              {/* Cutoff markers */}
+              {mode === 'gaussian' ? (
+                <>
+                  {[-boundB, boundB].map((bx, idx) => (
+                    <g key={idx}>
+                      <line
+                        x1={scaleX(bx)}
+                        y1={pad.top + 6}
+                        x2={scaleX(bx)}
+                        y2={scaleY(0)}
+                        stroke="var(--diagram-emerald)"
+                        strokeWidth={1.8}
+                        strokeDasharray="4 4"
+                      />
+                      <circle
+                        cx={scaleX(bx)}
+                        cy={scaleY(Math.exp(-alpha * bx * bx))}
+                        r={3.5}
+                        fill="var(--diagram-emerald)"
+                      />
+                      <text
+                        x={scaleX(bx)}
+                        y={pad.top + 2}
+                        textAnchor="middle"
+                        fill="var(--diagram-emerald)"
+                        fontSize={10.5}
+                        fontWeight={600}
+                      >
+                        {bx < 0 ? `-B` : `B`}
+                      </text>
+                    </g>
+                  ))}
+                </>
+              ) : (
+                <g>
+                  <line
+                    x1={scaleX(pBound)}
+                    y1={pad.top + 6}
+                    x2={scaleX(pBound)}
+                    y2={scaleY(0)}
+                    stroke="var(--diagram-emerald)"
+                    strokeWidth={1.8}
+                    strokeDasharray="4 4"
+                  />
+                  <circle
+                    cx={scaleX(pBound)}
+                    cy={scaleY(Math.pow(pBound, -pExp))}
+                    r={3.5}
+                    fill="var(--diagram-emerald)"
+                  />
+                  <text
+                    x={Math.min(width - pad.right - 14, scaleX(pBound))}
+                    y={pad.top + 2}
+                    textAnchor="middle"
+                    fill="var(--diagram-emerald)"
+                    fontSize={10.5}
+                    fontWeight={600}
+                  >
+                    B = {pBound}
+                  </text>
+                </g>
+              )}
             </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 bg-blue-700 dark:bg-blue-400" />
+                Integrand <KatexInline tex={mode === 'gaussian' ? String.raw`e^{-\alpha x^2}` : String.raw`x^{-p}`} />
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-2.5 w-3.5 border border-blue-700/60 bg-blue-600/20 dark:border-blue-400/60 dark:bg-blue-400/20" />
+                Captured Area
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-emerald-700 dark:border-emerald-400" />
+                Cutoff <KatexInline tex={mode === 'gaussian' ? String.raw`\pm B` : String.raw`B`} />
+              </span>
+              {mode === 'p-integral' && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-rose-700 dark:border-rose-400" />
+                  Critical threshold <KatexInline tex="x^{-1}" />
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -1639,6 +1814,631 @@ function CalculusPolarCylindricalVisual() {
 }
 
 
+type MvtPresetId = 'cubic' | 'exp' | 'gibbs';
+
+interface MvtPreset {
+  id: MvtPresetId;
+  labelTex: string;
+  formulaTex: string;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  isConvexOnDomain: boolean;
+  f: (x: number) => number;
+  df: (x: number) => number;
+  findMvtC: (a: number, b: number, secant: number) => number;
+}
+
+const MVT_PRESETS: Record<MvtPresetId, MvtPreset> = {
+  cubic: {
+    id: 'cubic',
+    labelTex: String.raw`x^3 - 2x`,
+    formulaTex: String.raw`f(x) = x^3 - 2x, \qquad f'(c) = 3c^2 - 2 = \dfrac{f(b) - f(a)}{b - a}`,
+    xMin: -1.6,
+    xMax: 2.0,
+    yMin: -2.2,
+    yMax: 4.2,
+    isConvexOnDomain: false,
+    f: (x) => x * x * x - 2 * x,
+    df: (x) => 3 * x * x - 2,
+    findMvtC: (a, b, secant) => {
+      const targetC2 = (secant + 2) / 3;
+      if (targetC2 < 0) return 0.5 * (a + b);
+      const root = Math.sqrt(targetC2);
+      if (root > a && root < b) return root;
+      if (-root > a && -root < b) return -root;
+      return 0.5 * (a + b);
+    },
+  },
+  exp: {
+    id: 'exp',
+    labelTex: String.raw`e^{0.8x}`,
+    formulaTex: String.raw`f(x) = e^{0.8x}, \qquad f''(x) = 0.64 e^{0.8x} > 0 \;\text{(strictly convex)}`,
+    xMin: -0.6,
+    xMax: 2.2,
+    yMin: 0.4,
+    yMax: 6.0,
+    isConvexOnDomain: true,
+    f: (x) => Math.exp(0.8 * x),
+    df: (x) => 0.8 * Math.exp(0.8 * x),
+    findMvtC: (_a, _b, secant) => Math.log(Math.max(1e-6, secant / 0.8)) / 0.8,
+  },
+  gibbs: {
+    id: 'gibbs',
+    labelTex: String.raw`x\ln x`,
+    formulaTex: String.raw`\Delta_{\mathrm{mix}}\tilde{G}(x) = x\ln x + (1-x)\ln(1-x) \quad \text{or} \quad f(x) = x\ln x`,
+    xMin: 0.08,
+    xMax: 2.2,
+    yMin: -0.55,
+    yMax: 1.9,
+    isConvexOnDomain: true,
+    f: (x) => x * Math.log(x),
+    df: (x) => Math.log(x) + 1,
+    findMvtC: (_a, _b, secant) => Math.exp(secant - 1),
+  },
+};
+
+type NewtonPresetId = 'cubic-root' | 'cos-fixed' | 'vdw';
+
+interface NewtonPreset {
+  id: NewtonPresetId;
+  labelTex: string;
+  formulaTex: string;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  defaultX0: number;
+  exactRoot: number;
+  f: (x: number) => number;
+  df: (x: number) => number;
+}
+
+const NEWTON_PRESETS: Record<NewtonPresetId, NewtonPreset> = {
+  'cubic-root': {
+    id: 'cubic-root',
+    labelTex: String.raw`x^3 - x - 1 = 0`,
+    formulaTex: String.raw`f(x) = x^3 - x - 1, \qquad x_{n+1} = x_n - \dfrac{x_n^3 - x_n - 1}{3x_n^2 - 1}`,
+    xMin: 0.5,
+    xMax: 2.1,
+    yMin: -1.6,
+    yMax: 4.5,
+    defaultX0: 1.85,
+    exactRoot: 1.3247179572,
+    f: (x) => x * x * x - x - 1,
+    df: (x) => 3 * x * x - 1,
+  },
+  'cos-fixed': {
+    id: 'cos-fixed',
+    labelTex: String.raw`\cos x - x = 0`,
+    formulaTex: String.raw`f(x) = \cos x - x, \qquad x_{n+1} = x_n - \dfrac{\cos x_n - x_n}{-\sin x_n - 1}`,
+    xMin: -0.2,
+    xMax: 1.7,
+    yMin: -1.6,
+    yMax: 1.3,
+    defaultX0: 1.45,
+    exactRoot: 0.7390851332,
+    f: (x) => Math.cos(x) - x,
+    df: (x) => -Math.sin(x) - 1,
+  },
+  vdw: {
+    id: 'vdw',
+    labelTex: String.raw`e^{-x} - 0.35x = 0`,
+    formulaTex: String.raw`f(x) = e^{-x} - 0.35x, \qquad x_{n+1} = x_n - \dfrac{e^{-x_n} - 0.35x_n}{-e^{-x_n} - 0.35}`,
+    xMin: 0.0,
+    xMax: 2.2,
+    yMin: -0.75,
+    yMax: 1.15,
+    defaultX0: 0.25,
+    exactRoot: 1.073658195,
+    f: (x) => Math.exp(-x) - 0.35 * x,
+    df: (x) => -Math.exp(-x) - 0.35,
+  },
+};
+
+function CalculusMvtConvexityVisual() {
+  const [mode, setMode] = useState<'mvt' | 'newton'>('mvt');
+  const [mvtPreset, setMvtPreset] = useState<MvtPresetId>('exp');
+  const [leftFrac, setLeftFrac] = useState(0.18);
+  const [rightFrac, setRightFrac] = useState(0.84);
+  const [lambda, setLambda] = useState(0.5);
+
+  const [newtonPreset, setNewtonPreset] = useState<NewtonPresetId>('cubic-root');
+  const [x0, setX0] = useState(1.85);
+  const [iterCount, setIterCount] = useState(3);
+
+  const mCfg = MVT_PRESETS[mvtPreset];
+  const a = mCfg.xMin + Math.min(leftFrac, rightFrac - 0.16) * (mCfg.xMax - mCfg.xMin);
+  const b = mCfg.xMin + Math.max(rightFrac, leftFrac + 0.16) * (mCfg.xMax - mCfg.xMin);
+  const fa = mCfg.f(a);
+  const fb = mCfg.f(b);
+  const secant = (fb - fa) / (b - a);
+  const cMvt = Math.max(a + 1e-4, Math.min(b - 1e-4, mCfg.findMvtC(a, b, secant)));
+  const fc = mCfg.f(cMvt);
+  const xLam = (1 - lambda) * a + lambda * b;
+  const fLam = mCfg.f(xLam);
+  const chordLam = (1 - lambda) * fa + lambda * fb;
+
+  const nCfg = NEWTON_PRESETS[newtonPreset];
+  const clampedX0 = Math.max(nCfg.xMin + 0.05, Math.min(nCfg.xMax - 0.05, x0));
+  const newtonSteps = useMemo(() => {
+    const seq: Array<{ x: number; fx: number; nextX: number }> = [];
+    let curr = clampedX0;
+    for (let k = 0; k < iterCount; k += 1) {
+      const fx = nCfg.f(curr);
+      const dfx = nCfg.df(curr);
+      const safeDfx = Math.abs(dfx) < 1e-4 ? (dfx >= 0 ? 1e-4 : -1e-4) : dfx;
+      const nextX = curr - fx / safeDfx;
+      seq.push({ x: curr, fx, nextX });
+      curr = nextX;
+    }
+    return seq;
+  }, [nCfg, clampedX0, iterCount]);
+
+  const width = 640;
+  const height = 296;
+  const pad = { top: 20, right: 24, bottom: 28, left: 48 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const cfgXMin = mode === 'mvt' ? mCfg.xMin : nCfg.xMin;
+  const cfgXMax = mode === 'mvt' ? mCfg.xMax : nCfg.xMax;
+  const cfgYMin = mode === 'mvt' ? mCfg.yMin : nCfg.yMin;
+  const cfgYMax = mode === 'mvt' ? mCfg.yMax : nCfg.yMax;
+
+  const scaleX = (x: number) => pad.left + ((x - cfgXMin) / (cfgXMax - cfgXMin)) * plotW;
+  const scaleY = (y: number) => pad.top + (1 - (y - cfgYMin) / (cfgYMax - cfgYMin)) * plotH;
+  const clampY = (y: number) => Math.max(cfgYMin, Math.min(cfgYMax, y));
+
+  const curvePath = useMemo(() => {
+    const fn = mode === 'mvt' ? mCfg.f : nCfg.f;
+    const steps = 120;
+    const pts: string[] = [];
+    for (let i = 0; i <= steps; i += 1) {
+      const x = cfgXMin + ((cfgXMax - cfgXMin) * i) / steps;
+      const y = clampY(fn(x));
+      pts.push(`${i === 0 ? 'M' : 'L'} ${scaleX(x).toFixed(1)} ${scaleY(y).toFixed(1)}`);
+    }
+    return pts.join(' ');
+  }, [mode, mCfg, nCfg, cfgXMin, cfgXMax, cfgYMin, cfgYMax]);
+
+  const finalNewtonX =
+    newtonSteps.length > 0 ? newtonSteps[newtonSteps.length - 1].nextX : clampedX0;
+
+  return (
+    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-100 pb-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+            Interactive Graph · Mean Value Theorem, Convexity &amp; Newton Iteration
+          </p>
+          <span className="text-[13px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+            {mode === 'mvt' ? (
+              <>
+                <KatexInline tex={`c = ${cMvt.toFixed(3)}`} />
+              </>
+            ) : (
+              <>
+                Error <KatexInline tex="|x_n - r|" /> ={' '}
+                {Math.abs(finalNewtonX - nCfg.exactRoot).toExponential(2)}
+              </>
+            )}
+          </span>
+        </div>
+
+        <div className="mt-1.5 flex min-h-[3.25rem] flex-wrap items-center py-1 text-[15px] font-medium text-slate-900 dark:text-slate-100">
+          <KatexInline tex={mode === 'mvt' ? mCfg.formulaTex : nCfg.formulaTex} className="katex-wrap" />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <svg
+              viewBox={`0 0 ${width} ${height}`}
+              role="img"
+              aria-label="Mean Value Theorem secant and tangent geometry or Newton-Raphson root-finding tangents"
+              className="h-auto w-full select-none"
+            >
+              {cfgYMin <= 0 && cfgYMax >= 0 && (
+                <line
+                  x1={pad.left}
+                  y1={scaleY(0)}
+                  x2={width - pad.right}
+                  y2={scaleY(0)}
+                  stroke="var(--diagram-faint)"
+                  strokeWidth={1.1}
+                />
+              )}
+              {cfgXMin <= 0 && cfgXMax >= 0 && (
+                <line
+                  x1={scaleX(0)}
+                  y1={pad.top}
+                  x2={scaleX(0)}
+                  y2={height - pad.bottom}
+                  stroke="var(--diagram-faint)"
+                  strokeWidth={1.1}
+                />
+              )}
+
+              <path d={curvePath} fill="none" stroke="var(--diagram-blue)" strokeWidth={2.4} />
+
+              {mode === 'mvt' ? (
+                <>
+                  {/* Secant chord between a and b */}
+                  <line
+                    x1={scaleX(a)}
+                    y1={scaleY(clampY(fa))}
+                    x2={scaleX(b)}
+                    y2={scaleY(clampY(fb))}
+                    stroke="var(--diagram-amber)"
+                    strokeWidth={2}
+                    strokeDasharray="5 4"
+                  />
+
+                  {/* MVT parallel tangent at c */}
+                  {(() => {
+                    const halfSpan = (cfgXMax - cfgXMin) * 0.25;
+                    const tx1 = Math.max(cfgXMin, cMvt - halfSpan);
+                    const tx2 = Math.min(cfgXMax, cMvt + halfSpan);
+                    const ty1 = clampY(fc + secant * (tx1 - cMvt));
+                    const ty2 = clampY(fc + secant * (tx2 - cMvt));
+                    return (
+                      <line
+                        x1={scaleX(tx1)}
+                        y1={scaleY(ty1)}
+                        x2={scaleX(tx2)}
+                        y2={scaleY(ty2)}
+                        stroke="var(--diagram-emerald)"
+                        strokeWidth={2.2}
+                      />
+                    );
+                  })()}
+
+                  {/* Jensen vertical gap at x_lambda */}
+                  <line
+                    x1={scaleX(xLam)}
+                    y1={scaleY(clampY(fLam))}
+                    x2={scaleX(xLam)}
+                    y2={scaleY(clampY(chordLam))}
+                    stroke="var(--diagram-violet)"
+                    strokeWidth={1.6}
+                    strokeDasharray="3 3"
+                  />
+
+                  <circle cx={scaleX(a)} cy={scaleY(clampY(fa))} r={4.5} fill="var(--diagram-amber)" />
+                  <circle cx={scaleX(b)} cy={scaleY(clampY(fb))} r={4.5} fill="var(--diagram-amber)" />
+                  <circle
+                    cx={scaleX(cMvt)}
+                    cy={scaleY(clampY(fc))}
+                    r={5.5}
+                    fill="var(--diagram-emerald)"
+                    stroke="var(--diagram-surface)"
+                    strokeWidth={1.8}
+                  />
+                  <circle cx={scaleX(xLam)} cy={scaleY(clampY(fLam))} r={4} fill="var(--diagram-violet)" />
+                  <circle cx={scaleX(xLam)} cy={scaleY(clampY(chordLam))} r={4} fill="var(--diagram-violet)" />
+                </>
+              ) : (
+                <>
+                  {/* Exact root marker */}
+                  <circle
+                    cx={scaleX(nCfg.exactRoot)}
+                    cy={scaleY(0)}
+                    r={4.5}
+                    fill="var(--diagram-rose)"
+                    stroke="var(--diagram-surface)"
+                    strokeWidth={1.5}
+                  />
+
+                  {/* Newton tangent iterations */}
+                  {newtonSteps.map((st, idx) => {
+                    const xClamped = Math.max(cfgXMin, Math.min(cfgXMax, st.x));
+                    const nextClamped = Math.max(cfgXMin, Math.min(cfgXMax, st.nextX));
+                    const yClamped = clampY(st.fx);
+                    return (
+                      <g key={idx}>
+                        <line
+                          x1={scaleX(xClamped)}
+                          y1={scaleY(0)}
+                          x2={scaleX(xClamped)}
+                          y2={scaleY(yClamped)}
+                          stroke="var(--diagram-faint)"
+                          strokeWidth={1.1}
+                          strokeDasharray="3 3"
+                        />
+                        <line
+                          x1={scaleX(xClamped)}
+                          y1={scaleY(yClamped)}
+                          x2={scaleX(nextClamped)}
+                          y2={scaleY(0)}
+                          stroke={idx === 0 ? 'var(--diagram-amber)' : 'var(--diagram-emerald)'}
+                          strokeWidth={idx === 0 ? 1.9 : 1.7}
+                        />
+                        <circle
+                          cx={scaleX(xClamped)}
+                          cy={scaleY(yClamped)}
+                          r={4}
+                          fill={idx === 0 ? 'var(--diagram-amber)' : 'var(--diagram-emerald)'}
+                        />
+                        <circle
+                          cx={scaleX(nextClamped)}
+                          cy={scaleY(0)}
+                          r={3.5}
+                          fill="var(--diagram-emerald)"
+                        />
+                      </g>
+                    );
+                  })}
+                </>
+              )}
+            </svg>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-200/70 pt-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              {mode === 'mvt' ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-700 dark:border-amber-400" />
+                    Chord <KatexInline tex="(a, f(a)) \to (b, f(b))" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                    Parallel MVT tangent at <KatexInline tex="c" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-violet-700 dark:border-violet-400" />
+                    Jensen gap at <KatexInline tex="x_\lambda" />
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 bg-amber-700 dark:bg-amber-400" />
+                    Step 1 tangent
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-4 bg-emerald-700 dark:bg-emerald-400" />
+                    Subsequent tangents
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-rose-700 dark:bg-rose-400" />
+                    Exact root <KatexInline tex="r" />
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setMode('mvt')}
+              className={`rounded-lg border px-2.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                mode === 'mvt'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              MVT &amp; Convexity
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('newton')}
+              className={`rounded-lg border px-2.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                mode === 'newton'
+                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              Newton–Raphson
+            </button>
+          </div>
+
+          {mode === 'mvt' ? (
+            <>
+              <div>
+                <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                  Function Preset
+                </p>
+                <div className="mt-2 grid grid-cols-3 gap-1.5">
+                  {(Object.keys(MVT_PRESETS) as MvtPresetId[]).map((key) => {
+                    const p = MVT_PRESETS[key];
+                    const active = mvtPreset === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setMvtPreset(key)}
+                        className={`rounded-lg border px-2 py-1.5 text-center text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        <KatexInline tex={p.labelTex} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="mvt-a" className="font-medium text-slate-700 dark:text-slate-200">
+                    Left Bound <KatexInline tex="a" />
+                  </label>
+                  <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    {a.toFixed(2)}
+                  </span>
+                </div>
+                <input
+                  id="mvt-a"
+                  type="range"
+                  min={0.05}
+                  max={0.75}
+                  step={0.02}
+                  value={leftFrac}
+                  onChange={(e) => setLeftFrac(parseFloat(e.target.value))}
+                  className="mt-2 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="mvt-b" className="font-medium text-slate-700 dark:text-slate-200">
+                    Right Bound <KatexInline tex="b" />
+                  </label>
+                  <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    {b.toFixed(2)}
+                  </span>
+                </div>
+                <input
+                  id="mvt-b"
+                  type="range"
+                  min={0.25}
+                  max={0.95}
+                  step={0.02}
+                  value={rightFrac}
+                  onChange={(e) => setRightFrac(parseFloat(e.target.value))}
+                  className="mt-2 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="mvt-lam" className="font-medium text-slate-700 dark:text-slate-200">
+                    Convex Weight <KatexInline tex="\lambda" />
+                  </label>
+                  <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    {lambda.toFixed(2)}
+                  </span>
+                </div>
+                <input
+                  id="mvt-lam"
+                  type="range"
+                  min={0.1}
+                  max={0.9}
+                  step={0.02}
+                  value={lambda}
+                  onChange={(e) => setLambda(parseFloat(e.target.value))}
+                  className="mt-2 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[13px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Secant = <KatexInline tex="f'(c)" /></span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                    {secant.toFixed(3)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span><KatexInline tex="f(x_\lambda)" /> vs. Chord</span>
+                  <span className="font-semibold text-violet-700 dark:text-violet-400">
+                    {fLam.toFixed(3)} {fLam <= chordLam ? '≤' : '>'} {chordLam.toFixed(3)}
+                  </span>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                  Equation Preset
+                </p>
+                <div className="mt-2 grid grid-cols-1 gap-1.5">
+                  {(Object.keys(NEWTON_PRESETS) as NewtonPresetId[]).map((key) => {
+                    const p = NEWTON_PRESETS[key];
+                    const active = newtonPreset === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => {
+                          setNewtonPreset(key);
+                          setX0(p.defaultX0);
+                        }}
+                        className={`rounded-lg border px-2.5 py-1.5 text-left text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        <KatexInline tex={p.labelTex} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="newton-x0" className="font-medium text-slate-700 dark:text-slate-200">
+                    Initial Guess <KatexInline tex="x_0" />
+                  </label>
+                  <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    {clampedX0.toFixed(2)}
+                  </span>
+                </div>
+                <input
+                  id="newton-x0"
+                  type="range"
+                  min={nCfg.xMin + 0.08}
+                  max={nCfg.xMax - 0.08}
+                  step={0.02}
+                  value={clampedX0}
+                  onChange={(e) => setX0(parseFloat(e.target.value))}
+                  className="mt-2 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[13px]">
+                  <label htmlFor="newton-k" className="font-medium text-slate-700 dark:text-slate-200">
+                    Iterations
+                  </label>
+                  <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    {iterCount}
+                  </span>
+                </div>
+                <input
+                  id="newton-k"
+                  type="range"
+                  min={1}
+                  max={4}
+                  step={1}
+                  value={iterCount}
+                  onChange={(e) => setIterCount(parseInt(e.target.value, 10))}
+                  className="mt-2 w-full accent-blue-700 cursor-pointer dark:accent-blue-400"
+                />
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-3 text-[13px] tabular-nums dark:border-slate-800 dark:bg-slate-800/60">
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Final <KatexInline tex={`x_${iterCount}`} /></span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                    {finalNewtonX.toFixed(6)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                  <span>Exact root <KatexInline tex="r" /></span>
+                  <span className="font-semibold text-rose-700 dark:text-rose-400">
+                    {nCfg.exactRoot.toFixed(6)}
+                  </span>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 export default function Ch04Visuals({ visualId }: { visualId: SectionVisualId }) {
   switch (visualId) {
     case 'calculus-tangent-extrema':
@@ -1649,6 +2449,8 @@ export default function Ch04Visuals({ visualId }: { visualId: SectionVisualId })
       return <CalculusImproperGaussianVisual />;
     case 'calculus-polar-cylindrical':
       return <CalculusPolarCylindricalVisual />;
+    case 'calculus-mvt-convexity':
+      return <CalculusMvtConvexityVisual />;
     default:
       return null;
   }

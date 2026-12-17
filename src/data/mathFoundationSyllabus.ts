@@ -18,6 +18,7 @@ export type SectionVisualId =
   | 'calculus-riemann-ftc'
   | 'calculus-improper-gaussian'
   | 'calculus-polar-cylindrical'
+  | 'calculus-mvt-convexity'
   | 'partial-total-exactness'
   | 'chain-rule-cyclic-implicit'
   | 'jacobian-area-thermo'
@@ -617,15 +618,15 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
   {
     "number": 4,
     "title": "Basic Calculus",
-    "subtitle": "Limits, derivatives and extrema, Fundamental Theorem integration techniques, improper Gaussian integrals, and polar/cylindrical integration.",
+    "subtitle": "Rigorous limits, differentiation rules and extrema, Fundamental Theorem integration, improper Gaussian integrals, polar/coordinate volume elements, and Mean Value Theorems with convexity.",
     "sections": [
       {
         "id": "4-1",
         "chapterNumber": 4,
         "sectionCode": "4.1",
-        "title": "Limits, Continuity, and Differentiation Rules",
+        "title": "Limits, Continuity, Differentiation Rules, and Extrema",
         "status": "published",
-        "estimatedMinutes": 35,
+        "estimatedMinutes": 45,
         "prerequisites": [
           "1-4"
         ],
@@ -638,25 +639,18 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
           {
             "pageId": "thermodynamics-phase",
             "label": "Thermodynamics & Phase Diagrams",
-            "context": "Lennard-Jones equilibrium bond distance, force constant, and inflection points."
+            "context": "Lennard-Jones and Morse equilibrium bond distances, force constants, and inflection points."
           }
         ],
         "visualId": "calculus-tangent-extrema",
         "searchTerms": [
-          "Evaluate indeterminate limits (0/0, ∞/∞, 1^∞) using L'Hôpital's rule and Taylor expansions from § 1.4.",
-          "Apply the product, quotient, chain, implicit, and logarithmic differentiation rules cleanly to composite physical functions.",
-          "Classify stationary points (f'(x_0) = 0) and inflection points (f''(x_0) = 0) to locate energy minima and activation maxima.",
-          "Limits, Continuity, and L'Hôpital's Rule",
-          "The Derivative & Exact Differentiation Rules",
-          "Critical Points, Curvature, and Potential Energy Surfaces",
-          "Derivative & Tangent Definition",
-          "Product, Quotient & Chain Rules",
-          "Logarithmic & Implicit Differentiation",
-          "L'Hôpital's Rule",
-          "Second Derivative & Inflection Tests",
-          "Higher-Order Indeterminate Limit via L'Hôpital and Taylor Check",
-          "Logarithmic Differentiation of a Variable-Exponent Function",
-          "Lennard-Jones Potential Equilibrium, Harmonic Constant, and Inflection Point"
+          "Epsilon-delta limits, Squeeze Theorem, IVT, and EVT",
+          "L'Hôpital's rule and seven indeterminate forms",
+          "Difference quotient, product, quotient, chain, inverse, implicit, and logarithmic differentiation",
+          "General Leibniz product rule and higher-order derivatives",
+          "Fermat's theorem, second and higher-derivative extremum tests, inflection points",
+          "Lennard-Jones potential equilibrium, harmonic constant, and inflection point",
+          "Morse potential equilibrium and dissociation inflection"
         ]
       },
       {
@@ -665,7 +659,7 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
         "sectionCode": "4.2",
         "title": "Definite Integrals, the Fundamental Theorem, and Integration Techniques",
         "status": "published",
-        "estimatedMinutes": 40,
+        "estimatedMinutes": 45,
         "prerequisites": [
           "4-1"
         ],
@@ -683,29 +677,22 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
         ],
         "visualId": "calculus-riemann-ftc",
         "searchTerms": [
-          "Connect Riemann sums to antiderivatives using both parts of the Fundamental Theorem of Calculus and Leibniz's rule for variable limits.",
-          "Evaluate integrals systematically using u-substitution, integration by parts (including tabular/cyclic integrals), trigonometric identities, and partial fractions.",
-          "Exploit even/odd symmetry and change-of-limits invariance to eliminate unnecessary algebra in symmetric physics integrals.",
-          "Riemann Sums, Fundamental Theorem of Calculus, and Leibniz Rule",
-          "Core Integration Toolkit: Substitution, IBP, Trig & Partial Fractions",
-          "Parity Symmetry on [-a, a] & Mean Value Intuition",
-          "Fundamental Theorem of Calculus",
-          "Leibniz Variable-Limit Differentiation",
-          "Integration by Parts",
-          "Half-Angle & Trigonometric Substitutions",
-          "Parity Symmetry on [-a, a]",
-          "Particle-in-a-Box Position Variance Integral",
-          "Mixed Second-Order Chemical Kinetics via Partial Fractions",
-          "Differentiating an Integral with Variable Limits (Leibniz Rule)"
+          "Riemann sums, Darboux integrability, and Integral Mean Value Theorem",
+          "Fundamental Theorem of Calculus Parts I and II and Leibniz variable-limit rule",
+          "u-substitution, tabular and cyclic integration by parts, Wallis reduction",
+          "Trigonometric substitution, Weierstrass tangent half-angle substitution, partial fractions",
+          "Parity symmetry, periodicity, King's reflection property, and thermodynamic PV work",
+          "Particle-in-a-box position variance integral",
+          "Mixed second-order chemical kinetics via partial fractions"
         ]
       },
       {
         "id": "4-3",
         "chapterNumber": 4,
         "sectionCode": "4.3",
-        "title": "Improper Integrals, Numerical Quadrature, and Physical Applications",
+        "title": "Improper Integrals, Convergence Tests, and Numerical Quadrature",
         "status": "published",
-        "estimatedMinutes": 40,
+        "estimatedMinutes": 45,
         "prerequisites": [
           "4-2",
           "1-2"
@@ -724,29 +711,22 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
         ],
         "visualId": "calculus-improper-gaussian",
         "searchTerms": [
-          "Define and test Type I (infinite interval) and Type II (unbounded integrand) improper integrals using limit definitions, p-integrals, and comparison tests.",
-          "Evaluate Gaussian moments int_-∞^∞ x^2ne^-α x² dx and radial Gamma integrals int_0^∞ r^n e^-cr dr via differentiation with respect to a parameter.",
-          "Approximate non-elementary definite integrals using the Trapezoidal and Simpson's 1/3 quadrature rules and compute physical arc lengths and average values.",
-          "Type I & Type II Improper Integrals and p-Integral Benchmarks",
-          "The Gaussian Integral, Radial Gamma Formula & Parameter Differentiation",
-          "Numerical Quadrature, Arc Length, and Physical Averages",
-          "p-Integral Convergence Thresholds",
-          "Gaussian Integrals & Even Moments",
-          "Radial Exponential / Gamma Integral",
-          "Trapezoidal & Simpson's 1/3 Rules",
-          "Curve Arc Length & Average Value",
-          "Hydrogen 1s Orbital Normalization and Mean Radius",
-          "Type II Improper Integrals: Direct Limit vs. Comparison Test",
-          "Maxwell–Boltzmann Mean Squared Molecular Speed"
+          "Type I and Type II improper integrals, interior singularities, and Cauchy Principal Value",
+          "p-integrals, direct and limit comparison, absolute vs. conditional convergence",
+          "Gaussian integral, parameter differentiation, and radial Gamma integrals",
+          "Midpoint, Trapezoidal, and Simpson's 1/3 quadrature error bounds",
+          "Curve arc length, mean value, and root-mean-square averages",
+          "Hydrogen 1s orbital normalization and mean radius",
+          "Maxwell-Boltzmann mean squared molecular speed"
         ]
       },
       {
         "id": "4-4",
         "chapterNumber": 4,
         "sectionCode": "4.4",
-        "title": "Polar Integration, Cylindrical Shells, and Coordinate Volume Elements",
+        "title": "Parametric Curves, Polar Integration, Shells, and Coordinate Elements",
         "status": "published",
-        "estimatedMinutes": 40,
+        "estimatedMinutes": 45,
         "prerequisites": [
           "4-2",
           "4-3"
@@ -760,25 +740,49 @@ export const MATH_CHAPTER_INDEX: MathChapterSummary[] = [
           {
             "pageId": "thermodynamics-phase",
             "label": "Thermodynamics & Phase Diagrams",
-            "context": "Cylindrical & spherical integration for moments of inertia and equipartition phase spaces."
+            "context": "Cylindrical and spherical integration for moments of inertia and equipartition phase spaces."
           }
         ],
         "visualId": "calculus-polar-cylindrical",
         "searchTerms": [
-          "Compute area and arc length of parametric and polar curves via A = 1/2int_theta_1^theta_2 r(θ)² dθ and ds = √(r² + (dr/dθ)²) dθ.",
-          "Calculate volumes and surface areas of revolution using the disk/washer and cylindrical shell methods (V = 2πint_a^b x h(x) dx).",
-          "Set up and evaluate integrals using polar (dA = r dr dθ), cylindrical (dV = r dr dθ dz), and spherical (dV = r^2sinθ dr dθ dφ) elements for physical masses and moments of inertia.",
-          "Parametric Calculus and Polar Integration (dA = 1/2r² dθ)",
-          "Volumes of Revolution: Disks, Washers, and Cylindrical Shells",
-          "Polar, Cylindrical, and Spherical Coordinate Integration Elements",
-          "Polar Area & Arc Length",
-          "Parametric Slope & Arc Length",
-          "Cylindrical Shell & Disk/Washer Volumes",
-          "Polar & Cylindrical Coordinate Elements",
-          "Spherical Coordinate Volume Element",
-          "Cardioid Polar Area and Full Perimeter Arc Length",
-          "Cylindrical Integration for Volume and Axial Moment of Inertia",
-          "Paraboloid Volume via Cylindrical Shells vs. Cylindrical Coordinates"
+          "Parametric calculus, curvature, arc length, and Green's loop area",
+          "Polar coordinates, radial tangent angle, sector area, and rose curves",
+          "Disks, washers, cylindrical shells, and surface area of revolution",
+          "Plane centroids and Theorems of Pappus-Guldinus",
+          "Polar, cylindrical, and spherical coordinate integration elements and moments of inertia",
+          "Cardioid polar area and full perimeter arc length"
+        ]
+      },
+      {
+        "id": "4-5",
+        "chapterNumber": 4,
+        "sectionCode": "4.5",
+        "title": "Mean Value Theorems, Convexity, Related Rates, and Linearization",
+        "status": "published",
+        "estimatedMinutes": 40,
+        "prerequisites": [
+          "4-1"
+        ],
+        "chemistryConnections": [
+          {
+            "pageId": "thermodynamics-phase",
+            "label": "Thermodynamics & Phase Diagrams",
+            "context": "Thermodynamic stability, concavity of entropy, and convexity of Gibbs mixing free energy."
+          },
+          {
+            "pageId": "kinetics-lab",
+            "label": "Chemical Kinetics Lab",
+            "context": "Differential error propagation in Arrhenius rates and Newton-Raphson equilibrium roots."
+          }
+        ],
+        "visualId": "calculus-mvt-convexity",
+        "searchTerms": [
+          "Rolle's theorem, Lagrange Mean Value Theorem, monotonicity and Lipschitz bounds",
+          "Cauchy Mean Value Theorem and proof of L'Hôpital's rule",
+          "Convexity, second-derivative criterion, supporting tangent bound, and Jensen's inequality",
+          "Linearization, quadratic Taylor remainder bound, and differential error propagation",
+          "Coupled related rates and Newton-Raphson quadratic root convergence",
+          "Gibbs inequality and mixing free energy convexity"
         ]
       }
     ]

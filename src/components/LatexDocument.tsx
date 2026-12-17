@@ -7,8 +7,146 @@ const ChemDiagram = lazy(() =>
   import('./ChemDiagram').then((m) => ({ default: m.ChemDiagram }))
 );
 
+function enhanceLatexArrayTables(tex: string): string {
+  let out = '';
+  let idx = 0;
+
+  while (idx < tex.length) {
+    const start = tex.indexOf('\\begin{array}', idx);
+    if (start === -1) {
+      out += tex.slice(idx);
+      break;
+    }
+
+    const before = tex.slice(0, start);
+    const isMatrix = /\\left\s*(?:\[|\(|\||\\\{|\.)\s*$/.test(before);
+    out += tex.slice(idx, start);
+
+    let depth = 1;
+    let scan = start + '\\begin{array}'.length;
+    let endIdx = -1;
+    while (scan < tex.length) {
+      const nextBegin = tex.indexOf('\\begin{array}', scan);
+      const nextEnd = tex.indexOf('\\end{array}', scan);
+      if (nextEnd === -1) break;
+      if (nextBegin !== -1 && nextBegin < nextEnd) {
+        depth += 1;
+        scan = nextBegin + '\\begin{array}'.length;
+      } else {
+        depth -= 1;
+        if (depth === 0) {
+          endIdx = nextEnd + '\\end{array}'.length;
+          break;
+        }
+        scan = nextEnd + '\\end{array}'.length;
+      }
+    }
+
+    if (endIdx === -1) {
+      out += tex.slice(start);
+      break;
+    }
+
+    const block = tex.slice(start, endIdx);
+    if (isMatrix || before.includes('\\arraystretch')) {
+      out += block;
+    } else {
+      let bodyStart = '\\begin{array}'.length;
+      while (bodyStart < block.length && /\s/.test(block[bodyStart])) {
+        bodyStart += 1;
+      }
+      if (block[bodyStart] === '{') {
+        let specDepth = 1;
+        bodyStart += 1;
+        while (bodyStart < block.length && specDepth > 0) {
+          if (block[bodyStart] === '\\') {
+            bodyStart += 2;
+            continue;
+          }
+          if (block[bodyStart] === '{') specDepth += 1;
+          else if (block[bodyStart] === '}') specDepth -= 1;
+          bodyStart += 1;
+        }
+      }
+
+      const head = block.slice(0, bodyStart);
+      const tail = '\\end{array}';
+      const body = block.slice(bodyStart, block.length - tail.length);
+
+      let res = '';
+      let braceDepth = 0;
+      let envDepth = 0;
+      let i = 0;
+
+      while (i < body.length) {
+        if (body[i] === '{') {
+          braceDepth += 1;
+          res += body[i];
+          i += 1;
+          continue;
+        }
+        if (body[i] === '}') {
+          braceDepth = Math.max(0, braceDepth - 1);
+          res += body[i];
+          i += 1;
+          continue;
+        }
+        if (body.startsWith('\\begin{', i)) {
+          envDepth += 1;
+          res += '\\begin{';
+          i += 7;
+          continue;
+        }
+        if (body.startsWith('\\end{', i)) {
+          envDepth = Math.max(0, envDepth - 1);
+          res += '\\end{';
+          i += 5;
+          continue;
+        }
+        if (braceDepth === 0 && envDepth === 0 && body.startsWith('\\\\', i)) {
+          res += '\\\\';
+          i += 2;
+          let j = i;
+          while (j < body.length && (body[j] === ' ' || body[j] === '\t')) j += 1;
+          if (body[j] !== '[') {
+            res += '[4pt]';
+          }
+          continue;
+        }
+        if (
+          braceDepth === 0 &&
+          envDepth === 0 &&
+          body.startsWith('\\hline', i) &&
+          !/[a-zA-Z]/.test(body[i + 6] || '')
+        ) {
+          res += '\\hline';
+          i += 6;
+          const afterHline = body.slice(i).trim();
+          if (
+            afterHline.length > 0 &&
+            !afterHline.startsWith('\\\\') &&
+            !afterHline.startsWith('\\hline')
+          ) {
+            res += '\\\\[-1.25em]';
+          }
+          continue;
+        }
+        res += body[i];
+        i += 1;
+      }
+
+      out += `{\\def\\arraystretch{1.45}${head}${res}${tail}}`;
+    }
+
+    idx = endIdx;
+  }
+
+  return out;
+}
+
 function sanitizeMathTex(tex: string): string {
-  return tex.replace(/\\label\{[^}]*\}/g, '').trim();
+  const withoutLabels = tex.replace(/\\label\{[^}]*\}/g, '').trim();
+  return enhanceLatexArrayTables(withoutLabels);
 }
 
 interface KatexDisplayBlockProps {

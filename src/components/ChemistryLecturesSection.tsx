@@ -1153,21 +1153,21 @@ export function ChemistryLecturesSection({ onNavigate }: ChemistryLecturesSectio
                         <table className="w-full min-w-[540px] border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                              <th className="px-3 py-3 sm:px-4">Law / Expression</th>
-                              <th className="px-3 py-3 sm:px-4">Quantitative Formula</th>
-                              <th className="px-3 py-3 sm:px-4">Validity &amp; Conditions</th>
+                              <th className="px-3 py-3.5 sm:px-4">Law / Expression</th>
+                              <th className="px-3 py-3.5 sm:px-4">Quantitative Formula</th>
+                              <th className="px-3 py-3.5 sm:px-4">Validity &amp; Conditions</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                             {activeSection.formulaSheet?.map((item) => (
                               <tr key={item.name}>
-                                <td className="px-3 py-3.5 align-top font-semibold text-slate-900 sm:px-4 dark:text-slate-100">
+                                <td className="px-3 py-4 align-top font-semibold text-slate-900 sm:px-4 dark:text-slate-100">
                                   <LatexInlineText text={item.name} />
                                 </td>
-                                <td className="px-3 py-3.5 align-top text-slate-900 sm:px-4 dark:text-slate-100">
+                                <td className="px-3 py-4 align-top text-slate-900 sm:px-4 dark:text-slate-100">
                                   <KatexInline tex={item.formulaTex} className="katex-wrap" />
                                 </td>
-                                <td className="px-3 py-3.5 align-top text-[13.5px] text-slate-600 sm:px-4 dark:text-slate-300">
+                                <td className="px-3 py-4 align-top text-[13.5px] text-slate-600 sm:px-4 dark:text-slate-300">
                                   <LatexInlineText text={item.conditionNote} />
                                 </td>
                               </tr>

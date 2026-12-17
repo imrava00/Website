@@ -584,15 +584,15 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 4,
     "title": "Chemical Reactions",
-    "subtitle": "Balancing chemical equations via linear algebra, reaction stoichiometry, solution molarity & dilutions, limiting reactants, and percent/sequential yield.",
+    "subtitle": "Balancing chemical equations via linear algebra, reaction stoichiometry, solution molarity and dilutions, limiting reactants and ICE tables, multi-step and parallel yields, atom economy, solution reaction stoichiometry, and simultaneous mixtures.",
     "sections": [
       {
         "id": "chem-4-1",
         "chapterNumber": 4,
         "sectionCode": "4.1",
-        "title": "Chemical Equations, Atom Conservation, and Null-Space Matrix Balancing",
+        "title": "Chemical Equations, Reaction Classification, and Null-Space Matrix Balancing",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-3-2",
           "chem-3-6"
@@ -613,11 +613,11 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Balance molecular equations while strictly preserving chemical formulas (modifying stoichiometric coefficients $\\nu_i$ only, never subscripts).",
-          "Formulate complex reaction balancing as a homogeneous matrix equation $\\mathbf{A}\\vec{c} = \\vec{0}$ over atom and net-charge rows.",
-          "Scale fractional rational null-space solutions to smallest coprime positive integers.",
-          "1. Stoichiometric Conservation Matrix A c = 0",
-          "Null-Space Conservation",
+          "Stoichiometric conservation matrix A c = 0 and Rank-Nullity Theorem",
+          "Physical state notation (s), (l), (g), (aq) and charge conservation",
+          "Synthesis, decomposition, combustion, single and double displacement reactions",
+          "Null-Space Conservation Matrix",
+          "Multi-dimensional null space incomplete combustion",
           "Balancing Ammonia Catalytic Oxidation by Inspection and Algebra",
           "Chemical Equation Balancer",
           "Linear Systems & RREF"
@@ -627,39 +627,80 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "id": "chem-4-2",
         "chapterNumber": 4,
         "sectionCode": "4.2",
-        "title": "Reaction Stoichiometry, Molarity, and Quantitative Dilutions",
+        "title": "Reaction Stoichiometry, Solution Molarity, and Quantitative Dilutions",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-4-1"
+          "chem-4-1",
+          "chem-1-5"
         ],
         "searchTerms": [
-          "Convert reactant mass or solution volume into product yields using balanced mole ratios $\\dfrac{\\nu_B}{\\nu_A}$.",
-          "Calculate molar concentration $c = \\dfrac{n_{\\text{solute}}}{V_{\\text{solution}}}$ and design serial dilutions via solute conservation $M_1 V_1 = M_2 V_2$.",
-          "Compute individual ion molarities in dissociated strong-electrolyte mixtures.",
-          "1. Extent of Reaction & Solution Molarity Equations",
-          "Molarity & Dilution Law",
-          "Mixed Ion Molarity Upon Combining Aqueous Electrolytes"
+          "Extent of reaction invariant and mass-mole-mass stoichiometry",
+          "Solution molarity M and commercial mass-percent density conversions",
+          "Dilution conservation M1 V1 = M2 V2 and multi-step serial dilutions",
+          "Electrolyte ion molarities upon aqueous salt mixing",
+          "Mass Percent & Density to Molarity"
         ]
       },
       {
         "id": "chem-4-3",
         "chapterNumber": 4,
         "sectionCode": "4.3",
-        "title": "Limiting Reactants, Theoretical/Percent Yield, and Simultaneous Reactions",
+        "title": "Limiting Reactants, ICE Extent Tables, and Excess Reagent Accounting",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-4-2"
         ],
+        "visualId": "chem-stoichiometry-yield",
         "searchTerms": [
-          "Identify the **limiting reactant** rigorously by comparing maximum possible reaction extents $\\xi_i = \\dfrac{n_{i,0}}{\\nu_i}$.",
-          "Compute theoretical yield, excess remaining reactant mass, and percent yield $= \\dfrac{m_{\\text{actual}}}{m_{\\text{theoretical}}} \\times 100\\%$.",
-          "Evaluate overall multi-step yields and solve $2\\times 2$ mixture composition problems via linear equations.",
-          "1. Systematic Limiting Reactant Identification & Multi-Step Yields",
-          "Maximum Reaction Extent",
-          "Percent Yield",
-          "Thermite Limiting Reactant, Excess Remaining & Percent Yield"
+          "Maximum reaction extent criterion xi_max = min(n_i,0 / |nu_i|)",
+          "Stoichiometric ICE (Initial, Change, Final) accounting tables and mass conservation audit",
+          "Thermite limiting reactant, excess remaining aluminum, and Andrussow three-reactant process",
+          "Haber-Bosch ammonia synthesis excess gas"
+        ]
+      },
+      {
+        "id": "chem-4-4",
+        "chapterNumber": 4,
+        "sectionCode": "4.4",
+        "title": "Theoretical & Percent Yield, Consecutive/Parallel Reactions, and Atom Economy",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-4-3"
+        ],
+        "searchTerms": [
+          "Theoretical, actual, and percent yield with backward feedstock scaling",
+          "Consecutive multi-step synthesis yield Y_overall = prod Y_j and net overall equations",
+          "Parallel competing reactions: conversion X, selectivity S, and yield Y = X S",
+          "Green chemistry Atom Economy and environmental E-factor"
+        ]
+      },
+      {
+        "id": "chem-4-5",
+        "chapterNumber": 4,
+        "sectionCode": "4.5",
+        "title": "Solution-Phase Reaction Stoichiometry, Gravimetric Analysis, and Simultaneous Mixtures",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-4-2",
+          "chem-4-3"
+        ],
+        "mathConnections": [
+          {
+            "sectionId": "3-1",
+            "sectionCode": "3.1",
+            "label": "Gaussian Elimination & Linear Systems",
+            "context": "Solving 2 x 2 conservation systems for binary alloy and mixture compositions."
+          }
+        ],
+        "searchTerms": [
+          "Solution-phase limiting reactants in millimoles and post-reaction ion census",
+          "Gravimetric precipitation analysis and gravimetric factor (BaSO4, AgCl)",
+          "Simultaneous mixture stoichiometry (2 x 2 linear systems for Mg/Al alloys and CaCO3/MgCO3 blends)",
+          "Post-precipitation mass and spectator ion molarities"
         ]
       }
     ]
@@ -667,34 +708,33 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
   {
     "number": 5,
     "title": "Introduction to Reactions in Aqueous Solutions",
-    "subtitle": "Strong/weak electrolytes, net ionic equations, precipitation rules, acid–base neutralization & titration stoichiometry, and redox balancing.",
+    "subtitle": "Aqueous electrolytes, ionic strength, solubility rules, and net ionic equations; acid-base neutralization, gas-forming metathesis, back-titration, and double-indicator titrations; oxidation numbers and half-reaction balancing; metal and halogen activity series with oxidizing acids; and quantitative redox titrations including iodometry.",
     "sections": [
       {
         "id": "chem-5-1",
         "chapterNumber": 5,
         "sectionCode": "5.1",
-        "title": "Aqueous Electrolytes, Net Ionic Equations, and Precipitation Reactions",
+        "title": "Aqueous Electrolytes, Ionic Strength, Solubility Rules, and Net Ionic Equations",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
-          "chem-4-2"
+          "chem-4-2",
+          "chem-4-5"
         ],
         "searchTerms": [
-          "Classify strong electrolytes (soluble salts, strong acids/bases), weak electrolytes (partially ionized \\ce{CH3COOH}, \\ce{NH3}), and nonelectrolytes.",
-          "Apply standard solubility guidelines to predict aqueous precipitation (\\ce{AgCl}, \\ce{BaSO4}, \\ce{PbI2}, \\ce{CaCO3}).",
-          "Convert molecular equations into **complete ionic** and spectator-free **net ionic** equations.",
-          "1. Electrolyte Strength & Writing Valid Net Ionic Equations",
-          "Always-Soluble Counterions",
-          "Net Ionic Equation & Gravimetric Precipitate Mass for BaSO4"
+          "Strong electrolytes, weak electrolytes, degree of ionization alpha, and nonelectrolytes",
+          "Mixed-electrolyte ion molarities, total particle molarity, and ionic strength I = 1/2 sum c_i z_i^2",
+          "Aqueous solubility rules, halide/sulfate exceptions, and mercury(I) vs mercury(II)",
+          "Complete ionic and spectator-free net ionic equations with post-precipitation ion census"
         ]
       },
       {
         "id": "chem-5-2",
         "chapterNumber": 5,
         "sectionCode": "5.2",
-        "title": "Acid–Base Neutralization, Equivalence Points, and Titration Stoichiometry",
+        "title": "Acid-Base Neutralization, Gas-Forming Metathesis, and Volumetric Titration Stoichiometry",
         "status": "published",
-        "estimatedMinutes": 25,
+        "estimatedMinutes": 35,
         "prerequisites": [
           "chem-5-1"
         ],
@@ -706,12 +746,10 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Identify Arrhenius vs. Brønsted–Lowry proton-transfer acid–base reactions and gas-forming neutralizations (\\ce{CO3^{2-}/SO3^{2-}}).",
-          "Distinguish the stoichiometric **equivalence point** from the visual indicator **endpoint**.",
-          "Perform direct and **back-titration** standardization calculations fluently.",
-          "1. Stoichiometric Equivalence & Back-Titration Accounting",
-          "Equivalence Stoichiometry",
-          "Standardizing Ba(OH)2 Against Primary-Standard KHP and Back-Titration",
+          "Arrhenius vs Bronsted-Lowry proton transfer, amphiprotic ions, and oxide anhydrides",
+          "Gas-forming metathesis liberating CO2, SO2, H2S, and NH3",
+          "Primary standards KHP and Na2CO3, equivalence point vs endpoint, and polyprotic stoichiometry",
+          "Back-titration of antacid CaCO3, Kjeldahl nitrogen assay, and Warder double-indicator NaOH/Na2CO3/NaHCO3 titrations",
           "Titration Tools & Burette Workbench"
         ]
       },
@@ -719,9 +757,9 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "id": "chem-5-3",
         "chapterNumber": 5,
         "sectionCode": "5.3",
-        "title": "Oxidation–Reduction Reactions and Half-Reaction Balancing",
+        "title": "Oxidation-Reduction Reactions, Oxidation Numbers, and Half-Reaction Balancing",
         "status": "published",
-        "estimatedMinutes": 30,
+        "estimatedMinutes": 40,
         "prerequisites": [
           "chem-3-5",
           "chem-5-1"
@@ -734,14 +772,47 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Identify the **oxidized** species (reducing agent) and **reduced** species (oxidizing agent), plus **disproportionation** reactions.",
-          "Balance aqueous redox reactions in **acidic** and **basic** media using the systematic half-reaction method.",
-          "Use balanced redox titrations (permanganate, dichromate, iodometry) to determine unknown analyte concentrations.",
-          "1. The Half-Reaction Method (Acidic & Basic Media)",
-          "Permanganate Acidic Half-Reaction",
-          "Dichromate Acidic Half-Reaction",
-          "Permanganate Disproportionation & Cyanide Oxidation in Basic Media",
+          "IUPAC oxidation number rules, peroxides, metal hydrides, CrO5, K2FeO4, and organic carbon oxidation state",
+          "Ion-electron half-reaction balancing in acidic H+/H2O and basic OH-/H2O media",
+          "Disproportionation (P4, Cl2, S8), comproportionation, and multi-atom sulfide oxidation (As2S3)",
           "Galvanic Cell & Redox Explorer"
+        ]
+      },
+      {
+        "id": "chem-5-4",
+        "chapterNumber": 5,
+        "sectionCode": "5.4",
+        "title": "Metal and Halogen Activity Series, Single-Displacement, and Oxidizing Acids",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-5-1",
+          "chem-5-2",
+          "chem-5-3"
+        ],
+        "searchTerms": [
+          "Metal activity series with cold water, steam, and non-oxidizing acids",
+          "Halogen oxidizing series F2 > Cl2 > Br2 > I2",
+          "Amphoteric Al and Zn dissolution in NaOH, passivation, aqua regia, and oxidizing HNO3 / hot H2SO4",
+          "Quantitative cementation strip mass change delta m and copper-silver alloy dissolution"
+        ]
+      },
+      {
+        "id": "chem-5-5",
+        "chapterNumber": 5,
+        "sectionCode": "5.5",
+        "title": "Quantitative Redox Titrations, Iodometry, and Multi-Component Solution Analysis",
+        "status": "published",
+        "estimatedMinutes": 35,
+        "prerequisites": [
+          "chem-5-2",
+          "chem-5-3"
+        ],
+        "searchTerms": [
+          "Permanganometry, dichromatometry, cerimetry, and H2SO4 vs HCl acid selection",
+          "Direct iodimetry vs indirect iodometry with thiosulfate S2O3^2- and starch-triiodide endpoint",
+          "Winkler dissolved oxygen assay, hypochlorite bleach titration, and copper(II) ore iodometry",
+          "Orthogonal dual-titration analysis of H2C2O4/KHC2O4 and FeC2O4/Fe2(C2O4)3 mixtures"
         ]
       }
     ]

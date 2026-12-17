@@ -917,6 +917,8 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                             ? 'Visual Intuition: Improper Tail Convergence & Gaussian Normalization'
                             : activeSection.visualId === 'calculus-polar-cylindrical'
                             ? 'Visual Intuition: Polar Sector Area & Cylindrical Shell Integration'
+                            : activeSection.visualId === 'calculus-mvt-convexity'
+                            ? 'Visual Intuition: Mean Value Theorem, Convexity & Newton Tangents'
                             : activeSection.visualId === 'partial-total-exactness'
                             ? 'Visual Intuition: Total Differentials, Exactness & Path Independence'
                             : activeSection.visualId === 'chain-rule-cyclic-implicit'
@@ -1125,6 +1127,14 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                               slice solids by concentric shells{' '}
                               <KatexInline tex="2\pi r\,h(r)\,\Delta r" /> and link directly to{' '}
                               <KatexInline tex="dV = r\,dr\,d\theta\,dz" />.
+                            </>
+                          ) : activeSection.visualId === 'calculus-mvt-convexity' ? (
+                            <>
+                              Move the interval endpoints <KatexInline tex="[a, b]" /> to locate the
+                              Mean Value Theorem point <KatexInline tex="c" /> where the tangent
+                              matches the secant slope and compare chord vs. tangent convexity bounds,
+                              or switch to Newton–Raphson mode to trace quadratic tangent steps{' '}
+                              <KatexInline tex="x_{n+1} = x_n - f(x_n)/f'(x_n)" />.
                             </>
                           ) : activeSection.visualId === 'partial-total-exactness' ? (
                             <>
@@ -1834,21 +1844,21 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                         <table className="w-full min-w-[540px] border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                              <th className="px-3 py-3 sm:px-4">Rule / Identity</th>
-                              <th className="px-3 py-3 sm:px-4">Mathematical Statement</th>
-                              <th className="px-3 py-3 sm:px-4">Validity &amp; Scope</th>
+                              <th className="px-3 py-3.5 sm:px-4">Rule / Identity</th>
+                              <th className="px-3 py-3.5 sm:px-4">Mathematical Statement</th>
+                              <th className="px-3 py-3.5 sm:px-4">Validity &amp; Scope</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                             {activeSection.formulaSheet?.map((item) => (
                               <tr key={item.name}>
-                                <td className="px-3 py-3.5 align-top font-semibold text-slate-900 sm:px-4 dark:text-slate-100">
+                                <td className="px-3 py-4 align-top font-semibold text-slate-900 sm:px-4 dark:text-slate-100">
                                   <LatexInlineText text={item.name} />
                                 </td>
-                                <td className="px-3 py-3.5 align-top text-slate-900 sm:px-4 dark:text-slate-100">
+                                <td className="px-3 py-4 align-top text-slate-900 sm:px-4 dark:text-slate-100">
                                   <KatexInline tex={item.formulaTex} className="katex-wrap" />
                                 </td>
-                                <td className="px-3 py-3.5 align-top text-[13.5px] text-slate-600 sm:px-4 dark:text-slate-300">
+                                <td className="px-3 py-4 align-top text-[13.5px] text-slate-600 sm:px-4 dark:text-slate-300">
                                   <LatexInlineText text={item.conditionNote} />
                                 </td>
                               </tr>

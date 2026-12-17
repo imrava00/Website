@@ -41,6 +41,7 @@ const VISUAL_CHAPTER_MAP: Record<SectionVisualId, LazyChapterVisual> = {
   'calculus-riemann-ftc': Ch04Visuals,
   'calculus-improper-gaussian': Ch04Visuals,
   'calculus-polar-cylindrical': Ch04Visuals,
+  'calculus-mvt-convexity': Ch04Visuals,
   'partial-total-exactness': Ch05Visuals,
   'chain-rule-cyclic-implicit': Ch05Visuals,
   'jacobian-area-thermo': Ch05Visuals,

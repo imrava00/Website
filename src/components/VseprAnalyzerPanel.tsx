@@ -506,15 +506,15 @@ export function VseprAnalyzerPanel({
               <table className="w-full text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b border-slate-200 text-[11px] font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th className="pb-2 pr-3">Bond</th>
-                    <th className="pb-2 pr-3">Order</th>
-                    <th className="pb-2 pr-3">
+                    <th className="py-2.5 pr-3">Bond</th>
+                    <th className="py-2.5 pr-3">Order</th>
+                    <th className="py-2.5 pr-3">
                       <KatexInline tex="\chi(\mathrm{X})" />
                     </th>
-                    <th className="pb-2 pr-3">
+                    <th className="py-2.5 pr-3">
                       <KatexInline tex="\Delta\chi = \chi(\mathrm{X}) - \chi(\mathrm{A})" />
                     </th>
-                    <th className="pb-2">Dipole Direction</th>
+                    <th className="py-2.5">Dipole Direction</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -522,15 +522,15 @@ export function VseprAnalyzerPanel({
                     const order = outerBonds[idx]?.bondOrder ?? 1;
                     return (
                       <tr key={idx} className="text-slate-700 dark:text-slate-300">
-                        <td className="py-1.5 pr-3 font-semibold text-slate-900 dark:text-slate-100">
+                        <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-100">
                           <KatexInline
                             tex={`\\mathrm{${centralAtom.symbol}}${order === 3 ? '\\equiv' : order === 2 ? '=' : '-'}\\mathrm{${term.atom.symbol}}`}
                           />
                         </td>
-                        <td className="py-1.5 pr-3 text-slate-500 dark:text-slate-400">{order}</td>
-                        <td className="py-1.5 pr-3">{term.atom.electronegativity.toFixed(2)}</td>
+                        <td className="py-2 pr-3 text-slate-500 dark:text-slate-400">{order}</td>
+                        <td className="py-2 pr-3">{term.atom.electronegativity.toFixed(2)}</td>
                         <td
-                          className={`py-1.5 pr-3 font-medium ${
+                          className={`py-2 pr-3 font-medium ${
                             term.deltaChi >= 0
                               ? 'text-sky-700 dark:text-sky-400'
                               : 'text-amber-700 dark:text-amber-400'
@@ -539,7 +539,7 @@ export function VseprAnalyzerPanel({
                           {term.deltaChi >= 0 ? '+' : ''}
                           {term.deltaChi.toFixed(2)}
                         </td>
-                        <td className="py-1.5 font-medium text-slate-800 dark:text-slate-200">
+                        <td className="py-2 font-medium text-slate-800 dark:text-slate-200">
                           {Math.abs(term.deltaChi) < 0.04 ? (
                             'Covalent (nonpolar)'
                           ) : term.deltaChi > 0 ? (

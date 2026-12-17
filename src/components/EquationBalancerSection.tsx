@@ -410,12 +410,12 @@ export function EquationBalancerSection() {
                 <div className="mt-4">
                   <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                     <thead>
-                      <tr className="h-10 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                        <th className="w-14 pr-1.5 text-left font-semibold sm:w-20 sm:pr-3">
+                      <tr className="min-h-10 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                        <th className="w-14 py-2 pr-1.5 text-left font-semibold sm:w-20 sm:pr-3">
                           Row
                         </th>
                         {allSpecies.map((_, idx) => (
-                          <th key={idx} className="px-0.5 text-center font-semibold sm:px-2">
+                          <th key={idx} className="px-0.5 py-2 text-center font-semibold sm:px-2">
                             <KatexInline tex={`x_{${idx + 1}}`} />
                             <span className="block font-sans text-[9px] font-normal text-slate-400 dark:text-slate-500 sm:inline sm:ml-1 sm:text-[11px]">
                               ({idx < result.reactants.length ? '+' : '-'})
@@ -426,14 +426,14 @@ export function EquationBalancerSection() {
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {result.rowLabels.map((label, rIdx) => (
-                        <tr key={label} className="h-10">
-                          <td className="pr-1.5 font-semibold text-slate-800 dark:text-slate-200 truncate sm:pr-3">
+                        <tr key={label} className="min-h-10">
+                          <td className="py-2 pr-1.5 font-semibold text-slate-800 dark:text-slate-200 truncate sm:pr-3">
                             {label === 'Charge (q)' ? <KatexInline tex="q" /> : label}
                           </td>
                           {result.matrix[rIdx].map((cell, cIdx) => (
                             <td
                               key={cIdx}
-                              className={`px-0.5 text-center font-mono sm:px-2 ${
+                              className={`px-0.5 py-2 text-center font-mono sm:px-2 ${
                                 cell.num === 0n
                                   ? 'text-slate-300 dark:text-slate-700'
                                   : cell.num > 0n
@@ -611,14 +611,14 @@ export function EquationBalancerSection() {
                         <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/50 p-2 dark:border-slate-800 dark:bg-slate-950/60 sm:p-3">
                           <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                             <thead>
-                              <tr className="h-9 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                                <th className="w-10 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
+                              <tr className="min-h-10 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                                <th className="w-10 py-2 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
                                   Row
                                 </th>
                                 {allSpecies.map((_, idx) => (
                                   <th
                                     key={idx}
-                                    className="px-0.5 text-center font-semibold sm:px-2"
+                                    className="px-0.5 py-2 text-center font-semibold sm:px-2"
                                   >
                                     <KatexInline tex={`x_{${idx + 1}}`} />
                                   </th>
@@ -634,12 +634,12 @@ export function EquationBalancerSection() {
                                 return (
                                   <tr
                                     key={rIdx}
-                                    className={`h-11 transition-colors duration-300 ${
+                                    className={`min-h-11 transition-colors duration-300 ${
                                       isTargetRow ? 'bg-blue-50/90 dark:bg-blue-950/40' : ''
                                     }`}
                                   >
                                     <td className="pr-1 text-left text-slate-500 dark:text-slate-400 sm:pr-2">
-                                      <div className="flex h-11 items-center">
+                                      <div className="flex min-h-11 items-center py-1.5">
                                         <KatexInline tex={`R_{${rIdx + 1}}`} />
                                       </div>
                                     </td>
@@ -659,7 +659,7 @@ export function EquationBalancerSection() {
                                                 : 'text-slate-800 dark:text-slate-200'
                                           }`}
                                         >
-                                          <div className="flex h-11 items-center justify-center">
+                                          <div className="flex min-h-11 items-center justify-center py-1.5">
                                             <KatexInline tex={formatFracTex(cell)} />
                                           </div>
                                         </td>
@@ -683,8 +683,8 @@ export function EquationBalancerSection() {
                     <div className="mt-2">
                       <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs tabular-nums">
                         <thead>
-                          <tr className="h-11 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                            <th className="w-10 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
+                          <tr className="min-h-11 border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                            <th className="w-10 py-2 pr-1 text-left font-semibold sm:w-14 sm:pr-2">
                               Row
                             </th>
                             {allSpecies.map((_, idx) => {
@@ -692,7 +692,7 @@ export function EquationBalancerSection() {
                               return (
                                 <th
                                   key={idx}
-                                  className={`px-0.5 text-center font-semibold sm:px-2 ${
+                                  className={`px-0.5 py-2 text-center font-semibold sm:px-2 ${
                                     isFree ? 'bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200' : 'text-slate-600 dark:text-slate-400'
                                   }`}
                                 >
@@ -711,9 +711,9 @@ export function EquationBalancerSection() {
                           {result.rrefMatrix.map((row, rIdx) => {
                             const pivotCol = result.pivotCols[rIdx];
                             return (
-                              <tr key={rIdx} className="h-11">
+                              <tr key={rIdx} className="min-h-11">
                                 <td className="pr-1 text-slate-500 dark:text-slate-400 sm:pr-2">
-                                  <div className="flex h-11 items-center">
+                                  <div className="flex min-h-11 items-center py-1.5">
                                     <KatexInline tex={`R_{${rIdx + 1}}`} />
                                   </div>
                                 </td>
@@ -733,7 +733,7 @@ export function EquationBalancerSection() {
                                             : 'text-slate-800 dark:text-slate-200'
                                       }`}
                                     >
-                                      <div className="flex h-11 items-center justify-center">
+                                      <div className="flex min-h-11 items-center justify-center py-1.5">
                                         <KatexInline tex={formatFracTex(cell)} />
                                       </div>
                                     </td>
