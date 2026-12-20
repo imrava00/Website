@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import type { PageId } from '../App';
 import type { ThemeMode } from '../utils/theme';
@@ -19,9 +20,29 @@ const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
 
 export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarProps) {
   const isDark = theme === 'dark';
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    const syncHeight = () => {
+      const el = headerRef.current;
+      if (!el) return;
+      const height = Math.round(el.getBoundingClientRect().height);
+      if (height > 0) {
+        document.documentElement.style.setProperty('--navbar-height', `${height}px`);
+      }
+    };
+    syncHeight();
+    window.addEventListener('resize', syncHeight, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncHeight);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden"
+    >
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:flex-nowrap lg:px-8">
         <a
           href="#about"
@@ -66,10 +87,10 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
                   e.preventDefault();
                   onNavigate(item.id);
                 }}
-                className={`rounded-md px-2.5 py-1.5 text-[14px] xl:px-3 xl:text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                className={`rounded-md px-2.5 py-1.5 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                   isActive
                     ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                 }`}
               >
                 {item.label}

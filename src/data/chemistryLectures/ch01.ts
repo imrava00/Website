@@ -612,7 +612,7 @@ $$V_{\mathrm{sol}} = 125.0\;\mathrm{g\;\ce{H2SO4}} \times \dfrac{100.0\;\mathrm{
         {
           id: 'chem-ex-1-5-3',
           number: 'Example 1.5.3',
-          title: 'Temperature Points vs. Temperature Intervals Across K, °C, and °F',
+          title: String.raw`Temperature Points vs. Temperature Intervals Across $\mathrm{K}$, $^\circ\mathrm{C}$, and $^\circ\mathrm{F}$`,
           promptTex: String.raw`(a) Liquid nitrogen boils at $T_b = 77.36\;\mathrm{K}$ at $1\;\mathrm{atm}$. Express this boiling point in $^\circ\mathrm{C}$ and $^\circ\mathrm{F}$. (b) A calorimeter water bath warms from $21.40^\circ\mathrm{C}$ to $28.90^\circ\mathrm{C}$. Express the temperature rise $\Delta t$ in $\mathrm{K}$, $^\circ\mathrm{C}$, and $^\circ\mathrm{F}$.`,
           stepsNote: String.raw`In (b), do *not* add $32$ or $273.15$ to a *temperature difference* $\Delta t$.`,
           solutionTex: String.raw`\textbf{Step 1: Part (a) Boiling point conversion.}

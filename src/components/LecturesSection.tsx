@@ -79,13 +79,13 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+              <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
                 Undergraduate Course Curricula · Self-Study &amp; Reference
               </p>
               <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
                 Lectures
               </h1>
-              <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
+              <p className="mt-3 font-latex text-[15.5px] leading-[1.65] text-slate-600 sm:text-[17px] dark:text-slate-300">
                 Curated specifically for{' '}
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">
                   undergraduate courses
@@ -96,7 +96,7 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
             </div>
 
             <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="font-sans text-xs font-medium text-slate-500 dark:text-slate-400">
                 Select Subject
               </span>
               <div
@@ -109,7 +109,7 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
                   role="tab"
                   aria-selected={subject === 'chemistry'}
                   onClick={() => handleSelectSubject('chemistry')}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-sans text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
                     subject === 'chemistry'
                       ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
@@ -124,7 +124,7 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
                     aria-hidden="true"
                   />
                   <span>Chemistry</span>
-                  <span className="text-xs font-normal tabular-nums text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
                     {CHEM_CHAPTER_INDEX.length} ch.
                   </span>
                 </button>
@@ -134,7 +134,7 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
                   role="tab"
                   aria-selected={subject === 'math'}
                   onClick={() => handleSelectSubject('math')}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-sans text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                     subject === 'math'
                       ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
@@ -149,12 +149,12 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
                     aria-hidden="true"
                   />
                   <span>Mathematics</span>
-                  <span className="text-xs font-normal tabular-nums text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
                     {MATH_CHAPTER_INDEX.length} ch.
                   </span>
                 </button>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="font-sans text-xs text-slate-500 dark:text-slate-400">
                 {subject === 'chemistry'
                   ? 'Undergraduate General Chemistry · Stoichiometry to Organic Mechanisms'
                   : 'Undergraduate Mathematical Methods · Foundations to Differential Equations'}

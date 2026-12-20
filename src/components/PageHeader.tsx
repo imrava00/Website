@@ -19,13 +19,13 @@ export function PageHeader({
     >
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-semibold text-blue-700 dark:text-blue-400">
+          <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
             {kicker}
           </p>
           <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
             {title}
           </h1>
-          <p className="mt-3 text-[15px] leading-[1.65] text-slate-600 sm:min-h-[3.5rem] sm:text-[17px] dark:text-slate-300">
+          <p className="mt-3 font-latex text-[15.5px] leading-[1.65] text-slate-600 sm:min-h-[3.5rem] sm:text-[17px] dark:text-slate-300">
             {description}
           </p>
         </div>

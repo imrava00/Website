@@ -27,6 +27,7 @@ import {
   type ToolCategory,
 } from '../data/chemistryCurriculum';
 import { KatexProse } from './KatexInline';
+import { ChemistryToolThumbnail } from './ChemistryToolThumbnail';
 
 const AtomicOrbitalsSection = lazy(() =>
   import('./AtomicOrbitalsSection').then((m) => ({ default: m.AtomicOrbitalsSection }))
@@ -127,67 +128,93 @@ interface ChemistryToolsSectionProps {
   onNavigate: (page: PageId) => void;
 }
 
+const FEATURED_TOOL_IDS: Array<EnrichedToolEntry['id']> = [
+  'atomic-orbitals',
+  'molecular-orbitals',
+  'cyclic-voltammetry',
+];
+
 function ToolCard({
   tool,
   showChapterInKicker,
   onNavigate,
+  featured = false,
 }: {
   tool: EnrichedToolEntry;
   showChapterInKicker: boolean;
   onNavigate: (page: PageId) => void;
+  featured?: boolean;
 }) {
   const isLab = tool.category === 'lab';
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
       <div>
-        <p
-          className={`text-xs font-medium ${
-            isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
-          }`}
-        >
-          <span>{tool.moduleCode}</span>
-          <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-slate-600">
-            ·
-          </span>
-          {showChapterInKicker ? (
-            <span>
-              Chapter {tool.chapterNumber}: {tool.chapterTitle}
-            </span>
-          ) : (
-            <KatexProse text={tool.sublabel} />
-          )}
-        </p>
-        <h3 className="mt-1.5 font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
-          <a
-            href={`#${tool.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(tool.id);
-            }}
-            className="hover:text-blue-700 transition-colors dark:hover:text-blue-400"
-          >
-            <KatexProse text={tool.title} />
-          </a>
-        </h3>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          <KatexProse text={tool.scopeMeta} />
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          <KatexProse text={tool.description} />
-        </p>
-      </div>
-
-      <div className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
         <a
           href={`#${tool.id}`}
           onClick={(e) => {
             e.preventDefault();
             onNavigate(tool.id);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
+          aria-label={`Open ${stripLatex(tool.title)}`}
+          className={`block overflow-hidden border-b border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/70 ${
+            featured ? 'h-36' : 'h-28'
+          }`}
+        >
+          <div className="h-full w-full transition-transform duration-200 ease-out group-hover:scale-[1.03]">
+            <ChemistryToolThumbnail toolId={tool.id} />
+          </div>
+        </a>
+
+        <div className="p-5 sm:p-6">
+          <p
+            className={`font-sans text-xs font-medium ${
+              isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
+            }`}
+          >
+            <span className="font-mono text-[11px] font-semibold">{tool.moduleCode}</span>
+            <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-slate-600">
+              ·
+            </span>
+            {showChapterInKicker ? (
+              <span>
+                Chapter {tool.chapterNumber}: {tool.chapterTitle}
+              </span>
+            ) : (
+              <KatexProse text={tool.sublabel} />
+            )}
+          </p>
+          <h3 className="mt-1.5 font-latex text-xl font-bold text-slate-900 dark:text-slate-100">
+            <a
+              href={`#${tool.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(tool.id);
+              }}
+              className="hover:text-blue-700 transition-colors dark:hover:text-blue-400"
+            >
+              <KatexProse text={tool.title} />
+            </a>
+          </h3>
+          <p className="mt-1 font-sans text-xs text-slate-500 dark:text-slate-400">
+            <KatexProse text={tool.scopeMeta} />
+          </p>
+          <p className="mt-3 font-latex text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+            <KatexProse text={tool.description} />
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-slate-100 px-5 py-4 sm:px-6 dark:border-slate-800">
+        <a
+          href={`#${tool.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(tool.id);
+          }}
+          className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
         >
           {tool.ctaLabel}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -817,6 +844,42 @@ export function ChemistryToolsSection({
                   </select>
                 </div>
               </div>
+
+              {categoryFilter === 'all' &&
+                chapterFilter === 'all' &&
+                sortOrder === 'curriculum' && (
+                  <div className="mt-10 border-b border-slate-200 pb-12 dark:border-slate-800">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
+                          Featured Interactive Visualizers
+                        </p>
+                        <h2 className="mt-1 font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
+                          Flagship 3D &amp; Analytical Modules
+                        </h2>
+                      </div>
+                      <span className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                        {CHEMISTRY_TOOLS.length} total simulations
+                      </span>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
+                      {FEATURED_TOOL_IDS.map((fid) => {
+                        const tool = CHEMISTRY_TOOLS.find((t) => t.id === fid);
+                        if (!tool) return null;
+                        return (
+                          <ToolCard
+                            key={`featured-${tool.id}`}
+                            tool={tool}
+                            showChapterInKicker={false}
+                            onNavigate={onNavigate}
+                            featured
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
               <div className="mt-10 space-y-14">
                 {showLabSection && (

@@ -598,7 +598,7 @@ When inputs are uncorrelated ($\operatorname{Cov} = 0$):
           },
           {
             id: '16-4-mle-chisquare',
-            heading: 'Maximum Likelihood Estimation (MLE) and Weighted $\chi^2$',
+            heading: String.raw`Maximum Likelihood Estimation (MLE) and Weighted $\chi^2$`,
             bodyTex: String.raw`Suppose measurements $y_i$ ($i = 1, \dots, N$) obey $y_i = y(x_i; \boldsymbol{\theta}) + \epsilon_i$ with independent Gaussian noise $\epsilon_i \sim \mathcal{N}(0, \sigma_i^2)$. The joint probability density (**likelihood**) of the dataset as a function of unknown parameters $\boldsymbol{\theta}$ is
 $$L(\boldsymbol{\theta}) = \prod_{i=1}^{N} \dfrac{1}{\sqrt{2\pi\sigma_i^2}}\exp\!\left[-\dfrac{\bigl(y_i - y(x_i; \boldsymbol{\theta})\bigr)^2}{2\sigma_i^2}\right].$$
 Maximizing $\ln L(\boldsymbol{\theta})$ is *identical* to minimizing the **chi-square statistic**:

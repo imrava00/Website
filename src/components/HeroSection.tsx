@@ -63,7 +63,7 @@ export function HeroSection() {
             <h1 className="font-latex text-4xl font-bold tracking-[-0.015em] text-slate-900 dark:text-slate-100 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
               Structure, Bonding, and Mechanism.
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-[1.65] text-slate-600 dark:text-slate-300 sm:text-[18px]">
+            <p className="mt-4 max-w-xl font-latex text-base leading-[1.68] text-slate-600 dark:text-slate-300 sm:text-[18.5px]">
               Investigating molecular architecture, electronic structure and chemical bonding through
               conceptual DFT, and elementary pathways in organometallic catalysis.
             </p>

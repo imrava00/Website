@@ -13,7 +13,6 @@ import {
   FileText,
   FlaskConical,
   Lightbulb,
-  List,
   ListChecks,
   PanelLeft,
   Search,
@@ -37,6 +36,14 @@ import { KatexInline } from './KatexInline';
 import { countDisplayEquations, LatexDocument, LatexInlineText } from './LatexDocument';
 import { MathFoundationVisuals } from './MathFoundationVisuals';
 import { PageHeader } from './PageHeader';
+import {
+  estimateReadingMinutes,
+  ExpandableVisualFrame,
+  LectureOutlineRail,
+  ReadingProgressBar,
+  StickyOutlineDropdown,
+  type OutlineItem,
+} from './LectureReadingHelpers';
 import { stripLatex } from '../utils/latexText';
 
 interface MathFoundationSectionProps {
@@ -93,7 +100,6 @@ export function MathFoundationSection({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>({});
-  const [tocOpen, setTocOpen] = useState(false);
   const [objectivesOpen, setObjectivesOpen] = useState(false);
 
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompletedSet());
@@ -190,7 +196,6 @@ export function MathFoundationSection({
   const selectSection = (sectionId: string, preferredMode: LectureMode = 'notes') => {
     setActiveSectionId(sectionId);
     setLectureMode(preferredMode);
-    setTocOpen(false);
     setObjectivesOpen(false);
     setOpenExampleSolutions({});
     setOpenPracticeHints({});
@@ -377,6 +382,35 @@ export function MathFoundationSection({
   };
 
   const isCompleted = completedIds.has(activeSectionMeta.id);
+
+  const outlineItems = useMemo<OutlineItem[]>(() => {
+    if (!activeSection || activeSection.status !== 'published') return [];
+    const items: OutlineItem[] = [];
+    if (activeSection.overviewTex || activeSection.learningObjectives.length > 0) {
+      items.push({ id: 'lecture-overview', label: 'Overview' });
+    }
+    for (const block of activeSection.lectureBlocks ?? []) {
+      items.push({ id: block.id, label: block.heading, useLatex: true });
+    }
+    if (activeSection.visualId) {
+      items.push({ id: 'lecture-visual', label: 'Visual Intuition' });
+    }
+    if (workedExamples.length > 0) {
+      items.push({ id: 'lecture-examples', label: `Worked Examples (${workedExamples.length})` });
+    }
+    return items;
+  }, [activeSection, workedExamples.length]);
+
+  const readingMinutes = useMemo(() => {
+    if (!activeSection || activeSection.status !== 'published') return 0;
+    return estimateReadingMinutes([
+      activeSection.overviewTex,
+      ...(activeSection.lectureBlocks?.map((b) => b.bodyTex) ?? []),
+      ...workedExamples.map((ex) => `${ex.promptTex} ${ex.solutionTex}`),
+    ]);
+  }, [activeSection, workedExamples]);
+
+  const showOutlineRail = lectureMode === 'notes' && outlineItems.length >= 2;
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
@@ -596,84 +630,113 @@ export function MathFoundationSection({
         </div>
       )}
 
-      <section className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10 print:py-2">
-        <div className="mb-4 flex flex-nowrap items-center justify-between gap-3 print:hidden">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            aria-expanded={sidebarOpen}
-            aria-haspopup="dialog"
-            title={stripLatex(
-              `Ch. ${activeChapterMeta.number} · § ${activeSectionMeta.sectionCode} ${activeSectionMeta.title}`
-            )}
-            className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
-          >
-            <PanelLeft className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-            <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
-            <span aria-hidden="true" className="hidden shrink-0 text-slate-300 sm:inline dark:text-slate-600">
-              |
-            </span>
-            <span className="hidden min-w-0 flex-1 truncate font-normal text-slate-600 sm:block dark:text-slate-300">
-              Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
-              <LatexInlineText text={activeSectionMeta.title} />
-            </span>
-          </button>
+      <div className="sticky top-[var(--navbar-height,4rem)] z-30 border-b border-slate-200/90 bg-slate-50/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden">
+        <div className="w-full px-4 py-2.5 sm:px-6 lg:px-8 xl:px-10">
+          <div className="flex flex-nowrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-expanded={sidebarOpen}
+              aria-haspopup="dialog"
+              title={stripLatex(
+                `Ch. ${activeChapterMeta.number} · § ${activeSectionMeta.sectionCode} ${activeSectionMeta.title}`
+              )}
+              className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+            >
+              <PanelLeft className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
+              <span aria-hidden="true" className="hidden shrink-0 text-slate-300 sm:inline dark:text-slate-600">
+                |
+              </span>
+              <span className="hidden min-w-0 flex-1 truncate font-normal text-slate-600 sm:block dark:text-slate-300">
+                Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
+                <LatexInlineText text={activeSectionMeta.title} />
+              </span>
+            </button>
 
-          <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            <span className="hidden lg:inline">
-              {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
-            </span>
-            <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-              <button
-                type="button"
-                disabled={!prevSection}
-                onClick={() => prevSection && selectSection(prevSection.id)}
-                title={
-                  prevSection
-                    ? stripLatex(`Previous: § ${prevSection.sectionCode} ${prevSection.title}`)
-                    : 'No previous section'
-                }
-                aria-label="Previous section"
-                className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden md:inline">
-                  {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
-                </span>
-              </button>
-              <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
-              <button
-                type="button"
-                disabled={!nextSection}
-                onClick={() => nextSection && selectSection(nextSection.id)}
-                title={
-                  nextSection
-                    ? stripLatex(`Next: § ${nextSection.sectionCode} ${nextSection.title}`)
-                    : 'No next section'
-                }
-                aria-label="Next section"
-                className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                <span className="hidden md:inline">
-                  {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
-                </span>
-                <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </button>
+            <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums dark:text-slate-400">
+              <span className="hidden lg:inline">
+                {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
+              </span>
+              {showOutlineRail && (
+                <StickyOutlineDropdown
+                  items={outlineItems}
+                  accent="blue"
+                  readingMinutes={readingMinutes}
+                  onJump={jumpToElement}
+                />
+              )}
+              <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                <button
+                  type="button"
+                  disabled={!prevSection}
+                  onClick={() => prevSection && selectSection(prevSection.id)}
+                  title={
+                    prevSection
+                      ? stripLatex(`Previous: § ${prevSection.sectionCode} ${prevSection.title}`)
+                      : 'No previous section'
+                  }
+                  aria-label="Previous section"
+                  className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden md:inline">
+                    {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
+                  </span>
+                </button>
+                <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
+                <button
+                  type="button"
+                  disabled={!nextSection}
+                  onClick={() => nextSection && selectSection(nextSection.id)}
+                  title={
+                    nextSection
+                      ? stripLatex(`Next: § ${nextSection.sectionCode} ${nextSection.title}`)
+                      : 'No next section'
+                  }
+                  aria-label="Next section"
+                  className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <span className="hidden md:inline">
+                    {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
+        <ReadingProgressBar accent="blue" embedded />
+      </div>
 
+      <section className="w-full px-4 py-5 sm:px-6 lg:px-8 xl:px-10 print:py-2">
+
+        <div
+          className={
+            showOutlineRail
+              ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_224px] xl:gap-6'
+              : ''
+          }
+        >
         <article className="w-full min-w-0 rounded-xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10 xl:px-12 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:p-0">
             <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   <span className="font-semibold text-blue-700 dark:text-blue-400">
                     Chapter {activeChapterMeta.number}: <LatexInlineText text={activeChapterMeta.title} />
                   </span>
                   <span aria-hidden="true">/</span>
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
                     Section {activeSectionMeta.sectionCode}
                   </span>
+                  {readingMinutes > 0 && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        {readingMinutes} min read
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <h2 className="mt-2 font-latex text-xl font-bold tracking-tight text-slate-900 sm:text-[1.45rem] sm:leading-snug dark:text-slate-100">
@@ -821,29 +884,6 @@ export function MathFoundationSection({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    {lectureMode === 'notes' &&
-                      ((activeSection.lectureBlocks?.length ?? 0) > 1 ||
-                        Boolean(activeSection.visualId) ||
-                        workedExamples.length > 0) && (
-                        <button
-                          type="button"
-                          onClick={() => setTocOpen((v) => !v)}
-                          aria-expanded={tocOpen}
-                          className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                            tocOpen
-                              ? 'border-blue-300 bg-blue-50/70 text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                          }`}
-                        >
-                          <List className="h-3.5 w-3.5" aria-hidden="true" />
-                          On This Page
-                          <ChevronDown
-                            className={`h-3.5 w-3.5 transition-transform ${tocOpen ? 'rotate-180' : ''}`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      )}
-
                     {hasAnySolutions && lectureMode !== 'formulas' && (
                       <button
                         type="button"
@@ -868,71 +908,7 @@ export function MathFoundationSection({
 
                 {lectureMode === 'notes' && (
                   <div className="mt-6">
-                    {tocOpen &&
-                      ((activeSection.lectureBlocks?.length ?? 0) > 1 ||
-                        Boolean(activeSection.visualId) ||
-                        workedExamples.length > 0) && (
-                        <nav
-                          aria-label="Section table of contents"
-                          className="mb-6 border-b border-slate-200 pb-4 dark:border-slate-800 print:hidden"
-                        >
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
-                            <a
-                              href="#lecture-overview"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                setTocOpen(false);
-                                jumpToElement('lecture-overview');
-                              }}
-                              className="font-medium text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"
-                            >
-                              Overview
-                            </a>
-                            {activeSection.lectureBlocks?.map((block) => (
-                              <a
-                                key={block.id}
-                                href={`#${block.id}`}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  setTocOpen(false);
-                                  jumpToElement(block.id);
-                                }}
-                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
-                              >
-                                <LatexInlineText text={block.heading} />
-                              </a>
-                            ))}
-                            {activeSection.visualId && (
-                              <a
-                                href="#lecture-visual"
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  setTocOpen(false);
-                                  jumpToElement('lecture-visual');
-                                }}
-                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
-                              >
-                                Visual Intuition
-                              </a>
-                            )}
-                            {workedExamples.length > 0 && (
-                              <a
-                                href="#lecture-examples"
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  setTocOpen(false);
-                                  jumpToElement('lecture-examples');
-                                }}
-                                className="font-medium text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 dark:text-slate-300 dark:hover:text-blue-400"
-                              >
-                                Worked Examples ({workedExamples.length})
-                              </a>
-                            )}
-                          </div>
-                        </nav>
-                      )}
-
-                    <section id="lecture-overview" className="scroll-mt-24">
+                    <section id="lecture-overview" className="scroll-mt-36">
                       {activeSection.overviewTex && (
                         <div>
                           <h3 className="mb-3 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
@@ -988,7 +964,7 @@ export function MathFoundationSection({
                       <section
                         key={block.id}
                         id={block.id}
-                        className="mt-9 scroll-mt-24 border-t border-slate-100 pt-7 dark:border-slate-800"
+                        className="mt-9 scroll-mt-36 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <h3 className="mb-3.5 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
                           <LatexInlineText text={block.heading} />
@@ -1004,10 +980,14 @@ export function MathFoundationSection({
                     {activeSection.visualId && (
                       <section
                         id="lecture-visual"
-                        className="mt-9 scroll-mt-24 border-t border-slate-100 pt-7 dark:border-slate-800"
+                        className="mt-9 scroll-mt-36 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
-                        <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          {activeSection.visualId === 'argand-conjugate-geometry'
+                        <ExpandableVisualFrame
+                          figureLabel={`Figure ${activeSection.sectionCode}`}
+                          accent="blue"
+                          titleNode={
+                            <>
+                              {activeSection.visualId === 'argand-conjugate-geometry'
                             ? 'Visual Intuition: Argand Plane & Conjugate Geometry'
                             : activeSection.visualId === 'euler-roots-unity'
                             ? "Visual Intuition: Euler's Circle & Roots of Unity"
@@ -1143,10 +1123,12 @@ export function MathFoundationSection({
                             ? 'Visual Intuition: Alternating Partial Sums & Leibniz Error Bounds'
                             : activeSection.visualId === 'taylor-series-approximation'
                             ? 'Visual Intuition: Taylor Polynomials & Radius of Convergence'
-                            : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
-                        </h3>
-                        <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                          {activeSection.visualId === 'argand-conjugate-geometry' ? (
+                              : 'Visual Intuition: Watch Terms & Partial Sums Evolve'}
+                            </>
+                          }
+                          subtitleNode={
+                            <>
+                              {activeSection.visualId === 'argand-conjugate-geometry' ? (
                             <>
                               Move the real coordinate <KatexInline tex="x = \operatorname{Re} z" />{' '}
                               and imaginary coordinate <KatexInline tex="y = \operatorname{Im} z" />{' '}
@@ -1663,8 +1645,11 @@ export function MathFoundationSection({
                               <KatexInline tex="S_N" /> stabilizes or grows unbounded.
                             </>
                           )}
-                        </p>
-                        <MathFoundationVisuals visualId={activeSection.visualId} />
+                            </>
+                          }
+                        >
+                          <MathFoundationVisuals visualId={activeSection.visualId} />
+                        </ExpandableVisualFrame>
                       </section>
                     )}
 
@@ -1672,7 +1657,7 @@ export function MathFoundationSection({
                       activeSection.workedExamples.length > 0 && (
                         <section
                           id="lecture-examples"
-                          className="mt-9 scroll-mt-24 border-t border-slate-200 pt-8 dark:border-slate-800"
+                          className="mt-9 scroll-mt-36 border-t border-slate-200 pt-8 dark:border-slate-800"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
@@ -2104,6 +2089,15 @@ export function MathFoundationSection({
               )}
             </footer>
         </article>
+        {showOutlineRail && (
+          <LectureOutlineRail
+            items={outlineItems}
+            accent="blue"
+            readingMinutes={readingMinutes}
+            onJump={jumpToElement}
+          />
+        )}
+        </div>
       </section>
     </div>
   );

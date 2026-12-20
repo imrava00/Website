@@ -439,7 +439,7 @@ Requiring $C\,\mathcal{L}[J_1\ln x] + \mathcal{L}[u] = 0$ at each power gives $-
             conditionNote: String.raw`Requires $p(x) = x P(x)$ and $q(x) = x^2 Q(x)$ analytic at $x = 0$`,
           },
           {
-            name: 'Frobenius Three Cases ($r_1 \ge r_2$)',
+            name: String.raw`Frobenius Three Cases ($r_1 \ge r_2$)`,
             formulaTex: String.raw`y_1 = x^{r_1}\sum_{k=0}^{\infty} a_k x^k, \qquad y_2 = C\,y_1\ln x + x^{r_2}\sum_{k=0}^{\infty} b_k x^k`,
             conditionNote: String.raw`Case I ($r_1 - r_2 \notin \mathbb{Z}$): $C = 0$; Case II ($r_1 = r_2$): $C = 1$, $y_2 = \partial_r y|_{r_1}$; Case III ($N \in \mathbb{Z}_{>0}$): $C = 0$ only if step $k=N$ stays consistent`,
           },
@@ -840,7 +840,7 @@ At $r = R$, $u_1(R) = u_2(R) = 0$. At $r = 0$, $u_i \sim r^\nu$ and $r u_i' \sim
         ],
         formulaSheet: [
           {
-            name: 'Associated Laguerre & Hydrogenic $R_{n\ell}(r)$',
+            name: String.raw`Associated Laguerre & Hydrogenic $R_{n\ell}(r)$`,
             formulaTex: String.raw`L_q^k(\rho) = \sum_{m=0}^{q} (-1)^m \binom{q+k}{q-m}\dfrac{\rho^m}{m!}, \qquad R_{n\ell}(r) = \sqrt{\left(\dfrac{2Z}{n a_\mu}\right)^3 \dfrac{(n-\ell-1)!}{2n\,(n+\ell)!}}\,\rho^\ell e^{-\rho/2} L_{n-\ell-1}^{2\ell+1}(\rho)`,
             conditionNote: String.raw`$q = n - \ell - 1$ radial nodes, $k = 2\ell + 1$, $\rho = \dfrac{2Zr}{n a_\mu}$`,
           },

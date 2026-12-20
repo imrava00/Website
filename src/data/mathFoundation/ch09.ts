@@ -376,7 +376,7 @@ which blows up logarithmically at the poles $x = \pm 1$ (explaining why quantum 
             conditionNote: String.raw`Constructs a second independent solution from $y_1$`,
           },
           {
-            name: 'Damping Regimes ($y\'\' + 2\zeta\omega_0 y\' + \omega_0^2 y = 0$)',
+            name: String.raw`Damping Regimes ($y'' + 2\zeta\omega_0 y' + \omega_0^2 y = 0$)`,
             formulaTex: String.raw`\displaystyle r = \omega_0\left(-\zeta \pm \sqrt{\zeta^2 - 1}\right), \qquad \zeta < 1 \text{ underdamped}, \;\; \zeta = 1 \text{ critical}, \;\; \zeta > 1 \text{ overdamped}`,
             conditionNote: String.raw`Repeated root multiplies second solution by $t$`,
           },
@@ -1201,7 +1201,7 @@ matching the 4th-degree Taylor expansion of $e^z$!`,
             conditionNote: String.raw`Explicit Midpoint uses $y_{n+1} = y_n + h\,f(t_n + h/2, \, y_n + \dfrac{h}{2}k_1)$`,
           },
           {
-            name: 'Linear Stability Thresholds ($z = h\lambda$)',
+            name: String.raw`Linear Stability Thresholds ($z = h\lambda$)`,
             formulaTex: String.raw`\displaystyle |R(z)| \le 1: \quad \text{Euler } z \in [-2, 0], \qquad \text{RK4 } z \in [-2.785, 0] \text{ (real axis)}`,
             conditionNote: String.raw`Stiff systems ($|\lambda| \gg 1$) require implicit A-stable solvers`,
           },

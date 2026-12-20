@@ -90,15 +90,17 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">About &amp; Curriculum Vitae</p>
+              <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
+                About &amp; Curriculum Vitae
+              </p>
               <h2 className="mt-1 font-latex text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Imanuel Rava
               </h2>
-              <div className="mt-2 space-y-0.5 text-[15px] font-medium text-slate-700 dark:text-slate-300">
+              <div className="mt-2 space-y-0.5 font-sans text-sm font-medium text-slate-700 dark:text-slate-300">
                 <p>Operational Manager · Star Generation</p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-slate-600 dark:text-slate-400">
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-sm text-slate-600 dark:text-slate-400">
                 <a
                   href="mailto:imanuelrava790@gmail.com"
                   className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline hover:underline-offset-4 dark:hover:text-blue-400 transition-colors"
@@ -116,64 +118,165 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
 
           <div className="space-y-4 lg:col-span-5 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-8">
             <div>
-              <h3 className="text-[13px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">Education</h3>
+              <h3 className="font-sans text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                Education
+              </h3>
               <dl className="mt-2 space-y-2 text-[15px]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="font-semibold text-slate-900 dark:text-slate-100">Ph.D. Chemistry</dt>
-                  <dd className="text-[13px] text-slate-600 dark:text-slate-400 tabular-nums text-right">
+                  <dt className="font-latex font-bold text-slate-900 dark:text-slate-100">Ph.D. Chemistry</dt>
+                  <dd className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums text-right">
                     HKUST · 2026
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="font-semibold text-slate-900 dark:text-slate-100">B.Sc. Chemistry</dt>
-                  <dd className="text-[13px] text-slate-600 dark:text-slate-400 tabular-nums text-right">
+                  <dt className="font-latex font-bold text-slate-900 dark:text-slate-100">B.Sc. Chemistry</dt>
+                  <dd className="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums text-right">
                     HKUST · 2022
                   </dd>
                 </div>
               </dl>
-              <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1 font-sans text-xs text-slate-500 dark:text-slate-400">
                 The Hong Kong University of Science and Technology
               </p>
             </div>
 
             <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
-              <h3 className="text-[13px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+              <h3 className="font-sans text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
                 Research Subjects
               </h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="mt-1.5 font-latex text-[15.5px] leading-relaxed text-slate-700 dark:text-slate-300">
                 {RESEARCH_SUBJECTS.join(' · ')}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
-              Selected Publication
-            </h3>
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
-              <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                Organic Chemistry Frontiers · 2025
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
+            <div>
+              <h3 className="font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
+                Selected Publication
+              </h3>
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
+                <p className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                  Organic Chemistry Frontiers · 2025
+                </p>
+                <p className="mt-2 font-latex text-[15.5px] leading-[1.68] text-slate-800 dark:text-slate-200 tabular-nums">
+                  Zhu, J., Wang, Y.,{' '}
+                  <span className="font-semibold text-slate-950 underline decoration-slate-300 underline-offset-2 dark:text-white dark:decoration-slate-600">
+                    Rava, I.
+                  </span>
+                  , Chen, S., Zou, Z., Huang, Y., Lin, Z., &amp; Su, H. (2025). Unravelling the
+                  evolution of nickel-catalyzed C-O bond activation with data-driven strategies.{' '}
+                  <em className="italic">Organic Chemistry Frontiers</em>, 13(1), 182-193.
+                </p>
+                <a
+                  href="https://doi.org/10.1039/d5qo00947b"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 tabular-nums"
+                >
+                  <span>Read paper</span>
+                  <span className="font-mono font-normal text-slate-500 dark:text-slate-400">
+                    (10.1039/d5qo00947b)
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <p className="font-sans text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                Academic &amp; Teaching Overview
               </p>
-              <p className="mt-2 text-[15px] leading-[1.65] text-slate-800 dark:text-slate-200 tabular-nums">
-                Zhu, J., Wang, Y.,{' '}
-                <span className="font-semibold text-slate-950 underline decoration-slate-300 underline-offset-2 dark:text-white dark:decoration-slate-600">
-                  Rava, I.
-                </span>
-                , Chen, S., Zou, Z., Huang, Y., Lin, Z., &amp; Su, H. (2025). Unravelling the
-                evolution of nickel-catalyzed C-O bond activation with data-driven strategies.{' '}
-                <em className="italic">Organic Chemistry Frontiers</em>, 13(1), 182–193.
-              </p>
-              <a
-                href="https://doi.org/10.1039/d5qo00947b"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 tabular-nums"
-              >
-                Read paper (DOI: 10.1039/d5qo00947b)
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              <dl className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
+                  <div>
+                    <dt className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      Olympiad Awards Mentored
+                    </dt>
+                    <dd className="mt-0.5 font-sans text-xs text-slate-500 dark:text-slate-400">
+                      1 Absolute · 4 Gold · 10 Silver · 14 Bronze
+                    </dd>
+                  </div>
+                  <div className="flex shrink-0 items-baseline gap-2">
+                    <span className="font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                      29
+                    </span>
+                    {onNavigate && (
+                      <a
+                        href="#mentorship"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('mentorship');
+                        }}
+                        aria-label="View Olympiad record"
+                        className="text-blue-700 hover:text-blue-800 dark:text-blue-400"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <div>
+                    <dt className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      Undergraduate Lecture Chapters
+                    </dt>
+                    <dd className="mt-0.5 font-sans text-xs text-slate-500 dark:text-slate-400">
+                      27 Chemistry · 16 Mathematical Methods
+                    </dd>
+                  </div>
+                  <div className="flex shrink-0 items-baseline gap-2">
+                    <span className="font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                      43
+                    </span>
+                    {onNavigate && (
+                      <a
+                        href="#lectures"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('lectures');
+                        }}
+                        aria-label="Explore Lectures"
+                        className="text-blue-700 hover:text-blue-800 dark:text-blue-400"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-4 py-3 last:pb-0">
+                  <div>
+                    <dt className="font-sans text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      Interactive Chemistry Modules
+                    </dt>
+                    <dd className="mt-0.5 font-sans text-xs text-slate-500 dark:text-slate-400">
+                      15 Lab Simulations · 15 Theoretical Models
+                    </dd>
+                  </div>
+                  <div className="flex shrink-0 items-baseline gap-2">
+                    <span className="font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                      30
+                    </span>
+                    {onNavigate && (
+                      <a
+                        href="#chemistry-tools"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('chemistry-tools');
+                        }}
+                        aria-label="Open Chemistry Tools"
+                        className="text-blue-700 hover:text-blue-800 dark:text-blue-400"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </dl>
             </div>
           </div>
 
@@ -189,7 +292,7 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                     e.preventDefault();
                     onNavigate('mentorship');
                   }}
-                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline hover:underline-offset-4 dark:text-blue-400 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
                 >
                   Mentorship
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -200,12 +303,16 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
               {EXPERIENCE.map((item) => (
                 <div key={`${item.year}-${item.role}`} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-[15.5px] font-semibold text-slate-900 dark:text-slate-100">{item.role}</h4>
-                    <span className="text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <h4 className="font-latex text-[16.5px] font-bold text-slate-900 dark:text-slate-100">
+                      {item.role}
+                    </h4>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[15px] leading-[1.65] text-slate-600 dark:text-slate-400">{item.summary}</p>
+                  <p className="mt-1.5 font-latex text-[15.5px] leading-[1.68] text-slate-600 dark:text-slate-400">
+                    {item.summary}
+                  </p>
                 </div>
               ))}
             </div>

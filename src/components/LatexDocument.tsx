@@ -199,6 +199,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
     });
 
     let lastAvailWidth = -1;
+    let rafId = 0;
 
     const fitEquation = (force = false) => {
       const katexEl = el.querySelector<HTMLElement>('.katex');
@@ -207,7 +208,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
 
       const avail = el.clientWidth;
       if (avail <= 0) return;
-      if (!force && avail === lastAvailWidth) return;
+      if (!force && Math.abs(avail - lastAvailWidth) < 1) return;
       lastAvailWidth = avail;
 
       katexEl.style.fontSize = '';
@@ -242,15 +243,19 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
 
     fitEquation(true);
 
+    let cancelled = false;
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => {
-        fitEquation(false);
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          if (!cancelled) fitEquation(false);
+        });
       });
       ro.observe(el);
     }
 
-    let cancelled = false;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       void document.fonts.ready.then(() => {
         if (!cancelled) fitEquation(true);
@@ -259,6 +264,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
 
     return () => {
       cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
   }, [cleanTex]);
@@ -1742,7 +1748,7 @@ export const LatexDocument = memo(function LatexDocument({
   }, [problemCount, onProblemCountChange]);
 
   return (
-    <div className="max-w-none min-w-0">
+    <div className="academic-prose max-w-none min-w-0">
       <BlockList
         nodes={blocks}
         defaultRevealSolutions={defaultRevealSolutions}

@@ -186,7 +186,7 @@ $$u(x, t) = \dfrac{1}{2}\bigl[f(x - ct) + f(x + ct)\bigr] + \dfrac{1}{2c}\int_{x
             conditionNote: String.raw`Infinite line with $u(x,0) = f(x)$, $u_t(x,0) = g(x)$`,
           },
           {
-            name: 'Half-Line Reflections ($x \ge 0$)',
+            name: String.raw`Half-Line Reflections ($x \ge 0$)`,
             formulaTex: String.raw`u(0, t) = 0 \implies f_{\text{odd}}(-s) = -f(s); \qquad u_x(0, t) = 0 \implies f_{\text{even}}(-s) = +f(s)`,
             conditionNote: String.raw`Fixed end inverts the reflected wave; free end preserves sign`,
           },

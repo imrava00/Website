@@ -162,7 +162,7 @@ export const LEWIS_ACIDS: HsabSpecies[] = [
     covalentWeight: 0.58,
     characteristicTex: 'd^8\\text{ borderline},\\; \\text{tunable by ligands}',
     description:
-      'Exhibits classic borderline adaptability: octahedral with $\\mathrm{H_2O}$/$\mathrm{NH_3}$ and square-planar with soft phosphines or $\\mathrm{CN^-}$.',
+      'Exhibits classic borderline adaptability: octahedral with $\\mathrm{H_2O}$/$\\mathrm{NH_3}$ and square-planar with soft phosphines or $\\mathrm{CN^-}$.',
   },
   {
     id: 'cu_2plus',
@@ -600,7 +600,7 @@ export const LEWIS_BASES: HsabSpecies[] = [
     covalentWeight: 0.91,
     characteristicTex: '\\text{Dewar–Chatt–Duncanson } \\pi\\text{-coordination}',
     description:
-      'Neutral $\\pi$-base with no lone pair or net charge; coordinates selectively to soft $d^8/d^{10}$ metals ($\mathrm{Pd^{2+}}$, $\\mathrm{Pt^{2+}}$, $\\mathrm{Ag^+}$).',
+      'Neutral $\\pi$-base with no lone pair or net charge; coordinates selectively to soft $d^8/d^{10}$ metals ($\\mathrm{Pd^{2+}}$, $\\mathrm{Pt^{2+}}$, $\\mathrm{Ag^+}$).',
   },
 ];
 
