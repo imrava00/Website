@@ -340,7 +340,7 @@ Notice the physical meaning of the negative sign: the zero of energy ($E_\infty 
           heading: '3. Reduced Mass, Deuterium Isotope Shifts, and Ionization',
           bodyTex: String.raw`In reality, both the electron ($m_e$) and nucleus ($M_{\mathrm{nuc}}$) orbit their mutual center of mass. Replacing $m_e$ throughout Bohr's derivation with the two-body **reduced mass** $\mu$ yields exact nuclear-mass scaling:
 $$\mu = \dfrac{m_e M_{\mathrm{nuc}}}{m_e + M_{\mathrm{nuc}}}, \qquad r_n = \dfrac{n^2 a_0}{Z}\left(\dfrac{m_e}{\mu}\right), \qquad E_n = -\dfrac{Z^2 R_H}{n^2}\left(\dfrac{\mu}{m_e}\right)$$
-Consequently, the species-specific wavenumber Rydberg constant is $R_M = R_\infty \left(\dfrac{\mu}{m_e}\right)$. Because a deuteron ($\ce{^2H^+}$) has nearly twice the mass of a proton ($\ce{^1H^+}$), $\mu_{\ce{D}} > \mu_{\ce{H}}$ by $0.0272\%$, shifting every deuterium line to slightly shorter wavelengths than protium. Harold Urey exploited this tiny $0.179\;\mathrm{nm}$ Balmer-$\alpha$ shift in $1931$ to discover deuterium (earning the $1934$ Nobel Prize in Chemistry).
+Consequently, the species-specific wavenumber Rydberg constant is $R_M = R_\infty \left(\dfrac{\mu}{m_e}\right)$. Because a deuteron ($\ce{^2H^+}$) has nearly twice the mass of a proton ($\ce{^1H^+}$), $\mu_{\ce{D}} > \mu_{\ce{H}}$ by $0.0272\%$, shifting every deuterium line to slightly shorter wavelengths than protium. Harold Urey exploited this minute $0.179\;\mathrm{nm}$ Balmer-$\alpha$ shift in $1931$ to discover deuterium (earning the $1934$ Nobel Prize in Chemistry).
 
 For a hydrogenic ion in level $n$, the **ionization energy** required to strip the electron completely ($n \to \infty$) is simply:
 $$\mathrm{IE}_n = E_\infty - E_n = +\dfrac{Z^2 R_H}{n^2}\left(\dfrac{\mu}{m_e}\right)$$
@@ -385,7 +385,7 @@ $$\lambda_{\mathrm{Balmer},\infty} = \dfrac{4}{R_{\ce{H}}} = 364.7\;\mathrm{nm}\
           id: 'chem-8-2-ex2',
           number: '8.2.2',
           title: 'Bohr Mechanics and Ultraviolet Emission of Hydrogenic $\\ce{Li^{2+}}$',
-          promptTex: String.raw`Consider the one-electron ion $\ce{Li^{2+}}$ ($Z = 3$, ignoring the tiny reduced-mass correction). In the $n = 2$ state, compute (a) the orbital radius $r_2$ (in $\mathrm{pm}$), (b) the orbital speed $v_2$ (as a fraction of $c$), and (c) the kinetic energy $K_2$, potential energy $V_2$, and total energy $E_2$ (in $\mathrm{eV}$). (d) Find the wavelength $\lambda$ emitted during the transition $n = 4 \to n = 2$.`,
+          promptTex: String.raw`Consider the one-electron ion $\ce{Li^{2+}}$ ($Z = 3$, neglecting the small reduced-mass correction). In the $n = 2$ state, compute (a) the orbital radius $r_2$ (in $\mathrm{pm}$), (b) the orbital speed $v_2$ (as a fraction of $c$), and (c) the kinetic energy $K_2$, potential energy $V_2$, and total energy $E_2$ (in $\mathrm{eV}$). (d) Find the wavelength $\lambda$ emitted during the transition $n = 4 \to n = 2$.`,
           stepsNote: String.raw`Use $Z = 3$ in $r_n = \dfrac{n^2 a_0}{Z}$, $v_n = \dfrac{Z\alpha c}{n}$, and $E_n = -\dfrac{Z^2 R_H}{n^2}$ together with the virial relations $K_n = -E_n$ and $V_n = 2 E_n$.`,
           solutionTex: String.raw`**(a) Orbital radius:**
 $$r_2 = \dfrac{2^2 a_0}{3} = \dfrac{4(52.918\;\mathrm{pm})}{3} = 70.56\;\mathrm{pm}$$
@@ -687,7 +687,7 @@ $$\sin\theta = \dfrac{166.9\;\mathrm{pm}}{2(215\;\mathrm{pm})} = 0.3881 \implies
         },
       ],
       commonMistakes: [
-        String.raw`Applying $E = \dfrac{hc}{\lambda}$ to a massive particle such as an electron or neutron; $E = \dfrac{hc}{\lambda}$ holds ONLY for massless photons, whereas non-relativistic massive particles obey $K = \dfrac{p^2}{2m} = \dfrac{h^2}{2 m \lambda^2}$.`,
+        String.raw`Applying $E = \dfrac{hc}{\lambda}$ to a massive particle such as an electron or neutron; $E = \dfrac{hc}{\lambda}$ holds *only* for massless photons, whereas non-relativistic massive particles obey $K = \dfrac{p^2}{2m} = \dfrac{h^2}{2 m \lambda^2}$.`,
         String.raw`Using $h$ instead of $\hbar = \dfrac{h}{2\pi}$ in Heisenberg's inequality $\Delta x\,\Delta p_x \ge \dfrac{\hbar}{2} = \dfrac{h}{4\pi}$.`,
         String.raw`Substituting mass in grams instead of kilograms inside $\lambda = \dfrac{h}{mv}$ or $\Delta v \ge \dfrac{\hbar}{2 m \Delta x}$.`,
         String.raw`Treating the uncertainty principle as mere experimental clumsiness rather than an inescapable consequence of wave-packet Fourier duality.`,
@@ -1025,7 +1025,7 @@ For $m_l \ne 0$, the complex spherical harmonics $Y_{l, m_l} \propto e^{i m_l \p
   - $d_{z^2} \propto \dfrac{3z^2 - r^2}{r^2} = 3\cos^2\theta - 1$: two axial lobes along $\pm z$ encircled by a negative-phase equatorial torus in the $xy$-plane, separated by $2$ **nodal cones** where $3\cos^2\theta - 1 = 0$, i.e., $\theta = \arccos\!\left(\pm\dfrac{1}{\sqrt{3}}\right) = 54.74^\circ$ and $125.26^\circ$.
 - **$f$ orbitals ($l = 3$, $7$ orbitals):** Each possesses $3$ angular nodal surfaces (planes and/or cones).
 
-Always remember that the $+$ and $-$ signs drawn on orbital lobes represent **wavefunction phase signs**, NOT electric charges. The electron is negatively charged everywhere; phase signs govern constructive (bonding) vs. destructive (antibonding) interference when orbitals overlap.`,
+Always remember that the $+$ and $-$ signs drawn on orbital lobes represent **wavefunction phase signs**, *not* electric charges. The electron is negatively charged everywhere; phase signs govern constructive (bonding) vs. destructive (antibonding) interference when orbitals overlap.`,
         },
       ],
       workedExamples: [
@@ -1254,7 +1254,7 @@ $$1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p < 5s < 4d < 5p < 6s < 4f < 5d < 6p < 7s 
   - $\ce{Cr}\;(Z=24): [\ce{Ar}]\,3d^5 4s^1$ ($6$ unpaired electrons, not $3d^4 4s^2$)
   - $\ce{Cu}\;(Z=29): [\ce{Ar}]\,3d^{10} 4s^1$ ($1$ unpaired electron, not $3d^9 4s^2$)
   - $\ce{Mo}\;(Z=42): [\ce{Kr}]\,4d^5 5s^1$, $\quad \ce{Ag}\;(Z=47): [\ce{Kr}]\,4d^{10} 5s^1$, $\quad \ce{Pd}\;(Z=46): [\ce{Kr}]\,4d^{10}$ ($0$ electrons in $5s$).
-- **Transition-metal cation ionization:** Once the $3d$ subshell begins filling across $\ce{Sc}$ through $\ce{Zn}$, higher nuclear charge pulls the more compact $3d$ orbitals **lower in energy** than the diffuse outer $4s$ orbital. Consequently, when forming any $d$-block cation, **always remove outermost $ns$ electrons BEFORE $(n-1)d$ electrons** (for example, $\ce{Fe}: [\ce{Ar}]\,3d^6 4s^2 \to \ce{Fe^{2+}}: [\ce{Ar}]\,3d^6 \to \ce{Fe^{3+}}: [\ce{Ar}]\,3d^5$).`,
+- **Transition-metal cation ionization:** Once the $3d$ subshell begins filling across $\ce{Sc}$ through $\ce{Zn}$, higher nuclear charge pulls the more compact $3d$ orbitals **lower in energy** than the diffuse outer $4s$ orbital. Consequently, when forming any $d$-block cation, **always remove outermost $ns$ electrons *before* $(n-1)d$ electrons** (for example, $\ce{Fe}: [\ce{Ar}]\,3d^6 4s^2 \to \ce{Fe^{2+}}: [\ce{Ar}]\,3d^6 \to \ce{Fe^{3+}}: [\ce{Ar}]\,3d^5$).`,
         },
         {
           id: 'chem-8-6-b4',
@@ -1270,7 +1270,7 @@ There is no restriction on $\Delta n$ ($\Delta n$ can be any integer). Thus $2p 
           number: '8.6.1',
           title: 'Configurations, Unpaired Spins, and Spin-Only Magnetic Moments',
           promptTex: String.raw`Write the condensed noble-gas ground-state electron configuration, count the unpaired electrons $n_{\mathrm{unp}}$, classify as diamagnetic or paramagnetic, and compute the spin-only magnetic moment $\mu_{\mathrm{so}}$ (in $\mu_B$) for (a) $\ce{V^{3+}}$ ($Z = 23$), (b) $\ce{Cr}$ ($Z = 24$), (c) $\ce{Fe^{3+}}$ ($Z = 26$), and (d) $\ce{Zn^{2+}}$ ($Z = 30$).`,
-          stepsNote: String.raw`For cations, write the neutral atom configuration first and remove $4s$ electrons BEFORE $3d$ electrons; then evaluate $\mu_{\mathrm{so}} = \sqrt{n_{\mathrm{unp}}(n_{\mathrm{unp}} + 2)}\,\mu_B$.`,
+          stepsNote: String.raw`For cations, write the neutral atom configuration first and remove $4s$ electrons *before* $3d$ electrons; then evaluate $\mu_{\mathrm{so}} = \sqrt{n_{\mathrm{unp}}(n_{\mathrm{unp}} + 2)}\,\mu_B$.`,
           solutionTex: String.raw`- **(a) $\ce{V^{3+}}$ ($20$ electrons):** Neutral $\ce{V}$ is $[\ce{Ar}]\,3d^3 4s^2$. Removing two $4s$ and one $3d$ electron gives $[\ce{Ar}]\,3d^2$. By Hund's rule, $n_{\mathrm{unp}} = 2$ (paramagnetic):
 $$\mu_{\mathrm{so}} = \sqrt{2(2 + 2)}\,\mu_B = \sqrt{8}\,\mu_B = 2.83\,\mu_B$$
 
@@ -1357,7 +1357,7 @@ Because both electrons share the same $1s$ shell, one electron shields the other
           solutionTex: String.raw`**(a) Magnetic force:**
 $$|F_z| = \mu_B \left|\dfrac{\partial B_z}{\partial z}\right| = (9.2740 \times 10^{-24}\;\mathrm{J\cdot T^{-1}})(500\;\mathrm{T\cdot m^{-1}}) = 4.637 \times 10^{-21}\;\mathrm{N}$$
 **(b) Vertical acceleration:**
-$$a_z = \dfrac{|F_z|}{m_{\ce{Ag}}} = \dfrac{4.6370 \times 10^{-21}\;\mathrm{N}}{1.7912 \times 10^{-25}\;\mathrm{kg}} = 2.589 \times 10^4\;\mathrm{m\cdot s^{-2}}\;(\approx 2640\,g!)$$
+$$a_z = \dfrac{|F_z|}{m_{\ce{Ag}}} = \dfrac{4.6370 \times 10^{-21}\;\mathrm{N}}{1.7912 \times 10^{-25}\;\mathrm{kg}} = 2.589 \times 10^4\;\mathrm{m\cdot s^{-2}}\;(\approx 2640\,g)$$
 **(c) Exit separation:**
 With flight time $t = \dfrac{0.0500\;\mathrm{m}}{500.0\;\mathrm{m\cdot s^{-1}}} = 1.000 \times 10^{-4}\;\mathrm{s}$:
 $$|\Delta z| = \dfrac{1}{2} a_z t^2 = \dfrac{1}{2}(2.5888 \times 10^4\;\mathrm{m\cdot s^{-2}})(1.000 \times 10^{-4}\;\mathrm{s})^2 = 1.294 \times 10^{-4}\;\mathrm{m} = 0.129\;\mathrm{mm}$$
@@ -1383,7 +1383,7 @@ Total separation between the two spin beams is $2|\Delta z| = 0.259\;\mathrm{mm}
         {
           name: 'Madelung Subshell Filling Rule',
           formulaTex: String.raw`\text{Fill by increasing } (n + l);\;\text{lower } n \text{ breaks ties}`,
-          conditionNote: String.raw`Remember to remove outermost $ns$ electrons BEFORE $(n-1)d$ when ionizing $d$-block metals.`,
+          conditionNote: String.raw`Remember to remove outermost $ns$ electrons *before* $(n-1)d$ when ionizing $d$-block metals.`,
         },
         {
           name: 'Electric-Dipole Selection Rules',
@@ -1392,7 +1392,7 @@ Total separation between the two spin beams is $2|\Delta z| = 0.259\;\mathrm{mm}
         },
       ],
       commonMistakes: [
-        String.raw`Removing $3d$ electrons instead of $4s$ electrons when writing transition-metal cation configurations (e.g., $\ce{Fe^{2+}}$ is $[\ce{Ar}]\,3d^6$, NOT $[\ce{Ar}]\,3d^4 4s^2$).`,
+        String.raw`Removing $3d$ electrons instead of $4s$ electrons when writing transition-metal cation configurations (e.g., $\ce{Fe^{2+}}$ is $[\ce{Ar}]\,3d^6$, *not* $[\ce{Ar}]\,3d^4 4s^2$).`,
         String.raw`Pairing electrons in one $p$ or $d$ orbital before every degenerate orbital in that subshell holds a single parallel-spin electron (violating Hund's rule).`,
         String.raw`Assuming a neutral atom with an even number of electrons must be diamagnetic; carbon ($2p^2$), oxygen ($2p^4$), iron ($3d^6 4s^2$), and chromium ($3d^5 4s^1$) all have even electron counts yet are paramagnetic.`,
         String.raw`Using the Madelung $(n+l)$ rule blindly for $\ce{Cr}$, $\ce{Cu}$, $\ce{Mo}$, $\ce{Ag}$, and $\ce{Pd}$, where $d^5$ or $d^{10}$ exchange stabilization modifies the neutral ground state.`,

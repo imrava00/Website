@@ -25,7 +25,7 @@ const chapter: ChemChapterGroup = {
         String.raw`Classify monodentate, ambidentate ($\ce{NO2-}$, $\ce{SCN-}$), bidentate ($\ce{en}$, $\ce{ox^{2-}}$, $\ce{bpy}$), hexadentate ($\ce{EDTA^{4-}}$), and macrocyclic (porphyrin) ligands along with common coordination geometries ($\mathrm{CN} = 2, 4, 5, 6$).`,
         String.raw`Quantify the entropically driven **chelate effect** ($\Delta_{\mathrm{r}} S^\circ > 0$), stepwise ($K_n$) vs. cumulative ($\beta_n$) formation constants, and **conditional $\ce{EDTA^{4-}}$ formation constants** ($K_f' = \alpha_{\ce{Y^{4-}}} K_f$).`,
       ],
-      overviewTex: String.raw`In 1893, Alfred Werner decoded the baffling stoichiometry of metal-amine salts ($\ce{CoCl3\cdot 6 NH3}$ through $\ce{CoCl3\cdot 3 NH3}$) by proposing that metal cations possess two valences: an oxidation state satisfied by anions and a directional **coordination number ($\mathrm{CN}$)** satisfied by Lewis-base **ligands** bound inside an **inner coordination sphere**. Replacing monodentate ligands with multidentate **chelates** ($\ce{en}$, $\ce{EDTA^{4-}}$) unlocks massive entropic stability that underpins analytical titrations, heavy-metal detoxification, and metalloprotein active sites.`,
+      overviewTex: String.raw`In 1893, Alfred Werner resolved the puzzling stoichiometry of metal-amine salts ($\ce{CoCl3\cdot 6 NH3}$ through $\ce{CoCl3\cdot 3 NH3}$) by proposing that metal cations possess two valences: an oxidation state satisfied by anions and a directional **coordination number ($\mathrm{CN}$)** satisfied by Lewis-base **ligands** bound inside an **inner coordination sphere**. Replacing monodentate ligands with multidentate **chelates** ($\ce{en}$, $\ce{EDTA^{4-}}$) confers substantial entropic stability that underpins analytical titrations, heavy-metal detoxification, and metalloprotein active sites.`,
       lectureBlocks: [
         {
           id: 'chem-24-1-b1',
@@ -118,7 +118,7 @@ The entropy term $-T\Delta\Delta S^\circ = -38.2\;\mathrm{kJ\cdot mol^{-1}}$ sup
           number: '24.1.3',
           title: String.raw`Conditional $\ce{EDTA^{4-}}$ Stability Constant and Water Hardness Assay`,
           promptTex: String.raw`For $\ce{Ca^{2+} + Y^{4-} <=> [CaY]^{2-}}$, $\log K_f = 10.65$ ($K_f = 4.47 \times 10^{10}$). At $\mathrm{pH} = 10.0$, the fully deprotonated fraction is $\alpha_{\ce{Y^{4-}}} = 0.35$. (a) Calculate the conditional formation constant $K_f'$ at $\mathrm{pH} = 10.0$ and confirm it exceeds the $10^8$ titration threshold. (b) If a $50.00\;\mathrm{mL}$ hard-water sample requires $18.40\;\mathrm{mL}$ of $0.0100\;\mathrm{mol\cdot L^{-1}}\;\mathrm{EDTA}$ to reach the Eriochrome Black T blue endpoint, calculate $[\ce{Ca^{2+}}]$ and the water hardness in $\mathrm{ppm}\;\ce{CaCO3}$ ($M_{\ce{CaCO3}} = 100.09\;\mathrm{g\cdot mol^{-1}}$).`,
-          stepsNote: String.raw`$\mathrm{EDTA}$ ALWAYS reacts with metal cations in an exact $1:1$ molar stoichiometry regardless of metal charge.`,
+          stepsNote: String.raw`$\mathrm{EDTA}$ always reacts with metal cations in an exact $1:1$ molar stoichiometry regardless of metal charge.`,
           solutionTex: String.raw`(a) Conditional formation constant at $\mathrm{pH} = 10.0$:
 $$K_f' = \alpha_{\ce{Y^{4-}}}\,K_f = (0.35)(4.47 \times 10^{10}) = 1.56 \times 10^{10} \gg 10^8 \quad (\text{sharp endpoint})$$
 (b) From $1:1$ $\ce{Ca^{2+}}:\mathrm{EDTA}$ stoichiometry:
@@ -238,7 +238,7 @@ Because the number of open sites drops from $6$ to $1$ while the number of leavi
   - **$\Delta$ (delta):** Right-handed (clockwise) propeller twist.
   - **$\Lambda$ (lambda):** Left-handed (counterclockwise) propeller twist.
 - **Bis-chelates $[\mathrm{M(A\text{-}A)_2X_2}]$ (where $\mathrm{X}$ is a monodentate ligand, e.g., $\ce{[Co(en)2Cl2]+}$):** The **$\mathit{trans}$** isomer ($D_{2h}$) has horizontal and vertical mirror planes plus inversion $i$ (**achiral**), whereas the **$\mathit{cis}$** isomer ($C_2$) lacks all $S_n$ symmetry and splits into a chiral **$\Delta/\Lambda$** enantiomeric pair ($3$ stereoisomers total).
-- **Historical Proof of Carbon-Free Chirality:** Skeptics initially claimed optical activity required organic carbon atoms; in 1914 Werner synthesized and resolved **hexol**, $\ce{[Co\{(\mu\text{-}OH)2Co(NH3)4\}3]^{6+}}$, an entirely carbon-free inorganic complex exhibiting huge optical rotation, proving chirality is a purely geometric property of $3\mathrm{D}$ symmetry.`,
+- **Historical Proof of Carbon-Free Chirality:** Skeptics initially claimed optical activity required organic carbon atoms; in 1914 Werner synthesized and resolved **hexol**, $\ce{[Co\{(\mu\text{-}OH)2Co(NH3)4\}3]^{6+}}$, an entirely carbon-free inorganic complex exhibiting large optical rotation, proving chirality is a purely geometric property of $3\mathrm{D}$ symmetry.`,
         },
       ],
       visualId: 'chem-optical-isomers',
@@ -248,7 +248,7 @@ Because the number of open sites drops from $6$ to $1$ while the number of leavi
           number: '24.2.1',
           title: String.raw`Enumerating All Stereoisomers of $\ce{[Co(en)2Cl2]+}$ and $\ce{[Co(en)(NH3)2Cl2]+}$`,
           promptTex: String.raw`Enumerate the exact number of geometric isomers and total stereoisomers (identifying every chiral enantiomeric pair and every achiral diastereomer) for (a) $\ce{[Co(en)2Cl2]+}$ and (b) $\ce{[Co(en)(NH3)2Cl2]+}$.`,
-          stepsNote: String.raw`Remember that a short bidentate $\mathrm{en}$ ring can ONLY span two **cis** ($90^\circ$) positions, never trans ($180^\circ$).`,
+          stepsNote: String.raw`A short bidentate $\mathrm{en}$ chelate ring can only span two **\textit{cis}** ($90^\circ$) positions, never *trans* ($180^\circ$).`,
           solutionTex: String.raw`(a) **$\ce{[Co(en)2Cl2]+}$:**
 - **$\mathit{trans}\text{-}\ce{[Co(en)2Cl2]+}$:** Two $\ce{Cl-}$ at $180^\circ$, two $\mathrm{en}$ rings coplanar in the equator ($D_{2h}$, has $\sigma$ and $i$) $\implies$ **achiral** ($1$ isomer).
 - **$\mathit{cis}\text{-}\ce{[Co(en)2Cl2]+}$:** Two $\ce{Cl-}$ at $90^\circ$ ($C_2$, no $\sigma$ or $i$) $\implies$ **chiral $\Delta/\Lambda$ enantiomeric pair** ($2$ isomers).
@@ -402,9 +402,9 @@ $$\ce{I- < Br- < S^{2-} < SCN- < Cl- < F- < OH- < C2O4^{2-} < H2O < NCS- < NH3 <
         {
           id: 'chem-24-3-b3',
           heading: String.raw`3. Tetrahedral ($T_d$), Square-Planar ($D_{4h}$), Double-Hump Curves, and Spinels`,
-          bodyTex: String.raw`**Tetrahedral ($T_d$) Splitting:** Placing four ligands on alternate corners of a cube makes the off-axis **$t_2$ ($d_{xy}, d_{xz}, d_{yz}$)** set point closer to ligands ($+0.4\,\Delta_t$) than the axial **$e$ ($d_{z^2}, d_{x^2 - y^2}$)** set ($-0.6\,\Delta_t$), inverting the $O_h$ order (with no $g$ subscript because $T_d$ lacks inversion). Having only $\dfrac{2}{3}$ as many ligands AND indirect orbital overlap reduces the splitting to:
+          bodyTex: String.raw`**Tetrahedral ($T_d$) Splitting:** Placing four ligands on alternate corners of a cube makes the off-axis **$t_2$ ($d_{xy}, d_{xz}, d_{yz}$)** set point closer to ligands ($+0.4\,\Delta_t$) than the axial **$e$ ($d_{z^2}, d_{x^2 - y^2}$)** set ($-0.6\,\Delta_t$), inverting the $O_h$ order (with no $g$ subscript because $T_d$ lacks inversion). Having only $\dfrac{2}{3}$ as many ligands and indirect orbital overlap reduces the splitting to:
 $$\Delta_t = \dfrac{4}{9}\Delta_o \approx 0.444\,\Delta_o$$
-Because $\Delta_t$ is less than half of $\Delta_o$, $\Delta_t < P$ almost universally, so **$3d$ tetrahedral complexes are ALWAYS high spin** (e.g., blue $\ce{[CoCl4]^{2-}}$, $e^4 t_2^3$, $n = 3$).
+Because $\Delta_t$ is less than half of $\Delta_o$, $\Delta_t < P$ almost universally, so **$3d$ tetrahedral complexes are almost always high spin** (e.g., blue $\ce{[CoCl4]^{2-}}$, $e^4 t_2^3$, $n = 3$).
 
 **Square-Planar ($D_{4h}$) Splitting:** Removing both axial ligands along $\pm z$ from an octahedron drops all $z$-component orbitals ($d_{z^2}, d_{xz}, d_{yz}$) sharply while raising planar $d_{x^2 - y^2}$ far above $d_{xy}$:
 $$d_{xz},\,d_{yz} < d_{z^2} < d_{xy} \ll d_{x^2 - y^2}$$
@@ -420,7 +420,7 @@ Leaving the sky-high $d_{x^2 - y^2}$ orbital empty makes **low-spin $d^8$** comp
           id: 'chem-24-3-ex1',
           number: '24.3.1',
           title: String.raw`Quantitative High-Spin vs. Low-Spin Competition in $\ce{[Fe(H2O)6]^{2+}}$ and $\ce{[Fe(CN)6]^{4-}}$`,
-          promptTex: String.raw`For $d^6$ $\ce{Fe^{2+}}$, the mean spin-pairing energy is $P = 17{,}600\;\mathrm{cm^{-1}}$. Using $\Delta_o = 10{,}400\;\mathrm{cm^{-1}}$ for $\ce{[Fe(H2O)6]^{2+}}$ and $\Delta_o = 33{,}000\;\mathrm{cm^{-1}}$ for $\ce{[Fe(CN)6]^{4-}}$, calculate the total $\mathrm{CFSE}$ (including extra pairing energy) for BOTH high-spin ($t_{2g}^4 e_g^2$) and low-spin ($t_{2g}^6 e_g^0$) states in each complex, confirming the ground spin state and $\mu_{\mathrm{so}}$.`,
+          promptTex: String.raw`For $d^6$ $\ce{Fe^{2+}}$, the mean spin-pairing energy is $P = 17{,}600\;\mathrm{cm^{-1}}$. Using $\Delta_o = 10{,}400\;\mathrm{cm^{-1}}$ for $\ce{[Fe(H2O)6]^{2+}}$ and $\Delta_o = 33{,}000\;\mathrm{cm^{-1}}$ for $\ce{[Fe(CN)6]^{4-}}$, calculate the total $\mathrm{CFSE}$ (including extra pairing energy) for both high-spin ($t_{2g}^4 e_g^2$) and low-spin ($t_{2g}^6 e_g^0$) states in each complex, confirming the ground spin state and $\mu_{\mathrm{so}}$.`,
           stepsNote: String.raw`High-spin $d^6$ has $1$ pair (same as spherical free ion, $\Delta n_{\mathrm{pair}} = 0$); low-spin $d^6$ has $3$ pairs ($\Delta n_{\mathrm{pair}} = 2$).`,
           solutionTex: String.raw`General $d^6$ octahedral energies:
 $$\mathrm{CFSE}_{\mathrm{HS}} = -0.4\,\Delta_o, \qquad \mathrm{CFSE}_{\mathrm{LS}} = -2.4\,\Delta_o + 2P$$
@@ -453,7 +453,7 @@ $$\mathrm{CFSE}_{\mathrm{HS}} = -0.4\,\Delta_o, \qquad \mathrm{CFSE}_{\mathrm{LS
   - Both $\ce{Mn^{3+}}$ ions stay in $O_h$ $\implies$ **Normal spinel: $\ce{Mn^{2+}[Mn^{3+}_2]O4}$**.
 
 - **(c) $\ce{Co3O4}$ ($\ce{Co^{2+}}$ high-spin $d^7$, $\ce{Co^{3+}}$ low-spin $d^6$ in $O_h$):**
-  - $\ce{Co^{3+}}$ (LS $d^6$ in $O_h$): huge $|\mathrm{CFSE}_{O_h}| = 2.40\,\Delta_o - 2P$, vastly exceeding $\ce{Co^{2+}}$ ($\mathrm{OSPE} = 0.267\,\Delta_o$) $\implies$ **Normal spinel: $\ce{Co^{2+}[Co^{3+}_2]O4}$**.`,
+  - $\ce{Co^{3+}}$ (LS $d^6$ in $O_h$): large $|\mathrm{CFSE}_{O_h}| = 2.40\,\Delta_o - 2P$, far exceeding $\ce{Co^{2+}}$ ($\mathrm{OSPE} = 0.267\,\Delta_o$) $\implies$ **Normal spinel: $\ce{Co^{2+}[Co^{3+}_2]O4}$**.`,
         },
         {
           id: 'chem-24-3-ex3',
@@ -463,7 +463,7 @@ $$\mathrm{CFSE}_{\mathrm{HS}} = -0.4\,\Delta_o, \qquad \mathrm{CFSE}_{\mathrm{LS
           stepsNote: String.raw`Compare steric repulsion (favoring $T_d$ $109.5^\circ$ over $D_{4h}$ $90^\circ$) against the $d_{xy} \to d_{x^2 - y^2}$ gap relative to pairing energy $P$.`,
           solutionTex: String.raw`In $d^8$ square-planar geometry, the $8$th electron must pair inside $d_{xy}$ (paying pairing energy $P$) rather than enter the high-energy $d_{x^2 - y^2}$ orbital (which sits $\Delta_o$ above $d_{xy}$).
 - **$\ce{[NiCl4]^{2-}}$ ($3d^8$, weak-field $\ce{Cl-}$):** Small $3d$ splitting means the $d_{xy} \to d_{x^2 - y^2}$ gap is too small to overcome $P$ plus $90^\circ$ $\ce{Cl\cdots Cl}$ repulsion, so $\ce{Ni^{2+}}$ relaxes to high-spin **tetrahedral** ($e^4 t_2^4$, $n = 2$, $\mu_{\mathrm{so}} = 2.83\;\mu_B$).
-- **$\ce{[Ni(CN)4]^{2-}}$ ($3d^8$, strong-field $\ce{CN-}$):** Massive splitting pushes $d_{x^2 - y^2}$ far above $d_{xy}$, easily paying $P$ to lock into diamagnetic **square-planar** ($n = 0$).
+- **$\ce{[Ni(CN)4]^{2-}}$ ($3d^8$, strong-field $\ce{CN-}$):** Large splitting elevates $d_{x^2 - y^2}$ far above $d_{xy}$, overcoming $P$ to stabilize a diamagnetic **square-planar** geometry ($n = 0$).
 - **$\ce{[PtCl4]^{2-}}$ ($5d^8$):** $5d$ splitting is $\approx 2\times$ larger than $3d$ while $P$ is much smaller, so even weak-field $\ce{Cl-}$ makes square-planar $d^8$ strongly favored.`,
         },
       ],
@@ -486,8 +486,8 @@ $$\mathrm{CFSE}_{\mathrm{HS}} = -0.4\,\Delta_o, \qquad \mathrm{CFSE}_{\mathrm{LS
           difficulty: 'Standard',
           promptTex: String.raw`Using $\mathrm{OSPE}$, predict whether (a) $\ce{NiFe2O4}$ ($\ce{Ni^{2+}}$ $d^8$, $\ce{Fe^{3+}}$ HS $d^5$) and (b) $\ce{ZnCr2O4}$ ($\ce{Zn^{2+}}$ $d^{10}$, $\ce{Cr^{3+}}$ $d^3$) adopt normal or inverse spinel structures.`,
           hintTex: String.raw`Compute $|\mathrm{CFSE}_{O_h}| - |\mathrm{CFSE}_{T_d}|$ for $d^8$ ($0.844\,\Delta_o$) and $d^3$ ($0.844\,\Delta_o$) vs. $0$ for $d^5$ HS and $d^{10}$.`,
-          solutionTex: String.raw`- (a) **$\ce{NiFe2O4}$:** $\ce{Ni^{2+}}$ ($d^8$) has huge $\mathrm{OSPE} = 1.200\,\Delta_o - 0.800\!\left(\dfrac{4}{9}\Delta_o\right) = 0.844\,\Delta_o$, whereas $\ce{Fe^{3+}}$ ($d^5$ HS) has $\mathrm{OSPE} = 0 \implies$ **Inverse spinel: $\ce{Fe^{3+}[Ni^{2+}Fe^{3+}]O4}$**.
-- (b) **$\ce{ZnCr2O4}$:** $\ce{Cr^{3+}}$ ($d^3$) has huge $\mathrm{OSPE} = 1.200\,\Delta_o - 0.800\!\left(\dfrac{4}{9}\Delta_o\right) = 0.844\,\Delta_o$, whereas $\ce{Zn^{2+}}$ ($d^{10}$) has $\mathrm{OSPE} = 0 \implies$ **Normal spinel: $\ce{Zn^{2+}[Cr^{3+}_2]O4}$**.`,
+          solutionTex: String.raw`- (a) **$\ce{NiFe2O4}$:** $\ce{Ni^{2+}}$ ($d^8$) has a large $\mathrm{OSPE} = 1.200\,\Delta_o - 0.800\!\left(\dfrac{4}{9}\Delta_o\right) = 0.844\,\Delta_o$, whereas $\ce{Fe^{3+}}$ ($d^5$ HS) has $\mathrm{OSPE} = 0 \implies$ **Inverse spinel: $\ce{Fe^{3+}[Ni^{2+}Fe^{3+}]O4}$**.
+- (b) **$\ce{ZnCr2O4}$:** $\ce{Cr^{3+}}$ ($d^3$) has a large $\mathrm{OSPE} = 1.200\,\Delta_o - 0.800\!\left(\dfrac{4}{9}\Delta_o\right) = 0.844\,\Delta_o$, whereas $\ce{Zn^{2+}}$ ($d^{10}$) has $\mathrm{OSPE} = 0 \implies$ **Normal spinel: $\ce{Zn^{2+}[Cr^{3+}_2]O4}$**.`,
         },
         {
           id: 'chem-24-3-pp3',
@@ -518,8 +518,8 @@ Multiplying both factors gives $\Delta_t = \left(\dfrac{2}{3}\right)\!\left(\dfr
         },
       ],
       commonMistakes: [
-        String.raw`Forgetting that $4d$ and $5d$ octahedral complexes (such as $\ce{[RhCl6]^{3-}}$ or $\ce{[PtCl6]^{2-}}$) are ALWAYS low spin even with weak-field halide ligands.`,
-        String.raw`Writing the $g$ subscript on tetrahedral orbitals ($e_g, t_{2g}$); tetrahedra lack an inversion center ($i$), so tetrahedral orbitals MUST be labeled **$e$** and **$t_2$** (no $g$).`,
+        String.raw`Forgetting that $4d$ and $5d$ octahedral complexes (such as $\ce{[RhCl6]^{3-}}$ or $\ce{[PtCl6]^{2-}}$) are uniformly low spin even with weak-field halide ligands.`,
+        String.raw`Writing the $g$ subscript on tetrahedral orbitals ($e_g, t_{2g}$); tetrahedra lack an inversion center ($i$), so tetrahedral orbitals must be labeled **$e$** and **$t_2$** (no $g$).`,
         String.raw`Ignoring pairing energy $P$ when comparing high-spin vs. low-spin stability; low-spin $d^6$ has $-2.4\,\Delta_o$ orbital energy but must pay $+2P$ for two extra spin pairs, winning only when $\Delta_o > P$.`,
       ],
     },
@@ -565,19 +565,19 @@ Filling the $12$ ligand electrons into the $6$ bonding MOs ($a_{1g}^2 t_{1u}^6 e
           id: 'chem-24-4-b2',
           heading: String.raw`2. $\pi$-Donor vs. $\pi$-Acceptor Ligands: Origin of the Spectrochemical Series`,
           bodyTex: String.raw`Unlike $\ce{NH3}$ (pure $\sigma$-donor, sitting right in the middle of the spectrochemical series), most ligands also carry $t_{2g}$-symmetry **$\pi$ orbitals** that mix directly with metal $t_{2g}$ orbitals ($d_{xy}, d_{xz}, d_{yz}$):
-- **$\pi$-Donor Ligands ($\ce{I-, Br-, Cl-, F-, OH-, O^{2-}}$):** Possess **filled, lower-energy** lone-pair $p_\pi$ orbitals. Mixing with metal $t_{2g}$ creates a lower ligand-centered bonding $t_{2g}$ level and pushes the metal-centered **$t_{2g}^*$ level UPWARD**, **shrinking** the gap $\Delta_o = E(e_g^*) - E(t_{2g}^*)$ $\implies$ **weak-field ligands**.
+- **$\pi$-Donor Ligands ($\ce{I-, Br-, Cl-, F-, OH-, O^{2-}}$):** Possess **filled, lower-energy** lone-pair $p_\pi$ orbitals. Mixing with metal $t_{2g}$ creates a lower ligand-centered bonding $t_{2g}$ level and raises the metal-centered **$t_{2g}^*$ level upward**, **shrinking** the gap $\Delta_o = E(e_g^*) - E(t_{2g}^*)$ $\implies$ **weak-field ligands**.
 - **Pure $\sigma$-Donor Ligands ($\ce{NH3, en}$):** No accessible $\pi$ orbitals $\implies$ metal $t_{2g}$ stays unshifted $\implies$ **intermediate-field ligands**.
-- **$\pi$-Acceptor Ligands ($\ce{CO, CN-, bpy, PR3}$):** Possess **empty, higher-energy $\pi^*$ orbitals**. Mixing via Dewar-Chatt-Duncanson backbonding pulls the metal-centered **$t_{2g}$ level sharply DOWNWARD** while raising $\pi^*$ $\implies$ **dramatically enlarging $\Delta_o$** $\implies$ **strong-field ligands**.
+- **$\pi$-Acceptor Ligands ($\ce{CO, CN-, bpy, PR3}$):** Possess **empty, higher-energy $\pi^*$ orbitals**. Mixing via Dewar-Chatt-Duncanson backbonding lowers the metal-centered **$t_{2g}$ level sharply downward** while raising $\pi^*$ $\implies$ **substantially enlarging $\Delta_o$** $\implies$ **strong-field ligands**.
 
-Thus the spectrochemical series is NOT an electrostatic charge ladder at all; it is an **orbital $\pi$-bonding ladder**:
-$$\underbrace{\ce{I- < Br- < Cl- < F- < OH-}}_{\pi\text{-donors (small }\Delta_o\text{)}} < \underbrace{\ce{H2O < NH3 < en}}_{\sigma\text{-donors (medium }\Delta_o\text{)}} < \underbrace{\ce{bpy < CN- < CO}}_{\pi\text{-acceptors (huge }\Delta_o\text{)}}$$`,
+Thus the spectrochemical series is not an electrostatic charge ladder; it is an **orbital $\pi$-bonding ladder**:
+$$\underbrace{\ce{I- < Br- < Cl- < F- < OH-}}_{\pi\text{-donors (small }\Delta_o\text{)}} < \underbrace{\ce{H2O < NH3 < en}}_{\sigma\text{-donors (medium }\Delta_o\text{)}} < \underbrace{\ce{bpy < CN- < CO}}_{\pi\text{-acceptors (large }\Delta_o\text{)}}$$`,
         },
         {
           id: 'chem-24-4-b3',
           heading: String.raw`3. The Jahn-Teller Theorem and Tetragonal Elongation`,
           bodyTex: String.raw`**Jahn-Teller Theorem (1937):** "Any nonlinear molecule in an electronically degenerate ground state will spontaneously distort geometrically to lower its symmetry, lift the degeneracy, and lower its total electronic energy."
 
-In octahedral complexes, unequal occupation of the **$\sigma$-antibonding $e_g^*$ orbitals** produces **strong, easily observed static distortions** (whereas unequal $t_{2g}$ occupation gives tiny, often dynamic distortions because $t_{2g}$ orbitals do not point at the ligands):
+In octahedral complexes, unequal occupation of the **$\sigma$-antibonding $e_g^*$ orbitals** produces **strong, readily observed static distortions** (whereas unequal $t_{2g}$ occupation gives subtle, often dynamic distortions because $t_{2g}$ orbitals do not point directly at the ligands):
 - **Strong Jahn-Teller Ions:** **$d^9$ ($\ce{Cu^{2+}}$)** ($t_{2g}^6 e_g^3$), **high-spin $d^4$ ($\ce{Cr^{2+}, Mn^{3+}}$)** ($t_{2g}^3 e_g^1$), and **low-spin $d^7$ ($\ce{Co^{2+}, Ni^{3+}}$)** ($t_{2g}^6 e_g^1$).
 - **Zero Jahn-Teller Distortion:** $d^0$, $d^3$ ($t_{2g}^3$), high-spin $d^5$ ($t_{2g}^3 e_g^2$), low-spin $d^6$ ($t_{2g}^6$), $d^8$ ($t_{2g}^6 e_g^2$), and $d^{10}$.
 
@@ -590,7 +590,7 @@ In octahedral complexes, unequal occupation of the **$\sigma$-antibonding $e_g^*
           id: 'chem-24-4-ex1',
           number: '24.4.1',
           title: String.raw`Explaining $\Delta_o(\ce{CO}) > \Delta_o(\ce{NH3}) > \Delta_o(\ce{Cl-})$ via LFT $\pi$-Bonding`,
-          promptTex: String.raw`Explain why electrostatic Crystal Field Theory predicts the WRONG order $\Delta_o(\ce{Cl-}) > \Delta_o(\ce{NH3}) > \Delta_o(\ce{CO})$, and show how Ligand Field MO Theory predicts the exact experimental spectrochemical order $\Delta_o(\ce{Cl-}) < \Delta_o(\ce{NH3}) < \Delta_o(\ce{CO})$.`,
+          promptTex: String.raw`Explain why electrostatic Crystal Field Theory predicts the incorrect order $\Delta_o(\ce{Cl-}) > \Delta_o(\ce{NH3}) > \Delta_o(\ce{CO})$, and show how Ligand Field MO Theory accounts for the experimental spectrochemical order $\Delta_o(\ce{Cl-}) < \Delta_o(\ce{NH3}) < \Delta_o(\ce{CO})$.`,
           stepsNote: String.raw`Track how each ligand shifts the metal $t_{2g}$ level relative to $e_g^*$.`,
           solutionTex: String.raw`- **Why CFT fails:** Purely electrostatic CFT ranks ligands by negative charge and dipole moment: anionic $\ce{Cl-}$ ($-1$ charge) should repel $d$ orbitals far more strongly than neutral $\ce{NH3}$ ($\mu = 1.47\;\mathrm{D}$) or nearly nonpolar neutral $\ce{CO}$ ($\mu = 0.11\;\mathrm{D}$). Experimentally the order is **completely inverted**.
 - **How LFT resolves it:**
@@ -617,7 +617,7 @@ $$\Delta E_{\mathrm{JT}} = 2\!\left(-\dfrac{1}{2}\delta_1\right) + 1\!\left(+\df
           id: 'chem-24-4-ex3',
           number: '24.4.3',
           title: String.raw`Anomalous Stepwise Formation Constants of $\ce{[Cu(NH3)_n(H2O)_{6-n}]^{2+}}$`,
-          promptTex: String.raw`For aqueous $\ce{Cu^{2+}} + n\;\ce{NH3}$, the stepwise formation constants are $\log K_1 = 4.0$, $\log K_2 = 3.2$, $\log K_3 = 2.7$, $\log K_4 = 2.0$, yet $\log K_5 = -0.5$ and $\log K_6 \approx -2.5$. Explain this dramatic drop after $n = 4$ using the Jahn-Teller effect, and explain why the tris-ethylenediamine complex $\ce{[Cu(en)3]^{2+}}$ also has an anomalously tiny $K_3$.`,
+          promptTex: String.raw`For aqueous $\ce{Cu^{2+}} + n\;\ce{NH3}$, the stepwise formation constants are $\log K_1 = 4.0$, $\log K_2 = 3.2$, $\log K_3 = 2.7$, $\log K_4 = 2.0$, yet $\log K_5 = -0.5$ and $\log K_6 \approx -2.5$. Explain this abrupt decrease after $n = 4$ using the Jahn-Teller effect, and explain why the tris-ethylenediamine complex $\ce{[Cu(en)3]^{2+}}$ also has an anomalously small $K_3$.`,
           stepsNote: String.raw`The four equatorial sites are short and strongly bound, whereas the two axial sites are Jahn-Teller elongated and weakly bound.`,
           solutionTex: String.raw`In Jahn-Teller elongated $d^9$ $\ce{[Cu(H2O)6]^{2+}}$, the first four $\ce{NH3}$ molecules smoothly replace the four tight equatorial water ligands to form square-planar-like $\ce{[Cu(NH3)4(H2O)2]^{2+}}$ ($\log K_1$ through $\log K_4$ drop normally by statistical factors). Replacing the $5$th and $6$th weakly bound **axial** water ligands with stronger-field $\ce{NH3}$ forces $\ce{NH3}$ into long, electronically repulsive axial positions where it opposes the Jahn-Teller stabilization (or forces costly reorganization), causing $K_5$ and $K_6$ to plunge below $1$. Likewise, binding a **third** $\mathrm{en}$ ring to $\ce{[Cu(en)2(H2O)2]^{2+}}$ must span one axial and one equatorial position, distorting the ideal axial elongation and causing $K_3(\ce{Cu^{2+}}) \ll K_3(\ce{Ni^{2+}})$.`,
         },
@@ -673,7 +673,7 @@ Thus $3d_{z^2}$-$4s$ mixing breaks the first-order tie cleanly in favor of **$z$
         },
       ],
       commonMistakes: [
-        String.raw`Explaining the high field strength of $\ce{CO}$ and $\ce{CN-}$ by "strong electrostatic repulsion"; neutral $\ce{CO}$ has nearly zero dipole moment and achieves its huge $\Delta_o$ through **$d_\pi \to \pi^*$ backbonding** that drops $t_{2g}$ sharply.`,
+        String.raw`Explaining the high field strength of $\ce{CO}$ and $\ce{CN-}$ by "strong electrostatic repulsion"; neutral $\ce{CO}$ has a very small dipole moment and achieves its large $\Delta_o$ through **$d_\pi \to \pi^*$ backbonding** that lowers $t_{2g}$ substantially.`,
         String.raw`Predicting strong Jahn-Teller distortion for $d^8$ $\ce{[Ni(H2O)6]^{2+}}$ or $d^3$ $\ce{[Cr(H2O)6]^{3+}}$; both have symmetrically occupied $t_{2g}$ and $e_g^*$ levels and stay strictly regular octahedra.`,
         String.raw`Forgetting that $e_g^*$ in LFT is metal-ligand $\sigma$-antibonding, not merely an electrostatic level.`,
       ],
@@ -776,10 +776,10 @@ Thus $\Delta_o$ increases smoothly in the exact spectrochemical order $\ce{F- < 
           number: '24.5.2',
           title: String.raw`Explaining the $10^5$-Fold Molar Absorptivity Span Across Four Iconic Complexes`,
           promptTex: String.raw`Account quantitatively for the progressive surge in molar absorptivity $\varepsilon$ (in $\mathrm{L\cdot mol^{-1}\cdot cm^{-1}}$) across: (a) $\ce{[Mn(H2O)6]^{2+}}$ ($\varepsilon = 0.02$), (b) $\ce{[Co(H2O)6]^{2+}}$ ($\varepsilon = 10$), (c) $\ce{[CoCl4]^{2-}}$ ($\varepsilon = 600$), and (d) $\ce{MnO4-}$ ($\varepsilon = 2400$).`,
-          stepsNote: String.raw`Test each complex against BOTH the Spin ($\Delta S = 0$) and Laporte ($g \leftrightarrow u$) selection rules.`,
-          solutionTex: String.raw`- **(a) $\ce{[Mn(H2O)6]^{2+}}$ (HS $d^5$, $O_h$, $\varepsilon = 0.02$):** Every $d$-$d$ excitation must pair two parallel spins ($\Delta S = -1$) AND occur between $g$ orbitals. Being **doubly forbidden (spin + Laporte)** makes aqueous $\ce{Mn^{2+}}$ virtually colorless (faintest pink only in concentrated solutions).
+          stepsNote: String.raw`Evaluate each complex against both the Spin ($\Delta S = 0$) and Laporte ($g \leftrightarrow u$) selection rules.`,
+          solutionTex: String.raw`- **(a) $\ce{[Mn(H2O)6]^{2+}}$ (HS $d^5$, $O_h$, $\varepsilon = 0.02$):** Every $d$-$d$ excitation must pair two parallel spins ($\Delta S = -1$) and occur between $g$ orbitals. Being **doubly forbidden (spin + Laporte)** makes aqueous $\ce{Mn^{2+}}$ virtually colorless (faint pink only in concentrated solutions).
 - **(b) $\ce{[Co(H2O)6]^{2+}}$ (HS $d^7$, $O_h$, $\varepsilon = 10$):** Has spin-allowed ($\Delta S = 0$) $t_{2g} \to e_g$ transitions, still **Laporte-forbidden** ($g \to g$), gaining modest intensity via vibronic coupling (pale pink).
-- **(c) $\ce{[CoCl4]^{2-}}$ ($d^7$, $T_d$, $\varepsilon = 600$):** Spin-allowed AND lacks an inversion center; **$p$-$d$ orbital mixing** relaxes the Laporte rule strongly ($\approx 60\times$ more intense, deep cobalt blue).
+- **(c) $\ce{[CoCl4]^{2-}}$ ($d^7$, $T_d$, $\varepsilon = 600$):** Spin-allowed and lacks an inversion center; **$p$-$d$ orbital mixing** relaxes the Laporte rule strongly ($\approx 60\times$ more intense, deep cobalt blue).
 - **(d) $\ce{MnO4-}$ ($d^0$, $T_d$, $\varepsilon = 2400$):** Has zero $d$ electrons, so no $d$-$d$ transitions exist. Its intense purple color is a **fully spin- and Laporte-allowed $\mathrm{LMCT}$** transition transferring an electron from filled $\ce{O}\;2p$ orbitals into empty $\ce{Mn}\;3d$ orbitals.`,
         },
         {
@@ -812,7 +812,7 @@ A $13\%$ reduction in $B$ shows modest covalent expansion of $\ce{Ni^{2+}}$'s $3
           number: '24.5.2',
           title: String.raw`Color Shift from $\ce{[Cu(H2O)6]^{2+}}$ to $\ce{[Cu(NH3)4(H2O)2]^{2+}}$`,
           difficulty: 'Standard',
-          promptTex: String.raw`Adding excess aqueous $\ce{NH3}$ to pale-blue $\ce{[Cu(H2O)6]^{2+}}$ ($\lambda_{\max} = 800\;\mathrm{nm}$, $\varepsilon = 12$) produces deep royal-blue $\ce{[Cu(NH3)4(H2O)2]^{2+}}$ ($\lambda_{\max} = 600\;\mathrm{nm}$, $\varepsilon = 55$). Calculate the shift in absorption energy (in $\mathrm{kJ\cdot mol^{-1}}$) and explain BOTH the shift to shorter wavelength and the $4.5$-fold increase in intensity.`,
+          promptTex: String.raw`Adding excess aqueous $\ce{NH3}$ to pale-blue $\ce{[Cu(H2O)6]^{2+}}$ ($\lambda_{\max} = 800\;\mathrm{nm}$, $\varepsilon = 12$) produces deep royal-blue $\ce{[Cu(NH3)4(H2O)2]^{2+}}$ ($\lambda_{\max} = 600\;\mathrm{nm}$, $\varepsilon = 55$). Calculate the shift in absorption energy (in $\mathrm{kJ\cdot mol^{-1}}$) and explain both the shift to shorter wavelength and the $4.5$-fold increase in intensity.`,
           hintTex: String.raw`Compare $\ce{H2O}$ vs. $\ce{NH3}$ in the spectrochemical series and check the symmetry of the mixed complex.`,
           solutionTex: String.raw`Transition energies:
 $$E(\ce{H2O}) = \dfrac{1.1963 \times 10^5}{800} = 149.5\;\mathrm{kJ\cdot mol^{-1}}, \qquad E(\ce{NH3}) = \dfrac{1.1963 \times 10^5}{600} = 199.4\;\mathrm{kJ\cdot mol^{-1}}$$
@@ -824,10 +824,10 @@ Because $\ce{NH3}$ is higher than $\ce{H2O}$ in the spectrochemical series, $\De
           number: '24.5.3',
           title: String.raw`Why High-Spin $d^5$ $\ce{Mn^{2+}}$ Has Zero Spin-Allowed $d$-$d$ Transitions`,
           difficulty: 'Derivation',
-          promptTex: String.raw`For a $d^5$ configuration distributed among five $d$ orbitals, use the Pauli exclusion principle to prove that there exists **only one** microstate with total spin $S = \dfrac{5}{2}$ (and $M_S = +\dfrac{5}{2}$), proving mathematically why ANY $d$-$d$ electronic excitation of high-spin $d^5$ $\ce{[Mn(H2O)6]^{2+}}$ MUST violate the spin selection rule ($\Delta S = 0$).`,
+          promptTex: String.raw`For a $d^5$ configuration distributed among five $d$ orbitals, use the Pauli exclusion principle to prove that there exists **only one** microstate with total spin $S = \dfrac{5}{2}$ (and $M_S = +\dfrac{5}{2}$), demonstrating why any $d$-$d$ electronic excitation of high-spin $d^5$ $\ce{[Mn(H2O)6]^{2+}}$ must violate the spin selection rule ($\Delta S = 0$).`,
           hintTex: String.raw`To achieve $M_S = +\dfrac{5}{2}$ with $5$ electrons, all $5$ must have $m_s = +\dfrac{1}{2}$, which forces exactly one electron into each of the $5$ distinct $d$ orbitals.`,
           solutionTex: String.raw`To attain total spin $S = \dfrac{5}{2}$ ($M_S = +\dfrac{5}{2}$), all five electrons must carry parallel spin $m_s = +\dfrac{1}{2}$. By the Pauli exclusion principle, no two electrons with identical $m_s$ can share the same spatial orbital; with exactly $5$ distinct $d$ orbitals ($d_{xy}, d_{xz}, d_{yz}, d_{z^2}, d_{x^2 - y^2}$), there is strictly $\binom{5}{5} = 1$ spatial arrangement ($t_{2g}^3 e_g^2$, the unique sextet ground state $\ce{^6A_{1g}}$).
-Promoting ANY electron from $t_{2g}$ into $e_g$ creates a doubly occupied orbital ($t_{2g}^2 e_g^3$), which by Pauli exclusion MUST flip one electron's spin to $m_s = -\dfrac{1}{2}$, dropping total spin to $S = \dfrac{3}{2}$ ($\Delta S = -1$, quartet excited states). Therefore **no spin-allowed $d$-$d$ transition can exist** for high-spin $d^5$.`,
+Promoting any electron from $t_{2g}$ into $e_g$ creates a doubly occupied orbital ($t_{2g}^2 e_g^3$), which by Pauli exclusion must invert one electron's spin to $m_s = -\dfrac{1}{2}$, reducing total spin to $S = \dfrac{3}{2}$ ($\Delta S = -1$, quartet excited states). Therefore **no spin-allowed $d$-$d$ transition can exist** for high-spin $d^5$.`,
         },
       ],
       formulaSheet: [
@@ -886,18 +886,18 @@ Promoting ANY electron from $t_{2g}$ into $e_g$ creates a doubly occupied orbita
 - **Soft Metals ($\ce{Cu^+, Ag^+, Au^+, Hg^{2+}, Pd^{2+}, Pt^{2+}}$):** Large, low charge, polarizable $d^8$ and $d^{10}$ shells $\implies$ bind **soft bases** ($\ce{I- > Br- > Cl- > F-}$; $\ce{S, P, C}$ donors, alkenes, $\ce{CO}$).
 
 **Thermodynamic Stability ($K_f$) vs. Kinetic Inertness ($k_{\mathrm{ex}}$):**
-- **$\ce{[Ni(CN)4]^{2-}}$:** Huge formation constant ($\beta_4 \approx 10^{30}$, thermodynamically rock-solid), yet exchanges $\ce{^{14}CN-}$ in **under $1$ second** via an open $5$-coordinate associative pathway (**stable yet labile**).
+- **$\ce{[Ni(CN)4]^{2-}}$:** Large formation constant ($\beta_4 \approx 10^{30}$, thermodynamically stable), yet exchanges $\ce{^{14}CN-}$ in **under $1$ second** via an open $5$-coordinate associative pathway (**stable yet labile**).
 - **$\ce{[Co(NH3)6]^{3+}}$:** Thermodynamically unstable in acid ($K \approx 10^{25}$ toward hydrolysis to $\ce{[Co(H2O)6]^{3+} + 6 NH4+}$), yet persists for **days** in acidic solution (**unstable yet kinetically inert**).
 
 **Taube's Electronic Rule for Octahedral Lability:** Water-exchange rate constants span **19 orders of magnitude**, governed primarily by **CFSE loss (Ligand Field Activation Energy, $\mathrm{LFAE}$)** and whether antibonding $e_g^*$ orbitals are populated:
-- **Inert (exchange half-life $> 1\;\mathrm{min}$):** **$d^3$ ($\ce{Cr^{3+}}$)**, **low-spin $d^6$ ($\ce{Co^{3+}, Ru^{2+}, Rh^{3+}, Ir^{3+}, Pt^{4+}}$)**, and **$d^8$ $4d$ and $5d$** ions (zero $e_g^*$ electrons + massive $\mathrm{CFSE}$ penalty in a $5$-coordinate transition state).
+- **Inert (exchange half-life $> 1\;\mathrm{min}$):** **$d^3$ ($\ce{Cr^{3+}}$)**, **low-spin $d^6$ ($\ce{Co^{3+}, Ru^{2+}, Rh^{3+}, Ir^{3+}, Pt^{4+}}$)**, and **$d^8$ $4d$ and $5d$** ions (zero $e_g^*$ electrons plus a large $\mathrm{CFSE}$ penalty in a $5$-coordinate transition state).
 - **Labile (exchange half-life $< 1\;\mathrm{s}$):** Any complex with electrons in $\sigma$-antibonding **$e_g^*$** (weakening $\ce{M-L}$ bonds: $\ce{Mn^{2+}, Fe^{2+}, Co^{2+}, Ni^{2+}}$, and ultra-labile Jahn-Teller $\ce{Cr^{2+}}, \ce{Cu^{2+}}$ with $k_{\mathrm{ex}} \approx 10^9\;\mathrm{s^{-1}}$) or $d^0, d^1, d^2, d^{10}$.`,
         },
         {
           id: 'chem-24-6-b2',
           heading: String.raw`2. Octahedral Substitution ($D, I, A$), Square-Planar Associative Rates, and the Trans Effect`,
           bodyTex: String.raw`**Langford-Gray Mechanistic Classes:**
-- **Dissociative ($D$ / $I_d$):** Bond breaking dominates the transition state ($5$-coordinate intermediate in $D$, rate independent of incoming nucleophile $\ce{Y}$). Most octahedral complexes ($\ce{Co^{3+}, Ni^{2+}}$) react via **$I_d$** (interchange dissociative), and base hydrolysis of amine complexes ($\ce{[Co(NH3)5Cl]^{2+} + OH-}$) accelerates $10^6$-fold via the **$S_N 1\mathrm{CB}$ (conjugate-base)** pathway where $\ce{OH-}$ deprotonates an $\ce{NH3}$ into a $\pi$-donor $\ce{NH2-}$ amide that kicks out $\ce{Cl-}$.
+- **Dissociative ($D$ / $I_d$):** Bond breaking dominates the transition state ($5$-coordinate intermediate in $D$, rate independent of incoming nucleophile $\ce{Y}$). Most octahedral complexes ($\ce{Co^{3+}, Ni^{2+}}$) react via **$I_d$** (interchange dissociative), and base hydrolysis of amine complexes ($\ce{[Co(NH3)5Cl]^{2+} + OH-}$) accelerates $10^6$-fold via the **$S_N 1\mathrm{CB}$ (conjugate-base)** pathway where $\ce{OH-}$ deprotonates an $\ce{NH3}$ into a $\pi$-donor $\ce{NH2-}$ amide that promotes expulsion of $\ce{Cl-}$.
 - **Associative ($A$ / $I_a$):** Incoming nucleophile $\ce{Y}$ forms a bond first ($5$-coordinate trigonal bipyramidal intermediate for square-planar $d^8$ $\ce{Pt^{2+}}$). Square-planar substitution follows a two-term rate law:
 $$\text{Rate} = (k_1 + k_2[\ce{Y}])[\text{complex}] \implies k_{\mathrm{obs}} = k_1 + k_2[\ce{Y}]$$
 where $k_1$ is the **solvent-assisted associative pathway** (solvent attacks first, then $\ce{Y}$ rapidly replaces solvent) and $k_2$ is **direct nucleophilic attack** by $\ce{Y}$.
@@ -926,10 +926,10 @@ Because the product $\ce{Cr^{3+}}$ ($d^3$) is kinetically inert, isolating quant
           number: '24.6.1',
           title: String.raw`Stereoselective Synthesis of Cisplatin vs. Transplatin via the Trans Effect`,
           promptTex: String.raw`Using the kinetic trans effect order ($\ce{Cl- > NH3}$), design two-step syntheses from (a) $\ce{[PtCl4]^{2-}}$ to produce pure **cisplatin** ($\text{cis-}\ce{[Pt(NH3)2Cl2]}$) and (b) $\ce{[Pt(NH3)4]^{2+}}$ to produce pure **transplatin** ($\text{trans-}\ce{[Pt(NH3)2Cl2]}$).`,
-          stepsNote: String.raw`In the second substitution step, the ligand trans to the **stronger trans-director** ($\ce{Cl-}$) is replaced selectively.`,
+          stepsNote: String.raw`In the second substitution step, the ligand *trans* to the **stronger \textit{trans}-director** ($\ce{Cl-}$) is replaced selectively.`,
           solutionTex: String.raw`(a) **Synthesis of Cisplatin (start from $\ce{[PtCl4]^{2-}}$ + $2\;\ce{NH3}$):**
 - **Step 1:** $\ce{[PtCl4]^{2-} + NH3 -> [PtCl3(NH3)]- + Cl-}$ (all four $\ce{Cl-}$ sites are equivalent).
-- **Step 2:** In $\ce{[PtCl3(NH3)]-}$, two $\ce{Cl-}$ sit mutually trans to $\ce{Cl-}$, while one $\ce{Cl-}$ sits trans to $\ce{NH3}$. Because $\ce{Cl-}$ is a **stronger trans-director than $\ce{NH3}$**, the second $\ce{NH3}$ selectively replaces one of the $\ce{Cl-}$ ligands trans to $\ce{Cl-}$ (which is **cis** to the first $\ce{NH3}$):
+- **Step 2:** In $\ce{[PtCl3(NH3)]-}$, two $\ce{Cl-}$ sit mutually *trans* to $\ce{Cl-}$, while one $\ce{Cl-}$ sits *trans* to $\ce{NH3}$. Because $\ce{Cl-}$ is a **stronger \textit{trans}-director than $\ce{NH3}$**, the second $\ce{NH3}$ selectively replaces one of the $\ce{Cl-}$ ligands *trans* to $\ce{Cl-}$ (which is **\textit{cis}** to the first $\ce{NH3}$):
 $$\ce{[PtCl3(NH3)]- + NH3 -> \text{cis-}[Pt(NH3)2Cl2] + Cl-}$$
 
 (b) **Synthesis of Transplatin (start from $\ce{[Pt(NH3)4]^{2+}}$ + $2\;\ce{Cl-}$):**
@@ -949,7 +949,7 @@ $$\ce{[Pt(NH3)3Cl]+ + Cl- -> \text{trans-}[Pt(NH3)2Cl2] + NH3}$$`,
 - **$\ce{[Co(NH3)6]^{3+}}$ (LS $d^6$, $t_{2g}^6 e_g^0$):** **Inert** (zero $e_g^*$ electrons, maximum $\mathrm{CFSE}$).
 - **$\ce{[Cu(H2O)6]^{2+}}$ ($d^9$, $t_{2g}^6 e_g^3$):** **Ultra-labile** ($3$ $e_g^*$ electrons + strong Jahn-Teller elongation).
 
-(b) In $\ce{[Co(NH3)6]^{3+}}$, every $\ce{NH3}$ ligand has its sole lone pair locked onto $\ce{Co^{3+}}$ and cannot bridge to $\ce{Cr^{2+}}$, forcing a slow **outer-sphere** mechanism with a massive Franck-Condon reorganization barrier (converting low-spin $\ce{Co^{III}}$ to high-spin $\ce{Co^{II}}$ requires stretching all six $\ce{Co-N}$ bonds by $\approx 20\;\mathrm{pm}$). Replacing one $\ce{NH3}$ with bridging $\ce{Cl-}$ opens the rapid **inner-sphere** bridged pathway ($k \approx 6 \times 10^5\;\mathrm{L\cdot mol^{-1}\cdot s^{-1}}$ vs. $8 \times 10^{-5}$).`,
+(b) In $\ce{[Co(NH3)6]^{3+}}$, every $\ce{NH3}$ ligand has its sole lone pair coordinated to $\ce{Co^{3+}}$ and cannot bridge to $\ce{Cr^{2+}}$, forcing a slow **outer-sphere** mechanism with a large Franck-Condon reorganization barrier (converting low-spin $\ce{Co^{III}}$ to high-spin $\ce{Co^{II}}$ requires elongating all six $\ce{Co-N}$ bonds by $\approx 20\;\mathrm{pm}$). Replacing one $\ce{NH3}$ with bridging $\ce{Cl-}$ opens the rapid **inner-sphere** bridged pathway ($k \approx 6 \times 10^5\;\mathrm{L\cdot mol^{-1}\cdot s^{-1}}$ vs. $8 \times 10^{-5}$).`,
         },
         {
           id: 'chem-24-6-ex3',
@@ -981,7 +981,7 @@ Because $k_2[\ce{Y-}] > k_1$ across this range, direct associative attack by $\c
           number: '24.6.2',
           title: String.raw`Trans-Effect Synthesis of cis- and trans-$\ce{[Pt(NH3)(py)Cl2]}$`,
           difficulty: 'Standard',
-          promptTex: String.raw`Given the trans-effect order $\ce{Cl- > py > NH3}$, design stereoselective synthetic pathways starting from $\ce{[PtCl4]^{2-}}$ to prepare (a) **$\text{cis-}\ce{[Pt(NH3)(py)Cl2]}$** and (b) **$\text{trans-}\ce{[Pt(NH3)(py)Cl2]}$** by controlling the order of ligand additions.`,
+          promptTex: String.raw`Given the *trans*-effect order $\ce{Cl- > py > NH3}$, design stereoselective synthetic pathways starting from $\ce{[PtCl4]^{2-}}$ to prepare (a) **$\mathit{cis}\text{-}\ce{[Pt(NH3)(py)Cl2]}$** and (b) **$\mathit{trans}\text{-}\ce{[Pt(NH3)(py)Cl2]}$** by controlling the order of ligand additions.`,
           hintTex: String.raw`Adding $\ce{NH3}$ then $\mathrm{py}$ directly to $\ce{[PtCl4]^{2-}}$ places both amines cis; to prepare the trans isomer, first form $\text{cis-}\ce{[Pt(py)2(NH3)2]^{2+}}$ and then cleave two ligands with $\ce{HCl}$ using $\ce{Cl- > py > NH3}$.`,
           solutionTex: String.raw`- **(a) Synthesis of $\text{cis-}\ce{[Pt(NH3)(py)Cl2]}$:** Start from $\ce{[PtCl4]^{2-}}$, add $1\;\text{equiv}\;\ce{NH3}$ to obtain $\ce{[PtCl3(NH3)]-}$, then add $1\;\text{equiv}\;\mathrm{py}$. Because $\ce{Cl- > NH3}$, $\mathrm{py}$ replaces a $\ce{Cl-}$ trans to $\ce{Cl-}$ (cis to $\ce{NH3}$), yielding pure **$\text{cis-}\ce{[Pt(NH3)(py)Cl2]}$**.
 - **(b) Synthesis of $\text{trans-}\ce{[Pt(NH3)(py)Cl2]}$:** Start from $\ce{[PtCl4]^{2-}}$, treat with $2\;\text{equiv}\;\mathrm{py}$ to give $\text{cis-}\ce{[Pt(py)2Cl2]}$, and add $2\;\text{equiv}\;\ce{NH3}$ to form $\text{cis-}\ce{[Pt(py)2(NH3)2]^{2+}}$ (where each $\mathrm{py}$ sits trans to an $\ce{NH3}$). Next treat with $2\;\text{equiv}\;\ce{HCl}$: because $\mathrm{py} > \ce{NH3}$, the first $\ce{Cl-}$ displaces an $\ce{NH3}$ trans to $\mathrm{py}$ to form $[\ce{Pt(py)2(NH3)Cl}]^+$ (with $\ce{Cl-}$ trans to $\mathrm{py}$). Because $\ce{Cl- > py > NH3}$, the second $\ce{Cl-}$ selectively displaces the $\mathrm{py}$ trans to $\ce{Cl-}$, leaving the two $\ce{Cl-}$ ligands mutually trans and the remaining $\mathrm{py}$ and $\ce{NH3}$ mutually trans in pure **$\text{trans-}\ce{[Pt(NH3)(py)Cl2]}$**.`,

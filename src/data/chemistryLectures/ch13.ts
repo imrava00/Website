@@ -728,7 +728,7 @@ $$\begin{array}{lcccl}
 \hline
 \textbf{Crystal} & \Omega & R\ln\Omega\;(\mathrm{J\cdot mol^{-1}\cdot K^{-1}}) & S_{\mathrm{res,exp}}\;(\mathrm{J\cdot mol^{-1}\cdot K^{-1}}) & \textbf{Origin of Disorder} \\
 \hline
-\ce{CO} & 2 & 5.76 & 4.6 & \text{Head-tail }\ce{CO}\text{ vs. }\ce{OC}\text{ (tiny dipole } 0.11\;\mathrm{D}\text{)} \\
+\ce{CO} & 2 & 5.76 & 4.6 & \text{Head-tail }\ce{CO}\text{ vs. }\ce{OC}\text{ (small dipole } 0.11\;\mathrm{D}\text{)} \\
 \ce{N2O} & 2 & 5.76 & 4.8 & \text{Linear }\ce{NNO}\text{ vs. }\ce{ONN}\text{ orientations} \\
 \ce{H2O}\text{ (ice }I_h\text{)} & \dfrac{3}{2} & 3.37 & 3.4 & \text{Proton positions obeying Bernal-Fowler rules} \\
 \ce{CH3D} & 4 & 11.53 & 11.6 & 4\text{ equivalent tetrahedral }\ce{C-D}\text{ directions} \\
@@ -757,7 +757,7 @@ $$S_5 = \dfrac{\Delta_{\mathrm{vap}} H^\circ}{T_b} = \dfrac{6506\;\mathrm{J\cdot
 
 **Total Third-Law Entropy of $\ce{Ar(g)}$ at $87.30\;\mathrm{K}$:**
 $$S_{\mathrm{cal}}^\circ(87.30\;\mathrm{K}) = 1.00 + 37.45 + 14.18 + 1.80 + 74.52 = 128.95\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$$
-(After a tiny $0.26\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ correction for vapor non-ideality, this matches the statistical ideal-gas value $129.21\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ with zero residual entropy, confirming that solid argon is perfectly ordered.)`,
+(After a minor $0.26\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ correction for vapor non-ideality, this matches the statistical ideal-gas value $129.21\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ with zero residual entropy, confirming that solid argon is perfectly ordered.)`,
         },
         {
           id: 'chem-13-4-ex2',

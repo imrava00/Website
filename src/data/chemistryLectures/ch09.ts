@@ -78,7 +78,7 @@ This structure partitions the periodic table into four **orbital blocks**:
           id: 'chem-9-1-b3',
           heading: '3. Ion Electronic Configurations: Noble-Gas, Pseudo-Noble-Gas, and $(18+2)$ Cores',
           bodyTex: String.raw`Main-group ions and post-transition cations adopt three recurring closed-shell motifs:
-1. **Noble-gas ($ns^2 np^6$ or $1s^2$) configuration:** Groups $1$, $2$, $13$ (light), and nonmetals in Groups $15$–$17$ lose or gain electrons to achieve an $8$-electron noble-gas outer shell (e.g., $\ce{Na^+}: [\ce{Ne}]$, $\ce{O^{2-}}: [\ce{Ne}]$, $\ce{Ca^{2+}}: [\ce{Ar}]$).
+1. **Noble-gas ($ns^2 np^6$ or $1s^2$) configuration:** Groups $1$, $2$, $13$ (light), and nonmetals in Groups $15$ to $17$ lose or gain electrons to achieve an $8$-electron noble-gas outer shell (e.g., $\ce{Na^+}: [\ce{Ne}]$, $\ce{O^{2-}}: [\ce{Ne}]$, $\ce{Ca^{2+}}: [\ce{Ar}]$).
 2. **Pseudo-noble-gas ($(n-1)s^2 (n-1)p^6 (n-1)d^{10}$, $18$-electron) configuration:** Group $11$ ($+1$), Group $12$ ($+2$), and Group $13$ ($+3$) post-$d$ ions retain a filled, tightly bound $d^{10}$ shell after losing their outer $ns$ or $np$ electrons:
 $$\ce{Cu^+}: [\ce{Ar}]\,3d^{10}, \qquad \ce{Zn^{2+}}: [\ce{Ar}]\,3d^{10}, \qquad \ce{Ga^{3+}}: [\ce{Ar}]\,3d^{10}, \qquad \ce{Ag^+}: [\ce{Kr}]\,4d^{10}$$
 3. **$(18 + 2)$ (inert-pair) configuration:** Heavy $p$-block cations in Periods $5$ and $6$ often lose only their outer $np$ electrons while retaining both $(n-1)d^{10}$ and a relativistically stabilized $ns^2$ pair:
@@ -242,12 +242,12 @@ $$Z_{\mathrm{eff}}(ns) > Z_{\mathrm{eff}}(np) > Z_{\mathrm{eff}}(nd) > Z_{\mathr
 **Step 1 (Group the configuration strictly in Slater order):** Write all electrons in order of increasing $n$, grouping $ns$ and $np$ together while keeping every $nd$ and $nf$ subshell in its own separate bracket:
 $$(1s)\;(2s,2p)\;(3s,3p)\;(3d)\;(4s,4p)\;(4d)\;(4f)\;(5s,5p)\;(5d)\;(5f)\;(6s,6p)\dots$$
 
-**Step 2 (Sum shielding contributions $\sigma$ from all OTHER electrons):**
-- **Electrons in groups to the RIGHT** of the target electron's group contribute **$0.00$**.
+**Step 2 (Sum shielding contributions $\sigma$ from all *other* electrons):**
+- **Electrons in groups to the right** of the target electron's group contribute **$0.00$**.
 - **Case A: Target electron is in $(1s)$.** The other $1s$ electron contributes **$0.30$**.
 - **Case B: Target electron is in an $(ns, np)$ group.**
   - Each other electron in the **same $(ns, np)$ group** contributes **$0.35$**.
-  - Each electron in the **$(n - 1)$ shell** (including $(n-1)s$, $(n-1)p$, AND $(n-1)d$.) contributes **$0.85$**.
+  - Each electron in the **$(n - 1)$ shell** (including $(n-1)s$, $(n-1)p$, and $(n-1)d$) contributes **$0.85$**.
   - Each electron in the **$(n - 2)$ or deeper shells** contributes **$1.00$**.
 - **Case C: Target electron is in an $(nd)$ or $(nf)$ group.**
   - Each other electron in the **same $(nd)$ or $(nf)$ group** contributes **$0.35$**.
@@ -273,7 +273,7 @@ Z_{\mathrm{eff}}\;(\text{Clementi } 2p) & \text{none} & \text{none} & 2.42 & 3.1
 \hline
 \end{array}$$
 
-Notice how close Slater's pencil-and-paper estimates are to full ab initio SCF results (within $\sim 2\%$), AND how Slater's rules already predict two crucial post-transition anomalies:
+Notice how close Slater's pencil-and-paper estimates are to full *ab initio* SCF results (within $\sim 2\%$), and how Slater's rules already predict two crucial post-transition anomalies:
 1. **$d$-block (scandide) contraction ($\ce{Al \to Ga}$):** Moving from $\ce{Al}$ ($Z = 13$) down to $\ce{Ga}$ ($Z = 31$) adds $+18$ protons, of which $8$ inner $n \le 2$ electrons shield by $1.00$ each, while the **ten newly inserted $3d^{10}$ electrons** sit in shell $(n - 1)$ and shield the outer $4p$ electron by only **$0.85$** each. That leaves an unscreened surplus of $10(1.00 - 0.85) = +1.50$ units of nuclear charge, jumping Slater $Z_{\mathrm{eff}}$ from $3.50$ ($\ce{Al}$) to **$5.00$** ($\ce{Ga}$).
 2. **Lanthanide ($4f$) contraction:** Across the $14$ lanthanides ($\ce{Ce}$ through $\ce{Lu}$), each added $4f$ electron shields another $4f$ electron by only $0.35$ (raising $Z_{\mathrm{eff}}(4f)$ from $4.00$ to $11.45$), and in SCF calculations $4f$ electrons screen outer $5d$ and $6s$ electrons far below $1.00$, pulling Period $6$ $5d$ metals ($\ce{Hf}$ through $\ce{Au}$) tightly inward.`,
         },
@@ -397,10 +397,10 @@ Across just $12$ elements, $Z_{\mathrm{eff}}(4f)$ surges by $+7.45$ units becaus
         },
       ],
       commonMistakes: [
-        String.raw`Lumping $(3s, 3p)$ and $(3d)$ together in one bracket; $(3s, 3p)$, $(3d)$, and $(4s, 4p)$ are ALWAYS distinct Slater groups.`,
+        String.raw`Lumping $(3s, 3p)$ and $(3d)$ together in one bracket; $(3s, 3p)$, $(3d)$, and $(4s, 4p)$ are *always* distinct Slater groups.`,
         String.raw`Including the test electron itself when counting same-group peers (an electron cannot shield itself, so use $N_{\text{group}} - 1$).`,
         String.raw`Allowing outer $(4s)$ electrons to shield inner $(3d)$ electrons; groups to the right of the target electron contribute exactly $0.00$ in Slater's rules.`,
-        String.raw`Forgetting that when computing $\sigma$ for a $(4s, 4p)$ electron, all $(3d)$ electrons sit in the $(n - 1)$ shell and contribute $0.85$ each, NOT $1.00$.`,
+        String.raw`Forgetting that when computing $\sigma$ for a $(4s, 4p)$ electron, all $(3d)$ electrons sit in the $(n - 1)$ shell and contribute $0.85$ each, *not* $1.00$.`,
       ],
     },
     {
@@ -448,11 +448,11 @@ $$d(\ce{A-B}) \approx r_{\mathrm{cov}}(\ce{A}) + r_{\mathrm{cov}}(\ce{B}) - c\,|
           bodyTex: String.raw`Combining $r \propto \dfrac{(n^*)^2}{Z_{\mathrm{eff}}}$ explains the global topography of atomic radii:
 - **Left to right across a main-group period:** Principal quantum number $n$ stays constant while $Z_{\mathrm{eff}}$ climbs rapidly ($\Delta Z_{\mathrm{eff}} \approx +0.65$ per step), pulling the valence shell steadily inward (**atomic radius decreases**).
 - **Top to bottom down a group:** Each step opens a brand-new principal shell ($n \to n + 1$), whose larger radial extent dominates the modest rise in $Z_{\mathrm{eff}}$ (**atomic radius increases**).
-- **Across a $d$-block transition series:** Added electrons enter the inner $(n-1)d$ subshell, which screens the outer $ns$ electrons fairly well ($\Delta\sigma \approx 0.85$), so radii contract gently across Groups $3$–$7$, plateau across Groups $8$–$10$, and even rise slightly at Groups $11$–$12$ ($\ce{Cu}, \ce{Zn}$) due to $3d^{10}$ interelectronic crowding.
+- **Across a $d$-block transition series:** Added electrons enter the inner $(n-1)d$ subshell, which screens the outer $ns$ electrons fairly well ($\Delta\sigma \approx 0.85$), so radii contract gently across Groups $3$ to $7$, plateau across Groups $8$ to $10$, and even rise slightly at Groups $11$ to $12$ ($\ce{Cu}, \ce{Zn}$) due to $3d^{10}$ interelectronic crowding.
 
 Two key exceptions break the smooth top-to-bottom expansion down a group:
 1. **Scandide ($d$-block) contraction (Period $3 \to 4$, Group $13$):** Inserting ten poorly shielding $3d$ electrons before gallium ($\ce{Ga}$) causes $r_{\mathrm{met}}(\ce{Ga}) = 135\;\mathrm{pm}$ to be *smaller* than $r_{\mathrm{met}}(\ce{Al}) = 143\;\mathrm{pm}$.
-2. **Lanthanide ($4f$) contraction (Period $5 \to 6$, Groups $4$–$11$):** Inserting fourteen very poorly shielding $4f$ electrons across $\ce{La}$–$\ce{Lu}$ cancels the entire shell expansion from $n = 5$ to $n = 6$. Consequently, $4d$ and $5d$ vertical pairs share virtually identical atomic radii while the Period $6$ metal carries nearly **double the atomic mass**:
+2. **Lanthanide ($4f$) contraction (Period $5 \to 6$, Groups $4$ to $11$):** Inserting fourteen very poorly shielding $4f$ electrons across $\ce{La}$ to $\ce{Lu}$ cancels the entire shell expansion from $n = 5$ to $n = 6$. Consequently, $4d$ and $5d$ vertical pairs share virtually identical atomic radii while the Period $6$ metal carries nearly **double the atomic mass**:
 
 $$\begin{array}{lcccc}
 \hline
@@ -508,7 +508,7 @@ Including ionic attraction closes almost the entire gap toward the experimental 
 $$\dfrac{\rho(\ce{Hf})}{\rho(\ce{Zr})} = \dfrac{M_{\ce{Hf}}}{M_{\ce{Zr}}}\left(\dfrac{r_{\ce{Zr}}}{r_{\ce{Hf}}}\right)^3 = \left(\dfrac{178.49}{91.224}\right)\left(\dfrac{160}{159}\right)^3 = (1.9566)(1.0190) = 1.994$$
 Multiplying by $\rho(\ce{Zr}) = 6.52\;\mathrm{g\cdot cm^{-3}}$:
 $$\rho(\ce{Hf}) \approx (6.52\;\mathrm{g\cdot cm^{-3}})(1.994) = 13.0\;\mathrm{g\cdot cm^{-3}}$$
-This agrees within $2.3\%$ of the measured $13.31\;\mathrm{g\cdot cm^{-3}}$ (the slight remaining difference reflects a tiny variation in the hcp $\dfrac{c}{a}$ axial ratio), vividly demonstrating how the lanthanide contraction nearly doubles metallic density between Periods $5$ and $6$.`,
+This agrees within $2.3\%$ of the measured $13.31\;\mathrm{g\cdot cm^{-3}}$ (the slight remaining difference reflects a minor variation in the hcp $\dfrac{c}{a}$ axial ratio), clearly demonstrating how the lanthanide contraction nearly doubles metallic density between Periods $5$ and $6$.`,
         },
         {
           id: 'chem-9-3-ex3',
@@ -617,7 +617,7 @@ $$I_1 < I_2 < I_3 < \dots$$
 
 Modern chemists measure ionization energies of **every** subshell (valence and core) directly using **photoelectron spectroscopy (PES)**. Bombarding gaseous atoms with monochromatic high-energy photons of energy $h\nu$ (such as $\ce{He}$ I UV at $21.22\;\mathrm{eV}$ for valence shells, or $\ce{Al}\;K_\alpha$ X-rays at $1486.6\;\mathrm{eV}$ for core shells) ejects electrons from subshell $k$ with kinetic energy $K_k$, directly revealing the subshell **binding energy** ($\mathrm{BE}_k$):
 $$\mathrm{BE}_k = h\nu - K_k \approx -\varepsilon_k$$
-The approximation $\mathrm{BE}_k \approx -\varepsilon_k$ (**Koopmans' theorem**, neglecting orbital relaxation after electron removal) means a PES spectrum is literally an experimental energy-level diagram of an atom, where peak positions give subshell energies and peak **areas** are proportional to the number of electrons occupying each subshell (e.g., $2 : 2 : 4$ for oxygen $1s^2 2s^2 2p^4$).`,
+The approximation $\mathrm{BE}_k \approx -\varepsilon_k$ (**Koopmans' theorem**, neglecting orbital relaxation after electron removal) means a PES spectrum serves directly as an experimental energy-level diagram of an atom, where peak positions give subshell energies and peak **areas** are proportional to the number of electrons occupying each subshell (e.g., $2 : 2 : 4$ for oxygen $1s^2 2s^2 2p^4$).`,
         },
         {
           id: 'chem-9-4-b2',
@@ -808,8 +808,8 @@ $$\begin{array}{lcccccccc}
 Four physical patterns stand out immediately:
 1. **Halogens peak:** Adding one electron completes a high-$Z_{\mathrm{eff}}$ valence $np^6$ shell, releasing $> 300\;\mathrm{kJ\cdot mol^{-1}}$.
 2. **Closed- and half-shell barriers (Group $2$, Group $18$, and $\ce{N}$):** Adding an electron to $\ce{Be}$ or $\ce{Mg}$ ($ns^2 \to np^1$) or a noble gas ($np^6 \to (n+1)s^1$) forces the incoming electron into a higher-energy, heavily shielded subshell ($\Delta_{\mathrm{ea}} H^\circ > 0$, unbound anion). Adding an electron to nitrogen ($2p^3 \to 2p^4$) incurs compact $2p$ spin-pairing repulsion, making $\ce{N^-(g)}$ slightly unstable ($\Delta_{\mathrm{ea}} H^\circ \approx +7\;\mathrm{kJ\cdot mol^{-1}}$).
-3. **Period 3 beats Period 2 across the $p$-block ($\ce{Cl > F}$, $\ce{S > O}$, $\ce{P > N}$, $\ce{Si > C}$):** Although fluorine has higher $Z_{\mathrm{eff}}$ and smaller radius than chlorine, fluorine's tiny $2p$ shell packs $7$ electrons into a cramped volume. Strong interelectronic repulsion against the incoming $8\text{th}$ electron lowers fluorine's energy release ($-328\;\mathrm{kJ\cdot mol^{-1}}$) slightly below roomier chlorine ($-349\;\mathrm{kJ\cdot mol^{-1}}$).
-4. **Second electron affinities are ALWAYS strongly endothermic:** Pushing a second electron onto an already negatively charged ion ($\ce{O^-(g) + e^- -> O^{2-}(g)}$, $\Delta_{\mathrm{ea}2} H^\circ = +744\;\mathrm{kJ\cdot mol^{-1}}$) faces strong Coulomb repulsion. Consequently, multiply charged anions like $\ce{O^{2-}}$, $\ce{S^{2-}}$, and $\ce{N^{3-}}$ never exist freely in vacuum; they survive only when stabilized by crystal lattice energy (in $\ce{MgO}$) or strong solvation.`,
+3. **Period 3 exceeds Period 2 across the $p$-block ($\ce{Cl > F}$, $\ce{S > O}$, $\ce{P > N}$, $\ce{Si > C}$):** Although fluorine has higher $Z_{\mathrm{eff}}$ and smaller radius than chlorine, fluorine's compact $2p$ shell packs $7$ electrons into a small volume. Strong interelectronic repulsion against the incoming $8\text{th}$ electron lowers fluorine's energy release ($-328\;\mathrm{kJ\cdot mol^{-1}}$) slightly below the more diffuse $3p$ shell of chlorine ($-349\;\mathrm{kJ\cdot mol^{-1}}$).
+4. **Second electron affinities are *always* strongly endothermic:** Pushing a second electron onto an already negatively charged ion ($\ce{O^-(g) + e^- -> O^{2-}(g)}$, $\Delta_{\mathrm{ea}2} H^\circ = +744\;\mathrm{kJ\cdot mol^{-1}}$) faces strong Coulomb repulsion. Consequently, multiply charged anions like $\ce{O^{2-}}$, $\ce{S^{2-}}$, and $\ce{N^{3-}}$ never exist freely in vacuum; they survive only when stabilized by crystal lattice energy (in $\ce{MgO}$) or strong solvation.`,
         },
         {
           id: 'chem-9-5-b2',
@@ -844,7 +844,7 @@ Here $\alpha$ is the **electric dipole polarizability** (and the **polarizabilit
           title: 'Mulliken Electronegativity and Chemical Hardness of $\\ce{F}$, $\\ce{Cl}$, and $\\ce{Na}$',
           promptTex: String.raw`Using $1\;\mathrm{eV} = 96.485\;\mathrm{kJ\cdot mol^{-1}}$ and the experimental values $\ce{F}$ ($I_1 = 1681.0$, $A = 328.0\;\mathrm{kJ\cdot mol^{-1}}$), $\ce{Cl}$ ($I_1 = 1251.2$, $A = 349.0\;\mathrm{kJ\cdot mol^{-1}}$), and $\ce{Na}$ ($I_1 = 495.8$, $A = 52.8\;\mathrm{kJ\cdot mol^{-1}}$), calculate (a) $I_1$ and $A$ in $\mathrm{eV}$, (b) Mulliken absolute electronegativity $\chi_M$, and (c) Parr-Pearson hardness $\eta$ for each element. Why is $\ce{F}$ decisively more electronegative than $\ce{Cl}$ even though $A(\ce{Cl}) > A(\ce{F})$?`,
           stepsNote: String.raw`Divide all $\mathrm{kJ\cdot mol^{-1}}$ values by $96.485$ first, then compute $\chi_M = \dfrac{I_1 + A}{2}$ and $\eta = \dfrac{I_1 - A}{2}$.`,
-          solutionTex: String.raw`**(a)–(c) Conversions, $\chi_M$, and $\eta$:**
+          solutionTex: String.raw`**(a) to (c) Conversions, $\chi_M$, and $\eta$:**
 - **Fluorine ($\ce{F}$):** $I_1 = \dfrac{1681.0}{96.485} = 17.42\;\mathrm{eV}$, $A = \dfrac{328.0}{96.485} = 3.40\;\mathrm{eV}$:
 $$\chi_M(\ce{F}) = \dfrac{17.42 + 3.40}{2} = 10.41\;\mathrm{eV}, \qquad \eta(\ce{F}) = \dfrac{17.42 - 3.40}{2} = 7.01\;\mathrm{eV}\;(\text{very hard})$$
 - **Chlorine ($\ce{Cl}$):** $I_1 = \dfrac{1251.2}{96.485} = 12.97\;\mathrm{eV}$, $A = \dfrac{349.0}{96.485} = 3.62\;\mathrm{eV}$:
@@ -859,7 +859,7 @@ Even though chlorine's electron affinity beats fluorine's by $+0.22\;\mathrm{eV}
           number: '9.5.2',
           title: 'Allred-Rochow Electronegativity: Reproducing the $\\ce{Ga} > \\ce{Al}$ Inversion',
           promptTex: String.raw`Using the Allred-Rochow formula $\chi_{\mathrm{AR}} = \dfrac{0.359\,Z_{\mathrm{eff}}}{r_{\mathrm{cov}}^2} + 0.744$ (with $r_{\mathrm{cov}}$ in $\text{\AA}$ and $Z_{\mathrm{eff}}$ evaluated for an incoming bonding electron shielded by all $N_{\mathrm{val}}$ valence electrons), compute $\chi_{\mathrm{AR}}$ for (a) carbon ($Z = 6$, $r_{\mathrm{cov}} = 0.77\;\text{\AA}$), (b) aluminum ($Z = 13$, $r_{\mathrm{cov}} = 1.25\;\text{\AA}$), and (c) gallium ($Z = 31$, $r_{\mathrm{cov}} = 1.25\;\text{\AA}$).`,
-          stepsNote: String.raw`For the incoming bonding electron in Allred-Rochow's convention, ALL $N_{\mathrm{val}}$ valence electrons of the neutral atom contribute $0.35$ each to $\sigma$.`,
+          stepsNote: String.raw`For the incoming bonding electron in Allred-Rochow's convention, *all* $N_{\mathrm{val}}$ valence electrons of the neutral atom contribute $0.35$ each to $\sigma$.`,
           solutionTex: String.raw`**(a) Carbon ($Z = 6$, $1s^2 2s^2 2p^2$):**
 $$\sigma = 4(0.35) + 2(0.85) = 3.10 \implies Z_{\mathrm{eff}} = 6 - 3.10 = 2.90$$
 $$\chi_{\mathrm{AR}}(\ce{C}) = \dfrac{0.359(2.90)}{(0.77)^2} + 0.744 = 1.756 + 0.744 = 2.50$$
@@ -886,7 +886,7 @@ Forming $\ce{O^{2-}(g)}$ is strongly **endothermic**; ionic oxides like $\ce{MgO
 
 **(b) Gas-phase electron transfer $\ce{Na(g) + Cl(g) -> Na^+(g) + Cl^-(g)}$:**
 $$\Delta H^\circ = I_1(\ce{Na}) + \Delta_{\mathrm{ea}1} H^\circ(\ce{Cl}) = (+495.8) + (-349.0) = +146.8\;\mathrm{kJ\cdot mol^{-1}}$$
-Even for sodium and chlorine, isolated electron transfer is **endothermic**. Thus "wanting a noble-gas octet" is NOT the thermodynamic driver of ionic bonding: the real driver is the strong Coulombic **lattice energy** ($-787\;\mathrm{kJ\cdot mol^{-1}}$) released when $\ce{Na^+(g)}$ and $\ce{Cl^-(g)}$ condense into solid $\ce{NaCl(s)}$ (explored quantitatively in Chapter 10).`,
+Even for sodium and chlorine, isolated electron transfer is **endothermic**. Thus "attaining a noble-gas octet" is *not* the thermodynamic driver of ionic bonding: the actual driver is the strong Coulombic **lattice energy** ($-787\;\mathrm{kJ\cdot mol^{-1}}$) released when $\ce{Na^+(g)}$ and $\ce{Cl^-(g)}$ condense into solid $\ce{NaCl(s)}$ (explored quantitatively in Chapter 10).`,
         },
       ],
       practiceProblems: [
@@ -897,7 +897,7 @@ Even for sodium and chlorine, isolated electron transfer is **endothermic**. Thu
           difficulty: 'Foundational',
           promptTex: String.raw`Explain in terms of orbital size, $Z_{\mathrm{eff}}$, and interelectronic repulsion why (a) $\Delta_{\mathrm{ea}} H^\circ(\ce{Cl}) = -349\;\mathrm{kJ\cdot mol^{-1}}$ is more exothermic than $\Delta_{\mathrm{ea}} H^\circ(\ce{F}) = -328\;\mathrm{kJ\cdot mol^{-1}}$, and (b) $\Delta_{\mathrm{ea}} H^\circ(\ce{N}) \approx +7\;\mathrm{kJ\cdot mol^{-1}}$ is endothermic while $\Delta_{\mathrm{ea}} H^\circ(\ce{C}) = -122\;\mathrm{kJ\cdot mol^{-1}}$ is strongly exothermic.`,
           hintTex: String.raw`Compare electron crowding in compact $2p$ vs. $3p$ shells, and compare adding an electron to an empty $2p$ orbital ($\ce{C}$) vs. pairing inside a half-filled $2p^3$ orbital ($\ce{N}$).`,
-          solutionTex: String.raw`**(a)** Fluorine's compact $2p$ subshell forces seven valence electrons into a tiny volume; strong interelectronic repulsion against the incoming electron partially cancels nuclear attraction compared to chlorine's roomier $3p$ subshell.
+          solutionTex: String.raw`**(a)** Fluorine's compact $2p$ subshell forces seven valence electrons into a small volume; strong interelectronic repulsion against the incoming electron partially cancels nuclear attraction compared to chlorine's more diffuse $3p$ subshell.
 **(b)** Carbon ($2p^2$) has an empty $2p$ orbital ready to accept an incoming electron with parallel spin (no pairing penalty and added exchange stabilization), whereas nitrogen ($2p^3$) forces the incoming electron to pair inside an already singly occupied compact $2p$ orbital, incurring a pairing repulsion penalty exceeding the nuclear attraction.`,
         },
         {
@@ -1017,21 +1017,21 @@ $$\begin{array}{lll}
 \end{array}$$
 
 At the same time, **Period 2 head elements** ($\ce{Li}$ through $\ce{F}$) differ sharply from their heavier Period 3+ congeners (**first-row anomaly**) for three quantum reasons:
-1. **Tiny radius and strong $p\pi$-$p\pi$ overlap:** Compact $2p$ orbitals overlap side-on efficiently, making $\ce{N2}$ ($\ce{N#N}$), $\ce{O2}$ ($\ce{O=O}$), and $\ce{CO2}$ ($\ce{O=C=O}$) stable discrete multiple-bonded gases, whereas larger $3p$ orbitals have poor $\pi$ overlap, forcing $\ce{P4}$, $\ce{S8}$, and network $\ce{SiO2}$ into single-bonded structures.
+1. **Small atomic radius and strong $p\pi$-$p\pi$ overlap:** Compact $2p$ orbitals overlap side-on efficiently, making $\ce{N2}$ ($\ce{N#N}$), $\ce{O2}$ ($\ce{O=O}$), and $\ce{CO2}$ ($\ce{O=C=O}$) stable discrete multiple-bonded gases, whereas larger $3p$ orbitals have poor $\pi$ overlap, forcing $\ce{P4}$, $\ce{S8}$, and network $\ce{SiO2}$ into single-bonded structures.
 2. **Strict valence-shell octet ceiling:** Period 2 atoms possess only four valence orbitals ($2s, 2p_x, 2p_y, 2p_z$), limiting maximum coordination number to $4$ ($\ce{CF4}, \ce{NF3}$), whereas larger Period 3+ atoms readily accommodate five or six ligands ($\ce{SF6}, \ce{PF5}, \ce{SiF6^{2-}}$).
-3. **High lone-pair repulsion in small single bonds:** Tiny $\ce{F-F}$, $\ce{O-O}$, and $\ce{N-N}$ single bonds are abnormally weak compared to $\ce{Cl-Cl}$, $\ce{S-S}$, and $\ce{P-P}$ due to adjacent lone-pair crowding.`,
+3. **High lone-pair repulsion in short single bonds:** Short $\ce{F-F}$, $\ce{O-O}$, and $\ce{N-N}$ single bonds are abnormally weak compared to $\ce{Cl-Cl}$, $\ce{S-S}$, and $\ce{P-P}$ due to adjacent lone-pair repulsion.`,
         },
         {
           id: 'chem-9-6-b3',
           heading: '3. Relativistic Orbital Contraction and the Period 6 Inert-Pair Effect',
-          bodyTex: String.raw`In Chapter 8 we found that a $1s$ electron orbits at Bohr speed $\dfrac{v_1}{c} = Z \alpha \approx \dfrac{Z}{137.036}$. For light elements ($Z \le 20$), relativistic effects are tiny ($< 1\%$). For heavy Period 6 elements like gold ($Z = 79$), mercury ($Z = 80$), and lead ($Z = 82$), however, $\dfrac{v_1}{c} \approx 0.58\text{ to }0.60$. Special relativity increases the effective electron mass by the **Lorentz factor** $\gamma$, contracting the $1s$ Bohr radius by $\dfrac{1}{\gamma}$:
+          bodyTex: String.raw`In Chapter 8 we found that a $1s$ electron orbits at Bohr speed $\dfrac{v_1}{c} = Z \alpha \approx \dfrac{Z}{137.036}$. For light elements ($Z \le 20$), relativistic effects are negligible ($< 1\%$). For heavy Period 6 elements like gold ($Z = 79$), mercury ($Z = 80$), and lead ($Z = 82$), however, $\dfrac{v_1}{c} \approx 0.58\text{ to }0.60$. Special relativity increases the effective electron mass by the **Lorentz factor** $\gamma$, contracting the $1s$ Bohr radius by $\dfrac{1}{\gamma}$:
 $$\gamma = \dfrac{1}{\sqrt{1 - (Z\alpha)^2}}, \qquad r_{\mathrm{rel}} \approx \dfrac{r_{\mathrm{nonrel}}}{\gamma}$$
 Because higher $ns$ orbitals ($2s, \dots, 6s$) must remain **orthogonal** to $1s$, they contract and drop sharply in energy too (**direct relativistic $s$ contraction**). In turn, the contracted $s$/$p$ inner shells screen the nucleus *more* effectively for outer $5d$ and $4f$ orbitals, causing $5d$ and $4f$ orbitals to **expand and rise in energy** (**indirect relativistic $d$/$f$ expansion**).
 
 Three iconic Period 6 chemical phenomena emerge straight from this relativistic shift:
 1. **The golden color of gold ($\ce{Au}$, $Z = 79$):** Relativistic contraction lowers $6s$ while indirect expansion raises $5d$, narrowing the $5d \to 6s$ band gap from the UV (as in colorless silver, $\ce{Ag}$) right down to $2.4\;\mathrm{eV}$ (blue visible light, $\sim 515\;\mathrm{nm}$). Absorbing blue light gives gold its characteristic yellow color.
-2. **Why mercury ($\ce{Hg}$, $Z = 80$, $[\ce{Xe}]\,4f^{14} 5d^{10} 6s^2$) is a liquid at $25\;^\circ\mathrm{C}$:** Relativistic contraction binds mercury's filled $6s^2$ pair so tightly ($I_1 = 1007\;\mathrm{kJ\cdot mol^{-1}}$, rivaling noble gases.) that $\ce{Hg}$ atoms refuse to share $6s$ electrons strongly in metallic bonds, dropping its melting point to $-38.8\;^\circ\mathrm{C}$.
-3. **The inert-pair effect ($\ce{Tl^+}$, $\ce{Pb^{2+}}$, $\ce{Bi^{3+}}$):** Down Groups $13$–$15$, relativistic stabilization of $6s^2$ combined with declining $\ce{M-X}$ covalent bond energies makes the lower oxidation state ($G - 2$) progressively more stable than the group-maximum state ($G$). Thus $\ce{TlCl}$ is far more stable than $\ce{TlCl3}$, $\ce{Pb^{2+}}$ dominates over strongly oxidizing $\ce{Pb^{4+}}$ (powering the lead-acid car battery), and $\ce{Bi^{3+}}$ dominates over $\ce{Bi^{5+}}$.`,
+2. **Why mercury ($\ce{Hg}$, $Z = 80$, $[\ce{Xe}]\,4f^{14} 5d^{10} 6s^2$) is a liquid at $25\;^\circ\mathrm{C}$:** Relativistic contraction binds mercury's filled $6s^2$ pair so tightly ($I_1 = 1007\;\mathrm{kJ\cdot mol^{-1}}$, rivaling noble gases) that $\ce{Hg}$ atoms do not readily share $6s$ electrons in metallic bonds, dropping its melting point to $-38.8\;^\circ\mathrm{C}$.
+3. **The inert-pair effect ($\ce{Tl^+}$, $\ce{Pb^{2+}}$, $\ce{Bi^{3+}}$):** Down Groups $13$ to $15$, relativistic stabilization of $6s^2$ combined with declining $\ce{M-X}$ covalent bond energies makes the lower oxidation state ($G - 2$) progressively more stable than the group-maximum state ($G$). Thus $\ce{TlCl}$ is far more stable than $\ce{TlCl3}$, $\ce{Pb^{2+}}$ dominates over strongly oxidizing $\ce{Pb^{4+}}$ (powering the lead-acid battery), and $\ce{Bi^{3+}}$ dominates over $\ce{Bi^{5+}}$.`,
         },
       ],
       workedExamples: [
@@ -1139,7 +1139,7 @@ $$\ce{MnO}\;(\text{basic}) < \ce{MnO2}\;(\text{amphoteric}) < \ce{Mn2O7}\;(\text
       ],
       commonMistakes: [
         String.raw`Treating metal oxides as universally basic without remembering that high-oxidation-state metal oxides like $\ce{CrO3}$ and $\ce{Mn2O7}$ are strongly **acidic**, while $\ce{Al2O3}$, $\ce{BeO}$, and $\ce{ZnO}$ are **amphoteric**.`,
-        String.raw`Explaining the inert-pair effect by saying $6s^2$ electrons literally cannot bond; $\ce{PbCl4}$ and $\ce{PbO2}$ do exist, but the relativistic $6s^2$ energy drop plus weaker Period 6 bonds make the $(G - 2)$ state thermodynamically favored.`,
+        String.raw`Explaining the inert-pair effect by claiming $6s^2$ electrons cannot form bonds; $\ce{PbCl4}$ and $\ce{PbO2}$ do exist, but the relativistic $6s^2$ energy drop plus weaker Period 6 bonds make the $(G - 2)$ state thermodynamically favored.`,
         String.raw`Attributing Period 2/3 hypervalence ($\ce{SF6}$ vs. nonexistent $\ce{OF6}$) solely to "empty $3d$ orbitals" instead of the larger central radius (reduced steric crowding) and multi-center $3\text{c-}4\text{e}$ bonding.`,
         String.raw`Confusing metallic reducing strength down Group 1 ($\ce{Cs > K > Na > Li}$ kinetically with water) with halogen oxidizing strength down Group 17 (which goes in the **opposite** direction: $\ce{F2 > Cl2 > Br2 > I2}$).`,
       ],

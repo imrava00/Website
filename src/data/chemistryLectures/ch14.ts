@@ -987,7 +987,7 @@ where $A_H$ is the Hamaker constant. When the repulsive barrier $V_{\max} \gg k_
 
 Adding dissolved electrolyte increases ionic strength $I$, compressing the Debye length $\kappa^{-1} \propto I^{-1/2}$ until the barrier collapses and particles coagulate irreversibly (**flocculation**). Because counterion valence $z$ enters both the double-layer screening and surface potential, DLVO theory predicts the **Schulze-Hardy rule** for the **critical coagulation concentration ($\mathrm{CCC}$)**:
 $$\mathrm{CCC} \propto \dfrac{1}{z^6}$$
-Thus trivalent counterions ($\ce{Al^{3+}}$) coagulate negatively charged colloids at concentrations roughly $3^6 = 729$ times lower than monovalent ions ($\ce{Na+}$), explaining why alum ($\ce{Al2(SO4)3}$) clarifies drinking water and why muddy freshwater rivers deposit massive clay deltas upon meeting high-ionic-strength seawater.`,
+Thus trivalent counterions ($\ce{Al^{3+}}$) coagulate negatively charged colloids at concentrations roughly $3^6 = 729$ times lower than monovalent ions ($\ce{Na+}$), explaining why alum ($\ce{Al2(SO4)3}$) clarifies drinking water and why muddy freshwater rivers deposit extensive clay deltas upon meeting high-ionic-strength seawater.`,
         },
       ],
       workedExamples: [

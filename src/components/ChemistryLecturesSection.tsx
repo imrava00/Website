@@ -1322,7 +1322,7 @@ export function ChemistryLecturesSection({
                     {activeSection.commonMistakes && activeSection.commonMistakes.length > 0 && (
                       <div className="border-t border-slate-200 pt-7 dark:border-slate-800">
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          Common Pitfalls to Watch Out For
+                          Common Pitfalls
                         </h3>
                         <ul className="mt-3.5 list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
                           {activeSection.commonMistakes.map((mistake, idx) => (

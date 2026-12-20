@@ -400,7 +400,7 @@ where $M$ is in $\mathrm{g\cdot mol^{-1}}$. Because $w_e$ scales directly with $
 - **Anode:** Species with the **least positive** effective oxidation threshold ($E_{\mathrm{red}} + |\eta_a|$) oxidizes first.
 
 Three cornerstone industrial applications illustrate these rules:
-1. **Chlor-Alkali Brine Electrolysis ($\ce{NaCl(aq)}$):** Thermodynamically, water oxidation ($\ce{O2}$, $+0.82\;\mathrm{V}$ at $\mathrm{pH} = 7$) looks easier than chloride oxidation ($\ce{Cl2}$, $+1.36\;\mathrm{V}$). However, $\ce{O2}$ evolution suffers a huge $4$-electron overpotential ($\sim +0.6\;\mathrm{V}$) on ruthenium-titanium oxide anodes, flipping kinetic selectivity so concentrated brine produces **$\ce{Cl2(g)}$ at the anode**, **$\ce{H2(g)}$ and $\ce{NaOH(aq)}$ at the cathode**.
+1. **Chlor-Alkali Brine Electrolysis ($\ce{NaCl(aq)}$):** Thermodynamically, water oxidation ($\ce{O2}$, $+0.82\;\mathrm{V}$ at $\mathrm{pH} = 7$) is more favorable than chloride oxidation ($\ce{Cl2}$, $+1.36\;\mathrm{V}$). However, $\ce{O2}$ evolution suffers a large $4$-electron overpotential ($\sim +0.6\;\mathrm{V}$) on ruthenium-titanium oxide anodes, reversing kinetic selectivity so concentrated brine produces **$\ce{Cl2(g)}$ at the anode**, **$\ce{H2(g)}$ and $\ce{NaOH(aq)}$ at the cathode**.
 2. **Hall-Héroult Aluminum Smelting:** Because $\ce{Al^{3+}}$ cannot reduce in water, purified $\ce{Al2O3}$ is dissolved in molten cryolite ($\ce{Na3AlF6}$) at $960^\circ\mathrm{C}$ and electrolyzed with consumable carbon anodes ($\ce{2 Al2O3 + 3 C(s) -> 4 Al(l) + 3 CO2(g)}$), lowering cell voltage from $2.2\;\mathrm{V}$ to $\sim 1.2\;\mathrm{V}$ (operating at $4.2\text{ to }4.5\;\mathrm{V}$ including $iR$ drop).
 3. **Copper Electrorefining:** Impure blister copper serves as the **anode** in aqueous $\ce{CuSO4}/\ce{H2SO4}$ at low controlled voltage ($\sim 0.3\;\mathrm{V}$). Active impurities ($\ce{Zn}$, $\ce{Fe}$) oxidize into solution but never plate at the cathode, while noble metals ($\ce{Ag}$, $\ce{Au}$, $\ce{Pt}$) remain unoxidized and fall as valuable **anode slime**, yielding $99.99\%$ pure cathode copper.`,
         },
@@ -727,7 +727,7 @@ $$\begin{array}{llcc}
 \hline
 \end{array}$$
 
-- **Lead-Acid Batteries:** Six $2.04\;\mathrm{V}$ cells in series produce a $12.2\text{ to }12.6\;\mathrm{V}$ automotive starter battery with tiny $R_{\mathrm{int}}$ capable of delivering $> 300\;\mathrm{A}$ cranking bursts. Because discharge consumes $\ce{H2SO4}$ directly, electrolyte density drops proportionally with state of charge.
+- **Lead-Acid Batteries:** Six $2.04\;\mathrm{V}$ cells in series produce a $12.2\text{ to }12.6\;\mathrm{V}$ automotive starter battery with very low $R_{\mathrm{int}}$ capable of delivering $> 300\;\mathrm{A}$ cranking bursts. Because discharge consumes $\ce{H2SO4}$ directly, electrolyte density drops proportionally with state of charge.
 - **Lithium-Ion "Rocking-Chair" Cells:** Neither electrode undergoes destructive dissolution/plating; instead, $\ce{Li+}$ ions reversibly **intercalate** between layered graphite ($\ce{LiC6}$) and a transition-metal oxide ($\ce{LiCoO2}$, $\mathrm{NMC}$) or olivine phosphate ($\ce{LiFePO4}$) host across a nonaqueous $\ce{LiPF6}$ carbonate electrolyte, protected on the graphite surface by a lithium-conducting **solid-electrolyte interphase ($\mathrm{SEI}$)**.`,
         },
         {
@@ -928,7 +928,7 @@ $$b = \dfrac{59.16\;\mathrm{mV}}{(0.50)(1)} = 118.3\;\mathrm{mV\cdot dec^{-1}}$$
 **(b) Required Overpotential at $j = 1.0 \times 10^{-2}\;\mathrm{A\cdot cm^{-2}}$:**
 - **On Platinum ($\ce{Pt}$):** $|\eta_{\ce{Pt}}| = (118.3\;\mathrm{mV})\log_{10}\!\left(\dfrac{1.0 \times 10^{-2}}{1.0 \times 10^{-3}}\right) = 118.3\;\mathrm{mV}$ ($0.118\;\mathrm{V}$).
 - **On Mercury ($\ce{Hg}$):** $|\eta_{\ce{Hg}}| = (118.3\;\mathrm{mV})\log_{10}\!\left(\dfrac{1.0 \times 10^{-2}}{1.0 \times 10^{-12}}\right) = 1183\;\mathrm{mV} = 1.18\;\mathrm{V}$.
-Mercury's $1.18\;\mathrm{V}$ kinetic barrier opens a wide negative potential window in water (polarography), whereas platinum's tiny $0.12\;\mathrm{V}$ barrier makes it the benchmark water-electrolyzer catalyst.`,
+Mercury's $1.18\;\mathrm{V}$ kinetic barrier opens a wide negative potential window in water (polarography), whereas platinum's minimal $0.12\;\mathrm{V}$ barrier makes it the benchmark water-electrolyzer catalyst.`,
         },
         {
           id: 'chem-19-6-ex2',

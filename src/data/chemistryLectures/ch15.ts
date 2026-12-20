@@ -240,7 +240,7 @@ $$\bar{M} = \dfrac{M_0}{1 + \alpha} \implies \alpha = \dfrac{M_0}{\bar{M}} - 1$$
 1. **Perfect-Square Reduction:** Whenever stoichiometric powers produce a squared ratio such as $\dfrac{(2x)^2}{(C_0 - x)^2} = K_c$, take the positive square root directly to obtain a linear equation in $x$.
 2. **Quadratic Formula:** For $a x^2 + b x + c = 0$, compute both roots and select the unique **physically valid root** that keeps every equilibrium concentration strictly non-negative ($0 \le [\mathrm{X}]_{\mathrm{eq}}$).
 3. **Small-$x$ Approximation ($K \ll 1$):** When $\dfrac{C_0}{K} > 400$, neglect $-x$ relative to $C_0$ to solve quickly, then confirm the **$5\%$ validity test** ($\dfrac{|x|}{C_0} \times 100\% \le 5\%$); if the error exceeds $5\%$, solve the exact quadratic or perform one **successive approximation** step by substituting $x_1$ back into $(C_0 - x_1)$ to obtain $x_2$.
-4. **Large-$K$ Reverse-Completion Restart ($K \gg 1$):** When $K > 10^4$, solving directly from reactants subtracts two nearly equal numbers ($C_0 - x \approx 0$), causing severe cancellation; instead, first drive the limiting reagent $100\%$ forward to products (**Step A**), then run a reverse RICE table backward by a tiny extent $y$ (**Step B**) where $\dfrac{1}{K} \ll 1$ turns the algebra into a clean small-$y$ approximation.`,
+4. **Large-$K$ Reverse-Completion Restart ($K \gg 1$):** When $K > 10^4$, solving directly from reactants subtracts two nearly equal numbers ($C_0 - x \approx 0$), causing severe cancellation; instead, first drive the limiting reagent $100\%$ forward to products (**Step A**), then run a reverse RICE table backward by a small extent $y$ (**Step B**) where $\dfrac{1}{K} \ll 1$ turns the algebra into a clean small-$y$ approximation.`,
         },
         {
           id: 'chem-15-2-b3',
@@ -294,7 +294,7 @@ Quadrupling total pressure cuts dissociation nearly in half by shifting toward t
           number: '15.2.3',
           title: String.raw`Large-$K$ Reverse-Completion Restart for Phosgene Synthesis`,
           promptTex: String.raw`At $400\;\mathrm{K}$, the synthesis $\ce{CO(g) + Cl2(g) <=> COCl2(g)}$ has $K_c = 5.00 \times 10^6$. A reactor is loaded with $[\ce{CO}]_0 = 0.200\;\mathrm{M}$ and $[\ce{Cl2}]_0 = 0.300\;\mathrm{M}$ (with $[\ce{COCl2}]_0 = 0$). Calculate the equilibrium concentration of every species.`,
-          stepsNote: String.raw`Because $K_c = 5.00 \times 10^6 \gg 1$, push limiting $\ce{CO}$ $100\%$ forward to $\ce{COCl2}$, then reverse by tiny extent $y$.`,
+          stepsNote: String.raw`Because $K_c = 5.00 \times 10^6 \gg 1$, push limiting $\ce{CO}$ $100\%$ forward to $\ce{COCl2}$, then reverse by a small extent $y$.`,
           solutionTex: String.raw`**Step A (Push Limiting $\ce{CO}$ $100\%$ Forward):**
 Reacting all $0.200\;\mathrm{M}$ of $\ce{CO}$ consumes $0.200\;\mathrm{M}$ of $\ce{Cl2}$ and produces $0.200\;\mathrm{M}$ of $\ce{COCl2}$, giving the temporary restart state:
 $$[\ce{CO}]' = 0, \qquad [\ce{Cl2}]' = 0.100\;\mathrm{M}, \qquad [\ce{COCl2}]' = 0.200\;\mathrm{M}$$
@@ -596,7 +596,7 @@ For $\ce{N2 + 3 H2 <=> 2 NH3}$ ($a = 1$, $\Delta n_{\mathrm{gas}} = -2$), this g
         String.raw`Incorporate real-gas fugacity coefficients ($K^\circ = K_p K_\phi$) and solution activity coefficients ($K^\circ = K_c K_\gamma$) into non-ideal equilibrium calculations.`,
         String.raw`Analyze **thermodynamic coupling** in bioenergetics ($\mathrm{ATP}$ hydrolysis) and extractive metallurgy by summing $\Delta_{\mathrm{r}} G^\circ$ and multiplying $K^\circ$.`,
       ],
-      overviewTex: String.raw`Chemical equilibrium is the direct macroscopic consequence of the Second Law at constant $(T, P)$: total Gibbs energy $G(\xi)$ falls until its slope $\Delta_{\mathrm{r}} G = \left(\dfrac{\partial G}{\partial \xi}\right)_{T,P}$ vanishes. Because the entropy of mixing has an infinite negative slope at both pure-reactant ($\xi \to 0$) and pure-product ($\xi \to \xi_{\max}$) boundaries, homogeneous reactions never proceed literally to $0\%$ or $100\%$. Extending this framework with fugacity coefficients and thermodynamic coupling links laboratory $K$ values directly to real high-pressure reactors and living cells.`,
+      overviewTex: String.raw`Chemical equilibrium is the direct macroscopic consequence of the Second Law at constant $(T, P)$: total Gibbs energy $G(\xi)$ falls until its slope $\Delta_{\mathrm{r}} G = \left(\dfrac{\partial G}{\partial \xi}\right)_{T,P}$ vanishes. Because the entropy of mixing has an infinite negative slope at both pure-reactant ($\xi \to 0$) and pure-product ($\xi \to \xi_{\max}$) boundaries, homogeneous reactions never proceed strictly to $0\%$ or $100\%$. Extending this framework with fugacity coefficients and thermodynamic coupling links laboratory $K$ values directly to real high-pressure reactors and living cells.`,
       lectureBlocks: [
         {
           id: 'chem-15-4-b1',
@@ -756,7 +756,7 @@ Because $G(\xi)$ is strictly convex on $(0, 1)$ with slopes tending to $-\infty$
       ],
       commonMistakes: [
         String.raw`Confusing $\Delta_{\mathrm{r}} G^\circ$ (a fixed constant for a given $T$ that determines $K^\circ$) with $\Delta_{\mathrm{r}} G$ (the instantaneous slope that equals $0$ at equilibrium).`,
-        String.raw`Believing a reaction with $\Delta_{\mathrm{r}} G^\circ < 0$ goes literally to $100\%$ completion ($\xi = \xi_{\max}$); mixing entropy always places $\xi_{\mathrm{eq}}$ strictly inside $(0, \xi_{\max})$.`,
+        String.raw`Believing a reaction with $\Delta_{\mathrm{r}} G^\circ < 0$ proceeds strictly to $100\%$ completion ($\xi = \xi_{\max}$); mixing entropy always places $\xi_{\mathrm{eq}}$ strictly inside $(0, \xi_{\max})$.`,
         String.raw`Evaluating $K^\circ = \exp\!\left(-\dfrac{\Delta_{\mathrm{r}} G^\circ}{RT}\right)$ without converting $\Delta_{\mathrm{r}} G^\circ$ from $\mathrm{kJ\cdot mol^{-1}}$ to $\mathrm{J\cdot mol^{-1}}$.`,
       ],
     },
@@ -978,7 +978,7 @@ Because single-pass conversion at $723\;\mathrm{K}$ and $200\;\mathrm{bar}$ is r
         {
           id: 'chem-15-6-b3',
           heading: String.raw`3. Breaking Equilibrium Ceilings: Membrane Reactors and Reactive Distillation`,
-          bodyTex: String.raw`In a closed batch or plug-flow reactor, conversion cannot surpass the thermodynamic equilibrium value fixed by $(T, P)$ and feed composition. **Process-intensification reactors** bypass this static ceiling by continuously removing a product in situ, maintaining $Q < K^\circ$ throughout the reaction zone:
+          bodyTex: String.raw`In a closed batch or plug-flow reactor, conversion cannot surpass the thermodynamic equilibrium value fixed by $(T, P)$ and feed composition. **Process-intensification reactors** bypass this static ceiling by continuously removing a product *in situ*, maintaining $Q < K^\circ$ throughout the reaction zone:
 - **Hydrogen-Selective Membrane Reactors:** In endothermic alkane or cycloalkane dehydrogenation (e.g., $\ce{C6H12(g) <=> C6H6(g) + 3 H2(g)}$), enclosing the catalyst bed inside a thin palladium-silver ($\ce{Pd/Ag}$) alloy membrane selectively permeates $\ce{H2}$ out of the reaction zone. Lowering $P_{\ce{H2}}$ inside the reactor drastically raises the equilibrium ratio $\dfrac{P_{\ce{C6H6}}}{P_{\ce{C6H12}}} = \dfrac{K_p}{P_{\ce{H2}}^3}$, achieving $> 90\%$ conversion at temperatures $150\;\mathrm{K}$ lower than conventional reactors.
 - **Reactive Distillation:** For liquid-phase esterifications ($\ce{RCOOH + R'OH <=> RCOOR' + H2O}$, $K_c \approx 4$), combining an acid-catalyst packing section with a distillation column continuously boils off the more volatile ester or water overhead, driving equilibrium conversion from $\sim 67\%$ in a batch kettle to $> 99\%$ in a single unit.`,
         },

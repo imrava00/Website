@@ -37,7 +37,7 @@ If reactants are mixed in a non-stoichiometric mass ratio, the excess portion si
         {
           id: 'chem-2-1-multiple-dalton',
           heading: '2. Multiple Proportions and Dalton’s Atomic Postulates',
-          bodyTex: String.raw`John Dalton ($1803\text{–}1808$) generalized combining behavior when two elements $A$ and $B$ form more than one distinct compound ($A_a B_b$ and $A_c B_d$):
+          bodyTex: String.raw`John Dalton ($1803\text{ to }1808$) generalized combining behavior when two elements $A$ and $B$ form more than one distinct compound ($A_a B_b$ and $A_c B_d$):
 
 \begin{definition}[Law of Multiple Proportions]
 If two elements $A$ and $B$ combine to form two or more compounds, the masses of $B$ that react with a **fixed mass** of $A$ ($m_A = 1.000\;\mathrm{g}$) stand in ratios of small whole numbers:
@@ -129,7 +129,7 @@ The oxygen masses per fixed gram of nitrogen stand in the clean integer ratio **
       ],
       commonMistakes: [
         String.raw`Comparing raw percentages of element $B$ without normalizing to a fixed reference mass of element $A$ ($1.000\;\mathrm{g}\;A$).`,
-        String.raw`Confusing **constant composition** (fixed ratio inside ONE compound) with **multiple proportions** (small-integer ratio comparing TWO DIFFERENT compounds of the same elements).`,
+        String.raw`Confusing **constant composition** (fixed ratio inside *one* compound) with **multiple proportions** (small-integer ratio comparing *two different* compounds of the same elements).`,
       ],
     },
     {
@@ -170,7 +170,7 @@ The oxygen masses per fixed gram of nitrogen stand in the clean integer ratio **
         {
           id: 'chem-2-2-thomson',
           heading: '1. Cathode Rays and Thomson’s Velocity-Selector Measurement',
-          bodyTex: String.raw`In an evacuated glass tube carrying a high voltage across metal electrodes, rays emitted from the negative **cathode** travel toward the positive **anode**, bending toward positively charged plates and spinning tiny paddlewheels. Changing cathode metal or residual fill gas never altered ray deflection, proving the emitted particles (**electrons**) are universal constituents of all matter.
+          bodyTex: String.raw`In an evacuated glass tube carrying a high voltage across metal electrodes, rays emitted from the negative **cathode** travel toward the positive **anode**, bending toward positively charged plates and rotating lightweight paddlewheels. Changing cathode metal or residual fill gas never altered ray deflection, proving the emitted particles (**electrons**) are universal constituents of all matter.
 
 Applying mutually perpendicular uniform electric ($E$) and magnetic ($B$) fields exerts opposing forces $F_E = eE$ and $F_B = evB$ on electrons moving at speed $v$. Adjusting field strengths until the beam hits the screen **undeflected** yields the beam velocity directly:
 \begin{equation}
@@ -298,16 +298,16 @@ Thus $e = 1.602 \times 10^{-19}\;\mathrm{C}$ and the droplets carry $n_1 = 2$, $
         },
       ],
       learningObjectives: [
-        String.raw`Contrast J. J. Thomson's diffuse "plum-pudding" model against Ernest Rutherford's nuclear model using the Geiger–Marsden $\alpha$-scattering experiment.`,
+        String.raw`Contrast J. J. Thomson's diffuse "plum-pudding" model against Ernest Rutherford's nuclear model using the Geiger-Marsden $\alpha$-scattering experiment.`,
         String.raw`Use Rutherford's scattering law ($N(\theta) \propto \sin^{-4}(\theta/2)$) and head-on Coulomb energy conservation to bound nuclear radius ($r_{\mathrm{nuc}} \sim 10^{-15}\;\mathrm{m}$ vs. $r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$).`,
         String.raw`Explain how Rutherford identified the **proton** and how James Chadwick ($1932$) discovered the **neutron** using elastic recoil kinematics.`,
       ],
-      overviewTex: String.raw`Once electrons were shown to be light, negatively charged particles, physicists needed a structural picture explaining how neutral atoms balance positive charge and mass. In $1909\text{–}1911$, Geiger, Marsden, and Rutherford fired energetic $\alpha$ particles through ultra-thin gold foil and observed occasional $>90^\circ$ rebounds, proving that $>99.95\%$ of atomic mass and all positive charge sit compressed inside a femtometer-scale **nucleus**.`,
+      overviewTex: String.raw`Once electrons were shown to be light, negatively charged particles, physicists needed a structural picture explaining how neutral atoms balance positive charge and mass. In $1909\text{ to }1911$, Geiger, Marsden, and Rutherford fired energetic $\alpha$ particles through ultra-thin gold foil and observed occasional $>90^\circ$ rebounds, proving that $>99.95\%$ of atomic mass and all positive charge sit compressed inside a femtometer-scale **nucleus**.`,
       lectureBlocks: [
         {
           id: 'chem-2-3-rutherford-scattering',
-          heading: '1. Rutherford–Geiger–Marsden Alpha Scattering and Nuclear Scale',
-          bodyTex: String.raw`Under Thomson's diffuse "plum-pudding" model, positive charge spread across an atomic radius $R_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$ could exert only weak electric fields, deflecting massive $5.5\;\mathrm{MeV}$ $\alpha$ particles ($\ce{^{4}_{2}He^{2+}}$) by tiny fractions of a degree. Instead, Hans Geiger and Ernest Marsden observed that while $\sim 99.99\%$ of $\alpha$ particles passed nearly straight through gold foil, roughly $1$ in $20000$ bounced backward past $90^\circ$.
+          heading: '1. Rutherford-Geiger-Marsden Alpha Scattering and Nuclear Scale',
+          bodyTex: String.raw`Under Thomson's diffuse "plum-pudding" model, positive charge spread across an atomic radius $R_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$ could exert only weak electric fields, deflecting massive $5.5\;\mathrm{MeV}$ $\alpha$ particles ($\ce{^{4}_{2}He^{2+}}$) by minute fractions of a degree. Instead, Hans Geiger and Ernest Marsden observed that while $\sim 99.99\%$ of $\alpha$ particles passed nearly straight through gold foil, roughly $1$ in $20000$ bounced backward past $90^\circ$.
 
 Modeling the nucleus as a point-like positive charge $+Z e$ interacting via Coulomb repulsion $F(r) = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 r^2}$ ($z_\alpha = 2$) predicts the exact relationship between impact parameter $b$ and scattering angle $\theta$, as well as the **Rutherford differential scattering law**:
 \begin{equation}
@@ -317,7 +317,7 @@ For a direct head-on collision ($\theta = 180^\circ$, $b = 0$), equating initial
 \begin{equation}
 K_\alpha = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 r_{\min}} \implies r_{\min} = \dfrac{z_\alpha Z e^2}{4\pi \varepsilon_0 K_\alpha}.
 \end{equation}
-Nuclear radii scale across mass number $A$ approximately as $R_{\mathrm{nuc}} \approx R_0 A^{1/3}$ ($R_0 \approx 1.25\;\mathrm{fm} = 1.25 \times 10^{-15}\;\mathrm{m}$), roughly $10^{4}\text{–}10^{5}$ times smaller in diameter than the surrounding electron cloud ($r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$), giving nuclear matter a high density near $2 \times 10^{14}\;\mathrm{g\cdot cm^{-3}}$.`,
+Nuclear radii scale across mass number $A$ approximately as $R_{\mathrm{nuc}} \approx R_0 A^{1/3}$ ($R_0 \approx 1.25\;\mathrm{fm} = 1.25 \times 10^{-15}\;\mathrm{m}$), roughly $10^{4}\text{ to }10^{5}$ times smaller in diameter than the surrounding electron cloud ($r_{\mathrm{atom}} \sim 10^{-10}\;\mathrm{m}$), giving nuclear matter a high density near $2 \times 10^{14}\;\mathrm{g\cdot cm^{-3}}$.`,
         },
         {
           id: 'chem-2-3-protons-neutrons',
@@ -503,7 +503,7 @@ $$r_{22} = 11.52\;\mathrm{cm} \times \sqrt{\dfrac{21.9914}{19.9924}} = 12.08\;\m
           promptTex: String.raw`Compare the magnetic deflection radii of $\ce{^{235}UF6^+}$ ($m_1 = 349.034\;\mathrm{u}$) and $\ce{^{238}UF6^+}$ ($m_2 = 352.041\;\mathrm{u}$) accelerated through identical $V$ and $B$. By what percentage does $r_2$ exceed $r_1$?`,
           hintTex: String.raw`Evaluate $\left(\sqrt{\dfrac{m_2}{m_1}} - 1\right) \times 100\%$.`,
           solutionTex: String.raw`$$\dfrac{r_2}{r_1} = \sqrt{\dfrac{352.041}{349.034}} = 1.00430 \implies \text{radius separation} = +0.430\%.$$
-This tiny $0.43\%$ radius shift demonstrates why electromagnetic calutrons required high collector resolution.`,
+This minute $0.43\%$ radius shift demonstrates why electromagnetic calutrons required high collector resolution.`,
         },
       ],
       formulaSheet: [
@@ -654,7 +654,7 @@ Notice the clean symmetric **$1 : 2 : 1$** triplet pattern characteristic of any
       ],
       learningObjectives: [
         String.raw`Explain how Dmitri Mendeleev ($1869$) arranged elements by chemical periodicity and how Henry Moseley ($1913$) proved **atomic number $Z$** ($\sqrt{\nu} \propto Z - \sigma$) is the true periodic ordering parameter.`,
-        String.raw`Locate **periods** ($1\text{–}7$), **groups** ($1\text{–}18$), **main-group** vs. **transition** vs. **inner-transition (lanthanide/actinide)** blocks, and **metals, metalloids, and nonmetals**.`,
+        String.raw`Locate **periods** ($1\text{ to }7$), **groups** ($1\text{ to }18$), **main-group** vs. **transition** vs. **inner-transition (lanthanide/actinide)** blocks, and **metals, metalloids, and nonmetals**.`,
         String.raw`Predict common monatomic ionic charges of main-group metals and nonmetals from proximity to Group $18$ noble gases.`,
       ],
       overviewTex: String.raw`Arranged by increasing atomic number $Z$, chemical and physical properties repeat periodically across rows (**periods**) and align vertically into **groups** sharing closely similar reactivity. Together with dividing elements into **metals**, **nonmetals**, and **metalloids**, periodic family placement lets chemists forecast formulas and typical ionic charges on sight.`,
@@ -685,7 +685,7 @@ $$\begin{array}{lllll}
 \hline
 \text{Group } 1 & \text{Alkali metals (excl. H)} & \text{Main group} & +1 & \ce{Li^+, Na^+, K^+} \\
 \text{Group } 2 & \text{Alkaline earth metals} & \text{Main group} & +2 & \ce{Mg^{2+}, Ca^{2+}, Ba^{2+}} \\
-\text{Groups } 3\text{–}12 & \text{Transition elements} & d\text{-block (}+f\text{-block)} & \text{Variable } (+2,+3,\dots) & \ce{Fe^{2+}/Fe^{3+}, Cu^+/Cu^{2+}} \\
+\text{Groups } 3\text{ to }12 & \text{Transition elements} & d\text{-block (}+f\text{-block)} & \text{Variable } (+2,+3,\dots) & \ce{Fe^{2+}/Fe^{3+}, Cu^+/Cu^{2+}} \\
 \text{Group } 16 & \text{Chalcogens} & \text{Main group} & -2\;\text{(nonmetals)} & \ce{O^{2-}, S^{2-}, Se^{2-}} \\
 \text{Group } 17 & \text{Halogens} & \text{Main group} & -1 & \ce{F^-, Cl^-, Br^-, I^-} \\
 \text{Group } 18 & \text{Noble gases} & \text{Main group} & 0\;\text{(inert shells)} & \ce{He, Ne, Ar, Kr, Xe}
@@ -769,7 +769,7 @@ Cobalt's $K_\alpha$ X-ray frequency is $8.16\%$ higher than iron's despite cobal
       lectureBlocks: [
         {
           id: 'chem-2-7-mole-bridge',
-          heading: '1. Exact Avogadro Constant and Mass–Mole–Entity Chains',
+          heading: '1. Exact Avogadro Constant and Mass-Mole-Entity Chains',
           bodyTex: String.raw`Since the $2019$ SI redefinition, the **Avogadro constant** is an exact fixed integer-based constant of nature:
 \begin{equation}
 N_A \equiv 6.02214076 \times 10^{23}\;\mathrm{mol^{-1}}.
@@ -786,7 +786,7 @@ n = \dfrac{m}{M} = \dfrac{N}{N_A} \implies m_{\text{single entity}} = \dfrac{M}{
 \begin{equation}
 V_m = \dfrac{M}{\rho}, \qquad V_{\mathrm{atom}} = \dfrac{V_m}{N_A} = \dfrac{M}{\rho N_A}.
 \end{equation}
-For dense solids and liquids, $V_{\mathrm{atom}}^{1/3}$ immediately estimates nearest-neighbor interatomic spacing ($\sim 2\text{–}3\;\text{\AA}$), connecting macroscopic benchtop densities directly to atomic dimensions.`,
+For dense solids and liquids, $V_{\mathrm{atom}}^{1/3}$ immediately estimates nearest-neighbor interatomic spacing ($\sim 2\text{ to }3\;\text{\AA}$), connecting macroscopic benchtop densities directly to atomic dimensions.`,
         },
       ],
       workedExamples: [
@@ -847,14 +847,14 @@ $$N_{\ce{Hg}} = \dfrac{0.19133\;\mathrm{g}}{200.59\;\mathrm{g\cdot mol^{-1}}} \t
       ],
       formulaSheet: [
         {
-          name: 'Mole–Mass–Entity Bridge',
+          name: 'Mole-Mass-Entity Bridge',
           formulaTex: String.raw`n = \dfrac{m}{M} = \dfrac{N}{N_A}, \qquad N_A \equiv 6.02214076 \times 10^{23}\;\mathrm{mol^{-1}}`,
           conditionNote: String.raw`Exact SI definition of the mole since $2019$.`,
         },
         {
           name: 'Molar Volume & Atomic Volume',
           formulaTex: String.raw`V_m = \dfrac{M}{\rho}, \qquad V_{\mathrm{atom}} = \dfrac{M}{\rho N_A}`,
-          conditionNote: String.raw`Gives $V_{\mathrm{atom}}^{1/3} \sim 2\text{–}3\;\text{\AA}$ for condensed-phase elements.`,
+          conditionNote: String.raw`Gives $V_{\mathrm{atom}}^{1/3} \sim 2\text{ to }3\;\text{\AA}$ for condensed-phase elements.`,
         },
       ],
       commonMistakes: [

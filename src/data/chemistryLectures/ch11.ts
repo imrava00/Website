@@ -83,7 +83,7 @@ Enforcing orthogonality between any two hybrids $\psi_i$ and $\psi_j$ separated 
 $$\langle \psi_i \mid \psi_j \rangle = \dfrac{1 + \sqrt{\lambda_i \lambda_j}\cos\theta_{ij}}{\sqrt{(1+\lambda_i)(1+\lambda_j)}} = 0 \implies 1 + \sqrt{\lambda_i \lambda_j}\cos\theta_{ij} = 0$$
 For two equivalent hybrids ($\lambda_i = \lambda_j = \lambda$), Coulson's theorem simplifies immediately to:
 $$\cos\theta = -\dfrac{1}{\lambda} \implies \lambda = -\dfrac{1}{\cos\theta}$$
-Check all three canonical limits: $\lambda = 1 \implies \theta = 180^\circ$; $\lambda = 2 \implies \theta = 120^\circ$; $\lambda = 3 \implies \theta = \arccos\!\left(-\dfrac{1}{3}\right) = 109.47^\circ$. Furthermore, because $\lambda \ge 0$, any pair of orthogonal $sp^{\lambda}$ hybrids MUST satisfy $\cos\theta \le 0$, meaning $\theta \ge 90^\circ$. This proves why small rings such as cyclopropane ($60^\circ$ internuclear geometry) cannot point straight along the $\ce{C-C}$ axes and must instead form outwardly curved **bent ("banana") bonds**.
+Check all three canonical limits: $\lambda = 1 \implies \theta = 180^\circ$; $\lambda = 2 \implies \theta = 120^\circ$; $\lambda = 3 \implies \theta = \arccos\!\left(-\dfrac{1}{3}\right) = 109.47^\circ$. Furthermore, because $\lambda \ge 0$, any pair of orthogonal $sp^{\lambda}$ hybrids *must* satisfy $\cos\theta \le 0$, meaning $\theta \ge 90^\circ$. This proves why small rings such as cyclopropane ($60^\circ$ internuclear geometry) cannot point straight along the $\ce{C-C}$ axes and must instead form outwardly curved **bent ("banana") bonds**.
 
 Because a valence $ns$ orbital penetrates closer to the nucleus and sits lower in energy than $np$, **Henry Bent's rule** ($1961$) states: *atomic $s$-character concentrates in orbitals directed toward electropositive substituents and lone pairs, whereas $p$-character concentrates in orbitals directed toward electronegative substituents.* Consequently:
 1. **Bond angles shrink** around electronegative substituents (e.g., $\angle(\ce{F-C-F}) = 108.3^\circ < 109.5^\circ$ in $\ce{CH2F2}$) and **widen** toward lone pairs ($\ce{H2O}$ has $104.5^\circ$ $\ce{H-O-H}$ bonds with $\approx 20\%\;s$-character and $\approx 30\%\;s$-character in each lone pair).
@@ -96,7 +96,7 @@ Because a valence $ns$ orbital penetrates closer to the nucleus and sits lower i
 - In $\mathrm{SN} = 5$, three equatorial hybrids ($sp^2$ in the $xy$-plane, $120^\circ$) are symmetry-distinct from two axial hybrids ($p_z d_{z^2}$ along $\pm z$, $180^\circ$), consistent with equatorial bonds being shorter and richer in $s$-character than axial bonds.
 - In $\mathrm{SN} = 6$, six equivalent octahedral hybrids point along $\pm x, \pm y, \pm z$ ($90^\circ$).
 
-However, modern ab initio quantum calculations reveal a crucial physical correction for main-group Period $3$ to $6$ elements: the valence $3d$ orbitals of $\ce{P}$, $\ce{S}$, and $\ce{Cl}$ lie far too high in energy ($> 10\;\mathrm{eV}$ above $3p$) and are far too radially diffuse to form strong covalent hybrids. Actual $d$-orbital occupancy in $\ce{SF6}$ and $\ce{PCl5}$ is less than $0.2$ electrons total ($< 5\%$), serving chiefly as **polarization functions** that slightly contract and distort the $s$/$p$ charge density.
+However, modern *ab initio* quantum calculations reveal a crucial physical correction for main-group Period $3$ to $6$ elements: the valence $3d$ orbitals of $\ce{P}$, $\ce{S}$, and $\ce{Cl}$ lie far too high in energy ($> 10\;\mathrm{eV}$ above $3p$) and are far too radially diffuse to form strong covalent hybrids. Actual $d$-orbital occupancy in $\ce{SF6}$ and $\ce{PCl5}$ is less than $0.2$ electrons total ($< 5\%$), serving chiefly as **polarization functions** that slightly contract and distort the $s$/$p$ charge density.
 
 Instead, hypercoordinate main-group bonding is accurately described in two equivalent modern languages:
 1. **Modern Valence Bond Resonance:** A superposition of octet-obeying ionic-covalent resonance contributors (for $\ce{SF6}$, six equivalent $\ce{[F5S^+ \; F^-]}$ structures plus doubly ionic forms $\ce{[F4S^{2+} \; (F^-)2]}$, driven by highly electronegative $\ce{F}$ ligands).
@@ -167,7 +167,7 @@ The external $\ce{C-H}$ bonds are nearly $sp^2$-like ($30\%\;s$), explaining why
 **(b) Internal Ring $\ce{C-C}$ Hybrids:**
 By $s$-character conservation across carbon's four valence hybrids:
 $$f_s(\ce{C-C}) = \dfrac{1 - 2(0.2979)}{2} = 0.2021 \quad (20.2\%\;s)$$
-$$\lambda_{\mathrm{CC}} = \dfrac{1 - 0.2021}{0.2021} = 3.948 \approx 3.95 \quad (\text{nearly }sp^4!)$$
+$$\lambda_{\mathrm{CC}} = \dfrac{1 - 0.2021}{0.2021} = 3.948 \approx 3.95 \quad (\text{nearly }sp^4)$$
 $$\theta_{\mathrm{CC}} = \arccos\!\left(-\dfrac{1}{3.948}\right) = \arccos(-0.2533) = 104.7^\circ$$
 
 **(c) Outward Bend Angle (Banana Bonds):**
@@ -292,15 +292,15 @@ For **Period $2$** elements ($\ce{C, N, O}$), compact $2p$ orbitals overlap tigh
         {
           id: 'chem-11-2-b2',
           heading: '2. Rotational Barriers, Cis/Trans Isomerism, and Cumulene Stereochemistry',
-          bodyTex: String.raw`Because a $\sigma$ bond is cylindrically symmetric around the internuclear axis, rotating one $\ce{-CH3}$ group relative to the other in ethane ($\ce{H3C-CH3}$) leaves $\sigma$ overlap intact. The tiny barrier ($V_0 \approx 12\;\mathrm{kJ\cdot mol^{-1}}$) comes solely from torsional eclipsing interactions, allowing rotation $> 10^{10}$ times per second at $298\;\mathrm{K}$.
+          bodyTex: String.raw`Because a $\sigma$ bond is cylindrically symmetric around the internuclear axis, rotating one $\ce{-CH3}$ group relative to the other in ethane ($\ce{H3C-CH3}$) leaves $\sigma$ overlap intact. The modest barrier ($V_0 \approx 12\;\mathrm{kJ\cdot mol^{-1}}$) comes solely from torsional eclipsing interactions, allowing rotation $> 10^{10}$ times per second at $298\;\mathrm{K}$.
 
 By contrast, twisting a $\ce{C=C}$ double bond by dihedral angle $\phi$ scales the lateral $p_z\text{-}p_z$ overlap as $S_\pi(\phi) = S_\pi(0)\cos\phi$, giving a torsional potential energy barrier:
 $$V(\phi) \approx \dfrac{V_\pi}{2}\big(1 - \cos 2\phi\big) = V_\pi\sin^2\phi$$
-At $\phi = 90^\circ$, $\pi$ overlap drops to **zero** ($V(90^\circ) = V_\pi \approx 260\;\mathrm{kJ\cdot mol^{-1}}$ for simple alkenes). Because $\dfrac{V_\pi}{RT} \approx \dfrac{260\,000}{2479} \approx 105$ at $298\;\mathrm{K}$, thermal isomerization is completely frozen ($e^{-105} \approx 10^{-46}$), locking **cis/trans ($Z/E$) geometric isomers** (such as cis- and trans-$2$-butene, or 11-cis-retinal in human vision) as isolable distinct compounds.
+At $\phi = 90^\circ$, $\pi$ overlap drops to **zero** ($V(90^\circ) = V_\pi \approx 260\;\mathrm{kJ\cdot mol^{-1}}$ for simple alkenes). Because $\dfrac{V_\pi}{RT} \approx \dfrac{260\,000}{2479} \approx 105$ at $298\;\mathrm{K}$, thermal isomerization is completely frozen ($e^{-105} \approx 10^{-46}$), locking **\textit{cis}/\textit{trans} ($Z/E$) geometric isomers** (such as *cis*- and *trans*-$2$-butene, or $11$-*cis*-retinal in human vision) as isolable distinct compounds.
 
 In **cumulenes** containing $m$ consecutive $\ce{C=C}$ double bonds ($\ce{H2C=(C=)_{m-1}CH2}$), every internal carbon is $sp$-hybridized and uses **two mutually orthogonal $p$ orbitals** ($p_x$ and $p_y$) to form its left and right $\pi$ bonds:
-- **Even $m$ ($m = 2$, allene $\ce{H2C=C=CH2}$):** If the left $\pi$ bond uses $p_x$, the right $\pi$ bond MUST use $p_y$. Consequently, the two terminal $\ce{CH2}$ planes are forced to be **perpendicular ($90^\circ$)**. Substituting both ends ($\ce{abC=C=Cab}$, $a \neq b$) creates a non-superimposable mirror image (**axial chirality**) even with zero tetrahedral stereocenters.
-- **Odd $m$ ($m = 3$, $1,2,3$-butatriene $\ce{H2C=C=C=CH2}$):** The $\pi$ planes alternate $p_x \to p_y \to p_x$, forcing the two terminal $\ce{CH2}$ groups back into **coplanarity ($0^\circ$)** and restoring classical cis/trans ($E/Z$) isomerism.`,
+- **Even $m$ ($m = 2$, allene $\ce{H2C=C=CH2}$):** If the left $\pi$ bond uses $p_x$, the right $\pi$ bond *must* use $p_y$. Consequently, the two terminal $\ce{CH2}$ planes are forced to be **perpendicular ($90^\circ$)**. Substituting both ends ($\ce{abC=C=Cab}$, $a \neq b$) creates a non-superimposable mirror image (**axial chirality**) even with zero tetrahedral stereocenters.
+- **Odd $m$ ($m = 3$, $1,2,3$-butatriene $\ce{H2C=C=C=CH2}$):** The $\pi$ planes alternate $p_x \to p_y \to p_x$, forcing the two terminal $\ce{CH2}$ groups back into **coplanarity ($0^\circ$)** and restoring classical *cis*/*trans* ($E/Z$) isomerism.`,
         },
         {
           id: 'chem-11-2-b3',
@@ -311,8 +311,8 @@ In **cumulenes** containing $m$ consecutive $\ce{C=C}$ double bonds ($\ce{H2C=(C
 - As a result, every peptide linkage is **strictly planar** with partial $\ce{C-N}$ double-bond character ($133\;\mathrm{pm}$ vs. $147\;\mathrm{pm}$ for an ordinary $\ce{C-N}$ single bond) and a substantial rotational barrier of $75\text{ to }85\;\mathrm{kJ\cdot mol^{-1}}$, which serves as the structural scaffold for protein $\alpha$-helices and $\beta$-sheets.
 
 **General Lone-Pair Hybridization Rule:**
-1. If a heteroatom already participates in a double bond inside a ring (e.g., **pyridine**, $\ce{C5H5N}$), its $2p_z$ orbital is already committed to the ring $\pi$ bond; therefore its lone pair MUST sit in an in-plane **$sp^2$ hybrid orbital** perpendicular to the $\pi$ cloud (making pyridine a good base, $\mathrm{p}K_a(\ce{pyH^+}) = 5.2$).
-2. If a heteroatom has only single bonds next to a conjugated ring or $\pi$ bond (e.g., **pyrrole**, $\ce{C4H4NH}$, or **furan**, $\ce{C4H4O}$), it rehybridizes to **$sp^2$** and places ONE lone pair into the unhybridized $2p_z$ orbital to participate in the conjugated $\pi$ sextet (making pyrrole nearly non-basic, $\mathrm{p}K_a(\ce{pyrH^+}) = -3.8$, because protonation destroys aromaticity). In furan, oxygen's *second* lone pair remains localized in an in-plane $sp^2$ hybrid.`,
+1. If a heteroatom already participates in a double bond inside a ring (e.g., **pyridine**, $\ce{C5H5N}$), its $2p_z$ orbital is already committed to the ring $\pi$ bond; therefore its lone pair *must* sit in an in-plane **$sp^2$ hybrid orbital** perpendicular to the $\pi$ cloud (making pyridine a good base, $\mathrm{p}K_a(\ce{pyH^+}) = 5.2$).
+2. If a heteroatom has only single bonds next to a conjugated ring or $\pi$ bond (e.g., **pyrrole**, $\ce{C4H4NH}$, or **furan**, $\ce{C4H4O}$), it rehybridizes to **$sp^2$** and places *one* lone pair into the unhybridized $2p_z$ orbital to participate in the conjugated $\pi$ sextet (making pyrrole nearly non-basic, $\mathrm{p}K_a(\ce{pyrH^+}) = -3.8$, because protonation destroys aromaticity). In furan, oxygen's *second* lone pair remains localized in an in-plane $sp^2$ hybrid.`,
         },
       ],
       workedExamples: [
@@ -473,7 +473,7 @@ Overlap vanishes completely at $2\phi = 90^\circ \implies \phi = 45^\circ$ (the 
       lectureBlocks: [
         {
           id: 'chem-11-3-b1',
-          heading: '1. The LCAO Variational Principle and the $2 \times 2$ Secular Determinant',
+          heading: String.raw`1. The LCAO Variational Principle and the $2 \times 2$ Secular Determinant`,
           bodyTex: String.raw`Consider the simplest molecule in nature, the dihydrogen cation $\ce{H2^+}$, with one electron moving in the field of two protons $A$ and $B$ separated by distance $R$. We construct a trial **Linear Combination of Atomic Orbitals (LCAO)** from normalized $1s$ atomic orbitals $\phi_A$ and $\phi_B$:
 $$\psi = c_A \phi_A + c_B \phi_B$$
 By the **Rayleigh-Ritz variational theorem**, the best approximation to the ground-state energy minimizes the expectation value:
@@ -494,13 +494,13 @@ Notice the fundamental conservation rule of MO theory: **combining $N$ atomic or
         },
         {
           id: 'chem-11-3-b2',
-          heading: '2. Bonding-Antibonding Asymmetry, Electron Density, and Why $\ce{He2}$ Is Repulsive',
+          heading: String.raw`2. Bonding-Antibonding Asymmetry, Electron Density, and Why $\ce{He2}$ Is Repulsive`,
           bodyTex: String.raw`Measuring each MO energy relative to the atomic reference $\alpha$ reveals a crucial physical asymmetry whenever overlap $S > 0$:
 $$\Delta E_+ = E_+ - \alpha = \dfrac{\alpha + \beta}{1 + S} - \alpha = \dfrac{\beta - \alpha S}{1 + S} = \dfrac{\beta'}{1 + S} < 0$$
 $$\Delta E_- = E_- - \alpha = \dfrac{\alpha - \beta}{1 - S} - \alpha = -\dfrac{\beta - \alpha S}{1 - S} = -\dfrac{\beta'}{1 - S} > 0$$
 where $\beta' \equiv \beta - \alpha S < 0$ is the reduced resonance integral. Taking the ratio of the antibonding destabilization to the bonding stabilization gives an exact, parameter-free result:
 $$\dfrac{|\Delta E_-|}{|\Delta E_+|} = \dfrac{1 + S}{1 - S} > 1$$
-Because $1 - S < 1 + S$, **an antibonding orbital is always destabilized MORE than its partner bonding orbital is stabilized** Placing two electrons into $\sigma_g$ and two electrons into $\sigma_u^*$ (as in $\ce{He2}$) produces net electronic repulsion:
+Because $1 - S < 1 + S$, **an antibonding orbital is always destabilized *more* than its partner bonding orbital is stabilized.** Placing two electrons into $\sigma_g$ and two electrons into $\sigma_u^*$ (as in $\ce{He2}$) produces net electronic repulsion:
 $$\Delta E_{\mathrm{total}}(\ce{He2}) = 2\Delta E_+ + 2\Delta E_- = 2\beta'\left(\dfrac{1}{1 + S} - \dfrac{1}{1 - S}\right) = -\dfrac{4 S \beta'}{1 - S^2} > 0$$
 This is the MO origin of **Pauli closed-shell steric repulsion**: filled orbitals on adjacent atoms cannot overlap without paying a net energy penalty.
 
@@ -678,7 +678,7 @@ Setting the determinant to zero gives $(\alpha - E)^2 = (\beta - E S)^2$, so:
         String.raw`Construct complete valence MO energy diagrams for Period $2$ homonuclear diatomics ($\ce{Li2}$ to $\ce{Ne2}$) and explain the physical origin of the **$2s$-$2p$ mixing crossover** between $\ce{N2}$ and $\ce{O2}$.`,
         String.raw`Predict bond order, bond length trends, bond dissociation energies, and magnetic moments across neutral diatomics and redox series ($\ce{O2^+}$, $\ce{O2}$, $\ce{O2^-}$, $\ce{O2^{2-}}$, and $\ce{N2^+}$, $\ce{N2}$, $\ce{N2^-}$).`,
         String.raw`Solve the asymmetric $2 \times 2$ heteronuclear secular equation ($E_{\pm} = \dfrac{\alpha_A + \alpha_B}{2} \mp \sqrt{\left(\dfrac{\alpha_A - \alpha_B}{2}\right)^2 + \beta^2}$) to compute orbital polarization weights $c_A^2$ and $c_B^2$.`,
-        String.raw`Interpret heteronuclear MO diagrams for **$\ce{HF}$** (nonbonding lone pairs), **$\ce{CO}$** (carbon-centered $\sigma$ HOMO, tiny reversed dipole, and $\pi^*$ LUMO backbonding), **$\ce{NO}$**, and **$\ce{CN^-}$**.`,
+        String.raw`Interpret heteronuclear MO diagrams for **$\ce{HF}$** (nonbonding lone pairs), **$\ce{CO}$** (carbon-centered $\sigma$ HOMO, small reversed dipole, and $\pi^*$ LUMO backbonding), **$\ce{NO}$**, and **$\ce{CN^-}$**.`,
       ],
       overviewTex: String.raw`Extending LCAO-MO theory to Period $2$ introduces eight valence atomic orbitals ($2s, 2p_x, 2p_y, 2p_z$ on each atom) and two subtle quantum effects that transform chemical predictions: **second-order $2s$-$2p$ orbital mixing** (which reverses the $\sigma_{2p}$ and $\pi_{2p}$ ordering for $\ce{Li2}$ through $\ce{N2}$) and **electronegativity asymmetry** in heteronuclear bonds (which polarizes bonding MOs toward the more electronegative atom and antibonding MOs toward the less electronegative atom). Together, these effects explain the paramagnetism of $\ce{B2}$ and $\ce{O2}$, the pure double $\pi$ bond of $\ce{C2}$, and why $\ce{CO}$ binds hemoglobin and metal catalysts exclusively through carbon.`,
       lectureBlocks: [
@@ -693,7 +693,7 @@ Setting the determinant to zero gives $(\alpha - E)^2 = (\beta - E S)^2$, so:
 If $2s$ and $2p$ orbitals did not interact, stronger head-on $p_z\text{-}p_z$ overlap would always place $\sigma_g(2p)$ **below** $\pi_u(2p)$. However, quantum mechanics allows any two orbitals of the **same symmetry** to mix, with a second-order level repulsion inversely proportional to their energy separation:
 $$\Delta E_{\mathrm{mix}} \approx \dfrac{|H_{sp}|^2}{E_{2p} - E_{2s}}$$
 Notice that $\sigma_g(2s)$ and $\sigma_g(2p)$ share identical $\sigma_g$ symmetry (and $\sigma_u^*(2s)$ shares $\sigma_u$ symmetry with $\sigma_u^*(2p)$), while $\pi_u(2p)$ has **no** $2s$ partner of $\pi$ symmetry and remains completely unaffected.
-- **Early Period $2$ ($\ce{Li2}$, $\ce{Be2}$, $\ce{B2}$, $\ce{C2}$, $\ce{N2}$):** Low $Z_{\mathrm{eff}}$ keeps the atomic $2s$-$2p$ energy gap small ($\Delta E_{2s\text{-}2p} \approx 5.7\;\mathrm{eV}$ for $\ce{B}$, $8.8\;\mathrm{eV}$ for $\ce{C}$, $11.5\;\mathrm{eV}$ for $\ce{N}$). Strong $\sigma_g(2s)\text{-}\sigma_g(2p)$ repulsion pushes $\sigma_g(2s)$ downward and pushes **$\sigma_g(2p)$ upward ABOVE $\pi_u(2p)$**:
+- **Early Period $2$ ($\ce{Li2}$, $\ce{Be2}$, $\ce{B2}$, $\ce{C2}$, $\ce{N2}$):** Low $Z_{\mathrm{eff}}$ keeps the atomic $2s$-$2p$ energy gap small ($\Delta E_{2s\text{-}2p} \approx 5.7\;\mathrm{eV}$ for $\ce{B}$, $8.8\;\mathrm{eV}$ for $\ce{C}$, $11.5\;\mathrm{eV}$ for $\ce{N}$). Strong $\sigma_g(2s)\text{-}\sigma_g(2p)$ repulsion pushes $\sigma_g(2s)$ downward and pushes **$\sigma_g(2p)$ upward *above* $\pi_u(2p)$**:
 $$\sigma_{2s} < \sigma^*_{2s} < \pi_{2p} < \sigma_{2p} < \pi^*_{2p} < \sigma^*_{2p}$$
 - **Late Period $2$ ($\ce{O2}$, $\ce{F2}$, $\ce{Ne2}$):** Higher $Z_{\mathrm{eff}}$ draws the penetrating $2s$ orbital sharply downward relative to $2p$ ($\Delta E_{2s\text{-}2p} \approx 16.5\;\mathrm{eV}$ for $\ce{O}$ and $21.5\;\mathrm{eV}$ for $\ce{F}$). Mixing becomes weak, restoring the unmixed ordering:
 $$\sigma_{2s} < \sigma^*_{2s} < \sigma_{2p} < \pi_{2p} < \pi^*_{2p} < \sigma^*_{2p}$$
@@ -722,7 +722,7 @@ $$\begin{array}{lclcccc}
 
 *(Note: in the table above, $\ce{Be2}$ and $\ce{Ne2}$ have zero covalent bond order and do not form stable covalent bonds.)*
 
-Note the **key success of MO theory for $\ce{O2}$**: placing the final two electrons into the doubly degenerate $\pi^*_{2p}$ orbitals with parallel spins (Hund's rule) yields $\mathrm{BO} = \dfrac{8 - 4}{2} = 2$ AND **two unpaired electrons** (ground-state triplet $^3\Sigma_g^-$). Removing an electron to form $\ce{O2^+}$ *removes an antibonding electron*, raising $\mathrm{BO}$ to $2.5$ and *shortening* the bond from $121\;\mathrm{pm}$ to $112\;\mathrm{pm}$. By contrast, ionizing $\ce{N2}$ to $\ce{N2^+}$ removes a *bonding* $\sigma_{2p}$ electron, lowering $\mathrm{BO}$ from $3.0$ to $2.5$ and *lengthening* the bond from $110\;\mathrm{pm}$ to $112\;\mathrm{pm}$.`,
+Note the **key success of MO theory for $\ce{O2}$**: placing the final two electrons into the doubly degenerate $\pi^*_{2p}$ orbitals with parallel spins (Hund's rule) yields $\mathrm{BO} = \dfrac{8 - 4}{2} = 2$ and **two unpaired electrons** (ground-state triplet $^3\Sigma_g^-$). Removing an electron to form $\ce{O2^+}$ *removes an antibonding electron*, raising $\mathrm{BO}$ to $2.5$ and *shortening* the bond from $121\;\mathrm{pm}$ to $112\;\mathrm{pm}$. By contrast, ionizing $\ce{N2}$ to $\ce{N2^+}$ removes a *bonding* $\sigma_{2p}$ electron, lowering $\mathrm{BO}$ from $3.0$ to $2.5$ and *lengthening* the bond from $110\;\mathrm{pm}$ to $112\;\mathrm{pm}$.`,
         },
         {
           id: 'chem-11-4-b3',
@@ -735,7 +735,7 @@ Writing $\Delta = \dfrac{\alpha_A - \alpha_B}{2} > 0$, two key principles follow
 
 Three representative molecules illustrate heteronuclear MO structure:
 - **Hydrogen Fluoride ($\ce{HF}$, $8$ valence $e^-$):** $\mathrm{F}\;2s$ ($-40.2\;\mathrm{eV}$) lies far below $\mathrm{H}\;1s$ ($-13.6\;\mathrm{eV}$) and remains an essentially **nonbonding** $1\sigma$ lone pair on $\ce{F}$. Only $\mathrm{F}\;2p_z$ ($-18.6\;\mathrm{eV}$) overlaps effectively with $\mathrm{H}\;1s$, forming a fluorine-polarized bonding $2\sigma$ MO and a hydrogen-polarized antibonding $3\sigma^*$ LUMO, while $\mathrm{F}\;2p_x$ and $2p_y$ have zero net overlap with $\mathrm{H}\;1s$ and remain strictly **nonbonding $1\pi$ lone pairs** on $\ce{F}$ (the HOMO of $\ce{HF}$).
-- **Carbon Monoxide ($\ce{CO}$, $10$ valence $e^-$):** Isoelectronic with $\ce{N2}$ ($\mathrm{BO} = 3$), $\ce{CO}$ combines strong $2s$-$2p$ mixing with electronegativity polarization ($\mathrm{O}$ orbitals lie $\approx 5\text{ to }10\;\mathrm{eV}$ below $\mathrm{C}$). Although the bonding $1\pi$ MOs are polarized toward oxygen, $2s$-$2p$ mixing pushes the **HOMO ($3\sigma$)** upward into a weakly antibonding, **carbon-localized lone-pair orbital** pointing outward from carbon; this nearly cancels the $\pi$-bond polarization and gives $\ce{CO}$ its tiny reversed dipole moment ($\mu = 0.112\;\mathrm{D}$, pointing $\ce{^{\delta-}C#O^{\delta+}}$). Meanwhile, the **LUMO ($2\pi^*$)** is weighted predominantly on **carbon** (the less electronegative atom), so $\ce{CO}$ acts as both a carbon $\sigma$-donor ($3\sigma$) and a strong carbon $\pi$-acceptor ($2\pi^*$), explaining why $\ce{CO}$ coordinates transition metals and heme iron **through carbon** (synergistic $\pi$-backbonding, Chapter 23).
+- **Carbon Monoxide ($\ce{CO}$, $10$ valence $e^-$):** Isoelectronic with $\ce{N2}$ ($\mathrm{BO} = 3$), $\ce{CO}$ combines strong $2s$-$2p$ mixing with electronegativity polarization ($\mathrm{O}$ orbitals lie $\approx 5\text{ to }10\;\mathrm{eV}$ below $\mathrm{C}$). Although the bonding $1\pi$ MOs are polarized toward oxygen, $2s$-$2p$ mixing pushes the **HOMO ($3\sigma$)** upward into a weakly antibonding, **carbon-localized lone-pair orbital** pointing outward from carbon; this nearly cancels the $\pi$-bond polarization and gives $\ce{CO}$ its small reversed dipole moment ($\mu = 0.112\;\mathrm{D}$, pointing $\ce{^{\delta-}C#O^{\delta+}}$). Meanwhile, the **LUMO ($2\pi^*$)** is weighted predominantly on **carbon** (the less electronegative atom), so $\ce{CO}$ acts as both a carbon $\sigma$-donor ($3\sigma$) and a strong carbon $\pi$-acceptor ($2\pi^*$), explaining why $\ce{CO}$ coordinates transition metals and heme iron **through carbon** (synergistic $\pi$-backbonding, Chapter 23).
 - **Nitric Oxide ($\ce{NO}$, $11$ valence $e^-$):** Places one unpaired electron into the nitrogen-weighted $2\pi^*$ antibonding MO ($\mathrm{BO} = 2.5$, paramagnetic radical). Removing this antibonding electron forms the nitrosonium cation $\ce{NO^+}$ ($\mathrm{BO} = 3.0$, $r_e$ shrinks from $115\;\mathrm{pm}$ to $106\;\mathrm{pm}$).`,
         },
       ],
@@ -796,7 +796,7 @@ The calculation reproduces the strongly polar $\ce{H^{\delta+}-F^{\delta-}}$ bon
 - $\ce{NO}$ possesses **$11$ valence electrons**, placing $1$ electron in the antibonding $2\pi^*$ orbital: $\mathrm{BO} = 2.5$, **paramagnetic** ($n = 1$, $\mu_{\mathrm{so}} = 1.73\;\mu_B$).
 
 **(b) $\ce{CO}$ Bond Strength vs. Coordination Reactivity:**
-$\ce{CO}$ gains additional electrostatic (ionic) attraction across its polar $\sigma$ and $\pi$ bonds on top of its triple bond, lifting $D_{298}(\ce{CO}) = 1072\;\mathrm{kJ\cdot mol^{-1}}$ above $D_{298}(\ce{N2}) = 945\;\mathrm{kJ\cdot mol^{-1}}$. However, $\ce{N2}$'s HOMO ($-15.6\;\mathrm{eV}$) is deep and its LUMO is very high, making $\ce{N2}$ kinetically inert. In $\ce{CO}$, strong electronegativity polarization and $2s$-$2p$ mixing raise the carbon-centered $3\sigma$ HOMO ($-14.0\;\mathrm{eV}$, a good $\sigma$-donor) AND lower the carbon-weighted $2\pi^*$ LUMO (an excellent $\pi$-acceptor), enabling strong metal-to-ligand $\pi$-backbonding.
+$\ce{CO}$ gains additional electrostatic (ionic) attraction across its polar $\sigma$ and $\pi$ bonds on top of its triple bond, lifting $D_{298}(\ce{CO}) = 1072\;\mathrm{kJ\cdot mol^{-1}}$ above $D_{298}(\ce{N2}) = 945\;\mathrm{kJ\cdot mol^{-1}}$. However, $\ce{N2}$'s HOMO ($-15.6\;\mathrm{eV}$) is deep and its LUMO is very high, making $\ce{N2}$ kinetically inert. In $\ce{CO}$, strong electronegativity polarization and $2s$-$2p$ mixing raise the carbon-centered $3\sigma$ HOMO ($-14.0\;\mathrm{eV}$, a good $\sigma$-donor) and lower the carbon-weighted $2\pi^*$ LUMO (an excellent $\pi$-acceptor), enabling strong metal-to-ligand $\pi$-backbonding.
 
 **(c) Donor Atom of $\ce{CN^-}$:**
 Exactly as in $\ce{CO}$, carbon is less electronegative than nitrogen, so the $3\sigma$ HOMO of $\ce{CN^-}$ has its larger lobe on **carbon**, making carbon the preferred soft nucleophilic / coordination donor site (forming metal cyanides $\ce{M-CN}$ and organic nitriles $\ce{R-CN}$).`,
@@ -819,7 +819,7 @@ Exactly as in $\ce{CO}$, carbon is less electronegative than nitrogen, so the $3
           number: '11.4.2',
           title: String.raw`Photoelectron Diagnostics of $2s$-$2p$ Mixing in $\ce{N2}$ vs. $\ce{O2}$`,
           difficulty: 'Standard',
-          promptTex: String.raw`UV photoelectron spectroscopy of $\ce{N2}$ shows the lowest-energy ionization band at $15.58\;\mathrm{eV}$ with very little vibrational fine structure (meaning removing that electron barely changes $r_e$), followed by a second band at $16.98\;\mathrm{eV}$ with a long vibrational progression (meaning $r_e$ stretches strongly). Explain how this single spectrum proves that $\sigma_{2p}$ lies ABOVE $\pi_{2p}$ in $\ce{N2}$ and that $\sigma_{2p}$ has strong nonbonding/weakly bonding character due to $2s$-$2p$ mixing.`,
+          promptTex: String.raw`UV photoelectron spectroscopy of $\ce{N2}$ shows the lowest-energy ionization band at $15.58\;\mathrm{eV}$ with very little vibrational fine structure (meaning removing that electron barely changes $r_e$), followed by a second band at $16.98\;\mathrm{eV}$ with a long vibrational progression (meaning $r_e$ stretches strongly). Explain how this single spectrum proves that $\sigma_{2p}$ lies *above* $\pi_{2p}$ in $\ce{N2}$ and that $\sigma_{2p}$ has strong nonbonding/weakly bonding character due to $2s$-$2p$ mixing.`,
           hintTex: String.raw`Removing a strongly bonding $\pi_{2p}$ electron causes a large change in equilibrium bond length ($\Delta r_e$), producing many vibrational peaks (Franck-Condon principle).`,
           solutionTex: String.raw`The lowest ionization energy ($15.58\;\mathrm{eV}$) comes from the **HOMO**. Because removing this electron barely alters $r_e$ (sharp vertical peak), the HOMO must be only weakly bonding: that is **$\sigma_{2p}$**, which has been pushed up in energy and partially decoupled by $2s$-$2p$ mixing. The second band at $16.98\;\mathrm{eV}$ shows a broad vibrational progression (large bond lengthening), confirming it comes from the deeply bonding **$\pi_{2p}$** orbitals sitting *below* $\sigma_{2p}$. Thus PES provides direct experimental proof of $\pi_{2p} < \sigma_{2p}$ in $\ce{N2}$.`,
         },
@@ -892,7 +892,7 @@ Taking magnitudes gives $\left|\dfrac{c_A}{c_B}\right| \approx \dfrac{|\beta|}{\
 $$\psi_{a_1} = c_s\,(2s_{\mathrm{C}}) + c_{\mathrm{H}}\left[\dfrac{1}{2}(1s_1 + 1s_2 + 1s_3 + 1s_4)\right]$$
 - One triply degenerate band at $I_2 = 14.0\;\mathrm{eV}$ (**$t_2$** symmetry, $6\;e^-$): carbon's $2p_x$, $2p_y$, and $2p_z$ orbitals overlapping with three mutually orthogonal antisymmetric $\mathrm{H}\;1s$ combinations (e.g., $\Phi_{t_2,x} = \dfrac{1}{2}(1s_1 + 1s_2 - 1s_3 - 1s_4)$).
 
-Is VB theory wrong about $\ce{CH4}$? Not for the *total* $8$-electron ground-state density. Because a closed-shell Slater determinant is invariant under any unitary transformation among its occupied orbitals, taking the four orthogonal tetrahedral linear combinations of $\{a_1, t_{2x}, t_{2y}, t_{2z}\}$ recovers four localized $\ce{C-H}$ bond orbitals with the **exact same total electron density $\rho(\mathbf{r})$ and total ground-state energy**. However, **single-electron excitations and ionizations** (PES, UV-Vis spectroscopy) MUST be described by the delocalized symmetry eigenstates (**canonical MOs**).`,
+Is VB theory wrong about $\ce{CH4}$? Not for the *total* $8$-electron ground-state density. Because a closed-shell Slater determinant is invariant under any unitary transformation among its occupied orbitals, taking the four orthogonal tetrahedral linear combinations of $\{a_1, t_{2x}, t_{2y}, t_{2z}\}$ recovers four localized $\ce{C-H}$ bond orbitals with the **exact same total electron density $\rho(\mathbf{r})$ and total ground-state energy**. However, **single-electron excitations and ionizations** (PES, UV-Vis spectroscopy) *must* be described by the delocalized symmetry eigenstates (**canonical MOs**).`,
         },
         {
           id: 'chem-11-5-b2',
@@ -982,7 +982,7 @@ $$p_{1A} = 2\,c_{11} c_{1A} + 2\,c_{21} c_{2A} = 2\left(\dfrac{1}{2}\right)\left
           id: 'chem-11-5-ex3',
           number: '11.5.3',
           title: String.raw`Octahedral $\ce{SF6}$ Bonding Without $3d$ Orbitals (Six-Center MO Accounting)`,
-          promptTex: String.raw`Construct the qualitative symmetry MO diagram for octahedral $\ce{SF6}$ ($12$ bonding electrons from sulfur's $6$ valence electrons plus $1$ $2p_\sigma$ electron from each of the $6$ fluorines) using ONLY sulfur's $3s$ and $3p$ orbitals ($4$ AOs) and the six fluorine $2p_\sigma$ ligand orbitals ($6$ SALCs: $a_{1g}$, triply degenerate $t_{1u}$, and doubly degenerate $e_g$). Determine: (a) how many bonding, nonbonding, and antibonding MOs form; (b) the occupation of all $12$ electrons; and (c) the average $\ce{S-F}$ bond order without using any $3d$ orbital.`,
+          promptTex: String.raw`Construct the qualitative symmetry MO diagram for octahedral $\ce{SF6}$ ($12$ bonding electrons from sulfur's $6$ valence electrons plus $1$ $2p_\sigma$ electron from each of the $6$ fluorines) using *only* sulfur's $3s$ and $3p$ orbitals ($4$ AOs) and the six fluorine $2p_\sigma$ ligand orbitals ($6$ SALCs: $a_{1g}$, triply degenerate $t_{1u}$, and doubly degenerate $e_g$). Determine: (a) how many bonding, nonbonding, and antibonding MOs form; (b) the occupation of all $12$ electrons; and (c) the average $\ce{S-F}$ bond order without using any $3d$ orbital.`,
           stepsNote: String.raw`Match central-atom symmetries ($3s \to a_{1g}$; $3p_x, 3p_y, 3p_z \to t_{1u}$) against the $6$ ligand SALCs ($a_{1g} + t_{1u} + e_g$).`,
           solutionTex: String.raw`**(a) Orbital Symmetry Matching ($4$ S AOs + $6$ F SALCs $= 10$ MOs total):**
 - $\mathrm{S}\;3s$ ($a_{1g}$) + $\Phi_{a_{1g}}$ $\longrightarrow$ $1$ bonding $a_{1g}$ + $1$ antibonding $a_{1g}^*$.
@@ -1123,7 +1123,7 @@ As $N$ increases from ethene ($\lambda_{\max} = 165\;\mathrm{nm}$, UV) to $1,3$-
 $$E_k = \alpha + 2\beta\cos\!\left(\dfrac{2\pi k}{N}\right), \qquad k = 0, 1, 2, \dots, N - 1$$
 Note the **Frost-Musulin polygon mnemonic**: *inscribe a regular $N$-gon **vertex-down** inside a circle of radius $2|\beta|$ centered at energy $\alpha$; the vertical heights of the $N$ vertices give the exact Hückel MO energies.*
 
-Because $\cos\!\left(\dfrac{2\pi k}{N}\right) = \cos\!\left(\dfrac{2\pi(N - k)}{N}\right)$, the eigenvalue spectrum of EVERY cyclic conjugated ring has an immutable shell structure:
+Because $\cos\!\left(\dfrac{2\pi k}{N}\right) = \cos\!\left(\dfrac{2\pi(N - k)}{N}\right)$, the eigenvalue spectrum of *every* cyclic conjugated ring has an immutable shell structure:
 - **$k = 0$:** One unique **non-degenerate** lowest bonding orbital at $E_0 = \alpha + 2\beta$ (holds **$2$ electrons**).
 - **$k = \pm 1, \pm 2, \dots$:** **Doubly degenerate** pairs of orbitals (each pair holds **$4$ electrons**).
 
@@ -1236,7 +1236,7 @@ A modest $100\;\mathrm{K}$ temperature rise multiplies silicon's intrinsic carri
           title: String.raw`Aromaticity Classification Across Charged and Heterocyclic Rings`,
           difficulty: 'Foundational',
           promptTex: String.raw`Count the conjugated $\pi$ electrons and classify each planar ring as **aromatic**, **antiaromatic**, or **non-aromatic**: (a) cyclopropenyl cation $\ce{C3H3^+}$; (b) tropylium cation $\ce{C7H7^+}$; (c) cyclopentadienyl cation $\ce{C5H5^+}$; (d) furan ($\ce{C4H4O}$); and (e) $1,3$-cyclohexadiene ($\ce{C6H8}$).`,
-          hintTex: String.raw`Verify planar cyclic conjugation first (no $sp^3$ carbon breaks), then check $4n + 2$ vs. $4n$. Remember that an $sp^2$ oxygen in furan donates only ONE of its two lone pairs to the $p_z$ $\pi$ ring.`,
+          hintTex: String.raw`Verify planar cyclic conjugation first (no $sp^3$ carbon breaks), then check $4n + 2$ vs. $4n$. Remember that an $sp^2$ oxygen in furan donates only *one* of its two lone pairs to the $p_z$ $\pi$ ring.`,
           solutionTex: String.raw`- **(a) $\ce{C3H3^+}$:** $2\;\pi\;e^-$ ($4(0) + 2$, planar cyclic) $\implies$ **aromatic**.
 - **(b) $\ce{C7H7^+}$:** $6\;\pi\;e^-$ ($4(1) + 2$, empty $p_z$ completes loop) $\implies$ **aromatic**.
 - **(c) $\ce{C5H5^+}$:** $4\;\pi\;e^-$ ($4(1)$, planar cyclic) $\implies$ **antiaromatic**.
@@ -1300,7 +1300,7 @@ $$W = E_{\max} - E_{\min} = (\alpha - 2\beta) - (\alpha + 2\beta) = -4\beta = 4|
       commonMistakes: [
         String.raw`Forgetting that $\beta < 0$: a positive multiple of $\beta$ (such as $\mathrm{DE}_\pi = 2\beta$ for benzene) represents thermodynamic **stabilization** (negative energy), not destabilization.`,
         String.raw`Inscribing a Frost polygon with a flat edge at the bottom instead of a **single vertex pointing down** ($k = 0$ is always non-degenerate).`,
-        String.raw`Counting BOTH lone pairs of oxygen in furan or nitrogen's in-plane $sp^2$ lone pair in pyridine toward the Hückel $\pi$-electron count; at most one $p_z$ orbital per ring atom can participate in cyclic $\pi$ conjugation.`,
+        String.raw`Counting *both* lone pairs of oxygen in furan or nitrogen's in-plane $sp^2$ lone pair in pyridine toward the Hückel $\pi$-electron count; at most one $p_z$ orbital per ring atom can participate in cyclic $\pi$ conjugation.`,
       ],
     },
   ],

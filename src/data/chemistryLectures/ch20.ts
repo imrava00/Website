@@ -278,7 +278,7 @@ Under **kinetic control** (irreversible steps), the product ratio is fixed stric
 $$[\ce{A}]_t = [\ce{A}]_0 e^{-k_1 t}, \qquad [\ce{B}]_t = [\ce{A}]_0\dfrac{k_1}{k_2 - k_1}\!\left(e^{-k_1 t} - e^{-k_2 t}\right), \qquad [\ce{C}]_t = [\ce{A}]_0 - [\ce{A}]_t - [\ce{B}]_t$$
 Intermediate $\ce{B}$ rises from zero, reaches a peak concentration at $t_{\max}$ (where $\dfrac{d[\ce{B}]}{dt} = 0$), and decays back to zero:
 $$t_{\max} = \dfrac{\ln\!\left(\dfrac{k_1}{k_2}\right)}{k_1 - k_2}, \qquad [\ce{B}]_{\max} = [\ce{A}]_0\left(\dfrac{k_2}{k_1}\right)^{\dfrac{k_2}{k_1 - k_2}}$$
-When $k_2 \gg k_1$, $[\ce{B}]_{\max} \ll [\ce{A}]_0$ stays tiny and $[\ce{B}]_t \approx \dfrac{k_1}{k_2}[\ce{A}]_t$, mathematically justifying the **steady-state approximation** (Section 20.3).`,
+When $k_2 \gg k_1$, $[\ce{B}]_{\max} \ll [\ce{A}]_0$ remains negligible and $[\ce{B}]_t \approx \dfrac{k_1}{k_2}[\ce{A}]_t$, mathematically justifying the **steady-state approximation** (Section 20.3).`,
         },
       ],
       workedExamples: [
@@ -644,7 +644,7 @@ Thus an exothermic reaction ($\Delta_{\mathrm{r}} H^\circ < 0$) has a larger rev
 $$k = P\,Z_{AB}\exp\!\left(-\dfrac{E_a}{RT}\right), \qquad Z_{AB} = N_A \sigma_{AB}\sqrt{\dfrac{8 k_B T}{\pi \mu}}$$
 where $\sigma_{AB} = \pi d_{AB}^2$ is the collision cross-section ($d_{AB} = r_A + r_B$), $\mu = \dfrac{m_A m_B}{m_A + m_B}$ is the reduced molecular mass, and $N_A$ is Avogadro's constant. For small molecules, $Z_{AB} \approx 10^{11}\;\mathrm{M^{-1}\cdot s^{-1}}$, while steric constraints push $P$ from $\sim 1$ (atom transfers) down to $10^{-5}$ (bulky organic additions). Note that in **harpoon reactions** ($\ce{K + Br2 -> KBr + Br}$), long-range electron jump increases the effective cross-section far beyond hard spheres, yielding $P > 1$.
 
-In **liquid solution**, solvent molecules trap colliding pairs inside a **solvent cage**, so reactants undergo dozens of repeated encounters before diffusing apart. When the intrinsic chemical barrier is tiny ($E_a \approx 0$), the bimolecular rate hits an upper physical ceiling dictated purely by viscous diffusion through a solvent of dynamic viscosity $\eta$ (**Smoluchowski-Stokes-Einstein limit**):
+In **liquid solution**, solvent molecules trap colliding pairs inside a **solvent cage**, so reactants undergo dozens of repeated encounters before diffusing apart. When the intrinsic chemical barrier is negligible ($E_a \approx 0$), the bimolecular rate reaches an upper physical ceiling dictated purely by viscous diffusion through a solvent of dynamic viscosity $\eta$ (**Smoluchowski-Stokes-Einstein limit**):
 $$k_d = \dfrac{8 R T}{3 \eta}$$
 In water at $298.15\;\mathrm{K}$ ($\eta = 8.90 \times 10^{-4}\;\mathrm{Pa\cdot s}$), $k_d \approx 7.4 \times 10^9\;\mathrm{M^{-1}\cdot s^{-1}}$ (converting $\mathrm{m^3\cdot mol^{-1}\cdot s^{-1}}$ to $\mathrm{M^{-1}\cdot s^{-1}}$ by multiplying by $10^3$), setting the speed limit for proton transfers, fluorescence quenching, and "catalytically perfect" enzymes.`,
         },
@@ -843,7 +843,7 @@ Notice that **competitive inhibition** can always be overcome by flooding the ac
 $$\dfrac{v_0}{V_{\max}} = \dfrac{[\ce{S}]^{n_H}}{K_{0.5}^{n_H} + [\ce{S}]^{n_H}} \implies \log_{10}\!\left(\dfrac{v_0}{V_{\max} - v_0}\right) = n_H\log_{10}[\ce{S}] - n_H\log_{10} K_{0.5}$$
 where $K_{0.5}$ is the substrate concentration at half-maximal velocity ($v_0 = \dfrac{1}{2}V_{\max}$) and $n_H$ is the **Hill coefficient**:
 - **$n_H = 1$:** Non-cooperative hyperbolic Michaelis-Menten kinetics ($K_{0.5} = K_M$). Driving velocity from $10\%$ to $90\%$ of $V_{\max}$ requires an $81$-fold jump in substrate ($\dfrac{[\ce{S}]_{0.90}}{[\ce{S}]_{0.10}} = 81$).
-- **$n_H > 1$ (Positive Cooperativity):** Sigmoidal switch-like behavior. The $10\%$-to-$90\%$ transition window compresses dramatically to $\dfrac{[\ce{S}]_{0.90}}{[\ce{S}]_{0.10}} = 81^{1/n_H}$ (only $3.0$-fold for $n_H = 4$), allowing cells to turn metabolic pathways sharply on or off with tiny concentration fluctuations.
+- **$n_H > 1$ (Positive Cooperativity):** Sigmoidal switch-like behavior. The $10\%$-to-$90\%$ transition window compresses markedly to $\dfrac{[\ce{S}]_{0.90}}{[\ce{S}]_{0.10}} = 81^{1/n_H}$ (only $3.0$-fold for $n_H = 4$), allowing cells to regulate metabolic pathways sharply with small concentration fluctuations.
 - **$n_H < 1$ (Negative Cooperativity):** Binding the first substrate weakens affinity for subsequent molecules, widening the dynamic response range beyond $81$-fold.`,
         },
       ],

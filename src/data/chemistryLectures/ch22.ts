@@ -44,7 +44,7 @@ const chapter: ChemChapterGroup = {
 $$\dfrac{k_{\mathrm{H}}}{k_{\mathrm{D}}} \approx \exp\!\left(\dfrac{\mathrm{ZPE}_{\mathrm{H}} - \mathrm{ZPE}_{\mathrm{D}}}{R T}\right) = \exp\!\left(\dfrac{N_A h c\,(\tilde{\nu}_{\mathrm{H}} - \tilde{\nu}_{\mathrm{D}})}{2 R T}\right)$$
 where $R$ is the gas constant, $T$ is the absolute temperature, $N_A$ is Avogadro's number, and $k_{\mathrm{H}}$, $k_{\mathrm{D}}$ are the rate constants for cleaving $\ce{X-H}$ and $\ce{X-D}$. At $298\;\mathrm{K}$, stretching-mode cleavage of a $\ce{C-H}$ bond ($\tilde{\nu}_{\mathrm{H}} \approx 3000\;\mathrm{cm^{-1}}$) typically yields a primary $\mathrm{KIE}$ of $\dfrac{k_{\mathrm{H}}}{k_{\mathrm{D}}} \approx 6\text{ to }7$, serving as a decisive mechanistic probe for rate-determining proton or hydrogen-atom transfer.
 
-**Ortho- and Para-Hydrogen:** Because protons are spin-$\dfrac{1}{2}$ fermions, total wave-function antisymmetry couples nuclear spin to rotational quantum number $J$: **para-$\ce{H2}$** (antiparallel nuclear spins, $I_{\mathrm{tot}} = 0$) occupies even $J = 0, 2, 4, \dots$, whereas **ortho-$\ce{H2}$** (parallel spins, $I_{\mathrm{tot}} = 1$, triple degeneracy) occupies odd $J = 1, 3, 5, \dots$. At $298\;\mathrm{K}$ normal $\ce{H2}$ is $75\%$ ortho and $25\%$ para; cooling to $20\;\mathrm{K}$ shifts equilibrium to $99.8\%$ para-$\ce{H2}$, releasing $1.41\;\mathrm{kJ\cdot mol^{-1}}$ (larger than $\Delta_{\mathrm{vap}} H^\circ = 0.90\;\mathrm{kJ\cdot mol^{-1}}$), so industrial liquid-$\ce{H2}$ plants use paramagnetic catalysts ($\ce{Fe2O3}$) during liquefaction to prevent boil-off in storage tanks.`,
+**\textit{Ortho}- and \textit{Para}-Hydrogen:** Because protons are spin-$\dfrac{1}{2}$ fermions, total wave-function antisymmetry couples nuclear spin to rotational quantum number $J$: **\textit{para}-$\ce{H2}$** (antiparallel nuclear spins, $I_{\mathrm{tot}} = 0$) occupies even $J = 0, 2, 4, \dots$, whereas **\textit{ortho}-$\ce{H2}$** (parallel spins, $I_{\mathrm{tot}} = 1$, triple degeneracy) occupies odd $J = 1, 3, 5, \dots$. At $298\;\mathrm{K}$ normal $\ce{H2}$ is $75\%$ *ortho* and $25\%$ *para*; cooling to $20\;\mathrm{K}$ shifts equilibrium to $99.8\%$ *para*-$\ce{H2}$, releasing $1.41\;\mathrm{kJ\cdot mol^{-1}}$ (larger than $\Delta_{\mathrm{vap}} H^\circ = 0.90\;\mathrm{kJ\cdot mol^{-1}}$), so industrial liquid-$\ce{H2}$ plants use paramagnetic catalysts ($\ce{Fe2O3}$) during liquefaction to prevent boil-off in storage tanks.`,
         },
         {
           id: 'chem-22-1-b2',
@@ -61,7 +61,7 @@ $$\begin{array}{llll}
 \hline
 \end{array}$$
 
-- **Saline (Ionic) Hydrides ($\ce{LiH, NaH, KH, CaH2}$):** High-melting white crystalline solids where $\ce{H-}$ ($r \approx 140\;\mathrm{pm}$) migrates to the **anode** during molten-salt electrolysis (confirming negative charge). Because $\mathrm{p}K_a(\ce{H2}) \approx 35$, hydride is a super-strong Brønsted base and potent reducing agent that strips protons quantitatively from water:
+- **Saline (Ionic) Hydrides ($\ce{LiH, NaH, KH, CaH2}$):** High-melting white crystalline solids where $\ce{H-}$ ($r \approx 140\;\mathrm{pm}$) migrates to the **anode** during molten-salt electrolysis (confirming negative charge). Because $\mathrm{p}K_a(\ce{H2}) \approx 35$, hydride is an exceptionally strong Brønsted base and potent reducing agent that deprotonates water quantitatively:
 $$\ce{NaH(s) + H2O(l) -> Na+(aq) + OH-(aq) + H2(g)}, \qquad \ce{CaH2(s) + 2 H2O(l) -> Ca(OH)2(s) + 2 H2(g)}$$
 - **Covalent Molecular Hydrides:** Subdivided into **electron-deficient** ($\ce{B2H6}$, $\ce{(BeH2)_n}$, bridged via $\mathrm{3c}$-$\mathrm{2e}$ bonds), **electron-precise** ($\ce{CH4, SiH4}$, tetrahedral with zero lone pairs), and **electron-rich** ($\ce{NH3, H2O, HF}$, carrying lone pairs that produce strong intermolecular hydrogen bonding in Period 2 and anomalously elevated boiling points). Across Period 2, aqueous Brønsted acidity rises over $45$ orders of magnitude ($\ce{CH4} \ll \ce{NH3} < \ce{H2O} < \ce{HF}$) as electronegativity increases; down a group ($\ce{HF < HCl < HBr < HI}$), acidity rises as $\ce{H-X}$ bond strength decreases.
 - **Metallic (Interstitial) Hydrides ($\ce{PdH_x, TiH_{1.7}, LaNi5H6}$):** Palladium absorbs up to $900$ times its own volume of $\ce{H2(g)}$ as dissociated $\ce{H}$ atoms occupying octahedral interstices, enabling ultrahigh-purity $\ce{H2}$ diffusion membranes and reversible solid-state metal-hydride batteries ($\mathrm{Ni}$-$\mathrm{MH}$ cells using $\ce{LaNi5H6}$).`,
@@ -219,7 +219,7 @@ $$\Delta\mathrm{ZPE} = \dfrac{1}{2} N_A h c\,\tilde{\nu}_{\mathrm{H}}\!\left(1 -
           id: 'chem-22-2-b1',
           heading: String.raw`1. Periodic Physical Trends, Superfluid Helium, and Bartlett's 1962 Breakthrough`,
           bodyTex: String.raw`Because Group 18 elements exist as monatomic gases interacting solely via London dispersion forces, their boiling points climb monotonically with atomic polarizability from $\ce{He}$ ($4.22\;\mathrm{K}$) through $\ce{Ne}$ ($27.1\;\mathrm{K}$), $\ce{Ar}$ ($87.3\;\mathrm{K}$), $\ce{Kr}$ ($119.9\;\mathrm{K}$), and $\ce{Xe}$ ($165.0\;\mathrm{K}$) to radioactive $\ce{Rn}$ ($211.5\;\mathrm{K}$).
-- **Quantum Helium:** Helium's tiny mass and minimal dispersion attraction give it zero-point motion so large that $\ce{^4He}$ **never freezes at $1\;\mathrm{bar}$** even as $T \to 0\;\mathrm{K}$ (solidification requires $> 25\;\mathrm{bar}$). Below its $\lambda$-point ($2.17\;\mathrm{K}$), liquid $\ce{^4He}$ undergoes Bose-Einstein condensation into **superfluid $\ce{He}$-II** with zero viscosity and near-infinite thermal conductivity.
+- **Quantum Helium:** Helium's small atomic mass and minimal dispersion attraction give it zero-point motion so large that $\ce{^4He}$ **never freezes at $1\;\mathrm{bar}$** even as $T \to 0\;\mathrm{K}$ (solidification requires $> 25\;\mathrm{bar}$). Below its $\lambda$-point ($2.17\;\mathrm{K}$), liquid $\ce{^4He}$ undergoes Bose-Einstein condensation into **superfluid $\ce{He}$-II** with zero viscosity and near-infinite thermal conductivity.
 - **Ionization Energy Drop & Bartlett's Insight:** First ionization energy plunges down Group 18: $\ce{He}$ ($2372$) $>$ $\ce{Ne}$ ($2081$) $>$ $\ce{Ar}$ ($1521$) $>$ $\ce{Kr}$ ($1351$) $>$ $\ce{Xe}$ ($1170\;\mathrm{kJ\cdot mol^{-1}}$). When Bartlett oxidized $\ce{O2}$ ($I_1 = 1165\;\mathrm{kJ\cdot mol^{-1}}$) with deep-red $\ce{PtF6}$ gas to isolate orange $\ce{O2+[PtF6]-}$, he realized $\ce{PtF6}$ (electron affinity $\approx 680\;\mathrm{kJ\cdot mol^{-1}}$) should oxidize xenon as well. Mixing $\ce{Xe}$ with $\ce{PtF6}$ at room temperature immediately produced a yellow-orange solid (formulated initially as $\ce{Xe+[PtF6]-}$, actually a mixture including $\ce{[XeF]+[PtF5]-}$ and $\ce{[XeF]+[Pt2F11]-}$), proving noble gases form true chemical bonds.`,
         },
         {
@@ -315,7 +315,7 @@ Even though smaller $\ce{Ar+}$ gains $30\;\mathrm{kJ\cdot mol^{-1}}$ more lattic
           title: String.raw`Fluoride Transfer Products with $\ce{SbF5}$ and $\ce{CsF}$`,
           difficulty: 'Foundational',
           promptTex: String.raw`Predict the ionic product and the VSEPR shape of the xenon-containing ion formed in each reaction: (a) $\ce{XeF4 + SbF5 ->}$ and (b) $\ce{XeF2 + 2 SbF5 ->}$.`,
-          hintTex: String.raw`$\ce{SbF5}$ is a super-Lewis acid that abstracts $\ce{F-}$ to form $\ce{SbF6-}$ or $\ce{Sb2F11-}$.`,
+          hintTex: String.raw`$\ce{SbF5}$ is a strong Lewis superacid that abstracts $\ce{F-}$ to form $\ce{SbF6-}$ or $\ce{Sb2F11-}$.`,
           solutionTex: String.raw`- (a) $\ce{XeF4 + SbF5 -> [XeF3]+[SbF6]-}$: $\ce{[XeF3]+}$ has $3$ bonding pairs + $2$ lone pairs ($\mathrm{AX_3E_2}$) $\implies$ **T-shaped**.
 - (b) $\ce{XeF2 + 2 SbF5 -> [XeF]+[Sb2F11]-}$: $\ce{[XeF]+}$ is diatomic $\implies$ **linear** (isoelectronic with $\ce{IF}$).`,
         },
@@ -398,14 +398,14 @@ This reproduces both the $\mathrm{BO} = \dfrac{1}{2}$ bonding count and the term
           id: 'chem-22-3-b1',
           heading: String.raw`1. The Fluorine Anomaly and Aqueous Oxidizing Power`,
           bodyTex: String.raw`Two famous periodic anomalies occur at the top of Group 17:
-- **Weak $\ce{F-F}$ Bond ($159\;\mathrm{kJ\cdot mol^{-1}}$ vs. $\ce{Cl-Cl}$ $243\;\mathrm{kJ\cdot mol^{-1}}$):** Because $\ce{F}$ atoms are tiny ($d_{\ce{F-F}} = 142\;\mathrm{pm}$), the six compact nonbonding $2p$ lone pairs suffer intense interelectronic repulsion that weakens the $\sigma$ bond sharply.
+- **Weak $\ce{F-F}$ Bond ($159\;\mathrm{kJ\cdot mol^{-1}}$ vs. $\ce{Cl-Cl}$ $243\;\mathrm{kJ\cdot mol^{-1}}$):** Because $\ce{F}$ atoms are compact ($d_{\ce{F-F}} = 142\;\mathrm{pm}$), the six nonbonding $2p$ lone pairs suffer intense interelectronic repulsion that weakens the $\sigma$ bond sharply.
 - **Lower Electron Affinity of $\ce{F}$ ($-328\;\mathrm{kJ\cdot mol^{-1}}$) vs. $\ce{Cl}$ ($-349\;\mathrm{kJ\cdot mol^{-1}}$):** Adding an electron into fluorine's crowded $2p$ subshell incurs extra electron-electron repulsion compared with chlorine's more spacious $3p$ subshell.
 
 Yet in aqueous solution, standard reduction potentials plunge cleanly down Group 17:
 $$E^\circ(\ce{F2/F-}) = +2.87\;\mathrm{V} > E^\circ(\ce{Cl2/Cl-}) = +1.36\;\mathrm{V} > E^\circ(\ce{Br2/Br-}) = +1.07\;\mathrm{V} > E^\circ(\ce{I2/I-}) = +0.54\;\mathrm{V}$$
 A **thermodynamic cycle** for $\dfrac{1}{2}\ce{X2(g)} + e^- \to \ce{X-(aq)}$ reveals why $\ce{F2}$ dominates by $1.51\;\mathrm{V}$:
 $$\Delta_{\mathrm{red}} H^\circ(\ce{X2}) = \dfrac{1}{2} D(\ce{X-X}) + \Delta_{\mathrm{EA}} H^\circ(\ce{X}) + \Delta_{\mathrm{hyd}} H^\circ(\ce{X-})$$
-where $D(\ce{X-X})$ is the bond dissociation enthalpy, $\Delta_{\mathrm{EA}} H^\circ(\ce{X})$ is the electron-attachment enthalpy, and $\Delta_{\mathrm{hyd}} H^\circ(\ce{X-})$ is the halide hydration enthalpy. Fluorine wins overwhelmingly on **both** its low bond-cleavage cost ($\dfrac{1}{2}D = +79.5$ vs. $+121.5\;\mathrm{kJ\cdot mol^{-1}}$) and its huge hydration enthalpy ($\Delta_{\mathrm{hyd}} H^\circ(\ce{F-}) = -504$ vs. $-363\;\mathrm{kJ\cdot mol^{-1}}$ for $\ce{Cl-}$). Consequently, $\ce{F2}$ oxidizes water itself ($\ce{2 F2 + 2 H2O -> 4 HF + O2}$), so elemental $\ce{F2}$ can only be synthesized by **Moissan electrolysis** of anhydrous molten $\ce{KHF2}/\ce{HF}$ ($80\text{ to }100^\circ\mathrm{C}$), whereas $\ce{Cl2}$ displaces $\ce{Br-}$ and $\ce{I-}$ from seawater brines.`,
+where $D(\ce{X-X})$ is the bond dissociation enthalpy, $\Delta_{\mathrm{EA}} H^\circ(\ce{X})$ is the electron-attachment enthalpy, and $\Delta_{\mathrm{hyd}} H^\circ(\ce{X-})$ is the halide hydration enthalpy. Fluorine is favored decisively by **both** its low bond-cleavage enthalpy ($\dfrac{1}{2}D = +79.5$ vs. $+121.5\;\mathrm{kJ\cdot mol^{-1}}$) and its large hydration enthalpy ($\Delta_{\mathrm{hyd}} H^\circ(\ce{F-}) = -504$ vs. $-363\;\mathrm{kJ\cdot mol^{-1}}$ for $\ce{Cl-}$). Consequently, $\ce{F2}$ oxidizes water itself ($\ce{2 F2 + 2 H2O -> 4 HF + O2}$), so elemental $\ce{F2}$ can only be synthesized by **Moissan electrolysis** of anhydrous molten $\ce{KHF2}/\ce{HF}$ ($80\text{ to }100^\circ\mathrm{C}$), whereas $\ce{Cl2}$ displaces $\ce{Br-}$ and $\ce{I-}$ from seawater brines.`,
         },
         {
           id: 'chem-22-3-b2',
@@ -485,7 +485,7 @@ Reversing the reaction gives $E^\circ_{\mathrm{comp}} = +0.27\;\mathrm{V}$ ($\De
 
 (c) Pauling's rule ($\mathrm{p}K_{a1} \approx 8 - 5p$):
 - **$\ce{H5IO6} = \ce{IO(OH)5}$ ($p = 1$):** $\mathrm{p}K_{a1} \approx 8 - 5(1) = 3$ (experimental $\mathrm{p}K_{a1} = 1.6$, a weak acid because large $\ce{I^{VII}}$ expands to $6$-coordination, leaving only one terminal $\ce{=O}$ group).
-- **$\ce{HClO4} = \ce{ClO3(OH)}$ ($p = 3$):** $\mathrm{p}K_{a1} \approx 8 - 5(3) = -7$ (super-strong acid, experimental $\approx -10$).`,
+- **$\ce{HClO4} = \ce{ClO3(OH)}$ ($p = 3$):** $\mathrm{p}K_{a1} \approx 8 - 5(3) = -7$ (exceptionally strong acid, experimental $\approx -10$).`,
         },
       ],
       practiceProblems: [
@@ -542,7 +542,7 @@ Hence formation of chlorate in basic medium is strongly spontaneous thermodynami
         },
       ],
       commonMistakes: [
-        String.raw`Assuming fluorine has the highest electron affinity in the periodic table; chlorine actually has a more exothermic electron affinity ($-349$ vs. $-328\;\mathrm{kJ\cdot mol^{-1}}$), yet $\ce{F2}$ is the stronger aqueous oxidant because of its weak $\ce{F-F}$ bond and massive $\ce{F-}$ hydration enthalpy.`,
+        String.raw`Assuming fluorine has the highest electron affinity in the periodic table; chlorine actually has a more exothermic electron affinity ($-349$ vs. $-328\;\mathrm{kJ\cdot mol^{-1}}$), yet $\ce{F2}$ is the stronger aqueous oxidant because of its weak $\ce{F-F}$ bond and large $\ce{F-}$ hydration enthalpy.`,
         String.raw`Equating high oxidation state with fast oxidizing rate; cold dilute $\ce{HClO4}$ ($\ce{Cl(+7)}$) is kinetically sluggish due to its symmetrical tetrahedral barrier, whereas $\ce{HOCl}$ ($\ce{Cl(+1)}$) reacts rapidly.`,
         String.raw`Putting the smaller halogen at the center of an interhalogen; in $\ce{XY}_n$, the larger, less electronegative halogen is always the central atom ($\ce{ClF3}$, $\ce{BrF5}$, $\ce{IF7}$).`,
       ],
@@ -608,7 +608,7 @@ $$\begin{array}{llll}
 \textbf{Oxide Class} & \textbf{Typical Elements} & \textbf{Examples} & \textbf{Acid-Base / Water Behavior} \\
 \hline
 \text{Basic (Ionic)} & \text{Groups 1, 2; low-ox. }d\text{-metals} & \ce{Na2O, CaO, FeO, CrO} & \text{Yield }\ce{OH-}\text{ in water; dissolve in acids} \\
-\text{Amphoteric} & \text{Metalloid border; mid-ox. metals} & \ce{BeO, Al2O3, ZnO, SnO, Cr2O3} & \text{Dissolve in BOTH strong acids and strong bases} \\
+\text{Amphoteric} & \text{Metalloid border; mid-ox. metals} & \ce{BeO, Al2O3, ZnO, SnO, Cr2O3} & \text{Dissolve in both strong acids and strong bases} \\
 \text{Acidic (Covalent)} & \text{Nonmetals; high-ox. }d\text{-metals} & \ce{CO2, SO3, P4O10, CrO3, Mn2O7} & \text{Form oxoacids in water; dissolve in bases} \\
 \text{Neutral} & \text{Low-ox. nonmetals} & \ce{CO, NO, N2O} & \text{Neither acidic nor basic in water} \\
 \text{Peroxides / Superoxides} & \text{Heavy Group 1/2} & \ce{Na2O2, BaO2, KO2} & \text{Contain }\ce{O2^{2-}}\text{ or }\ce{O2-}\text{; release }\ce{H2O2}\text{ / }\ce{O2} \\
@@ -702,7 +702,7 @@ Here $\ce{NO\cdot}$ is the **catalyst** (consumed in Step 1, regenerated in Step
           title: String.raw`Why Iodide Catalyzes $\ce{H2O2}$ Decomposition Without Changing $\Delta_{\mathrm{r}} G^\circ$`,
           difficulty: 'Derivation',
           promptTex: String.raw`Given $E^\circ(\ce{I2/I-}) = +0.535\;\mathrm{V}$ and $E^\circ(\ce{IO-/I-}) = +0.49\;\mathrm{V}$ in base (or $\ce{HOI/I-} = +0.99\;\mathrm{V}$ in acid), show thermodynamically why the $\ce{I-}/\ce{I2}$ (or $\ce{I-}/\ce{IO-}$) couple satisfies the **catalytic window condition** $E^\circ(\ce{O2/H2O2}) < E^\circ_{\mathrm{cat}} < E^\circ(\ce{H2O2/H2O})$ to catalyze $\ce{H2O2}$ decomposition rapidly.`,
-          hintTex: String.raw`A redox catalyst must be oxidized by $\ce{H2O2}$ in Step 1 AND reduced back by $\ce{H2O2}$ in Step 2 with both steps having $E^\circ > 0$.`,
+          hintTex: String.raw`A redox catalyst must be oxidized by $\ce{H2O2}$ in Step 1 and reduced back by $\ce{H2O2}$ in Step 2 with both steps having $E^\circ > 0$.`,
           solutionTex: String.raw`For a redox couple $\mathrm{Ox}/\mathrm{Red}$ to catalyze $\ce{2 H2O2 -> 2 H2O + O2}$ via alternating oxidation and reduction steps:
 - **Step 1 ($\ce{H2O2}$ oxidizes $\mathrm{Red}$ to $\mathrm{Ox}$):** Requires $E^\circ_1 = E^\circ(\ce{H2O2/H2O}) - E^\circ(\mathrm{Ox}/\mathrm{Red}) > 0 \implies E^\circ(\mathrm{Ox}/\mathrm{Red}) < +1.776\;\mathrm{V}$.
 - **Step 2 ($\ce{H2O2}$ reduces $\mathrm{Ox}$ back to $\mathrm{Red}$):** Requires $E^\circ_2 = E^\circ(\mathrm{Ox}/\mathrm{Red}) - E^\circ(\ce{O2/H2O2}) > 0 \implies E^\circ(\mathrm{Ox}/\mathrm{Red}) > +0.695\;\mathrm{V}$.
@@ -753,7 +753,7 @@ Thus any fast couple lying inside the potential window $+0.695\;\mathrm{V} < E^\
         String.raw`Master the thermodynamics, $\ce{V2O5}$ catalysis, and oleum ($\ce{H2S2O7}$) absorption steps of the **Contact process** for sulfuric acid ($\ce{H2SO4}$), plus its acidic, dehydrating, and hot oxidizing reactions.`,
         String.raw`Analyze the structures, oxidation states, and redox reactions of **thiosulfate ($\ce{S2O3^{2-}}$)**, **tetrathionate ($\ce{S4O6^{2-}}$)**, **peroxodisulfate ($\ce{S2O8^{2-}}$)**, and sulfur fluorides ($\ce{SF4}$ vs. kinetically inert $\ce{SF6}$), plus $\ce{Se}/\ce{Te}$ semiconductors.`,
       ],
-      overviewTex: String.raw`Moving down one row from oxygen to sulfur ($3s^2 3p^4$) transforms bonding completely: poor $3p_\pi$-$3p_\pi$ overlap forbids stable $\ce{S=S}$ gas at room temperature, whereas a strong $\ce{S-S}$ single bond ($266\;\mathrm{kJ\cdot mol^{-1}}$, second only to $\ce{C-C}$) gives sulfur over $30$ known allotropes. Sulfur anchors the world's largest-volume industrial chemical (**sulfuric acid**, $> 250$ million metric tons per year) alongside versatile oxoanions, hypervalent fluorides, and heavy chalcogenide ($\ce{Se, Te}$) optoelectronic materials.`,
+      overviewTex: String.raw`Moving down one row from oxygen to sulfur ($3s^2 3p^4$) transforms bonding completely: poor $3p_\pi$-$3p_\pi$ overlap forbids stable $\ce{S=S}$ gas at room temperature, whereas a strong $\ce{S-S}$ single bond ($266\;\mathrm{kJ\cdot mol^{-1}}$, second only to $\ce{C-C}$) gives sulfur over $30$ known allotropes. Sulfur anchors the highest-volume industrial chemical globally (**sulfuric acid**, $> 250$ million metric tons per year) alongside versatile oxoanions, hypervalent fluorides, and heavy chalcogenide ($\ce{Se, Te}$) optoelectronic materials.`,
       lectureBlocks: [
         {
           id: 'chem-22-5-b1',
@@ -869,7 +869,7 @@ $$m(\ce{S}) = (12.0\;\mathrm{mol})(32.06\;\mathrm{g\cdot mol^{-1}}) = 385\;\math
           hintTex: String.raw`For a process that is nonspontaneous below $T_f$ and spontaneous above $T_f$, both $\Delta H^\circ$ and $\Delta S^\circ$ must share the same sign.`,
           solutionTex: String.raw`Requiring $\Delta_{\mathrm{poly}} G^\circ > 0$ for $T < T_f$ and $\Delta_{\mathrm{poly}} G^\circ < 0$ for $T > T_f$ uniquely forces:
 $$\Delta_{\mathrm{poly}} H^\circ > 0 \qquad \text{and} \qquad \Delta_{\mathrm{poly}} S^\circ > 0, \qquad \text{with } T_f = \dfrac{\Delta_{\mathrm{poly}} H^\circ}{\Delta_{\mathrm{poly}} S^\circ} \approx 432\;\mathrm{K}$$
-Physically, breaking an $\ce{S-S}$ bond in a strain-free $\ce{S8}$ ring and forming a linear chain is slightly endothermic ($\Delta_{\mathrm{poly}} H^\circ \approx +13\;\mathrm{kJ\cdot mol^{-1}}$ per $\ce{S8}$), while opening rigid closed $\ce{S8}$ crowns into flexible, freely rotating polymer chains creates enormous **conformational entropy** ($\Delta_{\mathrm{poly}} S^\circ \approx +30\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$) that outweighs the translational entropy loss above $159^\circ\mathrm{C}$.`,
+Physically, breaking an $\ce{S-S}$ bond in a strain-free $\ce{S8}$ ring and forming a linear chain is slightly endothermic ($\Delta_{\mathrm{poly}} H^\circ \approx +13\;\mathrm{kJ\cdot mol^{-1}}$ per $\ce{S8}$), while opening rigid closed $\ce{S8}$ crowns into flexible, freely rotating polymer chains creates substantial **conformational entropy** ($\Delta_{\mathrm{poly}} S^\circ \approx +30\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$) that outweighs the translational entropy loss above $159^\circ\mathrm{C}$.`,
         },
       ],
       formulaSheet: [
@@ -925,7 +925,7 @@ Physically, breaking an $\ce{S-S}$ bond in a strain-free $\ce{S8}$ ring and form
         {
           id: 'chem-22-6-b1',
           heading: String.raw`1. Nitrogen Fixation, Ostwald Nitric Acid Synthesis, Nitrogen Oxides, and $\ce{HNO3}$ Redox`,
-          bodyTex: String.raw`**The $\ce{N2}$ Kinetic Wall and Industrial Cycles:** Breaking $\ce{N#N}$ ($d = 109.8\;\mathrm{pm}$, $D_0 = 945\;\mathrm{kJ\cdot mol^{-1}}$, huge $\mathrm{HOMO}$-$\mathrm{LUMO}$ gap) requires either biological **nitrogenase** ($\mathrm{FeMo}$-cofactor at ambient $T$) or the **Haber-Bosch process** ($\ce{N2 + 3 H2 <=>[Fe/K2O,\,450^\circ\mathrm{C},\,200\;\mathrm{bar}] 2 NH3}$, $\Delta_{\mathrm{r}} H^\circ = -92.2\;\mathrm{kJ\cdot mol^{-1}}$), which feeds nearly half of Earth's human population. Ammonia is then oxidized to nitric acid via the three-step **Ostwald process**:
+          bodyTex: String.raw`**The $\ce{N2}$ Kinetic Barrier and Industrial Cycles:** Breaking $\ce{N#N}$ ($d = 109.8\;\mathrm{pm}$, $D_0 = 945\;\mathrm{kJ\cdot mol^{-1}}$, large $\mathrm{HOMO}$-$\mathrm{LUMO}$ gap) requires either biological **nitrogenase** ($\mathrm{FeMo}$-cofactor at ambient $T$) or the **Haber-Bosch process** ($\ce{N2 + 3 H2 <=>[Fe/K2O,\,450^\circ\mathrm{C},\,200\;\mathrm{bar}] 2 NH3}$, $\Delta_{\mathrm{r}} H^\circ = -92.2\;\mathrm{kJ\cdot mol^{-1}}$), which sustains nearly half of Earth's human population. Ammonia is then oxidized to nitric acid via the three-step **Ostwald process**:
 $$\ce{4 NH3(g) + 5 O2(g) ->[Pt/Rh,\,850^\circ\mathrm{C}] 4 NO(g) + 6 H2O(g)}$$
 $$\ce{2 NO(g) + O2(g) -> 2 NO2(g)}, \qquad \ce{3 NO2(g) + H2O(l) -> 2 HNO3(aq) + NO(g)}$$
 (The byproduct $\ce{NO}$ is recycled directly into Step 2, giving an overall $1:1$ $\ce{NH3 -> HNO3}$ nitrogen conversion.)
@@ -954,7 +954,7 @@ $$\ce{2 NO(g) + O2(g) -> 2 NO2(g)}, \qquad \ce{3 NO2(g) + H2O(l) -> 2 HNO3(aq) +
         {
           id: 'chem-22-6-b3',
           heading: String.raw`3. Phosphorus Oxoacid Proticity, Polyphosphates, and Heavy Pnictogens ($\ce{As, Sb, Bi}$)`,
-          bodyTex: String.raw`**The Phosphorus Oxoacid Proticity Rule:** Every mononuclear phosphorus oxoacid has tetrahedral $4$-coordinate phosphorus carrying **one** terminal $\ce{P=O}$ group. Because $\ce{P}$ ($2.19$) and $\ce{H}$ ($2.20$) have virtually identical electronegativities, **$\ce{P-H}$ bonds are nonpolar and NEVER ionize in water**; ONLY protons attached to oxygen ($\ce{P-O-H}$) are acidic:
+          bodyTex: String.raw`**The Phosphorus Oxoacid Proticity Rule:** Every mononuclear phosphorus oxoacid has tetrahedral $4$-coordinate phosphorus carrying **one** terminal $\ce{P=O}$ group. Because $\ce{P}$ ($2.19$) and $\ce{H}$ ($2.20$) have virtually identical electronegativities, **$\ce{P-H}$ bonds are nonpolar and *never* ionize in water**; *only* protons attached to oxygen ($\ce{P-O-H}$) are acidic:
 
 $$\begin{array}{lllll}
 \hline
@@ -990,7 +990,7 @@ $$\ce{3 Cu(s) + 8 H+(aq) + 2 NO3-(aq) -> 3 Cu^{2+}(aq) + 2 NO(g) + 4 H2O(l)}$$`,
           number: '22.6.2',
           title: String.raw`Titration Equivalence Volumes of $\ce{H3PO4}$, $\ce{H3PO3}$, and $\ce{H3PO2}$`,
           promptTex: String.raw`Separate $25.0\;\mathrm{mL}$ samples of $0.120\;\mathrm{mol\cdot L^{-1}}$ aqueous $\ce{H3PO4}$, $\ce{H3PO3}$, and $\ce{H3PO2}$ are each titrated to complete neutralization with $0.150\;\mathrm{mol\cdot L^{-1}}\;\ce{NaOH}$. Calculate the volume of $\ce{NaOH}$ required for each acid and write the final neutralized sodium salt formula.`,
-          stepsNote: String.raw`Count ONLY ionizable $\ce{P-O-H}$ protons: $3$ for $\ce{H3PO4}$, $2$ for $\ce{H3PO3}$, and $1$ for $\ce{H3PO2}$.`,
+          stepsNote: String.raw`Count *only* ionizable $\ce{P-O-H}$ protons: $3$ for $\ce{H3PO4}$, $2$ for $\ce{H3PO3}$, and $1$ for $\ce{H3PO2}$.`,
           solutionTex: String.raw`Moles of each acid in $25.0\;\mathrm{mL}$:
 $$n_{\mathrm{acid}} = (0.0250\;\mathrm{L})(0.120\;\mathrm{mol\cdot L^{-1}}) = 3.00 \times 10^{-3}\;\mathrm{mol}$$
 - **$\ce{H3PO4}$ (triprotic, $3\;\ce{O-H}$):**

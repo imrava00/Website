@@ -420,7 +420,7 @@ $$\begin{array}{lccc}
 \textbf{Final } (n_f) & n_{A,0} - |\nu_A|\,\xi_{\max} & n_{B,0} - |\nu_B|\,\xi_{\max} & \nu_P\,\xi_{\max}
 \end{array}$$
 
-Because total mass is strictly conserved in closed reactors, multiplying every entry in the **Final** row (including all products and all unreacted excess reactants) by its molar mass MUST equal the total initial reactant mass:
+Because total mass is strictly conserved in closed reactors, multiplying every entry in the **Final** row (including all products and all unreacted excess reactants) by its molar mass *must* equal the total initial reactant mass:
 \begin{equation}
 \sum_{\text{reactants}} m_{r, 0} = \sum_{\text{products}} m_{p, f} + \sum_{\text{excess}} m_{e, f}.
 \end{equation}`,
@@ -779,7 +779,7 @@ where $\alpha_k$ is the molar product ratio generated per mole of component $k$.
         {
           id: 'chem-ex-4-5-1',
           number: 'Example 4.5.1',
-          title: 'Post-Precipitation Mass and Complete Ion Census ($\ce{PbI2}$)',
+          title: String.raw`Post-Precipitation Mass and Complete Ion Census ($\ce{PbI2}$)`,
           promptTex: String.raw`Mixing $40.0\;\mathrm{mL}$ of $0.250\;\mathrm{M}\;\ce{Pb(NO3)2(aq)}$ with $60.0\;\mathrm{mL}$ of $0.300\;\mathrm{M}\;\ce{KI(aq)}$ precipitates yellow $\ce{PbI2(s)}$ ($461.01\;\mathrm{g\cdot mol^{-1}}$):
 $$\ce{Pb^{2+}(aq) + 2 I^-(aq) -> PbI2(s)}.$$
 Compute (a) the theoretical mass of $\ce{PbI2(s)}$ formed and (b) the final molarities of all dissolved ions ($\ce{Pb^{2+}}$, $\ce{I^-}$, $\ce{K^+}$, $\ce{NO3^-}$) in $V_{\text{tot}} = 100.0\;\mathrm{mL}$.`,
@@ -811,7 +811,7 @@ $$\%\,\ce{Na2SO4} = \dfrac{1.3054\;\mathrm{g}}{2.500\;\mathrm{g}} \times 100\% =
         {
           id: 'chem-ex-4-5-3',
           number: 'Example 4.5.3',
-          title: 'Binary $\ce{Mg}/\ce{Al}$ Alloy Composition via $2 \times 2$ Simultaneous Stoichiometry',
+          title: String.raw`Binary $\ce{Mg}/\ce{Al}$ Alloy Composition via $2 \times 2$ Simultaneous Stoichiometry`,
           promptTex: String.raw`A $1.500\;\mathrm{g}$ sample of a magnesium-aluminum alloy dissolves completely in excess $\ce{HCl(aq)}$ according to:
 $$\ce{Mg(s) + 2 HCl(aq) -> MgCl2(aq) + H2(g)}, \qquad \ce{2 Al(s) + 6 HCl(aq) -> 2 AlCl3(aq) + 3 H2(g)},$$
 evolving a total of $0.0720\;\mathrm{mol}$ of $\ce{H2(g)}$. Given $M_{\ce{Mg}} = 24.305\;\mathrm{g\cdot mol^{-1}}$ and $M_{\ce{Al}} = 26.982\;\mathrm{g\cdot mol^{-1}}$, determine the mass percent of $\ce{Mg}$ and $\ce{Al}$ in the alloy.`,
@@ -856,7 +856,7 @@ $$\%\,\ce{NaCl} = \dfrac{0.9583}{1.200} \times 100\% = 79.86\%.$$`,
         {
           id: 'chem-pp-4-5-3',
           number: '4.15',
-          title: 'Carbonate Mineral Blend Analysis via $2 \times 2$ Linear System',
+          title: String.raw`Carbonate Mineral Blend Analysis via $2 \times 2$ Linear System`,
           difficulty: 'Standard',
           promptTex: String.raw`A $2.000\;\mathrm{g}$ mixture of $\ce{CaCO3}$ ($100.09\;\mathrm{g\cdot mol^{-1}}$) and $\ce{MgCO3}$ ($84.31\;\mathrm{g\cdot mol^{-1}}$) decomposes completely upon heating ($\ce{MCO3 -> MO + CO2}$), releasing $0.0220\;\mathrm{mol}$ of $\ce{CO2(g)}$. Determine the mass percent of each carbonate in the mixture.`,
           solutionTex: String.raw`Let $x = n_{\ce{CaCO3}}$ and $y = n_{\ce{MgCO3}}$. Both yield $1\;\mathrm{mol}\;\ce{CO2}$ per $\mathrm{mol}$ carbonate:

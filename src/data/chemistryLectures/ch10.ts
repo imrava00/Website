@@ -71,7 +71,7 @@ Comparing experimental Born-Haber $U_L$ against purely electrostatic Born-Landé
           number: '10.1.1',
           title: 'Born-Haber Cycles for $\\ce{NaCl(s)}$ and $\\ce{MgCl2(s)}$',
           promptTex: String.raw`Compute the experimental lattice formation energy $U_L$ of (a) $\ce{NaCl(s)}$ and (b) $\ce{MgCl2(s)}$ from the following standard enthalpies (in $\mathrm{kJ\cdot mol^{-1}}$): $\Delta_f H^\circ(\ce{NaCl}) = -411$, $\Delta_{\mathrm{sub}} H^\circ(\ce{Na}) = +107$, $I_1(\ce{Na}) = +496$, $\Delta_f H^\circ(\ce{MgCl2}) = -641$, $\Delta_{\mathrm{sub}} H^\circ(\ce{Mg}) = +147$, $I_1(\ce{Mg}) = +738$, $I_2(\ce{Mg}) = +1451$, $D(\ce{Cl-Cl}) = +244$, and $\Delta_{\mathrm{ea}} H^\circ(\ce{Cl}) = -349$.`,
-          stepsNote: String.raw`Match stoichiometry carefully: $\ce{NaCl}$ uses $\dfrac{1}{2}\;\mathrm{mol}\;\ce{Cl2}$ and $1\;\mathrm{mol}\;\ce{Cl^-}$, whereas $\ce{MgCl2}$ uses $1\;\mathrm{mol}\;\ce{Cl2}$, BOTH $I_1 + I_2$ for $\ce{Mg^{2+}}$, and $2\,\Delta_{\mathrm{ea}} H^\circ(\ce{Cl})$.`,
+          stepsNote: String.raw`Match stoichiometry carefully: $\ce{NaCl}$ uses $\dfrac{1}{2}\;\mathrm{mol}\;\ce{Cl2}$ and $1\;\mathrm{mol}\;\ce{Cl^-}$, whereas $\ce{MgCl2}$ uses $1\;\mathrm{mol}\;\ce{Cl2}$, *both* $I_1 + I_2$ for $\ce{Mg^{2+}}$, and $2\,\Delta_{\mathrm{ea}} H^\circ(\ce{Cl})$.`,
           solutionTex: String.raw`**(a) $\ce{NaCl(s)}$:**
 $$\Delta_f H^\circ(\ce{NaCl}) = \Delta_{\mathrm{sub}} H^\circ(\ce{Na}) + \dfrac{1}{2}D(\ce{Cl2}) + I_1(\ce{Na}) + \Delta_{\mathrm{ea}} H^\circ(\ce{Cl}) + U_L(\ce{NaCl})$$
 $$-411 = 107 + \dfrac{1}{2}(244) + 496 + (-349) + U_L(\ce{NaCl}) = +376 + U_L(\ce{NaCl})$$
@@ -235,7 +235,7 @@ If electron transfer were $100\%$ complete ($\delta = 1$), the hypothetical pure
 $$\delta = \dfrac{\mu_{\mathrm{obs}}}{e d}, \qquad \%\,\mathrm{IC} = 100 \times \dfrac{\mu_{\mathrm{obs}}}{\mu_{\mathrm{ionic}}} = 100\,\delta$$
 Pauling fitted experimental diatomic dipoles against $\Delta\chi = |\chi_A - \chi_B|$ with the empirical curve:
 $$\%\,\mathrm{IC}_{\mathrm{Pauling}} \approx 100\left(1 - \exp\!\left[-\dfrac{(\Delta\chi)^2}{4}\right]\right)$$
-Setting $\%\,\mathrm{IC} = 50\%$ gives $\Delta\chi = 2\sqrt{\ln 2} \approx 1.67$, the approximate crossover between predominantly polar covalent ($\Delta\chi < 1.7$) and predominantly ionic ($\Delta\chi > 1.7$) bonds. Importantly, NO real binary gas-phase molecule is $100\%$ ionic (even $\ce{KCl(g)}$ sits near $80\%$, and solid $\ce{CsF}$ near $92\%$), and **metallic** vs. **covalent** vs. **ionic** solids require *both* $\Delta\chi$ and the **average electronegativity** $\bar{\chi} = \dfrac{\chi_A + \chi_B}{2}$ (the **van Arkel-Ketelaar triangle**: low $\bar{\chi}$ and low $\Delta\chi$ is metallic, high $\bar{\chi}$ and low $\Delta\chi$ is covalent, high $\Delta\chi$ is ionic).`,
+Setting $\%\,\mathrm{IC} = 50\%$ gives $\Delta\chi = 2\sqrt{\ln 2} \approx 1.67$, the approximate crossover between predominantly polar covalent ($\Delta\chi < 1.7$) and predominantly ionic ($\Delta\chi > 1.7$) bonds. Importantly, *no* real binary gas-phase molecule is $100\%$ ionic (even $\ce{KCl(g)}$ sits near $80\%$, and solid $\ce{CsF}$ near $92\%$), and **metallic** vs. **covalent** vs. **ionic** solids require *both* $\Delta\chi$ and the **average electronegativity** $\bar{\chi} = \dfrac{\chi_A + \chi_B}{2}$ (the **van Arkel-Ketelaar triangle**: low $\bar{\chi}$ and low $\Delta\chi$ is metallic, high $\bar{\chi}$ and low $\Delta\chi$ is covalent, high $\Delta\chi$ is ionic).`,
         },
       ],
       workedExamples: [
@@ -380,7 +380,7 @@ The geometric mean reproduces the modern Pauling difference $1.78$ to within $0.
           heading: '1. Systematic Algorithm for Constructing Valid Lewis Structures',
           bodyTex: String.raw`To eliminate guesswork when drawing any Lewis structure, execute these five steps in strict order:
 1. **Count total valence electrons $N_{\mathrm{val}}$:** Sum the group valence electrons of every atom, **add** $|q|$ for an anion of charge $q < 0$, and **subtract** $q$ for a cation of charge $q > 0$.
-2. **Assemble the skeletal framework:** Place the **least electronegative** non-hydrogen atom at the center; hydrogen and fluorine are ALWAYS terminal ($1$ bond only). In **oxoacids** ($\ce{HNO3}$, $\ce{H2SO4}$, $\ce{H3PO4}$), acidic hydrogens bond directly to oxygen ($\ce{E-O-H}$), NOT to the central nonmetal (exceptions: $\ce{H3PO3}$ has one $\ce{P-H}$ bond, $\ce{H3PO2}$ has two $\ce{P-H}$ bonds).
+2. **Assemble the skeletal framework:** Place the **least electronegative** non-hydrogen atom at the center; hydrogen and fluorine are *always* terminal ($1$ bond only). In **oxoacids** ($\ce{HNO3}$, $\ce{H2SO4}$, $\ce{H3PO4}$), acidic hydrogens bond directly to oxygen ($\ce{E-O-H}$), *not* to the central nonmetal (exceptions: $\ce{H3PO3}$ has one $\ce{P-H}$ bond, $\ce{H3PO2}$ has two $\ce{P-H}$ bonds).
 3. **Connect adjacent atoms with single bonds:** Subtract $2\;\mathrm{e^-}$ per single bond from $N_{\mathrm{val}}$.
 4. **Complete terminal octets (or duets for $\ce{H}$):** Distribute remaining electrons as lone pairs on outer atoms first, then place any leftover electrons on the central atom.
 5. **Promote lone pairs to multiple bonds if the central atom lacks an octet:** Convert terminal lone pairs into double or triple bonds until the central atom reaches $8$ electrons (never exceed $8$ on Period 2 elements $\ce{C, N, O, F}$).`,
@@ -434,7 +434,7 @@ For example, ozone ($\ce{O3}$) has two equal $\ce{O-O}$ bonds of length $127.8\;
           number: '10.3.2',
           title: 'Equivalent Resonance Hybrid of Nitrate ($\\ce{NO3^-}$)',
           promptTex: String.raw`Draw the three equivalent resonance structures of the nitrate ion $\ce{NO3^-}$, verify the formal charges on every atom, and compute the average $\ce{N-O}$ bond order and average formal charge per oxygen atom.`,
-          stepsNote: String.raw`Count $N_{\mathrm{val}} = 5 + 3(6) + 1 = 24\;\mathrm{e^-}$; nitrogen is a Period 2 atom and MUST obey the strict $8$-electron octet.`,
+          stepsNote: String.raw`Count $N_{\mathrm{val}} = 5 + 3(6) + 1 = 24\;\mathrm{e^-}$; nitrogen is a Period 2 atom and *must* obey the strict $8$-electron octet.`,
           solutionTex: String.raw`With $24$ valence electrons around central $\ce{N}$ ($3$ single bonds use $6\;\mathrm{e^-}$, leaving $18\;\mathrm{e^-}$ to fill the three oxygen octets), $\ce{N}$ has only $6\;\mathrm{e^-}$, so one oxygen lone pair is promoted to form one $\ce{N=O}$ double bond and two $\ce{N-O}$ single bonds. Three equivalent resonance structures place the double bond on each of the three oxygens in turn.
 
 In each contributor:
@@ -457,7 +457,7 @@ Experimentally, all three $\ce{N-O}$ bonds in $\ce{NO3^-}$ are identically $124\
 2. **$\ce{NH4^+}$ (four $\ce{N-H}$ single bonds):**
    - $\mathrm{FC}(\ce{N}) = 5 - 0 - 4 = +1$; $\mathrm{FC}(\ce{H}) = 1 - 0 - 1 = 0$.
    - $\mathrm{OS}(\ce{N}) = 5 - 0 - 8 = -3$ (all $8$ bonding electrons assigned to more electronegative $\ce{N}$); $\mathrm{OS}(\ce{H}) = +1$.
-   (Notice that the true positive charge of $\ce{NH4^+}$ resides mostly on the four hydrogens, NOT solely on nitrogen.)
+   (Notice that the true positive charge of $\ce{NH4^+}$ resides mostly on the four hydrogens, *not* solely on nitrogen.)
 3. **$\ce{ClO4^-}$:**
    - Octet single-bonded structure: $\mathrm{FC}(\ce{Cl}) = 7 - 0 - 4 = +3$, each $\mathrm{FC}(\ce{O}) = -1$.
    - Three-double-bond structure: $\mathrm{FC}(\ce{Cl}) = 7 - 0 - 7 = 0$, three $\mathrm{FC}(\ce{O}) = 0$, one $\mathrm{FC}(\ce{O}) = -1$.
@@ -518,8 +518,8 @@ Thus delocalizing the six $\pi$ electrons symmetrically across all six ring carb
       ],
       commonMistakes: [
         String.raw`Imagining that a molecule oscillates rapidly back and forth between resonance structures; a resonance hybrid is a single static quantum state with uniform intermediate bonds.`,
-        String.raw`Moving atomic nuclei when drawing resonance contributors; moving atoms produces **structural isomers** or **tautomers**, NEVER resonance structures.`,
-        String.raw`Giving Period 2 atoms ($\ce{C, N, O, F}$) $10$ valence electrons to eliminate formal charges (such as drawing five bonds to nitrogen in $\ce{NO3^-}$ or $\ce{HNO3}$); Period 2 elements have only four valence orbitals ($2s, 2p_x, 2p_y, 2p_z$) and NEVER exceed $8$ electrons.`,
+        String.raw`Moving atomic nuclei when drawing resonance contributors; moving atoms produces **structural isomers** or **tautomers**, *never* resonance structures.`,
+        String.raw`Giving Period 2 atoms ($\ce{C, N, O, F}$) $10$ valence electrons to eliminate formal charges (such as drawing five bonds to nitrogen in $\ce{NO3^-}$ or $\ce{HNO3}$); Period 2 elements have only four valence orbitals ($2s, 2p_x, 2p_y, 2p_z$) and *never* exceed $8$ electrons.`,
         String.raw`Attaching acidic hydrogens directly to the central nonmetal in oxoacids like $\ce{HNO3}$ or $\ce{H2SO4}$ instead of bonding them to oxygen ($\ce{O-H}$).`,
       ],
     },
@@ -567,9 +567,9 @@ $$2\ce{NO2(g) <=> N2O4(g)} \qquad \Delta H^\circ = -57.2\;\mathrm{kJ\cdot mol^{-
 
 Why can phosphorus form $\ce{PF5}$ and sulfur form $\ce{SF6}$, whereas nitrogen cannot form $\ce{NF5}$ and oxygen cannot form $\ce{OF6}$? Older textbooks blamed "available empty $3d$ orbitals" on Period $3$ atoms, but modern *ab initio* quantum calculations prove that **$3d$ orbitals sit far too high in energy** to hybridize significantly ($d$-orbital occupancy in $\ce{SF6}$ is less than $0.15\;\mathrm{e^-}$). Instead, two real physical factors explain hypercoordination:
 1. **Atomic size (steric clearance):** Larger Period $3$+ atoms ($r_{\mathrm{cov}}(\ce{P}) = 107\;\mathrm{pm}$ vs. $r_{\mathrm{cov}}(\ce{N}) = 71\;\mathrm{pm}$) physically accommodate $5$ or $6$ ligands without catastrophic ligand-ligand repulsion.
-2. **Three-center four-electron ($3\mathrm{c}\text{-}4\mathrm{e}$) bonding and ionic resonance:** A linear $\ce{F-Xe-F}$ or $\ce{I-I-I^-}$ unit uses ONLY a single central $p$ orbital ($2\;\mathrm{e^-}$) and two ligand orbitals ($2\;\mathrm{e^-}$), described in Lewis language as an octet-compliant resonance hybrid of two ionic structures:
+2. **Three-center four-electron ($3\mathrm{c}\text{-}4\mathrm{e}$) bonding and ionic resonance:** A linear $\ce{F-Xe-F}$ or $\ce{I-I-I^-}$ unit uses *only* a single central $p$ orbital ($2\;\mathrm{e^-}$) and two ligand orbitals ($2\;\mathrm{e^-}$), described in Lewis language as an octet-compliant resonance hybrid of two ionic structures:
 $$[\ce{F-Xe^+}\;\;\ce{F^-}] \longleftrightarrow [\ce{F^-}\;\;\ce{Xe^+-F}]$$
-Each $\ce{Xe-F}$ bond has **bond order $\dfrac{1}{2}$**, which immediately explains two crucial facts: (i) hypercoordinate bonds are **longer and weaker** than normal single bonds, and (ii) hypercoordinate molecules require **strongly electronegative peripheral ligands** ($\ce{F, O, Cl}$) that stabilize the negative charge ($\ce{SF6}$ is rock-solid, whereas $\ce{SH6}$ does not exist). For drawing VSEPR geometries, the standard expanded-octet Lewis structure remains a fast, reliable bookkeeping tool, while $3\mathrm{c}\text{-}4\mathrm{e}$ resonance captures the true quantum electron distribution.`,
+Each $\ce{Xe-F}$ bond has **bond order $\dfrac{1}{2}$**, which immediately explains two crucial facts: (i) hypercoordinate bonds are **longer and weaker** than normal single bonds, and (ii) hypercoordinate molecules require **strongly electronegative peripheral ligands** ($\ce{F, O, Cl}$) that stabilize the negative charge ($\ce{SF6}$ is thermodynamically highly stable, whereas $\ce{SH6}$ does not exist). For drawing VSEPR geometries, the standard expanded-octet Lewis structure remains a fast, reliable bookkeeping tool, while $3\mathrm{c}\text{-}4\mathrm{e}$ resonance captures the true quantum electron distribution.`,
         },
       ],
       workedExamples: [
@@ -649,7 +649,7 @@ In standard Lewis bookkeeping, $\ce{S}$ has $6$ bonds ($12\;\mathrm{e^-}$, $\mat
 Nitrogen ($r_{\mathrm{cov}} = 71\;\mathrm{pm}$) is too compact to surround with five fluorine atoms ($r_{\mathrm{cov}} = 60\;\mathrm{pm}$) without severe $\ce{F\cdots F}$ Pauli repulsion. Moreover, $\chi_{\ce{N}} = 3.04$ is so high that forming the $\ce{N^{+}}$ core required by $3\mathrm{c}\text{-}4\mathrm{e}$ ionic resonance $[\ce{NF4^+ F^-}]$ is energetically unfavorable compared to decomposing into $\ce{NF3 + F2}$. Larger, less electronegative phosphorus ($r_{\mathrm{cov}} = 107\;\mathrm{pm}$, $\chi_{\ce{P}} = 2.19$) easily stabilizes the $\ce{P^{\delta+}}$ core and clears steric crowding.
 
 **(b) $\ce{SF6}$ vs. $\ce{SH6}$:**
-In the $3\mathrm{c}\text{-}4\mathrm{e}$ model, peripheral ligands MUST withdraw electron density to stabilize the terminal negative charges in $\ce{SX4^{2+}(X^-)_2}$. Fluorine ($\chi = 3.98 \gg \chi_{\ce{S}} = 2.58$) strongly stabilizes $\ce{F^-}$ and contracts sulfur's valence orbitals, making $\ce{SF6}$ strongly exothermic ($\Delta_f H^\circ = -1220\;\mathrm{kJ\cdot mol^{-1}}$). Hydrogen ($\chi = 2.20 < \chi_{\ce{S}} = 2.58$) is *less* electronegative than sulfur and cannot stabilize $\ce{H^-}$ against $\ce{S^{2+}}$, so $\ce{SH6}$ has no stable bound minimum.`,
+In the $3\mathrm{c}\text{-}4\mathrm{e}$ model, peripheral ligands *must* withdraw electron density to stabilize the terminal negative charges in $\ce{SX4^{2+}(X^-)_2}$. Fluorine ($\chi = 3.98 \gg \chi_{\ce{S}} = 2.58$) strongly stabilizes $\ce{F^-}$ and contracts sulfur's valence orbitals, making $\ce{SF6}$ strongly exothermic ($\Delta_f H^\circ = -1220\;\mathrm{kJ\cdot mol^{-1}}$). Hydrogen ($\chi = 2.20 < \chi_{\ce{S}} = 2.58$) is *less* electronegative than sulfur and cannot stabilize $\ce{H^-}$ against $\ce{S^{2+}}$, so $\ce{SH6}$ has no stable bound minimum.`,
         },
       ],
       formulaSheet: [
@@ -741,7 +741,7 @@ $$\mathrm{LP\text{-}LP} > \mathrm{LP\text{-}BP} > \mathrm{BP\text{-}BP}, \qquad 
 Two immediate experimental signatures confirm this rule:
 1. **Tetrahedral series compression:** Replacing bonding pairs with lone pairs squeezes the remaining bond angles progressively: $\ce{CH4}$ ($109.5^\circ$) $\to$ $\ce{NH3}$ ($107.0^\circ$) $\to$ $\ce{H2O}$ ($104.5^\circ$). In formaldehyde ($\ce{H2C=O}$), the bulky $\ce{C=O}$ double bond widens $\angle\ce{H-C=O} = 121.8^\circ$ and compresses $\angle\ce{H-C-H} = 116.5^\circ$.
 2. **Trigonal bipyramidal ($\mathrm{SN} = 5$) site preference and Bent's rule:** A trigonal bipyramid has two inequivalent sites: **axial** sites have **three** cramped $90^\circ$ neighbors, whereas **equatorial** sites have only **two** $90^\circ$ neighbors (and two roomy $120^\circ$ neighbors). Because $90^\circ$ repulsions overwhelm $120^\circ$ repulsions:
-   - **Lone pairs ALWAYS occupy equatorial sites** ($\mathrm{AX_4E}$ seesaw, $\mathrm{AX_3E_2}$ T-shaped, $\mathrm{AX_2E_3}$ linear).
+   - **Lone pairs *always* occupy equatorial sites** ($\mathrm{AX_4E}$ seesaw, $\mathrm{AX_3E_2}$ T-shaped, $\mathrm{AX_2E_3}$ linear).
    - **Double bonds ($\ce{=O}$) prefer equatorial sites** (e.g., $\ce{SOF4}$).
    - **Bent's rule (Henry Bent, $1961$):** *Atomic $s$ character concentrates in orbitals directed toward electropositive substituents (and lone pairs), while $p$ character concentrates toward electronegative substituents.* Therefore, strongly electronegative ligands ($\ce{F, Cl}$) preferentially occupy **axial** positions (longer, $p$-rich $3\mathrm{c}\text{-}4\mathrm{e}$ bonds), while less electronegative groups ($\ce{CH3, H, Cl}$ relative to $\ce{F}$) take equatorial sites (e.g., $\ce{PCl3F2}$ has both $\ce{F}$ atoms axial and all three $\ce{Cl}$ atoms equatorial, making it completely nonpolar).
    - In octahedral $\mathrm{AX_4E_2}$ ($\ce{XeF4}$), the two lone pairs sit $180^\circ$ apart (*trans*) to eliminate $\mathrm{LP\text{-}LP}$ $90^\circ$ clashes, yielding a **square-planar** shape.`,
@@ -755,7 +755,7 @@ High-symmetry shapes with identical peripheral ligands ($\mathrm{AX_2}$ linear, 
 
 For a symmetric bent $\mathrm{AB_2}$ molecule (or any pair of identical bond dipoles $\mu_b$ meeting at bond angle $\theta$), projecting both vectors onto the symmetry bisector gives the exact vector resultant:
 $$\mu_{\mathrm{net}} = 2\mu_b \cos\!\left(\dfrac{\theta}{2}\right)$$
-For geometric isomers around a rigid double bond, dipole addition sharply separates isomers: *cis*-$1,2$-dichloroethene has both $\ce{C-Cl}$ dipoles reinforcing on one side ($\mu = 1.90\;\mathrm{D}$, polar, higher boiling point $60\;^\circ\mathrm{C}$), whereas *trans*-$1,2$-dichloroethene cancels them head-to-head ($\mu = 0\;\mathrm{D}$, nonpolar, lower boiling point $48\;^\circ\mathrm{C}$). Finally, NEVER forget the **lone-pair orbital dipole**: in $\ce{NH3}$, three $\ce{H \to N}$ bond dipoles reinforce the upward nitrogen lone-pair dipole ($\mu = 1.47\;\mathrm{D}$), whereas in $\ce{NF3}$ the three $\ce{N \to F}$ bond dipoles point downward *against* the upward lone-pair dipole, nearly canceling to $\mu = 0.24\;\mathrm{D}$.`,
+For geometric isomers around a rigid double bond, dipole addition sharply separates isomers: *cis*-$1,2$-dichloroethene has both $\ce{C-Cl}$ dipoles reinforcing on one side ($\mu = 1.90\;\mathrm{D}$, polar, higher boiling point $60\;^\circ\mathrm{C}$), whereas *trans*-$1,2$-dichloroethene cancels them head-to-head ($\mu = 0\;\mathrm{D}$, nonpolar, lower boiling point $48\;^\circ\mathrm{C}$). Finally, *never* neglect the **lone-pair orbital dipole**: in $\ce{NH3}$, three $\ce{H \to N}$ bond dipoles reinforce the upward nitrogen lone-pair dipole ($\mu = 1.47\;\mathrm{D}$), whereas in $\ce{NF3}$ the three $\ce{N \to F}$ bond dipoles point downward *against* the upward lone-pair dipole, nearly canceling to $\mu = 0.24\;\mathrm{D}$.`,
         },
       ],
       workedExamples: [
@@ -858,8 +858,8 @@ $$\mu_b = \dfrac{\mu_{\mathrm{net}}}{2\cos(52.25^\circ)} = \dfrac{1.85}{2(0.6122
       ],
       commonMistakes: [
         String.raw`Confusing **electron-domain geometry** with **molecular geometry** (e.g., calling $\ce{H2O}$ "tetrahedral" instead of bent, or calling $\ce{NH3}$ "tetrahedral" instead of trigonal pyramidal).`,
-        String.raw`Counting a double bond as $2$ steric domains instead of $1$; $\ce{CO2}$ ($\ce{O=C=O}$) has $\mathrm{SN} = 2$ (linear), NOT $\mathrm{SN} = 4$.`,
-        String.raw`Placing lone pairs in axial positions of a trigonal bipyramid ($\mathrm{AX_4E}$ or $\mathrm{AX_3E_2}$); lone pairs ALWAYS go equatorial to avoid three $90^\circ$ repulsions.`,
+        String.raw`Counting a double bond as $2$ steric domains instead of $1$; $\ce{CO2}$ ($\ce{O=C=O}$) has $\mathrm{SN} = 2$ (linear), *not* $\mathrm{SN} = 4$.`,
+        String.raw`Placing lone pairs in axial positions of a trigonal bipyramid ($\mathrm{AX_4E}$ or $\mathrm{AX_3E_2}$); lone pairs *always* occupy equatorial sites to avoid three $90^\circ$ repulsions.`,
         String.raw`Assuming every molecule with polar bonds must be polar; symmetric shapes ($\ce{CO2}$, $\ce{BF3}$, $\ce{CCl4}$, $\ce{SF6}$, $\ce{XeF4}$, *trans*-$\ce{C2H2Cl2}$) have $\vec{\mu}_{\mathrm{net}} = \vec{0}$.`,
       ],
     },
@@ -930,12 +930,12 @@ $$D_{\mathrm{mean}}(\ce{C-H}) = \dfrac{439 + 462 + 424 + 338}{4} = 415.8\;\mathr
         {
           id: 'chem-10-6-b3',
           heading: '3. Estimating Gas-Phase Reaction Enthalpies from Mean Bond Enthalpies',
-          bodyTex: String.raw`Because breaking bonds ALWAYS requires energy input ($+$) and forming new bonds ALWAYS releases energy ($-$), Hess's law over an intermediate atomized gas state yields the **bond-enthalpy reaction estimator**:
+          bodyTex: String.raw`Because breaking bonds *always* requires energy input ($+$) and forming new bonds *always* releases energy ($-$), Hess's law over an intermediate atomized gas state yields the **bond-enthalpy reaction estimator**:
 $$\Delta_{\mathrm{r}} H^\circ \approx \sum_{\text{reactants}} D(\text{bonds broken}) - \sum_{\text{products}} D(\text{bonds formed})$$
 (You may either count *every* bond in reactants and products, or cancel unchanged spectator bonds and count only the bonds actually cleaved and newly created.)
 
 Keep three accuracy limits firmly in mind:
-1. **Gas phase only:** Every tabulated $D$ applies strictly to isolated gaseous molecules. If a reactant or product is a liquid or solid (e.g., $\ce{H2O(l)}$), you MUST incorporate $\Delta_{\mathrm{vap}} H^\circ$ or $\Delta_{\mathrm{sub}} H^\circ$.
+1. **Gas phase only:** Every tabulated $D$ applies strictly to isolated gaseous molecules. If a reactant or product is a liquid or solid (e.g., $\ce{H2O(l)}$), one *must* incorporate $\Delta_{\mathrm{vap}} H^\circ$ or $\Delta_{\mathrm{sub}} H^\circ$.
 2. **Exact for diatomic gases, approximate for polyatomics:** Because mean bond energies ignore local inductive effects, estimates for polyatomic reactions typically land within $10$ to $30\;\mathrm{kJ\cdot mol^{-1}}$ of exact $\Delta_f H^\circ$ values.
 3. **Special electronic or steric effects:** Mean tables miss aromatic **resonance stabilization** ($152\;\mathrm{kJ\cdot mol^{-1}}$ in benzene) and **ring strain** ($115\;\mathrm{kJ\cdot mol^{-1}}$ in cyclopropane), and require using the specific $\ce{C=O}$ value for $\ce{CO2}$ ($799\;\mathrm{kJ\cdot mol^{-1}}$) rather than generic ketones/aldehydes ($745\;\mathrm{kJ\cdot mol^{-1}}$).`,
         },
@@ -962,7 +962,7 @@ Thus $\ce{D2}$ requires $439.5 - 431.8 = 7.7\;\mathrm{kJ\cdot mol^{-1}}$ more en
           number: '10.6.2',
           title: 'Bond-Enthalpy Estimates vs. Exact $\\Delta_f H^\\circ$: Ethylene Hydrogenation and Methane Combustion',
           promptTex: String.raw`Using mean bond enthalpies (in $\mathrm{kJ\cdot mol^{-1}}$): $D(\ce{C=C}) = 611$, $D(\ce{C-C}) = 347$, $D(\ce{H-H}) = 436$, $D(\ce{C-H}) = 414$, $D(\ce{O=O}) = 498$, $D(\ce{C=O}\text{ in }\ce{CO2}) = 799$, and $D(\ce{O-H}) = 464$, estimate $\Delta_{\mathrm{r}} H^\circ$ for: (a) $\ce{C2H4(g) + H2(g) -> C2H6(g)}$ and (b) $\ce{CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)}$. Compare both against exact $\Delta_f H^\circ$ values.`,
-          stepsNote: String.raw`Draw every Lewis structure first so you count the exact number of single and double bonds broken and formed (remember $\ce{CO2}$ has TWO $\ce{C=O}$ bonds).`,
+          stepsNote: String.raw`Draw every Lewis structure first so you count the exact number of single and double bonds broken and formed (remember $\ce{CO2}$ has *two* $\ce{C=O}$ bonds).`,
           solutionTex: String.raw`**(a) Hydrogenation of ethylene ($\ce{H2C=CH2 + H-H -> H3C-CH3}$):**
 Canceling the four unchanged $\ce{C-H}$ bonds:
 - **Broken:** $1\,\ce{C=C}\;(611) + 1\,\ce{H-H}\;(436) = 1047\;\mathrm{kJ\cdot mol^{-1}}$.
@@ -1002,7 +1002,7 @@ $$D_{\mathrm{mean}}(\ce{C-H}) = \dfrac{1663.3}{4} = 415.8\;\mathrm{kJ\cdot mol^{
           promptTex: String.raw`Given $D(\ce{H-H}) = 436\;\mathrm{kJ\cdot mol^{-1}}$, $D(\ce{Cl-Cl}) = 244\;\mathrm{kJ\cdot mol^{-1}}$, and $D(\ce{H-Cl}) = 431\;\mathrm{kJ\cdot mol^{-1}}$, compute $\Delta_{\mathrm{r}} H^\circ$ for $\ce{H2(g) + Cl2(g) -> 2 HCl(g)}$ and explain why the bond-enthalpy result matches the exact $\Delta_f H^\circ$ calculation ($-184.6\;\mathrm{kJ\cdot mol^{-1}}$) almost identically.`,
           hintTex: String.raw`Sum bonds broken minus bonds formed, and notice that every reactant and product is a pure diatomic gas.`,
           solutionTex: String.raw`$$\Delta_{\mathrm{r}} H^\circ = \big[D(\ce{H-H}) + D(\ce{Cl-Cl})\big] - 2\,D(\ce{H-Cl}) = (436 + 244) - 2(431) = 680 - 862 = -182\;\mathrm{kJ\cdot mol^{-1}}$$
-Because every species is a gas-phase diatomic molecule, its bond dissociation enthalpy is an **exact** single-bond property rather than a polyatomic average (the tiny $2.6\;\mathrm{kJ\cdot mol^{-1}}$ offset comes solely from rounding $D$ to whole integers).`,
+Because every species is a gas-phase diatomic molecule, its bond dissociation enthalpy is an **exact** single-bond property rather than a polyatomic average (the small $2.6\;\mathrm{kJ\cdot mol^{-1}}$ offset arises solely from rounding $D$ to whole integers).`,
         },
         {
           id: 'chem-10-6-pp2',
@@ -1059,7 +1059,7 @@ Because $k > 0$, $r = r_e$ is a strict local minimum. A smaller width parameter 
         },
       ],
       commonMistakes: [
-        String.raw`Subtracting Products minus Reactants when using bond energies (confusing it with $\Delta_f H^\circ$); breaking bonds costs $+D$ and forming bonds releases $-D$, so it is ALWAYS **Broken (Reactants) minus Formed (Products)**.`,
+        String.raw`Subtracting Products minus Reactants when using bond energies (confusing it with $\Delta_f H^\circ$); breaking bonds costs $+D$ and forming bonds releases $-D$, so it is *always* **Broken (Reactants) minus Formed (Products)**.`,
         String.raw`Applying gas-phase bond-enthalpy tables directly to reactions with liquid $\ce{H2O(l)}$ or solid carbon without adding phase-change enthalpies ($\Delta_{\mathrm{vap}} H^\circ$ or $\Delta_{\mathrm{sub}} H^\circ$).`,
         String.raw`Forgetting to draw Lewis structures before summing bonds (e.g., counting $\ce{O2}$ as a single bond instead of $\ce{O=O}$, or counting only one $\ce{C=O}$ bond in $\ce{CO2}$ instead of two).`,
         String.raw`Equating $D_0$ with the electronic well depth $D_e$; ignoring zero-point vibrational energy $\dfrac{1}{2}h\nu_0$ misses over $26\;\mathrm{kJ\cdot mol^{-1}}$ in $\ce{H2}$ and fails to explain isotope effects.`,

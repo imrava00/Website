@@ -52,7 +52,7 @@ Notice why an isolated free proton never undergoes $\beta^+$ decay ($m_p < m_n$)
         {
           id: 'chem-25-1-b2',
           heading: String.raw`2. Decay $Q$-Values, the $1.022\;\mathrm{MeV}$ Positron Threshold, and Alpha Recoil`,
-          bodyTex: String.raw`Tabulated nuclide masses are always **neutral atomic masses** $m({}^{A}_{Z}\mathrm{X}) = m_{\mathrm{nuc}}({}^{A}_{Z}\mathrm{X}) + Z m_e$ (neglecting tiny $\mathrm{eV}$-scale electronic binding energies). Tracking the $Z$ orbital electrons carefully yields the exact **$Q$-value** ($Q > 0$ for spontaneous exothermic decay, where $1\;\mathrm{u} \equiv 931.494\;\mathrm{MeV}$):
+          bodyTex: String.raw`Tabulated nuclide masses are always **neutral atomic masses** $m({}^{A}_{Z}\mathrm{X}) = m_{\mathrm{nuc}}({}^{A}_{Z}\mathrm{X}) + Z m_e$ (neglecting negligible $\mathrm{eV}$-scale electronic binding energies). Tracking the $Z$ orbital electrons carefully yields the exact **$Q$-value** ($Q > 0$ for spontaneous exothermic decay, where $1\;\mathrm{u} \equiv 931.494\;\mathrm{MeV}$):
 - **Alpha decay:** $Z$ electrons on the left match $(Z - 2) + 2 = Z$ electrons on the right:
 $$Q_\alpha = \left[m({}^{A}_{Z}\mathrm{X}) - m({}^{A-4}_{Z-2}\mathrm{Y}) - m(\ce{^4_2He})\right]c^2$$
 - **Beta-minus ($\beta^-$) decay:** Adding $Z$ electrons to both sides gives $(Z + 1)$ electrons on the right (exactly forming the neutral daughter atom $\,{}^{A}_{Z+1}\mathrm{Y}$):
@@ -61,7 +61,7 @@ $$Q_{\beta^-} = \left[m({}^{A}_{Z}\mathrm{X}) - m({}^{A}_{Z+1}\mathrm{Y})\right]
 $$Q_{\mathrm{EC}} = \left[m({}^{A}_{Z}\mathrm{X}) - m({}^{A}_{Z-1}\mathrm{Y})\right]c^2$$
 - **Positron ($\beta^+$) emission:** The parent has $Z$ electrons, the daughter atom needs only $(Z - 1)$ electrons, and one extra positron of mass $m_e$ is created, leaving **two electron masses uncancelled** ($2 m_e c^2 = 1.022\;\mathrm{MeV}$):
 $$Q_{\beta^+} = \left[m({}^{A}_{Z}\mathrm{X}) - m({}^{A}_{Z-1}\mathrm{Y}) - 2 m_e\right]c^2 = Q_{\mathrm{EC}} - 1.022\;\mathrm{MeV}$$
-Consequently, whenever $0 < Q_{\mathrm{EC}} < 1.022\;\mathrm{MeV}$, **$\beta^+$ emission is strictly forbidden** and the nuclide decays $100\%$ by **electron capture**!
+Consequently, whenever $0 < Q_{\mathrm{EC}} < 1.022\;\mathrm{MeV}$, **$\beta^+$ emission is strictly forbidden** and the nuclide decays $100\%$ by **electron capture**.
 
 **Alpha Recoil Partition:** In two-body $\alpha$ decay from rest, linear momentum conservation ($p_\alpha = p_d$, so $m_\alpha v_\alpha = m_d v_d$) forces the lighter $\alpha$ particle to carry almost all the kinetic energy:
 $$K_\alpha = \dfrac{m_d}{m_d + m_\alpha}\,Q_\alpha \approx \dfrac{A - 4}{A}\,Q_\alpha, \qquad K_d = \dfrac{m_\alpha}{m_d + m_\alpha}\,Q_\alpha \approx \dfrac{4}{A}\,Q_\alpha$$
@@ -83,7 +83,7 @@ $$\begin{array}{lllll}
 \hline
 \end{array}$$
 
-Because $t_{1/2}(\ce{^{237}Np}) = 2.14 \times 10^6\;\mathrm{yr}$ is tiny compared with Earth's age ($4.54 \times 10^9\;\mathrm{yr}$), the $4n + 1$ series is extinct in nature and exists today only via synthetic reactor production. For any cascade from $(A_i, Z_i)$ to $(A_f, Z_f)$ involving only $\alpha$ and $\beta^-$ steps:
+Because $t_{1/2}(\ce{^{237}Np}) = 2.14 \times 10^6\;\mathrm{yr}$ is negligible compared with Earth's age ($4.54 \times 10^9\;\mathrm{yr}$), the $4n + 1$ series is extinct in nature and exists today only via synthetic reactor production. For any cascade from $(A_i, Z_i)$ to $(A_f, Z_f)$ involving only $\alpha$ and $\beta^-$ steps:
 $$N_\alpha = \dfrac{A_i - A_f}{4}, \qquad N_{\beta^-} = 2 N_\alpha - (Z_i - Z_f)$$`,
         },
       ],
@@ -250,14 +250,14 @@ $$\begin{array}{lll}
 \hline
 \end{array}$$
 
-Notice why odd-odd nuclides are virtually absent above $\ce{^{14}_7N}$: along an **even-$A$ isobar** (fixed $A$, varying $Z$), the atomic mass $M(A, Z)$ splits into **two stacked parabolas** separated by $2\delta$ (a lower **even-even** parabola and an upper **odd-odd** parabola). Every odd-odd nuclide sits above at least one neighboring even-even nuclide and can lower its mass by $\beta^-$ or $\mathrm{EC}/\beta^+$ decay (e.g., $\ce{^{40}_{19}K}$ sits between $\ce{^{40}_{18}Ar}$ and $\ce{^{40}_{20}Ca}$ and decays to **both**!). By contrast, along an **odd-$A$ isobar**, all nuclides lie on a **single parabola** ($\delta = 0$), leaving **only one** $\beta$-stable nuclide (explaining why technetium $Z = 43$ and promethium $Z = 61$ have zero stable isotopes: every candidate mass number is already claimed by a more stable even-$Z$ neighbor!).`,
+Notice why odd-odd nuclides are virtually absent above $\ce{^{14}_7N}$: along an **even-$A$ isobar** (fixed $A$, varying $Z$), the atomic mass $M(A, Z)$ splits into **two stacked parabolas** separated by $2\delta$ (a lower **even-even** parabola and an upper **odd-odd** parabola). Every odd-odd nuclide sits above at least one neighboring even-even nuclide and can lower its mass by $\beta^-$ or $\mathrm{EC}/\beta^+$ decay (e.g., $\ce{^{40}_{19}K}$ sits between $\ce{^{40}_{18}Ar}$ and $\ce{^{40}_{20}Ca}$ and decays to **both**). By contrast, along an **odd-$A$ isobar**, all nuclides lie on a **single parabola** ($\delta = 0$), leaving **only one** $\beta$-stable nuclide (explaining why technetium $Z = 43$ and promethium $Z = 61$ have zero stable isotopes: every candidate mass number is already occupied by a more stable even-$Z$ neighbor).`,
         },
         {
           id: 'chem-25-2-b3',
           heading: String.raw`3. Nuclear Magic Numbers, the Nuclear Shell Model, and the Island of Stability`,
           bodyTex: String.raw`Just as closed electronic shells ($2, 10, 18, 36, 54, 86$) produce inert noble gases, nuclei with specific **magic numbers** of protons or neutrons exhibit extraordinary binding energies, elevated natural abundances, unusually low neutron-capture cross-sections, and large jumps in nucleon separation energy:
 $$\text{Magic numbers:} \quad Z \text{ or } N \in \{2,\;8,\;20,\;28,\;50,\;82,\;126\}$$
-Nuclides with **both** $Z$ and $N$ magic are **doubly magic** and exceptionally stable: $\ce{^4_2He}$ ($2, 2$), $\ce{^{16}_8O}$ ($8, 8$), $\ce{^{40}_{20}Ca}$ ($20, 20$), $\ce{^{48}_{20}Ca}$ ($20, 28$), and $\ce{^{208}_{82}Pb}$ ($82, 126$, the heaviest stable nuclide in the universe!). Maria Goeppert Mayer and J. Hans D. Jensen (1963 Nobel Prize) explained all magic numbers above $20$ by introducing strong **nuclear spin-orbit coupling** ($\mathbf{L}\cdot\mathbf{S}$), which lowers high-angular-momentum $j = \ell + \dfrac{1}{2}$ subshells into the shell below.
+Nuclides with **both** $Z$ and $N$ magic are **doubly magic** and exceptionally stable: $\ce{^4_2He}$ ($2, 2$), $\ce{^{16}_8O}$ ($8, 8$), $\ce{^{40}_{20}Ca}$ ($20, 20$), $\ce{^{48}_{20}Ca}$ ($20, 28$), and $\ce{^{208}_{82}Pb}$ ($82, 126$, the heaviest stable nuclide). Maria Goeppert Mayer and J. Hans D. Jensen (1963 Nobel Prize) explained all magic numbers above $20$ by introducing strong **nuclear spin-orbit coupling** ($\mathbf{L}\cdot\mathbf{S}$), which lowers high-angular-momentum $j = \ell + \dfrac{1}{2}$ subshells into the shell below.
 
 **Nucleon Separation Energy:** The energy required to pluck one neutron from $\,{}^{A}_{Z}\mathrm{X}$ (the nuclear analog of ionization energy) is:
 $$S_n({}^{A}_{Z}\mathrm{X}) = \left[m({}^{A-1}_{Z}\mathrm{X}) + m_n - m({}^{A}_{Z}\mathrm{X})\right]c^2$$
@@ -272,8 +272,8 @@ $S_n$ peaks sharply at magic $N$ and plummets abruptly at $N + 1$. Extrapolating
           promptTex: String.raw`For each radioactive nuclide, calculate $\dfrac{N}{Z}$, identify its position relative to the band of stability, and predict its primary decay mode: (a) $\ce{^{14}_6C}$, (b) $\ce{^{18}_9F}$, (c) $\ce{^{90}_{38}Sr}$, and (d) $\ce{^{212}_{84}Po}$.`,
           stepsNote: String.raw`Compare $\dfrac{N}{Z}$ to $1.0$ for $Z \le 20$, to $\approx 1.25\text{ to }1.30$ near $Z = 38$, and check $Z > 82$ for heavy $\alpha$ emitters.`,
           solutionTex: String.raw`- (a) **$\ce{^{14}_6C}$** ($Z = 6, N = 8 \implies \dfrac{N}{Z} = 1.33 > 1.0$): Above the band (neutron-rich) $\implies$ **$\beta^-$ emission** to stable odd-odd $\ce{^{14}_7N}$ ($\dfrac{N}{Z} = 1.00$).
-- (b) **$\ce{^{18}_9F}$** ($Z = 9, N = 9$, odd-odd): Although $\dfrac{N}{Z} = 1.00$, odd-odd pairing destabilizes $\ce{^{18}_9F}$ relative to even-even $\ce{^{18}_8O}$ ($Z = 8$ magic!) $\implies$ **$\beta^+$ emission ($96.9\%$) / $\mathrm{EC}$ ($3.1\%$)** to $\ce{^{18}_8O}$.
-- (c) **$\ce{^{90}_{38}Sr}$** ($Z = 38, N = 52 \implies \dfrac{N}{Z} = 1.37$, above stable $\ce{^{88}_{38}Sr}$ at $N = 50$ magic): Neutron-rich fission product $\implies$ **$\beta^-$ emission** ($\to \ce{^{90}_{39}Y} \xrightarrow{\beta^-} \ce{^{90}_{40}Zr}$, where $N = 50$ magic!).
+- (b) **$\ce{^{18}_9F}$** ($Z = 9, N = 9$, odd-odd): Although $\dfrac{N}{Z} = 1.00$, odd-odd pairing destabilizes $\ce{^{18}_9F}$ relative to even-even $\ce{^{18}_8O}$ ($Z = 8$ magic) $\implies$ **$\beta^+$ emission ($96.9\%$) / $\mathrm{EC}$ ($3.1\%$)** to $\ce{^{18}_8O}$.
+- (c) **$\ce{^{90}_{38}Sr}$** ($Z = 38, N = 52 \implies \dfrac{N}{Z} = 1.37$, above stable $\ce{^{88}_{38}Sr}$ at $N = 50$ magic): Neutron-rich fission product $\implies$ **$\beta^-$ emission** ($\to \ce{^{90}_{39}Y} \xrightarrow{\beta^-} \ce{^{90}_{40}Zr}$, where $N = 50$ is magic).
 - (d) **$\ce{^{212}_{84}Po}$** ($Z = 84 > 82$, $N = 128$): Heavy nucleus just $2$ protons and $2$ neutrons above doubly magic $\ce{^{208}_{82}Pb}$ $\implies$ ultra-fast **$\alpha$ decay** ($t_{1/2} = 299\;\mathrm{ns}$) directly to $\ce{^{208}_{82}Pb}$.`,
         },
         {
@@ -285,15 +285,15 @@ $S_n$ peaks sharply at magic $N$ and plummets abruptly at $N + 1$. Extrapolating
           solutionTex: String.raw`(a) Parity classification:
 - $\ce{^{40}_{18}Ar}$ ($18p, 22n$): **even-even**
 - $\ce{^{40}_{19}K}$ ($19p, 21n$): **odd-odd** (elevated on the upper mass parabola)
-- $\ce{^{40}_{20}Ca}$ ($20p, 20n$): **even-even** (doubly magic!)
+- $\ce{^{40}_{20}Ca}$ ($20p, 20n$): **even-even** (doubly magic)
 
 (b) Disintegration $Q$-values from $\ce{^{40}_{19}K}$:
 - **To $\ce{^{40}_{20}Ca}$ ($\beta^-$):**
 $$Q_{\beta^-} = (39.963998 - 39.962591)(931.494) = +1.311\;\mathrm{MeV} > 0 \quad (89.28\%\text{ branch})$$
 - **To $\ce{^{40}_{18}Ar}$ ($\mathrm{EC}$ and $\beta^+$):**
 $$Q_{\mathrm{EC}} = (39.963998 - 39.962383)(931.494) = +1.504\;\mathrm{MeV} > 0 \quad (10.72\%\text{ branch})$$
-$$Q_{\beta^+} = 1.504 - 1.022 = +0.482\;\mathrm{MeV} > 0 \quad (\text{tiny } 0.001\%\text{ }\beta^+\text{ branch})$$
-Neither $\ce{^{40}_{18}Ar}$ nor $\ce{^{40}_{20}Ca}$ can decay into the other by a single $\beta$ step because odd-odd $\ce{^{40}_{19}K}$ sits higher in mass between them, creating an insurmountable energy barrier!`,
+$$Q_{\beta^+} = 1.504 - 1.022 = +0.482\;\mathrm{MeV} > 0 \quad (\text{minor } 0.001\%\text{ }\beta^+\text{ branch})$$
+Neither $\ce{^{40}_{18}Ar}$ nor $\ce{^{40}_{20}Ca}$ can decay into the other by a single $\beta$ step because odd-odd $\ce{^{40}_{19}K}$ sits higher in mass between them, creating an insurmountable energy barrier.`,
         },
         {
           id: 'chem-25-2-ex3',
@@ -321,10 +321,10 @@ Just as the ionization energy drops sharply from noble-gas $\ce{Ne}$ to alkali-m
           promptTex: String.raw`Which of the following nuclides are **doubly magic**, which are **singly magic**, and which are **neither**: (a) $\ce{^{48}_{20}Ca}$, (b) $\ce{^{120}_{50}Sn}$, (c) $\ce{^{56}_{26}Fe}$, (d) $\ce{^{208}_{82}Pb}$, and (e) $\ce{^{132}_{50}Sn}$?`,
           hintTex: String.raw`Check both $Z$ and $N = A - Z$ against $\{2, 8, 20, 28, 50, 82, 126\}$.`,
           solutionTex: String.raw`- (a) $\ce{^{48}_{20}Ca}$ ($Z = 20, N = 28$): **Doubly magic**.
-- (b) $\ce{^{120}_{50}Sn}$ ($Z = 50, N = 70$): **Singly magic** ($Z = 50$; tin has $10$ stable isotopes, the most of any element!).
+- (b) $\ce{^{120}_{50}Sn}$ ($Z = 50, N = 70$): **Singly magic** ($Z = 50$; tin has $10$ stable isotopes, the most of any element).
 - (c) $\ce{^{56}_{26}Fe}$ ($Z = 26, N = 30$): **Neither** (even-even near the binding-energy peak, though not magic).
 - (d) $\ce{^{208}_{82}Pb}$ ($Z = 82, N = 126$): **Doubly magic**.
-- (e) $\ce{^{132}_{50}Sn}$ ($Z = 50, N = 82$): **Doubly magic** (short-lived neutron-rich fission fragment with huge shell stabilization).`,
+- (e) $\ce{^{132}_{50}Sn}$ ($Z = 50, N = 82$): **Doubly magic** (short-lived neutron-rich fission fragment with strong shell stabilization).`,
         },
         {
           id: 'chem-25-2-pp2',
@@ -348,12 +348,12 @@ Collecting terms in $Z$:
 $$Z\!\left(\dfrac{2 a_C}{A^{1/3}} + \dfrac{8 a_A}{A}\right) = 4 a_A + 0.782 \implies Z_{\mathrm{opt}}(A) = \dfrac{4 a_A + 0.782}{\dfrac{8 a_A}{A} + \dfrac{2 a_C}{A^{1/3}}} \approx \dfrac{\dfrac{A}{2}}{1 + \dfrac{a_C}{4 a_A} A^{2/3}} = \dfrac{A}{2 + 0.0150\,A^{2/3}}$$
 Evaluating the exact expression (including the $0.782\;\mathrm{MeV}$ $n\text{-}H$ mass difference):
 - At $A = 40$: $Z_{\mathrm{opt}} = \dfrac{95.58}{4.740 + 0.416} = 18.5 \approx 19\text{ to }20$ ($\dfrac{N}{Z} \approx 1.0\text{ to }1.1$).
-- At $A = 208$: $Z_{\mathrm{opt}} = \dfrac{95.58}{0.9115 + 0.2400} = 83.0 \approx 82\text{ to }83$ ($\dfrac{N}{Z} = \dfrac{126}{82} = 1.54$, reproducing the upward bend of the band of stability!).`,
+- At $A = 208$: $Z_{\mathrm{opt}} = \dfrac{95.58}{0.9115 + 0.2400} = 83.0 \approx 82\text{ to }83$ ($\dfrac{N}{Z} = \dfrac{126}{82} = 1.54$, reproducing the upward bend of the band of stability).`,
         },
       ],
       formulaSheet: [
         {
-          name: 'Optimal Band-of-Stability Charge $Z_{\mathrm{opt}}(A)$',
+          name: String.raw`Optimal Band-of-Stability Charge $Z_{\mathrm{opt}}(A)$`,
           formulaTex: String.raw`Z_{\mathrm{opt}}(A) \approx \dfrac{A}{2 + 0.0150\,A^{2/3}}`,
           conditionNote: String.raw`Gives $\dfrac{N}{Z} \approx 1$ for light nuclei and curves upward to $\dfrac{N}{Z} \approx 1.54$ near $A = 208$ due to Coulomb repulsion.`,
         },
@@ -402,7 +402,7 @@ Evaluating the exact expression (including the $0.782\;\mathrm{MeV}$ $n\text{-}H
         {
           id: 'chem-25-3-b1',
           heading: String.raw`1. First-Order Decay Kinetics, Activity Units, and Branching Decay`,
-          bodyTex: String.raw`Each unstable nucleus has a constant decay probability per unit time $\lambda$ (**decay constant**), independent of temperature, pressure, or chemical state (except tiny $< 0.1\%$ electron-density shifts in $\mathrm{EC}$ of light atoms like $\ce{^7Be}$):
+          bodyTex: String.raw`Each unstable nucleus has a constant decay probability per unit time $\lambda$ (**decay constant**), independent of temperature, pressure, or chemical state (except minute $< 0.1\%$ electron-density shifts in $\mathrm{EC}$ of light atoms like $\ce{^7Be}$):
 $$-\dfrac{dN}{dt} = \lambda N \implies N(t) = N_0 e^{-\lambda t}, \qquad \mathcal{A}(t) = \lambda N(t) = \mathcal{A}_0 e^{-\lambda t}$$
 $$\ln\!\left(\dfrac{N_0}{N(t)}\right) = \ln\!\left(\dfrac{\mathcal{A}_0}{\mathcal{A}(t)}\right) = \lambda t = \dfrac{\ln 2}{t_{1/2}}\,t, \qquad t_{1/2} = \dfrac{\ln 2}{\lambda} \approx \dfrac{0.69315}{\lambda}, \qquad \tau = \dfrac{1}{\lambda} = \dfrac{t_{1/2}}{\ln 2}$$
 
@@ -425,7 +425,7 @@ $$t_{\max} = \dfrac{\ln(\lambda_2 / \lambda_1)}{\lambda_2 - \lambda_1}$$
 Three kinetic regimes govern all parent-daughter systems:
 1. **Secular Equilibrium ($\lambda_2 \gg \lambda_1$, i.e., $t_{1/2,1} \gg t_{1/2,2}$):** For $t \gg t_{1/2,2}$, $e^{-\lambda_2 t} \to 0$ and $\dfrac{\lambda_2}{\lambda_2 - \lambda_1} \to 1$, so **daughter activity locks identically equal to parent activity**:
 $$\mathcal{A}_2(t) \approx \mathcal{A}_1(t) \implies \dfrac{N_2}{N_1} \approx \dfrac{\lambda_1}{\lambda_2} = \dfrac{t_{1/2,2}}{t_{1/2,1}}$$
-Example: In undisturbed uranium ore, every daughter from $\ce{^{238}U}$ through $\ce{^{226}Ra}$ and $\ce{^{222}Rn}$ has the exact same activity!
+Example: In undisturbed uranium ore, every daughter from $\ce{^{238}U}$ through $\ce{^{226}Ra}$ and $\ce{^{222}Rn}$ exhibits the same activity.
 2. **Transient Equilibrium ($\lambda_2 > \lambda_1$, moderately shorter-lived daughter):** For $t \gg t_{1/2,2}$, $e^{-\lambda_2 t} \to 0$ while $\dfrac{\lambda_2}{\lambda_2 - \lambda_1} > 1$, so daughter activity decays at the **parent's half-life** at a constant elevated ratio (multiplied by branching yield $f$ if branched):
 $$\dfrac{\mathcal{A}_2(t)}{\mathcal{A}_1(t)} \longrightarrow f\,\dfrac{\lambda_2}{\lambda_2 - \lambda_1} = f\,\dfrac{t_{1/2,1}}{t_{1/2,1} - t_{1/2,2}}$$
 Example: Hospital $\ce{^{99}Mo}$ ($65.94\;\mathrm{h}$) / $\ce{^{99m}Tc}$ ($6.007\;\mathrm{h}$) "moly cow" generators regenerate fresh $\ce{^{99m}Tc}$ daily.
@@ -440,7 +440,7 @@ $$t = \dfrac{t_{1/2}}{\ln 2}\ln\!\left(\dfrac{\mathcal{A}_0}{\mathcal{A}_t}\righ
 High-precision archaeology calibrates raw radiocarbon ages against **dendrochronology** (tree rings) and corrects for industrial fossil-fuel dilution (**Suess effect**) and $1950\text{s}$ nuclear bomb testing.
 
 **2. Geological $\ce{^{238}U}/\ce{^{206}Pb}$ Dating ($t_{1/2} = 4.468 \times 10^9\;\mathrm{yr}$):**
-Zircon crystals ($\ce{ZrSiO4}$) readily incorporate $\ce{U^{4+}}$ while completely rejecting $\ce{Pb^{2+}}$ during magma crystallization ($N_{\ce{Pb}}(0) = 0$). Because intermediate daughters have tiny half-lives compared to $\ce{^{238}U}$, every decayed $\ce{^{238}U}$ atom rapidly becomes one $\ce{^{206}Pb}$ atom ($N_{\ce{U},0} = N_{\ce{U}}(t) + N_{\ce{Pb}}(t)$):
+Zircon crystals ($\ce{ZrSiO4}$) readily incorporate $\ce{U^{4+}}$ while completely rejecting $\ce{Pb^{2+}}$ during magma crystallization ($N_{\ce{Pb}}(0) = 0$). Because intermediate daughters have negligible half-lives compared to $\ce{^{238}U}$, every decayed $\ce{^{238}U}$ atom rapidly becomes one $\ce{^{206}Pb}$ atom ($N_{\ce{U},0} = N_{\ce{U}}(t) + N_{\ce{Pb}}(t)$):
 $$t = \dfrac{t_{1/2}}{\ln 2}\ln\!\left(1 + \dfrac{N_{\ce{Pb}}}{N_{\ce{U}}}\right)$$
 
 **3. Branched $\ce{^{40}K}/\ce{^{40}Ar}$ Dating ($t_{1/2} = 1.248 \times 10^9\;\mathrm{yr}$):**
@@ -454,7 +454,7 @@ $$t = \dfrac{1}{\lambda_{\mathrm{tot}}}\ln\!\left(1 + \dfrac{1}{f_{\mathrm{EC}}}
           number: '25.3.1',
           title: String.raw`Radiocarbon ($\ce{^{14}C}$) Archaeological Age and Zircon $\ce{^{238}U}/\ce{^{206}Pb}$ Rock Dating`,
           promptTex: String.raw`(a) An ancient wooden beam displays a $\ce{^{14}C}$ specific activity of $8.20\;\mathrm{dpm\cdot g^{-1}\;C}$ vs. $15.3\;\mathrm{dpm\cdot g^{-1}\;C}$ in living wood ($t_{1/2} = 5730\;\mathrm{yr}$). Calculate the wood's age. (b) An igneous zircon crystal contains $0.350\;\mathrm{mg}$ of radiogenic $\ce{^{206}Pb}$ per $1.00\;\mathrm{mg}$ of remaining $\ce{^{238}U}$ ($t_{1/2} = 4.468 \times 10^9\;\mathrm{yr}$). Compute its crystallization age.`,
-          stepsNote: String.raw`In (b), ALWAYS convert the mass ratio to an **atom (mole) ratio** using molar masses $206$ vs. $238\;\mathrm{g\cdot mol^{-1}}$ before inserting into the logarithm.`,
+          stepsNote: String.raw`In (b), *always* convert the mass ratio to an **atom (mole) ratio** using molar masses $206$ vs. $238\;\mathrm{g\cdot mol^{-1}}$ before inserting into the logarithm.`,
           solutionTex: String.raw`(a) Decay constant $\lambda = \dfrac{\ln 2}{5730\;\mathrm{yr}} = 1.2097 \times 10^{-4}\;\mathrm{yr^{-1}}$:
 $$t = \dfrac{1}{1.2097 \times 10^{-4}\;\mathrm{yr^{-1}}}\ln\!\left(\dfrac{15.3}{8.20}\right) = \dfrac{0.6237}{1.2097 \times 10^{-4}} = 5156\;\mathrm{yr}$$
 
@@ -476,7 +476,7 @@ $$m = \dfrac{1.154 \times 10^{13}}{6.022 \times 10^{23}}\,(98.906\;\mathrm{g}) =
 
 (b) In $\mathrm{h^{-1}}$: $\lambda_1 = \dfrac{\ln 2}{65.94} = 0.01051\;\mathrm{h^{-1}}$ and $\lambda_2 = \dfrac{\ln 2}{6.007} = 0.1154\;\mathrm{h^{-1}}$:
 $$t_{\max} = \dfrac{\ln(0.1154 / 0.01051)}{0.1154 - 0.01051} = \dfrac{2.396}{0.1049} = 22.8\;\mathrm{h}$$
-(conveniently matching a once-daily morning hospital elution!).
+(matching a once-daily hospital elution schedule).
 - Single-path transient equilibrium ratio: $\dfrac{\lambda_2}{\lambda_2 - \lambda_1} = \dfrac{0.1154}{0.1049} = 1.100$.
 - Accounting for the real $f = 0.876$ branching fraction of $\ce{^{99}Mo}$ to $\ce{^{99m}Tc}$: $\dfrac{\mathcal{A}_2}{\mathcal{A}_1} = (0.876)(1.100) = 0.964$.`,
         },
@@ -501,7 +501,7 @@ $$t = \dfrac{1}{5.554 \times 10^{-10}\;\mathrm{yr^{-1}}}\ln\!\left(1 + \dfrac{0.
           promptTex: String.raw`(a) What fraction of an initial $\ce{^{131}I}$ sample ($t_{1/2} = 8.02\;\mathrm{d}$) remains after $24.06\;\mathrm{d}$? (b) Compute the specific activity (in $\mathrm{Bq\cdot g^{-1}}$ and $\mathrm{Ci\cdot g^{-1}}$) of pure $\ce{^{226}Ra}$ ($t_{1/2} = 1600\;\mathrm{yr}$, $M = 226.0\;\mathrm{g\cdot mol^{-1}}$).`,
           hintTex: String.raw`Notice $24.06\;\mathrm{d}$ is an exact integer multiple of $t_{1/2}$; in (b), convert $1600\;\mathrm{yr}$ to seconds using $3.1557 \times 10^7\;\mathrm{s\cdot yr^{-1}}$.`,
           solutionTex: String.raw`- (a) $n = \dfrac{24.06}{8.02} = 3$ half-lives $\implies \dfrac{N}{N_0} = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8} = 0.125$ ($12.5\%$).
-- (b) $\lambda = \dfrac{\ln 2}{1600 \times 3.1557 \times 10^7\;\mathrm{s}} = 1.373 \times 10^{-11}\;\mathrm{s^{-1}}$; $\mathcal{A}_{\mathrm{sp}} = \dfrac{(1.373 \times 10^{-11})(6.022 \times 10^{23})}{226.0} = 3.66 \times 10^{10}\;\mathrm{Bq\cdot g^{-1}} \approx 0.99\;\mathrm{Ci\cdot g^{-1}}$ (the historical origin of the curie!).`,
+- (b) $\lambda = \dfrac{\ln 2}{1600 \times 3.1557 \times 10^7\;\mathrm{s}} = 1.373 \times 10^{-11}\;\mathrm{s^{-1}}$; $\mathcal{A}_{\mathrm{sp}} = \dfrac{(1.373 \times 10^{-11})(6.022 \times 10^{23})}{226.0} = 3.66 \times 10^{10}\;\mathrm{Bq\cdot g^{-1}} \approx 0.99\;\mathrm{Ci\cdot g^{-1}}$ (the historical origin of the curie).`,
         },
         {
           id: 'chem-25-3-pp2',
@@ -514,7 +514,7 @@ $$t = \dfrac{1}{5.554 \times 10^{-10}\;\mathrm{yr^{-1}}}\ln\!\left(1 + \dfrac{0.
 $$\dfrac{N_{\ce{Ra}}}{N_{\ce{U}}} = \dfrac{t_{1/2,\ce{Ra}}}{t_{1/2,\ce{U}}} = \dfrac{1600}{4.468 \times 10^9} = 3.581 \times 10^{-7}$$
 Mass of $\ce{^{226}Ra}$ per $1.00 \times 10^6\;\mathrm{g}$ of $\ce{^{238}U}$:
 $$m_{\ce{Ra}} = (1.00 \times 10^6\;\mathrm{g})(3.581 \times 10^{-7})\!\left(\dfrac{226.0}{238.0}\right) = 0.340\;\mathrm{g} = 340\;\mathrm{mg}$$
-(explaining why Marie and Pierre Curie had to process tons of pitchblende ore to isolate fractions of a gram of radium!).`,
+(explaining why Marie and Pierre Curie had to process metric tons of pitchblende ore to isolate fractions of a gram of radium).`,
         },
         {
           id: 'chem-25-3-pp3',
@@ -578,7 +578,7 @@ Converting $\Delta m$ into energy via Einstein's mass-energy relation $\mathrm{B
 $$1\;\mathrm{u} \equiv 931.494\;\mathrm{MeV} = 1.49242 \times 10^{-10}\;\mathrm{J}, \qquad 1\;\mathrm{MeV\cdot event^{-1}} \equiv 9.6485 \times 10^7\;\mathrm{kJ\cdot mol^{-1}}$$
 Similarly, for any nuclear reaction $\text{Reactants} \to \text{Products}$, the reaction **$Q$-value** (exothermic when $Q > 0$) can be calculated identically either from **atomic mass loss** or from **net gain in total binding energy**:
 $$Q = \left(\sum m_{\mathrm{reactants}} - \sum m_{\mathrm{products}}\right)c^2 = \sum \mathrm{BE}_{\mathrm{products}} - \sum \mathrm{BE}_{\mathrm{reactants}}$$
-This directly parallels chemical thermodynamics (more tightly bound products release energy), except nuclear binding energies are $\sim 10^6$ times larger than covalent bond enthalpies!`,
+This directly parallels chemical thermodynamics (more tightly bound products release energy), except nuclear binding energies are $\sim 10^6$ times larger than covalent bond enthalpies.`,
         },
         {
           id: 'chem-25-4-b2',
@@ -601,9 +601,9 @@ $$\begin{array}{llll}
 \end{array}$$
 
 **Three Structural Features of the Curve:**
-1. **Steep Light-Element Ascent ($A < 20$):** Small nuclei have a high fraction of exposed surface nucleons with unsaturated strong-force bonds; fusing light nuclei increases $\dfrac{\mathrm{BE}}{A}$ dramatically (e.g., $\ce{^2H + ^3H -> ^4He + n}$ jumps from $\sim 2.1$ to $7.07\;\mathrm{MeV/nucleon}$!). Sharp local peaks appear at tightly bound $\alpha$-cluster nuclei ($\ce{^4He}$, $\ce{^{12}C}$, $\ce{^{16}O}$).
+1. **Steep Light-Element Ascent ($A < 20$):** Small nuclei have a high fraction of exposed surface nucleons with unsaturated strong-force bonds; fusing light nuclei increases $\dfrac{\mathrm{BE}}{A}$ substantially (e.g., $\ce{^2H + ^3H -> ^4He + n}$ rises from $\sim 2.1$ to $7.07\;\mathrm{MeV/nucleon}$). Sharp local peaks appear at tightly bound $\alpha$-cluster nuclei ($\ce{^4He}$, $\ce{^{12}C}$, $\ce{^{16}O}$).
 2. **Broad Iron-Group Peak ($A \approx 56\text{ to }62$):** $\ce{^{62}_{28}Ni}$ ($8.795\;\mathrm{MeV/nucleon}$) and $\ce{^{56}_{26}Fe}$ ($8.790\;\mathrm{MeV/nucleon}$, the endpoint of stellar exothermic fusion) sit at maximum nuclear binding stability.
-3. **Gradual Heavy-Element Decline ($A > 62$):** Long-range $Z^2$ Coulomb repulsion pulls $\dfrac{\mathrm{BE}}{A}$ steadily down to $7.59\;\mathrm{MeV/nucleon}$ at $\ce{^{235}U}$. Splitting one $\ce{^{235}U}$ into two $A \approx 118$ fragments climbs by $\sim 0.85\;\mathrm{MeV/nucleon} \times 235 \approx 200\;\mathrm{MeV}$ per fission!`,
+3. **Gradual Heavy-Element Decline ($A > 62$):** Long-range $Z^2$ Coulomb repulsion pulls $\dfrac{\mathrm{BE}}{A}$ steadily down to $7.59\;\mathrm{MeV/nucleon}$ at $\ce{^{235}U}$. Splitting one $\ce{^{235}U}$ into two $A \approx 118$ fragments climbs by $\sim 0.85\;\mathrm{MeV/nucleon} \times 235 \approx 200\;\mathrm{MeV}$ per fission.`,
         },
         {
           id: 'chem-25-4-b3',
@@ -617,7 +617,7 @@ with standard empirical coefficients $a_V = 15.75\;\mathrm{MeV}$, $a_S = 17.80\;
 4. **Asymmetry term ($-a_A \dfrac{(A - 2Z)^2}{A}$):** Pauli-exclusion penalty whenever $N \neq Z$ (because excess neutrons must occupy higher-energy quantum states).
 5. **Pairing term ($\pm \delta$):** Spin-pairing bonus for even-even nuclei and penalty for odd-odd nuclei.
 
-Across nearly all nuclei with $A \ge 20$, this five-term formula reproduces experimental binding energies within $< 1\%$ (deviations pinpoint the magic shell closures of Section 25.2!).`,
+Across nearly all nuclei with $A \ge 20$, this five-term formula reproduces experimental binding energies within $< 1\%$ (deviations pinpoint the magic shell closures of Section 25.2).`,
         },
       ],
       workedExamples: [
@@ -652,7 +652,7 @@ $$Q_{\mathrm{molar}} = (17.589\;\mathrm{MeV})(9.6485 \times 10^7\;\mathrm{kJ\cdo
 - $\mathrm{BE}(\ce{^3_1H}) = (1.007825 + 2(1.008665) - 3.016049)(931.494) = 8.482\;\mathrm{MeV}$
 - $\mathrm{BE}(\ce{^4_2He}) = 28.296\;\mathrm{MeV}$, $\mathrm{BE}(\ce{^1_0n}) = 0$
 $$Q = \sum \mathrm{BE}_{\mathrm{prod}} - \sum \mathrm{BE}_{\mathrm{react}} = (28.296 + 0) - (2.224 + 8.482) = 17.59\;\mathrm{MeV}$$
-Both routes agree identically!`,
+Both routes agree identically.`,
         },
         {
           id: 'chem-25-4-ex3',
@@ -669,7 +669,7 @@ Both routes agree identically!`,
 
 Summing all five contributions:
 $$\mathrm{BE}_{\mathrm{SEMF}} = 882.00 - 260.54 - 120.80 - 6.77 + 1.49 = 495.38\;\mathrm{MeV} \quad \left(\dfrac{\mathrm{BE}}{A} = 8.846\;\mathrm{MeV/nucleon}\right)$$
-This matches the experimental $492.26\;\mathrm{MeV}$ to within **$+0.63\%$**!`,
+This matches the experimental $492.26\;\mathrm{MeV}$ to within **$+0.63\%$**.`,
         },
       ],
       practiceProblems: [
@@ -682,7 +682,7 @@ This matches the experimental $492.26\;\mathrm{MeV}$ to within **$+0.63\%$**!`,
           hintTex: String.raw`Divide molar energy release by reactant molar mass in grams.`,
           solutionTex: String.raw`- Methane combustion: $\dfrac{890.4\;\mathrm{kJ}}{16.04\;\mathrm{g}} = 55.5\;\mathrm{kJ\cdot g^{-1}}$.
 - $\mathrm{D\text{-}T}$ fusion: $\dfrac{1.697 \times 10^9\;\mathrm{kJ}}{5.030\;\mathrm{g}} = 3.37 \times 10^8\;\mathrm{kJ\cdot g^{-1}}$.
-- Ratio: $\dfrac{3.37 \times 10^8}{55.5} = 6.08 \times 10^6$ (more than six million times higher energy per gram!).`,
+- Ratio: $\dfrac{3.37 \times 10^8}{55.5} = 6.08 \times 10^6$ (more than six million times higher energy per gram).`,
         },
         {
           id: 'chem-25-4-pp2',
@@ -706,7 +706,7 @@ This matches the experimental $492.26\;\mathrm{MeV}$ to within **$+0.63\%$**!`,
 $$Q = \left(\sum Z_i - \sum Z_f\right) m(\ce{^1H}) c^2 + \left(\sum N_i - \sum N_f\right) m_n c^2 - \sum \mathrm{BE}_i + \sum \mathrm{BE}_f$$
 Because $\sum Z_i = \sum Z_f$ and $\sum N_i = \sum N_f$ (even in reactions without $\beta$ conversion), the first two parentheses vanish identically, leaving:
 $$Q = \sum \mathrm{BE}_{\mathrm{products}} - \sum \mathrm{BE}_{\mathrm{reactants}}$$
-(In $\beta$ decay where $n \leftrightarrow p$, the tiny $(m_n - m(\ce{^1H}))c^2 = +0.782\;\mathrm{MeV}$ term adds to the binding-energy difference.)`,
+(In $\beta$ decay where $n \leftrightarrow p$, the small $(m_n - m(\ce{^1H}))c^2 = +0.782\;\mathrm{MeV}$ term adds to the binding-energy difference.)`,
         },
       ],
       formulaSheet: [
@@ -752,7 +752,7 @@ $$Q = \sum \mathrm{BE}_{\mathrm{products}} - \sum \mathrm{BE}_{\mathrm{reactants
 
 For two positively charged nuclei $(Z_1, A_1)$ and $(Z_2, A_2)$ to touch and react, the projectile must overcome or tunnel through the electrostatic **Coulomb barrier** at touching distance $R_1 + R_2 = R_0(A_1^{1/3} + A_2^{1/3})$:
 $$V_C = \dfrac{Z_1 Z_2 e^2}{4\pi\varepsilon_0 (R_1 + R_2)} = \dfrac{1.440\,Z_1 Z_2}{R_1 + R_2\;(\mathrm{fm})}\;\mathrm{MeV}$$
-Whereas heavy-ion fusion requires particle accelerators delivering hundreds of $\mathrm{MeV}$, **neutral neutrons ($Z_1 = 0$) experience $V_C = 0$** and enter even heavy uranium nuclei effortlessly at room-temperature **thermal kinetic energy** ($E_{\mathrm{th}} \approx \dfrac{3}{2} k_B T \approx 0.025\;\mathrm{eV}$)!`,
+Whereas heavy-ion fusion requires particle accelerators delivering hundreds of $\mathrm{MeV}$, **neutral neutrons ($Z_1 = 0$) experience $V_C = 0$** and enter even heavy uranium nuclei readily at room-temperature **thermal kinetic energy** ($E_{\mathrm{th}} \approx \dfrac{3}{2} k_B T \approx 0.025\;\mathrm{eV}$).`,
         },
         {
           id: 'chem-25-5-b2',
@@ -765,7 +765,7 @@ $$\ce{^{238}_{92}U + ^1_0n -> ^{239}_{92}U ->[\beta^-][23.5\;\mathrm{min}] ^{239
 **Controlling a Chain Reaction:** Define the **effective neutron multiplication factor $k_{\mathrm{eff}}$** (average neutrons from one fission causing a subsequent fission): $k_{\mathrm{eff}} < 1$ (**subcritical**, dies out), $k_{\mathrm{eff}} = 1$ (**critical**, steady power), $k_{\mathrm{eff}} > 1$ (**supercritical**, exponential rise).
 - **Moderator ($\ce{H2O}$, $\ce{D2O}$, graphite):** Elastic collisions with low-mass nuclei slow fast $2\;\mathrm{MeV}$ neutrons down to $0.025\;\mathrm{eV}$ thermal energies where the $\ce{^{235}U}$ fission cross-section is $\sim 500\times$ larger (note $\ce{D2O}$ absorbs far fewer neutrons than $\ce{H2O}$, enabling natural-uranium reactors without enrichment).
 - **Control Rods ($\ce{^{10}B}$, $\ce{Cd}$, $\ce{Hf}$):** High neutron-capture cross-section absorbers moved in/out to maintain $k_{\mathrm{eff}} = 1.000$.
-- **Delayed Neutrons ($\approx 0.65\%$):** Emitted $0.2\text{ to }55\;\mathrm{s}$ after fission by $\beta^-$-decaying fission products; without them, prompt neutron lifetimes ($\sim 10^{-4}\;\mathrm{s}$) would make mechanical reactor control impossible!`,
+- **Delayed Neutrons ($\approx 0.65\%$):** Emitted $0.2\text{ to }55\;\mathrm{s}$ after fission by $\beta^-$-decaying fission products; without them, prompt neutron lifetimes ($\sim 10^{-4}\;\mathrm{s}$) would make mechanical reactor control impossible.`,
         },
         {
           id: 'chem-25-5-b3',
@@ -788,7 +788,7 @@ where $n$ is ion density, $T$ is plasma temperature, and $\tau_E$ is energy conf
           promptTex: String.raw`(a) Write full balanced nuclear equations for $\ce{^{27}_{13}Al}(\alpha, n)?$ and $\ce{^{238}_{92}U}(n, \gamma)?$. (b) Calculate the touching Coulomb barrier $V_C$ (in $\mathrm{MeV}$, using $R_0 = 1.25\;\mathrm{fm}$) for $\mathrm{D\text{-}T}$ fusion ($\ce{^2_1H + ^3_1H}$) vs. oganesson synthesis ($\ce{^{48}_{20}Ca + ^{249}_{98}Cf}$).`,
           stepsNote: String.raw`Use $R_1 + R_2 = 1.25(A_1^{1/3} + A_2^{1/3})\;\mathrm{fm}$ and $V_C = \dfrac{1.440\,Z_1 Z_2}{R_1 + R_2}\;\mathrm{MeV}$.`,
           solutionTex: String.raw`(a) Balanced transmutations:
-- $\ce{^{27}_{13}Al + ^4_2He -> ^{30}_{15}P + ^1_0n}$ (the 1934 Joliot-Curie synthesis of the first artificial radionuclide!).
+- $\ce{^{27}_{13}Al + ^4_2He -> ^{30}_{15}P + ^1_0n}$ (the 1934 Joliot-Curie synthesis of the first artificial radionuclide).
 - $\ce{^{238}_{92}U + ^1_0n -> ^{239}_{92}U + \gamma}$ (radiative neutron capture).
 
 (b) Touching Coulomb barriers:
@@ -798,7 +798,7 @@ $$V_C(\mathrm{D\text{-}T}) = \dfrac{1.440(1)(1)}{3.378} = 0.426\;\mathrm{MeV}$$
 - **$\ce{^{48}_{20}Ca + ^{249}_{98}Cf}$ ($Z_1 = 20, Z_2 = 98, A_1 = 48, A_2 = 249$):**
 $$R_1 + R_2 = 1.25(48^{1/3} + 249^{1/3}) = 1.25(3.634 + 6.291) = 12.41\;\mathrm{fm}$$
 $$V_C(\mathrm{Og}) = \dfrac{1.440(20)(98)}{12.41} = 227.5\;\mathrm{MeV}$$
-Synthesizing oganesson requires a beam energy $> 530\times$ higher than the $\mathrm{D\text{-}T}$ barrier!`,
+Synthesizing oganesson requires a beam energy $> 530\times$ higher than the $\mathrm{D\text{-}T}$ barrier.`,
         },
         {
           id: 'chem-25-5-ex2',
@@ -815,14 +815,14 @@ $$N_{\mathrm{fiss}} = \dfrac{2.618 \times 10^{14}\;\mathrm{J}}{3.204 \times 10^{
 
 3. Mass of $\ce{^{235}U}$ consumed per day:
 $$m(\ce{^{235}U}) = \dfrac{8.171 \times 10^{24}}{6.022 \times 10^{23}\;\mathrm{mol^{-1}}}\,(0.23504\;\mathrm{kg\cdot mol^{-1}}) = 3.19\;\mathrm{kg\cdot d^{-1}}$$
-A single $1.00\;\mathrm{GW_e}$ reactor runs an entire metropolis on just $3.19\;\mathrm{kg}$ of fissioned $\ce{^{235}U}$ per day (equivalent to $\sim 9{,}000\;\mathrm{tonnes}$ of coal per day!).`,
+A single $1.00\;\mathrm{GW_e}$ reactor supplies a major metropolitan region on $3.19\;\mathrm{kg}$ of fissioned $\ce{^{235}U}$ per day (equivalent to $\sim 9{,}000\;\mathrm{tonnes}$ of coal per day).`,
         },
         {
           id: 'chem-25-5-ex3',
           number: '25.5.3',
           title: String.raw`Solar $p\text{-}p$ Chain Mass-Conversion Rate and Hydrogen Consumption`,
           promptTex: String.raw`The Sun radiates electromagnetic power $L_\odot = 3.828 \times 10^{26}\;\mathrm{W}$ via the net $p\text{-}p$ fusion reaction $4\,\ce{^1_1H} \to \ce{^4_2He} + 2\,e^+ + 2\,\nu_e$ ($m(\ce{^1_1H}) = 1.007825\;\mathrm{u}$, $m(\ce{^4_2He}) = 4.002603\;\mathrm{u}$). Calculate (a) the fraction of hydrogen mass converted to energy, (b) the total mass converted to energy every second, and (c) the total mass of hydrogen fused per second.`,
-          stepsNote: String.raw`Remember that the $2$ positrons annihilate with $2$ electrons inside the Sun, so neutral atomic mass difference $4 m(\ce{^1H}) - m(\ce{^4He})$ gives the exact total energy including annihilation!`,
+          stepsNote: String.raw`Remember that the $2$ positrons annihilate with $2$ electrons inside the Sun, so the neutral atomic mass difference $4 m(\ce{^1H}) - m(\ce{^4He})$ gives the exact total energy including annihilation.`,
           solutionTex: String.raw`(a) Mass loss per $\ce{^4He}$ formed:
 $$\Delta m = 4(1.007825) - 4.002603 = 0.028697\;\mathrm{u} \implies Q = (0.028697)(931.494) = 26.73\;\mathrm{MeV}$$
 Fractional mass-to-energy conversion efficiency:
@@ -844,7 +844,7 @@ Even burning $600\;\text{million metric tons}$ of hydrogen every second, the Sun
           difficulty: 'Foundational',
           promptTex: String.raw`Identify the missing nuclide or particle in each induced nuclear reaction: (a) $\ce{^{10}_5B}(n, \alpha)?$, (b) $\ce{^{232}_{90}Th} + \ce{^1_0n} \to ? \xrightarrow{\beta^-} \ce{^{233}_{91}Pa} \xrightarrow{\beta^-} ?$ (thorium fuel breeding), and (c) $\ce{^{209}_{83}Bi + ^{54}_{24}Cr -> ^{262}_{107}Bh + ?}$.`,
           hintTex: String.raw`Conserve total $A$ and total $Z$ across every arrow.`,
-          solutionTex: String.raw`- (a) $\ce{^{10}_5B + ^1_0n -> ^4_2He + ^7_3Li}$ (the exact reaction powering boron neutron control rods and detectors!).
+          solutionTex: String.raw`- (a) $\ce{^{10}_5B + ^1_0n -> ^4_2He + ^7_3Li}$ (the nuclear capture reaction used in boron neutron control rods and detectors).
 - (b) $\ce{^{233}_{90}Th}$, which double-$\beta^-$ decays to fissile **$\ce{^{233}_{92}U}$**.
 - (c) $A$: $209 + 54 - 262 = 1$, $Z$: $83 + 24 - 107 = 0 \implies$ **$\ce{^1_0n}$** ($1$ neutron).`,
         },
@@ -868,9 +868,9 @@ Even burning $600\;\text{million metric tons}$ of hydrogen every second, the Sun
 $$v_1 = \dfrac{1 - A}{1 + A}\,v_0 \implies \dfrac{E_1}{E_0} = \left(\dfrac{v_1}{v_0}\right)^2 = \dfrac{(A - 1)^2}{(A + 1)^2}$$
 Therefore, the maximum fractional energy transferred to the moderator nucleus is:
 $$\dfrac{\Delta E_{\max}}{E_0} = 1 - \dfrac{(A - 1)^2}{(A + 1)^2} = \dfrac{(A^2 + 2A + 1) - (A^2 - 2A + 1)}{(A + 1)^2} = \dfrac{4A}{(A + 1)^2}$$
-- **$\ce{^1H}$ ($A = 1$):** $\dfrac{4(1)}{4} = 1.00$ ($100\%$ max energy loss per collision, ideal moderator!).
+- **$\ce{^1H}$ ($A = 1$):** $\dfrac{4(1)}{4} = 1.00$ ($100\%$ maximum energy loss per collision, making light hydrogen an ideal moderator).
 - **$\ce{^{12}C}$ ($A = 12$):** $\dfrac{48}{169} = 0.284$ ($28.4\%$).
-- **$\ce{^{238}U}$ ($A = 238$):** $\dfrac{952}{57{,}121} = 0.0167$ (only $1.67\%$; neutrons bounce off heavy nuclei like ping-pong balls off bowling balls!).`,
+- **$\ce{^{238}U}$ ($A = 238$):** $\dfrac{952}{57{,}121} = 0.0167$ (only $1.67\%$; neutrons scatter nearly elastically off heavy nuclei with minimal kinetic-energy transfer).`,
         },
       ],
       formulaSheet: [
@@ -936,7 +936,7 @@ where $\mathrm{HVL}$ is the **half-value layer** (thickness reducing intensity b
 $$D = \dfrac{\Delta E_{\mathrm{abs}}}{m_{\mathrm{tissue}}}, \qquad 1\;\text{gray}\;(\mathrm{Gy}) = 1\;\mathrm{J\cdot kg^{-1}} = 100\;\mathrm{rad}$$
 2. **Equivalent Dose ($H$):** Multiplies absorbed dose by a dimensionless **radiation weighting factor $w_R$** reflecting biological track damage ($w_R = 1$ for $\beta^\pm, \gamma, \text{X-rays}$; $w_R = 5\text{ to }20$ for neutrons; $w_R = 20$ for high-$\mathrm{LET}$ $\alpha$ particles):
 $$H = w_R\,D, \qquad 1\;\text{sievert}\;(\mathrm{Sv}) = 100\;\mathrm{rem}$$
-Thus an external $\alpha$ source is harmlessly stopped by skin, whereas an **ingested or inhaled** $\alpha$ emitter (such as $\ce{^{222}Rn}$ daughters in lungs or $\ce{^{210}Po}$) inflicts $20\times$ the biological damage per gray! Average natural background dose is $\approx 2.4\text{ to }3.1\;\mathrm{mSv\cdot yr^{-1}}$ (dominated by indoor $\ce{^{222}Rn}$ gas, cosmic rays, terrestrial $\ce{^{40}K}$, and medical scans).
+Thus an external $\alpha$ source is stopped by the epidermal layer of skin, whereas an **ingested or inhaled** $\alpha$ emitter (such as $\ce{^{222}Rn}$ daughters in pulmonary tissue or $\ce{^{210}Po}$) inflicts $20\times$ the biological damage per gray. Average natural background dose is $\approx 2.4\text{ to }3.1\;\mathrm{mSv\cdot yr^{-1}}$ (dominated by indoor $\ce{^{222}Rn}$ gas, cosmic rays, terrestrial $\ce{^{40}K}$, and medical imaging).
 
 **Indirect Free-Radical Damage:** Because living cells are $\sim 70\%$ water, ionizing tracks primarily ionize $\ce{H2O}$ to generate destructive **hydroxyl radicals ($\ce{\cdot OH}$)** and **hydrated electrons ($\ce{e^-_{aq}}$)**:
 $$\ce{H2O ->[\text{ionizing}] H2O^+ + e^-}, \qquad \ce{H2O^+ + H2O -> H3O^+ + \cdot OH}$$
@@ -981,7 +981,7 @@ $$x = \dfrac{\ln(I_0 / I)}{\mu} = \dfrac{\ln(100)}{0.5545\;\mathrm{cm^{-1}}} = \
           solutionTex: String.raw`(a) Absorbed dose:
 $$D = \dfrac{0.050\;\mathrm{J}}{1.00\;\mathrm{kg}} = 0.050\;\mathrm{Gy} = 5.0\;\mathrm{rad}$$
 - **(i) $\gamma$-rays ($w_R = 1$):** $H = (1)(0.050\;\mathrm{Gy}) = 0.050\;\mathrm{Sv} = 50\;\mathrm{mSv} = 5.0\;\mathrm{rem}$.
-- **(ii) Internal $\alpha$-particles ($w_R = 20$):** $H = (20)(0.050\;\mathrm{Gy}) = 1.00\;\mathrm{Sv} = 100\;\mathrm{rem}$ (twenty times higher biological harm for the exact same absorbed energy!).
+- **(ii) Internal $\alpha$-particles ($w_R = 20$):** $H = (20)(0.050\;\mathrm{Gy}) = 1.00\;\mathrm{Sv} = 100\;\mathrm{rem}$ (twentyfold greater biological damage for the same absorbed dose).
 
 (b) Effective half-life of $\ce{^{131}I}$ in the thyroid:
 $$t_{\mathrm{eff}} = \dfrac{(8.02\;\mathrm{d})(138\;\mathrm{d})}{8.02\;\mathrm{d} + 138\;\mathrm{d}} = \dfrac{1106.8}{146.02} = 7.58\;\mathrm{d}$$
@@ -998,7 +998,7 @@ $$E_\gamma = m_e c^2 = (0.00054858\;\mathrm{u})(931.494\;\mathrm{MeV\cdot u^{-1}
 
 (b) Decay constant $\lambda = \dfrac{\ln 2}{109.77\;\mathrm{min}} = 6.3145 \times 10^{-3}\;\mathrm{min^{-1}}$:
 $$\mathcal{A}_0 = \mathcal{A}_t\,e^{+\lambda t} = (370\;\mathrm{MBq})\,e^{(6.3145 \times 10^{-3})(165)} = (370)(2.8346) = 1.05 \times 10^3\;\mathrm{MBq} = 1.05\;\mathrm{GBq}$$
-Nearly two-thirds of the cyclotron's $\ce{^{18}F}$ decays en route, explaining why PET cyclotrons must sit close to imaging hospitals!`,
+Nearly two-thirds of the cyclotron-produced $\ce{^{18}F}$ decays in transit, explaining why PET cyclotrons must be sited close to clinical imaging facilities.`,
         },
       ],
       practiceProblems: [
@@ -1020,7 +1020,7 @@ Nearly two-thirds of the cyclotron's $\ce{^{18}F}$ decays en route, explaining w
           promptTex: String.raw`(a) How many half-value layers ($\mathrm{HVL}$) reduce a $\gamma$ beam to $\dfrac{1}{32}$ of its initial intensity? (b) Tritiated water ($\ce{HTO}$) has physical half-life $t_{\mathrm{phys}} = 12.32\;\mathrm{yr}$ ($4500\;\mathrm{d}$) but biological water-turnover half-life $t_{\mathrm{biol}} = 10.0\;\mathrm{d}$ in humans. Compute $t_{\mathrm{eff}}$ and explain how forcing extra fluid intake lowers internal radiation dose.`,
           hintTex: String.raw`Note $32 = 2^5$, and apply $\dfrac{1}{t_{\mathrm{eff}}} = \dfrac{1}{t_{\mathrm{phys}}} + \dfrac{1}{t_{\mathrm{biol}}}$.`,
           solutionTex: String.raw`- (a) $\left(\dfrac{1}{2}\right)^n = \dfrac{1}{32} = \left(\dfrac{1}{2}\right)^5 \implies n = 5\;\mathrm{HVL}$.
-- (b) $t_{\mathrm{eff}} = \dfrac{(4500)(10.0)}{4500 + 10.0} = 9.98\;\mathrm{d}$. Because biological excretion is $450\times$ faster than physical decay, drinking abundant water cuts $t_{\mathrm{biol}}$ (e.g., to $4\;\mathrm{d}$), reducing total internal radiation dose proportionally!`,
+- (b) $t_{\mathrm{eff}} = \dfrac{(4500)(10.0)}{4500 + 10.0} = 9.98\;\mathrm{d}$. Because biological excretion is $450\times$ faster than physical decay, increasing fluid intake shortens $t_{\mathrm{biol}}$ (e.g., to $4\;\mathrm{d}$), reducing total internal radiation dose proportionally.`,
         },
         {
           id: 'chem-25-6-pp3',
@@ -1034,7 +1034,7 @@ $$\dfrac{1}{t_{\mathrm{eff}}} = \dfrac{1}{t_{\mathrm{phys}}} + \dfrac{1}{t_{\mat
 
 (b) Cumulative nuclear disintegrations delivered inside the organ from $t = 0$ to $\infty$:
 $$N_{\mathrm{decays}} = \int_0^\infty \lambda_{\mathrm{phys}} N(t)\,dt = \int_0^\infty \mathcal{A}_0 e^{-\lambda_{\mathrm{eff}} t}\,dt = \left[-\dfrac{\mathcal{A}_0}{\lambda_{\mathrm{eff}}} e^{-\lambda_{\mathrm{eff}} t}\right]_0^\infty = \dfrac{\mathcal{A}_0}{\lambda_{\mathrm{eff}}} = \dfrac{\mathcal{A}_0\,t_{\mathrm{eff}}}{\ln 2}$$
-Thus the total radiation dose delivered to an organ is directly proportional to **$t_{\mathrm{eff}}$**, not $t_{\mathrm{phys}}$ alone!`,
+Thus the total radiation dose delivered to an organ is directly proportional to **$t_{\mathrm{eff}}$**, not $t_{\mathrm{phys}}$ alone.`,
         },
       ],
       formulaSheet: [

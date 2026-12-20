@@ -37,7 +37,7 @@ Because all six strong acids appear identically strong as $\ce{H3O+}$ in water, 
         {
           id: 'chem-16-1-b2',
           heading: '2. Water Autoionization ($K_w$), Temperature Shift, and the $\\mathrm{pH}$ Scale',
-          bodyTex: String.raw`Pure liquid water conducts a tiny electrical current because two water molecules exchange a proton in **autoionization**:
+          bodyTex: String.raw`Pure liquid water conducts a minute electrical current because two water molecules exchange a proton in **autoionization**:
 $$2\ce{H2O(l) <=> H3O+(aq) + OH-(aq)}, \qquad K_w = a_{\ce{H3O+}} a_{\ce{OH-}} \approx [\ce{H3O+}][\ce{OH-}]$$
 Sørensen's logarithmic **$\mathrm{pH}$ scale** compresses $14+$ orders of magnitude of hydronium activity into a convenient numeric range:
 $$\mathrm{pH} \equiv -\log_{10} a_{\ce{H3O+}} \approx -\log_{10}[\ce{H3O+}], \qquad \mathrm{pOH} \equiv -\log_{10}[\ce{OH-}], \qquad \mathrm{pH} + \mathrm{pOH} = \mathrm{p}K_w$$
@@ -876,7 +876,7 @@ Delocalizing the negative charge of $\ce{C6H5O-}$ onto the ortho and para ring c
 $$\Delta\Delta H_{\mathrm{ion}}^\circ = \Delta\mathrm{BDE} + \Delta\mathrm{EA} + \Delta(\Delta_{\mathrm{hyd}} H^\circ(\ce{X-})) - \Delta(\Delta_{\mathrm{hyd}} H^\circ(\ce{HX}))$$
 $$= (570 - 432) + (-328 - (-349)) + (-504 - (-363)) - (-30)$$
 $$= +138 + 21 - 141 + 30 = +48\;\mathrm{kJ\cdot mol^{-1}}$$
-Even though the tiny $\ce{F-}$ ion is hydrated $141\;\mathrm{kJ\cdot mol^{-1}}$ more strongly than $\ce{Cl-}$, the exceptionally strong $\ce{H-F}$ bond ($+138\;\mathrm{kJ\cdot mol^{-1}}$), smaller electron affinity of $\ce{F}$ ($+21\;\mathrm{kJ\cdot mol^{-1}}$), and strong $\ce{HF\cdots H2O}$ hydrogen bonding ($+30\;\mathrm{kJ\cdot mol^{-1}}$) leave $\ce{HF}$ enthalpically $48\;\mathrm{kJ\cdot mol^{-1}}$ less favorable to ionize. Furthermore, the tiny $\ce{F-}$ ion orders surrounding water tightly ($\Delta S_{\mathrm{ion}}^\circ(\ce{HF}) \approx -88\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$, contributing $+26\;\mathrm{kJ\cdot mol^{-1}}$ to $-T\Delta S^\circ$), firmly making $\ce{HF}$ a weak acid ($\mathrm{p}K_a = +3.17$).`,
+Even though the small $\ce{F-}$ ion is hydrated $141\;\mathrm{kJ\cdot mol^{-1}}$ more strongly than $\ce{Cl-}$, the exceptionally strong $\ce{H-F}$ bond ($+138\;\mathrm{kJ\cdot mol^{-1}}$), smaller electron affinity of $\ce{F}$ ($+21\;\mathrm{kJ\cdot mol^{-1}}$), and strong $\ce{HF\cdots H2O}$ hydrogen bonding ($+30\;\mathrm{kJ\cdot mol^{-1}}$) leave $\ce{HF}$ enthalpically $48\;\mathrm{kJ\cdot mol^{-1}}$ less favorable to ionize. Furthermore, the compact $\ce{F-}$ ion orders surrounding water tightly ($\Delta S_{\mathrm{ion}}^\circ(\ce{HF}) \approx -88\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$, contributing $+26\;\mathrm{kJ\cdot mol^{-1}}$ to $-T\Delta S^\circ$), firmly making $\ce{HF}$ a weak acid ($\mathrm{p}K_a = +3.17$).`,
         },
       ],
       formulaSheet: [
@@ -897,7 +897,7 @@ Even though the tiny $\ce{F-}$ ion is hydrated $141\;\mathrm{kJ\cdot mol^{-1}}$ 
         },
       ],
       commonMistakes: [
-        String.raw`Assuming $\ce{HF}$ is a strong acid because fluorine is the most electronegative element; $\ce{HF}$ is weak ($K_a = 6.8 \times 10^{-4}$) due to its huge $\mathrm{BDE}$ and unfavorable hydration entropy of $\ce{F-}$.`,
+        String.raw`Assuming $\ce{HF}$ is a strong acid because fluorine is the most electronegative element; $\ce{HF}$ is weak ($K_a = 6.8 \times 10^{-4}$) due to its high $\mathrm{BDE}$ and unfavorable hydration entropy of $\ce{F-}$.`,
         String.raw`Treating $\ce{H3PO3}$ as triprotic and $\ce{H3PO2}$ as triprotic; $\ce{P-H}$ hydrogens are non-acidic, making them diprotic and monoprotic respectively.`,
         String.raw`Predicting $\ce{Me3N}$ to be the strongest methylamine base in water; reduced cation hydration makes secondary $\ce{Me2NH}$ the strongest aqueous base.`,
       ],
@@ -980,7 +980,7 @@ Because $\ce{H2F+}$ is an extraordinarily potent proton donor and $\ce{SbF6-}$ w
 (b) $\ce{HgF2(s) + BeI2(s) <=> BeF2(s) + HgI2(s)}$`,
           stepsNote: String.raw`Classify every cation and anion as hard or soft; reactions proceed spontaneously toward hard-hard plus soft-soft pairings.`,
           solutionTex: String.raw`**(a) $\ce{LiI + CsF <=> LiF + CsI}$:**
-- $\ce{Li+}$ (tiny, hard) + $\ce{F-}$ (tiny, hard) forms a **hard-hard** pair ($\ce{LiF}$).
+- $\ce{Li+}$ (small, hard) + $\ce{F-}$ (small, hard) forms a **hard-hard** pair ($\ce{LiF}$).
 - $\ce{Cs+}$ (large, softer) + $\ce{I-}$ (large, soft) forms a **soft-soft** pair ($\ce{CsI}$).
 Therefore the equilibrium lies strongly **to the right** ($K > 1$, $\Delta H^\circ \approx -134\;\mathrm{kJ\cdot mol^{-1}}$).
 

@@ -215,9 +215,9 @@ $$\gamma_{\mathrm{SV}} = \gamma_{\mathrm{SL}} + \gamma_{\mathrm{LV}}\cos\theta \
         {
           id: 'chem-12-2-b2',
           heading: '2. Curved Interfaces: Young-Laplace Pressure and Jurin’s Capillary Law',
-          bodyTex: String.raw`Because a curved liquid surface tries to contract to minimize area, the pressure inside the concave side of any curved interface MUST exceed the pressure outside. Expanding a spherical droplet of radius $R$ by $dR$ increases volume by $dV = 4\pi R^2\,dR$ and surface area by $dA = 8\pi R\,dR$. Equating mechanical pressure-volume work $\Delta P\,dV$ to surface creation work $\gamma\,dA$ yields the **Young-Laplace equation**:
+          bodyTex: String.raw`Because a curved liquid surface contracts to minimize interfacial area, the pressure on the concave side of any curved interface *must* exceed the pressure on the convex side. Expanding a spherical droplet of radius $R$ by $dR$ increases volume by $dV = 4\pi R^2\,dR$ and surface area by $dA = 8\pi R\,dR$. Equating mechanical pressure-volume work $\Delta P\,dV$ to surface creation work $\gamma\,dA$ yields the **Young-Laplace equation**:
 $$\Delta P\,(4\pi R^2\,dR) = \gamma\,(8\pi R\,dR) \implies \Delta P = P_{\mathrm{in}} - P_{\mathrm{out}} = \dfrac{2\gamma}{R}$$
-*(For a thin-walled **soap bubble** in air, there are TWO air-liquid surfaces, inner and outer, so $dA = 16\pi R\,dR$ and $\Delta P_{\mathrm{bubble}} = \dfrac{4\gamma}{R}$.)*
+*(For a thin-walled **soap bubble** in air, there are two air-liquid surfaces, inner and outer, so $dA = 16\pi R\,dR$ and $\Delta P_{\mathrm{bubble}} = \dfrac{4\gamma}{R}$.)*
 
 Inside a narrow cylindrical capillary of radius $r$, a spherical meniscus meeting the wall at contact angle $\theta$ has radius of curvature $R = \dfrac{r}{\cos\theta}$. The upward surface-tension force around the perimeter ($2\pi r\,\gamma\cos\theta$) balances the weight of the lifted liquid column ($\pi r^2 h\,\rho g$), yielding **Jurin's capillary-rise equation**:
 $$2\pi r\,\gamma\cos\theta = \pi r^2 h\,\rho g \implies h = \dfrac{2\gamma\cos\theta}{\rho g r}$$
@@ -262,7 +262,7 @@ Mercury is depressed $2.24\;\mathrm{cm}$ *below* the reservoir level with a conv
           stepsNote: String.raw`Apply $\Delta P = \dfrac{2\gamma}{R}$ for droplets and note $\Delta P \propto \dfrac{1}{R}$.`,
           solutionTex: String.raw`**(a) Cloud Droplet ($R = 1.00 \times 10^{-6}\;\mathrm{m}$):**
 $$\Delta P = \dfrac{2\gamma}{R} = \dfrac{2(7.28 \times 10^{-2}\;\mathrm{N\cdot m^{-1}})}{1.00 \times 10^{-6}\;\mathrm{m}} = 1.456 \times 10^5\;\mathrm{Pa} = \dfrac{1.456 \times 10^5}{101\,325} = 1.44\;\mathrm{atm}$$
-The total pressure inside a $1\;\mu\mathrm{m}$ droplet at sea level is nearly $2.44\;\mathrm{atm}$. (This high internal pressure elevates the vapor pressure of tiny droplets via the Kelvin equation, causing small droplets to evaporate and condense onto larger drops, a process called **Ostwald ripening**.)
+The total pressure inside a $1\;\mu\mathrm{m}$ droplet at sea level is nearly $2.44\;\mathrm{atm}$. (This high internal pressure elevates the vapor pressure of microscopic droplets via the Kelvin equation, causing small droplets to evaporate and condense onto larger drops, a process called **Ostwald ripening**.)
 
 **(b) Raindrop ($R = 1.00 \times 10^{-3}\;\mathrm{m}$):**
 $$\Delta P = \dfrac{2(7.28 \times 10^{-2})}{1.00 \times 10^{-3}} = 145.6\;\mathrm{Pa} = 1.44 \times 10^{-3}\;\mathrm{atm}$$
@@ -383,7 +383,7 @@ $$P_{\mathrm{under}} + \rho g h = P_0 \implies \rho g h = P_0 - P_{\mathrm{under
         {
           id: 'chem-12-3-b1',
           heading: '1. Dynamic Vapor Equilibrium, Heating Curves, and Trouton’s Rule',
-          bodyTex: String.raw`In a closed container at fixed temperature $T$, surface molecules with kinetic energy exceeding the cohesive barrier escape into the gas phase at a constant rate per unit area, while vapor molecules collide with the liquid and recondense at a rate proportional to vapor pressure $P$. When evaporation rate equals condensation rate, the system reaches **dynamic equilibrium** at the **equilibrium vapor pressure $P_{\mathrm{vap}}(T)$**. Crucially, $P_{\mathrm{vap}}(T)$ depends **only on temperature and intermolecular strength**, NOT on container volume or liquid mass (as long as both liquid and vapor remain present).
+          bodyTex: String.raw`In a closed container at fixed temperature $T$, surface molecules with kinetic energy exceeding the cohesive barrier escape into the gas phase at a constant rate per unit area, while vapor molecules collide with the liquid and recondense at a rate proportional to vapor pressure $P$. When evaporation rate equals condensation rate, the system reaches **dynamic equilibrium** at the **equilibrium vapor pressure $P_{\mathrm{vap}}(T)$**. Crucially, $P_{\mathrm{vap}}(T)$ depends **only on temperature and intermolecular strength**, *not* on container volume or liquid mass (as long as both liquid and vapor remain present).
 
 A liquid **boils** when $P_{\mathrm{vap}}(T)$ equals the external applied pressure $P_{\mathrm{ext}}$ (the **normal boiling point $T_b$** occurs at $P_{\mathrm{ext}} = 1\;\mathrm{atm} = 101.325\;\mathrm{kPa}$; the standard boiling point is at $1\;\mathrm{bar}$). Along a constant-pressure **heating curve**, supplying heat raises temperature within single-phase segments ($q = n C_{p,m}\Delta T$) and drives isothermal latent phase changes across horizontal plateaus:
 $$q_{\mathrm{fus}} = n\,\Delta_{\mathrm{fus}} H^\circ, \qquad q_{\mathrm{vap}} = n\,\Delta_{\mathrm{vap}} H^\circ, \qquad \Delta_{\mathrm{sub}} H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ$$
@@ -400,7 +400,7 @@ Deviations from $88\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ are diagnostic of mol
           heading: '2. The Clapeyron Equation and Clausius-Clapeyron Integration',
           bodyTex: String.raw`Along any coexistence curve separating two phases $\alpha$ and $\beta$ at equilibrium, their molar Gibbs energies remain identical ($G_{m,\alpha} = G_{m,\beta}$), so moving by $(dT, dP)$ along the boundary satisfies $dG_{m,\alpha} = dG_{m,\beta}$. Substituting the fundamental relation $dG_m = -S_m\,dT + V_m\,dP$ gives the exact **Clapeyron equation**:
 $$-S_{m,\alpha}\,dT + V_{m,\alpha}\,dP = -S_{m,\beta}\,dT + V_{m,\beta}\,dP \implies \dfrac{dP}{dT} = \dfrac{\Delta S_m}{\Delta V_m} = \dfrac{\Delta H_m}{T\,\Delta V_m}$$
-For **solid-liquid melting (fusion)**, $\Delta H_{\mathrm{fus}} > 0$ always, and $\Delta V_{\mathrm{fus}} = V_{m,\mathrm{liq}} - V_{m,\mathrm{sol}}$ is tiny, making fusion boundaries nearly vertical:
+For **solid-liquid melting (fusion)**, $\Delta H_{\mathrm{fus}} > 0$ always, and $\Delta V_{\mathrm{fus}} = V_{m,\mathrm{liq}} - V_{m,\mathrm{sol}}$ is small, making fusion boundaries nearly vertical:
 - **Normal substances ($\ce{CO2}$, $\ce{Ar}$, benzene):** Solid is denser than liquid ($\Delta V_{\mathrm{fus}} > 0 \implies \dfrac{dP}{dT} > 0$), so increasing pressure **raises** the melting point.
 - **Water (and $\ce{Bi}$, $\ce{Ga}$, $\ce{Si}$):** Ice is less dense than liquid water ($\Delta V_{\mathrm{fus}} = -1.63\;\mathrm{cm^3\cdot mol^{-1}} < 0 \implies \dfrac{dP}{dT} < 0$), so increasing pressure **lowers** the melting point.
 
@@ -418,9 +418,9 @@ $$F = C - P_{\mathrm{ph}} + 2$$
 For a pure substance ($C = 1$):
 - **Single-phase region ($P_{\mathrm{ph}} = 1 \implies F = 2$):** Both $T$ and $P$ can vary independently.
 - **Two-phase boundary line ($P_{\mathrm{ph}} = 2 \implies F = 1$):** Specifying $T$ fixes $P$ uniquely (e.g., vapor-pressure curve or fusion curve).
-- **Triple point ($P_{\mathrm{ph}} = 3 \implies F = 0$):** Solid, liquid, and gas coexist at ONE unique, invariant $(T_{\mathrm{tp}}, P_{\mathrm{tp}})$. (Water's triple point at $T_{\mathrm{tp}} = 273.16\;\mathrm{K}$, $P_{\mathrm{tp}} = 611.65\;\mathrm{Pa} = 0.00604\;\mathrm{atm}$ historically anchored the Kelvin scale.)
+- **Triple point ($P_{\mathrm{ph}} = 3 \implies F = 0$):** Solid, liquid, and gas coexist at *one* unique, invariant $(T_{\mathrm{tp}}, P_{\mathrm{tp}})$. (Water's triple point at $T_{\mathrm{tp}} = 273.16\;\mathrm{K}$, $P_{\mathrm{tp}} = 611.65\;\mathrm{Pa} = 0.00604\;\mathrm{atm}$ historically anchored the Kelvin scale.)
 
-The liquid-vapor coexistence line does NOT extend forever: it terminates abruptly at the **critical point $(T_c, P_c)$**, where liquid density drops to equal vapor density, the meniscus vanishes, $\gamma \to 0$, and $\Delta_{\mathrm{vap}} H^\circ \to 0$. Above both $T_c$ and $P_c$, the substance forms a **supercritical fluid** combining liquid-like solvent density with gas-like low viscosity and rapid diffusivity.
+The liquid-vapor coexistence line does *not* extend indefinitely: it terminates abruptly at the **critical point $(T_c, P_c)$**, where liquid density drops to equal vapor density, the meniscus vanishes, $\gamma \to 0$, and $\Delta_{\mathrm{vap}} H^\circ \to 0$. Above both $T_c$ and $P_c$, the substance forms a **supercritical fluid** combining liquid-like solvent density with gas-like low viscosity and rapid diffusivity.
 - **Carbon dioxide ($\ce{CO2}$):** Triple point at $(216.6\;\mathrm{K},\;5.11\;\mathrm{atm})$; critical point at $(304.2\;\mathrm{K},\;72.8\;\mathrm{atm})$. Because $P_{\mathrm{tp}} = 5.11\;\mathrm{atm} > 1\;\mathrm{atm}$, liquid $\ce{CO2}$ cannot exist at atmospheric pressure; dry ice sublimes directly at $194.7\;\mathrm{K}$ ($-78.5^\circ\mathrm{C}$). Mild supercritical $\ce{CO2}$ ($T_c = 31.1^\circ\mathrm{C}$) is widely used for green coffee decaffeination and dry cleaning.
 - **Water ($\ce{H2O}$):** Triple point at $(273.16\;\mathrm{K},\;0.00604\;\mathrm{atm})$; critical point at $(647.1\;\mathrm{K},\;217.7\;\mathrm{atm})$; negative ice $I_h$ fusion slope (and at gigapascal pressures, over $18$ denser high-pressure ice polymorphs with positive fusion slopes).`,
         },
@@ -479,7 +479,7 @@ $$\Delta_{\mathrm{vap}} H^\circ = (3600\;\mathrm{K})(8.3145\;\mathrm{J\cdot mol^
 $$\Delta_{\mathrm{sub}} H^\circ = (4500\;\mathrm{K})(8.3145\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}) = 37.42\;\mathrm{kJ\cdot mol^{-1}}$$
 By Hess's law at the triple point:
 $$\Delta_{\mathrm{fus}} H^\circ = \Delta_{\mathrm{sub}} H^\circ - \Delta_{\mathrm{vap}} H^\circ = 37.42 - 29.93 = 7.48\;\mathrm{kJ\cdot mol^{-1}}$$
-(Note why the sublimation curve is ALWAYS steeper than the vaporization curve at the triple point: $\Delta_{\mathrm{sub}} H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ > \Delta_{\mathrm{vap}} H^\circ$.)`,
+(Note why the sublimation curve is *always* steeper than the vaporization curve at the triple point: $\Delta_{\mathrm{sub}} H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ > \Delta_{\mathrm{vap}} H^\circ$.)`,
         },
       ],
       practiceProblems: [
@@ -735,10 +735,10 @@ $$\begin{array}{lllll}
 \hline
 \textbf{Solid Class} & \textbf{Lattice Units} & \textbf{Cohesive Force} & \textbf{Typical } T_m & \textbf{Key Physical Properties \& Examples} \\
 \hline
-\text{Molecular} & \text{Neutral molecules} & \text{IMFs } (1\text{–}40\;\mathrm{kJ\cdot mol^{-1}}) & \text{Low } (< 600\;\mathrm{K}) & \text{Soft, electrical insulators; } \ce{I2}, \text{ dry ice } \ce{CO2}, \text{ ice } \ce{H2O}, \text{ sucrose} \\
-\text{Metallic} & \text{Cations + } e^- \text{ sea} & \text{Metallic bonds } (70\text{–}850) & \text{Wide } (234\text{–}3695\;\mathrm{K}) & \text{Malleable, ductile, lustrous, high } \sigma_e, \kappa; \;\ce{Cu, Fe, W, Hg} \\
-\text{Ionic} & \text{Cations \& anions} & \text{Coulomb lattice } (600\text{–}4000) & \text{High } (800\text{–}3100\;\mathrm{K}) & \text{Hard, brittle, insulator (s), conductor (l/aq); } \ce{NaCl, MgO, CaF2} \\
-\text{Covalent network} & \text{Atoms} & \text{3D/2D covalent } (150\text{–}700) & \text{Very high } (> 1800\;\mathrm{K}) & \text{Extreme hardness, insoluble; diamond, } \ce{SiO2}, \ce{SiC}, \text{ graphite} \\
+\text{Molecular} & \text{Neutral molecules} & \text{IMFs } (1\text{ to }40\;\mathrm{kJ\cdot mol^{-1}}) & \text{Low } (< 600\;\mathrm{K}) & \text{Soft, electrical insulators; } \ce{I2}, \text{ dry ice } \ce{CO2}, \text{ ice } \ce{H2O}, \text{ sucrose} \\
+\text{Metallic} & \text{Cations + } e^- \text{ sea} & \text{Metallic bonds } (70\text{ to }850) & \text{Wide } (234\text{ to }3695\;\mathrm{K}) & \text{Malleable, ductile, lustrous, high } \sigma_e, \kappa; \;\ce{Cu, Fe, W, Hg} \\
+\text{Ionic} & \text{Cations \& anions} & \text{Coulomb lattice } (600\text{ to }4000) & \text{High } (800\text{ to }3100\;\mathrm{K}) & \text{Hard, brittle, insulator (s), conductor (l/aq); } \ce{NaCl, MgO, CaF2} \\
+\text{Covalent network} & \text{Atoms} & \text{3D/2D covalent } (150\text{ to }700) & \text{Very high } (> 1800\;\mathrm{K}) & \text{Extreme hardness, insoluble; diamond, } \ce{SiO2}, \ce{SiC}, \text{ graphite} \\
 \hline
 \end{array}$$
 
@@ -762,7 +762,7 @@ $$\begin{array}{llllll}
 \end{array}$$
 
 Two structural subtleties merit special care:
-1. **$\ce{CsCl}$ is NOT Body-Centered Cubic (BCC)** Although its unit cell has one ion at the corners and one ion at the body center, the corner ion ($\ce{Cl-}$) and center ion ($\ce{Cs+}$) are chemically *different*. Translation by $\left(\dfrac{1}{2}, \dfrac{1}{2}, \dfrac{1}{2}\right)$ does not map an ion onto an identical ion; hence $\ce{CsCl}$ is a **primitive (simple) cubic lattice** with a two-ion basis ($\ce{Cl-}$ at $(0,0,0)$ and $\ce{Cs+}$ at $\left(\dfrac{1}{2},\dfrac{1}{2},\dfrac{1}{2}\right)$) and $Z = 1$ formula unit per cell.
+1. **$\ce{CsCl}$ is *not* Body-Centered Cubic (BCC):** Although its unit cell has one ion at the corners and one ion at the body center, the corner ion ($\ce{Cl-}$) and center ion ($\ce{Cs+}$) are chemically *different*. Translation by $\left(\dfrac{1}{2}, \dfrac{1}{2}, \dfrac{1}{2}\right)$ does not map an ion onto an identical ion; hence $\ce{CsCl}$ is a **primitive (simple) cubic lattice** with a two-ion basis ($\ce{Cl-}$ at $(0,0,0)$ and $\ce{Cs+}$ at $\left(\dfrac{1}{2},\dfrac{1}{2},\dfrac{1}{2}\right)$) and $Z = 1$ formula unit per cell.
 2. **Ternary Perovskites ($\ce{ABO3}$, e.g. $\ce{CaTiO3}$, $\ce{BaTiO3}$):** Large $A$ cations occupy the $8$ cube corners ($8 \times \dfrac{1}{8} = 1$, $\mathrm{CN} = 12$), small high-charge $B$ cations occupy the body center ($1$, $\mathrm{CN} = 6$), and $\ce{O^{2-}}$ anions occupy the $6$ face centers ($6 \times \dfrac{1}{2} = 3$). Perovskite oxides and halide perovskites ($\ce{CH3NH3PbI3}$) underpin modern ferroelectrics, high-$T_c$ cuprate superconductors, and next-generation solar cells.`,
         },
         {
@@ -943,7 +943,7 @@ $$\dfrac{r_+}{r_-} = \sqrt{3} - 1 \approx 0.7321$$`,
         String.raw`Evaluate the **geometric structure factor** $F_{hkl} = \sum_j f_j e^{2\pi i(h x_j + k y_j + l z_j)}$ to derive exact **systematic absence (selection) rules** for SC, BCC, and FCC lattices.`,
         String.raw`Index an experimental cubic **powder X-ray diffraction (PXRD)** pattern from $\sin^2\theta$ ratios to identify the Bravais lattice, calculate $a$, and determine theoretical crystal density.`,
       ],
-      overviewTex: String.raw`How do chemists measure interatomic distances of $100\text{–}400\;\mathrm{pm}$ and map three-dimensional crystal structures down to sub-picometer precision? Because X-rays possess wavelengths ($\lambda \approx 50\text{–}200\;\mathrm{pm}$, e.g. $\mathrm{Cu}\;K_\alpha = 154.18\;\mathrm{pm}$) comparable to atomic spacings, a periodic crystal acts as a natural 3D diffraction grating. In this capstone section we formalize **Miller indices $(hkl)$**, derive **Bragg's diffraction condition**, and prove how destructive interference inside centered unit cells generates **systematic absences** that allow us to fingerprint SC, BCC, and FCC lattices directly from powder diffraction angles.`,
+      overviewTex: String.raw`How do chemists measure interatomic distances of $100\text{ to }400\;\mathrm{pm}$ and map three-dimensional crystal structures down to sub-picometer precision? Because X-rays possess wavelengths ($\lambda \approx 50\text{ to }200\;\mathrm{pm}$, e.g. $\mathrm{Cu}\;K_\alpha = 154.18\;\mathrm{pm}$) comparable to atomic spacings, a periodic crystal acts as a natural 3D diffraction grating. In this capstone section we formalize **Miller indices $(hkl)$**, derive **Bragg's diffraction condition**, and prove how destructive interference inside centered unit cells generates **systematic absences** that allow us to fingerprint SC, BCC, and FCC lattices directly from powder diffraction angles.`,
       lectureBlocks: [
         {
           id: 'chem-12-6-b1',
@@ -1099,7 +1099,7 @@ The ratio sequence $1:2:3:4$ matches both SC ($N = 1, 2, 3, 4$) and BCC ($N = 2,
 **(b) Resolving SC vs. BCC via Density:**
 - **Test BCC ($N = 2, 4, 6, 8$, $Z = 2$):**
 $$C_{\mathrm{BCC}} = \dfrac{0.11865}{2} = 0.059326 \implies a = \dfrac{154.18}{2\sqrt{0.059326}} = 316.5\;\mathrm{pm}$$
-$$\rho_{\mathrm{BCC}} = \dfrac{2(183.84)}{(6.02214 \times 10^{23})(3.165 \times 10^{-8})^3} = 19.26\;\mathrm{g\cdot cm^{-3}}\quad (\text{exact match to } 19.25\;\mathrm{g\cdot cm^{-3}}!)$$
+$$\rho_{\mathrm{BCC}} = \dfrac{2(183.84)}{(6.02214 \times 10^{23})(3.165 \times 10^{-8})^3} = 19.26\;\mathrm{g\cdot cm^{-3}}\quad (\text{experimental value: } 19.25\;\mathrm{g\cdot cm^{-3}})$$
 - **Test SC ($N = 1, 2, 3, 4$, $Z = 1$):** $a_{\mathrm{SC}} = 223.8\;\mathrm{pm}$ yields $\rho_{\mathrm{SC}} = 27.23\;\mathrm{g\cdot cm^{-3}}$ (ruled out).
 
 Therefore tungsten is **BCC** with $a = 316.5\;\mathrm{pm}$, and the four peaks index as **$(110)$, $(200)$, $(211)$, and $(220)$**.`,

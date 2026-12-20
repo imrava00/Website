@@ -583,7 +583,7 @@ This single exact equation generates every point of the titration curve ($0 \le 
           bodyTex: String.raw`When a diprotic acid $\ce{H2A}$ ($V_a, C_a$) is titrated with strong base ($C_b$, first equivalence volume $V_{\mathrm{eq1}} = \dfrac{C_a V_a}{C_b}$, second equivalence volume $V_{\mathrm{eq2}} = 2 V_{\mathrm{eq1}}$), five distinct landmarks emerge whenever $\mathrm{p}K_{a2} - \mathrm{p}K_{a1} \ge 4$:
 - **$V_b = 0$:** Pure $\ce{H2A}$ solved via $K_{a1}$ alone.
 - **$V_b = \dfrac{1}{2}V_{\mathrm{eq1}}$ (1st half-equivalence):** Equal moles of $\ce{H2A}$ and $\ce{HA-}$ give $\mathrm{pH} = \mathrm{p}K_{a1}$.
-- **$V_b = V_{\mathrm{eq1}}$ (1st equivalence):** Pure amphiprotic $\ce{HA-}$ gives $\mathrm{pH}_{\mathrm{eq1}} \approx \dfrac{\mathrm{p}K_{a1} + \mathrm{p}K_{a2}}{2}$ (or the exact amphiprotic square root if $K_{a1}$ is large or $C$ is tiny).
+- **$V_b = V_{\mathrm{eq1}}$ (1st equivalence):** Pure amphiprotic $\ce{HA-}$ gives $\mathrm{pH}_{\mathrm{eq1}} \approx \dfrac{\mathrm{p}K_{a1} + \mathrm{p}K_{a2}}{2}$ (or the exact amphiprotic square root if $K_{a1}$ is large or $C$ is very low).
 - **$V_b = \dfrac{3}{2}V_{\mathrm{eq1}}$ (2nd half-equivalence):** Equal moles of $\ce{HA-}$ and $\ce{A^{2-}}$ give $\mathrm{pH} = \mathrm{p}K_{a2}$.
 - **$V_b = 2 V_{\mathrm{eq1}}$ (2nd equivalence):** Diluted dibasic anion $[\ce{A^{2-}}]_{\mathrm{eq2}} = \dfrac{C_a V_a}{V_a + 2 V_{\mathrm{eq1}}}$ hydrolyzes via $K_{b1} = \dfrac{K_w}{K_{a2}}$.
 
@@ -922,7 +922,7 @@ Plotting $(V_a + V_b) \cdot 10^{\mathrm{pH} - \mathrm{p}K_w}$ vs. $V_b$ gives a 
         },
       ],
       commonMistakes: [
-        String.raw`Equating the indicator **endpoint** automatically with the stoichiometric **equivalence point**; choosing the wrong indicator introduces huge systematic error.`,
+        String.raw`Equating the indicator **endpoint** automatically with the stoichiometric **equivalence point**; choosing an inappropriate indicator introduces substantial systematic error.`,
         String.raw`Adding excessive indicator solution, which consumes measurable titrant and distorts the endpoint.`,
         String.raw`Forgetting the volume dilution factor $(V_a + V_b)$ in the post-equivalence Gran plot.`,
       ],

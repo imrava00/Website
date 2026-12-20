@@ -32,7 +32,7 @@ const chapter: ChemChapterGroup = {
       ],
       learningObjectives: [
         String.raw`Draw explicit curved-arrow electron flow ($2\;e^-$ full arrows) for $\mathrm{S_N2}$, $\mathrm{S_N1}$, $\mathrm{E2}$, and $\mathrm{E1}$ pathways, tracking orbital overlap ($\mathrm{HOMO}_{\mathrm{Nu}} \to \sigma^*_{\ce{C-X}}$ backside inversion and $180^\circ$ anti-periplanar $\sigma_{\ce{C-H}} \to \sigma^*_{\ce{C-X}}$ elimination).`,
-        String.raw`Predict major substitution vs. elimination products (including **Walden inversion**, **racemization**, **Wagner-Meerwein** carbocation rearrangements, **Zaitsev** vs. **Hofmann** regioselectivity, and cyclohexane trans-diaxial constraints) from substrate structure, nucleophile/base basicity, leaving group, and solvent.`,
+        String.raw`Predict major substitution vs. elimination products (including **Walden inversion**, **racemization**, **Wagner-Meerwein** carbocation rearrangements, **Zaitsev** vs. **Hofmann** regioselectivity, and cyclohexane *trans*-diaxial constraints) from substrate structure, nucleophile/base basicity, leaving group, and solvent.`,
         String.raw`Apply **Hammett linear free-energy relationships** ($\log_{10}\!\left(\dfrac{k_X}{k_H}\right) = \rho\sigma$) and **primary kinetic isotope effects** ($\dfrac{k_{\ce{H}}}{k_{\ce{D}}}$) to diagnose transition-state charge buildup and rate-determining $\ce{C-H}$ cleavage.`,
       ],
       overviewTex: String.raw`Saturated carbon atoms bonded to electronegative leaving groups ($\ce{R-X}$, where $\ce{X} = \ce{I}, \ce{Br}, \ce{Cl}, \ce{OTs}, \ce{OH2+}$) undergo two fundamental, competing reaction manifolds: **nucleophilic substitution** ($\mathrm{S_N2}$ and $\mathrm{S_N1}$) and **$\beta$-elimination** ($\mathrm{E2}$ and $\mathrm{E1}$). Every step is governed by rigorous **curved-arrow electron-pushing rules**: a double-headed curved arrow originates precisely at an electron-rich source (a lone pair or a bonding $\sigma$/$\pi$ pair) and terminates at the electrophilic acceptor atom or forming bond, simultaneously displacing a leaving group when carbon would otherwise exceed an octet.
@@ -142,9 +142,9 @@ $$\begin{array}{lllll}
 - **Product:** Concerted $\mathrm{S_N2}$ with $100\%$ Walden inversion gives **$(S)$-$2$-methylbutanenitrile** ($\ce{CH3CH(CN)CH2CH3}$).
 
 (b) **Substituted $4$-*tert*-butylcyclohexyl bromides + $\ce{NaOEt}/\ce{EtOH}$:**
-- The massive *tert*-butyl group is conformationally locked **equatorial** at $\mathrm{C}_4$.
-- In **cis-$1$-bromo-$4$-*tert*-butylcyclohexane**, $\ce{C1-Br}$ is **axial**, automatically $180^\circ$ *trans*-diaxial to the axial $\beta$-hydrogens on both $\mathrm{C}_2$ and $\mathrm{C}_6$. Three simultaneous curved arrows ($\ce{EtO-} \to \ce{H_{ax}}$, $\sigma_{\ce{C-H}} \to \pi_{\ce{C=C}}$, $\sigma_{\ce{C-Br}} \to \ce{Br-}$) execute **rapid $\mathrm{E2}$ elimination** to yield **$4$-*tert*-butylcyclohexene**.
-- In **trans-$1$-bromo-$4$-*tert*-butylcyclohexane**, $\ce{C1-Br}$ is locked **equatorial**; no $\beta$-hydrogen is anti-periplanar to $\ce{Br}$, and ring-flipping costs $> 20\;\mathrm{kJ\cdot mol^{-1}}$. Consequently, $\mathrm{E2}$ is slower by roughly $10^{2}\text{ to }10^{3}$-fold, and $\mathrm{S_N2}$ substitution (yielding *cis*-$4$-*tert*-butylcyclohexyl ethyl ether) competes significantly.`,
+- The bulky *tert*-butyl group is conformationally locked **equatorial** at $\mathrm{C}_4$.
+- In **\textit{cis}-$1$-bromo-$4$-\textit{tert}-butylcyclohexane**, $\ce{C1-Br}$ is **axial**, automatically $180^\circ$ *trans*-diaxial to the axial $\beta$-hydrogens on both $\mathrm{C}_2$ and $\mathrm{C}_6$. Three simultaneous curved arrows ($\ce{EtO-} \to \ce{H_{ax}}$, $\sigma_{\ce{C-H}} \to \pi_{\ce{C=C}}$, $\sigma_{\ce{C-Br}} \to \ce{Br-}$) execute **rapid $\mathrm{E2}$ elimination** to yield **$4$-\textit{tert}-butylcyclohexene**.
+- In **\textit{trans}-$1$-bromo-$4$-\textit{tert}-butylcyclohexane**, $\ce{C1-Br}$ is locked **equatorial**; no $\beta$-hydrogen is *anti*-periplanar to $\ce{Br}$, and ring-flipping costs $> 20\;\mathrm{kJ\cdot mol^{-1}}$. Consequently, $\mathrm{E2}$ is slower by roughly $10^{2}\text{ to }10^{3}$-fold, and $\mathrm{S_N2}$ substitution (yielding *cis*-$4$-*tert*-butylcyclohexyl ethyl ether) competes significantly.`,
         },
         {
           id: 'chem-ex-27-1-2',
@@ -199,7 +199,7 @@ The strongly electron-withdrawing nitro group stabilizes the negatively charged 
           number: '27.2',
           title: String.raw`Carbocation Rearrangement vs. Concerted $\mathrm{E2}$ Control`,
           difficulty: 'Standard',
-          promptTex: String.raw`When $3$-bromo-$2,2$-dimethylbutane ($\ce{(CH3)3C-CH(Br)CH3}$) is heated in neat ethanol ($\ce{EtOH}$), the major substitution product is **$2$-ethoxy-$2,3$-dimethylbutane**, NOT $3$-ethoxy-$2,2$-dimethylbutane. By contrast, heating the same bromide with $\ce{KO}t\text{-}\ce{Bu}$ in $t\text{-}\ce{BuOH}$ gives exclusively **$3,3$-dimethylbut-$1$-ene**. Write the curved-arrow steps explaining both outcomes.`,
+          promptTex: String.raw`When $3$-bromo-$2,2$-dimethylbutane ($\ce{(CH3)3C-CH(Br)CH3}$) is heated in neat ethanol ($\ce{EtOH}$), the major substitution product is **$2$-ethoxy-$2,3$-dimethylbutane**, *not* $3$-ethoxy-$2,2$-dimethylbutane. By contrast, heating the same bromide with $\ce{KO}t\text{-}\ce{Bu}$ in $t\text{-}\ce{BuOH}$ gives exclusively **$3,3$-dimethylbut-$1$-ene**. Write the curved-arrow steps explaining both outcomes.`,
           hintTex: String.raw`In neat $\ce{EtOH}$, ionization gives a $2^\circ$ carbocation adjacent to a quaternary carbon (capable of a $1,2$-methyl shift). With $\ce{KO}t\text{-}\ce{Bu}$, concerted $\mathrm{E2}$ bypasses the carbocation completely.`,
           solutionTex: String.raw`- **Neat $\ce{EtOH}$ ($\mathrm{S_N1}$ + Wagner-Meerwein shift):** (1) $\ce{C-Br}$ heterolysis yields the $2^\circ$ carbocation $\ce{(CH3)3C-\overset{+}{C}HCH3}$. (2) One $\ce{C-CH3}$ bonding pair on $\mathrm{C}_2$ migrates via a $1,2$-methyl shift into the empty $p$ orbital at $\mathrm{C}_3$, generating the far more stable $3^\circ$ carbocation $\ce{(CH3)2\overset{+}{C}-CH(CH3)2}$. (3) $\ce{EtOH}$ lone-pair capture followed by deprotonation produces **$2$-ethoxy-$2,3$-dimethylbutane**.
 - **$\ce{KO}t\text{-}\ce{Bu}$ ($\mathrm{E2}$):** Strong bulky base executes concerted three-arrow anti-periplanar $\beta$-deprotonation at the terminal methyl ($\mathrm{C}_1$) before ionization can occur, yielding **$3,3$-dimethylbut-$1$-ene** without skeletal rearrangement.`,
@@ -220,7 +220,7 @@ Derive the kinetic rate law for the two-step **$\mathrm{E1cb}$** mechanism (reve
    $$[\ce{Ar\overline{C}HCH2X}] = \dfrac{k_1}{k_{-1}}\dfrac{[\ce{ArCH2CH2X}][\ce{B-}]}{[\ce{BH}]} \implies r_{\mathrm{E1cb}} = \dfrac{k_1 k_2}{k_{-1}}\dfrac{[\ce{ArCH2CH2X}][\ce{B-}]}{[\ce{BH}]}.$$
 2. **Mechanistic assignment:**
    - **$\ce{X} = \ce{Br}$ ($\mathrm{E2}$):** Large primary KIE ($7.1$) proves $\ce{C-H}$ breaks in the RDS; zero $\ce{H/D}$ exchange rules out a reversible carbanion; moderate positive $\rho = +2.14$ indicates partial $\delta^-$ character in a concerted $\mathrm{E2}$ transition state.
-   - **$\ce{X} = \ce{F}$ (reversible $\mathrm{E1cb}$):** Rapid $\ce{H/D}$ exchange directly traps the carbanion intermediate; $\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 1.08$ proves $\ce{C-H}$ cleavage is NOT rate-determining (slow $\ce{C-F}$ cleavage is the RDS); large positive $\rho = +3.12$ confirms nearly full negative charge ($-1$) on the benzylic carbon prior to fluoride loss.`,
+   - **$\ce{X} = \ce{F}$ (reversible $\mathrm{E1cb}$):** Rapid $\ce{H/D}$ exchange directly traps the carbanion intermediate; $\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 1.08$ proves $\ce{C-H}$ cleavage is *not* rate-determining (slow $\ce{C-F}$ cleavage is the RDS); large positive $\rho = +3.12$ confirms nearly full negative charge ($-1$) on the benzylic carbon prior to fluoride loss.`,
         },
       ],
       formulaSheet: [
@@ -243,7 +243,7 @@ Derive the kinetic rate law for the two-step **$\mathrm{E1cb}$** mechanism (reve
       commonMistakes: [
         String.raw`Drawing an $\mathrm{S_N2}$ reaction on a tertiary ($3^\circ$) alkyl halide; backside approach to a $3^\circ$ carbon is sterically inaccessible, so $3^\circ$ halides react only via $\mathrm{E2}$, $\mathrm{S_N1}$, or $\mathrm{E1}$.`,
         String.raw`Forgetting the cyclohexane *trans*-diaxial requirement in $\mathrm{E2}$ eliminations: an equatorial leaving group cannot undergo $\mathrm{E2}$ until ring-flipping places it axial.`,
-        String.raw`Drawing curved arrows backward (from an electrophile or positive charge toward a nucleophile); curved arrows ALWAYS trace the flow of electrons from high electron density (lone pair or bond) to low electron density.`,
+        String.raw`Drawing curved arrows backward (from an electrophile or positive charge toward a nucleophile); curved arrows *always* trace the flow of electrons from high electron density (lone pair or bond) to low electron density.`,
       ],
     },
     {
@@ -265,7 +265,7 @@ Derive the kinetic rate law for the two-step **$\mathrm{E1cb}$** mechanism (reve
       learningObjectives: [
         String.raw`Trace curved-arrow mechanism electron flow for **Markovnikov hydrohalogenation** (via carbocations), **cyclic bromonium *anti*-halogenation** ($\ce{Br2}$ and halohydrins), and **radical anti-Markovnikov $\ce{HBr}/\ce{ROOR}$** addition using single-barbed fishhook ($1\;e^-$) arrows.`,
         String.raw`Control regioselectivity and stereoselectivity across alkene hydration manifolds: acid-catalyzed hydration (Markovnikov with rearrangement), **oxymercuration-demercuration** (Markovnikov, no rearrangement), and **hydroboration-oxidation** (*syn* anti-Markovnikov).`,
-        String.raw`Predict exact stereochemical outcomes for **epoxidation** ($\mathrm{mCPBA}$), ***syn*-dihydroxylation** ($\ce{OsO4}$), **ozonolysis** ($\ce{O3}$), and **alkyne reductions** (Lindlar $(Z)$-alkene vs. $\ce{Na}/\ce{NH3}(l)$ $(E)$-alkene) and hydrations.`,
+        String.raw`Predict exact stereochemical outcomes for **epoxidation** ($\mathrm{mCPBA}$), **\textit{syn}-dihydroxylation** ($\ce{OsO4}$), **ozonolysis** ($\ce{O3}$), and **alkyne reductions** (Lindlar $(Z)$-alkene vs. $\ce{Na}/\ce{NH3}(l)$ $(E)$-alkene) and hydrations.`,
       ],
       overviewTex: String.raw`Whereas alkyl halides bear an electrophilic carbon, alkenes ($\ce{C=C}$) and alkynes ($\ce{C#C}$) expose high-energy, loosely held $\pi$ electrons above and below the molecular plane, making them **$\pi$-nucleophiles**. Converting one weak $\pi$ bond ($\mathrm{BDE} \approx 264\;\mathrm{kJ\cdot mol^{-1}}$) and one reagent $\sigma$ bond into two stronger $\sigma$ bonds makes **addition** strongly exothermic.
 
@@ -311,10 +311,10 @@ The interactive mechanism figure below contrasts the three archetypal electron-f
           id: 'chem-27-2-oxidations-alkynes',
           heading: String.raw`3. Stereospecific Alkene Oxidations (Epoxidation, Dihydroxylation, Ozonolysis) and Alkyne Chemistry`,
           bodyTex: String.raw`1. **Concerted Epoxidation ($\mathrm{mCPBA}$) and *Anti*-Dihydroxylation:**
-   Peroxyacids ($\ce{RCO3H}$) transfer an electrophilic oxygen atom in a single concerted **"butterfly" transition state** (4 simultaneous curved arrows), retaining alkene $(E)/(Z)$ stereochemistry completely ($100\%$ *syn*). Opening the epoxide with $\ce{H3O+}$ (acidic, attack at the more substituted $\delta^+$ carbon) or $\ce{HO-}/\ce{H2O}$ (basic, $\mathrm{S_N2}$ attack at the less hindered carbon) delivers a **trans (*anti*) $1,2$-diol**.
+   Peroxyacids ($\ce{RCO3H}$) transfer an electrophilic oxygen atom in a single concerted **"butterfly" transition state** (4 simultaneous curved arrows), retaining alkene $(E)/(Z)$ stereochemistry completely ($100\%$ *syn*). Opening the epoxide with $\ce{H3O+}$ (acidic, attack at the more substituted $\delta^+$ carbon) or $\ce{HO-}/\ce{H2O}$ (basic, $\mathrm{S_N2}$ attack at the less hindered carbon) delivers a **\textit{trans} (\textit{anti}) $1,2$-diol**.
 
-2. ***Syn*-Dihydroxylation ($\ce{OsO4}/\mathrm{NMO}$) and Ozonolysis ($\ce{O3}$):**
-   - Osmium tetroxide ($\ce{OsO4}$) undergoes concerted $[3+2]$ cycloaddition across one face of the alkene to form a cyclic **osmate ester**, which hydrolyzes in situ with $N$-methylmorpholine $N$-oxide ($\mathrm{NMO}$) to yield a **cis (*syn*) $1,2$-diol**.
+2. **\textit{Syn}-Dihydroxylation ($\ce{OsO4}/\mathrm{NMO}$) and Ozonolysis ($\ce{O3}$):**
+   - Osmium tetroxide ($\ce{OsO4}$) undergoes concerted $[3+2]$ cycloaddition across one face of the alkene to form a cyclic **osmate ester**, which hydrolyzes *in situ* with $N$-methylmorpholine $N$-oxide ($\mathrm{NMO}$) to yield a **\textit{cis} (\textit{syn}) $1,2$-diol**.
    - Ozone ($\ce{O3}$) undergoes $1,3$-dipolar cycloaddition to an unstable molozonide, which fragments and recombines to an ozonide. **Reductive workup** ($\ce{Me2S}$ or $\ce{Zn}/\ce{AcOH}$) cleaves the $\ce{C=C}$ double bond cleanly into **aldehydes and ketones**; **oxidative workup** ($\ce{H2O2}$) oxidizes aldehyde sites further to **carboxylic acids** (and terminal $\ce{=CH2}$ to $\ce{CO2}$).
 
 3. **Alkyne Stereoselective Reduction and Hydration (Keto-Enol Tautomerism):**
@@ -385,7 +385,7 @@ The interactive mechanism figure below contrasts the three archetypal electron-f
           title: String.raw`Ozonolysis Structure Deduction of an Unknown Terpene`,
           difficulty: 'Standard',
           promptTex: String.raw`An acyclic alkene $\ce{C8H14}$ absorbs $2\;\mathrm{mol}$ of $\ce{H2}$ over $\ce{Pd/C}$. Reductive ozonolysis ($1.\;\ce{O3};\;\;2.\;\ce{Me2S}$) produces equimolar amounts of acetone ($\ce{(CH3)2C=O}$), formaldehyde ($\ce{H2C=O}$), and $2$-oxobutanal ($\ce{CH3CH2-CO-CHO}$). Determine the exact structure and IUPAC name of the alkene.`,
-          hintTex: String.raw`Sum the carbons ($3 + 1 + 4 = 8$). Notice that $2$-oxobutanal has TWO newly formed carbonyl oxygens, so it must be the central fragment bridging both $\ce{C=C}$ bonds.`,
+          hintTex: String.raw`Sum the carbons ($3 + 1 + 4 = 8$). Notice that $2$-oxobutanal has *two* newly formed carbonyl oxygens, so it must be the central fragment bridging both $\ce{C=C}$ bonds.`,
           solutionTex: String.raw`Because $\ce{C8H14}$ has $\mathrm{DoU} = 8 + 1 - \dfrac{14}{2} = 2$ and absorbs $2\;\mathrm{mol}\;\ce{H2}$, it is an acyclic diene. Two doubly bonded terminal fragments ($\ce{(CH3)2C=}$ from acetone and $\ce{H2C=}$ from formaldehyde) connect to the two carbonyl carbons of $\ce{CH3CH2-C(=O)-CH(=O)}$. There are two constitutional isomers matching these products:
 1. Pairing $\ce{(CH3)2C=}$ with the ketone carbon and $\ce{=CH2}$ with the aldehyde carbon gives **$3$-ethyl-$4$-methylpenta-$1,3$-diene**: $\ce{H2C=CH-C(CH2CH3)=C(CH3)2}$.
 2. Swapping the two ends ($\ce{(CH3)2C=CH-C(CH2CH3)=CH2}$) gives **$2$-ethyl-$4$-methylpenta-$1,3$-diene**.
@@ -400,13 +400,13 @@ Both conjugated $1,3$-dienes have formula $\ce{C8H14}$ and cleave cleanly to the
 - $\ce{HCl}$: $\mathrm{BDE}(\ce{C-Cl}) = 339$, $\mathrm{BDE}(\ce{H-Cl}) = 431\;\mathrm{kJ\cdot mol^{-1}}$,
 - $\ce{HBr}$: $\mathrm{BDE}(\ce{C-Br}) = 285$, $\mathrm{BDE}(\ce{H-Br}) = 366\;\mathrm{kJ\cdot mol^{-1}}$,
 - $\ce{HI}$: $\mathrm{BDE}(\ce{C-I}) = 218$, $\mathrm{BDE}(\ce{H-I}) = 298\;\mathrm{kJ\cdot mol^{-1}}$.
-Calculate $\Delta H_1^\circ$ (radical addition) and $\Delta H_2^\circ$ ($\ce{H}$-atom abstraction) for all three hydrogen halides and prove quantitatively why peroxides reverse regioselectivity ONLY for $\ce{HBr}$.`,
+Calculate $\Delta H_1^\circ$ (radical addition) and $\Delta H_2^\circ$ ($\ce{H}$-atom abstraction) for all three hydrogen halides and prove quantitatively why peroxides reverse regioselectivity only for $\ce{HBr}$.`,
           hintTex: String.raw`Use $\Delta H^\circ = \sum \mathrm{BDE}(\text{broken}) - \sum \mathrm{BDE}(\text{formed})$ for each propagation step.`,
           solutionTex: String.raw`In Step 1 ($\ce{X\cdot} + \ce{CH3CH=CH2} \to \ce{CH3\dot{C}H-CH2X}$), we break the $\pi$ bond ($264$) and form $\ce{C-X}$:
 $$\Delta H_1^\circ(\ce{HCl}) = 264 - 339 = -75, \quad \Delta H_1^\circ(\ce{HBr}) = 264 - 285 = -21, \quad \Delta H_1^\circ(\ce{HI}) = 264 - 218 = +46\;\mathrm{kJ\cdot mol^{-1}}.$$
 In Step 2 ($\ce{CH3\dot{C}H-CH2X} + \ce{H-X} \to \ce{CH3CH2CH2X} + \ce{X\cdot}$), we break $\ce{H-X}$ and form the secondary $\ce{C-H}$ bond ($401$):
 $$\Delta H_2^\circ(\ce{HCl}) = 431 - 401 = +30, \quad \Delta H_2^\circ(\ce{HBr}) = 366 - 401 = -35, \quad \Delta H_2^\circ(\ce{HI}) = 298 - 401 = -103\;\mathrm{kJ\cdot mol^{-1}}.$$
-Because a chain reaction requires BOTH propagation steps to be kinetically fast (exothermic or thermoneutral), $\ce{HCl}$ stalls at Step 2 ($\Delta H_2^\circ = +30\;\mathrm{kJ\cdot mol^{-1}}$) and $\ce{HI}$ stalls at Step 1 ($\Delta H_1^\circ = +46\;\mathrm{kJ\cdot mol^{-1}}$). Only **$\ce{HBr}$** is exothermic in both steps ($\Delta H_1^\circ = -21$, $\Delta H_2^\circ = -35\;\mathrm{kJ\cdot mol^{-1}}$), sustaining fast anti-Markovnikov chain propagation.`,
+Because a chain reaction requires both propagation steps to be kinetically fast (exothermic or thermoneutral), $\ce{HCl}$ stalls at Step 2 ($\Delta H_2^\circ = +30\;\mathrm{kJ\cdot mol^{-1}}$) and $\ce{HI}$ stalls at Step 1 ($\Delta H_1^\circ = +46\;\mathrm{kJ\cdot mol^{-1}}$). Only **$\ce{HBr}$** is exothermic in both steps ($\Delta H_1^\circ = -21$, $\Delta H_2^\circ = -35\;\mathrm{kJ\cdot mol^{-1}}$), sustaining fast anti-Markovnikov chain propagation.`,
         },
       ],
       formulaSheet: [
@@ -448,17 +448,17 @@ Because a chain reaction requires BOTH propagation steps to be kinetically fast 
         String.raw`Classify substituents into **activating *ortho/para* directors**, **deactivating halogen *ortho/para* directors**, and **deactivating *meta* directors**, and calculate quantitative **partial rate factors** ($f_o$, $f_m$, $f_p$) from isomer ratios and relative rates.`,
         String.raw`Contrast **Nucleophilic Aromatic Substitution ($\mathrm{S_NAr}$)** via the anionic **Meisenheimer complex** (rate order $\ce{Ar-F} \gg \ce{Ar-Cl} \approx \ce{Ar-Br} > \ce{Ar-I}$) against the **benzyne elimination-addition** pathway and **arenediazonium ($\ce{Ar-N2+}$)** Sandmeyer syntheses.`,
       ],
-      overviewTex: String.raw`Unlike simple alkenes, benzene refuses to undergo net addition with $\ce{Br2}$ or $\ce{HNO3}$ because permanent saturation would forfeit its $150\;\mathrm{kJ\cdot mol^{-1}}$ ($36\;\mathrm{kcal\cdot mol^{-1}}$) aromatic resonance stabilization. Instead, aromatic rings undergo **substitution**, restoring the intact $6\pi$ Huckel sextet in the final step.
+      overviewTex: String.raw`Unlike simple alkenes, benzene does not undergo net addition with $\ce{Br2}$ or $\ce{HNO3}$ because permanent saturation would forfeit its $150\;\mathrm{kJ\cdot mol^{-1}}$ ($36\;\mathrm{kcal\cdot mol^{-1}}$) aromatic resonance stabilization. Instead, aromatic rings undergo **substitution**, restoring the intact $6\pi$ Hückel sextet in the final step.
 
 In the mechanism visual below, switch between **$\mathrm{EAS}$ Nitration** (where a benzene $\pi$ bond attacks $\ce{NO2+}$ to form the positively charged resonance-delocalized **Wheland arenium ion**, followed by $\ce{HSO4-}$-mediated rearomatization) and **$\mathrm{S_NAr}$ Addition-Elimination** (where an electron-poor ring bearing *ortho*/*para* $\ce{-NO2}$ groups accepts a nucleophile to form an anionic **Meisenheimer complex**, then expels the halide).`,
       lectureBlocks: [
         {
           id: 'chem-27-3-eas-mechanisms',
           heading: String.raw`1. The Two-Step $\mathrm{EAS}$ Mechanism and Electrophile Generation`,
-          bodyTex: String.raw`Every classical $\mathrm{EAS}$ reaction shares a universal two-step pathway after generating a potent "super-electrophile" $\ce{E+}$:
+          bodyTex: String.raw`Every classical $\mathrm{EAS}$ reaction shares a universal two-step pathway after generating a potent electrophile $\ce{E+}$:
 
 - **Step 1 (Rate-Determining Electrophilic Attack):** A $\pi$ bond of the benzene ring swings out to form a $\sigma$ bond to $\ce{E+}$ (1 curved arrow), breaking aromaticity and generating a **Wheland arenium ion ($\sigma$-complex)** whose positive charge is delocalized over the *ortho*, *para*, and *ortho* carbons (3 resonance contributors).
-- **Step 2 (Fast Rearomatization):** A weak base ($\ce{HSO4-}$, $\ce{FeBr4-}$, $\ce{AlCl4-}$, or $\ce{H2O}$) abstracts the proton on the $sp^3$ ipso carbon (Arrow 1) while the $\ce{C-H}$ bonding pair collapses back into the ring (Arrow 2) to regenerate the $6\pi$ aromatic ring. Because $\ce{C-H}$ breaks AFTER the RDS, ordinary $\mathrm{EAS}$ reactions show **no primary KIE** ($\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 1.0$, with sulfonation as a notable reversible exception where $\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 2$).
+- **Step 2 (Fast Rearomatization):** A weak base ($\ce{HSO4-}$, $\ce{FeBr4-}$, $\ce{AlCl4-}$, or $\ce{H2O}$) abstracts the proton on the $sp^3$ *ipso* carbon (Arrow 1) while the $\ce{C-H}$ bonding pair collapses back into the ring (Arrow 2) to regenerate the $6\pi$ aromatic ring. Because $\ce{C-H}$ cleavage occurs after the RDS, ordinary $\mathrm{EAS}$ reactions show **no primary KIE** ($\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 1.0$, with sulfonation as a notable reversible exception where $\dfrac{k_{\ce{H}}}{k_{\ce{D}}} \approx 2$).
 
 $$\begin{array}{llll}
 \hline
@@ -483,9 +483,9 @@ $$\begin{array}{llll}
    - **Strong resonance donors ($\ce{-O-}$, $\ce{-NH2}$, $\ce{-NR2}$, $\ce{-OH}$, $\ce{-OR}$, $\ce{-NHCOR}$):** When $\ce{E+}$ attacks *ortho* or *para* to $\ce{G}$, one resonance contributor places the positive charge **directly on the carbon bearing $\ce{G}$**, enabling a fourth, all-octet oxonium/iminium resonance contributor ($\ce{C=\overset{+}{O}R}$).
    - **Alkyl & aryl groups ($\ce{-CH3}$, $\ce{-R}$, $\ce{-Ph}$):** Stabilize the *ortho/para* carbocation via hyperconjugation and $\sigma$-induction.
 2. **Deactivating, *ortho/para*-Directing Halogens ($\ce{-F}$, $\ce{-Cl}$, $\ce{-Br}$, $\ce{-I}$):**
-   - Strong electronegativity withdraws electron density inductively ($-I > +M$), **slowing** substitution at all positions relative to benzene ($k_{\mathrm{rel}} < 1$). However, lone-pair $\pi$-donation ($+M$) into the *ortho/para* carbocation selectively lowers the *ortho/para* barrier relative to *meta*, making halogens ***ortho/para*-directing**.
+   - Strong electronegativity withdraws electron density inductively ($-I > +M$), **slowing** substitution at all positions relative to benzene ($k_{\mathrm{rel}} < 1$). However, lone-pair $\pi$-donation ($+M$) into the *ortho*/*para* carbocation selectively lowers the *ortho*/*para* barrier relative to *meta*, making halogens **\textit{ortho}/\textit{para}-directing**.
 3. **Deactivating, *meta*-Directing Groups ($\ce{-NO2}$, $\ce{-NR3+}$, $\ce{-CF3}$, $\ce{-CN}$, $\ce{-SO3H}$, $\ce{-COR}$, $\ce{-COOR}$):**
-   - Both inductively and by resonance ($-I$, $-M$), these groups place partial or full positive charge next to the ring. Attack at *ortho* or *para* puts the arenium positive charge directly adjacent to this $\delta^+$ atom (severe electrostatic destabilization); attack at ***meta*** avoids that high-energy contributor, making *meta* the "least slow" pathway.
+   - Both inductively and by resonance ($-I$, $-M$), these groups place partial or full positive charge adjacent to the ring. Attack at *ortho* or *para* places the arenium positive charge directly adjacent to this $\delta^+$ atom (severe electrostatic destabilization); attack at **\textit{meta}** avoids that high-energy contributor, making *meta* the least destabilized pathway.
 
 **Quantitative Partial Rate Factors ($f_o, f_m, f_p$):**
 To compare the intrinsic reactivity of a single *ortho*, *meta*, or *para* C-H site against a single C-H site on unsubstituted benzene (which has $6$ equivalent sites, vs. $2$ *ortho*, $2$ *meta*, and $1$ *para* sites on $\ce{C6H5G}$), we define:
@@ -497,23 +497,23 @@ Any site with $f > 1$ is activated relative to a benzene $\ce{C-H}$ site; any si
         {
           id: 'chem-27-3-snar-benzyne-diazonium',
           heading: String.raw`3. Nucleophilic Aromatic Substitution ($\mathrm{S_NAr}$), Benzyne Elimination-Addition, and Diazonium Syntheses`,
-          bodyTex: String.raw`Aryl halides ($\ce{Ar-X}$) CANNOT undergo $\mathrm{S_N2}$ (backside approach is blocked inside the ring) or $\mathrm{S_N1}$ (phenyl cation is orthogonal to the $\pi$ system and extremely unstable). Instead, aryl halides substitute via two distinct pathways, complemented by diazonium chemistry:
+          bodyTex: String.raw`Aryl halides ($\ce{Ar-X}$) cannot undergo $\mathrm{S_N2}$ (backside approach is blocked inside the ring) or $\mathrm{S_N1}$ (phenyl cation is orthogonal to the $\pi$ system and extremely unstable). Instead, aryl halides substitute via two distinct pathways, complemented by diazonium chemistry:
 
 1. **Addition-Elimination ($\mathrm{S_NAr}$) via the Meisenheimer Complex:**
-   - **Requirements:** One or more strong resonance electron-withdrawing groups ($\ce{-NO2}$, $\ce{-CN}$, $\ce{-COR}$) located ***ortho* or *para*** to the leaving group $\ce{X}$.
-   - **Electron flow:** Step 1 (RDS): $\ce{Nu:}$ attacks the ipso carbon (Arrow 1), pushing the ring $\pi$ electrons onto the *ortho/para* carbons and directly into the $\ce{-NO2}$ group (Arrows 2-3) to form a stabilized anionic **Meisenheimer $\sigma$-complex**. Step 2 (fast): the $\pi$ electrons collapse back to restore aromaticity while expelling $\ce{X-}$.
-   - **Diagnostic Halide Reactivity Order:** Because Step 1 (nucleophilic addition, NOT $\ce{C-X}$ cleavage) is rate-determining, the most electronegative halogen creates the largest ipso $\delta^+$ and stabilizes the anionic Meisenheimer TS best:
-     $$\ce{Ar-F} \gg \ce{Ar-Cl} \approx \ce{Ar-Br} > \ce{Ar-I} \quad (\text{exact opposite of }\mathrm{S_N1}/\mathrm{S_N2}!).$$
+   - **Requirements:** One or more strong resonance electron-withdrawing groups ($\ce{-NO2}$, $\ce{-CN}$, $\ce{-COR}$) located **\textit{ortho} or \textit{para}** to the leaving group $\ce{X}$.
+   - **Electron flow:** Step 1 (RDS): $\ce{Nu:}$ attacks the *ipso* carbon (Arrow 1), pushing the ring $\pi$ electrons onto the *ortho*/*para* carbons and directly into the $\ce{-NO2}$ group (Arrows 2-3) to form a stabilized anionic **Meisenheimer $\sigma$-complex**. Step 2 (fast): the $\pi$ electrons collapse back to restore aromaticity while expelling $\ce{X-}$.
+   - **Diagnostic Halide Reactivity Order:** Because Step 1 (nucleophilic addition, not $\ce{C-X}$ cleavage) is rate-determining, the most electronegative halogen creates the largest *ipso* $\delta^+$ and stabilizes the anionic Meisenheimer TS most effectively:
+     $$\ce{Ar-F} \gg \ce{Ar-Cl} \approx \ce{Ar-Br} > \ce{Ar-I} \quad (\text{exact opposite of }\mathrm{S_N1}/\mathrm{S_N2}).$$
 
 2. **Elimination-Addition via Benzyne ($\ce{C6H4}$):**
    - Without activating $\ce{-NO2}$ groups, chlorobenzene reacts only with an extraordinarily strong base ($\ce{NaNH2}$ in liquid $\ce{NH3}$ at $-33^\circ\mathrm{C}$, or molten $\ce{NaOH}$ at $350^\circ\mathrm{C}$).
    - **Electron flow:** $\ce{NH2-}$ deprotonates the *ortho* $\ce{C-H}$ (Arrow 1), collapsing the $\ce{C-H}$ electrons into an extra in-plane $\pi$ bond (Arrow 2) and expelling $\ce{Cl-}$ (Arrow 3) to form the strained, symmetric **benzyne** intermediate. Because $\ce{NH2-}$ subsequently attacks either end of the triple bond equally, $^{14}\mathrm{C}$-labeled chlorobenzene yields a **$50:50$ mixture of ipso- and *cine*-(*ortho*)-substituted aniline**.
 
 3. **Arenediazonium Salts ($\ce{Ar-N2+}$) as Universal Synthetic Hubs:**
-   Treating an aniline ($\ce{Ar-NH2}$) with $\ce{NaNO2}/\ce{HCl}$ at $0^\circ\mathrm{C}$ forms $\ce{Ar-N2+Cl-}$. Because $\ce{N2}$ is the world's finest neutral leaving group, $\ce{Ar-N2+}$ converts cleanly into substituents unreachable by direct $\mathrm{EAS}$:
+   Treating an aniline ($\ce{Ar-NH2}$) with $\ce{NaNO2}/\ce{HCl}$ at $0^\circ\mathrm{C}$ forms $\ce{Ar-N2+Cl-}$. Because $\ce{N2}$ is an exceptionally favorable neutral leaving group, $\ce{Ar-N2+}$ converts cleanly into substituents unreachable by direct $\mathrm{EAS}$:
    - **Sandmeyer reactions:** $\ce{CuCl} \to \ce{Ar-Cl}$; $\ce{CuBr} \to \ce{Ar-Br}$; $\ce{CuCN} \to \ce{Ar-CN}$.
    - **Iodination & Fluorination:** $\ce{KI} \to \ce{Ar-I}$; **Balz-Schiemann** ($\ce{HBF4}$, $\Delta$) $\to \ce{Ar-F}$.
-   - **Hydrolysis & Deamination:** $\ce{H2O}/\Delta \to \ce{Ar-OH}$; **$\ce{H3PO2}$** $\to \ce{Ar-H}$ (erases an $\ce{-NH2}$ directing group after using it to control regioselectivity!).`,
+   - **Hydrolysis & Deamination:** $\ce{H2O}/\Delta \to \ce{Ar-OH}$; **$\ce{H3PO2}$** $\to \ce{Ar-H}$ (removes an $\ce{-NH2}$ directing group after using it to control regioselectivity).`,
         },
       ],
       workedExamples: [
@@ -534,7 +534,7 @@ $$f_o = 3(0.30)(0.033) = 0.0297, \qquad f_m = 3(0.01)(0.033) = 0.00099, \qquad f
 Check: $\dfrac{2(0.0297) + 2(0.00099) + 0.1366}{6} = 0.0330$.
 
 (b) **Why chlorobenzene is deactivated yet *o/p*-directing:**
-Because chlorine's strong $-I$ inductive pull deactivates all ring carbons, even its fastest site has $f_p = 0.137 < 1$. However, chlorine's lone-pair $+M$ resonance donation stabilizes the *para* (and *ortho*) Wheland cation far better than *meta*, yielding an intrinsic selectivity ratio $\dfrac{f_p}{f_m} = \dfrac{0.137}{0.00099} = 138$!`,
+Because chlorine's strong $-I$ inductive pull deactivates all ring carbons, even its fastest site has $f_p = 0.137 < 1$. However, chlorine's lone-pair $+M$ resonance donation stabilizes the *para* (and *ortho*) Wheland cation far better than *meta*, yielding an intrinsic selectivity ratio $\dfrac{f_p}{f_m} = \dfrac{0.137}{0.00099} = 138$.`,
         },
         {
           id: 'chem-ex-27-3-2',
@@ -671,11 +671,11 @@ Whether the resulting $sp^3$ **tetrahedral intermediate** stays intact as an alc
           bodyTex: String.raw`When a nucleophile adds to an acyclic aldehyde or ketone bearing an $\alpha$-stereocenter with three distinct substituents ranked Large ($L$), Medium ($M$), and Small ($S$), the two faces of the carbonyl are **diastereotopic**, producing unequal diastereomers:
 
 1. **Felkin-Anh Stereoelectronic Model (non-chelating conditions):**
-   - Place the **largest group $L$** (or the most electronegative / lowest-lying $\sigma^*_{\ce{C-X}}$ polar acceptor group, such as $\ce{-Cl}$ or $\ce{-OR}$ in the polar Felkin-Anh variant) **perpendicular ($90^\circ$)** to the $\ce{C=O}$ bond. This simultaneously minimizes steric repulsion with both $\ce{O}$ and $\ce{R}$ AND aligns the low-lying $\sigma^*_{\ce{C-L}}$ orbital parallel to $\pi^*_{\ce{C=O}}$ to stabilize the incoming electron density hyperconjugatively.
+   - Place the **largest group $L$** (or the most electronegative / lowest-lying $\sigma^*_{\ce{C-X}}$ polar acceptor group, such as $\ce{-Cl}$ or $\ce{-OR}$ in the polar Felkin-Anh variant) **perpendicular ($90^\circ$)** to the $\ce{C=O}$ bond. This simultaneously minimizes steric repulsion with both $\ce{O}$ and $\ce{R}$ and aligns the low-lying $\sigma^*_{\ce{C-L}}$ orbital parallel to $\pi^*_{\ce{C=O}}$ to stabilize the incoming electron density hyperconjugatively.
    - The nucleophile approaches along the **$107^\circ$ Burgi-Dunitz trajectory** **opposite $L$**, passing directly over the **smallest group $S$** rather than $M$.
 
 2. **Cram-Chelation Control (bidentate Lewis acids):**
-   - If the $\alpha$-substituent bears a coordinating heteroatom ($\ce{-OR}$, $\ce{-OH}$, $\ce{-NR2}$) and the reagent contains a chelating metal ($\ce{Mg^{2+}}$, $\ce{Zn^{2+}}$, $\ce{TiCl4}$, $\ce{Ce^{3+}}$), the metal bridges the carbonyl oxygen and $\alpha$-heteroatom into a **rigid 5-membered chelate ring**, locking the heteroatom **eclipsed** with $\ce{C=O}$ ($0^\circ$). The nucleophile then attacks from the less hindered side (opposite the bulkier remaining $\alpha$-group), **inverting diastereoselectivity** compared to Felkin-Anh!
+   - If the $\alpha$-substituent bears a coordinating heteroatom ($\ce{-OR}$, $\ce{-OH}$, $\ce{-NR2}$) and the reagent contains a chelating metal ($\ce{Mg^{2+}}$, $\ce{Zn^{2+}}$, $\ce{TiCl4}$, $\ce{Ce^{3+}}$), the metal bridges the carbonyl oxygen and $\alpha$-heteroatom into a **rigid 5-membered chelate ring**, locking the heteroatom **eclipsed** with $\ce{C=O}$ ($0^\circ$). The nucleophile then attacks from the less hindered side (opposite the bulkier remaining $\alpha$-group), **inverting diastereoselectivity** compared to Felkin-Anh.
 
 3. **Curtin-Hammett Principle:**
    Because $\alpha$-bond rotation barriers ($\approx 15\;\mathrm{kJ\cdot mol^{-1}}$) are much smaller than nucleophilic addition barriers, the product diastereomeric ratio ($\mathrm{dr}$) depends **solely on the free-energy difference between the two competing transition states ($\Delta\Delta G^\ddagger$)**, independent of the ground-state conformer ratio:
@@ -687,7 +687,7 @@ Whether the resulting $sp^3$ **tetrahedral intermediate** stays intact as an alc
         {
           id: 'chem-27-4-acyl-substitution',
           heading: String.raw`3. Nucleophilic Acyl Substitution: Tetrahedral Collapse and the Acyl Reactivity Ladder`,
-          bodyTex: String.raw`Carboxylic acid derivatives ($\ce{R-C(=O)-Z}$) react with nucleophiles via a two-step **addition-elimination** mechanism (NEVER a concerted $\mathrm{S_N2}$ at an $sp^2$ carbon!):
+          bodyTex: String.raw`Carboxylic acid derivatives ($\ce{R-C(=O)-Z}$) react with nucleophiles via a two-step **addition-elimination** mechanism (*never* a concerted $\mathrm{S_N2}$ at an $sp^2$ carbon):
 
 - **Step 1 (Addition, 2 curved arrows):** $\ce{Nu:}$ attacks the carbonyl carbon along the $107^\circ$ trajectory (Arrow 1), pushing the $\ce{C=O}$ $\pi$ pair onto oxygen (Arrow 2) to form a **tetrahedral intermediate** $\ce{R-C(O-)(Nu)(Z)}$.
 - **Step 2 (Elimination / Collapse, 2 curved arrows):** The oxygen lone pair collapses back to reform the strong $\ce{C=O}$ $\pi$ bond (Arrow 3), expelling whichever group ($\ce{Z-}$ or $\ce{Nu-}$) is the **weaker base (better leaving group)** (Arrow 4).
@@ -698,7 +698,7 @@ Because both leaving-group basicity ($\mathrm{p}K_a$ of $\ce{HZ}$) and ground-st
 \end{equation}
 - **Downhill Interconversion Rule:** Any derivative higher on the ladder converts rapidly into any derivative below it (for example, acid chloride + amine $\to$ amide instantly), whereas going uphill (carboxylic acid $\to$ acid chloride) requires an activating reagent ($\ce{SOCl2}$ or $(\ce{COCl})_2$, or $\mathrm{DCC}/\mathrm{EDC}$ for peptide amide coupling).
 - **Fischer Esterification vs. Saponification:** Acid-catalyzed esterification ($\ce{RCOOH + R'OH <=> RCOOR' + H2O}$) is completely reversible ($K_{\mathrm{eq}} \approx 4$) and must be driven by excess alcohol or Dean-Stark water removal. Base-promoted ester hydrolysis (**saponification**, $\ce{NaOH}/\ce{H2O}$) is driven **irreversibly to completion** by the final acid-base step ($\ce{RCOOH + R'O- -> RCOO- + R'OH}$, $K_{\mathrm{eq}} \approx 10^{11}$).
-- **Chemoselective Reductions:** $\ce{NaBH4}$ reduces only aldehydes, ketones, and acid chlorides; $\ce{LiAlH4}$ reduces ALL derivatives (esters $\to 1^\circ$ alcohols; amides $\to$ amines); **$\mathrm{DIBAL\text{-}H}$** ($1\;\mathrm{equiv}$ at $-78^\circ\mathrm{C}$) stops cleanly at the **aldehyde** from esters or nitriles because the tetrahedral aluminate intermediate does not collapse until aqueous workup.`,
+- **Chemoselective Reductions:** $\ce{NaBH4}$ reduces only aldehydes, ketones, and acid chlorides; $\ce{LiAlH4}$ reduces *all* derivatives (esters $\to 1^\circ$ alcohols; amides $\to$ amines); **$\mathrm{DIBAL\text{-}H}$** ($1\;\mathrm{equiv}$ at $-78^\circ\mathrm{C}$) stops cleanly at the **aldehyde** from esters or nitriles because the tetrahedral aluminate intermediate does not collapse until aqueous workup.`,
         },
       ],
       workedExamples: [
@@ -740,7 +740,7 @@ Cooling from room temperature to $-78^\circ\mathrm{C}$ cuts the unwanted minor d
           stepsNote: String.raw`Compare the reactivity of the intermediate ketone against the starting ester vs. starting acid chloride toward each organometallic reagent.`,
           solutionTex: String.raw`1. **$\ce{PhCO2Et} + \ce{CH3MgBr}$:**
    - First addition-elimination replaces $\ce{-OEt}$ with $\ce{-CH3}$ to form **acetophenone** ($\ce{PhCOCH3}$).
-   - Because a **ketone is MORE reactive than an ester** toward $\ce{CH3MgBr}$, a second equivalent of $\ce{CH3MgBr}$ attacks acetophenone faster than the remaining ester, producing the alkoxide of **$2$-phenylpropan-$2$-ol** (protonated on $\ce{H3O+}$ workup).
+   - Because a **ketone is *more* reactive than an ester** toward $\ce{CH3MgBr}$, a second equivalent of $\ce{CH3MgBr}$ attacks acetophenone faster than the remaining ester, producing the alkoxide of **$2$-phenylpropan-$2$-ol** (protonated on $\ce{H3O+}$ workup).
 2. **$\ce{PhCOCl} + \ce{(CH3)2CuLi}$ (Gilman cuprate):**
    - Acid chlorides are extraordinarily electrophilic, so the softer, milder Gilman reagent $\ce{(CH3)2CuLi}$ executes rapid nucleophilic acyl substitution to yield **acetophenone**.
    - Crucially, Gilman cuprates are **unreactive toward ordinary saturated ketones**, so the reaction stops cleanly at **acetophenone** in $>90\%$ yield.`,
@@ -774,11 +774,11 @@ Cooling from room temperature to $-78^\circ\mathrm{C}$ cuts the unwanted minor d
           number: '27.12',
           title: String.raw`Predicting Felkin-Anh vs. Cram-Chelation Diastereomers`,
           difficulty: 'Derivation',
-          promptTex: String.raw`Consider $(S)$-$2$-methoxypropanal ($\ce{CH3-CH(OCH3)-CHO}$). Draw the Newman projections down the $\mathrm{C}_1\text{-}\mathrm{C}_2$ bond and predict whether the major alcohol formed upon addition of $\ce{MeMgBr}$ (chelating $\ce{Mg^{2+}}$ in $\ce{Et2O}$) vs. $\ce{MeLi}$ in the presence of $12$-crown-$4$ (non-chelating polar Felkin-Anh) is the ***syn* $(2S,3R)$** or ***anti* $(2S,3S)$** diastereomer of $3$-methoxybutan-$2$-ol.`,
+          promptTex: String.raw`Consider $(S)$-$2$-methoxypropanal ($\ce{CH3-CH(OCH3)-CHO}$). Draw the Newman projections down the $\mathrm{C}_1\text{-}\mathrm{C}_2$ bond and predict whether the major alcohol formed upon addition of $\ce{MeMgBr}$ (chelating $\ce{Mg^{2+}}$ in $\ce{Et2O}$) vs. $\ce{MeLi}$ in the presence of $12$-crown-$4$ (non-chelating polar Felkin-Anh) is the **\textit{syn} $(2S,3R)$** or **\textit{anti} $(2S,3S)$** diastereomer of $3$-methoxybutan-$2$-ol.`,
           hintTex: String.raw`Under Cram-chelation, $\ce{-OCH3}$ and $\ce{C=O}$ are held eclipsed ($0^\circ$) by $\ce{Mg^{2+}}$, forcing $\ce{Me-}$ to attack from the side of $\ce{H}$ (opposite $\ce{CH3}$). Under polar Felkin-Anh, $\ce{-OCH3}$ sits perpendicular ($90^\circ$) to $\ce{C=O}$ as the lowest-$\sigma^*$ acceptor, and $\ce{Me-}$ attacks opposite $\ce{-OCH3}$ over $\ce{H}$.`,
           solutionTex: String.raw`Assigning $(S)$ at $\mathrm{C}_2$ ($\ce{-OCH3} > \ce{-CHO} > \ce{-CH3} > \ce{-H}$):
-1. **Cram-Chelation ($\ce{MeMgBr}/\ce{Et2O}$):** $\ce{Mg^{2+}}$ locks $\ce{C2-OCH3}$ eclipsed ($0^\circ$) with $\ce{C1=O}$. Looking down $\mathrm{C}_1 \to \mathrm{C}_2$, $\ce{-OCH3}$ is up ($12$ o'clock), $\ce{-H}$ is down-right ($4$ o'clock), and $\ce{-CH3}$ is down-left ($8$ o'clock). $\ce{Me-}$ attacks from the less hindered right face (over $\ce{H}$), creating the $(R)$ configuration at the new alcohol carbon $\mathrm{C}_3$ (numbering from the alcohol end: **$(2R,3S)$-$3$-methoxybutan-$2$-ol**, the ***syn*** diastereomer in the zigzag backbone).
-2. **Polar Felkin-Anh ($\ce{MeLi}$ + $12$-crown-$4$):** Placing electronegative $\ce{-OCH3}$ perpendicular ($90^\circ$, at $9$ o'clock) puts $\ce{-CH3}$ at $1$ o'clock (near $\ce{O}$) and $\ce{-H}$ at $5$ o'clock (near aldehyde $\ce{H}$). $\ce{Me-}$ attacks along the $107^\circ$ trajectory from the right (opposite $\ce{-OCH3}$, over $\ce{H}$), reversing the face of attack to give **$(2S,3S)$-$3$-methoxybutan-$2$-ol** (the ***anti*** diastereomer).`,
+1. **Cram-Chelation ($\ce{MeMgBr}/\ce{Et2O}$):** $\ce{Mg^{2+}}$ locks $\ce{C2-OCH3}$ eclipsed ($0^\circ$) with $\ce{C1=O}$. Looking down $\mathrm{C}_1 \to \mathrm{C}_2$, $\ce{-OCH3}$ is up ($12$ o'clock), $\ce{-H}$ is down-right ($4$ o'clock), and $\ce{-CH3}$ is down-left ($8$ o'clock). $\ce{Me-}$ attacks from the less hindered right face (over $\ce{H}$), creating the $(R)$ configuration at the new alcohol carbon $\mathrm{C}_3$ (numbering from the alcohol end: **$(2R,3S)$-$3$-methoxybutan-$2$-ol**, the **\textit{syn}** diastereomer in the zigzag backbone).
+2. **Polar Felkin-Anh ($\ce{MeLi}$ + $12$-crown-$4$):** Placing electronegative $\ce{-OCH3}$ perpendicular ($90^\circ$, at $9$ o'clock) puts $\ce{-CH3}$ at $1$ o'clock (near $\ce{O}$) and $\ce{-H}$ at $5$ o'clock (near aldehyde $\ce{H}$). $\ce{Me-}$ attacks along the $107^\circ$ trajectory from the right (opposite $\ce{-OCH3}$, over $\ce{H}$), reversing the face of attack to give **$(2S,3S)$-$3$-methoxybutan-$2$-ol** (the **\textit{anti}** diastereomer).`,
         },
       ],
       formulaSheet: [
@@ -794,8 +794,8 @@ Cooling from room temperature to $-78^\circ\mathrm{C}$ cuts the unwanted minor d
         },
       ],
       commonMistakes: [
-        String.raw`Drawing nucleophilic acyl substitution as a single concerted $\mathrm{S_N2}$-like step displacing $\ce{Cl-}$ or $\ce{RO-}$; acyl substitution ALWAYS proceeds in two steps via an $sp^3$ tetrahedral intermediate.`,
-        String.raw`Forgetting that esters consume TWO equivalents of a Grignard reagent ($\ce{RMgBr}$) to yield a tertiary alcohol (because the intermediate ketone is more reactive than the starting ester).`,
+        String.raw`Drawing nucleophilic acyl substitution as a single concerted $\mathrm{S_N2}$-like step displacing $\ce{Cl-}$ or $\ce{RO-}$; acyl substitution *always* proceeds in two steps via an $sp^3$ tetrahedral intermediate.`,
+        String.raw`Forgetting that esters consume *two* equivalents of a Grignard reagent ($\ce{RMgBr}$) to yield a tertiary alcohol (because the intermediate ketone is more reactive than the starting ester).`,
         String.raw`Assuming the major ground-state conformer of a chiral aldehyde dictates the major product; by the Curtin-Hammett principle, only the transition-state energy difference $\Delta\Delta G^\ddagger$ determines $\mathrm{dr}$.`,
       ],
     },
@@ -860,7 +860,7 @@ $$\begin{array}{lll}
 
 2. **Claisen & Dieckmann Condensations:**
    - Two equivalents of an ester ($\ce{RCH2CO2Et}$) with $\ce{NaOEt}$ undergo nucleophilic acyl substitution: the ester enolate attacks a second ester (tetrahedral intermediate) and expels $\ce{EtO-}$ to form a **$\beta$-keto ester**.
-   - **Thermodynamic Driving Force:** Both enolate formation ($K_1 = 10^{-9}$) and acyl substitution are unfavorable! The ENTIRE Claisen condensation succeeds solely because the product $\beta$-keto ester bears a doubly activated $\alpha$-proton ($\mathrm{p}K_a = 11$) that is **irreversibly deprotonated** by $\ce{EtO-}$ ($\ce{EtOH}\;\mathrm{p}K_a = 16$, $K_3 = 10^{5}$). Hence Claisen condensations strictly require **at least two $\alpha$-hydrogens** on the starting ester, **stoichiometric (not catalytic) $\ce{NaOEt}$** (matching the ester alkoxy group to prevent transesterification), and **acidic $\ce{H3O+}$ workup** at the end. Intramolecular cyclization of $1,6$- or $1,7$-diesters to $5$- or $6$-membered rings is the **Dieckmann condensation**.
+   - **Thermodynamic Driving Force:** Both enolate formation ($K_1 = 10^{-9}$) and acyl substitution are unfavorable. The entire Claisen condensation succeeds solely because the product $\beta$-keto ester bears a doubly activated $\alpha$-proton ($\mathrm{p}K_a = 11$) that is **irreversibly deprotonated** by $\ce{EtO-}$ ($\ce{EtOH}\;\mathrm{p}K_a = 16$, $K_3 = 10^{5}$). Hence Claisen condensations strictly require **at least two $\alpha$-hydrogens** on the starting ester, **stoichiometric (not catalytic) $\ce{NaOEt}$** (matching the ester alkoxy group to prevent transesterification), and **acidic $\ce{H3O+}$ workup** at the end. Intramolecular cyclization of $1,6$- or $1,7$-diesters to $5$- or $6$-membered rings is the **Dieckmann condensation**.
 
 3. **Malonic Ester & Acetoacetic Ester Syntheses:**
    Doubly stabilized enolates of diethyl malonate ($\mathrm{p}K_a = 13$) or ethyl acetoacetate ($\mathrm{p}K_a = 11$) are cleanly mono- or dialkylated with $1^\circ$/$2^\circ$ $\ce{R-X}$ using mild $\ce{NaOEt}$. Subsequent ester hydrolysis ($\ce{H3O+}/\Delta$) triggers concerted 6-membered cyclic **thermal decarboxylation** ($-\ce{CO2}$) of the $\beta$-diacid / $\beta$-keto acid, yielding **substituted acetic acids** ($\ce{R-CH2CO2H}$) or **substituted acetones** ($\ce{R-CH2COCH3}$).`,
@@ -895,7 +895,7 @@ Only $\approx 1\%$ of the ketone is converted to enolate at equilibrium ($1\;\ma
 
 (b) **Cyclohexanone + $\mathrm{LDA}$:**
 $$K_{\mathrm{eq}} = 10^{36 - 20} = 10^{16}.$$
-Deprotonation is $100\%$ quantitative and irreversible, leaving ZERO unreacted ketone behind so an added electrophile ($\ce{R-X}$ or a different aldehyde) couples cleanly with zero self-condensation.
+Deprotonation is $100\%$ quantitative and irreversible, leaving no unreacted ketone behind so an added electrophile ($\ce{R-X}$ or a different aldehyde) couples cleanly with zero self-condensation.
 
 (c) **$\beta$-Keto ester + $\ce{NaOEt}$:**
 $$K_{\mathrm{eq}} = 10^{16 - 11} = 10^{5}.$$
@@ -975,7 +975,7 @@ This exothermic $10^{5}$-fold deprotonation is the irreversible thermodynamic si
         },
       ],
       commonMistakes: [
-        String.raw`Attempting a Claisen condensation on an ester with only ONE $\alpha$-hydrogen (such as ethyl isobutyrate, $\ce{(CH3)2CHCO2Et}$) using $\ce{NaOEt}$; without a second $\alpha$-hydrogen, the $\beta$-keto ester cannot be irreversibly deprotonated to drive the equilibrium forward.`,
+        String.raw`Attempting a Claisen condensation on an ester with only *one* $\alpha$-hydrogen (such as ethyl isobutyrate, $\ce{(CH3)2CHCO2Et}$) using $\ce{NaOEt}$; without a second $\alpha$-hydrogen, the $\beta$-keto ester cannot be irreversibly deprotonated to drive the equilibrium forward.`,
         String.raw`Using $\ce{NaOMe}$ on an ethyl ester ($\ce{RCO2Et}$) during a Claisen condensation, which scrambles the product via transesterification; always match the alkoxide base to the ester alkoxy group.`,
         String.raw`Confusing $1,2$-addition ($\ce{RLi}$, $\ce{RMgBr}$) with $1,4$-Michael addition ($\ce{R2CuLi}$, stabilized enolates) on $\alpha,\beta$-unsaturated ketones.`,
       ],
@@ -997,23 +997,23 @@ This exothermic $10^{5}$-fold deprotonation is the irreversible thermodynamic si
         },
       ],
       learningObjectives: [
-        String.raw`Apply **Woodward-Hoffmann** and **Huckel-Mobius aromatic transition-state** selection rules ($4n+2$ vs. $4n$ $\pi$ electrons) to predict thermal vs. photochemical **electrocyclic ring closures** (conrotatory vs. disrotatory), **$[4+2]$ Diels-Alder cycloadditions** (including *s-cis* geometry and the *endo* rule), and **$[3,3]$ Cope/Claisen sigmatropic rearrangements**.`,
+        String.raw`Apply **Woodward-Hoffmann** and **Hückel-Möbius aromatic transition-state** selection rules ($4n+2$ vs. $4n$ $\pi$ electrons) to predict thermal vs. photochemical **electrocyclic ring closures** (conrotatory vs. disrotatory), **$[4+2]$ Diels-Alder cycloadditions** (including *s-cis* geometry and the *endo* rule), and **$[3,3]$ Cope/Claisen sigmatropic rearrangements**.`,
         String.raw`Apply the **Carothers equation** (both stoichiometric $\overline{X}_n = \dfrac{1}{1-p}$ and non-stoichiometric $\overline{X}_n = \dfrac{1+r}{1+r-2rp}$) and **Flory-Schulz dispersity** ($\mathrm{PDI} = 1 + p$) to step-growth polyamides (nylon-$6,6$) and polyesters (PET).`,
         String.raw`Derive the steady-state **radical chain-growth rate law** ($R_p = k_p[\mathrm{M}]\sqrt{\dfrac{f k_d [\mathrm{I}]}{k_t}}$), trace fishhook chain propagation, and relate **tacticity** (isotactic, syndiotactic, atactic) and branching (HDPE vs. LDPE) to $T_g$, $T_m$, and crystallinity.`,
       ],
       overviewTex: String.raw`We conclude organic reactivity with two realms that span molecular precision to macroscopic materials: **concerted pericyclic reactions**, where cyclic electron flow proceeds through a single aromatic transition state governed entirely by **frontier molecular orbital (FMO) symmetry**, and **polymerization chemistry**, where repetitive organic bond formation constructs macromolecules of $10^{4}\text{ to }10^{7}\;\mathrm{g\cdot mol^{-1}}$.
 
-The mechanism visual below illustrates **radical chain-growth vinyl polymerization** (governed by head-to-tail one-electron fishhook propagation). The topological phase distinction between **Huckel** (zero phase inversions, $4n+2$ thermal) and **Mobius** (one phase inversion, $4n$ thermal) transition states for pericyclic reactions is summarized in the diagram below.
+The mechanism visual below illustrates **radical chain-growth vinyl polymerization** (governed by head-to-tail one-electron fishhook propagation). The topological phase distinction between **Hückel** (zero phase inversions, $4n+2$ thermal) and **Möbius** (one phase inversion, $4n$ thermal) transition states for pericyclic reactions is summarized in the diagram below.
 
 \chemdiagram{ps031-mobius-topology-diagram}`,
       lectureBlocks: [
         {
           id: 'chem-27-6-pericyclic-wh',
           heading: String.raw`1. Pericyclic Orbital Symmetry: Electrocyclizations, $[4+2]$ Diels-Alder, and $[3,3]$ Sigmatropic Shifts`,
-          bodyTex: String.raw`A **pericyclic reaction** reorganizes bonding via a **single concerted, cyclic transition state** with zero ionic or radical intermediates. By the **Woodward-Hoffmann / Zimmerman Huckel-Mobius principle**, a thermal pericyclic reaction is **symmetry-allowed** if its cyclic transition state is electronically aromatic:
-- **Huckel topology** ($0$ or an even number of orbital phase inversions around the loop): aromatic with **$(4n+2)$ electrons** ($2, 6, 10, \dots$).
-- **Mobius topology** (an odd number of orbital phase inversions): aromatic with **$4n$ electrons** ($4, 8, \dots$).
-- **Photochemical excitation ($h\nu$)** promotes one electron from $\mathrm{HOMO}$ to $\mathrm{LUMO}$, reversing the terminal orbital symmetry and inverting EVERY selection rule!
+          bodyTex: String.raw`A **pericyclic reaction** reorganizes bonding via a **single concerted, cyclic transition state** with zero ionic or radical intermediates. By the **Woodward-Hoffmann / Zimmerman Hückel-Möbius principle**, a thermal pericyclic reaction is **symmetry-allowed** if its cyclic transition state is electronically aromatic:
+- **Hückel topology** ($0$ or an even number of orbital phase inversions around the loop): aromatic with **$(4n+2)$ electrons** ($2, 6, 10, \dots$).
+- **Möbius topology** (an odd number of orbital phase inversions): aromatic with **$4n$ electrons** ($4, 8, \dots$).
+- **Photochemical excitation ($h\nu$)** promotes one electron from $\mathrm{HOMO}$ to $\mathrm{LUMO}$, reversing the terminal orbital symmetry and inverting *every* selection rule.
 
 1. **Electrocyclic Reactions (Interconverting a Conjugated Polyene and a Cycloalkene):**
 
@@ -1021,19 +1021,19 @@ $$\begin{array}{llll}
 \hline
 \textbf{Conjugated }\pi\textbf{ Electrons} & \textbf{Ground-State HOMO Phases} & \textbf{Thermal (}\Delta\textbf{)} & \textbf{Photochemical (}h\nu\textbf{)} \\
 \hline
-4n\;(4\pi,\;\text{e.g., 1,3-butadiene }\psi_2) & \text{Opposite (antisymmetric, }C_2\text{)} & \textbf{Conrotatory}\;\text{(Mobius TS)} & \textbf{Disrotatory} \\
-4n + 2\;(6\pi,\;\text{e.g., 1,3,5-hexatriene }\psi_3) & \text{Same (symmetric, }\sigma\text{)} & \textbf{Disrotatory}\;\text{(Huckel TS)} & \textbf{Conrotatory} \\
+4n\;(4\pi,\;\text{e.g., 1,3-butadiene }\psi_2) & \text{Opposite (antisymmetric, }C_2\text{)} & \textbf{Conrotatory}\;\text{(Möbius TS)} & \textbf{Disrotatory} \\
+4n + 2\;(6\pi,\;\text{e.g., 1,3,5-hexatriene }\psi_3) & \text{Same (symmetric, }\sigma\text{)} & \textbf{Disrotatory}\;\text{(Hückel TS)} & \textbf{Conrotatory} \\
 \hline
 \end{array}$$
 
 2. **$[4+2]$ Diels-Alder Cycloaddition vs. $[2+2]$ Cycloaddition:**
-   - **Electron flow (3 simultaneous cyclic curved arrows):** A conjugated $4\pi$ diene (locked in the ***s-cis*** conformation) combines suprafacially with a $2\pi$ dienophile via a $6\pi$ Huckel aromatic transition state to form a cyclohexene ring (breaking $3\;\pi$ bonds, forming $2\;\sigma$ bonds + $1\;\pi$ bond).
+   - **Electron flow (3 simultaneous cyclic curved arrows):** A conjugated $4\pi$ diene (locked in the **\textit{s-cis}** conformation) combines suprafacially with a $2\pi$ dienophile via a $6\pi$ Hückel aromatic transition state to form a cyclohexene ring (breaking $3\;\pi$ bonds, forming $2\;\sigma$ bonds + $1\;\pi$ bond).
    - **Normal Electron Demand:** Electron-donating groups ($\ce{-OR}$, $\ce{-OSiMe3}$, $\ce{-CH3}$) raise $\mathrm{HOMO}_{\text{diene}}$, while electron-withdrawing groups ($\ce{-CHO}$, $\ce{-CO2Me}$, $\ce{-CN}$, $\ce{-NO2}$) lower $\mathrm{LUMO}_{\text{dienophile}}$, narrowing the $\mathrm{HOMO}\text{-}\mathrm{LUMO}$ energy gap and accelerating cycloaddition.
-   - **Stereospecificity & *Endo* Rule:** Both diene and dienophile retain their exact $(E)/(Z)$ stereochemistry (*syn*-addition). When a cyclic diene (such as cyclopentadiene) reacts with a conjugated dienophile (such as maleic anhydride), favorable **secondary orbital overlap** between the dienophile $\pi^*$ carbonyl orbital and $\mathrm{C}_2/\mathrm{C}_3$ of the diene kinetically favors the ***endo*** adduct.
+   - **Stereospecificity & *Endo* Rule:** Both diene and dienophile retain their exact $(E)/(Z)$ stereochemistry (*syn*-addition). When a cyclic diene (such as cyclopentadiene) reacts with a conjugated dienophile (such as maleic anhydride), favorable **secondary orbital overlap** between the dienophile $\pi^*$ carbonyl orbital and $\mathrm{C}_2/\mathrm{C}_3$ of the diene kinetically favors the **\textit{endo}** adduct.
    - By contrast, thermal $[2+2]$ cycloaddition of two alkenes ($4\pi$, suprafacial-suprafacial) is **thermally symmetry-forbidden**, but becomes **photochemically allowed** ($h\nu$).
 
 3. **$[3,3]$ Sigmatropic Rearrangements (Cope & Claisen):**
-   Thermal rearrangement of a $1,5$-diene (**Cope**) or an allyl vinyl ether (**Claisen**, driven strongly downhill by forming a strong $\ce{C=O}$ bond) flows via $3$ cyclic curved arrows through a **chair-like $6\pi$ Huckel aromatic transition state**, transferring stereochemistry predictably.`,
+   Thermal rearrangement of a $1,5$-diene (**Cope**) or an allyl vinyl ether (**Claisen**, driven strongly downhill by forming a strong $\ce{C=O}$ bond) flows via $3$ cyclic curved arrows through a **chair-like $6\pi$ Hückel aromatic transition state**, transferring stereochemistry predictably.`,
         },
         {
           id: 'chem-27-6-step-growth-carothers',
@@ -1045,9 +1045,9 @@ $$\begin{array}{llll}
   \begin{equation}
   \overline{X}_n = \dfrac{N_0}{N} = \dfrac{1}{1 - p}, \qquad \overline{M}_n = M_0\,\overline{X}_n.
   \end{equation}
-  Achieving $\overline{X}_n \ge 100$ requires $p \ge 0.990$ ($99\%$ conversion!), demanding ultra-pure monomers and continuous removal of condensation byproduct ($\ce{H2O}$ or $\ce{MeOH}$).
+  Achieving $\overline{X}_n \ge 100$ requires $p \ge 0.990$ ($99\%$ conversion), demanding ultra-pure monomers and continuous removal of condensation byproduct ($\ce{H2O}$ or $\ce{MeOH}$).
 - **Stoichiometric Imbalance ($r = \dfrac{N_{A,0}}{N_{B,0}} \le 1$):**
-  Even a tiny excess of one monomer caps chain ends with identical unreactive groups, imposing a hard ceiling on molar mass:
+  Even a slight excess of one monomer caps chain ends with identical unreactive groups, imposing a strict ceiling on molar mass:
   \begin{equation}
   \overline{X}_n = \dfrac{1 + r}{1 + r - 2rp}, \qquad \lim_{p \to 1} \overline{X}_n = \dfrac{1 + r}{1 - r}.
   \end{equation}
@@ -1060,7 +1060,7 @@ $$\begin{array}{llll}
         {
           id: 'chem-27-6-chain-growth-tacticity',
           heading: String.raw`3. Chain-Growth (Addition) Polymerization, Steady-State Kinetics, Tacticity, and Thermal Transitions`,
-          bodyTex: String.raw`In **chain-growth polymerization** of vinyl monomers ($\ce{CH2=CH-Z}$: polyethylene, polystyrene, PVC, PMMA), a tiny concentration of active chain ends adds thousands of monomers sequentially within milliseconds, producing **high molar mass even at $p = 5\%$ conversion**:
+          bodyTex: String.raw`In **chain-growth polymerization** of vinyl monomers ($\ce{CH2=CH-Z}$: polyethylene, polystyrene, PVC, PMMA), a low concentration of active chain ends adds thousands of monomers sequentially within milliseconds, producing **high molar mass even at $p = 5\%$ conversion**:
 
 1. **Free-Radical Chain Kinetics:**
    - *Initiation:* Thermal homolysis of an initiator ($\mathrm{I} \xrightarrow{k_d} 2\,\mathrm{R\cdot}$, efficiency $f$) gives rate $R_i = 2 f k_d [\mathrm{I}]$.
@@ -1069,7 +1069,7 @@ $$\begin{array}{llll}
    \begin{equation}
    R_p = k_p [\mathrm{M}]\sqrt{\dfrac{f k_d [\mathrm{I}]}{k_t}}, \qquad \nu = \dfrac{R_p}{R_i} = \dfrac{k_p [\mathrm{M}]}{2\sqrt{f k_d k_t [\mathrm{I}]}}.
    \end{equation}
-   Notice the inverse trade-off: doubling $[\mathrm{I}]$ accelerates $R_p$ by $\sqrt{2}$ but **shortens** the kinetic chain length $\nu$ by $\dfrac{1}{\sqrt{2}}$!
+   Notice the inverse trade-off: doubling $[\mathrm{I}]$ accelerates $R_p$ by $\sqrt{2}$ while **shortening** the kinetic chain length $\nu$ by $\dfrac{1}{\sqrt{2}}$.
 2. **Living Anionic Polymerization & Ziegler-Natta Coordination Catalysis:**
    - **Living anionic polymerization** (e.g., $n\text{-}\ce{BuLi}$ + styrene in aprotic $\mathrm{THF}$) has **zero termination pathway** because two carbanions repel electrostatically; all chains initiate simultaneously and grow at equal rates, yielding ultranarrow dispersity ($\mathrm{PDI} \approx 1.01\text{ to }1.05$) and precision **block copolymers** (such as SBS thermoplastic elastomers).
    - **Ziegler-Natta ($\ce{TiCl4}/\ce{AlEt3}$) and chiral metallocene catalysts** coordinate alkene monomers stereospecifically, eliminating random radical chain transfer (producing linear crystalline **HDPE**, $T_m \approx 135^\circ\mathrm{C}$, vs. branched amorphous **LDPE**, $T_m \approx 110^\circ\mathrm{C}$) and controlling **tacticity** in polypropylene:
@@ -1090,11 +1090,11 @@ $$\begin{array}{llll}
 
 (a) **Thermal closure ($\Delta$):**
 - Ground-state $\mathrm{HOMO}$ ($\psi_3$) has terminal $p_z$ lobes **in phase** on the top face; constructive overlap demands **disrotatory** motion (one end rotates clockwise, the other counterclockwise).
-- Rotating both outward-pointing methyl groups in opposite directions turns **both methyls UP** (or both down) $\implies$ **cis-$5,6$-dimethylcyclohexa-$1,3$-diene** ($100\%$ stereospecific).
+- Rotating both outward-pointing methyl groups in opposite directions turns **both methyls upward** (or both downward) $\implies$ **\textit{cis}-$5,6$-dimethylcyclohexa-$1,3$-diene** ($100\%$ stereospecific).
 
 (b) **Photochemical closure ($h\nu$):**
 - Photoexcitation populates $\psi_4$, whose terminal $p_z$ lobes have **opposite phase** on the top face; constructive overlap demands **conrotatory** motion (both ends rotate in the same direction).
-- Rotating both outward-pointing methyls in the same direction drives one UP and one DOWN $\implies$ **racemic trans-$5,6$-dimethylcyclohexa-$1,3$-diene**.`,
+- Rotating both outward-pointing methyls in the same direction directs one upward and one downward $\implies$ **racemic \textit{trans}-$5,6$-dimethylcyclohexa-$1,3$-diene**.`,
         },
         {
           id: 'chem-ex-27-6-2',
@@ -1110,9 +1110,9 @@ $$\overline{M}_n = M_0\,\overline{X}_n = (113.16\;\mathrm{g\cdot mol^{-1}})(250)
 
 (b) **With $2.0\%$ stoichiometric imbalance ($r = 0.9804$) at $p = 0.9950$:**
 $$\overline{X}_n = \dfrac{1 + 0.9804}{1 + 0.9804 - 2(0.9804)(0.9950)} = \dfrac{1.9804}{1.9804 - 1.9510} = \dfrac{1.9804}{0.0294} = 67.4.$$
-Even at $100\%$ conversion ($p = 1$), the chain length can NEVER exceed:
+Even at $100\%$ conversion ($p = 1$), the chain length can never exceed:
 $$\overline{X}_{n,\max} = \dfrac{1 + r}{1 - r} = \dfrac{1.9804}{0.0196} = 101.$$
-(For $r = 0.9800$ exactly, $\overline{X}_n(0.995) = 66.4$ and $\overline{X}_{n,\max} = 99.0$.) A mere $2\%$ weighing error cuts the achievable nylon molecular weight by more than $60\%$, explaining why industrial nylon-$6,6$ is crystallized first as the exact $1:1$ **"nylon salt"** before melt polymerization!`,
+(For $r = 0.9800$ exactly, $\overline{X}_n(0.995) = 66.4$ and $\overline{X}_{n,\max} = 99.0$.) A mere $2\%$ weighing error reduces the achievable nylon molecular weight by more than $60\%$, explaining why industrial nylon-$6,6$ is crystallized first as the exact $1:1$ **"nylon salt"** before melt polymerization.`,
         },
         {
           id: 'chem-ex-27-6-3',
@@ -1120,7 +1120,7 @@ $$\overline{X}_{n,\max} = \dfrac{1 + r}{1 - r} = \dfrac{1.9804}{0.0196} = 101.$$
           title: String.raw`Diels-Alder Regio- and *Endo* Stereoselectivity`,
           promptTex: String.raw`Predict the major product (including *endo* stereochemistry) when cyclopentadiene reacts with maleic anhydride at $25^\circ\mathrm{C}$, and explain why the reaction proceeds rapidly at room temperature while heating to $180^\circ\mathrm{C}$ reverses it (**retro-Diels-Alder**).`,
           stepsNote: String.raw`Cyclopentadiene is permanently locked *s-cis*. Tuck the two carbonyl groups of maleic anhydride underneath the developing $\ce{C=C}$ $\pi$ bond for secondary orbital overlap (*endo* TS), and check the sign of $\Delta S^\circ$ for reversibility at high $T$.`,
-          solutionTex: String.raw`1. **Product & *Endo* Control:** Cyclopentadiene is rigidly locked in the reactive *s-cis* geometry, and maleic anhydride is a strongly electron-deficient dienophile. Concerted $6\pi$ $[4+2]$ cycloaddition places the anhydride ring tucked **underneath** the new bicyclic $\ce{C=C}$ double bond (maximizing secondary orbital overlap in the TS) to yield $>98\%$ ***endo*-norbornene-$5,6$-dicarboxylic anhydride** (with the two methine $\ce{H}$ atoms *exo* and *cis* to each other).
+          solutionTex: String.raw`1. **Product & *Endo* Control:** Cyclopentadiene is rigidly locked in the reactive *s-cis* geometry, and maleic anhydride is a strongly electron-deficient dienophile. Concerted $6\pi$ $[4+2]$ cycloaddition places the anhydride ring tucked **underneath** the new bicyclic $\ce{C=C}$ double bond (maximizing secondary orbital overlap in the TS) to yield $>98\%$ **\textit{endo}-norbornene-$5,6$-dicarboxylic anhydride** (with the two methine $\ce{H}$ atoms *exo* and *cis* to each other).
 2. **Thermodynamic Reversibility (Retro-Diels-Alder):** Converting two $\pi$ bonds into two stronger $\sigma$ bonds makes the reaction **exothermic** ($\Delta H^\circ < 0$, typically $-100\text{ to }-160\;\mathrm{kJ\cdot mol^{-1}}$), while combining two molecules into one makes **$\Delta S^\circ < 0$** (typically $-150\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$). Therefore, $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ is negative at $25^\circ\mathrm{C}$ (forward Diels-Alder) but turns positive at high temperatures ($T > 180^\circ\mathrm{C}$), driving the concerted **retro-Diels-Alder** cleavage back to monomers.`,
         },
       ],
@@ -1143,7 +1143,7 @@ $$\overline{X}_{n,\max} = \dfrac{1 + r}{1 - r} = \dfrac{1.9804}{0.0196} = 101.$$
           difficulty: 'Standard',
           promptTex: String.raw`Heating *cis*-$3,4$-dimethylcyclobutene opens the ring cleanly to a single stereoisomer of hexa-$2,4$-diene. Using Woodward-Hoffmann selection rules, predict whether the product is $(2E,4E)$-, $(2Z,4Z)$-, or **$(2E,4Z)$-hexa-$2,4$-diene**.`,
           hintTex: String.raw`A cyclobutene $\leftrightarrow$ butadiene interconversion involves $4\pi$ electrons ($4n$), requiring **conrotatory** thermal motion.`,
-          solutionTex: String.raw`For a **$4\pi$ ($4n$)** thermal electrocyclic reaction, Woodward-Hoffmann rules demand **conrotatory** rotation (both $\mathrm{C}_3$ and $\mathrm{C}_4$ rotate clockwise, or both counterclockwise). Because both methyl groups begin **cis** (both pointing UP on the cyclobutene ring), rotating both carbons clockwise drives one methyl **outward ($E$)** and the other methyl **inward ($Z$)** $\implies$ $100\%$ stereospecific **$(2E,4Z)$-hexa-$2,4$-diene**.`,
+          solutionTex: String.raw`For a **$4\pi$ ($4n$)** thermal electrocyclic reaction, Woodward-Hoffmann rules demand **conrotatory** rotation (both $\mathrm{C}_3$ and $\mathrm{C}_4$ rotate clockwise, or both counterclockwise). Because both methyl groups begin **\textit{cis}** (both pointing upward on the cyclobutene ring), rotating both carbons clockwise drives one methyl **outward ($E$)** and the other methyl **inward ($Z$)** $\implies$ $100\%$ stereospecific **$(2E,4Z)$-hexa-$2,4$-diene**.`,
         },
         {
           id: 'chem-pp-27-6-3',
@@ -1177,13 +1177,13 @@ $$R_p = k_p [\mathrm{M}]\sqrt{\dfrac{f k_d [\mathrm{I}]}{k_t}}, \qquad \nu = \df
         {
           name: String.raw`Woodward-Hoffmann Electrocyclic Selection Rules`,
           formulaTex: String.raw`4n\;(\Delta:\;\text{con},\;h\nu:\;\text{dis}), \qquad 4n + 2\;(\Delta:\;\text{dis},\;h\nu:\;\text{con})`,
-          conditionNote: String.raw`Thermal reactions proceed via Huckel ($4n+2$, $0$ phase inversions) or Mobius ($4n$, $1$ phase inversion) aromatic transition states.`,
+          conditionNote: String.raw`Thermal reactions proceed via Hückel ($4n+2$, $0$ phase inversions) or Möbius ($4n$, $1$ phase inversion) aromatic transition states.`,
         },
       ],
       commonMistakes: [
-        String.raw`Drawing a Diels-Alder reaction with a diene locked in the *s-trans* conformation (such as a transannular bicyclic diene); the diene MUST adopt the *s-cis* geometry to span the dienophile concertedly.`,
+        String.raw`Drawing a Diels-Alder reaction with a diene locked in the *s-trans* conformation (such as a transannular bicyclic diene); the diene *must* adopt the *s-cis* geometry to span the dienophile concertedly.`,
         String.raw`Expecting step-growth condensations to give high molecular weight at $70\%$ to $80\%$ conversion (at $p = 0.80$, Carothers gives $\overline{X}_n = 5$ oligomers only).`,
-        String.raw`Confusing $T_g$ (glass transition of amorphous domains) with $T_m$ (crystalline melting point); purely atactic amorphous polymers have a $T_g$ but NO $T_m$.`,
+        String.raw`Confusing $T_g$ (glass transition of amorphous domains) with $T_m$ (crystalline melting point); purely atactic amorphous polymers have a $T_g$ but *no* $T_m$.`,
       ],
     },
   ],

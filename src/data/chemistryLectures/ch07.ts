@@ -1134,7 +1134,7 @@ $$\Delta H_5 = (33.58)\left(\dfrac{26.85}{1000}\right) = +0.902\;\mathrm{kJ\cdot
 
 **Summing all five steps:**
 $$\Delta_f H^\circ(\ce{H2O(g)}, 400.0\;\mathrm{K}) = -4.430 - 285.83 + 5.649 + 40.657 + 0.902 = -243.05\;\mathrm{kJ\cdot mol^{-1}}$$
-(Cross-check directly from $\Delta_f H^\circ(\ce{H2O(g)}, 298.15\;\mathrm{K}) = -241.82\;\mathrm{kJ\cdot mol^{-1}}$: $-241.82 + (33.58 - 43.50)(0.10185) = -242.83\;\mathrm{kJ\cdot mol^{-1}}$; the tiny $0.22\;\mathrm{kJ}$ difference arises solely from assuming constant $C_{p,m}^\circ(\ce{H2O(l)})$ over $298\text{-}373\;\mathrm{K}$.)`
+(Cross-check directly from $\Delta_f H^\circ(\ce{H2O(g)}, 298.15\;\mathrm{K}) = -241.82\;\mathrm{kJ\cdot mol^{-1}}$: $-241.82 + (33.58 - 43.50)(0.10185) = -242.83\;\mathrm{kJ\cdot mol^{-1}}$; the small $0.22\;\mathrm{kJ}$ difference arises solely from assuming constant $C_{p,m}^\circ(\ce{H2O(l)})$ over $298\text{ to }373\;\mathrm{K}$.)`
         },
         {
           id: 'chem-7-5-p4',
@@ -1237,7 +1237,7 @@ Notice the chemical insight: a reaction is **exothermic** ($\Delta_{\mathrm{r}} 
 - **Volumetric energy density:** $\rho \dfrac{|\Delta_c H^\circ|}{M}$ (units $\mathrm{MJ\cdot L^{-1}}$), critical for compact vehicle fuel tanks.
 - **Carbon intensity:** $\dfrac{1000\,\nu_{\ce{CO2}}\,M_{\ce{CO2}}}{|\Delta_c H^\circ|}$ (units $\mathrm{g}\;\ce{CO2}\cdot\mathrm{MJ}^{-1}$ when $\Delta_c H^\circ$ is in $\mathrm{kJ\cdot mol^{-1}}$), measuring greenhouse gas emissions per megajoule of thermal energy generated.
 
-Hydrogen ($\ce{H2}$) leads all chemical fuels in gravimetric energy ($141.8\;\mathrm{kJ\cdot g^{-1}}$, zero $\ce{CO2}$), yet its tiny liquid density ($0.071\;\mathrm{g\cdot cm^{-3}}$) yields a low volumetric density ($10.1\;\mathrm{MJ\cdot L^{-1}}$) compared to liquid isooctane ($33.1\;\mathrm{MJ\cdot L^{-1}}$). Among fossil hydrocarbons, increasing the $\ce{H}:\ce{C}$ atomic ratio lowers $\ce{CO2}$ intensity because oxidizing hydrogen yields heat without emitting carbon ($\ce{CH4}$ emits $23\%$ less $\ce{CO2}$ per $\mathrm{MJ}$ than gasoline and nearly $50\%$ less than coal).
+Hydrogen ($\ce{H2}$) leads all chemical fuels in gravimetric energy ($141.8\;\mathrm{kJ\cdot g^{-1}}$, zero $\ce{CO2}$), yet its very low liquid density ($0.071\;\mathrm{g\cdot cm^{-3}}$) yields a low volumetric density ($10.1\;\mathrm{MJ\cdot L^{-1}}$) compared to liquid isooctane ($33.1\;\mathrm{MJ\cdot L^{-1}}$). Among fossil hydrocarbons, increasing the $\ce{H}:\ce{C}$ atomic ratio lowers $\ce{CO2}$ intensity because oxidizing hydrogen yields heat without emitting carbon ($\ce{CH4}$ emits $23\%$ less $\ce{CO2}$ per $\mathrm{MJ}$ than gasoline and nearly $50\%$ less than coal).
 
 In nutritional thermochemistry, bomb-calorimeter combustion values adjusted for incomplete biological oxidation of nitrogen (excreted as urea) produce the classic **Atwater fuel values**: $17\;\mathrm{kJ\cdot g^{-1}}$ ($4\;\mathrm{Cal\cdot g^{-1}}$) for carbohydrates and proteins, and $38\;\mathrm{kJ\cdot g^{-1}}$ ($9\;\mathrm{Cal\cdot g^{-1}}$) for lipids (fats), which are far more reduced (higher $\ce{C-H}$ content, lower $\ce{O}$ content) than sugars.`
         },

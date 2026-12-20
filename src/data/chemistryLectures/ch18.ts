@@ -51,7 +51,7 @@ Because the exponent $a + b$ changes the scaling dramatically, you may rank rela
 
 When $Q_{\mathrm{sp}} \gg K_{\mathrm{sp}}$ and one reagent is in stoichiometric excess, compute post-precipitation concentrations via a **two-step stoichiometric protocol**:
 1. **Complete Precipitation Step (in moles):** Consume the limiting ion $100\%$ to form solid $\ce{M_aX_b(s)}$ and calculate the leftover molarity of the excess ion in $V_{\mathrm{tot}}$.
-2. **Back-Dissolution Step:** Let the solid re-dissolve by trace amount $s'$ into the excess-ion solution, then solve $K_{\mathrm{sp}}$ directly for the tiny residual concentration of the limiting ion.`,
+2. **Back-Dissolution Step:** Let the solid re-dissolve by trace amount $s'$ into the excess-ion solution, then solve $K_{\mathrm{sp}}$ directly for the minute residual concentration of the limiting ion.`,
         },
         {
           id: 'chem-18-1-b3',
@@ -220,9 +220,9 @@ Lowering $\mathrm{pH}$ by just $1$ unit drops $[\ce{S^{2-}}]$ by a factor of $10
           bodyTex: String.raw`Quantitative gravimetric determination requires large, pure, easily filterable crystals rather than gelatinous colloids that clog filter paper and trap impurities. Peter von Weimarn correlated particle size directly with **relative supersaturation ($RSS$)**:
 $$RSS = \dfrac{Q - S}{S}$$
 where $Q$ is the instantaneous solute concentration at mixing and $S$ is its equilibrium solubility.
-- **High $RSS$ (rapid mixing of concentrated cold solutions):** Spontaneous **nucleation** outpaces crystal growth, forming millions of tiny colloidal particles with huge surface area that adsorb foreign ions (**coprecipitation / occlusion**).
+- **High $RSS$ (rapid mixing of concentrated cold solutions):** Spontaneous **nucleation** outpaces crystal growth, forming numerous fine colloidal particles with high specific surface area that adsorb foreign ions (**coprecipitation / occlusion**).
 - **Low $RSS$ (hot dilute solutions, slow dropwise addition with stirring, or homogeneous precipitation):** **Particle growth** dominates over nucleation, producing large, clean crystals.
-- **Digestion (Ostwald Ripening):** Warming the precipitate gently in its mother liquor lets tiny high-energy crystals dissolve and re-deposit onto larger crystals, expelling trapped impurities and improving filterability.
+- **Digestion (Ostwald Ripening):** Warming the precipitate gently in its mother liquor allows small high-energy crystallites to dissolve and re-deposit onto larger crystals, expelling trapped impurities and improving filterability.
 - **Peptization Prevention:** Washing a coagulated colloid (like $\ce{AgCl}$) with pure water removes its stabilizing counter-ion layer, causing electrostatic repulsion that re-disperses the solid through the filter (**peptization**); gravimetric chemists therefore wash precipitates with a dilute volatile electrolyte (such as $0.01\;\mathrm{M}$ $\ce{HNO3}$ that evaporates cleanly during drying).`,
         },
       ],
@@ -352,7 +352,7 @@ Notice that $n$ cancels identically whenever both salts share stoichiometry $\ce
         String.raw`Compute equilibrium trace free metal $[\ce{M^{z+}}]$ and intermediate complex concentrations in excess ligand via the **complete-formation + backward-dissociation** protocol and $\alpha_{\ce{ML}_j}$ distribution fractions.`,
         String.raw`Quantify **complexation-coupled dissolution** ($K_{\mathrm{net}} = K_{\mathrm{sp}} K_f$) for silver halides in $\ce{NH3}$, $\ce{S2O3^{2-}}$ (photographic fixing), and $\ce{CN-}$, and compute minimum ligand thresholds to prevent precipitation.`,
       ],
-      overviewTex: String.raw`Transition-metal cations act as **Lewis acids** in water, exchanging hydration waters sequentially for stronger **Lewis-base ligands** ($\ce{NH3}$, $\ce{CN-}$, $\ce{S2O3^{2-}}$, $\ce{Cl-}$) to form stable soluble **complex ions** with huge cumulative formation constants $\beta_n = K_f \gg 1$. Coupling $K_{\mathrm{sp}}$ with $K_f$ ($K_{\mathrm{net}} = K_{\mathrm{sp}} K_f$) dramatically dissolves otherwise insoluble salts by pulling free metal cations out of equilibrium, underpinning silver-halide separations, photographic fixing, and hydrometallurgical gold extraction.`,
+      overviewTex: String.raw`Transition-metal cations act as **Lewis acids** in water, exchanging hydration waters sequentially for stronger **Lewis-base ligands** ($\ce{NH3}$, $\ce{CN-}$, $\ce{S2O3^{2-}}$, $\ce{Cl-}$) to form stable soluble **complex ions** with large cumulative formation constants $\beta_n = K_f \gg 1$. Coupling $K_{\mathrm{sp}}$ with $K_f$ ($K_{\mathrm{net}} = K_{\mathrm{sp}} K_f$) markedly dissolves otherwise insoluble salts by drawing free metal cations out of equilibrium, underpinning silver-halide separations, photographic fixing, and hydrometallurgical gold extraction.`,
       lectureBlocks: [
         {
           id: 'chem-18-3-b1',
@@ -381,7 +381,7 @@ $$\begin{array}{lcc}
           heading: String.raw`2. Complete-Formation + Backward-Dissociation Algebra and Complex Speciation ($\alpha_j$)`,
           bodyTex: String.raw`Because $K_f$ spans $10^7$ to $10^{42}$, writing a naive forward RICE table starting from $[\ce{M}]_0$ produces catastrophic subtraction errors. Instead, always execute a **two-step reversal**:
 1. **Stoichiometric Formation ($100\%$ completion):** Convert all limiting metal $C_M$ into $[\ce{ML_n}] \approx C_M$, reducing free ligand to $[\ce{L}]_{\mathrm{eq}} \approx C_L - n C_M$.
-2. **Backward Trace Dissociation:** Compute the tiny residual free metal directly from $K_f$:
+2. **Backward Trace Dissociation:** Compute the minute residual free metal concentration directly from $K_f$:
 $$[\ce{M^{z+}}]_{\mathrm{eq}} = \dfrac{[\ce{ML_n}]}{K_f[\ce{L}]_{\mathrm{eq}}^n} \approx \dfrac{C_M}{K_f(C_L - n C_M)^n}$$
 
 When free ligand $[\ce{L}]$ is moderate so multiple intermediate complexes $\ce{ML}, \ce{ML2}, \dots, \ce{ML_n}$ coexist, exact metal mass balance $C_M = [\ce{M}]\left(1 + \sum_{k=1}^n \beta_k [\ce{L}]^k\right)$ defines the **distribution fraction** $\alpha_j$ of every species ($j = 0, 1, \dots, n$, with $\beta_0 \equiv 1$):
@@ -702,7 +702,7 @@ Because the acid branch descends three times more steeply (slope $-3$) than the 
         },
       ],
       learningObjectives: [
-        String.raw`Explain the **chelate effect** thermodynamically ($\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$), showing why replacing monodentate ligands with polydentate chelators yields huge translational entropy gains ($\Delta S^\circ \gg 0$).`,
+        String.raw`Explain the **chelate effect** thermodynamically ($\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$), showing why replacing monodentate ligands with polydentate chelators yields large translational entropy gains ($\Delta S^\circ \gg 0$).`,
         String.raw`Compute **conditional formation constants** $K_f' = \alpha_{\ce{Y^{4-}}} K_f$ and double-conditional constants $K_f'' = \alpha_{\ce{M}}\alpha_{\ce{Y^{4-}}} K_f$ for hexadentate **EDTA** ($\ce{H4Y}$) across $\mathrm{pH}$ and auxiliary buffers.`,
         String.raw`Construct complete **$\mathrm{pM}$ complexometric titration curves**, select metallochromic indicators (Eriochrome Black T, Calmagite) and masking agents, and calculate total water hardness in $\mathrm{ppm}$ $\ce{CaCO3}$.`,
       ],
@@ -713,7 +713,7 @@ Because the acid branch descends three times more steeply (slope $-3$) than the 
           heading: '1. The Chelate Effect: Translational Entropy and Polydentate Stability',
           bodyTex: String.raw`When a bidentate ligand such as ethylenediamine ($\text{en} = \ce{H2NCH2CH2NH2}$) replaces six monodentate $\ce{NH3}$ ligands on $[\ce{Ni(NH3)6}]^{2+}$:
 $$[\ce{Ni(NH3)6}]^{2+}(\mathrm{aq}) + 3\,\text{en}(\mathrm{aq}) \rightleftharpoons [\ce{Ni(en)3}]^{2+}(\mathrm{aq}) + 6\,\ce{NH3}(\mathrm{aq})$$
-Both complexes contain six nearly identical $\ce{Ni-N}$ bonds ($\Delta H^\circ$ is modest), yet the reaction proceeds overwhelmingly forward ($K \approx 10^9$). Why? Count the **independent solute particles**: $4$ reactant molecules produce $7$ product molecules ($\Delta n_{\mathrm{solute}} = +3$). Releasing six independent molecules from three chelators creates a massive gain in **translational entropy** ($\Delta S^\circ \gg 0$, so $-T\Delta S^\circ \ll 0$). Five- and six-membered chelate rings minimize ring strain and maximize this **chelate effect**, reaching an extreme with hexadentate **ethylenediaminetetraacetate** ($\ce{Y^{4-}}$ from $\ce{H4Y}$), which wraps all six octahedral coordination sites of a metal cation in a single $1:1$ stoichiometry regardless of metal charge:
+Both complexes contain six nearly identical $\ce{Ni-N}$ bonds ($\Delta H^\circ$ is modest), yet the reaction proceeds overwhelmingly forward ($K \approx 10^9$). Why? Count the **independent solute particles**: $4$ reactant molecules produce $7$ product molecules ($\Delta n_{\mathrm{solute}} = +3$). Releasing six independent molecules from three chelators creates a large gain in **translational entropy** ($\Delta S^\circ \gg 0$, so $-T\Delta S^\circ \ll 0$). Five- and six-membered chelate rings minimize ring strain and maximize this **chelate effect**, reaching an extreme with hexadentate **ethylenediaminetetraacetate** ($\ce{Y^{4-}}$ from $\ce{H4Y}$), which wraps all six octahedral coordination sites of a metal cation in a single $1:1$ stoichiometry regardless of metal charge:
 $$\ce{M^{n+}(aq) + Y^{4-}(aq) <=> MY^{(n-4)}(aq)}, \qquad K_f = \dfrac{[\ce{MY^{(n-4)}}]}{[\ce{M^{n+}}][\ce{Y^{4-}}]}$$`,
         },
         {

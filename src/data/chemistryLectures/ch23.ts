@@ -30,7 +30,7 @@ const chapter: ChemChapterGroup = {
         {
           id: 'chem-23-1-b1',
           heading: String.raw`1. Neutral vs. Cationic $d$-Block Configurations and Metallic Cohesive Strength`,
-          bodyTex: String.raw`Across the first transition series ($\ce{Sc}$ to $\ce{Zn}$), neutral atoms fill $4s$ alongside $3d$, with two classic exchange-stabilized anomalies: **$\ce{Cr}$** ($[\mathrm{Ar}]3d^5 4s^1$, half-filled $3d$) and **$\ce{Cu}$** ($[\mathrm{Ar}]3d^{10} 4s^1$, filled $3d$). However, once a transition metal is **ionized to any cation**, increased effective nuclear charge ($Z_{\mathrm{eff}}$) pulls the more compact $(n-1)d$ orbitals sharply below the diffuse $ns$ orbital, so **$ns$ electrons ALWAYS ionize first**:
+          bodyTex: String.raw`Across the first transition series ($\ce{Sc}$ to $\ce{Zn}$), neutral atoms fill $4s$ alongside $3d$, with two classic exchange-stabilized anomalies: **$\ce{Cr}$** ($[\mathrm{Ar}]3d^5 4s^1$, half-filled $3d$) and **$\ce{Cu}$** ($[\mathrm{Ar}]3d^{10} 4s^1$, filled $3d$). However, once a transition metal is **ionized to any cation**, increased effective nuclear charge ($Z_{\mathrm{eff}}$) pulls the more compact $(n-1)d$ orbitals sharply below the diffuse $ns$ orbital, so **$ns$ electrons *always* ionize first**:
 $$\ce{V}\;([\mathrm{Ar}]3d^3 4s^2) \xrightarrow{-2\;e^-} \ce{V^{2+}}\;([\mathrm{Ar}]3d^3), \qquad \ce{Fe}\;([\mathrm{Ar}]3d^6 4s^2) \xrightarrow{-2\;e^-} \ce{Fe^{2+}}\;([\mathrm{Ar}]3d^6) \xrightarrow{-e^-} \ce{Fe^{3+}}\;([\mathrm{Ar}]3d^5)$$
 Because unpaired $(n-1)d$ electrons participate in strong directional covalent-metallic bonding alongside $ns$ electrons, transition-metal melting points and atomization enthalpies peak near **Group 6** (where five unpaired $d$ electrons maximize bonding: tungsten $\ce{W}$, $\mathrm{mp} = 3422^\circ\mathrm{C}$), then fall toward Group 12 ($\ce{Zn}$, $\ce{Cd}$, liquid $\ce{Hg}$) where closed $d^{10}$ shells no longer contribute to metallic bonding. By IUPAC definition, a true **transition element** possesses an incomplete $d$ subshell as either the neutral atom or a stable cation; thus $\ce{Zn, Cd, Hg}$ (always $d^{10}$) are $d$-block post-transition metals rather than true transition elements.`,
         },
@@ -99,7 +99,7 @@ This matches the experimental density ratio ($2.04$) within $2.5\%$, confirming 
           promptTex: String.raw`Explain on electronic and periodic grounds why (a) $\ce{MnO4-}$ ($E^\circ = +1.51\;\mathrm{V}$) is a ferocious oxidant whereas perrhenate $\ce{ReO4-}$ is a mild, bench-stable anion, and (b) iron stops practically at $+3$ (with $+6$ $\ce{FeO4^{2-}}$ decomposing water) whereas osmium forms stable volatile $+8$ $\ce{OsO4}$.`,
           stepsNote: String.raw`Compare radial extent, ionization energies of $3d$ vs. $5d$ valence electrons, and $\ce{M-O}$ bond enthalpies.`,
           solutionTex: String.raw`(a) **$\ce{MnO4-}$ vs. $\ce{ReO4-}$ (Group 7):** Compact $3d$ orbitals on $\ce{Mn}$ hold electrons tightly (high cumulative ionization energy to reach $+7$) and overlap less effectively with $\ce{O}\;2p$ orbitals, leaving $\ce{Mn(+7)}$ thermodynamically eager to gain electrons and drop to $\ce{Mn^{2+}}$ ($3d^5$). Larger, more diffuse $5d$ orbitals on $\ce{Re}$ have lower higher-order ionization energies and form much stronger covalent $\sigma + \pi$ bonds with oxygen, stabilizing $\ce{Re(+7)}$ cleanly.
-(b) **$\ce{Fe}$ vs. $\ce{Os}$ (Group 8):** The same $3d \to 5d$ radial expansion lets osmium engage all eight $5d^6 6s^2$ valence electrons in strong $\ce{Os=O}$ bonds inside tetrahedral $\ce{OsO4}$ (a key reagent for alkene syn-dihydroxylation), whereas compact $3d$ iron cannot pay the steep ionization cost beyond $+3$ without becoming fiercely oxidizing ($\ce{FeO4^{2-}}$ oxidizes water rapidly to $\ce{O2}$).`,
+(b) **$\ce{Fe}$ vs. $\ce{Os}$ (Group 8):** The same $3d \to 5d$ radial expansion lets osmium engage all eight $5d^6 6s^2$ valence electrons in strong $\ce{Os=O}$ bonds inside tetrahedral $\ce{OsO4}$ (a key reagent for alkene *syn*-dihydroxylation), whereas compact $3d$ iron cannot pay the steep ionization cost beyond $+3$ without becoming strongly oxidizing ($\ce{FeO4^{2-}}$ oxidizes water rapidly to $\ce{O2}$).`,
         },
       ],
       practiceProblems: [
@@ -150,8 +150,8 @@ Even though the $z$-component projection of a single spin is $\mu_z = \pm 1\;\mu
         },
       ],
       commonMistakes: [
-        String.raw`Writing $\ce{Fe^{2+}}$ as $[\mathrm{Ar}]3d^4 4s^2$ instead of $[\mathrm{Ar}]3d^6$; $4s$ electrons ALWAYS leave before $3d$ electrons upon ionization.`,
-        String.raw`Assuming high oxidation states become LESS stable down a $d$-block group (confusing with the main-group $6s^2$ inert-pair effect); in the $d$-block, high oxidation states ($\ce{ReO4-}$, $\ce{WO4^{2-}}$, $\ce{OsO4}$) become **MORE** stable down every group.`,
+        String.raw`Writing $\ce{Fe^{2+}}$ as $[\mathrm{Ar}]3d^4 4s^2$ instead of $[\mathrm{Ar}]3d^6$; $4s$ electrons *always* leave before $3d$ electrons upon ionization.`,
+        String.raw`Assuming high oxidation states become *less* stable down a $d$-block group (confusing with the main-group $6s^2$ inert-pair effect); in the $d$-block, high oxidation states ($\ce{ReO4-}$, $\ce{WO4^{2-}}$, $\ce{OsO4}$) become **more** stable down every group.`,
         String.raw`Counting $n = \mu_{\mathrm{so}}$ directly instead of solving $\sqrt{n(n+2)} = \mu_{\mathrm{so}}$; $n = 1$ gives $1.73\;\mu_B$, not $1.00\;\mu_B$.`,
       ],
     },
@@ -187,11 +187,11 @@ Even though the $z$-component projection of a single spin is $\mu_z = \pm 1\;\mu
           heading: String.raw`1. Ellingham Diagrams and the Thermodynamics of Carbothermic Reduction`,
           bodyTex: String.raw`An **Ellingham diagram** plots the standard Gibbs energy of formation $\Delta_f G^\circ(T) = \Delta_f H^\circ - T\Delta_f S^\circ$ normalized strictly to **one mole of $\ce{O2(g)}$** consumed against temperature $T$:
 $$\dfrac{2x}{y}\ce{M(s)} + \ce{O2(g)} \longrightarrow \dfrac{2}{y}\ce{M}_x\ce{O}_y\ce{(s)}$$
-Because consuming $1\;\mathrm{mol}$ of $\ce{O2(g)}$ into a condensed oxide drops entropy sharply ($\Delta_f S^\circ < 0$), **every metal-oxidation line slopes UPWARD** with slope $-\Delta_f S^\circ > 0$ (and bends even more steeply upward whenever the metal melts or boils, because vaporizing $\ce{M}$ increases reactant entropy). Lower lines represent thermodynamically more stable oxides, so any metal below another can reduce the upper oxide (e.g., $\ce{Al}$ reduces $\ce{Fe2O3}$ and $\ce{Cr2O3}$ in the Goldschmidt thermite process).
+Because consuming $1\;\mathrm{mol}$ of $\ce{O2(g)}$ into a condensed oxide drops entropy sharply ($\Delta_f S^\circ < 0$), **every metal-oxidation line slopes upward** with slope $-\Delta_f S^\circ > 0$ (and bends even more steeply upward whenever the metal melts or boils, because vaporizing $\ce{M}$ increases reactant entropy). Lower lines represent thermodynamically more stable oxides, so any metal below another can reduce the upper oxide (e.g., $\ce{Al}$ reduces $\ce{Fe2O3}$ and $\ce{Cr2O3}$ in the Goldschmidt thermite process).
 
 **Why Carbon Is the Universal Pyrometallurgical Reductant:** Carbon forms two oxides with completely different entropy slopes:
 - **$\ce{C(s) + O2(g) -> CO2(g)}$:** $\Delta n_{\mathrm{gas}} = 0 \implies \Delta_f S^\circ \approx 0$ (**horizontal line**, $\Delta_f G^\circ \approx -394\;\mathrm{kJ\cdot mol^{-1}}$).
-- **$\ce{2 C(s) + O2(g) -> 2 CO(g)}$:** $\Delta n_{\mathrm{gas}} = +1 \implies \Delta_f S^\circ = +179.4\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}} > 0$ (**steeply DOWNWARD line**, $\Delta_f G^\circ(T) \approx -221 - 0.1794\,T\;\mathrm{kJ\cdot mol^{-1}}$).
+- **$\ce{2 C(s) + O2(g) -> 2 CO(g)}$:** $\Delta n_{\mathrm{gas}} = +1 \implies \Delta_f S^\circ = +179.4\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}} > 0$ (**steeply downward line**, $\Delta_f G^\circ(T) \approx -221 - 0.1794\,T\;\mathrm{kJ\cdot mol^{-1}}$).
 
 Because the $\ce{2 C -> 2 CO}$ line dives downward while every metal-oxide line climbs upward, the $\ce{C -> CO}$ line eventually **crosses beneath** almost any metal-oxide line above a threshold temperature $T_{\mathrm{eq}}$, rendering carbothermic reduction ($\ce{MO + C -> M + CO}$) spontaneous.`,
         },
@@ -508,7 +508,7 @@ The right-hand side is precisely the height of the straight chord between $(N_1,
         },
         {
           pageId: 'molecular-orbitals',
-          label: 'MO Energy Diagrams & $\sigma, \pi, \delta$ Bonds',
+          label: String.raw`MO Energy Diagrams & $\sigma, \pi, \delta$ Bonds`,
           context: String.raw`Review bonding/antibonding orbital symmetry underlying $\sigma^2 \pi^4 \delta^2$ quadruple metal-metal bonds.`,
         },
       ],
@@ -549,7 +549,7 @@ where $N_b$ and $N_a$ are the numbers of metal-metal bonding and antibonding ele
           heading: String.raw`3. The $f$-Block: Lanthanides ($4f$) vs. Actinides ($5f$)`,
           bodyTex: String.raw`**Lanthanides ($\ce{La}$ to $\ce{Lu}$, filling $4f^0 \to 4f^{14}$):** Because $4f$ orbitals lie buried **inside** the filled $5s^2 5p^6$ xenon-core shells, they barely interact with surrounding ligands. This single radial fact explains all of lanthanide chemistry:
 - **Uniform $+3$ Oxidation State:** Almost every lanthanide forms hard ionic $\ce{Ln^{3+}}$ cations (high coordination numbers $8\text{ to }10$, $\ce{Ln-O}$ preference) whose chemistry is so uniform that ion-exchange chromatography is required to separate them. Two famous exceptions gain closed/half-filled $4f$ stability: **$\ce{Ce^{4+}}$** ($4f^0$, strong $1\;e^-$ analytical oxidant, $E^\circ(\ce{Ce^{4+}/Ce^{3+}}) = +1.72\;\mathrm{V}$ in $\ce{HClO4}$) and **$\ce{Eu^{2+}}$** ($4f^7$, mild reductant; also $\ce{Yb^{2+}}$, $4f^{14}$).
-- **Razor-Sharp Luminescence & Unquenched Magnetism:** Shielded from ligand vibrations, $4f \to 4f$ transitions produce narrow atomic-like emission lines ($\ce{Eu^{3+}}$ red and $\ce{Tb^{3+}}$ green phosphors; $\ce{Nd^{3+}}$:$1064\;\mathrm{nm}$ YAG lasers; $\ce{Er^{3+}}$ fiber-optic amplifiers). Because ligand fields do NOT quench $4f$ orbital angular momentum, magnetic moments follow the **Russell-Saunders spin-orbit formula**:
+- **Sharp Luminescence & Unquenched Magnetism:** Shielded from ligand vibrations, $4f \to 4f$ transitions produce narrow atomic-like emission lines ($\ce{Eu^{3+}}$ red and $\ce{Tb^{3+}}$ green phosphors; $\ce{Nd^{3+}}$:$1064\;\mathrm{nm}$ YAG lasers; $\ce{Er^{3+}}$ fiber-optic amplifiers). Because ligand fields do *not* quench $4f$ orbital angular momentum, magnetic moments follow the **Russell-Saunders spin-orbit formula**:
 $$\mu_{\mathrm{eff}} = g_J \sqrt{J(J + 1)}\;\mu_B, \qquad g_J = 1 + \dfrac{J(J + 1) + S(S + 1) - L(L + 1)}{2 J(J + 1)}$$
 where $L$ is total orbital angular momentum, $S$ is total spin, $J$ is total angular momentum ($J = |L - S|$ for $< 4f^7$; $J = L + S$ for $> 4f^7$), and $g_J$ is the **Landé $g$-factor**. Unmatched orbital+spin moments power **$\ce{Nd2Fe14B}$** permanent supermagnets, while $4f^7$ **$\ce{Gd^{3+}}$** ($7$ unpaired spins, $L = 0$) accelerates proton relaxation as the premier clinical **MRI contrast agent** (chelated safely as $\ce{[Gd(DTPA)]^{2-}}$).
 
@@ -687,7 +687,7 @@ At the **eclipsed** geometry ($\theta = 0^\circ$), $\cos(0^\circ) = 1$ maximizes
         {
           id: 'chem-23-5-b1',
           heading: String.raw`1. The 18-Electron Rule, Hapticity, and Metal-Metal Bond Counting`,
-          bodyTex: String.raw`To count total valence electrons $N_e$ unambiguously without double-counting charges, always use ONE consistent method:
+          bodyTex: String.raw`To count total valence electrons $N_e$ unambiguously without double-counting charges, always use *one* consistent method:
 - **Neutral-Ligand Method:** Take the neutral metal's group number $N_{\mathrm{val}}(M)$, add the neutral-ligand electron donations, and subtract overall complex charge $q$ ($+1$ for anionic $-1$ charge):
 $$N_e = N_{\mathrm{val}}(M) + \sum N_{\mathrm{neutral}}(L) - q$$
   - Neutral **$2\;e^-$ L-type donors:** $\ce{CO}$, $\ce{PR3}$, $\ce{NH3}$, $\eta^2$-alkenes ($\ce{C2H4}$).
@@ -729,8 +729,8 @@ This immediately explains why $\ce{Mn(CO)5}$ dimerizes into $\ce{Mn2(CO)10}$ (ju
           id: 'chem-23-5-ex1',
           number: '23.5.1',
           title: String.raw`18-Electron Counting in Carbonyls, Ferrocene, Zeise's Salt, and $\ce{Mn2(CO)10}$`,
-          promptTex: String.raw`Determine the total valence electron count (using BOTH neutral-ligand and ionic/oxidation-state conventions) and formal metal oxidation state for (a) $\ce{Cr(CO)6}$, (b) $\ce{Fe(\eta^5-C5H5)2}$ (ferrocene), (c) $\ce{[PtCl3(\eta^2-C2H4)]-}$ (Zeise's anion), and (d) $\ce{Mn2(CO)10}$ (determining the $\ce{Mn-Mn}$ bond order).`,
-          stepsNote: String.raw`Both neutral and ionic counting MUST always produce the exact same total electron count $N_e$.`,
+          promptTex: String.raw`Determine the total valence electron count (using *both* neutral-ligand and ionic/oxidation-state conventions) and formal metal oxidation state for (a) $\ce{Cr(CO)6}$, (b) $\ce{Fe(\eta^5-C5H5)2}$ (ferrocene), (c) $\ce{[PtCl3(\eta^2-C2H4)]-}$ (Zeise's anion), and (d) $\ce{Mn2(CO)10}$ (determining the $\ce{Mn-Mn}$ bond order).`,
+          stepsNote: String.raw`Both neutral and ionic counting *must* always produce the exact same total electron count $N_e$.`,
           solutionTex: String.raw`- **(a) $\ce{Cr(CO)6}$:**
   - Neutral: $6\;(\ce{Cr}) + 6(2) = 18\;e^-$.
   - Ionic: $\ce{Cr(0)}\;(d^6) + 6(2) = 18\;e^-$ (oxidation state $0$).
@@ -800,7 +800,7 @@ Therefore $\ce{NO}$ binds in a **linear** ($\ce{Co-N-O} \approx 180^\circ$) geom
           title: String.raw`Deriving the Polynuclear Metal-Metal Bond Formula`,
           difficulty: 'Derivation',
           promptTex: String.raw`For a cluster of $n$ transition-metal atoms with total non-M-M valence electrons $N_{\mathrm{tot}}$ and $N_{\mathrm{M-M}}$ two-center two-electron metal-metal bonds, show why summing the $18$-electron count around all $n$ metals counts each shared $\ce{M-M}$ bond twice, and derive $N_{\mathrm{M-M}} = \dfrac{18n - N_{\mathrm{tot}}}{2}$.`,
-          hintTex: String.raw`Each $\ce{M-M}$ bond contributes $1$ additional shared electron to EACH of the two bonded metals ($+2$ to the cluster sum).`,
+          hintTex: String.raw`Each $\ce{M-M}$ bond contributes $1$ additional shared electron to *each* of the two bonded metals ($+2$ to the cluster sum).`,
           solutionTex: String.raw`If every metal atom attains an $18$-electron configuration, the sum of individual valence electron counts across all $n$ metals must equal $18n$.
 Each metal-metal bond shares $1$ electron from metal A with metal B and $1$ electron from metal B with metal A, adding $2$ electrons to the summed individual electron counts beyond $N_{\mathrm{tot}}$:
 $$18n = N_{\mathrm{tot}} + 2 N_{\mathrm{M-M}}$$
@@ -816,13 +816,13 @@ $$N_{\mathrm{M-M}} = \dfrac{18n - N_{\mathrm{tot}}}{2}$$
           conditionNote: String.raw`Where $N_{\mathrm{val}}(M)$ is the metal group number, $N_{\mathrm{neutral}}(L)$ is each ligand's neutral donation, and $q$ is total ionic charge; square-planar $d^8$ complexes prefer $16\;e^-$.`,
         },
         {
-          name: 'Metal-Metal Bond Count in $18\;e^-$ Clusters',
+          name: String.raw`Metal-Metal Bond Count in $18\;e^-$ Clusters`,
           formulaTex: String.raw`N_{\mathrm{M-M}} = \dfrac{18n - N_{\mathrm{tot}}}{2}`,
           conditionNote: String.raw`Where $n$ is the number of metal centers and $N_{\mathrm{tot}}$ is the total metal + ligand valence electron count adjusted for charge.`,
         },
       ],
       commonMistakes: [
-        String.raw`Mixing neutral and ionic electron-counting rules (e.g., counting $\ce{Cl-}$ as $2\;e^-$ while still using neutral $\ce{Pt} = 10\;e^-$ without subtracting $+1$ from $\ce{Pt}$'s oxidation state); always pick ONE convention and stay strictly inside it.`,
+        String.raw`Mixing neutral and ionic electron-counting rules (e.g., counting $\ce{Cl-}$ as $2\;e^-$ while still using neutral $\ce{Pt} = 10\;e^-$ without subtracting $+1$ from $\ce{Pt}$'s oxidation state); always pick *one* convention and stay strictly inside it.`,
         String.raw`Thinking stronger metal-to-$\ce{CO}$ backbonding increases $\tilde{\nu}(\ce{CO})$; backbonding populates the **antibonding** $\pi^*(\ce{CO})$ orbital, which **weakens** $\ce{C-O}$ and **lowers** $\tilde{\nu}(\ce{CO})$.`,
         String.raw`Assuming every organometallic complex must have $18\;e^-$; square-planar $d^8$ complexes ($\ce{Rh(I), Ir(I), Pd(II), Pt(II)}$) are thermodynamically stable at **$16\;e^-$**.`,
       ],
@@ -867,14 +867,14 @@ $$\begin{array}{lllll}
 \end{array}$$
 
 - **Oxidative Addition ($\mathrm{OA}$) & Reductive Elimination ($\mathrm{RE}$):** $\mathrm{OA}$ requires an electron-rich, coordinatively unsaturated metal (typically $16\;e^-$ $\ce{Rh(I), Ir(I), Pd(0)}$) with at least two accessible valence electrons to cleave $\ce{H-H}$, $\ce{C-X}$, or $\ce{CH3-I}$, forming an $18\;e^-$ complex ($\Delta\mathrm{OS} = +2$). $\mathrm{RE}$ is the exact microscopic reverse, forging the final $\ce{C-H}$ or $\ce{C-C}$ product bond and regenerating the active low-valent catalyst.
-- **Migratory Insertion ($\mathrm{MI}$) & $\beta$-Hydride Elimination:** In **1,1-insertion**, an alkyl migrates onto a **cis** $\ce{CO}$ ligand to yield an acyl ($\ce{M-C(O)R}$); in **1,2-insertion**, a hydride or alkyl migrates across a cis $\eta^2$-alkene to elongate the carbon chain. Its microscopic reverse, **$\beta$-hydride elimination**, transfers a $\beta$-$\ce{H}$ to the metal and requires **(1)** a $\beta$-hydrogen, **(2)** syn-coplanar $\ce{M-C_\alpha-C_\beta-H}$ geometry, and **(3)** an open **cis vacant site** ($N_e \le 16\;e^-$). Blocking $\beta$-hydrogens (e.g., neopentyl $\ce{-CH2C(CH3)3}$ or benzyl $\ce{-CH2Ph}$) dramatically stabilizes transition-metal alkyls.`,
+- **Migratory Insertion ($\mathrm{MI}$) & $\beta$-Hydride Elimination:** In **1,1-insertion**, an alkyl migrates onto a **\textit{cis}** $\ce{CO}$ ligand to yield an acyl ($\ce{M-C(O)R}$); in **1,2-insertion**, a hydride or alkyl migrates across a *cis* $\eta^2$-alkene to elongate the carbon chain. Its microscopic reverse, **$\beta$-hydride elimination**, transfers a $\beta$-$\ce{H}$ to the metal and requires **(1)** a $\beta$-hydrogen, **(2)** *syn*-coplanar $\ce{M-C_\alpha-C_\beta-H}$ geometry, and **(3)** an open **\textit{cis} vacant site** ($N_e \le 16\;e^-$). Blocking $\beta$-hydrogens (e.g., neopentyl $\ce{-CH2C(CH3)3}$ or benzyl $\ce{-CH2Ph}$) markedly stabilizes transition-metal alkyls.`,
         },
         {
           id: 'chem-23-6-b2',
           heading: String.raw`2. Landmark Homogeneous Catalytic Cycles`,
           bodyTex: String.raw`- **Wilkinson's Alkene Hydrogenation ($\ce{RhCl(PPh3)3}$, $16\;e^-$ $\ce{Rh(I)}$):**
   1. Dissociation of one bulky $\ce{PPh3}$ opens a reactive $14\;e^-$ $\ce{RhCl(PPh3)2}$ site.
-  2. **Oxidative addition** of $\ce{H2}$ forms $16\;e^-$ cis-dihydride $\ce{Rh^{III}(H)2Cl(PPh3)2}$.
+  2. **Oxidative addition** of $\ce{H2}$ forms $16\;e^-$ *cis*-dihydride $\ce{Rh^{III}(H)2Cl(PPh3)2}$.
   3. **$\eta^2$-Alkene coordination** forms an $18\;e^-$ $\ce{Rh(III)}$ intermediate.
   4. **1,2-Migratory insertion** transfers one $\ce{H}$ to the alkene, yielding a $16\;e^-$ $\ce{Rh^{III}(H)(alkyl)}$ species.
   5. **Reductive elimination** releases the saturated alkane $\ce{R-CH2CH3}$ and regenerates $14\;e^-$ $\ce{Rh^ICl(PPh3)2}$.
@@ -962,7 +962,7 @@ Each palladium atom completes $1880$ catalytic cycles in $2$ hours, roughly one 
           difficulty: 'Standard',
           promptTex: String.raw`Explain why cationic $d^0$ metallocene catalysts like $\ce{[Cp2Zr^{IV}(CH3)]+}$ cannot undergo oxidative addition of $\ce{H2}$ or alkenes, yet efficiently polymerize propene via the Cossee-Arlman mechanism.`,
           hintTex: String.raw`Check how many metal $d$ electrons are available for $\Delta\mathrm{OS} = +2$, vs. whether migratory insertion changes oxidation state.`,
-          solutionTex: String.raw`Zirconium(IV) is **$d^0$** (Group 4 minus $4 = 0\;d$ electrons), so it has **zero valence electrons** to oxidize further ($\ce{Zr(+6)}$ is impossible), completely forbidding oxidative addition. However, **$\eta^2$-alkene coordination** followed by **1,2-migratory insertion** ($\Delta\mathrm{OS} = 0$) requires NO change in metal oxidation state, allowing the $14\;e^-$ $\ce{Zr(IV)}$ cation to stitch thousands of monomer units smoothly onto the growing alkyl chain.`,
+          solutionTex: String.raw`Zirconium(IV) is **$d^0$** (Group 4 minus $4 = 0\;d$ electrons), so it has **zero valence electrons** to oxidize further ($\ce{Zr(+6)}$ is impossible), completely forbidding oxidative addition. However, **$\eta^2$-alkene coordination** followed by **1,2-migratory insertion** ($\Delta\mathrm{OS} = 0$) requires *no* change in metal oxidation state, allowing the $14\;e^-$ $\ce{Zr(IV)}$ cation to insert thousands of monomer units continuously onto the growing alkyl chain.`,
         },
         {
           id: 'chem-23-6-pp3',

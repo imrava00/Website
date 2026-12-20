@@ -69,7 +69,7 @@ Notice the important practical distinction between **mercury(I)** ($\ce{Hg2^{2+}
           bodyTex: String.raw`Converting a balanced molecular equation into a chemically rigorous **net ionic equation** follows three non-negotiable formatting rules:
 \begin{enumerate}
 \item **Write the balanced molecular equation** with explicit phase labels $\text{(s)}$, $\text{(l)}$, $\text{(g)}$, $\text{(aq)}$.
-\item **Expand only soluble strong electrolytes** into separated hydrated ions to form the **complete ionic equation**. Weak electrolytes (such as $\ce{CH3COOH}$, $\ce{HF}$, $\ce{NH3}$), insoluble solids ($\ce{AgCl(s)}$, $\ce{BaSO4(s)}$), pure liquids ($\ce{H2O(l)}$), and gases ($\ce{CO2(g)}$, $\ce{H2S(g)}$) MUST remain unsplit in molecular or solid-formula form.
+\item **Expand only soluble strong electrolytes** into separated hydrated ions to form the **complete ionic equation**. Weak electrolytes (such as $\ce{CH3COOH}$, $\ce{HF}$, $\ce{NH3}$), insoluble solids ($\ce{AgCl(s)}$, $\ce{BaSO4(s)}$), pure liquids ($\ce{H2O(l)}$), and gases ($\ce{CO2(g)}$, $\ce{H2S(g)}$) *must* remain unsplit in molecular or solid-formula form.
 \item **Cancel identical spectator ions** appearing with equal stoichiometric coefficients and states on both sides to obtain the **net ionic equation**. Verify that both **atom counts** and **total net electric charge** match across the reaction arrow.
 \end{enumerate}
 
@@ -559,7 +559,7 @@ $$\ce{Cl2(g) + 2 OH^-(aq) -> Cl^-(aq) + ClO^-(aq) + H2O(l)} \qquad (0 \to -1 \te
 Simply place the same starting species ($\ce{Cl2}$) on the reactant side of **both** half-reactions.
 \item **Comproportionation:** The exact reverse of disproportionation, where two oxidation states of the same element converge to one intermediate oxidation state:
 $$\ce{IO3^-(aq) + 5 I^-(aq) + 6 H^+(aq) -> 3 I2(s) + 3 H2O(l)} \qquad (+5 \text{ and } -1 \to 0).$$
-\item **Multi-atom oxidation in a single formula unit:** In sulfide minerals such as $\ce{As2S3}$, $\ce{FeS2}$, or $\ce{Cu2S}$, **multiple elements** inside the same reactant formula oxidize together (e.g., $\ce{As(III) -> As(V)}$ AND $\ce{S(-II) -> S(VI)}$). Keep the entire formula unit $\ce{As2S3}$ intact inside the single oxidation half-reaction, balance both $\ce{As}$ and $\ce{S}$ atoms first, then let $\ce{H2O}$, $\ce{H^+}$, and $\ce{e^-}$ balance automatically without ever breaking $\ce{As2S3}$ apart.
+\item **Multi-atom oxidation in a single formula unit:** In sulfide minerals such as $\ce{As2S3}$, $\ce{FeS2}$, or $\ce{Cu2S}$, **multiple elements** inside the same reactant formula oxidize together (e.g., $\ce{As(III) -> As(V)}$ and $\ce{S(-II) -> S(VI)}$). Keep the entire formula unit $\ce{As2S3}$ intact inside the single oxidation half-reaction, balance both $\ce{As}$ and $\ce{S}$ atoms first, then let $\ce{H2O}$, $\ce{H^+}$, and $\ce{e^-}$ balance automatically without ever breaking $\ce{As2S3}$ apart.
 \end{itemize}`,
         },
       ],
@@ -567,7 +567,7 @@ $$\ce{IO3^-(aq) + 5 I^-(aq) + 6 H^+(aq) -> 3 I2(s) + 3 H2O(l)} \qquad (+5 \text{
         {
           id: 'chem-ex-5-3-1',
           number: 'Example 5.3.1',
-          title: 'Tricky Oxidation States: Peroxo Complexes, Ferrate, and Ethanol Oxidation',
+          title: 'Non-Standard Oxidation States: Peroxo Complexes, Ferrate, and Ethanol Oxidation',
           promptTex: String.raw`Assign the oxidation number of every atom in:
 (a) chromium(VI) peroxide $\ce{CrO5}$ (which contains two peroxo $\ce{O2^{2-}}$ ligands and one oxo $\ce{O^{2-}}$ ligand);
 (b) potassium ferrate $\ce{K2FeO4}$;

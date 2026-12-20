@@ -75,7 +75,7 @@ An axial substituent suffers two gauche-like **$1,3$-diaxial steric clashes** wi
 $$\dfrac{[\text{equatorial}]}{[\text{axial}]} = K = \exp\!\left(\dfrac{A}{RT}\right)$$
 Benchmark $A$-values at $298\;\mathrm{K}$: $\ce{-F}\;(0.6)$, $\ce{-CN}\;(0.8)$, $\ce{-Cl}\;(2.1)$, $\ce{-OCH3}\;(2.5)$, $\ce{-OH}\;(3.8)$, $\ce{-CH3}\;(7.3)$, $\ce{-CH2CH3}\;(7.5)$, $\ce{-CH(CH3)2}\;(9.2)$, $\ce{-C6H5}\;(12.1)$, and $\ce{-C(CH3)3}\;(21.0\;\mathrm{kJ\cdot mol^{-1}}$, acting as a conformational anchor locking $t$-butyl equatorial).
 
-**The Stereoelectronic Anomeric Effect:** In tetrahydropyrans and pyranose carbohydrates (such as $\mathrm{D}$-glucose glycosides), an electronegative substituent $\ce{X}$ ($\ce{-OR}$, $\ce{-Cl}$, $\ce{-OAc}$) at $\mathrm{C1}$ unexpectedly **prefers the axial ($\alpha$) position** over the sterically less crowded equatorial ($\beta$) position! Only in the **axial** conformer is the low-lying $\sigma^*_{\ce{C-X}}$ antibonding orbital aligned **antiperiplanar ($180^\circ$)** to a nonbonding lone pair $n_{\mathrm{O}}$ on the ring oxygen, enabling strong **$n_{\mathrm{O}} \to \sigma^*_{\ce{C-X}}$ hyperconjugative delocalization** (and simultaneously minimizing opposing $\ce{C-O}$ / $\ce{C-X}$ dipole repulsion).`,
+**The Stereoelectronic Anomeric Effect:** In tetrahydropyrans and pyranose carbohydrates (such as $\mathrm{D}$-glucose glycosides), an electronegative substituent $\ce{X}$ ($\ce{-OR}$, $\ce{-Cl}$, $\ce{-OAc}$) at $\mathrm{C1}$ unexpectedly **prefers the axial ($\alpha$) position** over the sterically less crowded equatorial ($\beta$) position. Only in the **axial** conformer is the low-lying $\sigma^*_{\ce{C-X}}$ antibonding orbital aligned **antiperiplanar ($180^\circ$)** to a nonbonding lone pair $n_{\mathrm{O}}$ on the ring oxygen, enabling strong **$n_{\mathrm{O}} \to \sigma^*_{\ce{C-X}}$ hyperconjugative delocalization** (and simultaneously minimizing opposing $\ce{C-O}$ / $\ce{C-X}$ dipole repulsion).`,
         },
       ],
       workedExamples: [
@@ -88,7 +88,7 @@ Benchmark $A$-values at $298\;\mathrm{K}$: $\ce{-F}\;(0.6)$, $\ce{-CN}\;(0.8)$, 
           solutionTex: String.raw`(a) Tracing the longest continuous chain yields **$6$ carbons (hexane)** starting from either isopropyl end:
 - Chain: $\ce{CH3-CH(CH3)-CH(CH2CH3)-CH2-CH(CH3)-CH3}$.
 - Numbering left-to-right gives substituents at $2, 3, 5$ ($3$-ethyl-$2,5$-dimethylhexane).
-- Numbering right-to-left gives substituents at $2, 4, 5$. Since $3 < 4$ at the first point of difference, left-to-right wins!
+- Numbering right-to-left gives substituents at $2, 4, 5$. Since $3 < 4$ at the first point of difference, left-to-right numbering is selected.
 - **IUPAC name:** **$3$-ethyl-$2,5$-dimethylhexane** (**ethyl** precedes **methyl** alphabetically, ignoring **di-**).
 
 (b) Numbering around the cyclohexane ring to minimize the locant set $\{1, 2, 4\}$:
@@ -120,7 +120,7 @@ Equilibrium constant favoring the axial conformer at $298.15\;\mathrm{K}$ ($RT =
 $$K_{\mathrm{ax}/\mathrm{eq}} = \exp\!\left(\dfrac{-\Delta G^\circ}{RT}\right) = \exp\!\left(\dfrac{3.4}{2.479}\right) = 3.94$$
 Percentage in the axial conformer:
 $$\%\;\text{axial} = \dfrac{K}{1 + K} \times 100\% = \dfrac{3.94}{4.94} \times 100\% = 79.8\% \quad (\text{vs. } 20.2\%\;\text{equatorial})$$
-Even though sterics favor equatorial, the $n_{\mathrm{O}} \to \sigma^*_{\ce{C-O}}$ anomeric effect tips the balance nearly $4:1$ toward the axial anomer!`,
+Even though steric factors favor the equatorial conformer, the $n_{\mathrm{O}} \to \sigma^*_{\ce{C-O}}$ anomeric effect shifts the equilibrium nearly $4:1$ toward the axial anomer.`,
         },
       ],
       practiceProblems: [
@@ -132,8 +132,8 @@ Even though sterics favor equatorial, the $n_{\mathrm{O}} \to \sigma^*_{\ce{C-O}
           promptTex: String.raw`For each disubstituted cyclohexane, determine whether a chair conformer exists in which **both** substituents sit equatorial simultaneously: (a) $\mathit{cis}$-$1,2$-dimethylcyclohexane, (b) $\mathit{trans}$-$1,2$-dimethylcyclohexane, (c) $\mathit{cis}$-$1,3$-dimethylcyclohexane, and (d) $\mathit{trans}$-$1,3$-dimethylcyclohexane.`,
           hintTex: String.raw`Alternate "up" positions around the chair: $\mathrm{C1}$(up = ax), $\mathrm{C2}$(up = eq), $\mathrm{C3}$(up = ax), $\mathrm{C4}$(up = eq).`,
           solutionTex: String.raw`- (a) $\mathit{cis}$-$1,2$: always $(\mathrm{ax, eq})$ (cannot be di-equatorial).
-- (b) $\mathit{trans}$-$1,2$: **can be $(\mathrm{eq, eq})$** (lowest energy!).
-- (c) $\mathit{cis}$-$1,3$: **can be $(\mathrm{eq, eq})$** (lowest energy!).
+- (b) $\mathit{trans}$-$1,2$: **can be $(\mathrm{eq, eq})$** (lowest energy).
+- (c) $\mathit{cis}$-$1,3$: **can be $(\mathrm{eq, eq})$** (lowest energy).
 - (d) $\mathit{trans}$-$1,3$: always $(\mathrm{ax, eq})$ (cannot be di-equatorial).`,
         },
         {
@@ -143,7 +143,7 @@ Even though sterics favor equatorial, the $n_{\mathrm{O}} \to \sigma^*_{\ce{C-O}
           difficulty: 'Standard',
           promptTex: String.raw`Cyclopropane ($\ce{C3H6}$, total ring strain $115\;\mathrm{kJ\cdot mol^{-1}}$) undergoes ring-opening bromination ($\ce{C3H6 + Br2 -> BrCH2CH2CH2Br}$) under mild conditions, whereas cyclohexane is completely inert. Explain this reactivity gap using orbital hybridization and strain release.`,
           hintTex: String.raw`Consider the $60^\circ$ internuclear angle in cyclopropane, which forces poor off-axis overlap ("banana bonds" with elevated $p$-character) and releases $115\;\mathrm{kJ\cdot mol^{-1}}$ upon ring opening.`,
-          solutionTex: String.raw`Forced into a $60^\circ$ equilateral triangle, cyclopropane's $\ce{C-C}$ bonds adopt high $p$-character ($\sim sp^5$ bent "banana" orbitals) with weak off-axis overlap reminiscent of a $\pi$ bond. Opening the ring releases $115\;\mathrm{kJ\cdot mol^{-1}}$ of angle + torsional strain, creating a huge thermodynamic driving force absent in strain-free chair cyclohexane ($0\;\mathrm{kJ\cdot mol^{-1}}$).`,
+          solutionTex: String.raw`Forced into a $60^\circ$ equilateral triangle, cyclopropane's $\ce{C-C}$ bonds adopt high $p$-character ($\sim sp^5$ bent "banana" orbitals) with weak off-axis overlap reminiscent of a $\pi$ bond. Opening the ring releases $115\;\mathrm{kJ\cdot mol^{-1}}$ of angle and torsional strain, providing a substantial thermodynamic driving force absent in strain-free chair cyclohexane ($0\;\mathrm{kJ\cdot mol^{-1}}$).`,
         },
         {
           id: 'chem-26-1-pp3',
@@ -173,7 +173,7 @@ $$x_{\mathrm{anti}} = \dfrac{1}{1.4318} = 0.698\;(69.8\%), \qquad x_{\mathrm{gau
       ],
       commonMistakes: [
         String.raw`Confusing **$\mathit{cis}/\mathit{trans}$** (same/opposite face of the ring, strictly invariant during ring flipping) with **axial/equatorial** (which invert completely on every chair flip).`,
-        String.raw`Assuming $\mathit{trans}$ disubstituted cyclohexanes can always be di-equatorial; $\mathit{trans}$-$1,2$ and $\mathit{trans}$-$1,4$ can be $(\mathrm{eq, eq})$, but for $1,3$ substitution it is **$\mathit{cis}$-$1,3$** that achieves $(\mathrm{eq, eq})$!`,
+        String.raw`Assuming $\mathit{trans}$ disubstituted cyclohexanes can always be di-equatorial; $\mathit{trans}$-$1,2$ and $\mathit{trans}$-$1,4$ can be $(\mathrm{eq, eq})$, whereas for $1,3$ substitution it is **$\mathit{cis}$-$1,3$** that achieves $(\mathrm{eq, eq})$.`,
         String.raw`Forgetting the $g = 2$ statistical degeneracy of the two enantiomeric gauche wells ($+60^\circ$ and $-60^\circ$) when computing butane's equilibrium population.`,
       ],
     },
@@ -207,14 +207,14 @@ $$x_{\mathrm{anti}} = \dfrac{1}{1.4318} = 0.698\;(69.8\%), \qquad x_{\mathrm{gau
 - **Enantiomers:** Non-superimposable mirror images (every stereocenter inverted: $(2R, 3R)$ vs. $(2S, 3S)$). They share identical boiling points, melting points, solubilities, and NMR/IR spectra in achiral media, differing only in **opposite optical rotation signs ($+$ vs. $-$)** and interactions with other chiral environments.
 - **Diastereomers:** Stereoisomers that are **not** mirror images (e.g., $(2R, 3R)$ vs. $(2R, 3S)$, or $\mathit{cis}/\mathit{trans}$ alkenes). They have **different physical properties** and are readily separated by crystallization or chromatography.
 - **Meso Compounds:** Molecules containing **two or more stereocenters** that are nonetheless **achiral** (optically inactive, $[\alpha] = 0^\circ$) because an internal mirror plane $\sigma$ or inversion center $i$ maps one half onto the other (classic example: $(2R, 3S)$-tartaric acid, reducing the $2^2 = 4$ maximum stereoisomers down to $3$).
-- **Axial Chirality (Atropisomers & Allenes):** Chirality does not strictly require a tetrahedral stereocenter! Substituted allenes ($\ce{R^1R^2C=C=CR^1R^2}$) and sterically locked biaryls like **$\mathrm{BINAP}$** (hindered rotation about the aryl-aryl bond) lack any $S_n$ axis and resolve into stable chiral enantiomers.`,
+- **Axial Chirality (Atropisomers & Allenes):** Chirality does not strictly require a tetrahedral stereocenter. Substituted allenes ($\ce{R^1R^2C=C=CR^1R^2}$) and sterically locked biaryls like **$\mathrm{BINAP}$** (hindered rotation about the aryl-aryl bond) lack any $S_n$ axis and resolve into stable chiral enantiomers.`,
         },
         {
           id: 'chem-26-2-b2',
           heading: String.raw`2. Cahn-Ingold-Prelog (CIP) Priority Rules, $(R)/(S)$, Fischer Projections, and $(E)/(Z)$`,
           bodyTex: String.raw`**CIP Priority Ranking ($1 = \text{highest}$ to $4 = \text{lowest}$):**
 1. Compare the **atomic number $Z$** of the atoms directly bonded to the stereocenter ($\ce{I} > \ce{Br} > \ce{Cl} > \ce{S} > \ce{P} > \ce{F} > \ce{O} > \ce{N} > \ce{C} > \ce{H} > \text{lone pair}$). For isotopes of the same element, higher **mass number $A$** wins ($\ce{^3H} > \ce{^2H} > \ce{^1H}$).
-2. **Tie-breaker:** Move outward one bond at a time, comparing the lists of attached atoms in decreasing-$Z$ order at the **first point of difference** (e.g., $\ce{-CH2OH} = (\mathrm{O, H, H})$ beats $\ce{-CH(CH3)2} = (\mathrm{C, C, H})$ because $\mathrm{O} > \mathrm{C}$ at the first atom!).
+2. **Tie-breaker:** Move outward one bond at a time, comparing the lists of attached atoms in decreasing-$Z$ order at the **first point of difference** (e.g., $\ce{-CH2OH} = (\mathrm{O, H, H})$ takes priority over $\ce{-CH(CH3)2} = (\mathrm{C, C, H})$ because $\mathrm{O} > \mathrm{C}$ at the first atom).
 3. **Multiple-bond phantom atoms:** Treat $\ce{C=O}$ as carbon bonded to **two** oxygens $(\mathrm{O, O})$, and $\ce{C#N}$ as carbon bonded to **three** nitrogens $(\mathrm{N, N, N})$, where duplicate "phantom" atoms carry zero further substituents.
 
 **Reading $(R)/(S)$ and $(E)/(Z)$:**
@@ -227,7 +227,7 @@ $$x_{\mathrm{anti}} = \dfrac{1}{1.4318} = 0.698\;(69.8\%), \qquad x_{\mathrm{gau
           heading: String.raw`3. Polarimetry, Specific Rotation, Enantiomeric Excess, and Chiral Resolution`,
           bodyTex: String.raw`A pure chiral sample rotates plane-polarized light by an observed angle $\alpha_{\mathrm{obs}}$ governed by **Biot's law**:
 $$[\alpha]_\lambda^T = \dfrac{\alpha_{\mathrm{obs}}}{c\,\ell}$$
-where $[\alpha]_\lambda^T$ is the **specific rotation** (at temperature $T$ and wavelength $\lambda$, typically the sodium $\mathrm{D}$-line at $589\;\mathrm{nm}$), $c$ is concentration in **$\mathrm{g\cdot mL^{-1}}$**, and $\ell$ is polarimeter cell path length in **decimeters ($\mathrm{dm} = 10\;\mathrm{cm}$)**. Crucially, **$(R)/(S)$ configuration has NO universal correlation with $(+)$ (dextrorotatory) or $(-)$ (levorotatory)** sign!
+where $[\alpha]_\lambda^T$ is the **specific rotation** (at temperature $T$ and wavelength $\lambda$, typically the sodium $\mathrm{D}$-line at $589\;\mathrm{nm}$), $c$ is concentration in **$\mathrm{g\cdot mL^{-1}}$**, and $\ell$ is polarimeter cell path length in **decimeters ($\mathrm{dm} = 10\;\mathrm{cm}$)**. Crucially, **$(R)/(S)$ configuration has no universal correlation with $(+)$ (dextrorotatory) or $(-)$ (levorotatory)** sign.
 
 A $50:50$ **racemic mixture (racemate)** exhibits $[\alpha]_{\mathrm{obs}} = 0^\circ$ because equal-and-opposite rotations cancel completely. For a scalemic (enantiomerically enriched) mixture, **enantiomeric excess ($\mathrm{ee}$)** equals **optical purity**:
 $$\%\;\mathrm{ee} = \dfrac{|[\alpha]_{\mathrm{obs}}|}{|[\alpha]_{\mathrm{pure}}|} \times 100\% = |\%R - \%S|, \qquad \%_{\mathrm{major}} = \dfrac{100 + \%\;\mathrm{ee}}{2}, \qquad \%_{\mathrm{minor}} = \dfrac{100 - \%\;\mathrm{ee}}{2}$$
@@ -247,11 +247,11 @@ $$\%\;\mathrm{ee} = \dfrac{|[\alpha]_{\mathrm{obs}}|}{|[\alpha]_{\mathrm{pure}}|
 3. $\ce{-CH3}$ ($\mathrm{C}$ bonded to $(\mathrm{H, H, H})$) $\implies$ priority **$3$**
 4. $\ce{-H}$ ($Z = 1$, already dashed away) $\implies$ priority **$4$**
 
-Tracing $1\;(\text{right}) \to 2\;(\text{up}) \to 3\;(\text{down-left})$ moves **counterclockwise $\implies (S)$-lactic acid** (experimentally $(+)$-lactic acid in muscle tissue!).
+Tracing $1\;(\text{right}) \to 2\;(\text{up}) \to 3\;(\text{down-left})$ moves **counterclockwise $\implies (S)$-lactic acid** (experimentally $(+)$-lactic acid in muscle tissue).
 
 (b) Tartaric acid has $n = 2$ identically substituted stereocenters:
 - $(2R, 3R)$-tartaric acid ($[\alpha]_D = +12.0^\circ$) and $(2S, 3S)$-tartaric acid ($[\alpha]_D = -12.0^\circ$): chiral **enantiomeric pair**.
-- $(2R, 3S)$-tartaric acid (identical to $(2S, 3R)$ by a $180^\circ$ rotation!): possesses an internal mirror plane $\sigma$ bisecting the $\ce{C2-C3}$ bond in the eclipsed conformation (and an inversion center $i$ in the anti conformation) $\implies$ **achiral meso compound** ($[\alpha]_D = 0^\circ$).`,
+- $(2R, 3S)$-tartaric acid (identical to $(2S, 3R)$ by a $180^\circ$ rotation): possesses an internal mirror plane $\sigma$ bisecting the $\ce{C2-C3}$ bond in the eclipsed conformation (and an inversion center $i$ in the *anti* conformation) $\implies$ **achiral *meso* compound** ($[\alpha]_D = 0^\circ$).`,
         },
         {
           id: 'chem-26-2-ex2',
@@ -272,14 +272,14 @@ $$\%(R) = \dfrac{100 + 80.0}{2} = 90.0\%, \qquad \%(S) = \dfrac{100 - 80.0}{2} =
           number: '26.2.3',
           title: String.raw`CIP $(E)/(Z)$ Assignment Using Multiple-Bond Phantom-Atom Rules`,
           promptTex: String.raw`Assign $(E)$ or $(Z)$ to the alkene bearing $\ce{-CHO}$ and $\ce{-CH2OH}$ on $\mathrm{C1}$, and $\ce{-CH=CH2}$ and $\ce{-CH(CH3)2}$ on $\mathrm{C2}$, where $\ce{-CHO}$ and $\ce{-CH(CH3)2}$ lie on the **same side** of the $\ce{C=C}$ double bond.`,
-          stepsNote: String.raw`Expand $\ce{-CHO}$ as $\mathrm{C(O, O, H)}$ vs. $\ce{-CH2OH}$ as $\mathrm{C(O, H, H)}$, and $\ce{-CH=CH2}$ as $\mathrm{C(C, C, H)}$ vs. $\ce{-CH(CH3)2}$ as $\mathrm{C(C, C, H)}$ (requiring stepping to the second shell!).`,
+          stepsNote: String.raw`Expand $\ce{-CHO}$ as $\mathrm{C(O, O, H)}$ vs. $\ce{-CH2OH}$ as $\mathrm{C(O, H, H)}$, and $\ce{-CH=CH2}$ as $\mathrm{C(C, C, H)}$ vs. $\ce{-CH(CH3)2}$ as $\mathrm{C(C, C, H)}$ (requiring evaluation of the second sphere).`,
           solutionTex: String.raw`1. **On $\mathrm{C1}$ ($\ce{-CHO}$ vs. $\ce{-CH2OH}$):**
    - $\ce{-CHO}$: $\mathrm{C}$ bonded to $(\mathrm{O, O, H})$
    - $\ce{-CH2OH}$: $\mathrm{C}$ bonded to $(\mathrm{O, H, H})$
    - At the second atom, $\mathrm{O} > \mathrm{H} \implies$ **$\ce{-CHO}$ is priority $1$**.
 
 2. **On $\mathrm{C2}$ ($\ce{-CH=CH2}$ vs. $\ce{-CH(CH3)2}$):**
-   - First-shell lists tie: both $\ce{-CH=CH2}$ and $\ce{-CH(CH3)2}$ bond their first carbon to $(\mathrm{C, C, H})$!
+   - First-shell lists tie: both $\ce{-CH=CH2}$ and $\ce{-CH(CH3)2}$ bond their first carbon to $(\mathrm{C, C, H})$.
    - Step to the second shell: in $\ce{-CH=CH2}$, the real terminal $\ce{=CH2}$ carbon bonds to $(\mathrm{C_{\text{phantom}}, H, H})$, whereas in $\ce{-CH(CH3)2}$ each methyl carbon bonds only to $(\mathrm{H, H, H})$.
    - Comparing $(\mathrm{C, H, H})$ vs. $(\mathrm{H, H, H})$, $\mathrm{C} > \mathrm{H} \implies$ **$\ce{-CH=CH2}$ is priority $1$**.
 
@@ -325,12 +325,12 @@ $$2\,\%R = 100 + \%\;\mathrm{ee} \implies \%R = \dfrac{100 + \%\;\mathrm{ee}}{2}
         {
           name: 'Biot Polarimetry Law',
           formulaTex: String.raw`[\alpha]_\lambda^T = \dfrac{\alpha_{\mathrm{obs}}}{c\,\ell}`,
-          conditionNote: String.raw`Concentration $c$ MUST be in $\mathrm{g\cdot mL^{-1}}$ and path length $\ell$ in decimeters ($\mathrm{dm} = 10\;\mathrm{cm}$).`,
+          conditionNote: String.raw`Concentration $c$ must be in $\mathrm{g\cdot mL^{-1}}$ and path length $\ell$ in decimeters ($\mathrm{dm} = 10\;\mathrm{cm}$).`,
         },
         {
           name: 'Enantiomeric Excess & Composition',
           formulaTex: String.raw`\%\;\mathrm{ee} = \dfrac{|[\alpha]_{\mathrm{obs}}|}{|[\alpha]_{\mathrm{pure}}|} \times 100\% = |\%R - \%S|, \qquad \%_{\mathrm{major}} = \dfrac{100 + \%\;\mathrm{ee}}{2}`,
-          conditionNote: String.raw`An $80\%\;\mathrm{ee}$ sample is a $90 : 10$ enantiomeric mixture (NOT $80 : 20$).`,
+          conditionNote: String.raw`An $80\%\;\mathrm{ee}$ sample is a $90 : 10$ enantiomeric mixture (not $80 : 20$).`,
         },
       ],
       commonMistakes: [
@@ -371,13 +371,13 @@ where $X = \ce{F + Cl + Br + I}$ (monovalent halogens replace $\ce{H}$ $1:1$), d
 
 **Hybridization vs. Geometry & Bond Metrics:** Increasing $s$-character pulls bonding electrons closer to carbon, shortening and strengthening bonds:
 - **$sp^3$ ($25\%\;s$, tetrahedral $109.5^\circ$):** $\ce{C-C} = 154\;\mathrm{pm}$ ($347\;\mathrm{kJ\cdot mol^{-1}}$), $\ce{C-H} = 109\;\mathrm{pm}$.
-- **$sp^2$ ($33\%\;s$, trigonal planar $120^\circ$):** $\ce{C=C} = 134\;\mathrm{pm}$ ($614\;\mathrm{kJ\cdot mol^{-1}}$), $\ce{C-H} = 108\;\mathrm{pm}$; $\pi$-bond rotation barrier $\approx 260\;\mathrm{kJ\cdot mol^{-1}}$ (locks $(E)/(Z)$ stereochemistry!).
+- **$sp^2$ ($33\%\;s$, trigonal planar $120^\circ$):** $\ce{C=C} = 134\;\mathrm{pm}$ ($614\;\mathrm{kJ\cdot mol^{-1}}$), $\ce{C-H} = 108\;\mathrm{pm}$; $\pi$-bond rotation barrier $\approx 260\;\mathrm{kJ\cdot mol^{-1}}$ (restricting rotation and preserving $(E)/(Z)$ stereochemistry).
 - **$sp$ ($50\%\;s$, linear $180^\circ$):** $\ce{C#C} = 120\;\mathrm{pm}$ ($839\;\mathrm{kJ\cdot mol^{-1}}$), $\ce{C-H} = 106\;\mathrm{pm}$.`,
         },
         {
           id: 'chem-26-3-b2',
           heading: String.raw`2. Alkene Thermodynamics: Heats of Hydrogenation, Hyperconjugation, and Bredt's Rule`,
-          bodyTex: String.raw`Hydrogenating different isomeric alkenes to the **same** alkane product measures their relative thermodynamic stability directly: a **less exothermic** heat of hydrogenation ($\Delta_{\mathrm{hyd}} H^\circ$) signals a **more stable** starting alkene!
+          bodyTex: String.raw`Hydrogenating different isomeric alkenes to the **same** alkane product measures their relative thermodynamic stability directly: a **less exothermic** heat of hydrogenation ($\Delta_{\mathrm{hyd}} H^\circ$) signals a **more stable** starting alkene.
 
 $$\begin{array}{lll}
 \hline
@@ -460,7 +460,7 @@ $$\Delta H_{\mathrm{conj}} = 253.6 - 238.5 = 15.1\;\mathrm{kJ\cdot mol^{-1}}$$`,
           promptTex: String.raw`Assign the systematic IUPAC name to each polyfunctional molecule: (a) $\ce{HO-CH2-CH2-CO-CH3}$, and (b) $\ce{CH3-CH(NH2)-CH2-COOH}$.`,
           stepsNote: String.raw`Identify the single senior functional group from the priority table to set the suffix and numbering end, then convert every junior group into a prefix.`,
           solutionTex: String.raw`(a) **$\ce{HO-CH2-CH2-CO-CH3}$:**
-- Functional groups: ketone ($\ce{-CO-}$) and alcohol ($\ce{-OH}$). Ketone outranks alcohol!
+- Functional groups: ketone ($\ce{-CO-}$) and alcohol ($\ce{-OH}$). Ketone takes higher priority than alcohol.
 - Number from the end closer to the ketone: $\mathrm{C1} = \ce{CH3}$, $\mathrm{C2} = \ce{C=O}$, $\mathrm{C4} = \ce{CH2OH}$.
 - **IUPAC name:** **$4$-hydroxybutan-$2$-one**.
 
@@ -503,7 +503,7 @@ Methoxyethane lacks H-bond donors and has a weak dipole; propanal has a much lar
 $$\mathrm{DoU} = E - (V - 1) = \dfrac{4C + 3N + 2O + H + X}{2} - (C + N + O + H + X) + 1$$
 Combining like terms:
 $$\mathrm{DoU} = \left(2 - 1\right)C + \left(\dfrac{3}{2} - 1\right)N + \left(1 - 1\right)O + \left(\dfrac{1}{2} - 1\right)(H + X) + 1 = C + 1 - \dfrac{H + X - N}{2}$$
-Notice how divalent oxygen ($1 - 1 = 0$) cancels out automatically from graph topology!`,
+Notice how divalent oxygen ($1 - 1 = 0$) cancels out automatically from graph topology.`,
         },
       ],
       formulaSheet: [
@@ -554,8 +554,8 @@ Notice how divalent oxygen ($1 - 1 = 0$) cancels out automatically from graph to
   1. Contributors giving **complete octets** to every second-row atom dominate (even if they carry formal charge, e.g., $\ce{R2C=O^+R}$ beats carbocation $\ce{R2C^+-OR}$).
   2. Fewer formal charges (minimal charge separation).
   3. Negative formal charge on the **more electronegative** atom ($\ce{O} > \ce{N} > \ce{C}$).
-- **Peptide / Amide Planarity:** In an amide ($\ce{R-CO-NR'2}$), the nitrogen lone pair delocalizes strongly into the carbonyl $\pi^*_{\ce{C=O}}$ orbital ($\ce{R-C(=O)-NR'2 <-> R-C(O^-)=N^+R'2}$). This imparts $\approx 40\%$ double-bond character to the $\ce{C-N}$ bond, shortening it from $147\;\mathrm{pm}$ to $133\;\mathrm{pm}$, forcing nitrogen into $sp^2$ trigonal planarity, and creating a **$75\text{ to }85\;\mathrm{kJ\cdot mol^{-1}}$ rotational barrier** that locks protein peptide backbones rigidly planar!
-- **UV-Vis Conjugation Red-Shift:** Extending a conjugated polyene by additional $\ce{C=C}$ units narrows the $\pi_{\mathrm{HOMO}} \to \pi^*_{\mathrm{LUMO}}$ gap ($\Delta E = \dfrac{hc}{\lambda_{\max}}$), shifting absorption from UV ($1,3$-butadiene, $217\;\mathrm{nm}$) cleanly into visible blue light ($\beta$-carotene with $11$ conjugated double bonds absorbs at $450\;\mathrm{nm}$, appearing bright orange!).`,
+- **Peptide / Amide Planarity:** In an amide ($\ce{R-CO-NR'2}$), the nitrogen lone pair delocalizes strongly into the carbonyl $\pi^*_{\ce{C=O}}$ orbital ($\ce{R-C(=O)-NR'2 <-> R-C(O^-)=N^+R'2}$). This imparts $\approx 40\%$ double-bond character to the $\ce{C-N}$ bond, shortening it from $147\;\mathrm{pm}$ to $133\;\mathrm{pm}$, forcing nitrogen into $sp^2$ trigonal planarity, and creating a **$75\text{ to }85\;\mathrm{kJ\cdot mol^{-1}}$ rotational barrier** that maintains rigid planarity in protein peptide backbones.
+- **UV-Vis Conjugation Red-Shift:** Extending a conjugated polyene by additional $\ce{C=C}$ units narrows the $\pi_{\mathrm{HOMO}} \to \pi^*_{\mathrm{LUMO}}$ gap ($\Delta E = \dfrac{hc}{\lambda_{\max}}$), shifting absorption from the UV ($1,3$-butadiene, $217\;\mathrm{nm}$) into visible blue light ($\beta$-carotene with $11$ conjugated double bonds absorbs at $450\;\mathrm{nm}$, appearing bright orange).`,
         },
         {
           id: 'chem-26-4-b2',
@@ -564,13 +564,13 @@ Notice how divalent oxygen ($1 - 1 = 0$) cancels out automatically from graph to
 
 **Frost-Musulin Inscribed-Polygon Mnemonic:** Inscribe a regular $N$-gon inside a circle of radius $2|\beta|$ centered at nonbonding energy $\alpha$ with **one vertex pointing straight down**. Every vertex marks a Huckel $\pi$ MO energy level:
 $$E_k = \alpha + 2\beta \cos\!\left(\dfrac{2\pi k}{N}\right) \qquad (k = 0, 1, \dots, N - 1;\quad \beta < 0)$$
-- **Aromatic ($4n + 2\;\pi$):** Every bonding MO is completely filled with paired spins (closed-shell stabilization): **benzene** ($6\;\pi$, $\mathrm{RSE} \approx 150\;\mathrm{kJ\cdot mol^{-1}}$), **cyclopropenyl cation** $\ce{C3H3+}$ ($2\;\pi$), **cyclopentadienyl anion** $\ce{C5H5-}$ ($6\;\pi$, making cyclopentadiene remarkably acidic at $\mathrm{p}K_a = 16$!), and **tropylium cation** $\ce{C7H7+}$ ($6\;\pi$).
-- **Antiaromatic ($4n\;\pi$, planar & cyclic):** Places two unpaired electrons into degenerate nonbonding MOs (diradical destabilization!): **cyclobutadiene** $\ce{C4H4}$ ($4\;\pi$, rectangular distortion, dimerizes instantly) and **cyclopentadienyl cation** $\ce{C5H5+}$ ($4\;\pi$).
-- **Nonaromatic:** Violates planarity or continuous conjugation: **cyclooctatetraene** ($\ce{C8H8}$, $8\;\pi$) avoids antiaromaticity by puckering into a nonplanar **tub** conformation ($D_{2d}$), behaving like four isolated alkenes!
+- **Aromatic ($4n + 2\;\pi$):** Every bonding MO is completely filled with paired spins (closed-shell stabilization): **benzene** ($6\;\pi$, $\mathrm{RSE} \approx 150\;\mathrm{kJ\cdot mol^{-1}}$), **cyclopropenyl cation** $\ce{C3H3+}$ ($2\;\pi$), **cyclopentadienyl anion** $\ce{C5H5-}$ ($6\;\pi$, making cyclopentadiene unusually acidic at $\mathrm{p}K_a = 16$), and **tropylium cation** $\ce{C7H7+}$ ($6\;\pi$).
+- **Antiaromatic ($4n\;\pi$, planar & cyclic):** Places two unpaired electrons into degenerate nonbonding MOs (diradical destabilization): **cyclobutadiene** $\ce{C4H4}$ ($4\;\pi$, rectangular distortion, dimerizes rapidly) and **cyclopentadienyl cation** $\ce{C5H5+}$ ($4\;\pi$).
+- **Nonaromatic:** Violates planarity or continuous conjugation: **cyclooctatetraene** ($\ce{C8H8}$, $8\;\pi$) avoids antiaromaticity by puckering into a nonplanar **tub** conformation ($D_{2d}$), behaving like four isolated alkenes.
 
 **Heterocyclic Aromatics (Lone-Pair Accounting):**
-- **Pyridine ($\ce{C5H5N}$, $6\;\pi$):** The ring already supplies $6\;\pi$ electrons from its three double bonds; nitrogen's lone pair sits in an **in-plane $sp^2$ orbital orthogonal to the $\pi$ ring** (not part of the aromatic sextet $\implies$ freely available as a base!).
-- **Pyrrole ($\ce{C4H5N}$, $6\;\pi$):** The two $\ce{C=C}$ bonds supply only $4\;\pi$ electrons, so nitrogen rehybridizes to $sp^2$ and **donates its lone pair in a $p$ orbital into the aromatic sextet** (making pyrrole virtually non-basic!).
+- **Pyridine ($\ce{C5H5N}$, $6\;\pi$):** The ring already supplies $6\;\pi$ electrons from its three double bonds; nitrogen's lone pair sits in an **in-plane $sp^2$ orbital orthogonal to the $\pi$ ring** (not part of the aromatic sextet $\implies$ available for protonation as a base).
+- **Pyrrole ($\ce{C4H5N}$, $6\;\pi$):** The two $\ce{C=C}$ bonds supply only $4\;\pi$ electrons, so nitrogen rehybridizes to $sp^2$ and **donates its lone pair in a $p$ orbital into the aromatic sextet** (rendering pyrrole virtually non-basic).
 - **Furan ($\ce{C4H4O}$) and Thiophene ($\ce{C4H4S}$):** One lone pair enters the $p$-orbital aromatic sextet ($6\;\pi$) while the second lone pair remains outside in an $sp^2$ orbital.`,
         },
         {
@@ -578,9 +578,9 @@ $$E_k = \alpha + 2\beta \cos\!\left(\dfrac{2\pi k}{N}\right) \qquad (k = 0, 1, \
           heading: String.raw`3. Inductive ($\sigma$) vs. Mesomeric / Resonance ($\pi$) Electronic Effects`,
           bodyTex: String.raw`Substituents attached to conjugated or aromatic frameworks perturb electron density through two orthogonal channels:
 - **Inductive Effect ($I$):** Through-bond $\sigma$ polarization driven by electronegativity, decaying rapidly with bond distance ($1 > 2 > 3$ bonds). Electron-withdrawing ($-I$): $\ce{-NR3+}$, $\ce{-NO2}$, $\ce{-CF3}$, $\ce{-CN}$, $\ce{-F}, \ce{-Cl}, \ce{-OR}$. Electron-donating ($+I$): alkyl groups ($\ce{-CH3}$, $\ce{-C(CH3)3}$).
-- **Mesomeric / Resonance Effect ($M$ or $R$):** Through-$\pi$-system orbital delocalization extending selectively to **ortho** and **para** positions (not meta!):
-  - **$\pi$-Donors ($+M$):** Groups with a lone pair directly on the attached atom ($\ce{-O-}$, $\ce{-NR2}$, $\ce{-OH}$, $\ce{-OR}$, $\ce{-NHCOR}$, $\ce{-X}$) push electron density into ortho/para carbons. Note that for $\ce{-OH}$ and $\ce{-NH2}$, $+M$ donation overwhelms $-I$ electronegativity (net strong activators), whereas for halogens ($\ce{-F, -Cl, -Br}$), $-I$ outweighs weak $+M$ (net deactivators yet still ortho/para directors!).
-  - **$\pi$-Acceptors ($-M$):** Groups with an electronegative $\pi$ bond directly on the attached atom ($\ce{-NO2}$, $\ce{-CN}$, $\ce{-CHO}$, $\ce{-COR}$, $\ce{-COOH}$, $\ce{-SO3H}$) pull $\pi$ electron density out of ortho/para carbons (both $-I$ and $-M$ strongly deactivate the ring!).`,
+- **Mesomeric / Resonance Effect ($M$ or $R$):** Through-$\pi$-system orbital delocalization extending selectively to **\textit{ortho}** and **\textit{para}** positions (not *meta*):
+  - **$\pi$-Donors ($+M$):** Groups with a lone pair directly on the attached atom ($\ce{-O-}$, $\ce{-NR2}$, $\ce{-OH}$, $\ce{-OR}$, $\ce{-NHCOR}$, $\ce{-X}$) donate electron density into *ortho*/*para* carbons. Note that for $\ce{-OH}$ and $\ce{-NH2}$, $+M$ donation outweighs $-I$ electronegativity (net strong activators), whereas for halogens ($\ce{-F, -Cl, -Br}$), $-I$ outweighs weak $+M$ (net deactivators yet still *ortho*/*para* directors).
+  - **$\pi$-Acceptors ($-M$):** Groups with an electronegative $\pi$ bond directly on the attached atom ($\ce{-NO2}$, $\ce{-CN}$, $\ce{-CHO}$, $\ce{-COR}$, $\ce{-COOH}$, $\ce{-SO3H}$) withdraw $\pi$ electron density from *ortho*/*para* carbons (both $-I$ and $-M$ strongly deactivate the ring).`,
         },
       ],
       workedExamples: [
@@ -594,7 +594,7 @@ $$E_k = \alpha + 2\beta \cos\!\left(\dfrac{2\pi k}{N}\right) \qquad (k = 0, 1, \
 $$\Delta_{\mathrm{hyd}} H^\circ_{\mathrm{localized}} = 3(-119.6\;\mathrm{kJ\cdot mol^{-1}}) = -358.8\;\mathrm{kJ\cdot mol^{-1}}$$
 Comparing with experimental benzene ($-208.4\;\mathrm{kJ\cdot mol^{-1}}$):
 $$\mathrm{RSE}(\text{benzene}) = 358.8 - 208.4 = 150.4\;\mathrm{kJ\cdot mol^{-1}}$$
-Benzene's closed-shell cyclic aromatic stabilization is **ten times larger** than acyclic diene conjugation, explaining why benzene undergoes substitution (retaining the aromatic ring) rather than alkene-like addition!`,
+Benzene's closed-shell cyclic aromatic stabilization is **ten times larger** than acyclic diene conjugation, explaining why benzene undergoes substitution (retaining the aromatic ring) rather than alkene-like addition.`,
         },
         {
           id: 'chem-26-4-ex2',
@@ -604,8 +604,8 @@ Benzene's closed-shell cyclic aromatic stabilization is **ten times larger** tha
           stepsNote: String.raw`Check all four Huckel rules: cyclic, planar, continuous $p$ orbitals on every ring atom, and $4n + 2$ vs. $4n$ $\pi$ electrons.`,
           solutionTex: String.raw`- (a) **$\ce{C5H5-}$:** Cyclic, planar, continuous $p$ ring, $4\;(\text{from }2\;\ce{C=C}) + 2\;(\text{carbanion lone pair}) = 6\;\pi$ ($n = 1$) $\implies$ **Aromatic**.
 - (b) **$\ce{C7H7+}$:** Cyclic, planar, empty $p$ orbital on carbocation completes the ring, $6\;\pi$ ($n = 1$) $\implies$ **Aromatic**.
-- (c) **$\ce{C8H8}$:** $8\;\pi$ ($4n$), avoids antiaromaticity by puckering into a nonplanar tub $\implies$ **Nonaromatic** (though reducing it to $\ce{C8H8^{2-}}$ gives $10\;\pi$, flattening it into a planar **aromatic** dianion!).
-- (d) **Imidazole ($\ce{C3H4N2}$):** Two $\ce{C=C}/\ce{C=N}$ $\pi$ bonds ($4\;\pi$) plus the pyrrole-like $\ce{-NH-}$ lone pair ($2\;\pi$) $= 6\;\pi$; the pyridine-like $\ce{=N-}$ lone pair stays in an external $sp^2$ orbital $\implies$ **Aromatic** (and basic at $\ce{=N-}$!).
+- (c) **$\ce{C8H8}$:** $8\;\pi$ ($4n$), avoids antiaromaticity by puckering into a nonplanar tub $\implies$ **Nonaromatic** (though reducing it to $\ce{C8H8^{2-}}$ gives $10\;\pi$, flattening it into a planar **aromatic** dianion).
+- (d) **Imidazole ($\ce{C3H4N2}$):** Two $\ce{C=C}/\ce{C=N}$ $\pi$ bonds ($4\;\pi$) plus the pyrrole-like $\ce{-NH-}$ lone pair ($2\;\pi$) $= 6\;\pi$; the pyridine-like $\ce{=N-}$ lone pair stays in an external $sp^2$ orbital $\implies$ **Aromatic** (and basic at $\ce{=N-}$).
 - (e) **$1,3$-Cyclopentadiene ($\ce{C5H6}$):** Contains an $sp^3$ $\ce{-CH2-}$ carbon breaking the $p$-orbital loop $\implies$ **Nonaromatic**.`,
         },
         {
@@ -618,14 +618,14 @@ Benzene's closed-shell cyclic aromatic stabilization is **ten times larger** tha
 - $k = 0$: $E_0 = \alpha + 2\beta \cos(0) = \alpha + 2\beta$ (strongly bonding)
 - $k = 1, 2$: $E_{1,2} = \alpha + 2\beta \cos(120^\circ) = \alpha - \beta$ (doubly degenerate antibonding)
 - Placing $2\;\pi$ electrons into $E_0$: $E_{\pi} = 2(\alpha + 2\beta) = 2\alpha + 4\beta$.
-- Relative to one isolated $\ce{C=C}$ bond ($2\alpha + 2\beta$), the delocalization energy is **$+2\beta$** (strongly **aromatic**!).
+- Relative to one isolated $\ce{C=C}$ bond ($2\alpha + 2\beta$), the delocalization energy is **$+2\beta$** (strongly **aromatic**).
 
 (b) **Planar cyclobutadiene $\ce{C4H4}$ ($N = 4$, $4\;\pi$ electrons):**
 - $k = 0$: $E_0 = \alpha + 2\beta$
 - $k = 1, 3$: $E_{1,3} = \alpha + 2\beta \cos(90^\circ) = \alpha$ (doubly degenerate **nonbonding**)
 - $k = 2$: $E_2 = \alpha - 2\beta$
 - Filling $4\;\pi$ electrons puts $2$ in $E_0$ and $1$ unpaired spin in each nonbonding MO: $E_\pi = 2(\alpha + 2\beta) + 2\alpha = 4\alpha + 4\beta$.
-- Relative to two isolated $\ce{C=C}$ bonds ($4\alpha + 4\beta$), delocalization energy is **$0\beta$** with an unstable open-shell triplet diradical (**antiaromatic**)!`,
+- Relative to two isolated $\ce{C=C}$ bonds ($4\alpha + 4\beta$), delocalization energy is **$0\beta$** with an unstable open-shell triplet diradical (**antiaromatic**).`,
         },
       ],
       practiceProblems: [
@@ -649,7 +649,7 @@ Benzene's closed-shell cyclic aromatic stabilization is **ten times larger** tha
           difficulty: 'Standard',
           promptTex: String.raw`Unlike ordinary covalent alkyl bromides, $7$-bromocycloheptatriene ($\ce{C7H7Br}$) exists spontaneously as a high-melting, water-soluble ionic crystal $\ce{[C7H7]+Br-}$, whereas $5$-bromocyclopentadiene ($\ce{C5H5Br}$) resists ionization completely. Explain using Huckel's rule.`,
           hintTex: String.raw`Count the $\pi$ electrons in the resulting carbocations $\ce{C7H7+}$ vs. $\ce{C5H5+}$.`,
-          solutionTex: String.raw`Ionizing $\ce{C7H7Br}$ removes $\ce{Br-}$ to form the planar, cyclic **$6\;\pi$ aromatic tropylium cation ($\ce{C7H7+}$)**, whose huge aromatic stabilization drives spontaneous ionization. By contrast, ionizing $\ce{C5H5Br}$ would generate the **$4\;\pi$ antiaromatic cyclopentadienyl cation ($\ce{C5H5+}$)**, which is severely destabilized.`,
+          solutionTex: String.raw`Ionizing $\ce{C7H7Br}$ removes $\ce{Br-}$ to form the planar, cyclic **$6\;\pi$ aromatic tropylium cation ($\ce{C7H7+}$)**, whose substantial aromatic stabilization drives spontaneous ionization. By contrast, ionizing $\ce{C5H5Br}$ would generate the **$4\;\pi$ antiaromatic cyclopentadienyl cation ($\ce{C5H5+}$)**, which is severely destabilized.`,
         },
         {
           id: 'chem-26-4-pp3',
@@ -723,26 +723,26 @@ $$\begin{array}{lll|lll}
           bodyTex: String.raw`Stronger acids form **more stable conjugate bases ($\ce{A-}$)**. Compare four factors (usually in **A-R-I-O** order, noting key quantitative exceptions like terminal alkynes vs. amines):
 1. **Atom (bearing the negative charge in $\ce{A-}$):**
    - *Across a period:* Higher **electronegativity** stabilizes $\ce{A-}$ ($\ce{CH4}\;[50] < \ce{NH3}\;[38] < \ce{H2O}\;[15.7] < \ce{HF}\;[3.2]$).
-   - *Down a group:* Larger **atomic radius and polarizability** spread negative charge over greater volume and weaken the $\ce{H-A}$ bond ($\ce{HF}\;[3.2] < \ce{HCl}\;[-7] < \ce{HBr}\;[-9] < \ce{HI}\;[-10]$; likewise thiols $\ce{RSH}\;[10.5]$ are $10^5\times$ more acidic than alcohols $\ce{ROH}\;[16]$!).
+   - *Down a group:* Larger **atomic radius and polarizability** spread negative charge over greater volume and weaken the $\ce{H-A}$ bond ($\ce{HF}\;[3.2] < \ce{HCl}\;[-7] < \ce{HBr}\;[-9] < \ce{HI}\;[-10]$; likewise thiols $\ce{RSH}\;[10.5]$ are $10^5\times$ more acidic than alcohols $\ce{ROH}\;[16]$).
 2. **Resonance (delocalizing negative charge):**
    - Acetic acid ($\mathrm{p}K_a = 4.76$) is $> 10^{11}\times$ more acidic than ethanol ($\mathrm{p}K_a = 16.0$) because acetate splits its negative charge equally across **two electronegative oxygens** ($\ce{CH3C(=O)O^- <-> CH3C(O^-)=O}$).
-   - Phenol ($\mathrm{p}K_a = 10.0$) is $10^6\times$ more acidic than cyclohexanol ($16.0$) because phenoxide delocalizes charge onto ortho/para ring carbons; $\beta$-diketones ($\mathrm{p}K_a \approx 9$) delocalize enolate charge over **two** carbonyl oxygens!
+   - Phenol ($\mathrm{p}K_a = 10.0$) is $10^6\times$ more acidic than cyclohexanol ($16.0$) because phenoxide delocalizes charge onto *ortho*/*para* ring carbons; $\beta$-diketones ($\mathrm{p}K_a \approx 9$) delocalize enolate charge over **two** carbonyl oxygens.
 3. **Induction ($\sigma$-bond electron withdrawal):** Electronegative groups pull electron density away from $\ce{A-}$, with steep **distance dependence** and **cumulative additivity**:
    $$\ce{CH3COOH}\;(4.76) < \ce{ClCH2COOH}\;(2.87) < \ce{Cl2CHCOOH}\;(1.35) < \ce{Cl3CCOOH}\;(0.66) < \ce{F3CCOOH}\;(0.23)$$
 4. **Orbital ($s$-character of the lone-pair orbital in $\ce{A-}$):** Higher $s$-character holds the conjugate-base lone pair closer to the positively charged carbon nucleus, dramatically boosting hydrocarbon acidity:
    $$\ce{CH3CH3}\;(sp^3,\;25\%\;s,\;\mathrm{p}K_a = 50) \ll \ce{CH2=CH2}\;(sp^2,\;33\%\;s,\;\mathrm{p}K_a = 44) \ll \ce{HC#CH}\;(sp,\;50\%\;s,\;\mathrm{p}K_a = 25)$$
-   (Note that $50\%\;s$-character makes terminal alkynes $\mathrm{p}K_a = 25$ **stronger acids** than amines $\mathrm{p}K_a = 38$, allowing $\ce{NaNH2}$ to deprotonate alkynes quantitatively!)`,
+   (Note that $50\%\;s$-character makes terminal alkynes $\mathrm{p}K_a = 25$ **stronger acids** than amines $\mathrm{p}K_a = 38$, allowing $\ce{NaNH2}$ to deprotonate alkynes quantitatively.)`,
         },
         {
           id: 'chem-26-5-b3',
           heading: String.raw`3. Nitrogen Basicity Trends and the Quantitative Hammett Equation`,
-          bodyTex: String.raw`Basicity of a neutral nitrogen compound $\mathrm{B}$ is measured by the $\mathrm{p}K_a$ of its **conjugate acid** ($\mathrm{p}K_{a\mathrm{H}} = \mathrm{p}K_a(\ce{BH+})$): **higher $\mathrm{p}K_{a\mathrm{H}}$ = stronger base**!
-- **Guanidine ($\mathrm{p}K_{a\mathrm{H}} = 13.6$):** Ultra-strong neutral organic base because protonation yields a symmetrically tri-resonance-stabilized guanidinium cation!
+          bodyTex: String.raw`Basicity of a neutral nitrogen compound $\mathrm{B}$ is measured by the $\mathrm{p}K_a$ of its **conjugate acid** ($\mathrm{p}K_{a\mathrm{H}} = \mathrm{p}K_a(\ce{BH+})$): **higher $\mathrm{p}K_{a\mathrm{H}}$ corresponds to a stronger base**.
+- **Guanidine ($\mathrm{p}K_{a\mathrm{H}} = 13.6$):** Exceptionally strong neutral organic base because protonation yields a symmetrically tri-resonance-stabilized guanidinium cation.
 - **Aliphatic amines (piperidine $11.1$, $\ce{Et3N}$ $10.7$, $\ce{EtNH2}$ $10.6$):** Localized $sp^3$ lone pair readily binds $\ce{H+}$. In the gas phase basicity rises cleanly ($3^\circ > 2^\circ > 1^\circ > \ce{NH3}$ by $+I$ alkyl polarizability), whereas in water **solvation of $\ce{N-H+}$** favors $2^\circ > 1^\circ \approx 3^\circ > \ce{NH3}$.
 - **Pyridine ($\mathrm{p}K_{a\mathrm{H}} = 5.2$):** External lone pair sits in a more electronegative **$sp^2$** orbital ($33\%\;s$), lowering basicity by $\sim 10^6$ vs. piperidine.
 - **Aniline ($\mathrm{p}K_{a\mathrm{H}} = 4.6$):** Lone pair delocalizes into the benzene ring in the neutral base, resonance that is **lost upon protonation**.
-- **Amides ($\mathrm{p}K_{a\mathrm{H}} \approx -0.5$):** Strong $\ce{N -> C=O}$ resonance makes amides essentially neutral (and protonation actually occurs on the **carbonyl oxygen**, not nitrogen!).
-- **Pyrrole ($\mathrm{p}K_{a\mathrm{H}} = -3.8$):** Protonating nitrogen **destroys $6\;\pi$ aromaticity**, making pyrrole $10^{15}\times$ weaker a base than piperidine!
+- **Amides ($\mathrm{p}K_{a\mathrm{H}} \approx -0.5$):** Strong $\ce{N -> C=O}$ resonance makes amides essentially neutral (and protonation occurs on the **carbonyl oxygen**, not nitrogen).
+- **Pyrrole ($\mathrm{p}K_{a\mathrm{H}} = -3.8$):** Protonating nitrogen **destroys $6\;\pi$ aromaticity**, making pyrrole $10^{15}\times$ weaker a base than piperidine.
 
 **Hammett Linear Free-Energy Relationship (LFER):** Defined using substituted benzoic acids ($\rho = +1.00$ by definition), each meta/para substituent has an electronic constant $\sigma$ ($\sigma > 0$ for withdrawers like $p\text{-}\ce{NO2}$ $+0.78$; $\sigma < 0$ for donors like $p\text{-}\ce{OCH3}$ $-0.27$):
 $$\log\!\left(\dfrac{K_a}{K_{a,0}}\right) = \mathrm{p}K_{a,0} - \mathrm{p}K_a = \rho\,\sigma$$`,
@@ -759,9 +759,9 @@ $$\log\!\left(\dfrac{K_a}{K_{a,0}}\right) = \mathrm{p}K_{a,0} - \mathrm{p}K_a = 
 $$K_{\mathrm{eq}} = 10^{6.35 - 4.76} = 10^{+1.59} = 38.9 \quad (\text{strongly favors products, liberating }\ce{CO2}\text{ gas})$$
 
 (b) **Phenol with $\ce{NaHCO3}$ vs. $\ce{NaOH}$:**
-- With $\ce{HCO3-}$: $K_{\mathrm{eq}} = 10^{6.35 - 10.0} = 10^{-3.65} = 2.24 \times 10^{-4} \ll 1$ (negligible deprotonation!).
-- With $\ce{OH-}$: $K_{\mathrm{eq}} = 10^{15.7 - 10.0} = 10^{+5.7} = 5.0 \times 10^5 \gg 1$ (quantitative deprotonation!).
-- **Extraction design:** Shaking an ether solution of benzoic acid + phenol with aqueous **$\ce{NaHCO3}$** selectively extracts only benzoic acid into water as $\ce{C6H5COO-Na+}$ while leaving neutral phenol in the ether; a second wash with aqueous **$\ce{NaOH}$** then extracts phenol cleanly as $\ce{C6H5O-Na+}$!
+- With $\ce{HCO3-}$: $K_{\mathrm{eq}} = 10^{6.35 - 10.0} = 10^{-3.65} = 2.24 \times 10^{-4} \ll 1$ (negligible deprotonation).
+- With $\ce{OH-}$: $K_{\mathrm{eq}} = 10^{15.7 - 10.0} = 10^{+5.7} = 5.0 \times 10^5 \gg 1$ (quantitative deprotonation).
+- **Extraction design:** Shaking an ether solution of benzoic acid and phenol with aqueous **$\ce{NaHCO3}$** selectively extracts only benzoic acid into water as $\ce{C6H5COO-Na+}$ while leaving neutral phenol in the ether; a second wash with aqueous **$\ce{NaOH}$** then extracts phenol cleanly as $\ce{C6H5O-Na+}$.
 
 (c) **Acetylene + sodium amide ($\ce{NaNH2}$):**
 $$K_{\mathrm{eq}} = 10^{38 - 25} = 10^{13} \quad (\text{quantitative acetylide formation})$$`,
@@ -780,8 +780,8 @@ $$\ce{CH3CH3}\;(50) < \ce{HC#CH}\;(25) < \ce{CH3CH2OH}\;(16.0) < \ce{C6H5OH}\;(1
 - $\ce{CH3COOH} \to \ce{CF3COOH}$: **Induction** (three strongly $-I$ fluorine atoms).
 
 (b) **Hammett $\mathrm{p}K_a$ predictions:**
-- **$p$-Nitrobenzoic acid ($\sigma = +0.78$):** $\mathrm{p}K_a = 4.20 - (1.00)(+0.78) = 3.42$ (experimental: $3.44$!).
-- **$p$-Methoxybenzoic acid ($\sigma = -0.27$):** $\mathrm{p}K_a = 4.20 - (1.00)(-0.27) = 4.47$ (experimental: $4.47$!).`,
+- **$p$-Nitrobenzoic acid ($\sigma = +0.78$):** $\mathrm{p}K_a = 4.20 - (1.00)(+0.78) = 3.42$ (experimental: $3.44$).
+- **$p$-Methoxybenzoic acid ($\sigma = -0.27$):** $\mathrm{p}K_a = 4.20 - (1.00)(-0.27) = 4.47$ (experimental: $4.47$).`,
         },
         {
           id: 'chem-26-5-ex3',
@@ -792,7 +792,7 @@ $$\ce{CH3CH3}\;(50) < \ce{HC#CH}\;(25) < \ce{CH3CH2OH}\;(16.0) < \ce{C6H5OH}\;(1
           solutionTex: String.raw`$$\text{Pyrrole}\;(\mathrm{p}K_{a\mathrm{H}} = -3.8) \ll \text{Aniline}\;(4.6) < \text{Pyridine}\;(5.2) \ll \text{Piperidine}\;(11.1)$$
 - **Pyrrole:** Nitrogen's lone pair is **essential to the $6\;\pi$ aromatic sextet**; protonation destroys aromaticity (virtually non-basic).
 - **Aniline:** Nitrogen's lone pair delocalizes into the benzene ring, stabilizing neutral aniline; protonation sacrifices that resonance energy.
-- **Pyridine:** The lone pair is localized outside the $6\;\pi$ ring (aromaticity survives protonation!), yet sits in an electronegative **$sp^2$** orbital ($33\%\;s$), holding it tighter than in $sp^3$ amines.
+- **Pyridine:** The lone pair is localized outside the $6\;\pi$ ring (aromaticity is preserved upon protonation), yet sits in an electronegative **$sp^2$** orbital ($33\%\;s$), binding it more tightly than in $sp^3$ amines.
 - **Piperidine:** Localized lone pair in a high-energy **$sp^3$** orbital ($25\%\;s$) with electron-donating alkyl carbons $\implies$ strongest base by $10^6$-fold over pyridine.`,
         },
       ],
@@ -842,7 +842,7 @@ Carboxylate resonance + carbonyl induction stabilize acetate by $64.2\;\mathrm{k
         },
       ],
       commonMistakes: [
-        String.raw`Thinking a **higher $\mathrm{p}K_{a\mathrm{H}}$** means a weaker base; $\mathrm{p}K_{a\mathrm{H}}$ measures the acidity of the **conjugate acid $\ce{BH+}$**, so a weaker conjugate acid (higher $\mathrm{p}K_{a\mathrm{H}}$) corresponds to a **stronger base $\mathrm{B}$**!`,
+        String.raw`Thinking a **higher $\mathrm{p}K_{a\mathrm{H}}$** means a weaker base; $\mathrm{p}K_{a\mathrm{H}}$ measures the acidity of the **conjugate acid $\ce{BH+}$**, so a weaker conjugate acid (higher $\mathrm{p}K_{a\mathrm{H}}$) corresponds to a **stronger base $\mathrm{B}$**.`,
         String.raw`Using electronegativity instead of atomic size when comparing acids down a periodic column ($\ce{HF}$ vs. $\ce{HI}$, or $\ce{ROH}$ vs. $\ce{RSH}$); down a group, **size/polarizability** dominates over electronegativity.`,
         String.raw`Predicting that amides protonate on nitrogen; protonating the **carbonyl oxygen** preserves full $\ce{O-C=N^+}$ resonance and is strongly favored over nitrogen protonation.`,
       ],
@@ -874,17 +874,17 @@ Carboxylate resonance + carbonyl induction stabilize acetate by $64.2\;\mathrm{k
           heading: String.raw`1. Mass Spectrometry ($\mathrm{MS}$) and Infrared ($\mathrm{IR}$) Functional-Group Fingerprinting`,
           bodyTex: String.raw`**Mass Spectrometry ($\mathrm{MS}$):** Electron-impact ionization ($\ce{M + e^- -> M^{+\bullet} + 2 e^-}$) measures mass-to-charge ratio $m/z$ of the **molecular ion ($\mathrm{M}^{+\bullet}$)** and diagnostic fragments:
 - **Nitrogen Rule:** A neutral organic molecule ($\mathrm{C, H, O, N, X, S}$) has an **odd** nominal molecular mass if and only if it contains an **odd number of nitrogen atoms**.
-- **Halogen $\mathrm{M} + 2$ Signatures:** One $\ce{Cl}$ ($75.8\%\;\ce{^{35}Cl}$, $24.2\%\;\ce{^{37}Cl}$) gives an unmistakable **$3 : 1$** $\mathrm{M} : (\mathrm{M} + 2)$ doublet; one $\ce{Br}$ ($50.7\%\;\ce{^{79}Br}$, $49.3\%\;\ce{^{81}Br}$) gives a **$1 : 1$** $\mathrm{M} : (\mathrm{M} + 2)$ doublet!
+- **Halogen $\mathrm{M} + 2$ Signatures:** One $\ce{Cl}$ ($75.8\%\;\ce{^{35}Cl}$, $24.2\%\;\ce{^{37}Cl}$) gives a characteristic **$3 : 1$** $\mathrm{M} : (\mathrm{M} + 2)$ doublet; one $\ce{Br}$ ($50.7\%\;\ce{^{79}Br}$, $49.3\%\;\ce{^{81}Br}$) gives a **$1 : 1$** $\mathrm{M} : (\mathrm{M} + 2)$ doublet.
 - **High-Resolution MS ($\mathrm{HRMS}$):** Measures mass to $4$ decimal places ($\pm 0.0005\;\mathrm{u}$), unambiguously distinguishing isobaric formulas like $\ce{C5H10O}$ ($86.0732\;\mathrm{u}$) vs. $\ce{C6H14}$ ($86.1096\;\mathrm{u}$).
 
 **Infrared ($\mathrm{IR}$) Spectroscopy:** Bond stretching wavenumbers obey Hooke's law:
 $$\tilde{\nu} = \dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}, \qquad \mu = \dfrac{m_1 m_2}{m_1 + m_2}$$
-Stiffer bonds (higher $k$: triple $>$ double $>$ single) and lighter atoms (tiny $\mu_{\ce{X-H}} \approx 1$) absorb at higher wavenumbers:
+Stiffer bonds (higher $k$: triple $>$ double $>$ single) and lighter atoms (small $\mu_{\ce{X-H}} \approx 1$) absorb at higher wavenumbers:
 - **$\ce{O-H}$ (alcohol, H-bonded):** very broad, strong, $3200\text{ to }3600\;\mathrm{cm^{-1}}$ (carboxylic acid $\ce{O-H}$: ultra-broad $2500\text{ to }3300\;\mathrm{cm^{-1}}$).
 - **$\ce{N-H}$:** $3300\text{ to }3500\;\mathrm{cm^{-1}}$ ($2$ spikes for $1^\circ\;\ce{RNH2}$, $1$ spike for $2^\circ\;\ce{R2NH}$).
 - **$\ce{C-H}$ hybridization markers:** $sp\;\ce{C-H}$ ($\approx 3300$), $sp^2\;\ce{C-H}$ ($3010\text{ to }3100$), $sp^3\;\ce{C-H}$ ($2850\text{ to }2980\;\mathrm{cm^{-1}}$).
 - **Triple bonds ($\ce{C#N}$, $\ce{C#C}$):** $2100\text{ to }2260\;\mathrm{cm^{-1}}$.
-- **Carbonyl ($\ce{C=O}$) resonance-stiffness ladder:** acyl chloride ($1800$) $>$ anhydride ($1810, 1760$) $>$ ester ($1735$) $>$ aldehyde ($1725$) $>$ ketone ($1715$) $>$ carboxylic acid ($1710$) $>$ conjugated $\ce{C=O}$ ($1685$) $>$ amide ($1650\;\mathrm{cm^{-1}}$, lowered because $\ce{N -> C=O}$ resonance reduces $\ce{C=O}$ double-bond order!).`,
+- **Carbonyl ($\ce{C=O}$) resonance-stiffness ladder:** acyl chloride ($1800$) $>$ anhydride ($1810, 1760$) $>$ ester ($1735$) $>$ aldehyde ($1725$) $>$ ketone ($1715$) $>$ carboxylic acid ($1710$) $>$ conjugated $\ce{C=O}$ ($1685$) $>$ amide ($1650\;\mathrm{cm^{-1}}$, lowered because $\ce{N -> C=O}$ resonance reduces $\ce{C=O}$ double-bond order).`,
         },
         {
           id: 'chem-26-6-b2',
@@ -894,33 +894,33 @@ $$\delta\;(\mathrm{ppm}) = \dfrac{\nu_{\mathrm{sample}} - \nu_{\mathrm{TMS}}}{\n
 (where numerator is in $\mathrm{Hz}$ and spectrometer frequency $\nu_0$ is in $\mathrm{MHz}$).
 
 **Four Pieces of Structural Information in $^{1}\mathrm{H}$ NMR:**
-1. **Number of signals:** Counts **symmetry-inequivalent** proton sets (homotopic and enantiotopic protons give one signal; diastereotopic protons next to a chiral center give separate signals!).
+1. **Number of signals:** Counts **symmetry-inequivalent** proton sets (homotopic and enantiotopic protons give one signal; diastereotopic protons adjacent to a chiral center give separate signals).
 2. **Chemical shift ($\delta$, downfield = deshielded by electronegativity or magnetic ring-current anisotropy):**
    - Alkyl $\ce{R-CH3 / R2CH2}$: $0.8\text{ to }1.8\;\mathrm{ppm}$
    - Allylic / $\alpha$ to carbonyl ($\ce{CH-C=O}$): $2.0\text{ to }2.6\;\mathrm{ppm}$
    - Adjacent to electronegative atom ($\ce{O-CH}$, $\ce{Cl-CH}$): $3.2\text{ to }4.6\;\mathrm{ppm}$
    - Vinylic ($\ce{C=CH}$): $4.6\text{ to }6.5\;\mathrm{ppm}$
-   - Aromatic ($\ce{Ar-H}$, strong diamagnetic ring-current deshielding!): $6.5\text{ to }8.5\;\mathrm{ppm}$
+   - Aromatic ($\ce{Ar-H}$, strong diamagnetic ring-current deshielding): $6.5\text{ to }8.5\;\mathrm{ppm}$
    - Aldehyde ($\ce{R-CHO}$): $9.5\text{ to }10.2\;\mathrm{ppm}$; Carboxylic acid ($\ce{R-COOH}$): $10.5\text{ to }13.0\;\mathrm{ppm}$.
 3. **Peak integration area:** Strictly proportional to the **relative number of protons** in each signal.
-4. **Spin-spin splitting ($n + 1$ rule) & coupling constant $J$ ($\mathrm{Hz}$, field-independent!):** A proton with $n$ equivalent vicinal ($3$-bond) neighbors splits into **$n + 1$ lines** with Pascal-triangle intensities ($1:1$ doublet, $1:2:1$ triplet, $1:3:3:1$ quartet). Classic signature: an **ethyl group** ($\ce{-CH2CH3}$) gives a $3\mathrm{H}$ triplet + $2\mathrm{H}$ quartet sharing the exact same $J \approx 7\;\mathrm{Hz}$! For alkenes, $J_{\mathit{trans}} \approx 12\text{ to }18\;\mathrm{Hz}$ cleanly distinguishes $(E)$ from $J_{\mathit{cis}} \approx 6\text{ to }12\;\mathrm{Hz}$ $(Z)$.`,
+4. **Spin-spin splitting ($n + 1$ rule) & coupling constant $J$ ($\mathrm{Hz}$, field-independent):** A proton with $n$ equivalent vicinal ($3$-bond) neighbors splits into **$n + 1$ lines** with Pascal-triangle intensities ($1:1$ doublet, $1:2:1$ triplet, $1:3:3:1$ quartet). Classic signature: an **ethyl group** ($\ce{-CH2CH3}$) gives a $3\mathrm{H}$ triplet and $2\mathrm{H}$ quartet sharing the same $J \approx 7\;\mathrm{Hz}$. For alkenes, $J_{\mathit{trans}} \approx 12\text{ to }18\;\mathrm{Hz}$ clearly distinguishes $(E)$ from $J_{\mathit{cis}} \approx 6\text{ to }12\;\mathrm{Hz}$ $(Z)$.`,
         },
         {
           id: 'chem-26-6-b3',
           heading: String.raw`3. $^{13}\mathrm{C}$ Broadband-Decoupled NMR, DEPT, and Integrated Spectral Solving`,
-          bodyTex: String.raw`Natural carbon contains $1.1\%$ spin-$1/2$ $^{13}\mathrm{C}$. Broadband proton decoupling collapses every $^{13}\mathrm{C}\text{-}^{1}\mathrm{H}$ coupling so **each symmetry-unique carbon appears as a single sharp singlet** across a wide $0\text{ to }220\;\mathrm{ppm}$ window (virtually eliminating peak overlap!):
+          bodyTex: String.raw`Natural carbon contains $1.1\%$ spin-$1/2$ $^{13}\mathrm{C}$. Broadband proton decoupling collapses every $^{13}\mathrm{C}\text{-}^{1}\mathrm{H}$ coupling so **each symmetry-unique carbon appears as a single sharp singlet** across a wide $0\text{ to }220\;\mathrm{ppm}$ window (virtually eliminating peak overlap):
 - $sp^3$ alkane $\ce{C}$: $5\text{ to }50\;\mathrm{ppm}$ ($50\text{ to }80\;\mathrm{ppm}$ when bonded to $\ce{O/N/X}$).
 - Alkynes ($\ce{C#C}$) & nitriles ($\ce{C#N}$): $65\text{ to }120\;\mathrm{ppm}$.
-- Alkenes & aromatics ($\ce{C=C}$): $110\text{ to }160\;\mathrm{ppm}$ (note $p$-disubstituted benzene has only **$4$** aromatic $^{13}\mathrm{C}$ signals due to symmetry, vs. **$6$** for an unsymmetrical $o$- or $m$-disubstituted ring!).
+- Alkenes & aromatics ($\ce{C=C}$): $110\text{ to }160\;\mathrm{ppm}$ (note an unsymmetrical $p$-disubstituted benzene ($\ce{X \neq Y}$) exhibits **$4$** aromatic $^{13}\mathrm{C}$ signals due to symmetry, vs. **$6$** for an unsymmetrical $o$- or $m$-disubstituted ring).
 - Carbonyls ($\ce{C=O}$): **esters/amides/acids** ($165\text{ to }185\;\mathrm{ppm}$) vs. **aldehydes/ketones** ($190\text{ to }220\;\mathrm{ppm}$).
 
-**DEPT-$135$ Editing:** Immediately classifies carbon multiplicity: $\ce{CH3}$ and $\ce{CH}$ point **UP**, $\ce{CH2}$ points **DOWN**, and **quaternary carbons ($\ce{C}$ with zero attached H) vanish completely**!
+**DEPT-$135$ Editing:** Directly classifies carbon multiplicity: $\ce{CH3}$ and $\ce{CH}$ point **upward**, $\ce{CH2}$ points **downward**, and **quaternary carbons ($\ce{C}$ with zero attached H) are absent**.
 
 **4-Step Integrated Structure-Solving Workflow:**
 1. Compute **$\mathrm{DoU}$** from the formula (or MS $\mathrm{M}^{+\bullet}$ + $\mathrm{M}+2$).
 2. Read **IR** to lock in $\ce{O-H}$, $\ce{N-H}$, $\ce{C=O}$, or $\ce{C#N}$ functional groups.
 3. Count symmetry-distinct carbons and carbonyl type in **$^{13}\mathrm{C}$ / DEPT**.
-4. Assemble spin-coupled fragments from **$^{1}\mathrm{H}$ NMR** ($n + 1$ splitting, integration, $\delta$, and $J$) and verify every peak matches!`,
+4. Assemble spin-coupled fragments from **$^{1}\mathrm{H}$ NMR** ($n + 1$ splitting, integration, $\delta$, and $J$) and verify that every signal is accounted for.`,
         },
       ],
       workedExamples: [
@@ -933,7 +933,7 @@ $$\delta\;(\mathrm{ppm}) = \dfrac{\nu_{\mathrm{sample}} - \nu_{\mathrm{TMS}}}{\n
           solutionTex: String.raw`(a) **Mass Spec analysis:**
 - The nearly $1:1$ doublet at $m/z = 122$ and $124$ proves **one bromine atom** ($\ce{^{79}Br}$ and $\ce{^{81}Br}$).
 - Even nominal mass ($122$) means **zero** (or an even number of) nitrogens.
-- Subtracting $\ce{^{79}Br}$ ($79$) leaves $122 - 79 = 43\;\mathrm{u} = \ce{C3H7}$ ($3 \times 12 + 7 = 43$) $\implies$ **bromopropane ($\ce{C3H7Br}$)**!
+- Subtracting $\ce{^{79}Br}$ ($79$) leaves $122 - 79 = 43\;\mathrm{u} = \ce{C3H7}$ ($3 \times 12 + 7 = 43$) $\implies$ **bromopropane ($\ce{C3H7Br}$)**.
 
 (b) **IR isotopic shift ($\ce{O-H} \to \ce{O-D}$):**
 $$\mu_{\ce{O-H}} = \dfrac{(16.00)(1.0078)}{16.00 + 1.0078} = 0.9481\;\mathrm{u}, \qquad \mu_{\ce{O-D}} = \dfrac{(16.00)(2.0141)}{16.00 + 2.0141} = 1.7889\;\mathrm{u}$$
@@ -952,7 +952,7 @@ $$\Delta\delta_{\mathrm{line}} = \dfrac{7.1\;\mathrm{Hz}}{400.0\;\mathrm{Hz\cdot
 (b) At $\nu_0 = 600.0\;\mathrm{MHz}$:
 - **Chemical shift $\delta$:** Unchanged at **$4.37\;\mathrm{ppm}$**.
 - **Center frequency from $\mathrm{TMS}$:** Scales by $1.5\times$ to $(4.37)(600.0) = \mathbf{2622\;\mathrm{Hz}}$.
-- **Coupling constant $J$:** Strictly unchanged at **$7.1\;\mathrm{Hz}$** (so the multiplet appears $1.5\times$ narrower on the $\mathrm{ppm}$ scale, dramatically improving spectral resolution!).`,
+- **Coupling constant $J$:** Strictly unchanged at **$7.1\;\mathrm{Hz}$** (so the multiplet appears $1.5\times$ narrower on the $\mathrm{ppm}$ scale, significantly improving spectral resolution).`,
         },
         {
           id: 'chem-26-6-ex3',
@@ -966,10 +966,10 @@ $$\Delta\delta_{\mathrm{line}} = \dfrac{7.1\;\mathrm{Hz}}{400.0\;\mathrm{Hz\cdot
 Deduce the exact structure and explain how the $^{1}\mathrm{H}$ NMR cleanly distinguishes it from its constitutional isomer **benzyl acetate** ($\ce{C6H5CH2OCOCH3}$).`,
           stepsNote: String.raw`Compute $\mathrm{DoU}$ first, identify the monosubstituted phenyl ring ($5\mathrm{H}$) and spin-coupled ethyl group ($2\mathrm{H}$ q + $3\mathrm{H}$ t), and check the downfield shift of the $\ce{CH2}$ quartet.`,
           solutionTex: String.raw`1. **$\mathrm{DoU}$:** $9 + 1 - \dfrac{10}{2} = 5$ ($1$ benzene ring $= 4$ $+$ $1$ ester $\ce{C=O} = 1$).
-2. **Aromatic region ($5\mathrm{H}$ total: $2\mathrm{H} + 1\mathrm{H} + 2\mathrm{H}$):** Classic monosubstituted phenyl ring ($\ce{C6H5-}$) whose two ortho protons are deshielded to $8.05\;\mathrm{ppm}$ by an attached **carbonyl** group ($\ce{C6H5-C=O}$)!
+2. **Aromatic region ($5\mathrm{H}$ total: $2\mathrm{H} + 1\mathrm{H} + 2\mathrm{H}$):** Classic monosubstituted phenyl ring ($\ce{C6H5-}$) whose two *ortho* protons are deshielded to $8.05\;\mathrm{ppm}$ by an attached **carbonyl** group ($\ce{C6H5-C=O}$).
 3. **Aliphatic region:** A $2\mathrm{H}$ quartet at $4.37\;\mathrm{ppm}$ coupled ($J = 7.1\;\mathrm{Hz}$) to a $3\mathrm{H}$ triplet at $1.39\;\mathrm{ppm}$ is an unmistakable **ethoxy group ($\ce{-OCH2CH3}$)** directly bonded to the ester oxygen (explaining $\delta = 4.37\;\mathrm{ppm}$).
 4. **Structure:** **Ethyl benzoate ($\ce{C6H5COOCH2CH3}$)**, matching all $7$ $^{13}\mathrm{C}$ signals ($4$ aromatic $+$ $1\;\ce{C=O}$ $+$ $2$ ethyl) and conjugated ester IR ($1720\;\mathrm{cm^{-1}}$).
-5. **Contrast with benzyl acetate ($\ce{C6H5CH2OCOCH3}$):** Benzyl acetate would show **two unsplit singlets** ($2\mathrm{H}$ benzylic $\ce{CH2}$ at $5.1\;\mathrm{ppm}$ and $3\mathrm{H}$ acetyl $\ce{CH3}$ at $2.1\;\mathrm{ppm}$), with zero quartet/triplet splitting!`,
+5. **Contrast with benzyl acetate ($\ce{C6H5CH2OCOCH3}$):** Benzyl acetate would show **two unsplit singlets** ($2\mathrm{H}$ benzylic $\ce{CH2}$ at $5.1\;\mathrm{ppm}$ and $3\mathrm{H}$ acetyl $\ce{CH3}$ at $2.1\;\mathrm{ppm}$), with zero quartet/triplet splitting.`,
         },
       ],
       practiceProblems: [
@@ -982,8 +982,8 @@ Deduce the exact structure and explain how the $^{1}\mathrm{H}$ NMR cleanly dist
           hintTex: String.raw`Identify mirror planes and $C_2$ axes mapping chemically equivalent ring carbons onto each other.`,
           solutionTex: String.raw`- (a) **$o$-Dichlorobenzene ($1,2$):** **$3$** signals ($\mathrm{C1/C2}$, $\mathrm{C3/C6}$, $\mathrm{C4/C5}$).
 - (b) **$m$-Dichlorobenzene ($1,3$):** **$4$** signals ($\mathrm{C1/C3}$, $\mathrm{C2}$, $\mathrm{C4/C6}$, $\mathrm{C5}$).
-- (c) **$p$-Dichlorobenzene ($1,4$):** **$2$** signals ($\mathrm{C1/C4}$, and all four $\mathrm{C2/C3/C5/C6}$ equivalent!).
-$^{13}\mathrm{C}$ signal counting distinguishes all three isomers effortlessly!`,
+- (c) **$p$-Dichlorobenzene ($1,4$):** **$2$** signals ($\mathrm{C1/C4}$, and all four $\mathrm{C2/C3/C5/C6}$ equivalent).
+$^{13}\mathrm{C}$ signal counting distinguishes all three isomers unambiguously.`,
         },
         {
           id: 'chem-26-6-pp2',
@@ -1023,7 +1023,7 @@ $$\lim_{m_X \to \infty} \dfrac{\tilde{\nu}_{\ce{X-D}}}{\tilde{\nu}_{\ce{X-H}}} =
       commonMistakes: [
         String.raw`Assuming the peak multiplicity ($n + 1$) counts the protons *giving* the signal rather than the **neighboring** protons; a $3\mathrm{H}$ triplet means $3$ equivalent protons sitting next to **$2$** neighbors ($\ce{CH3-CH2-}$).`,
         String.raw`Thinking coupling constant $J$ (in $\mathrm{Hz}$) doubles when moving from a $300\;\mathrm{MHz}$ to a $600\;\mathrm{MHz}$ NMR magnet; $J$ is an intrinsic through-bond nuclear spin interaction that remains strictly constant in $\mathrm{Hz}$.`,
-        String.raw`Forgetting that $^{13}\mathrm{C}$ NMR peak heights are NOT reliably proportional to carbon counts (especially weak quaternary carbons), unlike $^{1}\mathrm{H}$ NMR integrations.`,
+        String.raw`Forgetting that $^{13}\mathrm{C}$ NMR peak heights are not reliably proportional to carbon counts (especially weak quaternary carbons), unlike $^{1}\mathrm{H}$ NMR integrations.`,
       ],
     },
   ],

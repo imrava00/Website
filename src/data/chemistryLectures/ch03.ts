@@ -109,7 +109,7 @@ For $\ce{Na2B4O7\cdot 10H2O}$: $2\;\ce{Na}$, $4\;\ce{B}$, $7 + 10(1) = 17\;\ce{O
           title: 'Molecular vs. Empirical Formula Identification',
           difficulty: 'Foundational',
           promptTex: String.raw`Identify whether each formula can represent a stable ionic formula unit or a molecular/empirical pair: (a) $\ce{N2O4}$, (b) $\ce{Mg3N2}$, (c) $\ce{C6H6}$, and (d) $\ce{BaO2}$. Give the empirical formula for each.`,
-          hintTex: String.raw`Watch out for polyatomic peroxide ion $\ce{O2^{2-}}$ in barium peroxide ($\ce{Ba^{2+}}$ + $\ce{O2^{2-}}$).`,
+          hintTex: String.raw`Note the polyatomic peroxide ion $\ce{O2^{2-}}$ in barium peroxide ($\ce{Ba^{2+}}$ + $\ce{O2^{2-}}$).`,
           solutionTex: String.raw`(a) $\ce{N2O4}$ is molecular (empirical $\ce{NO2}$).
 (b) $\ce{Mg3N2}$ is an ionic formula unit ($\ce{3 Mg^{2+}}$ and $\ce{2 N^{3-}}$, already empirical $\ce{Mg3N2}$).
 (c) $\ce{C6H6}$ is molecular (empirical $\ce{CH}$).
@@ -150,7 +150,7 @@ For $\ce{Na2B4O7\cdot 10H2O}$: $2\;\ce{Na}$, $4\;\ce{B}$, $7 + 10(1) = 17\;\ce{O
 \begin{equation}
 M(\ce{A_x B_y C_z}) = x M_A + y M_B + z M_C.
 \end{equation}
-For hydrated salts $\ce{Salt\cdot k H2O}$, the water mass $k\,M(\ce{H2O}) = k(18.015\;\mathrm{g\cdot mol^{-1}})$ MUST be added into the formula molar mass.`,
+For hydrated salts $\ce{Salt\cdot k H2O}$, the water mass $k\,M(\ce{H2O}) = k(18.015\;\mathrm{g\cdot mol^{-1}})$ *must* be added into the formula molar mass.`,
         },
         {
           id: 'chem-3-2-internal-stoich',
@@ -376,7 +376,7 @@ $$m_{\ce{Ca3(PO4)2}} = \dfrac{5.00\;\mathrm{kg}}{0.19972} = 25.0\;\mathrm{kg}.$$
 \begin{equation}
 n_{\ce{C}} = n_{\ce{CO2}} = \dfrac{m_{\ce{CO2}}}{44.010\;\mathrm{g\cdot mol^{-1}}}, \qquad n_{\ce{H}} = 2\,n_{\ce{H2O}} = \dfrac{2\,m_{\ce{H2O}}}{18.015\;\mathrm{g\cdot mol^{-1}}}.
 \end{equation}
-Notice two crucial details: (1) each mole of $\ce{H2O}$ contains **two** moles of $\ce{H}$ atoms, and (2) incoming combustion $\ce{O2}$ gas adds oxygen to both $\ce{CO2}$ and $\ce{H2O}$. Therefore, oxygen inside the original unknown sample MUST ALWAYS be obtained **by mass difference** after summing $m_{\ce{C}} = 12.011\,n_{\ce{C}}$, $m_{\ce{H}} = 1.008\,n_{\ce{H}}$, and any separately assayed heteroatom mass $m_{\text{hetero}}$:
+Notice two crucial details: (1) each mole of $\ce{H2O}$ contains **two** moles of $\ce{H}$ atoms, and (2) incoming combustion $\ce{O2}$ gas adds oxygen to both $\ce{CO2}$ and $\ce{H2O}$. Therefore, oxygen inside the original unknown sample *must always* be obtained **by mass difference** after summing $m_{\ce{C}} = 12.011\,n_{\ce{C}}$, $m_{\ce{H}} = 1.008\,n_{\ce{H}}$, and any separately assayed heteroatom mass $m_{\text{hetero}}$:
 \begin{equation}
 m_{\ce{O}} = m_{\text{sample}} - \left(m_{\ce{C}} + m_{\ce{H}} + m_{\text{hetero}}\right), \qquad n_{\ce{O}} = \dfrac{m_{\ce{O}}}{15.999\;\mathrm{g\cdot mol^{-1}}}.
 \end{equation}`,
@@ -497,14 +497,14 @@ For $\ce{C4H7NO}$, $\mathrm{IHD} = 4 + 1 - \dfrac{7-1}{2} = 2$ (valid integer); 
 \begin{equation}
 \sum_{i} \nu_i\,\mathrm{OS}_i = q.
 \end{equation}
-Assign elements sequentially using the strict priority order below (higher-ranked rules ALWAYS override lower-ranked rules):
+Assign elements sequentially using the strict priority order below (higher-ranked rules *always* override lower-ranked rules):
 $$\begin{array}{lll}
 \textbf{Priority} & \textbf{Chemical Scope} & \textbf{Assigned } \mathrm{OS} \\
 \hline
 1 & \text{Free uncombined element (e.g., }\ce{Fe, O2, P4, S8}\text{)} & 0 \\
 2 & \text{Monatomic ion (e.g., }\ce{Mg^{2+}, Fe^{3+}, Cl^-}\text{)} & q\;\text{(exact ion charge)} \\
 3 & \text{Combined fluorine (}\ce{F}\text{)} & -1\;\text{(always)} \\
-4 & \text{Combined Group } 1\;(\ce{Li\text{–}Cs}), \text{Group } 2\;(\ce{Be\text{–}Ba}), \ce{Al} & +1,\;+2,\;+3 \\
+4 & \text{Combined Group } 1\;(\ce{Li}\text{ to }\ce{Cs}), \text{Group } 2\;(\ce{Be}\text{ to }\ce{Ba}), \ce{Al} & +1,\;+2,\;+3 \\
 5 & \text{Combined hydrogen (}\ce{H}\text{)} & +1\;\text{(with nonmetals)};\;-1\;\text{(metal hydrides)} \\
 6 & \text{Combined oxygen (}\ce{O}\text{)} & -2\;\text{(excl. }\ce{OF2}\;+2,\;\text{peroxides}\;-1,\;\text{superoxides}\;-\dfrac{1}{2}\text{)} \\
 7 & \text{Combined Group } 17\;(\ce{Cl, Br, I})\text{ in binaries without }\ce{O}/\ce{F} & -1
@@ -593,7 +593,7 @@ For $\ce{NH4NO2}$: in $\ce{NH4^+}$, $x + 4(+1) = +1 \implies \mathrm{OS}(\ce{N})
       estimatedMinutes: 30,
       prerequisites: ['chem-3-5'],
       learningObjectives: [
-        String.raw`Name binary and polyatomic **ionic compounds** using Stock Roman numerals ONLY when the cation exhibits multiple oxidation states.`,
+        String.raw`Name binary and polyatomic **ionic compounds** using Stock Roman numerals *only* when the cation exhibits multiple oxidation states.`,
         String.raw`Master names, formulas, and charges of core **polyatomic ions** ($\ce{NH4^+, OH^-, CN^-, CO3^{2-}, NO3^-, SO4^{2-}, PO4^{3-}, MnO4^-, Cr2O7^{2-}}$).`,
         String.raw`Name **binary molecular compounds** with Greek numerical prefixes and **hydrates** with fractional/integer water prefixes.`,
       ],
@@ -604,7 +604,7 @@ For $\ce{NH4NO2}$: in $\ce{NH4^+}$, $x + 4(+1) = +1 \implies \mathrm{OS}(\ce{N})
           heading: '1. Ionic Nomenclature, Fixed vs. Variable Cations, and Polyatomic Ions',
           bodyTex: String.raw`Every ionic salt name follows **Cation Name + Anion Name**:
 \begin{itemize}
-\item **Fixed-charge cations (NO Roman numeral):** Group $1$ ($+1$), Group $2$ ($+2$), plus $\ce{Al^{3+}}$, $\ce{Zn^{2+}}$, $\ce{Cd^{2+}}$, $\ce{Ag^+}$, and $\ce{NH4^+}$. Write *calcium chloride* ($\ce{CaCl2}$), never *calcium(II) chloride* or *calcium dichloride*.
+\item **Fixed-charge cations (no Roman numeral):** Group $1$ ($+1$), Group $2$ ($+2$), plus $\ce{Al^{3+}}$, $\ce{Zn^{2+}}$, $\ce{Cd^{2+}}$, $\ce{Ag^+}$, and $\ce{NH4^+}$. Write *calcium chloride* ($\ce{CaCl2}$), never *calcium(II) chloride* or *calcium dichloride*.
 \item **Variable-charge cations (Stock Roman numeral required):** Transition, post-transition ($\ce{Sn, Pb, Bi}$), and lanthanide/actinide metals. Specify cation charge/oxidation state in parentheses without spaces: $\ce{FeCl3}$ is *iron(III) chloride*, $\ce{Cu2O}$ is *copper(I) oxide*, $\ce{PbO2}$ is *lead(IV) oxide*.
 \end{itemize}
 
@@ -660,7 +660,7 @@ For **hydrates**, name the anhydrous ionic salt followed by *(Greek prefix)hydra
           title: 'Inorganic Name-to-Formula & Formula-to-Name Check',
           difficulty: 'Foundational',
           promptTex: String.raw`(a) Name $\ce{Fe2(SO4)3}$, $\ce{Cl2O7}$, and $\ce{Mg3N2}$. (b) Write formulas for manganese(IV) oxide, potassium permanganate, and silicon tetrachloride.`,
-          hintTex: String.raw`Check whether $\ce{Mg}$ (Group $2$) needs a Roman numeral (it does NOT).`,
+          hintTex: String.raw`Check whether $\ce{Mg}$ (Group $2$) needs a Roman numeral (it does *not*).`,
           solutionTex: String.raw`(a) Iron(III) sulfate; dichlorine heptoxide; magnesium nitride.
 (b) $\ce{MnO2}$, $\ce{KMnO4}$, and $\ce{SiCl4}$.`,
         },
@@ -684,8 +684,8 @@ For **hydrates**, name the anhydrous ionic salt followed by *(Greek prefix)hydra
         },
       ],
       commonMistakes: [
-        String.raw`Using Greek prefixes (*di-, tri-*) on ionic compounds (write *iron(III) chloride*, NOT *iron trichloride*).`,
-        String.raw`Reading a Stock Roman numeral as a formula subscript instead of cation charge (e.g., *iron(III) oxide* is $\ce{Fe2O3}$, NOT $\ce{Fe3O}$).`,
+        String.raw`Using Greek prefixes (*di-, tri-*) on ionic compounds (write *iron(III) chloride*, *not* *iron trichloride*).`,
+        String.raw`Reading a Stock Roman numeral as a formula subscript instead of cation charge (e.g., *iron(III) oxide* is $\ce{Fe2O3}$, *not* $\ce{Fe3O}$).`,
       ],
     },
     {
@@ -699,7 +699,7 @@ For **hydrates**, name the anhydrous ionic salt followed by *(Greek prefix)hydra
       learningObjectives: [
         String.raw`Name **binary acids** (*hydro-...-ic acid*), **oxoacids** and **oxoanions** across four-member oxidation ladders (*per-/-ate*, *-ate*, *-ite*, *hypo-/-ite*), and **acid salts** (*hydrogen...* / *dihydrogen...*).`,
         String.raw`Identify and name basic **bases** (hydroxide salts and ammonia/amines).`,
-        String.raw`Apply introductory IUPAC **organic nomenclature** to straight-chain and simply branched alkanes ($\mathrm{C_1\text{–}C_{10}}$), primary alcohols (*-ol*), and carboxylic acids (*-oic acid*).`,
+        String.raw`Apply introductory IUPAC **organic nomenclature** to straight-chain and simply branched alkanes ($\mathrm{C_1\text{ to }C_{10}}$), primary alcohols (*-ol*), and carboxylic acids (*-oic acid*).`,
       ],
       overviewTex: String.raw`Acids generate $\ce{H^+(aq)}$ in water and derive systematic names directly from their conjugate anions: **-ide** anions become *hydro-...-ic acids*, **-ate** oxoanions become *-ic acids*, and **-ite** oxoanions become *-ous acids*. Alongside inorganic polyprotic acid salts, learning the first ten carbon-chain stems and core functional-group suffixes bridges inorganic chemistry into organic structure naming.`,
       lectureBlocks: [
@@ -724,7 +724,7 @@ Partially neutralized polyprotic acids form **acid salts** named with explicit *
           heading: '2. Introductory Organic Stems and Functional-Group Suffixes',
           bodyTex: String.raw`Organic IUPAC names combine a **carbon-chain stem** counting the longest continuous carbon backbone with a **functional-group suffix**:
 \begin{itemize}
-\item **$\mathrm{C_1\text{–}C_{10}}$ Alkane stems ($\ce{C_n H_{2n+2}}$):** *meth-* ($1$), *eth-* ($2$), *prop-* ($3$), *but-* ($4$), *pent-* ($5$), *hex-* ($6$), *hept-* ($7$), *oct-* ($8$), *non-* ($9$), *dec-* ($10$), ending in **-ane**.
+\item **$\mathrm{C_1\text{ to }C_{10}}$ Alkane stems ($\ce{C_n H_{2n+2}}$):** *meth-* ($1$), *eth-* ($2$), *prop-* ($3$), *but-* ($4$), *pent-* ($5$), *hex-* ($6$), *hept-* ($7$), *oct-* ($8$), *non-* ($9$), *dec-* ($10$), ending in **-ane**.
 \item **Haloalkanes and alkyl branches:** Prefix *fluoro-, chloro-, bromo-, iodo-* or *methyl-, ethyl-* numbered from the chain end giving the lowest locant set (e.g., $\ce{CH3CH(Cl)CH2CH3}$ is $2$-chlorobutane).
 \item **Alcohols ($-\ce{OH}$) and Carboxylic acids ($-\ce{COOH}$):** Replace final *-e* with **-ol** (numbered at the lowest $-\ce{OH}$ carbon, e.g., $\ce{CH3CH2CH2OH}$ is propan-$1$-ol) or **-oic acid** (carbonyl carbon fixed at $\mathrm{C1}$, e.g., $\ce{CH3CH2COOH}$ is propanoic acid).
 \end{itemize}`,
@@ -779,7 +779,7 @@ Partially neutralized polyprotic acids form **acid salts** named with explicit *
           title: 'Acid, Oxoanion, and Acid Salt Mastery',
           difficulty: 'Foundational',
           promptTex: String.raw`(a) Name $\ce{H2SO3(aq)}$, $\ce{HCN(aq)}$, and $\ce{NaH2PO4}$. (b) Write chemical formulas for nitrous acid, potassium hydrogen sulfite, and perbromic acid.`,
-          hintTex: String.raw`Remember *hydro-* is used ONLY for oxygen-free binary/pseudobinary acids such as $\ce{HCl}$ and $\ce{HCN}$.`,
+          hintTex: String.raw`Remember *hydro-* is used *only* for oxygen-free binary/pseudobinary acids such as $\ce{HCl}$ and $\ce{HCN}$.`,
           solutionTex: String.raw`(a) Sulfurous acid; hydrocyanic acid; sodium dihydrogen phosphate.
 (b) $\ce{HNO2}$, $\ce{KHSO3}$, and $\ce{HBrO4}$.`,
         },
@@ -797,7 +797,7 @@ $\ce{CH3CH(CH3)CH2OH}$ ($3\;\ce{C}$ chain with $-\ce{OH}$ at $\mathrm{C1}$ and $
       ],
       formulaSheet: [
         {
-          name: 'Oxoacid–Oxoanion Suffix Correspondence',
+          name: 'Oxoacid-Oxoanion Suffix Correspondence',
           formulaTex: String.raw`\text{per-}\cdots\text{-ate} \leftrightarrow \text{per-}\cdots\text{-ic}, \quad \text{-ate} \leftrightarrow \text{-ic}, \quad \text{-ite} \leftrightarrow \text{-ous}, \quad \text{hypo-}\cdots\text{-ite} \leftrightarrow \text{hypo-}\cdots\text{-ous}`,
           conditionNote: String.raw`Binary oxygen-free acids use $\text{hydro-}\cdots\text{-ic acid}$ instead.`,
         },

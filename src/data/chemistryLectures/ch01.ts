@@ -77,9 +77,9 @@ Explaining combustion via rearrangement of discrete $\ce{Sn}$ atoms and $\ce{O2}
 \item Trial C: $P = 300\;\mathrm{bar}$, $T = 700\;\mathrm{K}$, $d = 2.0\;\mathrm{mm} \implies Y = 31\%$.
 \end{itemize}
 Explain why comparing Trial A and Trial B is scientifically invalid for isolating the pressure effect, and identify the valid pairwise comparisons.`,
-          stepsNote: String.raw`A valid controlled comparison may vary ONLY ONE independent variable at a time.`,
+          stepsNote: String.raw`A valid controlled comparison may vary *only one* independent variable at a time.`,
           solutionTex: String.raw`\textbf{Step 1: Audit Trials A vs. B.}
-Between Trial A and Trial B, **two** independent variables changed simultaneously ($P$ doubled from $150\;\mathrm{bar}$ to $300\;\mathrm{bar}$ AND $T$ dropped from $700\;\mathrm{K}$ to $600\;\mathrm{K}$). One cannot attribute the jump from $18\%$ to $52\%$ to pressure alone.
+Between Trial A and Trial B, **two** independent variables changed simultaneously ($P$ doubled from $150\;\mathrm{bar}$ to $300\;\mathrm{bar}$ and $T$ dropped from $700\;\mathrm{K}$ to $600\;\mathrm{K}$). One cannot attribute the jump from $18\%$ to $52\%$ to pressure alone.
 
 \textbf{Step 2: Isolate single-variable pairs.}
 \begin{itemize}
@@ -284,7 +284,7 @@ $$R_{\mathrm{parallel}} = \rho_e \dfrac{L}{2A} = \dfrac{1}{2}R = 1.68\times 10^{
           bodyTex: String.raw`Every sample falls cleanly into one of four classes:
 \begin{enumerate}
 \item **Element:** Pure substance composed of a single atomic number $Z$ that cannot be decomposed chemically into simpler substances. Elements may exist as isolated atoms ($\ce{He, Ne}$), discrete homonuclear molecules ($\ce{H2, O2, P4, S8}$), or extended networks, including distinct structural **allotropes** such as graphite vs. diamond ($\ce{C}$) or dioxygen ($\ce{O2}$) vs. ozone ($\ce{O3}$).
-\item **Compound:** Pure substance containing two or more distinct elements chemically combined in fixed, constant mass and integer atomic proportions (e.g., $\ce{H2O}$, $\ce{NaCl}$, $\ce{C12H22O11}$). Compounds melt/boil at sharp fixed temperatures and can be decomposed into elements ONLY by chemical reactions.
+\item **Compound:** Pure substance containing two or more distinct elements chemically combined in fixed, constant mass and integer atomic proportions (e.g., $\ce{H2O}$, $\ce{NaCl}$, $\ce{C12H22O11}$). Compounds melt/boil at sharp fixed temperatures and can be decomposed into elements *only* by chemical reactions.
 \item **Homogeneous Mixture (Solution):** Uniform single-phase blend down to the molecular scale; it may be gaseous (dry air: $\ce{N2, O2, Ar, CO2}$), liquid (aqueous $\ce{NaCl}$), or solid (metallic alloys such as $70\%\;\ce{Cu}/30\%\;\ce{Zn}$ brass). Intensive properties are identical throughout, though boiling occurs over a *range* rather than a single sharp point.
 \item **Heterogeneous Mixture:** Contains two or more physically distinct regions (**phases**) separated by visible or microscopic interfaces with different local compositions (granite, oil floating on water, sand in brine, fog).
 \end{enumerate}`,
@@ -296,7 +296,7 @@ $$R_{\mathrm{parallel}} = \rho_e \dfrac{L}{2A} = \dfrac{1}{2}R = 1.68\times 10^{
 \begin{itemize}
 \item **Filtration:** Separates insoluble solid particulates from liquids/gases by size exclusion through a porous barrier.
 \item **Distillation:** Separates miscible liquids (or dissolved non-volatile salts from volatile solvent) using differences in **vapor pressure / boiling point** ($T_{\mathrm{bp}}$).
-\item **Recrystallization & Extraction:** Exploits differential **solubility** ($s(T)$) or immiscible liquid–liquid **partition coefficients**:
+\item **Recrystallization & Extraction:** Exploits differential **solubility** ($s(T)$) or immiscible liquid-liquid **partition coefficients**:
 \begin{equation}
 K_D = \dfrac{[\ce{A}]_{\mathrm{organic}}}{[\ce{A}]_{\mathrm{aqueous}}}.
 \end{equation}
@@ -337,7 +337,7 @@ $$\text{Total recovered mass} = 3.10 + 1.45 + 9.85 + 5.52 = 19.92\;\mathrm{g}, \
 $$R_f(A) = \dfrac{2.10\;\mathrm{cm}}{8.40\;\mathrm{cm}} = 0.250, \qquad R_f(B) = \dfrac{6.30\;\mathrm{cm}}{8.40\;\mathrm{cm}} = 0.750.$$
 Because dye $A$ advances much more slowly ($R_f(A) < R_f(B)$), dye $A$ adsorbs **more strongly** to the polar silica stationary phase.
 
-\textbf{Step 2: Liquid–Liquid Extraction Balance.}
+\textbf{Step 2: Liquid-Liquid Extraction Balance.}
 With equal phase volumes ($V_{\mathrm{org}} = V_{\mathrm{aq}} = 50.0\;\mathrm{mL}$), concentration ratio equals mass ratio:
 $$K_D = \dfrac{m_{\mathrm{org}} / V_{\mathrm{org}}}{m_{\mathrm{aq}} / V_{\mathrm{aq}}} = \dfrac{m_{\mathrm{org}}}{0.400 - m_{\mathrm{org}}} = 4.00 \implies m_{\mathrm{org}} = 1.600 - 4.00\,m_{\mathrm{org}} \implies 5.00\,m_{\mathrm{org}} = 1.600.$$
 Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extracted in a single pass).`,
@@ -614,7 +614,7 @@ $$V_{\mathrm{sol}} = 125.0\;\mathrm{g\;\ce{H2SO4}} \times \dfrac{100.0\;\mathrm{
           number: 'Example 1.5.3',
           title: 'Temperature Points vs. Temperature Intervals Across K, °C, and °F',
           promptTex: String.raw`(a) Liquid nitrogen boils at $T_b = 77.36\;\mathrm{K}$ at $1\;\mathrm{atm}$. Express this boiling point in $^\circ\mathrm{C}$ and $^\circ\mathrm{F}$. (b) A calorimeter water bath warms from $21.40^\circ\mathrm{C}$ to $28.90^\circ\mathrm{C}$. Express the temperature rise $\Delta t$ in $\mathrm{K}$, $^\circ\mathrm{C}$, and $^\circ\mathrm{F}$.`,
-          stepsNote: String.raw`In (b), do NOT add $32$ or $273.15$ to a *temperature difference* $\Delta t$.`,
+          stepsNote: String.raw`In (b), do *not* add $32$ or $273.15$ to a *temperature difference* $\Delta t$.`,
           solutionTex: String.raw`\textbf{Step 1: Part (a) Boiling point conversion.}
 $$t_{^\circ\mathrm{C}} = 77.36 - 273.15 = -195.79^\circ\mathrm{C}, \qquad t_{^\circ\mathrm{F}} = \dfrac{9}{5}(-195.79) + 32 = -320.42^\circ\mathrm{F}.$$
 
@@ -713,7 +713,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \end{equation}
 \begin{itemize}
 \item **Precision** measures reproducibility among replicates (small $s$; governed by **random error**, reduced as $\dfrac{s}{\sqrt{N}}$ by averaging more trials).
-\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates NEVER eliminates).
+\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates *never* eliminates).
 \end{itemize}`,
         },
         {
@@ -721,7 +721,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
           heading: '2. Significant Figures and Logarithmic Rounding Rules',
           bodyTex: String.raw`**Counting Significant Figures:**
 \begin{itemize}
-\item All nonzero digits ($1\text{–}9$) and **captive zeros** between nonzero digits ($1004 \implies 4\;\text{SF}$) are significant.
+\item All nonzero digits ($1\text{ to }9$) and **captive zeros** between nonzero digits ($1004 \implies 4\;\text{SF}$) are significant.
 \item **Leading zeros** ($0.00420 \implies 3\;\text{SF}$) merely locate the decimal point and are *never* significant.
 \item **Trailing zeros** are significant *only* if a decimal point is explicitly present ($12.00 \implies 4\;\text{SF}$; $1.20\times 10^3 \implies 3\;\text{SF}$; ambiguous "$1200$" should be written in scientific notation).
 \item **Exact numbers** (counted objects: $12$ atoms; defined constants: $1\;\mathrm{in} \equiv 2.54\;\mathrm{cm}$, $1000\;\mathrm{mL} \equiv 1\;\mathrm{L}$, stoichiometric integers) have $\infty$ sig figs and never limit rounding.
@@ -732,7 +732,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \item **Addition / Subtraction:** Retain the **fewest decimal places** (align decimal columns, e.g. $14.28 - 14.01 = 0.27$).
 \item **Multiplication / Division:** Retain the **fewest total significant figures**.
 \item **Logarithms ($\log_{10} x$) & Antilogarithms ($10^y$):** The number of significant figures in $x$ equals the number of **decimal places (mantissa digits)** in $y = \log_{10} x$ (the integer characteristic sets the power of $10$, not precision).
-\item **Multi-Step Guard Digits:** Retain $1\text{–}2$ extra guard digits through all intermediate steps and round **only once** at the end.
+\item **Multi-Step Guard Digits:** Retain $1\text{ to }2$ extra guard digits through all intermediate steps and round **only once** at the end.
 \end{enumerate}`,
         },
         {
@@ -866,7 +866,7 @@ Thus **$\dfrac{4}{5} = 80\%$** of the variance comes from the squared diameter $
         },
       ],
       commonMistakes: [
-        String.raw`Rounding intermediate numbers before the final calculation; always carry $1\text{–}2$ guard digits and round once at the end.`,
+        String.raw`Rounding intermediate numbers before the final calculation; always carry $1\text{ to }2$ guard digits and round once at the end.`,
         String.raw`Forgetting the exponent factor $p=2$ on $\dfrac{\sigma_d}{d}$ when propagating error through $d^2$ or $r^2$.`,
         String.raw`Counting the integer before the decimal point in $\mathrm{pH}$ (e.g., the $4$ in $\mathrm{pH} = 4.50$) as a significant figure.`,
       ],

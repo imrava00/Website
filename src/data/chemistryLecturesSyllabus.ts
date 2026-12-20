@@ -300,10 +300,10 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Contrast J. J. Thomson's diffuse \"plum-pudding\" model against Ernest Rutherford's nuclear model using the Geiger–Marsden $\\alpha$-scattering experiment.",
+          "Contrast J. J. Thomson's diffuse \"plum-pudding\" model against Ernest Rutherford's nuclear model using the Geiger-Marsden $\\alpha$-scattering experiment.",
           "Use Rutherford's scattering law ($N(\\theta) \\propto \\sin^{-4}(\\theta/2)$) and head-on Coulomb energy conservation to bound nuclear radius ($r_{\\mathrm{nuc}} \\sim 10^{-15}\\;\\mathrm{m}$ vs. $r_{\\mathrm{atom}} \\sim 10^{-10}\\;\\mathrm{m}$).",
           "Explain how Rutherford identified the **proton** and how James Chadwick ($1932$) discovered the **neutron** using elastic recoil kinematics.",
-          "1. Rutherford–Geiger–Marsden Alpha Scattering and Nuclear Scale",
+          "1. Rutherford-Geiger-Marsden Alpha Scattering and Nuclear Scale",
           "2. Discovery of Protons and Neutrons",
           "Rutherford Differential Scattering Scaling",
           "Empirical Nuclear Radius Scaling",
@@ -385,7 +385,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         ],
         "searchTerms": [
           "Explain how Dmitri Mendeleev ($1869$) arranged elements by chemical periodicity and how Henry Moseley ($1913$) proved **atomic number $Z$** ($\\sqrt{\\nu} \\propto Z - \\sigma$) is the true periodic ordering parameter.",
-          "Locate **periods** ($1\\text{–}7$), **groups** ($1\\text{–}18$), **main-group** vs. **transition** vs. **inner-transition (lanthanide/actinide)** blocks, and **metals, metalloids, and nonmetals**.",
+          "Locate **periods** ($1\\text{-}7$), **groups** ($1\\text{-}18$), **main-group** vs. **transition** vs. **inner-transition (lanthanide/actinide)** blocks, and **metals, metalloids, and nonmetals**.",
           "Predict common monatomic ionic charges of main-group metals and nonmetals from proximity to Group $18$ noble gases.",
           "1. From Mendeleev’s Periodic Law to Moseley’s Atomic-Number Proof",
           "2. Blocks, Metals vs. Nonmetals, and Main-Group Ion Charges",
@@ -410,9 +410,9 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           "State the exact $2019$ SI definition of the **mole** ($N_A = 6.02214076 \\times 10^{23}\\;\\mathrm{mol^{-1}}$) and convert fluently across mass ($m$), moles ($n$), and particle counts ($N$).",
           "Connect elemental molar mass $M$ and macroscopic density $\\rho$ to compute **molar volume** $V_m = \\dfrac{M}{\\rho}$ and effective single-atom spacing.",
           "Execute trace impurity ($\\mathrm{ppm}/\\mathrm{ppb}$) atomic census calculations in condensed phases.",
-          "1. Exact Avogadro Constant and Mass–Mole–Entity Chains",
+          "1. Exact Avogadro Constant and Mass-Mole-Entity Chains",
           "2. Molar Volume, Density, and Atomic-Scale Estimates",
-          "Mole–Mass–Entity Bridge",
+          "Mole-Mass-Entity Bridge",
           "Molar Volume & Atomic Volume",
           "Copper Coin Census: Moles, Atoms, Molar Volume, and Total Electrons",
           "Trace Dopant Atom Concentration in Electronic-Grade Silicon"
@@ -548,7 +548,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           "chem-3-5"
         ],
         "searchTerms": [
-          "Name binary and polyatomic **ionic compounds** using Stock Roman numerals ONLY when the cation exhibits multiple oxidation states.",
+          "Name binary and polyatomic **ionic compounds** using Stock Roman numerals only when the cation exhibits multiple oxidation states.",
           "Master names, formulas, and charges of core **polyatomic ions** ($\\ce{NH4^+, OH^-, CN^-, CO3^{2-}, NO3^-, SO4^{2-}, PO4^{3-}, MnO4^-, Cr2O7^{2-}}$).",
           "Name **binary molecular compounds** with Greek numerical prefixes and **hydrates** with fractional/integer water prefixes.",
           "1. Ionic Nomenclature, Fixed vs. Variable Cations, and Polyatomic Ions",
@@ -571,10 +571,10 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "searchTerms": [
           "Name **binary acids** (*hydro-...-ic acid*), **oxoacids** and **oxoanions** across four-member oxidation ladders (*per-/-ate*, *-ate*, *-ite*, *hypo-/-ite*), and **acid salts** (*hydrogen...* / *dihydrogen...*).",
           "Identify and name basic **bases** (hydroxide salts and ammonia/amines).",
-          "Apply introductory IUPAC **organic nomenclature** to straight-chain and simply branched alkanes ($\\mathrm{C_1\\text{–}C_{10}}$), primary alcohols (*-ol*), and carboxylic acids (*-oic acid*).",
+          "Apply introductory IUPAC **organic nomenclature** to straight-chain and simply branched alkanes ($\\mathrm{C_1\\text{-}C_{10}}$), primary alcohols (*-ol*), and carboxylic acids (*-oic acid*).",
           "1. Binary Acids, Oxoacid Ladders, and Acid Salts",
           "2. Introductory Organic Stems and Functional-Group Suffixes",
-          "Oxoacid–Oxoanion Suffix Correspondence",
+          "Oxoacid-Oxoanion Suffix Correspondence",
           "Navigating Oxoacid Ladders and Polyprotic Acid Salts",
           "Introductory IUPAC Naming of Organic Molecules"
         ]
@@ -5093,7 +5093,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
         "searchTerms": [
           "Trace curved-arrow mechanism electron flow for **Markovnikov hydrohalogenation** (via carbocations), **cyclic bromonium *anti*-halogenation** ($\\ce{Br2}$ and halohydrins), and **radical anti-Markovnikov $\\ce{HBr}/\\ce{ROOR}$** addition using single-barbed fishhook ($1\\;e^-$) arrows.",
           "Control regioselectivity and stereoselectivity across alkene hydration manifolds: acid-catalyzed hydration (Markovnikov with rearrangement), **oxymercuration-demercuration** (Markovnikov, no rearrangement), and **hydroboration-oxidation** (*syn* anti-Markovnikov).",
-          "Predict exact stereochemical outcomes for **epoxidation** ($\\mathrm{mCPBA}$), ***syn*-dihydroxylation** ($\\ce{OsO4}$), **ozonolysis** ($\\ce{O3}$), and **alkyne reductions** (Lindlar $(Z)$-alkene vs. $\\ce{Na}/\\ce{NH3}(l)$ $(E)$-alkene) and hydrations.",
+          "Predict exact stereochemical outcomes for **epoxidation** ($\\mathrm{mCPBA}$), **\\textit{syn}-dihydroxylation** ($\\ce{OsO4}$), **ozonolysis** ($\\ce{O3}$), and **alkyne reductions** (Lindlar $(Z)$-alkene vs. $\\ce{Na}/\\ce{NH3}(l)$ $(E)$-alkene) and hydrations.",
           "1. Electrophilic $\\ce{HX}$ Addition, Markovnikov Regioselectivity, and Bridged Halonium *Anti*-Addition",
           "2. Regio- and Stereocontrolled Hydrations and Radical $\\ce{HBr}/\\ce{ROOR}$ Chain Thermodynamics",
           "3. Stereospecific Alkene Oxidations (Epoxidation, Dihydroxylation, Ozonolysis) and Alkyne Chemistry",
@@ -5229,7 +5229,7 @@ export const CHEM_CHAPTER_INDEX: ChemChapterSummary[] = [
           }
         ],
         "searchTerms": [
-          "Apply **Woodward-Hoffmann** and **Huckel-Mobius aromatic transition-state** selection rules ($4n+2$ vs. $4n$ $\\pi$ electrons) to predict thermal vs. photochemical **electrocyclic ring closures** (conrotatory vs. disrotatory), **$[4+2]$ Diels-Alder cycloadditions** (including *s-cis* geometry and the *endo* rule), and **$[3,3]$ Cope/Claisen sigmatropic rearrangements**.",
+          "Apply **Woodward-Hoffmann** and **Hückel-Möbius aromatic transition-state** selection rules ($4n+2$ vs. $4n$ $\\pi$ electrons) to predict thermal vs. photochemical **electrocyclic ring closures** (conrotatory vs. disrotatory), **$[4+2]$ Diels-Alder cycloadditions** (including *s-cis* geometry and the *endo* rule), and **$[3,3]$ Cope/Claisen sigmatropic rearrangements**.",
           "Apply the **Carothers equation** (both stoichiometric $\\overline{X}_n = \\dfrac{1}{1-p}$ and non-stoichiometric $\\overline{X}_n = \\dfrac{1+r}{1+r-2rp}$) and **Flory-Schulz dispersity** ($\\mathrm{PDI} = 1 + p$) to step-growth polyamides (nylon-$6,6$) and polyesters (PET).",
           "Derive the steady-state **radical chain-growth rate law** ($R_p = k_p[\\mathrm{M}]\\sqrt{\\dfrac{f k_d [\\mathrm{I}]}{k_t}}$), trace fishhook chain propagation, and relate **tacticity** (isotactic, syndiotactic, atactic) and branching (HDPE vs. LDPE) to $T_g$, $T_m$, and crystallinity.",
           "1. Pericyclic Orbital Symmetry: Electrocyclizations, $[4+2]$ Diels-Alder, and $[3,3]$ Sigmatropic Shifts",
