@@ -714,7 +714,7 @@ Check $k = 1$: $\ce{Cl2 + 2 OH^- -> Cl^- + ClO^- + H2O}$; check $k = 3$: $\ce{3 
 \textbf{(b) Sulfur disproportionation:}
 Reduction ($16\;\mathrm{e^-}$): $\ce{S8 + 16 e^- -> 8 S^{2-}}$.
 Oxidation ($16\;\mathrm{e^-}$, since $\ce{S}: 0 \to +2$): $\ce{S8 + 12 H2O -> 4 S2O3^{2-} + 24 H^+ + 16 e^-}$.
-Adding both directly (electron counts already match at $16\;\mathrm{e^-}$.), adding $24\,\ce{OH^-}$ to both sides, canceling $12\,\ce{H2O}$, and dividing by $\gcd = 2$:
+Adding both directly (electron counts already match at $16\;\mathrm{e^-}$), adding $24\,\ce{OH^-}$ to both sides, canceling $12\,\ce{H2O}$, and dividing by $\gcd = 2$:
 $$\ce{S8(s) + 12 OH^-(aq) -> 4 S^{2-}(aq) + 2 S2O3^{2-}(aq) + 6 H2O(l)}.$$`,
         },
       ],
@@ -976,7 +976,7 @@ $$\dfrac{M_B}{b} > \dfrac{M_A}{a}.$$`,
         },
       ],
       commonMistakes: [
-        String.raw`Predicting $\ce{H2(g)}$ evolution when copper, silver, or mercury dissolves in $\ce{HNO3}$ or hot concentrated $\ce{H2SO4}$ (oxidizing acids evolve $\ce{NO}$, $\ce{NO2}$, or $\ce{SO2}$, never $\ce{H2}$.).`,
+        String.raw`Predicting $\ce{H2(g)}$ evolution when copper, silver, or mercury dissolves in $\ce{HNO3}$ or hot concentrated $\ce{H2SO4}$ (oxidizing acids evolve $\ce{NO}$, $\ce{NO2}$, or $\ce{SO2}$, never $\ce{H2}$).`,
         String.raw`Assuming iron oxidizes directly to $\ce{Fe^{3+}}$ in dilute $\ce{HCl}$ ($\ce{H^+}$ oxidizes $\ce{Fe}$ only to $\ce{Fe^{2+}}$).`,
         String.raw`Forgetting that cold concentrated $\ce{HNO3}$ **passivates** $\ce{Al}$, $\ce{Fe}$, and $\ce{Cr}$ via a protective oxide layer, or forgetting that $\ce{Al}$ and $\ce{Zn}$ dissolve in aqueous $\ce{NaOH}$ to yield $\ce{H2(g)}$.`,
         String.raw`Equating the mass of plated metal directly to the strip's mass change $\Delta m$ instead of recognizing $\Delta m = m_{\text{plated}} - m_{\text{dissolved}}$.`,

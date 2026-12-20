@@ -1038,7 +1038,7 @@ Integrating from $T_1$ to $T_2$ (assuming no phase transitions occur between $T_
 $$\Delta_{\mathrm{r}} H^\circ(T_2) = \Delta_{\mathrm{r}} H^\circ(T_1) + \int_{T_1}^{T_2} \Delta_{\mathrm{r}} C_p^\circ(T)\,dT$$
 When $\Delta_{\mathrm{r}} C_p^\circ$ is approximately constant over $[T_1, T_2]$:
 $$\Delta_{\mathrm{r}} H^\circ(T_2) \approx \Delta_{\mathrm{r}} H^\circ(T_1) + \Delta_{\mathrm{r}} C_p^\circ\,(T_2 - T_1)$$
-**Phase-Transition Rule:** If any product melts or vaporizes at $T_{\mathrm{tr}} \in (T_1, T_2)$, add $+\nu_P \Delta_{\mathrm{tr}} H^\circ(T_{\mathrm{tr}})$ and switch to the high-temperature phase's $C_{p,m}^\circ$ above $T_{\mathrm{tr}}$ (and conversely subtract $-\nu_R \Delta_{\mathrm{tr}} H^\circ$ if a reactant changes phase). Always verify units: $\Delta_{\mathrm{r}} H^\circ$ is in $\mathrm{kJ\cdot mol^{-1}}$, whereas $\Delta_{\mathrm{r}} C_p^\circ$ is tabulated in $\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ (divide by $1000$.).`
+**Phase-Transition Rule:** If any product melts or vaporizes at $T_{\mathrm{tr}} \in (T_1, T_2)$, add $+\nu_P \Delta_{\mathrm{tr}} H^\circ(T_{\mathrm{tr}})$ and switch to the high-temperature phase's $C_{p,m}^\circ$ above $T_{\mathrm{tr}}$ (and conversely subtract $-\nu_R \Delta_{\mathrm{tr}} H^\circ$ if a reactant changes phase). Always verify units: $\Delta_{\mathrm{r}} H^\circ$ is in $\mathrm{kJ\cdot mol^{-1}}$, whereas $\Delta_{\mathrm{r}} C_p^\circ$ is tabulated in $\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ (divide by $1000$).`
         }
       ],
       workedExamples: [

@@ -122,7 +122,7 @@ const SlaterShieldingSection = lazy(() =>
 interface ChemistryToolsSectionProps {
   activePage: Exclude<
     PageId,
-    'about' | 'mentorship' | 'problem-sets' | 'math-lectures' | 'chemistry-lectures' | 'admin'
+    'about' | 'mentorship' | 'problem-sets' | 'lectures' | 'math-lectures' | 'chemistry-lectures' | 'admin'
   >;
   onNavigate: (page: PageId) => void;
 }

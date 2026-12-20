@@ -386,7 +386,7 @@ Roughly $56$ times fewer $\alpha$ particles scatter to $90^\circ$ than to $30^\c
           promptTex: String.raw`In a head-on elastic collision of a neutron (mass $m_n$) with a stationary target nucleus of mass $m_T$, show that the fraction of kinetic energy transferred is $\dfrac{K_T}{K_n} = \dfrac{4 m_n m_T}{(m_n + m_T)^2}$, and evaluate it for a proton target ($m_T \approx m_n$) vs. a nitrogen-14 nucleus ($m_T \approx 14 m_n$).`,
           hintTex: String.raw`Substitute $v_T = \dfrac{2 m_n}{m_n + m_T}v_n$ into $\dfrac{\dfrac{1}{2} m_T v_T^2}{\dfrac{1}{2} m_n v_n^2}$.`,
           solutionTex: String.raw`$$\dfrac{K_T}{K_n} = \dfrac{m_T}{m_n}\left(\dfrac{2 m_n}{m_n + m_T}\right)^2 = \dfrac{4 m_n m_T}{(m_n + m_T)^2}.$$
-For hydrogen ($m_T = m_n$), $\dfrac{K_p}{K_n} = \dfrac{4}{4} = 1.00$ ($100\%$ energy transfer.). For nitrogen ($m_T = 14 m_n$), $\dfrac{K_{\ce{N}}}{K_n} = \dfrac{4(14)}{15^2} = \dfrac{56}{225} = 0.249$ ($24.9\%$).`,
+For hydrogen ($m_T = m_n$), $\dfrac{K_p}{K_n} = \dfrac{4}{4} = 1.00$ ($100\%$ energy transfer). For nitrogen ($m_T = 14 m_n$), $\dfrac{K_{\ce{N}}}{K_n} = \dfrac{4(14)}{15^2} = \dfrac{56}{225} = 0.249$ ($24.9\%$).`,
         },
       ],
       formulaSheet: [
@@ -581,7 +581,7 @@ Thus boron is **$19.9\%\;\ce{^{10}B}$** and **$80.1\%\;\ce{^{11}B}$**.
 
 \textbf{Step 2: Bromine isotope fractions.}
 $$x = \dfrac{80.9163 - 79.904}{80.9163 - 78.9183} = \dfrac{1.0123}{1.9980} = 0.5067.$$
-Thus natural bromine is **$50.67\%\;\ce{^{79}Br}$** and **$49.33\%\;\ce{^{81}Br}$** (nearly $50:50$.).`,
+Thus natural bromine is **$50.67\%\;\ce{^{79}Br}$** and **$49.33\%\;\ce{^{81}Br}$** (nearly $50:50$).`,
         },
         {
           id: 'chem-ex-2-5-2',

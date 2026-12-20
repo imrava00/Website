@@ -41,6 +41,7 @@ import { stripLatex } from '../utils/latexText';
 
 interface MathFoundationSectionProps {
   onNavigate: (page: PageId) => void;
+  embedded?: boolean;
 }
 
 type LectureMode = 'notes' | 'practice' | 'formulas';
@@ -73,7 +74,10 @@ function normalizeSearchText(text: string): string {
     .toLowerCase();
 }
 
-export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps) {
+export function MathFoundationSection({
+  onNavigate,
+  embedded = false,
+}: MathFoundationSectionProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>(() => {
     if (typeof window === 'undefined') return '1-1';
     const fromHash = getMathSectionFromHash();
@@ -192,12 +196,15 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
     setOpenPracticeHints({});
     setOpenPracticeSolutions({});
     setSidebarOpen(false);
-    if (
-      typeof window !== 'undefined' &&
-      (window.location.hash.toLowerCase().startsWith('#math-lectures') ||
-        window.location.hash.toLowerCase().startsWith('#math-foundation'))
-    ) {
-      window.history.replaceState(null, '', `#math-lectures?section=${sectionId}`);
+    if (typeof window !== 'undefined') {
+      const h = window.location.hash.toLowerCase();
+      if (
+        h.startsWith('#lectures') ||
+        h.startsWith('#math-lectures') ||
+        h.startsWith('#math-foundation')
+      ) {
+        window.history.replaceState(null, '', `#lectures?subject=math&section=${sectionId}`);
+      }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -373,12 +380,14 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
-      <PageHeader
-        kicker="Mathematics Curriculum"
-        title="Math Lectures"
-        description="Step-by-step mathematical methods organized by chapter and section, moving from foundational proofs to worked examples and practice sets."
-        printHidden
-      />
+      {!embedded && (
+        <PageHeader
+          kicker="Undergraduate Mathematics Curriculum"
+          title="Math Lectures"
+          description="Step-by-step undergraduate mathematical methods organized by chapter and section, moving from foundational proofs to worked examples and practice sets."
+          printHidden
+        />
+      )}
 
       {sidebarOpen && (
         <div
@@ -588,30 +597,33 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
       )}
 
       <section className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10 print:py-2">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <div className="mb-4 flex flex-nowrap items-center justify-between gap-3 print:hidden">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-expanded={sidebarOpen}
             aria-haspopup="dialog"
-            className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+            title={stripLatex(
+              `Ch. ${activeChapterMeta.number} · § ${activeSectionMeta.sectionCode} ${activeSectionMeta.title}`
+            )}
+            className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
           >
             <PanelLeft className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-            <span className="shrink-0">Chapters &amp; Sections</span>
-            <span aria-hidden="true" className="hidden text-slate-300 sm:inline dark:text-slate-600">
+            <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
+            <span aria-hidden="true" className="hidden shrink-0 text-slate-300 sm:inline dark:text-slate-600">
               |
             </span>
-            <span className="hidden truncate font-normal text-slate-600 sm:inline dark:text-slate-300">
+            <span className="hidden min-w-0 flex-1 truncate font-normal text-slate-600 sm:block dark:text-slate-300">
               Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
               <LatexInlineText text={activeSectionMeta.title} />
             </span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            <span className="hidden sm:inline">
+          <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums dark:text-slate-400">
+            <span className="hidden lg:inline">
               {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
             </span>
-            <div className="inline-flex items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
               <button
                 type="button"
                 disabled={!prevSection}
@@ -622,9 +634,9 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     : 'No previous section'
                 }
                 aria-label="Previous section"
-                className="inline-flex h-8 items-center gap-1 px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden md:inline">
                   {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
                 </span>
@@ -640,12 +652,12 @@ export function MathFoundationSection({ onNavigate }: MathFoundationSectionProps
                     : 'No next section'
                 }
                 aria-label="Next section"
-                className="inline-flex h-8 items-center gap-1 px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <span className="hidden md:inline">
                   {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
                 </span>
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>

@@ -2,7 +2,19 @@ import type { PageId } from '../App';
 
 export type ChemistryLectureStatus = 'published' | 'planned';
 
-export type ChemistryVisualId = 'chem-stoichiometry-yield';
+export type ChemistryVisualId =
+  | 'chem-stoichiometry-yield'
+  | 'chem-optical-isomers'
+  | 'chem-lft-jahn-teller'
+  | 'chem-uvvis-color-selection'
+  | 'chem-alkane-conformations'
+  | 'chem-organic-stereochemistry'
+  | 'chem-sn-e-mechanisms'
+  | 'chem-alkene-addition-mechanisms'
+  | 'chem-aromatic-eas-mechanisms'
+  | 'chem-carbonyl-mechanisms'
+  | 'chem-enolate-mechanisms'
+  | 'chem-pericyclic-polymer-mechanisms';
 
 export interface ChemWorkedExample {
   id: string;

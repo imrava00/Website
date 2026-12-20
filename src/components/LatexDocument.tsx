@@ -325,6 +325,8 @@ interface ListItemNode {
   blocks: BlockNode[];
 }
 
+type TableAlign = 'left' | 'center' | 'right';
+
 type BlockNode =
   | { type: 'heading'; level: 1 | 2 | 3; text: string }
   | { type: 'paragraph'; text: string }
@@ -332,6 +334,12 @@ type BlockNode =
   | { type: 'math'; tex: string; numbered: boolean; eqNumber?: number }
   | { type: 'chemdiagram'; diagramId: string; caption?: string }
   | { type: 'list'; ordered: boolean; start?: number; items: ListItemNode[] }
+  | {
+      type: 'table';
+      headers: string[];
+      alignments: TableAlign[];
+      rows: string[][];
+    }
   | {
       type: 'env';
       kind: EnvKind;
@@ -771,6 +779,97 @@ function parseBlocks(source: string, state: ParseState): BlockNode[] {
       nodes.push({ type: 'hr' });
       cursor = lineEnd === -1 ? text.length : lineEnd + 1;
       continue;
+    }
+
+    if (trimmed.includes('|') && lineEnd !== -1) {
+      const splitTableCells = (line: string): string[] => {
+        let s = line.trim();
+        if (s.startsWith('|')) s = s.slice(1);
+        if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+        const cells: string[] = [];
+        let cur = '';
+        let inMath = false;
+        for (let i = 0; i < s.length; i += 1) {
+          const ch = s[i];
+          if (ch === '\\' && i + 1 < s.length) {
+            if (!inMath && s[i + 1] === '|') {
+              cur += '|';
+            } else {
+              cur += ch + s[i + 1];
+            }
+            i += 1;
+            continue;
+          }
+          if (ch === '$' && s[i + 1] !== '$') {
+            inMath = !inMath;
+            cur += ch;
+            continue;
+          }
+          if (ch === '|' && !inMath) {
+            cells.push(cur.trim());
+            cur = '';
+            continue;
+          }
+          cur += ch;
+        }
+        cells.push(cur.trim());
+        return cells;
+      };
+
+      const parseSeparatorRow = (line: string): TableAlign[] | null => {
+        const s = line.trim();
+        if (!s.includes('|')) return null;
+        const rawCells = splitTableCells(s);
+        if (rawCells.length === 0) return null;
+        const aligns: TableAlign[] = [];
+        for (const cell of rawCells) {
+          if (!/^:?-{1,}:?$/.test(cell)) return null;
+          const startsColon = cell.startsWith(':');
+          const endsColon = cell.endsWith(':');
+          if (startsColon && endsColon) aligns.push('center');
+          else if (endsColon) aligns.push('right');
+          else aligns.push('left');
+        }
+        return aligns;
+      };
+
+      const nextLineStart = lineEnd + 1;
+      const nextLineEnd = text.indexOf('\n', nextLineStart);
+      const nextLineRaw =
+        nextLineEnd === -1 ? text.slice(nextLineStart) : text.slice(nextLineStart, nextLineEnd);
+      const alignments = parseSeparatorRow(nextLineRaw);
+      const headers = alignments ? splitTableCells(trimmed) : [];
+      if (
+        alignments &&
+        headers.length === alignments.length &&
+        (headers.length >= 2 || (trimmed.startsWith('|') && trimmed.endsWith('|')))
+      ) {
+        flushParagraphBuffer(paraBuf);
+        paraBuf = [];
+        const rows: string[][] = [];
+        let tblCursor = nextLineEnd === -1 ? text.length : nextLineEnd + 1;
+        while (tblCursor < text.length) {
+          const rEnd = text.indexOf('\n', tblCursor);
+          const rRaw = rEnd === -1 ? text.slice(tblCursor) : text.slice(tblCursor, rEnd);
+          const rTrim = rRaw.trim();
+          if (!rTrim || !rTrim.includes('|')) break;
+          if (
+            rTrim.startsWith('$$') ||
+            rTrim.startsWith('\\begin{') ||
+            rTrim.startsWith('\\chemdiagram') ||
+            /^#{1,3}\s+/.test(rTrim)
+          ) {
+            break;
+          }
+          const cells = splitTableCells(rTrim);
+          while (cells.length < headers.length) cells.push('');
+          rows.push(cells.slice(0, headers.length));
+          tblCursor = rEnd === -1 ? text.length : rEnd + 1;
+        }
+        nodes.push({ type: 'table', headers, alignments, rows });
+        cursor = tblCursor;
+        continue;
+      }
     }
 
     if (trimmed.startsWith('\\chemdiagram')) {
@@ -1526,6 +1625,54 @@ function BlockList({
             <ul key={idx} className={listClass}>
               {listChildren}
             </ul>
+          );
+        }
+        if (node.type === 'table') {
+          const alignClass = (align: TableAlign | undefined) =>
+            align === 'center'
+              ? 'text-center'
+              : align === 'right'
+              ? 'text-right'
+              : 'text-left';
+          return (
+            <div
+              key={idx}
+              className="my-4 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40"
+            >
+              <table className="w-full min-w-[520px] border-collapse text-left text-[14px] leading-[1.6] sm:text-[14.5px]">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/95 text-[13px] font-semibold text-slate-800 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-100">
+                    {node.headers.map((header, hIdx) => (
+                      <th
+                        key={hIdx}
+                        className={`px-3.5 py-3 align-bottom ${alignClass(node.alignments[hIdx])}`}
+                      >
+                        {renderInlineRichText(header)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/90 dark:divide-slate-800">
+                  {node.rows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className="transition-colors hover:bg-slate-50/60 dark:hover:bg-slate-800/40"
+                    >
+                      {node.headers.map((_, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`px-3.5 py-3 align-top text-slate-700 dark:text-slate-300 ${
+                            cIdx === 0 ? 'font-medium text-slate-900 dark:text-slate-100' : ''
+                          } ${alignClass(node.alignments[cIdx])}`}
+                        >
+                          {renderInlineRichText(row[cIdx] ?? '')}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         }
         if (node.type === 'env') {

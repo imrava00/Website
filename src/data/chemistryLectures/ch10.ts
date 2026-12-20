@@ -111,7 +111,7 @@ A factor of $4$ comes from $|z_+ z_-|$, and an additional factor of $\dfrac{283}
 $$U_L(\ce{AgI, ionic}) = -\dfrac{(1.202 \times 10^5)(2)(1)}{335}\left(1 - \dfrac{34.5}{335}\right) = -717.6(0.8970) = -643.7\;\mathrm{kJ\cdot mol^{-1}}$$
 Comparing against the experimental Born-Haber lattice energy:
 $$\Delta U_{\mathrm{cov}} = U_L(\text{exp}) - U_L(\text{ionic}) = -889 - (-644) = -245\;\mathrm{kJ\cdot mol^{-1}}$$
-The purely ionic model underestimates $\ce{AgI}$ stability by $245\;\mathrm{kJ\cdot mol^{-1}}$ ($28\%$.). By **Fajans' rules**, $\ce{Ag^+}$ possesses a poorly shielding $4d^{10}$ pseudo-noble-gas core (high polarizing power), while $\ce{I^-}$ is large and soft (high polarizability). Mutual polarization shifts electron density into the internuclear region, giving $\ce{AgI}$ substantial covalent character, a $4$-coordinate zinc-blende/wurtzite structure rather than $6$-coordinate rock-salt, pale yellow color, and extreme insolubility in water.`,
+The purely ionic model underestimates $\ce{AgI}$ stability by $245\;\mathrm{kJ\cdot mol^{-1}}$ ($28\%$). By **Fajans' rules**, $\ce{Ag^+}$ possesses a poorly shielding $4d^{10}$ pseudo-noble-gas core (high polarizing power), while $\ce{I^-}$ is large and soft (high polarizability). Mutual polarization shifts electron density into the internuclear region, giving $\ce{AgI}$ substantial covalent character, a $4$-coordinate zinc-blende/wurtzite structure rather than $6$-coordinate rock-salt, pale yellow color, and extreme insolubility in water.`,
         },
       ],
       practiceProblems: [
@@ -383,7 +383,7 @@ The geometric mean reproduces the modern Pauling difference $1.78$ to within $0.
 2. **Assemble the skeletal framework:** Place the **least electronegative** non-hydrogen atom at the center; hydrogen and fluorine are ALWAYS terminal ($1$ bond only). In **oxoacids** ($\ce{HNO3}$, $\ce{H2SO4}$, $\ce{H3PO4}$), acidic hydrogens bond directly to oxygen ($\ce{E-O-H}$), NOT to the central nonmetal (exceptions: $\ce{H3PO3}$ has one $\ce{P-H}$ bond, $\ce{H3PO2}$ has two $\ce{P-H}$ bonds).
 3. **Connect adjacent atoms with single bonds:** Subtract $2\;\mathrm{e^-}$ per single bond from $N_{\mathrm{val}}$.
 4. **Complete terminal octets (or duets for $\ce{H}$):** Distribute remaining electrons as lone pairs on outer atoms first, then place any leftover electrons on the central atom.
-5. **Promote lone pairs to multiple bonds if the central atom lacks an octet:** Convert terminal lone pairs into double or triple bonds until the central atom reaches $8$ electrons (never exceed $8$ on Period 2 elements $\ce{C, N, O, F}$.).`,
+5. **Promote lone pairs to multiple bonds if the central atom lacks an octet:** Convert terminal lone pairs into double or triple bonds until the central atom reaches $8$ electrons (never exceed $8$ on Period 2 elements $\ce{C, N, O, F}$).`,
         },
         {
           id: 'chem-10-3-b2',
@@ -483,7 +483,7 @@ $$\mathrm{BO}_{\mathrm{avg}}(\ce{C-O}) = \dfrac{2 + 1 + 1}{3} = \dfrac{4}{3}, \q
           promptTex: String.raw`Cyanate ($\ce{O-C-N^-}$) and fulminate ($\ce{C-N-O^-}$) are structural isomers with $16$ valence electrons. Draw the best octet resonance structure for each isomer, compute all formal charges, and explain why heavy-metal fulminates (such as $\ce{Hg(CNO)2}$) are shock-sensitive explosives whereas cyanates are stable.`,
           hintTex: String.raw`Check $\mathrm{FC}$ on the three-bond-plus-single-bond and two-double-bond arrangements for both $\ce{O-C-N}$ and $\ce{C-N-O}$.`,
           solutionTex: String.raw`- **Cyanate ($\ce{O-C-N^-}$):** Dominant contributors are $\ce{O^{-}-C#N}$ ($\mathrm{FC}: -1, 0, 0$, negative charge on most electronegative $\ce{O}$.) and $\ce{O=C=N^{-}}$ ($\mathrm{FC}: 0, 0, -1$). Both have minimal charges and zero positive formal charges.
-- **Fulminate ($\ce{C-N-O^-}$):** The best possible octet structure is $\ce{C^{-}=N^{+}=O^{-}}$ ($\mathrm{FC}: -1, +1, -1$) or $\ce{C#N^{+}-O^{-}}$? Wait: check $\ce{[:C#N-O:]^-}$: $\mathrm{FC}(\ce{C}) = 4 - 2 - 3 = -1$, $\mathrm{FC}(\ce{N}) = 5 - 0 - 4 = +1$, $\mathrm{FC}(\ce{O}) = 6 - 6 - 1 = -1$ (same triple-charge separation: $-1, +1, -1$.), and $\ce{C^{2-}-N^{+}=O}$ puts $-2$ on carbon. Every fulminate contributor carries three nonzero formal charges including a $-1$ or $-2$ on low-electronegativity carbon, resulting in high thermodynamic instability that detonates exothermically into $\ce{CO}$ and $\ce{N2}$.`,
+- **Fulminate ($\ce{C-N-O^-}$):** The best possible octet structure is $\ce{C^{-}=N^{+}=O^{-}}$ ($\mathrm{FC}: -1, +1, -1$) or $\ce{C#N^{+}-O^{-}}$? Wait: check $\ce{[:C#N-O:]^-}$: $\mathrm{FC}(\ce{C}) = 4 - 2 - 3 = -1$, $\mathrm{FC}(\ce{N}) = 5 - 0 - 4 = +1$, $\mathrm{FC}(\ce{O}) = 6 - 6 - 1 = -1$ (same triple-charge separation: $-1, +1, -1$), and $\ce{C^{2-}-N^{+}=O}$ puts $-2$ on carbon. Every fulminate contributor carries three nonzero formal charges including a $-1$ or $-2$ on low-electronegativity carbon, resulting in high thermodynamic instability that detonates exothermically into $\ce{CO}$ and $\ce{N2}$.`,
         },
         {
           id: 'chem-10-3-pp3',
@@ -565,11 +565,11 @@ $$2\ce{NO2(g) <=> N2O4(g)} \qquad \Delta H^\circ = -57.2\;\mathrm{kJ\cdot mol^{-
           heading: '3. Hypercoordinate Species: Expanded Octets vs. $3\\mathrm{c}\\text{-}4\\mathrm{e}$ Ionic Resonance',
           bodyTex: String.raw`Elements from **Period 3 and below** ($\ce{P, S, Cl, Br, I, Xe}$) routinely bond to $5$, $6$, or $7$ electronegative ligands ($\ce{PCl5}$, $\ce{SF6}$, $\ce{ClF3}$, $\ce{XeF4}$, $\ce{I3^-}$, $\ce{IF7}$) and form oxoanions ($\ce{PO4^{3-}}$, $\ce{SO4^{2-}}$, $\ce{ClO4^-}$) often drawn with $10$, $12$, or $14$ formal electrons around the central atom.
 
-Why can phosphorus form $\ce{PF5}$ and sulfur form $\ce{SF6}$, whereas nitrogen cannot form $\ce{NF5}$ and oxygen cannot form $\ce{OF6}$? Older textbooks blamed "available empty $3d$ orbitals" on Period $3$ atoms, but modern *ab initio* quantum calculations prove that **$3d$ orbitals sit far too high in energy** to hybridize significantly ($d$-orbital occupancy in $\ce{SF6}$ is less than $0.15\;\mathrm{e^-}$.). Instead, two real physical factors explain hypercoordination:
+Why can phosphorus form $\ce{PF5}$ and sulfur form $\ce{SF6}$, whereas nitrogen cannot form $\ce{NF5}$ and oxygen cannot form $\ce{OF6}$? Older textbooks blamed "available empty $3d$ orbitals" on Period $3$ atoms, but modern *ab initio* quantum calculations prove that **$3d$ orbitals sit far too high in energy** to hybridize significantly ($d$-orbital occupancy in $\ce{SF6}$ is less than $0.15\;\mathrm{e^-}$). Instead, two real physical factors explain hypercoordination:
 1. **Atomic size (steric clearance):** Larger Period $3$+ atoms ($r_{\mathrm{cov}}(\ce{P}) = 107\;\mathrm{pm}$ vs. $r_{\mathrm{cov}}(\ce{N}) = 71\;\mathrm{pm}$) physically accommodate $5$ or $6$ ligands without catastrophic ligand-ligand repulsion.
 2. **Three-center four-electron ($3\mathrm{c}\text{-}4\mathrm{e}$) bonding and ionic resonance:** A linear $\ce{F-Xe-F}$ or $\ce{I-I-I^-}$ unit uses ONLY a single central $p$ orbital ($2\;\mathrm{e^-}$) and two ligand orbitals ($2\;\mathrm{e^-}$), described in Lewis language as an octet-compliant resonance hybrid of two ionic structures:
 $$[\ce{F-Xe^+}\;\;\ce{F^-}] \longleftrightarrow [\ce{F^-}\;\;\ce{Xe^+-F}]$$
-Each $\ce{Xe-F}$ bond has **bond order $\dfrac{1}{2}$**, which immediately explains two crucial facts: (i) hypercoordinate bonds are **longer and weaker** than normal single bonds, and (ii) hypercoordinate molecules require **strongly electronegative peripheral ligands** ($\ce{F, O, Cl}$) that stabilize the negative charge ($\ce{SF6}$ is rock-solid, whereas $\ce{SH6}$ does not exist.). For drawing VSEPR geometries, the standard expanded-octet Lewis structure remains a fast, reliable bookkeeping tool, while $3\mathrm{c}\text{-}4\mathrm{e}$ resonance captures the true quantum electron distribution.`,
+Each $\ce{Xe-F}$ bond has **bond order $\dfrac{1}{2}$**, which immediately explains two crucial facts: (i) hypercoordinate bonds are **longer and weaker** than normal single bonds, and (ii) hypercoordinate molecules require **strongly electronegative peripheral ligands** ($\ce{F, O, Cl}$) that stabilize the negative charge ($\ce{SF6}$ is rock-solid, whereas $\ce{SH6}$ does not exist). For drawing VSEPR geometries, the standard expanded-octet Lewis structure remains a fast, reliable bookkeeping tool, while $3\mathrm{c}\text{-}4\mathrm{e}$ resonance captures the true quantum electron distribution.`,
         },
       ],
       workedExamples: [
@@ -636,7 +636,7 @@ In standard Lewis bookkeeping, $\ce{S}$ has $6$ bonds ($12\;\mathrm{e^-}$, $\mat
           hintTex: String.raw`$\ce{Xe}$ has $8$ valence electrons; $\ce{I3^-}$ has $3(7) + 1 = 22\;\mathrm{e^-}$ ($3$ lone pairs on the central $\ce{I}$).`,
           solutionTex: String.raw`- **(a) $\ce{XeF2}$ ($22\;\mathrm{e^-}$):** Central $\ce{Xe}$ has $2$ $\ce{Xe-F}$ single bonds and $3$ lone pairs ($10\;\mathrm{e^-}$ formal, all $\mathrm{FC} = 0$).
 - **(b) $\ce{XeO3}$ ($26\;\mathrm{e^-}$):** Central $\ce{Xe}$ has $3$ $\ce{Xe=O}$ double bonds and $1$ lone pair ($14\;\mathrm{e^-}$ formal, all $\mathrm{FC} = 0$; octet-compliant view has $3$ $\ce{Xe-O}$ single bonds with $\mathrm{FC}(\ce{Xe}) = +3$).
-- **(c) $\ce{I3^-}$ ($22\;\mathrm{e^-}$):** Central $\ce{I}$ has $2$ single bonds and $3$ lone pairs ($\mathrm{FC}(\ce{I}_{\mathrm{center}}) = 7 - 6 - 2 = -1$, terminal $\mathrm{FC} = 0$). In the octet-compliant $3\mathrm{c}\text{-}4\mathrm{e}$ resonance hybrid $[\ce{I-I}\;\;\ce{I^-}] \longleftrightarrow [\ce{I^-}\;\;\ce{I-I}]$, one bonding pair is shared across two $\ce{I-I}$ links, giving $\mathrm{BO}_{\mathrm{avg}} = \dfrac{1}{2} = 0.50$ (explaining why $\ce{I-I}$ in $\ce{I3^-}$ is $292\;\mathrm{pm}$ vs. $267\;\mathrm{pm}$ in $\ce{I2}$.).`,
+- **(c) $\ce{I3^-}$ ($22\;\mathrm{e^-}$):** Central $\ce{I}$ has $2$ single bonds and $3$ lone pairs ($\mathrm{FC}(\ce{I}_{\mathrm{center}}) = 7 - 6 - 2 = -1$, terminal $\mathrm{FC} = 0$). In the octet-compliant $3\mathrm{c}\text{-}4\mathrm{e}$ resonance hybrid $[\ce{I-I}\;\;\ce{I^-}] \longleftrightarrow [\ce{I^-}\;\;\ce{I-I}]$, one bonding pair is shared across two $\ce{I-I}$ links, giving $\mathrm{BO}_{\mathrm{avg}} = \dfrac{1}{2} = 0.50$ (explaining why $\ce{I-I}$ in $\ce{I3^-}$ is $292\;\mathrm{pm}$ vs. $267\;\mathrm{pm}$ in $\ce{I2}$).`,
         },
         {
           id: 'chem-10-4-pp3',
@@ -741,9 +741,9 @@ $$\mathrm{LP\text{-}LP} > \mathrm{LP\text{-}BP} > \mathrm{BP\text{-}BP}, \qquad 
 Two immediate experimental signatures confirm this rule:
 1. **Tetrahedral series compression:** Replacing bonding pairs with lone pairs squeezes the remaining bond angles progressively: $\ce{CH4}$ ($109.5^\circ$) $\to$ $\ce{NH3}$ ($107.0^\circ$) $\to$ $\ce{H2O}$ ($104.5^\circ$). In formaldehyde ($\ce{H2C=O}$), the bulky $\ce{C=O}$ double bond widens $\angle\ce{H-C=O} = 121.8^\circ$ and compresses $\angle\ce{H-C-H} = 116.5^\circ$.
 2. **Trigonal bipyramidal ($\mathrm{SN} = 5$) site preference and Bent's rule:** A trigonal bipyramid has two inequivalent sites: **axial** sites have **three** cramped $90^\circ$ neighbors, whereas **equatorial** sites have only **two** $90^\circ$ neighbors (and two roomy $120^\circ$ neighbors). Because $90^\circ$ repulsions overwhelm $120^\circ$ repulsions:
-   - **Lone pairs ALWAYS occupy equatorial sites** ($\mathrm{AX_4E}$ seesaw, $\mathrm{AX_3E_2}$ T-shaped, $\mathrm{AX_2E_3}$ linear.).
+   - **Lone pairs ALWAYS occupy equatorial sites** ($\mathrm{AX_4E}$ seesaw, $\mathrm{AX_3E_2}$ T-shaped, $\mathrm{AX_2E_3}$ linear).
    - **Double bonds ($\ce{=O}$) prefer equatorial sites** (e.g., $\ce{SOF4}$).
-   - **Bent's rule (Henry Bent, $1961$):** *Atomic $s$ character concentrates in orbitals directed toward electropositive substituents (and lone pairs), while $p$ character concentrates toward electronegative substituents.* Therefore, strongly electronegative ligands ($\ce{F, Cl}$) preferentially occupy **axial** positions (longer, $p$-rich $3\mathrm{c}\text{-}4\mathrm{e}$ bonds), while less electronegative groups ($\ce{CH3, H, Cl}$ relative to $\ce{F}$) take equatorial sites (e.g., $\ce{PCl3F2}$ has both $\ce{F}$ atoms axial and all three $\ce{Cl}$ atoms equatorial, making it completely nonpolar.).
+   - **Bent's rule (Henry Bent, $1961$):** *Atomic $s$ character concentrates in orbitals directed toward electropositive substituents (and lone pairs), while $p$ character concentrates toward electronegative substituents.* Therefore, strongly electronegative ligands ($\ce{F, Cl}$) preferentially occupy **axial** positions (longer, $p$-rich $3\mathrm{c}\text{-}4\mathrm{e}$ bonds), while less electronegative groups ($\ce{CH3, H, Cl}$ relative to $\ce{F}$) take equatorial sites (e.g., $\ce{PCl3F2}$ has both $\ce{F}$ atoms axial and all three $\ce{Cl}$ atoms equatorial, making it completely nonpolar).
    - In octahedral $\mathrm{AX_4E_2}$ ($\ce{XeF4}$), the two lone pairs sit $180^\circ$ apart (*trans*) to eliminate $\mathrm{LP\text{-}LP}$ $90^\circ$ clashes, yielding a **square-planar** shape.`,
         },
         {
@@ -921,7 +921,7 @@ $$\begin{array}{lccc}
 
 Notice three deep chemical patterns in this table:
 1. **$\sigma$ vs. $\pi$ strength in carbon:** Breaking the $\pi$ bond of $\ce{C=C}$ costs $611 - 347 = 264\;\mathrm{kJ\cdot mol^{-1}}$, distinctly less than the $\sigma$ bond ($347\;\mathrm{kJ\cdot mol^{-1}}$), because side-by-side $2p\pi$ overlap is weaker than head-on $\sigma$ overlap.
-2. **Period 2 single-bond lone-pair repulsion anomaly:** Compact single bonds between lone-pair-rich Period $2$ atoms ($\ce{N-N}$ $163$, $\ce{O-O}$ $142$, $\ce{F-F}$ $159\;\mathrm{kJ\cdot mol^{-1}}$) are anomalously weak due to severe inter-atom lone-pair repulsion (explaining why peroxides, hydrazines, and $\ce{F2}$ are highly reactive, and why $D(\ce{F-F}) < D(\ce{Cl-Cl})$.).
+2. **Period 2 single-bond lone-pair repulsion anomaly:** Compact single bonds between lone-pair-rich Period $2$ atoms ($\ce{N-N}$ $163$, $\ce{O-O}$ $142$, $\ce{F-F}$ $159\;\mathrm{kJ\cdot mol^{-1}}$) are anomalously weak due to severe inter-atom lone-pair repulsion (explaining why peroxides, hydrazines, and $\ce{F2}$ are highly reactive, and why $D(\ce{F-F}) < D(\ce{Cl-Cl})$).
 3. **Why $\ce{N2}$ is nearly triple-strength:** Unlike carbon, $\ce{N#N}$ ($945\;\mathrm{kJ\cdot mol^{-1}}$) is nearly **six times** stronger than $\ce{N-N}$ ($163$) because forming two short $2p\pi$ bonds removes the gauche lone-pair repulsions that destabilize single-bonded hydrazine, making $\ce{N2}$ the thermodynamic sink of nitrogen explosives.
 
 For polyatomic molecules, successive **stepwise** cleavages differ because the fragment reorganizes after each bond breaks (in $\ce{CH4}$, removing the four hydrogens costs $439$, $462$, $424$, and $338\;\mathrm{kJ\cdot mol^{-1}}$ in turn). Tabulated **mean bond enthalpies** average over all bonds in a molecule and across many related compounds:
@@ -962,7 +962,7 @@ Thus $\ce{D2}$ requires $439.5 - 431.8 = 7.7\;\mathrm{kJ\cdot mol^{-1}}$ more en
           number: '10.6.2',
           title: 'Bond-Enthalpy Estimates vs. Exact $\\Delta_f H^\\circ$: Ethylene Hydrogenation and Methane Combustion',
           promptTex: String.raw`Using mean bond enthalpies (in $\mathrm{kJ\cdot mol^{-1}}$): $D(\ce{C=C}) = 611$, $D(\ce{C-C}) = 347$, $D(\ce{H-H}) = 436$, $D(\ce{C-H}) = 414$, $D(\ce{O=O}) = 498$, $D(\ce{C=O}\text{ in }\ce{CO2}) = 799$, and $D(\ce{O-H}) = 464$, estimate $\Delta_{\mathrm{r}} H^\circ$ for: (a) $\ce{C2H4(g) + H2(g) -> C2H6(g)}$ and (b) $\ce{CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)}$. Compare both against exact $\Delta_f H^\circ$ values.`,
-          stepsNote: String.raw`Draw every Lewis structure first so you count the exact number of single and double bonds broken and formed (remember $\ce{CO2}$ has TWO $\ce{C=O}$ bonds.).`,
+          stepsNote: String.raw`Draw every Lewis structure first so you count the exact number of single and double bonds broken and formed (remember $\ce{CO2}$ has TWO $\ce{C=O}$ bonds).`,
           solutionTex: String.raw`**(a) Hydrogenation of ethylene ($\ce{H2C=CH2 + H-H -> H3C-CH3}$):**
 Canceling the four unchanged $\ce{C-H}$ bonds:
 - **Broken:** $1\,\ce{C=C}\;(611) + 1\,\ce{H-H}\;(436) = 1047\;\mathrm{kJ\cdot mol^{-1}}$.
@@ -1055,7 +1055,7 @@ Because $k > 0$, $r = r_e$ is a strict local minimum. A smaller width parameter 
         {
           name: 'Bond-Enthalpy Reaction Estimator',
           formulaTex: String.raw`\Delta_{\mathrm{r}} H^\circ \approx \sum_{\text{reactants}} D(\text{broken}) - \sum_{\text{products}} D(\text{formed})`,
-          conditionNote: String.raw`Strictly for gas-phase molecules; note Reactants minus Products (opposite of $\Delta_f H^\circ$.).`,
+          conditionNote: String.raw`Strictly for gas-phase molecules; note Reactants minus Products (opposite of $\Delta_f H^\circ$).`,
         },
       ],
       commonMistakes: [

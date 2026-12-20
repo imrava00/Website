@@ -340,7 +340,7 @@ Because dye $A$ advances much more slowly ($R_f(A) < R_f(B)$), dye $A$ adsorbs *
 \textbf{Step 2: Liquid–Liquid Extraction Balance.}
 With equal phase volumes ($V_{\mathrm{org}} = V_{\mathrm{aq}} = 50.0\;\mathrm{mL}$), concentration ratio equals mass ratio:
 $$K_D = \dfrac{m_{\mathrm{org}} / V_{\mathrm{org}}}{m_{\mathrm{aq}} / V_{\mathrm{aq}}} = \dfrac{m_{\mathrm{org}}}{0.400 - m_{\mathrm{org}}} = 4.00 \implies m_{\mathrm{org}} = 1.600 - 4.00\,m_{\mathrm{org}} \implies 5.00\,m_{\mathrm{org}} = 1.600.$$
-Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extracted in a single pass.).`,
+Thus $m_{\mathrm{org}} = \dfrac{1.600}{5.00} = 0.320\;\mathrm{g}$ ($80.0\%$ extracted in a single pass).`,
         },
       ],
       practiceProblems: [
@@ -523,7 +523,7 @@ $$R = 8.31446\;\dfrac{\mathrm{J}}{\mathrm{mol\cdot K}} \times \dfrac{1\;\mathrm{
       ],
       commonMistakes: [
         String.raw`Forgetting to cube linear conversion factors when converting volumes (e.g., using $10^2$ instead of $10^6$ for $\mathrm{m^3 \to cm^3}$).`,
-        String.raw`Writing $10^{-3}\;\mathrm{kg} = 1\;\mathrm{mg}$ instead of $1\;\mathrm{g}$ (remember $\mathrm{kilo}$ already holds $10^3\;\mathrm{g}$, so $1\;\mathrm{mg} = 10^{-6}\;\mathrm{kg}$.).`,
+        String.raw`Writing $10^{-3}\;\mathrm{kg} = 1\;\mathrm{mg}$ instead of $1\;\mathrm{g}$ (remember $\mathrm{kilo}$ already holds $10^3\;\mathrm{g}$, so $1\;\mathrm{mg} = 10^{-6}\;\mathrm{kg}$).`,
       ],
     },
     {
@@ -713,7 +713,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \end{equation}
 \begin{itemize}
 \item **Precision** measures reproducibility among replicates (small $s$; governed by **random error**, reduced as $\dfrac{s}{\sqrt{N}}$ by averaging more trials).
-\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates NEVER eliminates.).
+\item **Accuracy** measures closeness of $\bar{x}$ to the true value $\mu_{\mathrm{true}}$ (small bias $|\bar{x} - \mu_{\mathrm{true}}|$; degraded by **systematic errors** such as an uncalibrated tare or misread meniscus, which averaging replicates NEVER eliminates).
 \end{itemize}`,
         },
         {
@@ -723,7 +723,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \begin{itemize}
 \item All nonzero digits ($1\text{–}9$) and **captive zeros** between nonzero digits ($1004 \implies 4\;\text{SF}$) are significant.
 \item **Leading zeros** ($0.00420 \implies 3\;\text{SF}$) merely locate the decimal point and are *never* significant.
-\item **Trailing zeros** are significant *only* if a decimal point is explicitly present ($12.00 \implies 4\;\text{SF}$; $1.20\times 10^3 \implies 3\;\text{SF}$; ambiguous "$1200$" should be written in scientific notation.).
+\item **Trailing zeros** are significant *only* if a decimal point is explicitly present ($12.00 \implies 4\;\text{SF}$; $1.20\times 10^3 \implies 3\;\text{SF}$; ambiguous "$1200$" should be written in scientific notation).
 \item **Exact numbers** (counted objects: $12$ atoms; defined constants: $1\;\mathrm{in} \equiv 2.54\;\mathrm{cm}$, $1000\;\mathrm{mL} \equiv 1\;\mathrm{L}$, stoichiometric integers) have $\infty$ sig figs and never limit rounding.
 \end{itemize}
 
@@ -731,7 +731,7 @@ For ethanol ($\beta = 1.12\times 10^{-3}\;\mathrm{K^{-1}}$), warming by $+20\;\m
 \begin{enumerate}
 \item **Addition / Subtraction:** Retain the **fewest decimal places** (align decimal columns, e.g. $14.28 - 14.01 = 0.27$).
 \item **Multiplication / Division:** Retain the **fewest total significant figures**.
-\item **Logarithms ($\log_{10} x$) & Antilogarithms ($10^y$):** The number of significant figures in $x$ equals the number of **decimal places (mantissa digits)** in $y = \log_{10} x$ (the integer characteristic sets the power of $10$, not precision.).
+\item **Logarithms ($\log_{10} x$) & Antilogarithms ($10^y$):** The number of significant figures in $x$ equals the number of **decimal places (mantissa digits)** in $y = \log_{10} x$ (the integer characteristic sets the power of $10$, not precision).
 \item **Multi-Step Guard Digits:** Retain $1\text{–}2$ extra guard digits through all intermediate steps and round **only once** at the end.
 \end{enumerate}`,
         },
@@ -772,7 +772,7 @@ Analyst 1 has **high accuracy** ($\bar{x}_1 = \mu_{\mathrm{true}}$) and **good p
 
 \textbf{Step 2: Analyst 2 statistics.}
 $$\bar{x}_2 = 97.120\%, \qquad s_2 = \sqrt{\dfrac{0 + (-0.02)^2 + (0.02)^2 + 0}{3}} = 0.016\%.$$
-Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor **accuracy** ($-2.38\%$ systematic bias, likely an unstandardized titrant or leaky burette.).`,
+Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor **accuracy** ($-2.38\%$ systematic bias, likely an unstandardized titrant or leaky burette).`,
         },
         {
           id: 'chem-ex-1-6-2',
@@ -786,7 +786,7 @@ Analyst 2 actually achieves **higher precision** ($s_2 < s_1$) yet suffers poor 
 \end{enumerate}`,
           stepsNote: String.raw`Track decimal places across subtraction in (1), mantissa digits in (2), and inverse mantissa digits in (3).`,
           solutionTex: String.raw`\textbf{Step 1: Mixed subtraction/division ($y_1$).}
-Subtraction first: $14.28 - 14.01 = 0.27\;\mathrm{g}$ (two decimal places $\implies$ only **$2$ significant figures** remain.). Dividing:
+Subtraction first: $14.28 - 14.01 = 0.27\;\mathrm{g}$ (two decimal places $\implies$ only **$2$ significant figures** remain). Dividing:
 $$y_1 = \dfrac{0.27\;\mathrm{g}}{2.456\;\mathrm{mL}} = 0.10993\;\mathrm{g\cdot mL^{-1}} \longrightarrow 0.11\;\mathrm{g\cdot mL^{-1}}\quad (2\;\text{SF}).$$
 
 \textbf{Step 2: Base-$10$ logarithm ($\mathrm{pH}$).}
@@ -794,7 +794,7 @@ $4.18 \times 10^{-3}$ carries **$3$ significant figures**, so $\mathrm{pH}$ keep
 $$\mathrm{pH} = -\log_{10}(4.18 \times 10^{-3}) = 2.3788 \longrightarrow 2.379.$$
 
 \textbf{Step 3: Antilogarithm ($[\ce{H^+}]$).}
-$\mathrm{pH} = 5.42$ has **$2$ decimal places** after the decimal point (the "$5$" is purely the exponent characteristic.), so $[\ce{H^+}]$ carries **$2$ significant figures**:
+$\mathrm{pH} = 5.42$ has **$2$ decimal places** after the decimal point (the "$5$" is purely the exponent characteristic), so $[\ce{H^+}]$ carries **$2$ significant figures**:
 $$[\ce{H^+}] = 10^{-5.42} = 3.802 \times 10^{-6}\;\mathrm{M} \longrightarrow 3.8 \times 10^{-6}\;\mathrm{M}.$$`,
         },
         {

@@ -5,6 +5,7 @@ export type ChemistryToolId = Exclude<
   | 'about'
   | 'mentorship'
   | 'problem-sets'
+  | 'lectures'
   | 'math-lectures'
   | 'chemistry-lectures'
   | 'admin'
@@ -987,8 +988,8 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-8-2', sectionCode: '8.2', label: 'Atomic Line Spectra & Bohr-Rydberg Levels', tooltip: 'Discrete atomic emission lines from quantized electronic transitions' },
   ],
   spectrophotometry: [
-    { sectionId: 'chem-20-1', sectionCode: '20.1', label: 'Beer–Lambert Rate Tracking', tooltip: 'Using absorbance A = εbc to monitor reaction concentration vs. time' },
-    { sectionId: 'chem-24-3', sectionCode: '24.3', label: 'Transition-Metal UV-Vis Color', tooltip: 'Connecting d–d absorption λ_max to crystal field splitting Δ_o' },
+    { sectionId: 'chem-20-1', sectionCode: '20.1', label: 'Beer-Lambert Rate Tracking', tooltip: 'Using absorbance A = εbc to monitor reaction concentration vs. time' },
+    { sectionId: 'chem-24-5', sectionCode: '24.5', label: 'Transition-Metal UV-Vis Color', tooltip: 'Connecting d-d absorption λ_max to crystal field splitting Δ_o, selection rules, and charge transfer' },
   ],
   'rydberg-spectroscopy': [
     { sectionId: 'chem-8-2', sectionCode: '8.2', label: 'Bohr-Rydberg Spectra & Isotope Shift', tooltip: 'Hydrogen/deuterium spectral series and reduced-mass correction' },
@@ -1016,8 +1017,9 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-7-3', sectionCode: '7.3', label: 'Enthalpy & Calorimetry (q_V and q_P)', tooltip: 'Coffee-cup vs. bomb calorimetry and ΔH = ΔU + Δn_gas RT' },
   ],
   'kinetics-lab': [
-    { sectionId: 'chem-20-2', sectionCode: '20.2', label: 'Integrated Rate Laws & Half-Lives', tooltip: 'Zero-, first-, and second-order concentration decays' },
-    { sectionId: 'chem-20-3', sectionCode: '20.3', label: 'Arrhenius Barriers & Steady-State', tooltip: 'Activation energy Ea, Eyring TST, and enzymatic/catalytic mechanisms' },
+    { sectionId: 'chem-20-1', sectionCode: '20.1', label: 'Initial Rates & Iodine Clock', tooltip: 'Stoichiometric rate normalization, empirical rate orders, and clock-reaction kinetics' },
+    { sectionId: 'chem-20-2', sectionCode: '20.2', label: 'Integrated Rate Laws & Half-Lives', tooltip: 'Zero-, first-, second-, and p-th order decays plus coupled first-order networks' },
+    { sectionId: 'chem-20-4', sectionCode: '20.4', label: 'Arrhenius & Eyring Activation Barriers', tooltip: 'Activation energy Ea, collision theory, Eyring TST, and kinetic isotope effects' },
   ],
   'galvanic-cell': [
     { sectionId: 'chem-19-1', sectionCode: '19.1', label: 'Galvanic Cells & Standard Potentials', tooltip: 'Cell notation, ΔG° = −nFE°, and Latimer additivity' },
@@ -1027,7 +1029,7 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-19-3', sectionCode: '19.3', label: 'Faraday Electrolysis & Overpotential', tooltip: 'Charge-to-mass stoichiometry m = ItM/(nF) and product selectivity' },
   ],
   'cyclic-voltammetry': [
-    { sectionId: 'chem-19-3', sectionCode: '19.3', label: 'Cyclic Voltammetry & Randles–Ševčík', tooltip: 'Reversible ΔE_p diagnostics and diffusion-controlled peak currents' },
+    { sectionId: 'chem-19-6', sectionCode: '19.6', label: 'Electrode Kinetics & Cyclic Voltammetry', tooltip: 'Butler-Volmer, Tafel slopes, reversible ΔE_p diagnostics, and Randles-Ševčík peak currents' },
   ],
   'periodic-table': [
     { sectionId: 'chem-2-6', sectionCode: '2.6', label: 'Introduction to the Periodic Table', tooltip: 'Mendeleev/Moseley ordering, periods, groups, metals/nonmetals, and main-group ions' },
@@ -1064,14 +1066,16 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-27-3', sectionCode: '27.3', label: 'Pericyclic Frontier Orbital Symmetry', tooltip: 'Thermal vs. photochemical Hückel/Möbius cyclization rules' },
   ],
   'crystal-field': [
-    { sectionId: 'chem-24-2', sectionCode: '24.2', label: 'Crystal Field Splitting & Spin States', tooltip: 'Oh/Td/D4h splittings, CFSE, pairing energy P, and spectrochemical series' },
+    { sectionId: 'chem-24-3', sectionCode: '24.3', label: 'Crystal Field Splitting & Spin States', tooltip: 'Oh/Td/D4h splittings, CFSE, pairing energy P, and normal vs. inverse spinels' },
+    { sectionId: 'chem-24-4', sectionCode: '24.4', label: 'Ligand Field MO Theory & Jahn-Teller', tooltip: 'Pi-donor/pi-acceptor origins of the spectrochemical series and tetragonal elongation' },
   ],
   hsab: [
-    { sectionId: 'chem-24-3', sectionCode: '24.3', label: 'HSAB Coordination Reactivity', tooltip: 'Hard/soft metal–ligand pairing and substitution lability' },
-    { sectionId: 'chem-16-3', sectionCode: '16.3', label: 'Lewis Acids & HSAB Strength', tooltip: 'Electron-pair acceptors and conjugate stability trends' },
+    { sectionId: 'chem-24-6', sectionCode: '24.6', label: 'HSAB, Substitution Kinetics & Trans Effect', tooltip: 'Hard/soft metal-ligand pairing, lability vs. inertness, trans effect, and electron transfer' },
+    { sectionId: 'chem-16-6', sectionCode: '16.6', label: 'Lewis Acids & HSAB Strength', tooltip: 'Electron-pair acceptors, Pearson hardness, Drago-Wayland E-C, and superacids' },
   ],
   'dewar-chatt-duncanson': [
-    { sectionId: 'chem-23-3', sectionCode: '23.3', label: '18e− Rule & DCD Backbonding', tooltip: 'Synergistic π→dσ donation and dπ→π* backbonding in alkenes & CO' },
+    { sectionId: 'chem-23-5', sectionCode: '23.5', label: '18e- Rule & DCD Backbonding', tooltip: 'Synergistic pi -> d_sigma donation and d_pi -> pi* backbonding in alkenes & CO' },
+    { sectionId: 'chem-23-6', sectionCode: '23.6', label: 'Organometallic Catalysis & Mechanisms', tooltip: 'Oxidative addition, migratory insertion, Wilkinson hydrogenation, and Ziegler-Natta cycles' },
   ],
   'thermodynamics-phase': [
     { sectionId: 'chem-13-2', sectionCode: '13.2', label: 'Gibbs Energy & Spontaneity Crossovers', tooltip: 'Temperature crossovers ΔG° = ΔH° − TΔS° and work limits' },
@@ -1082,7 +1086,7 @@ const CHEM_LECTURE_BY_TOOL: Partial<Record<ChemistryToolId, ChemLectureLink[]>> 
     { sectionId: 'chem-17-1', sectionCode: '17.1', label: 'Buffer Action & van Slyke Capacity', tooltip: 'Buffer capacity β(pH) peaking sharply at pH = pK_a' },
   ],
   'pourbaix-diagram': [
-    { sectionId: 'chem-19-2', sectionCode: '19.2', label: 'Pourbaix E_SHE–pH Stability Maps', tooltip: 'Nernst–pH boundary slopes, passivation, and water stability limits' },
+    { sectionId: 'chem-19-4', sectionCode: '19.4', label: 'Pourbaix E_SHE-pH Stability Maps', tooltip: 'Nernst-pH boundary slopes, passivation, corrosion protection, and water stability limits' },
   ],
 };
 

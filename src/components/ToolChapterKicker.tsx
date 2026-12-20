@@ -58,7 +58,7 @@ export function ToolLectureLinks({ toolId }: ToolChapterKickerProps) {
                 </span>
               )}
               <a
-                href={`#chemistry-lectures?section=${link.sectionId}`}
+                href={`#lectures?subject=chemistry&section=${link.sectionId}`}
                 title={stripLatex(`§ ${link.sectionCode}: ${link.tooltip}`)}
                 className="font-semibold text-emerald-700 hover:underline underline-offset-4 dark:text-emerald-400"
               >
@@ -83,7 +83,7 @@ export function ToolLectureLinks({ toolId }: ToolChapterKickerProps) {
                 </span>
               )}
               <a
-                href={`#math-lectures?section=${link.sectionId}`}
+                href={`#lectures?subject=math&section=${link.sectionId}`}
                 title={stripLatex(`§ ${link.sectionCode}: ${link.tooltip}`)}
                 className="font-semibold text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"
               >

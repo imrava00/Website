@@ -13,8 +13,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: 'about', label: 'About' },
   { id: 'mentorship', label: 'Mentorship' },
   { id: 'problem-sets', label: 'Problem Sets' },
-  { id: 'math-lectures', label: 'Math Lectures' },
-  { id: 'chemistry-lectures', label: 'Chemistry Lectures' },
+  { id: 'lectures', label: 'Lectures' },
   { id: 'chemistry-tools', label: 'Chemistry Tools' },
 ];
 
@@ -47,13 +46,14 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
                 ? activePage === 'mentorship'
                 : item.id === 'problem-sets'
                 ? activePage === 'problem-sets'
-                : item.id === 'math-lectures'
-                ? activePage === 'math-lectures'
-                : item.id === 'chemistry-lectures'
-                ? activePage === 'chemistry-lectures'
+                : item.id === 'lectures'
+                ? activePage === 'lectures' ||
+                  activePage === 'math-lectures' ||
+                  activePage === 'chemistry-lectures'
                 : activePage !== 'about' &&
                   activePage !== 'mentorship' &&
                   activePage !== 'problem-sets' &&
+                  activePage !== 'lectures' &&
                   activePage !== 'math-lectures' &&
                   activePage !== 'chemistry-lectures' &&
                   activePage !== 'admin';

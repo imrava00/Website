@@ -63,12 +63,12 @@ Because real repulsive walls grow as $r^{-12}$ when $r < \sigma$, condensed liqu
         {
           id: 'chem-12-1-b3',
           heading: '3. Hydrogen Bonding: Directionality, Water Anomalies, and Intramolecular Chelation',
-          bodyTex: String.raw`A **hydrogen bond** ($\ce{D-H\cdots :A}$) forms whenever a hydrogen atom covalently bonded to a small, highly electronegative donor atom ($\ce{D = F, O, N}$) interacts with a localized lone pair on an electronegative acceptor atom ($\ce{A = F, O, N}$). Hydrogen is uniquely suited for this interaction because stripping electron density away from $\ce{H}$ exposes a bare, unshielded proton ($1s$ has no inner core electrons.), allowing the acceptor lone pair to approach to within $160\text{ to }200\;\mathrm{pm}$ (far closer than the sum of van der Waals radii). Modern spectroscopy confirms that strong hydrogen bonds combine $\approx 70\text{ to }80\%$ electrostatics with $\approx 20\text{ to }30\%$ partial covalent **$n_{\mathrm{A}} \to \sigma^*_{\mathrm{D-H}}$** orbital donation, which enforces a near-linear **$180^\circ$ $\ce{D-H\cdots A}$ geometry** and red-shifts the $\ce{D-H}$ IR stretching frequency.
+          bodyTex: String.raw`A **hydrogen bond** ($\ce{D-H\cdots :A}$) forms whenever a hydrogen atom covalently bonded to a small, highly electronegative donor atom ($\ce{D = F, O, N}$) interacts with a localized lone pair on an electronegative acceptor atom ($\ce{A = F, O, N}$). Hydrogen is uniquely suited for this interaction because stripping electron density away from $\ce{H}$ exposes a bare, unshielded proton ($1s$ has no inner core electrons), allowing the acceptor lone pair to approach to within $160\text{ to }200\;\mathrm{pm}$ (far closer than the sum of van der Waals radii). Modern spectroscopy confirms that strong hydrogen bonds combine $\approx 70\text{ to }80\%$ electrostatics with $\approx 20\text{ to }30\%$ partial covalent **$n_{\mathrm{A}} \to \sigma^*_{\mathrm{D-H}}$** orbital donation, which enforces a near-linear **$180^\circ$ $\ce{D-H\cdots A}$ geometry** and red-shifts the $\ce{D-H}$ IR stretching frequency.
 
 Comparing the boiling points of Period $2$ hydrides against their heavier Group $14$ to $17$ congeners highlights the power of H-bond topology:
 - **Group $14$ ($\ce{CH4}$ to $\ce{SnH4}$):** Zero lone pairs and nonpolar symmetry $\implies$ pure London dispersion ($T_b$ rises smoothly with $M$).
 - **Groups $15, 16, 17$:** $\ce{NH3}$ ($-33^\circ\mathrm{C}$), $\ce{HF}$ ($+19.5^\circ\mathrm{C}$), and $\ce{H2O}$ ($+100.0^\circ\mathrm{C}$) leap far above the dispersion trendlines of $\ce{PH3}$, $\ce{HCl}$, and $\ce{H2S}$.
-- **Why $\ce{H2O}$ boils $80.5\;\mathrm{K}$ higher than $\ce{HF}$ despite $\ce{F-H\cdots F}$ being individually stronger ($29$ vs. $21\;\mathrm{kJ\cdot mol^{-1}}$):** Each $\ce{H2O}$ molecule possesses **$2$ H-bond donors and $2$ lone-pair acceptors**, forming a continuous **3D tetrahedral network** averaging up to $4$ H-bonds per molecule ($2$ full bonds per mole of $\ce{H2O}$). By contrast, $\ce{HF}$ has only $1$ proton ($3$ lone pairs) and $\ce{NH3}$ has only $1$ lone pair ($3$ protons), limiting both to $1$ full H-bond per molecule (1D zigzag chains in $\ce{HF}$ that even persist partly as oligomers in the vapor.).
+- **Why $\ce{H2O}$ boils $80.5\;\mathrm{K}$ higher than $\ce{HF}$ despite $\ce{F-H\cdots F}$ being individually stronger ($29$ vs. $21\;\mathrm{kJ\cdot mol^{-1}}$):** Each $\ce{H2O}$ molecule possesses **$2$ H-bond donors and $2$ lone-pair acceptors**, forming a continuous **3D tetrahedral network** averaging up to $4$ H-bonds per molecule ($2$ full bonds per mole of $\ce{H2O}$). By contrast, $\ce{HF}$ has only $1$ proton ($3$ lone pairs) and $\ce{NH3}$ has only $1$ lone pair ($3$ protons), limiting both to $1$ full H-bond per molecule (1D zigzag chains in $\ce{HF}$ that even persist partly as oligomers in the vapor).
 
 **The Density Anomaly of Ice:** When liquid water freezes into hexagonal **ice $I_h$**, enforcing tetrahedral $109.5^\circ$ H-bonds locks water molecules into wide, puckered hexagonal channels with large empty interior cavities, causing volume to **expand by $+9.0\%$** ($\rho_{\mathrm{ice}} = 0.9167\;\mathrm{g\cdot cm^{-3}}$ vs. $\rho_{\mathrm{liq}} = 0.9998\;\mathrm{g\cdot cm^{-3}}$ at $0^\circ\mathrm{C}$; liquid density peaks at $+3.98^\circ\mathrm{C}$ where partial H-bond network collapse competes with ordinary thermal expansion). Consequently ice floats, insulating lakes and oceans so aquatic life survives winter.
 
@@ -293,7 +293,7 @@ $$E_{\mathrm{visc}} = R\,\dfrac{\ln(\eta_2/\eta_1)}{\dfrac{1}{T_2} - \dfrac{1}{T
           hintTex: String.raw`Count the number of $\ce{-OH}$ hydrogen-bonding functional groups per molecule ($0, 1, 2, 3$).`,
           solutionTex: String.raw`Increasing viscosity follows the growing density of intermolecular H-bond cross-links:
 $$n\text{-hexane}\;(0.30\;\mathrm{cP}) < 1\text{-propanol}\;(1.95\;\mathrm{cP}) < \text{ethylene glycol}\;(16.1\;\mathrm{cP}) < \text{glycerol}\;(934\;\mathrm{cP})$$
-Heating from $25^\circ\mathrm{C}$ to $75^\circ\mathrm{C}$ increases molecular kinetic energy relative to cohesive forces, so **both $\eta$ and $\gamma$ decrease** (with $\eta$ falling exponentially.).`,
+Heating from $25^\circ\mathrm{C}$ to $75^\circ\mathrm{C}$ increases molecular kinetic energy relative to cohesive forces, so **both $\eta$ and $\gamma$ decrease** (with $\eta$ falling exponentially).`,
         },
         {
           id: 'chem-12-2-pp2',
@@ -393,7 +393,7 @@ For non-associated normal liquids, converting one mole of dense liquid into an i
 $$\Delta_{\mathrm{vap}} S^\circ = \dfrac{\Delta_{\mathrm{vap}} H^\circ}{T_b} \approx 88\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$$
 Deviations from $88\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ are diagnostic of molecular structure:
 - **Positive deviation ($\Delta_{\mathrm{vap}} S^\circ > 95\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$):** Strong liquid-phase H-bond structuring makes the liquid unusually ordered, so vaporizing it produces extra entropy gain (water: $109.0\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$; ethanol: $110\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$).
-- **Negative deviation ($\Delta_{\mathrm{vap}} S^\circ < 80\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$):** Persistent dimerization in the gas phase reduces vapor disorder (acetic acid forms H-bonded cyclic dimers in its vapor, giving $\Delta_{\mathrm{vap}} S^\circ = 60.6\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$.).`,
+- **Negative deviation ($\Delta_{\mathrm{vap}} S^\circ < 80\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$):** Persistent dimerization in the gas phase reduces vapor disorder (acetic acid forms H-bonded cyclic dimers in its vapor, giving $\Delta_{\mathrm{vap}} S^\circ = 60.6\;\mathrm{J\cdot mol^{-1}\cdot K^{-1}}$).`,
         },
         {
           id: 'chem-12-3-b2',
@@ -422,7 +422,7 @@ For a pure substance ($C = 1$):
 
 The liquid-vapor coexistence line does NOT extend forever: it terminates abruptly at the **critical point $(T_c, P_c)$**, where liquid density drops to equal vapor density, the meniscus vanishes, $\gamma \to 0$, and $\Delta_{\mathrm{vap}} H^\circ \to 0$. Above both $T_c$ and $P_c$, the substance forms a **supercritical fluid** combining liquid-like solvent density with gas-like low viscosity and rapid diffusivity.
 - **Carbon dioxide ($\ce{CO2}$):** Triple point at $(216.6\;\mathrm{K},\;5.11\;\mathrm{atm})$; critical point at $(304.2\;\mathrm{K},\;72.8\;\mathrm{atm})$. Because $P_{\mathrm{tp}} = 5.11\;\mathrm{atm} > 1\;\mathrm{atm}$, liquid $\ce{CO2}$ cannot exist at atmospheric pressure; dry ice sublimes directly at $194.7\;\mathrm{K}$ ($-78.5^\circ\mathrm{C}$). Mild supercritical $\ce{CO2}$ ($T_c = 31.1^\circ\mathrm{C}$) is widely used for green coffee decaffeination and dry cleaning.
-- **Water ($\ce{H2O}$):** Triple point at $(273.16\;\mathrm{K},\;0.00604\;\mathrm{atm})$; critical point at $(647.1\;\mathrm{K},\;217.7\;\mathrm{atm})$; negative ice $I_h$ fusion slope (and at gigapascal pressures, over $18$ denser high-pressure ice polymorphs with positive fusion slopes.).`,
+- **Water ($\ce{H2O}$):** Triple point at $(273.16\;\mathrm{K},\;0.00604\;\mathrm{atm})$; critical point at $(647.1\;\mathrm{K},\;217.7\;\mathrm{atm})$; negative ice $I_h$ fusion slope (and at gigapascal pressures, over $18$ denser high-pressure ice polymorphs with positive fusion slopes).`,
         },
       ],
       workedExamples: [
@@ -559,7 +559,9 @@ $$\int_{P_1}^{P_2} \dfrac{dP}{P} = \dfrac{\Delta_{\mathrm{vap}} H^\circ}{R}\int_
 - Interior atom: $1$; face-centered atom (shared by $2$ cells): $\dfrac{1}{2}$; edge-centered atom (shared by $4$ cells): $\dfrac{1}{4}$; corner atom (shared by $8$ cells): $\dfrac{1}{8}$.
 $$Z = N_{\mathrm{int}} + \dfrac{1}{2}N_{\mathrm{face}} + \dfrac{1}{4}N_{\mathrm{edge}} + \dfrac{1}{8}N_{\mathrm{corner}}, \qquad \rho = \dfrac{Z M}{N_A a^3}$$
 
-Equating touching hard-sphere diameters along the nearest-neighbor contact line (cube edge for SC, body diagonal $\sqrt{3}\,a$ for BCC, face diagonal $\sqrt{2}\,a$ for FCC) yields the exact structural table for the three cubic lattices:
+Equating touching hard-sphere diameters along the nearest-neighbor contact line (cube edge for SC, body diagonal $\sqrt{3}\,a$ for BCC, face diagonal $\sqrt{2}\,a$ for FCC) yields the geometry and structural summary for the three cubic lattices:
+
+\chemdiagram{cubic-unit-cells-diagram}
 
 $$\begin{array}{lccccc}
 \hline
@@ -571,14 +573,14 @@ $$\begin{array}{lccccc}
 \hline
 \end{array}$$
 
-Notice why almost no elemental metal adopts the simple cubic lattice (only $\alpha$-polonium.): SC wastes nearly half of space ($47.6\%$ void) with only $6$ nearest neighbors, whereas BCC ($\ce{Fe, Na, K, Cr, W}$) and FCC ($\ce{Cu, Ag, Au, Al, Ni, Pb}$) achieve far stronger metallic cohesion via higher coordination numbers ($\mathrm{CN} = 8$ and $12$).`,
+Notice why almost no elemental metal adopts the simple cubic lattice (only $\alpha$-polonium): SC wastes nearly half of space ($47.6\%$ void) with only $6$ nearest neighbors, whereas BCC ($\ce{Fe, Na, K, Cr, W}$) and FCC ($\ce{Cu, Ag, Au, Al, Ni, Pb}$) achieve far stronger metallic cohesion via higher coordination numbers ($\mathrm{CN} = 8$ and $12$).`,
         },
         {
           id: 'chem-12-4-b2',
           heading: '2. Close-Packed Layers (hcp vs. ccp) and Interstitial Voids',
           bodyTex: String.raw`Packing identical spheres of radius $R$ as tightly as geometrically possible in a 2D plane produces a hexagonal layer ($A$, each sphere touching $6$ neighbors in-plane). Placing a second identical layer ($B$) into half of the triangular hollows of layer $A$ leaves two distinct choices for the third layer:
 - **Hexagonal Close Packing (hcp, $ABAB\dots$):** Layer $3$ sits directly over layer $A$ (examples: $\ce{Mg, Zn, Ti, Cd, Be}$). The ideal hexagonal axial ratio is $\dfrac{c}{a} = \sqrt{\dfrac{8}{3}} = 1.633$.
-- **Cubic Close Packing (ccp, $ABCABC\dots$):** Layer $3$ ($C$) sits over the remaining hollows of layer $A$, generating a lattice **geometrically identical to FCC** (with close-packed layers perpendicular to the cube's $[111]$ body diagonals.).
+- **Cubic Close Packing (ccp, $ABCABC\dots$):** Layer $3$ ($C$) sits over the remaining hollows of layer $A$, generating a lattice **geometrically identical to FCC** (with close-packed layers perpendicular to the cube's $[111]$ body diagonals).
 
 Both hcp and ccp achieve the exact **Kepler maximum packing density** ($\eta = \dfrac{\pi}{3\sqrt{2}} = 74.05\%$) and $\mathrm{CN} = 12$ ($6$ neighbors in-plane + $3$ above + $3$ below). Even at maximum packing, $25.95\%$ of space remains as two types of **interstitial holes** (per $N$ close-packed host spheres):
 1. **$N$ Octahedral ($O_h$) holes ($\mathrm{CN} = 6$):** Bounded by $3$ spheres in layer $A$ and $3$ oppositely oriented spheres in layer $B$. In an FCC cell ($Z = 4$), the $4$ octahedral holes sit at the **$1$ body center** ($1$) and **$12$ edge midpoints** ($12 \times \dfrac{1}{4} = 3$). Because an edge spans $a = 2(R + r_O) = 2\sqrt{2}\,R$, the maximum undistorted guest radius is:
@@ -593,8 +595,8 @@ This void geometry directly explains **interstitial alloys** such as steel: smal
           heading: '3. Crystal Density, Allotropic Volume Transitions, and Hume-Rothery Alloys',
           bodyTex: String.raw`The crystal density relation $\rho = \dfrac{Z M}{N_A a^3}$ serves three primary experimental roles:
 1. **Determining atomic radius $r$** from macroscopic density $\rho$ and lattice type ($Z$).
-2. **Identifying an unknown crystal lattice ($Z$)** when both $\rho$ and X-ray cell edge $a$ are measured independently ($Z = \dfrac{\rho N_A a^3}{M}$ must round to $1$, $2$, or $4$.).
-3. **Precision determination of Avogadro's constant $N_A$** (the modern silicon-28 sphere project measured $a$ of ultra-pure single-crystal $\ce{^{28}Si}$ by X-ray interferometry and $\rho$ by optical diameter to pin down $N_A$ to $9$ significant figures.).
+2. **Identifying an unknown crystal lattice ($Z$)** when both $\rho$ and X-ray cell edge $a$ are measured independently ($Z = \dfrac{\rho N_A a^3}{M}$ must round to $1$, $2$, or $4$).
+3. **Precision determination of Avogadro's constant $N_A$** (the modern silicon-28 sphere project measured $a$ of ultra-pure single-crystal $\ce{^{28}Si}$ by X-ray interferometry and $\rho$ by optical diameter to pin down $N_A$ to $9$ significant figures).
 
 When a metal undergoes a solid-state **allotropic transition** (e.g., $\alpha$-Fe BCC $\to$ $\gamma$-Fe FCC at $912^\circ\mathrm{C}$), the atomic packing efficiency jumps from $68.02\%$ to $74.05\%$, causing a sudden **volume contraction** that metallurgists exploit during heat-treating and quenching of steel. Meanwhile, forming **substitutional solid-solution alloys** (such as brass $\ce{Cu/Zn}$ or sterling silver $\ce{Ag/Cu}$) obeys the **Hume-Rothery rules**: atomic radii within $15\%$, identical crystal structure, similar electronegativity, and similar valence.`,
         },
@@ -705,7 +707,7 @@ $$R + r_T = \dfrac{\sqrt{3}\,a}{4} = \dfrac{\sqrt{3}(2\sqrt{2}\,R)}{4} = \dfrac{
       ],
       commonMistakes: [
         String.raw`Applying the face-diagonal relation ($a = 2\sqrt{2}\,r$) to a BCC crystal instead of the body-diagonal relation ($a = \dfrac{4r}{\sqrt{3}}$).`,
-        String.raw`Forgetting unit conversion cubed: $1\;\mathrm{cm} = 10^{10}\;\mathrm{pm}$ means $1\;\mathrm{cm^3} = 10^{30}\;\mathrm{pm^3}$ (not $10^{10}$.).`,
+        String.raw`Forgetting unit conversion cubed: $1\;\mathrm{cm} = 10^{10}\;\mathrm{pm}$ means $1\;\mathrm{cm^3} = 10^{30}\;\mathrm{pm^3}$ (not $10^{10}$).`,
       ],
     },
     {
@@ -955,7 +957,9 @@ Geometrically, $h$, $k$, and $l$ count how many times the family of parallel pla
 $$\dfrac{1}{d_{hkl}^2} = \dfrac{h^2}{a^2} + \dfrac{k^2}{b^2} + \dfrac{l^2}{c^2}$$
 For a **cubic** crystal ($a = b = c$), this simplifies to the fundamental metric formula:
 $$d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$$
-Higher-index planes slice the unit cell more finely and therefore have smaller interplanar spacings $d_{hkl}$: for example, $d_{100} = a > d_{110} = \dfrac{a}{\sqrt{2}} > d_{111} = \dfrac{a}{\sqrt{3}} > d_{200} = \dfrac{a}{2}$.`,
+Higher-index planes slice the unit cell more finely and therefore have smaller interplanar spacings $d_{hkl}$: for example, $d_{100} = a > d_{110} = \dfrac{a}{\sqrt{2}} > d_{111} = \dfrac{a}{\sqrt{3}} > d_{200} = \dfrac{a}{2}$.
+
+\chemdiagram{miller-planes-diagram}`,
         },
         {
           id: 'chem-12-6-b2',

@@ -86,7 +86,7 @@ $$\ce{Sn^{2+}}: [\ce{Kr}]\,4d^{10} 5s^2, \qquad \ce{Tl^+}: [\ce{Xe}]\,4f^{14} 5d
 
 For **transition-metal cations**, always remove outermost $ns$ electrons **first**, before removing $(n-1)d$ electrons:
 $$\ce{Mn}\;([\ce{Ar}]\,3d^5 4s^2) \longrightarrow \ce{Mn^{2+}}\;([\ce{Ar}]\,3d^5), \qquad \ce{Co}\;([\ce{Ar}]\,3d^7 4s^2) \longrightarrow \ce{Co^{3+}}\;([\ce{Ar}]\,3d^6)$$
-Similarly, for **lanthanide trications** ($\ce{Ln^{3+}}$), removing the two $6s$ electrons and one $5d$ or $4f$ electron leaves a pure $[\ce{Xe}]\,4f^k$ configuration (for instance, $\ce{Gd}: [\ce{Xe}]\,4f^7 5d^1 6s^2 \to \ce{Gd^{3+}}: [\ce{Xe}]\,4f^7$, with $7$ unpaired electrons and $\mu_{\mathrm{so}} = \sqrt{7(9)}\,\mu_B = 7.94\,\mu_B$, explaining why $\ce{Gd^{3+}}$ chelates are premier MRI contrast agents.).`,
+Similarly, for **lanthanide trications** ($\ce{Ln^{3+}}$), removing the two $6s$ electrons and one $5d$ or $4f$ electron leaves a pure $[\ce{Xe}]\,4f^k$ configuration (for instance, $\ce{Gd}: [\ce{Xe}]\,4f^7 5d^1 6s^2 \to \ce{Gd^{3+}}: [\ce{Xe}]\,4f^7$, with $7$ unpaired electrons and $\mu_{\mathrm{so}} = \sqrt{7(9)}\,\mu_B = 7.94\,\mu_B$, explaining why $\ce{Gd^{3+}}$ chelates are premier MRI contrast agents).`,
         },
       ],
       workedExamples: [
@@ -273,9 +273,9 @@ Z_{\mathrm{eff}}\;(\text{Clementi } 2p) & \text{none} & \text{none} & 2.42 & 3.1
 \hline
 \end{array}$$
 
-Notice how close Slater's pencil-and-paper estimates are to full ab initio SCF results (within $\sim 2\%$.), AND how Slater's rules already predict two crucial post-transition anomalies:
+Notice how close Slater's pencil-and-paper estimates are to full ab initio SCF results (within $\sim 2\%$), AND how Slater's rules already predict two crucial post-transition anomalies:
 1. **$d$-block (scandide) contraction ($\ce{Al \to Ga}$):** Moving from $\ce{Al}$ ($Z = 13$) down to $\ce{Ga}$ ($Z = 31$) adds $+18$ protons, of which $8$ inner $n \le 2$ electrons shield by $1.00$ each, while the **ten newly inserted $3d^{10}$ electrons** sit in shell $(n - 1)$ and shield the outer $4p$ electron by only **$0.85$** each. That leaves an unscreened surplus of $10(1.00 - 0.85) = +1.50$ units of nuclear charge, jumping Slater $Z_{\mathrm{eff}}$ from $3.50$ ($\ce{Al}$) to **$5.00$** ($\ce{Ga}$).
-2. **Lanthanide ($4f$) contraction:** Across the $14$ lanthanides ($\ce{Ce}$ through $\ce{Lu}$), each added $4f$ electron shields another $4f$ electron by only $0.35$ (raising $Z_{\mathrm{eff}}(4f)$ from $4.00$ to $11.45$.), and in SCF calculations $4f$ electrons screen outer $5d$ and $6s$ electrons far below $1.00$, pulling Period $6$ $5d$ metals ($\ce{Hf}$ through $\ce{Au}$) tightly inward.`,
+2. **Lanthanide ($4f$) contraction:** Across the $14$ lanthanides ($\ce{Ce}$ through $\ce{Lu}$), each added $4f$ electron shields another $4f$ electron by only $0.35$ (raising $Z_{\mathrm{eff}}(4f)$ from $4.00$ to $11.45$), and in SCF calculations $4f$ electrons screen outer $5d$ and $6s$ electrons far below $1.00$, pulling Period $6$ $5d$ metals ($\ce{Hf}$ through $\ce{Au}$) tightly inward.`,
         },
       ],
       workedExamples: [
@@ -292,7 +292,7 @@ $$\sigma_{\ce{O}} = 5(0.35) + 2(0.85) = 1.75 + 1.70 = 3.45 \implies Z_{\mathrm{e
 **(b) Zinc ($\ce{Zn}$, $(1s)^2(2s,2p)^8(3s,3p)^8(3d)^{10}(4s)^2$):**
 - For a **$4s$ electron**: $1$ peer in $(4s, 4p)$, $18$ electrons in $n - 1 = 3$ ($3s^2 3p^6 3d^{10}$), and $10$ electrons in $n \le 2$:
 $$\sigma_{4s} = 1(0.35) + 18(0.85) + 10(1.00) = 25.65 \implies Z_{\mathrm{eff}}(\ce{Zn}, 4s) = 30 - 25.65 = 4.35$$
-- For a **$3d$ electron**: the $4s^2$ group lies to the right ($0.00$ shielding.), leaving $9$ peers in $(3d)$ and $18$ electrons to the left ($1s^2 2s^2 2p^6 3s^2 3p^6$):
+- For a **$3d$ electron**: the $4s^2$ group lies to the right ($0.00$ shielding), leaving $9$ peers in $(3d)$ and $18$ electrons to the left ($1s^2 2s^2 2p^6 3s^2 3p^6$):
 $$\sigma_{3d} = 9(0.35) + 18(1.00) = 21.15 \implies Z_{\mathrm{eff}}(\ce{Zn}, 3d) = 30 - 21.15 = 8.85$$
 Because $Z_{\mathrm{eff}}(3d) = 8.85 \gg Z_{\mathrm{eff}}(4s) = 4.35$, zinc's $3d$ shell is tightly contracted and acts as a closed core, leaving $4s^2$ as its only ionizable valence electrons.
 
@@ -493,7 +493,7 @@ $$d(\ce{C-Cl}) \approx 77.2 + 99.4 = 176.6\;\mathrm{pm}$$
 (Matches the experimental $\ce{CCl4}$ bond length of $176.7\;\mathrm{pm}$ to within $0.1\;\mathrm{pm}$.)
 
 **(c) Strongly polar $\ce{C-F}$ bond:**
-- Simple additivity: $d_{\mathrm{add}}(\ce{C-F}) = 77.2 + 70.6 = 147.8\;\mathrm{pm}$ (too long by $15.5\;\mathrm{pm}$.).
+- Simple additivity: $d_{\mathrm{add}}(\ce{C-F}) = 77.2 + 70.6 = 147.8\;\mathrm{pm}$ (too long by $15.5\;\mathrm{pm}$).
 - Schomaker-Stevenson correction ($|\Delta\chi| = |3.98 - 2.55| = 1.43$):
 $$d_{\mathrm{SS}}(\ce{C-F}) = 147.8\;\mathrm{pm} - (9.0\;\mathrm{pm})(1.43) = 147.8 - 12.9 = 134.9\;\mathrm{pm}$$
 Including ionic attraction closes almost the entire gap toward the experimental $132.3\;\mathrm{pm}$.`,
@@ -586,7 +586,7 @@ This matches the measured density ($16.65\;\mathrm{g\cdot cm^{-3}}$) to within $
       ],
       commonMistakes: [
         String.raw`Comparing the van der Waals radius of a noble gas directly against the covalent radius of a halogen and falsely concluding that atomic size jumps upward at Group 18.`,
-        String.raw`Ranking an isoelectronic series by total charge magnitude instead of nuclear charge $Z$ (higher $Z$ always pulls the shared electron cloud tighter.).`,
+        String.raw`Ranking an isoelectronic series by total charge magnitude instead of nuclear charge $Z$ (higher $Z$ always pulls the shared electron cloud tighter).`,
         String.raw`Assuming atomic radius always increases strictly down every column without noting the scandide ($\ce{Ga} \lesssim \ce{Al}$) and lanthanide ($\ce{Hf} \approx \ce{Zr}$) contractions.`,
         String.raw`Forgetting that ionic radius depends on coordination number and spin state (always compare Shannon radii at the same coordination number, typically CN $6$).`,
       ],
@@ -767,7 +767,7 @@ $$I_1(\ce{N}) = (14.53\;\mathrm{eV})(96.485\;\mathrm{kJ\cdot mol^{-1}\cdot eV^{-
       commonMistakes: [
         String.raw`Forgetting that ionization energy is defined strictly for isolated **gaseous** atoms ($\ce{X(g)}$), not solid metals or aqueous ions.`,
         String.raw`Assuming $I_1$ increases monotonically across every period while ignoring the $\ce{Be > B}$, $\ce{Mg > Al}$, $\ce{N > O}$, and $\ce{P > S}$ subshell dips.`,
-        String.raw`Applying $I_1$ anomaly positions directly to $I_2$: $I_2$ ionizes $\ce{X^+}$, shifting every peak and dip one column to the left (e.g., $I_2$ peaks at Group 1, not Group 18.).`,
+        String.raw`Applying $I_1$ anomaly positions directly to $I_2$: $I_2$ ionizes $\ce{X^+}$, shifting every peak and dip one column to the left (e.g., $I_2$ peaks at Group 1, not Group 18).`,
         String.raw`Saying "oxygen wants to become half-filled" as a teleological cause rather than citing the real physical forces: intra-orbital spin-pairing Coulomb repulsion in $2p^4$ and loss of exchange stabilization.`,
       ],
     },
@@ -831,7 +831,7 @@ Notably, $\chi_{\mathrm{AR}}$ reproduces the post-$d$ electronegativity bump ($\
           heading: '3. Atomic Electric Dipole Polarizability',
           bodyTex: String.raw`Placing a neutral atom or ion inside an external electric field $\mathbf{E}$ displaces its electron cloud slightly relative to its nucleus, inducing an electric dipole moment $\boldsymbol{\mu}_{\mathrm{ind}}$ proportional to the field:
 $$\boldsymbol{\mu}_{\mathrm{ind}} = \alpha\,\mathbf{E}, \qquad \alpha' = \dfrac{\alpha}{4\pi\varepsilon_0} \sim r^3$$
-Here $\alpha$ is the **electric dipole polarizability** (and the **polarizability volume** $\alpha'$, in $\text{\AA}^3$ or $10^{-30}\;\mathrm{m^3}$, has the physical dimensions of volume and scales roughly as the cube of atomic radius $r^3$.).
+Here $\alpha$ is the **electric dipole polarizability** (and the **polarizability volume** $\alpha'$, in $\text{\AA}^3$ or $10^{-30}\;\mathrm{m^3}$, has the physical dimensions of volume and scales roughly as the cube of atomic radius $r^3$).
 - **Down a group:** Polarizability increases sharply as valence shells expand and bind more loosely ($\alpha'$ grows from $0.20\;\text{\AA}^3$ for $\ce{He}$ to $4.04\;\text{\AA}^3$ for $\ce{Xe}$, and from $0.56\;\text{\AA}^3$ for $\ce{F}$ to $5.35\;\text{\AA}^3$ for $\ce{I}$).
 - **Across a period:** Polarizability drops sharply as rising $Z_{\mathrm{eff}}$ stiffens and shrinks the electron cloud ($\alpha'(\ce{Na}) = 24.1\;\text{\AA}^3 \gg \alpha'(\ce{Cl}) = 2.18\;\text{\AA}^3$).
 - **Anions vs. cations:** Diffuse anions like $\ce{I^-}$ and $\ce{S^{2-}}$ are highly polarizable (**soft**), whereas compact cations like $\ce{Li^+}$ and $\ce{Mg^{2+}}$ are nearly unpolarizable (**hard**) but strongly **polarizing** (high charge density). High polarizability drives strong London dispersion forces (explaining why $\ce{I2}$ is a solid while $\ce{F2}$ is a gas) and introduces covalent character into ionic salts (Fajans' rules).`,
@@ -950,7 +950,7 @@ $$\chi_{\mathrm{AR}}(\ce{Cl}) = \dfrac{0.359(5.75)}{(0.99)^2} + 0.744 = 2.106 + 
       ],
       commonMistakes: [
         String.raw`Confusing the opposite sign conventions of $\Delta_{\mathrm{ea}} H^\circ$ (negative for exothermic capture) and $A$ (positive for exothermic capture) when summing thermochemical cycles.`,
-        String.raw`Assuming fluorine has the largest electron affinity simply because it has the highest electronegativity ($\ce{Cl}$ has a more exothermic electron affinity than $\ce{F}$.).`,
+        String.raw`Assuming fluorine has the largest electron affinity simply because it has the highest electronegativity ($\ce{Cl}$ has a more exothermic electron affinity than $\ce{F}$).`,
         String.raw`Claiming that $\ce{Na(g) + Cl(g) -> Na^+(g) + Cl^-(g)}$ is exothermic in the gas phase ($+146.8\;\mathrm{kJ\cdot mol^{-1}}$ endothermic; crystal lattice energy drives $\ce{NaCl(s)}$ formation).`,
         String.raw`Confusing **polarizability** (how easily a large diffuse anion like $\ce{I^-}$ is distorted) with **polarizing power** (how strongly a small high-charge cation like $\ce{Al^{3+}}$ distorts neighbors).`,
       ],
@@ -1141,7 +1141,7 @@ $$\ce{MnO}\;(\text{basic}) < \ce{MnO2}\;(\text{amphoteric}) < \ce{Mn2O7}\;(\text
         String.raw`Treating metal oxides as universally basic without remembering that high-oxidation-state metal oxides like $\ce{CrO3}$ and $\ce{Mn2O7}$ are strongly **acidic**, while $\ce{Al2O3}$, $\ce{BeO}$, and $\ce{ZnO}$ are **amphoteric**.`,
         String.raw`Explaining the inert-pair effect by saying $6s^2$ electrons literally cannot bond; $\ce{PbCl4}$ and $\ce{PbO2}$ do exist, but the relativistic $6s^2$ energy drop plus weaker Period 6 bonds make the $(G - 2)$ state thermodynamically favored.`,
         String.raw`Attributing Period 2/3 hypervalence ($\ce{SF6}$ vs. nonexistent $\ce{OF6}$) solely to "empty $3d$ orbitals" instead of the larger central radius (reduced steric crowding) and multi-center $3\text{c-}4\text{e}$ bonding.`,
-        String.raw`Confusing metallic reducing strength down Group 1 ($\ce{Cs > K > Na > Li}$ kinetically with water) with halogen oxidizing strength down Group 17 (which goes in the **opposite** direction: $\ce{F2 > Cl2 > Br2 > I2}$.).`,
+        String.raw`Confusing metallic reducing strength down Group 1 ($\ce{Cs > K > Na > Li}$ kinetically with water) with halogen oxidizing strength down Group 17 (which goes in the **opposite** direction: $\ce{F2 > Cl2 > Br2 > I2}$).`,
       ],
     },
   ],

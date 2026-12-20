@@ -29,15 +29,9 @@ const ProblemSetsSection = lazy(() =>
   }))
 );
 
-const MathFoundationSection = lazy(() =>
-  import('./components/MathFoundationSection').then((m) => ({
-    default: m.MathFoundationSection,
-  }))
-);
-
-const ChemistryLecturesSection = lazy(() =>
-  import('./components/ChemistryLecturesSection').then((m) => ({
-    default: m.ChemistryLecturesSection,
+const LecturesSection = lazy(() =>
+  import('./components/LecturesSection').then((m) => ({
+    default: m.LecturesSection,
   }))
 );
 
@@ -47,10 +41,13 @@ const AdminSection = lazy(() =>
   }))
 );
 
+export type LectureSubject = 'chemistry' | 'math';
+
 export type PageId =
   | 'about'
   | 'mentorship'
   | 'problem-sets'
+  | 'lectures'
   | 'math-lectures'
   | 'chemistry-lectures'
   | 'admin'
@@ -90,6 +87,7 @@ const VALID_PAGES = new Set<PageId>([
   'about',
   'mentorship',
   'problem-sets',
+  'lectures',
   'math-lectures',
   'chemistry-lectures',
   'admin',
@@ -126,27 +124,65 @@ const VALID_PAGES = new Set<PageId>([
   'slater-shielding',
 ]);
 
+export function getLectureSubjectFromHash(): LectureSubject | null {
+  if (typeof window === 'undefined') return null;
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [pagePart, query = ''] = raw.split('?');
+  const normalized = pagePart.toLowerCase();
+  if (normalized === 'math-lectures' || normalized === 'math-foundation') {
+    return 'math';
+  }
+  if (normalized === 'chemistry-lectures') {
+    return 'chemistry';
+  }
+  if (normalized === 'lectures' && query) {
+    const subj = new URLSearchParams(query).get('subject')?.toLowerCase();
+    if (subj === 'math' || subj === 'mathematics') return 'math';
+    if (subj === 'chemistry' || subj === 'chem') return 'chemistry';
+  }
+  return null;
+}
+
 export function getMathSectionFromHash(): string | null {
   if (typeof window === 'undefined') return null;
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pagePart, query = ''] = raw.split('?');
   const normalized = pagePart.toLowerCase();
-  if ((normalized !== 'math-lectures' && normalized !== 'math-foundation') || !query) {
-    return null;
+  if (!query) return null;
+  const params = new URLSearchParams(query);
+  if (normalized === 'math-lectures' || normalized === 'math-foundation') {
+    const section = params.get('section');
+    return section ? section.trim() : null;
   }
-  const section = new URLSearchParams(query).get('section');
-  return section ? section.trim() : null;
+  if (normalized === 'lectures') {
+    const subj = params.get('subject')?.toLowerCase();
+    if (subj === 'math' || subj === 'mathematics') {
+      const section = params.get('section');
+      return section ? section.trim() : null;
+    }
+  }
+  return null;
 }
 
 export function getChemistrySectionFromHash(): string | null {
   if (typeof window === 'undefined') return null;
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pagePart, query = ''] = raw.split('?');
-  if (pagePart.toLowerCase() !== 'chemistry-lectures' || !query) {
-    return null;
+  const normalized = pagePart.toLowerCase();
+  if (!query) return null;
+  const params = new URLSearchParams(query);
+  if (normalized === 'chemistry-lectures') {
+    const section = params.get('section');
+    return section ? section.trim() : null;
   }
-  const section = new URLSearchParams(query).get('section');
-  return section ? section.trim() : null;
+  if (normalized === 'lectures') {
+    const subj = params.get('subject')?.toLowerCase();
+    if (!subj || subj === 'chemistry' || subj === 'chem') {
+      const section = params.get('section');
+      return section ? section.trim() : null;
+    }
+  }
+  return null;
 }
 
 function getPageFromHash(): PageId {
@@ -157,8 +193,10 @@ function getPageFromHash(): PageId {
   const hash = (
     normalized === 'competitions'
       ? 'mentorship'
-      : normalized === 'math-foundation'
-      ? 'math-lectures'
+      : normalized === 'math-foundation' ||
+        normalized === 'math-lectures' ||
+        normalized === 'chemistry-lectures'
+      ? 'lectures'
       : normalized
   ) as PageId;
   return VALID_PAGES.has(hash) ? hash : 'about';
@@ -184,8 +222,14 @@ export default function App() {
       const normalized = pagePart.toLowerCase();
       if (normalized === 'competitions') {
         window.history.replaceState(null, '', '#mentorship');
-      } else if (normalized === 'math-foundation') {
-        window.history.replaceState(null, '', query ? `#math-lectures?${query}` : '#math-lectures');
+      } else if (normalized === 'math-foundation' || normalized === 'math-lectures') {
+        const params = new URLSearchParams(query ?? '');
+        params.set('subject', 'math');
+        window.history.replaceState(null, '', `#lectures?${params.toString()}`);
+      } else if (normalized === 'chemistry-lectures') {
+        const params = new URLSearchParams(query ?? '');
+        params.set('subject', 'chemistry');
+        window.history.replaceState(null, '', `#lectures?${params.toString()}`);
       }
     };
     canonicalizeHash();
@@ -232,10 +276,10 @@ export default function App() {
                 <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
-              ) : activePage === 'math-lectures' ? (
-                <MathFoundationSection onNavigate={handleNavigate} />
-              ) : activePage === 'chemistry-lectures' ? (
-                <ChemistryLecturesSection onNavigate={handleNavigate} />
+              ) : activePage === 'lectures' ||
+                activePage === 'math-lectures' ||
+                activePage === 'chemistry-lectures' ? (
+                <LecturesSection onNavigate={handleNavigate} />
               ) : activePage === 'admin' ? (
                 <AdminSection
                   adminToken={adminToken}

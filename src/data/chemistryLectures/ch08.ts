@@ -325,7 +325,7 @@ $$h\nu = |\Delta E| = |E_f - E_i|$$
 
 Substituting $v = \dfrac{n\hbar}{m_e r}$ into the centripetal force equation solves directly for the quantized **Bohr radii** and **orbital speeds**:
 $$r_n = \dfrac{n^2}{Z}\left(\dfrac{4\pi\varepsilon_0 \hbar^2}{m_e e^2}\right) = \dfrac{n^2 a_0}{Z}, \qquad v_n = \dfrac{Z e^2}{4\pi\varepsilon_0 n \hbar} = \dfrac{Z \alpha c}{n}$$
-where the **Bohr radius** is $a_0 = 52.918\;\mathrm{pm}$ ($0.52918\;\text{\AA}$) and the dimensionless **fine-structure constant** is $\alpha = \dfrac{e^2}{4\pi\varepsilon_0 \hbar c} \approx \dfrac{1}{137.036}$. Thus in the $n=1$ state of hydrogen, the electron moves at $v_1 \approx \dfrac{c}{137} \approx 2.19 \times 10^6\;\mathrm{m\cdot s^{-1}}$ (non-relativistic for small $Z$, though relativistic corrections grow as $(Z\alpha)^2$ for heavy nuclei.).
+where the **Bohr radius** is $a_0 = 52.918\;\mathrm{pm}$ ($0.52918\;\text{\AA}$) and the dimensionless **fine-structure constant** is $\alpha = \dfrac{e^2}{4\pi\varepsilon_0 \hbar c} \approx \dfrac{1}{137.036}$. Thus in the $n=1$ state of hydrogen, the electron moves at $v_1 \approx \dfrac{c}{137} \approx 2.19 \times 10^6\;\mathrm{m\cdot s^{-1}}$ (non-relativistic for small $Z$, though relativistic corrections grow as $(Z\alpha)^2$ for heavy nuclei).
 
 Evaluating the kinetic energy $K_n = \dfrac{1}{2} m_e v_n^2$ and Coulomb potential energy $V_n = -\dfrac{Z e^2}{4\pi\varepsilon_0 r_n}$ demonstrates the **Coulomb virial theorem**:
 $$K_n = -\dfrac{1}{2} V_n, \qquad E_n = K_n + V_n = \dfrac{1}{2} V_n = -K_n$$
@@ -1014,7 +1014,7 @@ Notice the counterintuitive result for fixed $n$: $\langle r \rangle_{3s} = 13.5
           heading: '3. Nodal Counting and Real Angular Shapes ($s, p, d, f$ Orbitals)',
           bodyTex: String.raw`Every hydrogenic orbital has an exact **nodal topology** dictated solely by $(n, l)$:
 $$\text{Radial nodes (concentric spheres)} = n - l - 1, \qquad \text{Angular nodes (planes or cones)} = l, \qquad \text{Total nodes} = n - 1$$
-Notice that the **total number of nodes** depends only on $n$ (explaining why hydrogenic energy depends only on $n$.).
+Notice that the **total number of nodes** depends only on $n$ (explaining why hydrogenic energy depends only on $n$).
 
 For $m_l \ne 0$, the complex spherical harmonics $Y_{l, m_l} \propto e^{i m_l \phi}$ are eigenstates of $L_z$ but are complex-valued. In chemistry, we form real orthonormal linear combinations ($Y_{l,+|m_l|} \pm Y_{l,-|m_l|}$) that point directly along Cartesian axes and remain exact eigenstates of $\hat{H}$ and $\hat{L}^2$:
 - **$s$ orbital ($l = 0$, $1$ orbital):** $Y_{0,0} = \dfrac{1}{\sqrt{4\pi}}$ is completely spherically symmetric with $0$ angular nodes.
@@ -1253,7 +1253,7 @@ $$1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p < 5s < 4d < 5p < 6s < 4f < 5d < 6p < 7s 
 - **Ground-state anomalies:** Because $3d$ and $4s$ (or $4d$ and $5s$) lie very close in energy, maximizing exchange pairs and avoiding $ns^2$ pairing repulsion yields notable neutral-atom exceptions:
   - $\ce{Cr}\;(Z=24): [\ce{Ar}]\,3d^5 4s^1$ ($6$ unpaired electrons, not $3d^4 4s^2$)
   - $\ce{Cu}\;(Z=29): [\ce{Ar}]\,3d^{10} 4s^1$ ($1$ unpaired electron, not $3d^9 4s^2$)
-  - $\ce{Mo}\;(Z=42): [\ce{Kr}]\,4d^5 5s^1$, $\quad \ce{Ag}\;(Z=47): [\ce{Kr}]\,4d^{10} 5s^1$, $\quad \ce{Pd}\;(Z=46): [\ce{Kr}]\,4d^{10}$ ($0$ electrons in $5s$.).
+  - $\ce{Mo}\;(Z=42): [\ce{Kr}]\,4d^5 5s^1$, $\quad \ce{Ag}\;(Z=47): [\ce{Kr}]\,4d^{10} 5s^1$, $\quad \ce{Pd}\;(Z=46): [\ce{Kr}]\,4d^{10}$ ($0$ electrons in $5s$).
 - **Transition-metal cation ionization:** Once the $3d$ subshell begins filling across $\ce{Sc}$ through $\ce{Zn}$, higher nuclear charge pulls the more compact $3d$ orbitals **lower in energy** than the diffuse outer $4s$ orbital. Consequently, when forming any $d$-block cation, **always remove outermost $ns$ electrons BEFORE $(n-1)d$ electrons** (for example, $\ce{Fe}: [\ce{Ar}]\,3d^6 4s^2 \to \ce{Fe^{2+}}: [\ce{Ar}]\,3d^6 \to \ce{Fe^{3+}}: [\ce{Ar}]\,3d^5$).`,
         },
         {

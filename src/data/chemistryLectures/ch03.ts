@@ -411,7 +411,7 @@ $$m_{\ce{O}} = 0.5000 - 0.2045 - 0.02289 = 0.2726\;\mathrm{g} \implies n_{\ce{O}
 
 \textbf{Step 3: Empirical, molecular formulas, and $\mathrm{IHD}$.}
 Dividing by $0.01703$ gives $\ce{C} : \ce{H} : \ce{O} = 1.000 : 1.334 : 1.001$. Multiplying by $3$ gives empirical formula **$\ce{C3H4O3}$** ($M_{\mathrm{emp}} = 88.06\;\mathrm{g\cdot mol^{-1}}$). Since $\dfrac{176.1}{88.06} = 2.000$, the molecular formula is **$\ce{C6H8O6}$**.
-Check $\mathrm{IHD} = 6 + 1 - \dfrac{8}{2} = 3$ (matching vitamin C's $5$-membered lactone ring, one $\ce{C=O}$, and one $\ce{C=C}$ bond.).`,
+Check $\mathrm{IHD} = 6 + 1 - \dfrac{8}{2} = 3$ (matching vitamin C's $5$-membered lactone ring, one $\ce{C=O}$, and one $\ce{C=C}$ bond).`,
         },
         {
           id: 'chem-ex-3-4-2',
@@ -516,7 +516,7 @@ $$\begin{array}{lll}
           bodyTex: String.raw`Algebraic rule application on $\sum_i \nu_i\,\mathrm{OS}_i = q$ gives an **average** oxidation state whenever chemically distinct atoms of the same element coexist in one formula. Consider three classic cases:
 \begin{itemize}
 \item **Ammonium nitrate ($\ce{NH4NO3}$):** Treating both nitrogens together gives $+1$ average, yet $\ce{NH4^+}$ holds $\mathrm{OS}(\ce{N}) = -3$ while $\ce{NO3^-}$ holds $\mathrm{OS}(\ce{N}) = +5$.
-\item **Peroxymonosulfuric acid ($\ce{H2SO5}$, Caro's acid):** Blindly setting all $5$ oxygens to $-2$ would yield an impossible $\mathrm{OS}(\ce{S}) = +8$ (sulfur only has $6$ valence electrons.). Because $\ce{H2SO5}$ contains one peroxo $\ce{-O-O-}$ bridge ($\mathrm{OS} = -1$ each) and three regular oxygens ($\mathrm{OS} = -2$), sulfur sits at $+6$.
+\item **Peroxymonosulfuric acid ($\ce{H2SO5}$, Caro's acid):** Blindly setting all $5$ oxygens to $-2$ would yield an impossible $\mathrm{OS}(\ce{S}) = +8$ (sulfur only has $6$ valence electrons). Because $\ce{H2SO5}$ contains one peroxo $\ce{-O-O-}$ bridge ($\mathrm{OS} = -1$ each) and three regular oxygens ($\mathrm{OS} = -2$), sulfur sits at $+6$.
 \item **Tetrathionate ($\ce{S4O6^{2-}}$) and Magnetite ($\ce{Fe3O4}$):** Algebraic averaging yields fractional oxidation numbers ($+\dfrac{5}{2}$ for $\ce{S}$ in $\ce{S4O6^{2-}}$ from two terminal $+5$ sulfurs and two central $0$-valent $\ce{S-S}$ atoms; $+\dfrac{8}{3}$ for $\ce{Fe}$ in $\ce{Fe^{II}Fe^{III}_2O4}$).
 \end{itemize}`,
         },
@@ -788,7 +788,7 @@ Partially neutralized polyprotic acids form **acid salts** named with explicit *
           number: '3.14',
           title: 'Organic Functional Group and Longest-Chain Drill',
           difficulty: 'Standard',
-          promptTex: String.raw`Give IUPAC names for $\ce{CH3CH2CH2CH2COOH}$, $\ce{BrCH2CH2CH3}$, and $\ce{CH3CH(CH3)CH2OH}$ (number from the $-\ce{OH}$ end.).`,
+          promptTex: String.raw`Give IUPAC names for $\ce{CH3CH2CH2CH2COOH}$, $\ce{BrCH2CH2CH3}$, and $\ce{CH3CH(CH3)CH2OH}$ (number from the $-\ce{OH}$ end).`,
           hintTex: String.raw`Count the carbonyl carbon in $-\ce{COOH}$ as $\mathrm{C1}$, and assign $\mathrm{C1}$ to the $-\ce{OH}$-bearing carbon in alcohols.`,
           solutionTex: String.raw`$\ce{CH3CH2CH2CH2COOH}$ ($5\;\ce{C}$): **pentanoic acid**.
 $\ce{BrCH2CH2CH3}$ ($3\;\ce{C}$, $\ce{Br}$ on $\mathrm{C1}$): **$1$-bromopropane**.

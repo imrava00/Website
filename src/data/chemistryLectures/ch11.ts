@@ -312,7 +312,7 @@ In **cumulenes** containing $m$ consecutive $\ce{C=C}$ double bonds ($\ce{H2C=(C
 
 **General Lone-Pair Hybridization Rule:**
 1. If a heteroatom already participates in a double bond inside a ring (e.g., **pyridine**, $\ce{C5H5N}$), its $2p_z$ orbital is already committed to the ring $\pi$ bond; therefore its lone pair MUST sit in an in-plane **$sp^2$ hybrid orbital** perpendicular to the $\pi$ cloud (making pyridine a good base, $\mathrm{p}K_a(\ce{pyH^+}) = 5.2$).
-2. If a heteroatom has only single bonds next to a conjugated ring or $\pi$ bond (e.g., **pyrrole**, $\ce{C4H4NH}$, or **furan**, $\ce{C4H4O}$), it rehybridizes to **$sp^2$** and places ONE lone pair into the unhybridized $2p_z$ orbital to participate in the conjugated $\pi$ sextet (making pyrrole nearly non-basic, $\mathrm{p}K_a(\ce{pyrH^+}) = -3.8$, because protonation destroys aromaticity.). In furan, oxygen's *second* lone pair remains localized in an in-plane $sp^2$ hybrid.`,
+2. If a heteroatom has only single bonds next to a conjugated ring or $\pi$ bond (e.g., **pyrrole**, $\ce{C4H4NH}$, or **furan**, $\ce{C4H4O}$), it rehybridizes to **$sp^2$** and places ONE lone pair into the unhybridized $2p_z$ orbital to participate in the conjugated $\pi$ sextet (making pyrrole nearly non-basic, $\mathrm{p}K_a(\ce{pyrH^+}) = -3.8$, because protonation destroys aromaticity). In furan, oxygen's *second* lone pair remains localized in an in-plane $sp^2$ hybrid.`,
         },
       ],
       workedExamples: [
@@ -328,7 +328,7 @@ In **cumulenes** containing $m$ consecutive $\ce{C=C}$ double bonds ($\ce{H2C=(C
 - **Hybridizations & lone pair:**
   - $\mathrm{C}_{(1)}$ ($\mathrm{SN} = 3$): $sp^2$ (uses $p_z$ for $\ce{C=C}$ $\pi$ bond).
   - $\mathrm{C}_{(2)}$ ($\mathrm{SN} = 3$): $sp^2$ (uses $p_z$ for $\ce{C=C}$ $\pi$ bond).
-  - $\mathrm{C}_{(3)}$ ($\mathrm{SN} = 2$): $sp$ (uses $p_z$ and $p_y$ for the two $\ce{C#N}$ $\pi$ bonds; its $p_z$ conjugates continuously with the $\ce{C=C}$ $\pi$ bond.).
+  - $\mathrm{C}_{(3)}$ ($\mathrm{SN} = 2$): $sp$ (uses $p_z$ and $p_y$ for the two $\ce{C#N}$ $\pi$ bonds; its $p_z$ conjugates continuously with the $\ce{C=C}$ $\pi$ bond).
   - $\mathrm{N}$ ($\mathrm{SN} = 1\;\sigma + 1\;\text{LP} = 2$): $sp$; its lone pair sits in an **$sp$ hybrid orbital** pointing outward along the linear axis.
 
 **(b) Formamide ($\ce{H-C(=O)-NH2}$):**
@@ -409,7 +409,7 @@ Because $t_{1/2}$ is on the order of seconds, the two methyl groups of $N,N$-dim
           number: '11.2.3',
           title: String.raw`Angular Dependence of $\pi$ and $\delta$ Overlap Integrals`,
           difficulty: 'Derivation',
-          promptTex: String.raw`(a) Two $p_x$ orbitals on centers $A$ and $B$ along the $z$-axis are twisted relative to each other by dihedral angle $\phi$ so that $\phi_B(\phi) = \cos\phi\,p_{x,B} + \sin\phi\,p_{y,B}$. Prove that the overlap integral varies as $S_\pi(\phi) = S_\pi(0)\cos\phi$, and if stabilization scales as $S_\pi(\phi)^2$, show that the torsional energy is $V(\phi) = \dfrac{V_\pi}{2}(1 - \cos 2\phi)$. (b) Repeat for a $\delta$ bond formed by $d_{xy}$ orbitals, where rotating by $\phi$ transforms $d_{xy,B}(\phi) = \cos(2\phi)\,d_{xy,B} - \sin(2\phi)\,d_{x^2-y^2,B}$, and identify the twist angle $\phi$ at which $\delta$ overlap vanishes (explaining why $\ce{[Re2Cl8]^{2-}}$ is eclipsed.).`,
+          promptTex: String.raw`(a) Two $p_x$ orbitals on centers $A$ and $B$ along the $z$-axis are twisted relative to each other by dihedral angle $\phi$ so that $\phi_B(\phi) = \cos\phi\,p_{x,B} + \sin\phi\,p_{y,B}$. Prove that the overlap integral varies as $S_\pi(\phi) = S_\pi(0)\cos\phi$, and if stabilization scales as $S_\pi(\phi)^2$, show that the torsional energy is $V(\phi) = \dfrac{V_\pi}{2}(1 - \cos 2\phi)$. (b) Repeat for a $\delta$ bond formed by $d_{xy}$ orbitals, where rotating by $\phi$ transforms $d_{xy,B}(\phi) = \cos(2\phi)\,d_{xy,B} - \sin(2\phi)\,d_{x^2-y^2,B}$, and identify the twist angle $\phi$ at which $\delta$ overlap vanishes (explaining why $\ce{[Re2Cl8]^{2-}}$ is eclipsed).`,
           hintTex: String.raw`Use orthogonality $\langle p_{x,A} \mid p_{y,B} \rangle = 0$ and $\langle d_{xy,A} \mid d_{x^2-y^2,B} \rangle = 0$, together with the double-angle identity $\sin^2\phi = \dfrac{1 - \cos 2\phi}{2}$.`,
           solutionTex: String.raw`**(a) $\pi$-Bond Torsional Potential:**
 $$S_\pi(\phi) = \langle p_{x,A} \mid \cos\phi\,p_{x,B} + \sin\phi\,p_{y,B} \rangle = \cos\phi\,\langle p_{x,A} \mid p_{x,B} \rangle + 0 = S_\pi(0)\cos\phi$$
@@ -419,7 +419,7 @@ which peaks at $\phi = 90^\circ$ where $S_\pi(90^\circ) = 0$.
 
 **(b) $\delta$-Bond Torsional Potential:**
 $$S_\delta(\phi) = \langle d_{xy,A} \mid \cos(2\phi)\,d_{xy,B} - \sin(2\phi)\,d_{x^2-y^2,B} \rangle = S_\delta(0)\cos(2\phi)$$
-Overlap vanishes completely at $2\phi = 90^\circ \implies \phi = 45^\circ$ (the staggered $D_{4d}$ conformation of $\ce{[Re2Cl8]^{2-}}$.). Thus, despite steric $\ce{Cl\cdots Cl}$ repulsion, $\ce{[Re2Cl8]^{2-}}$ adopts the **eclipsed** ($D_{4h}$, $\phi = 0^\circ$) geometry to preserve its fourth ($\delta$) bond.`,
+Overlap vanishes completely at $2\phi = 90^\circ \implies \phi = 45^\circ$ (the staggered $D_{4d}$ conformation of $\ce{[Re2Cl8]^{2-}}$). Thus, despite steric $\ce{Cl\cdots Cl}$ repulsion, $\ce{[Re2Cl8]^{2-}}$ adopts the **eclipsed** ($D_{4h}$, $\phi = 0^\circ$) geometry to preserve its fourth ($\delta$) bond.`,
         },
       ],
       formulaSheet: [
@@ -698,7 +698,7 @@ $$\sigma_{2s} < \sigma^*_{2s} < \pi_{2p} < \sigma_{2p} < \pi^*_{2p} < \sigma^*_{
 - **Late Period $2$ ($\ce{O2}$, $\ce{F2}$, $\ce{Ne2}$):** Higher $Z_{\mathrm{eff}}$ draws the penetrating $2s$ orbital sharply downward relative to $2p$ ($\Delta E_{2s\text{-}2p} \approx 16.5\;\mathrm{eV}$ for $\ce{O}$ and $21.5\;\mathrm{eV}$ for $\ce{F}$). Mixing becomes weak, restoring the unmixed ordering:
 $$\sigma_{2s} < \sigma^*_{2s} < \sigma_{2p} < \pi_{2p} < \pi^*_{2p} < \sigma^*_{2p}$$
 
-Experimental magnetism proves this crossover unequivocally: **$\ce{B2}$** ($6$ valence $e^-$) has configuration $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^2$ with **$2$ unpaired electrons** (paramagnetic, $\mu_{\mathrm{so}} = 2.83\;\mu_B$), and **$\ce{C2}$** ($8$ valence $e^-$) has $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^4$ (diamagnetic, with an unusual double bond made of **two pure $\pi$ bonds and zero net $\sigma$ bond**.). Without $2s$-$2p$ mixing, MO theory would falsely predict diamagnetic $\ce{B2}$ and paramagnetic $\ce{C2}$.`,
+Experimental magnetism proves this crossover unequivocally: **$\ce{B2}$** ($6$ valence $e^-$) has configuration $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^2$ with **$2$ unpaired electrons** (paramagnetic, $\mu_{\mathrm{so}} = 2.83\;\mu_B$), and **$\ce{C2}$** ($8$ valence $e^-$) has $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^4$ (diamagnetic, with an unusual double bond made of **two pure $\pi$ bonds and zero net $\sigma$ bond**). Without $2s$-$2p$ mixing, MO theory would falsely predict diamagnetic $\ce{B2}$ and paramagnetic $\ce{C2}$.`,
         },
         {
           id: 'chem-11-4-b2',
@@ -810,7 +810,7 @@ Exactly as in $\ce{CO}$, carbon is less electronegative than nitrogen, so the $3
           difficulty: 'Foundational',
           promptTex: String.raw`Determine the valence MO configuration, bond order, and number of unpaired electrons for (a) acetylide $\ce{C2^{2-}}$ (found in $\ce{CaC2}$), (b) $\ce{B2^-}$, and (c) $\ce{F2^+}$. Predict whether $\ce{F2^+}$ has a shorter or longer bond than neutral $\ce{F2}$.`,
           hintTex: String.raw`Use $2s$-$2p$ mixed ordering for $\ce{B2^-}$ and $\ce{C2^{2-}}$ ($7$ and $10$ valence $e^-$) and unmixed ordering for $\ce{F2^+}$ ($13$ valence $e^-$).`,
-          solutionTex: String.raw`- **$\ce{C2^{2-}}$ ($10$ val. $e^-$, isoelectronic with $\ce{N2}$):** $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^4(\sigma_{2p})^2$, $\mathrm{BO} = 3.0$, $0$ unpaired $e^-$ (diamagnetic; explains the triple bond in $\ce{CaC2}$.).
+          solutionTex: String.raw`- **$\ce{C2^{2-}}$ ($10$ val. $e^-$, isoelectronic with $\ce{N2}$):** $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^4(\sigma_{2p})^2$, $\mathrm{BO} = 3.0$, $0$ unpaired $e^-$ (diamagnetic; explains the triple bond in $\ce{CaC2}$).
 - **$\ce{B2^-}$ ($7$ val. $e^-$):** $(\sigma_{2s})^2(\sigma^*_{2s})^2(\pi_{2p})^3$, $\mathrm{BO} = \dfrac{5 - 2}{2} = 1.5$, $1$ unpaired $e^-$ (paramagnetic).
 - **$\ce{F2^+}$ ($13$ val. $e^-$):** $(\sigma_{2s})^2(\sigma^*_{2s})^2(\sigma_{2p})^2(\pi_{2p})^4(\pi^*_{2p})^3$, $\mathrm{BO} = \dfrac{8 - 5}{2} = 1.5$, $1$ unpaired $e^-$ (paramagnetic). Removing an antibonding $\pi^*_{2p}$ electron raises $\mathrm{BO}$ from $1.0$ to $1.5$, so **$\ce{F2^+}$ has a shorter, stronger bond** ($132\;\mathrm{pm}$ vs. $141\;\mathrm{pm}$ in $\ce{F2}$).`,
         },
@@ -913,7 +913,7 @@ Now bend the molecule from $180^\circ$ toward $90^\circ$ ($C_{2v}$ symmetry, tra
 
 This single **Walsh diagram** predicts triatomic geometry across the periodic table:
 - **$4$ valence $e^-$ ($\ce{BeH2}$, $\ce{BH2^+}$):** Only $1a_1$ and $1b_2$ are occupied; since $1b_2$ is lowest at $180^\circ$, $\ce{BeH2}$ is **linear**.
-- **$6, 7, 8$ valence $e^-$ ($\ce{CH2}$, $\ce{NH2}$, $\ce{H2O}$):** Populating the steeply descending **$2a_1$** orbital drives strong bending ($\ce{H2O}$ adopts $(1a_1)^2(1b_2)^2(2a_1)^2(1b_1)^2$ at $104.5^\circ$). Notice also that $\ce{H2O}$'s two canonical lone pairs ($2a_1$ in-plane vs. $1b_1$ pure $2p_x$) have **different ionization energies** ($14.7\;\mathrm{eV}$ vs. $12.6\;\mathrm{eV}$ in PES.), proving why naive "rabbit-ear" identical $sp^3$ lone pairs are only a localized transformation.`,
+- **$6, 7, 8$ valence $e^-$ ($\ce{CH2}$, $\ce{NH2}$, $\ce{H2O}$):** Populating the steeply descending **$2a_1$** orbital drives strong bending ($\ce{H2O}$ adopts $(1a_1)^2(1b_2)^2(2a_1)^2(1b_1)^2$ at $104.5^\circ$). Notice also that $\ce{H2O}$'s two canonical lone pairs ($2a_1$ in-plane vs. $1b_1$ pure $2p_x$) have **different ionization energies** ($14.7\;\mathrm{eV}$ vs. $12.6\;\mathrm{eV}$ in PES), proving why naive "rabbit-ear" identical $sp^3$ lone pairs are only a localized transformation.`,
         },
         {
           id: 'chem-11-5-b3',
@@ -921,8 +921,8 @@ This single **Walsh diagram** predicts triatomic geometry across the periodic ta
           bodyTex: String.raw`Consider any linear three-center symmetric array $X_1\text{-}A\text{-}X_2$ (with $1$ valence orbital on each atom, simplified to equal site energies $\alpha$ and adjacent coupling $\beta < 0$, $S = 0$). Writing the $3 \times 3$ secular matrix:
 $$\mathbf{H} = \begin{pmatrix} \alpha & \beta & 0 \\ \beta & \alpha & \beta \\ 0 & \beta & \alpha \end{pmatrix}$$
 Diagonalizing $\det(\mathbf{H} - E\mathbf{I}) = (\alpha - E)\big[(\alpha - E)^2 - 2\beta^2\big] = 0$ yields three iconic multi-center MOs:
-- **Bonding MO ($\psi_b$):** $E_1 = \alpha + \sqrt{2}\,\beta$, $\psi_1 = \dfrac{1}{2}\phi_1 + \dfrac{1}{\sqrt{2}}\phi_A + \dfrac{1}{2}\phi_2$ ($0$ nodes; spans all three atoms.).
-- **Nonbonding MO ($\psi_{nb}$):** $E_2 = \alpha$, $\psi_2 = \dfrac{1}{\sqrt{2}}(\phi_1 - \phi_2)$ ($1$ node directly on central atom $A$, so **zero amplitude on $A$**.).
+- **Bonding MO ($\psi_b$):** $E_1 = \alpha + \sqrt{2}\,\beta$, $\psi_1 = \dfrac{1}{2}\phi_1 + \dfrac{1}{\sqrt{2}}\phi_A + \dfrac{1}{2}\phi_2$ ($0$ nodes; spans all three atoms).
+- **Nonbonding MO ($\psi_{nb}$):** $E_2 = \alpha$, $\psi_2 = \dfrac{1}{\sqrt{2}}(\phi_1 - \phi_2)$ ($1$ node directly on central atom $A$, so **zero amplitude on $A$**).
 - **Antibonding MO ($\psi_a^*$):** $E_3 = \alpha - \sqrt{2}\,\beta$, $\psi_3 = \dfrac{1}{2}\phi_1 - \dfrac{1}{\sqrt{2}}\phi_A + \dfrac{1}{2}\phi_2$ ($2$ nodes).
 
 This exact $3$-orbital manifold unifies two classic "octet exceptions" from Chapter 10:
@@ -946,7 +946,7 @@ $$\langle \Phi_+ \mid \Phi_- \rangle = \dfrac{1}{2}\big(\langle \phi_1 \mid \phi
 
 **(b) Walsh Geometry Predictions:**
 - **$\ce{BeH2}$ ($4$ val. $e^-$):** $(1\sigma_g)^2(1\sigma_u)^2$; neither $\pi_u$ ($2a_1/1b_1$) orbital is occupied, and $1\sigma_u$ ($1b_2$) prefers $180^\circ \implies$ **linear ($180^\circ$)**, diamagnetic.
-- **$\ce{NH2^+}$ ($6$ val. $e^-$, isoelectronic with $\ce{CH2}$):** Placing $2$ electrons into the descending $2a_1$ orbital lowers energy upon bending $\implies$ **bent** (its ground state is actually a bent triplet $(1a_1)^2(1b_2)^2(2a_1)^1(1b_1)^1$ with $\theta \approx 150^\circ$, while the lowest singlet $(2a_1)^2$ bends tightly to $\approx 108^\circ$.).
+- **$\ce{NH2^+}$ ($6$ val. $e^-$, isoelectronic with $\ce{CH2}$):** Placing $2$ electrons into the descending $2a_1$ orbital lowers energy upon bending $\implies$ **bent** (its ground state is actually a bent triplet $(1a_1)^2(1b_2)^2(2a_1)^1(1b_1)^1$ with $\theta \approx 150^\circ$, while the lowest singlet $(2a_1)^2$ bends tightly to $\approx 108^\circ$).
 - **$\ce{H2O}$ ($8$ val. $e^-$):** $(1a_1)^2(1b_2)^2(2a_1)^2(1b_1)^2$; double occupation of the strongly descending $2a_1$ orbital drives tight bending to **$104.5^\circ$**, diamagnetic.
 
 **(c) Photoelectron Bands of $\ce{H2O}$:**
@@ -992,7 +992,7 @@ Total: **$4$ bonding** ($a_{1g}, t_{1u}$), **$2$ nonbonding** ($e_g$), and **$4$
 
 **(b) Electron Configuration ($12$ electrons):**
 $$(a_{1g})^2\,(t_{1u})^6\,(e_g^{\mathrm{nb}})^4$$
-Notice that **$8$ electrons** occupy the $4$ bonding MOs (obeying the octet around sulfur) while the remaining **$4$ electrons** reside strictly on the six electronegative fluorine atoms in the nonbonding $e_g$ orbitals (so no sulfur $3d$ orbitals are required.).
+Notice that **$8$ electrons** occupy the $4$ bonding MOs (obeying the octet around sulfur) while the remaining **$4$ electrons** reside strictly on the six electronegative fluorine atoms in the nonbonding $e_g$ orbitals (so no sulfur $3d$ orbitals are required).
 
 **(c) Average $\ce{S-F}$ Bond Order:**
 With $8$ bonding electrons and $0$ antibonding electrons distributed equally across $6$ $\ce{S-F}$ bonds:
@@ -1114,7 +1114,7 @@ where $k$ counts the MO from lowest to highest energy (carrying exactly $k - 1$ 
 $$p_{rs} = \sum_{k=1}^{N} n_k\,c_{kr}\,c_{ks}, \qquad \text{total bond order} = 1 + p_{rs}$$
 - **HOMO-LUMO Optical Gap:** For an even-$N$ polyene ($k_{\mathrm{HOMO}} = \dfrac{N}{2}$, $k_{\mathrm{LUMO}} = \dfrac{N}{2} + 1$), the excitation gap shrinks steadily as conjugation grows:
 $$\Delta E_{\mathrm{H-L}} = E_{\mathrm{LUMO}} - E_{\mathrm{HOMO}} = -4\beta\sin\!\left(\dfrac{\pi}{2(N + 1)}\right) \xrightarrow{N \gg 1} \dfrac{2\pi|\beta|}{N + 1}$$
-As $N$ increases from ethene ($\lambda_{\max} = 165\;\mathrm{nm}$, UV) to $1,3$-butadiene ($217\;\mathrm{nm}$, UV) to $\beta$-carotene ($N = 22$, $\lambda_{\max} = 450\;\mathrm{nm}$, blue absorption $\implies$ orange pigment.), $\Delta E_{\mathrm{H-L}}$ shifts from the deep ultraviolet right into visible light.`,
+As $N$ increases from ethene ($\lambda_{\max} = 165\;\mathrm{nm}$, UV) to $1,3$-butadiene ($217\;\mathrm{nm}$, UV) to $\beta$-carotene ($N = 22$, $\lambda_{\max} = 450\;\mathrm{nm}$, blue absorption $\implies$ orange pigment), $\Delta E_{\mathrm{H-L}}$ shifts from the deep ultraviolet right into visible light.`,
         },
         {
           id: 'chem-11-6-b2',
@@ -1129,7 +1129,7 @@ Because $\cos\!\left(\dfrac{2\pi k}{N}\right) = \cos\!\left(\dfrac{2\pi(N - k)}{
 
 This exact degeneracy pattern proves **Hückel's $(4n + 2)$ rule** for planar, cyclic, fully conjugated rings:
 - **Aromatic ($N_\pi = 4n + 2$, i.e., $2, 6, 10, 14, \dots$ $\pi$ electrons, $n = 0, 1, 2, \dots$):** Completely fills the bottom singlet ($2\;e^-$) plus $n$ full degenerate shells ($4n\;e^-$), producing a closed-shell diamagnetic ground state with a large HOMO-LUMO gap and substantial thermodynamic resonance stabilization ($\ce{C3H3^+}$, $\ce{C5H5^-}$, benzene $\ce{C6H6}$, tropylium $\ce{C7H7^+}$, cyclooctatetraenyl dianion $\ce{C8H8^{2-}}$, pyridine, pyrrole, furan).
-- **Antiaromatic ($N_\pi = 4n$, i.e., $4, 8, 12, \dots$ $\pi$ electrons):** Places only $2$ electrons into the highest degenerate pair of orbitals (which sit at the nonbonding line $E = \alpha$ for $N = 4, 8, 12, \dots$.). By Hund's rule this creates an unstable open-shell diradical with zero or negative delocalization energy. Consequently, real $4n$ rings evade antiaromaticity by distorting geometrically: **cyclobutadiene ($\ce{C4H4}$)** undergoes rectangular Jahn-Teller bond alternation (two short $135\;\mathrm{pm}$ double bonds and two long $157\;\mathrm{pm}$ single bonds), while **cyclooctatetraene ($\ce{C8H8}$)** puckers out of planarity into a non-aromatic tub shape.
+- **Antiaromatic ($N_\pi = 4n$, i.e., $4, 8, 12, \dots$ $\pi$ electrons):** Places only $2$ electrons into the highest degenerate pair of orbitals (which sit at the nonbonding line $E = \alpha$ for $N = 4, 8, 12, \dots$). By Hund's rule this creates an unstable open-shell diradical with zero or negative delocalization energy. Consequently, real $4n$ rings evade antiaromaticity by distorting geometrically: **cyclobutadiene ($\ce{C4H4}$)** undergoes rectangular Jahn-Teller bond alternation (two short $135\;\mathrm{pm}$ double bonds and two long $157\;\mathrm{pm}$ single bonds), while **cyclooctatetraene ($\ce{C8H8}$)** puckers out of planarity into a non-aromatic tub shape.
 - **Non-aromatic:** Any ring lacking a continuous planar loop of $p$ orbitals (e.g., cyclopentadiene $\ce{C5H6}$, interrupted by an $sp^3$ $\ce{CH2}$ carbon) cannot achieve cyclic delocalization.`,
         },
         {
@@ -1236,7 +1236,7 @@ A modest $100\;\mathrm{K}$ temperature rise multiplies silicon's intrinsic carri
           title: String.raw`Aromaticity Classification Across Charged and Heterocyclic Rings`,
           difficulty: 'Foundational',
           promptTex: String.raw`Count the conjugated $\pi$ electrons and classify each planar ring as **aromatic**, **antiaromatic**, or **non-aromatic**: (a) cyclopropenyl cation $\ce{C3H3^+}$; (b) tropylium cation $\ce{C7H7^+}$; (c) cyclopentadienyl cation $\ce{C5H5^+}$; (d) furan ($\ce{C4H4O}$); and (e) $1,3$-cyclohexadiene ($\ce{C6H8}$).`,
-          hintTex: String.raw`Verify planar cyclic conjugation first (no $sp^3$ carbon breaks.), then check $4n + 2$ vs. $4n$. Remember that an $sp^2$ oxygen in furan donates only ONE of its two lone pairs to the $p_z$ $\pi$ ring.`,
+          hintTex: String.raw`Verify planar cyclic conjugation first (no $sp^3$ carbon breaks), then check $4n + 2$ vs. $4n$. Remember that an $sp^2$ oxygen in furan donates only ONE of its two lone pairs to the $p_z$ $\pi$ ring.`,
           solutionTex: String.raw`- **(a) $\ce{C3H3^+}$:** $2\;\pi\;e^-$ ($4(0) + 2$, planar cyclic) $\implies$ **aromatic**.
 - **(b) $\ce{C7H7^+}$:** $6\;\pi\;e^-$ ($4(1) + 2$, empty $p_z$ completes loop) $\implies$ **aromatic**.
 - **(c) $\ce{C5H5^+}$:** $4\;\pi\;e^-$ ($4(1)$, planar cyclic) $\implies$ **antiaromatic**.
@@ -1299,7 +1299,7 @@ $$W = E_{\max} - E_{\min} = (\alpha - 2\beta) - (\alpha + 2\beta) = -4\beta = 4|
       ],
       commonMistakes: [
         String.raw`Forgetting that $\beta < 0$: a positive multiple of $\beta$ (such as $\mathrm{DE}_\pi = 2\beta$ for benzene) represents thermodynamic **stabilization** (negative energy), not destabilization.`,
-        String.raw`Inscribing a Frost polygon with a flat edge at the bottom instead of a **single vertex pointing down** ($k = 0$ is always non-degenerate.).`,
+        String.raw`Inscribing a Frost polygon with a flat edge at the bottom instead of a **single vertex pointing down** ($k = 0$ is always non-degenerate).`,
         String.raw`Counting BOTH lone pairs of oxygen in furan or nitrogen's in-plane $sp^2$ lone pair in pyridine toward the Hückel $\pi$-electron count; at most one $p_z$ orbital per ring atom can participate in cyclic $\pi$ conjugation.`,
       ],
     },
