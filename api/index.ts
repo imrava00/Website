@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 import express, { type NextFunction, type Request, type Response } from 'express';
@@ -70,6 +71,7 @@ const DATA_DIR = process.env.VERCEL
   : path.resolve(process.cwd(), 'data');
 const PROBLEM_SETS_FILE = resolveDataPath('problem-sets.json');
 const ADMIN_AUTH_FILE = resolveDataPath('admin-auth.json');
+const VISITORS_FILE = resolveDataPath('visitors.json');
 
 type StorageMode = 'postgres' | 'local-file' | 'ephemeral-tmp';
 
@@ -127,6 +129,18 @@ async function ensureSchema(sql: NeonQueryFunction<false, false>): Promise<void>
           key TEXT PRIMARY KEY,
           value JSONB NOT NULL,
           updated_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS visitor_locations (
+          location_key TEXT PRIMARY KEY,
+          country_code TEXT NOT NULL,
+          country_name TEXT NOT NULL,
+          city TEXT NOT NULL,
+          lat DOUBLE PRECISION NOT NULL,
+          lon DOUBLE PRECISION NOT NULL,
+          visits INTEGER NOT NULL DEFAULT 1,
+          last_visit_at TEXT NOT NULL
         )
       `;
     })().catch((err) => {
@@ -996,6 +1010,520 @@ export function createApiApp() {
       const all = await loadProblemSets();
       const published = sortProblemSets(all.filter((p) => p.status === 'published'));
       res.json({ problemSets: published });
+    })
+  );
+
+  // --- Anonymized Visitor World Map Tracking ---
+  interface VisitorLocationRecord {
+    locationKey: string;
+    countryCode: string;
+    countryName: string;
+    city: string;
+    lat: number;
+    lon: number;
+    visits: number;
+    lastVisitAt: string;
+  }
+
+  interface ResolvedGeo {
+    countryCode: string;
+    countryName: string;
+    city: string;
+    lat: number;
+    lon: number;
+  }
+
+  const COUNTRY_CENTROIDS: Record<string, { name: string; lat: number; lon: number }> = {
+    ID: { name: 'Indonesia', lat: -6.2088, lon: 106.8456 },
+    HK: { name: 'Hong Kong', lat: 22.3193, lon: 114.1694 },
+    SG: { name: 'Singapore', lat: 1.3521, lon: 103.8198 },
+    MY: { name: 'Malaysia', lat: 3.139, lon: 101.6869 },
+    CN: { name: 'China', lat: 39.9042, lon: 116.4074 },
+    TW: { name: 'Taiwan', lat: 25.033, lon: 121.5654 },
+    JP: { name: 'Japan', lat: 35.6762, lon: 139.6503 },
+    KR: { name: 'South Korea', lat: 37.5665, lon: 126.978 },
+    TH: { name: 'Thailand', lat: 13.7563, lon: 100.5018 },
+    VN: { name: 'Vietnam', lat: 21.0285, lon: 105.8542 },
+    PH: { name: 'Philippines', lat: 14.5995, lon: 120.9842 },
+    IN: { name: 'India', lat: 28.6139, lon: 77.209 },
+    AU: { name: 'Australia', lat: -33.8688, lon: 151.2093 },
+    NZ: { name: 'New Zealand', lat: -36.8485, lon: 174.7633 },
+    US: { name: 'United States', lat: 38.9072, lon: -77.0369 },
+    CA: { name: 'Canada', lat: 43.6532, lon: -79.3832 },
+    MX: { name: 'Mexico', lat: 19.4326, lon: -99.1332 },
+    BR: { name: 'Brazil', lat: -23.5505, lon: -46.6333 },
+    AR: { name: 'Argentina', lat: -34.6037, lon: -58.3816 },
+    GB: { name: 'United Kingdom', lat: 51.5072, lon: -0.1276 },
+    DE: { name: 'Germany', lat: 52.52, lon: 13.405 },
+    FR: { name: 'France', lat: 48.8566, lon: 2.3522 },
+    NL: { name: 'Netherlands', lat: 52.3676, lon: 4.9041 },
+    CH: { name: 'Switzerland', lat: 47.3769, lon: 8.5417 },
+    IT: { name: 'Italy', lat: 41.9028, lon: 12.4964 },
+    ES: { name: 'Spain', lat: 40.4168, lon: -3.7038 },
+    SE: { name: 'Sweden', lat: 59.3293, lon: 18.0686 },
+    NO: { name: 'Norway', lat: 59.9139, lon: 10.7522 },
+    PL: { name: 'Poland', lat: 52.2297, lon: 21.0122 },
+    RU: { name: 'Russia', lat: 55.7558, lon: 37.6173 },
+    TR: { name: 'Turkey', lat: 41.0082, lon: 28.9784 },
+    AE: { name: 'United Arab Emirates', lat: 25.2048, lon: 55.2708 },
+    SA: { name: 'Saudi Arabia', lat: 24.7136, lon: 46.6753 },
+    ZA: { name: 'South Africa', lat: -26.2041, lon: 28.0473 },
+    EG: { name: 'Egypt', lat: 30.0444, lon: 31.2357 },
+    NG: { name: 'Nigeria', lat: 6.5244, lon: 3.3792 },
+  };
+
+  const TIMEZONE_LOCATIONS: Record<string, ResolvedGeo> = {
+    'Asia/Jakarta': { countryCode: 'ID', countryName: 'Indonesia', city: 'Jakarta', lat: -6.2088, lon: 106.8456 },
+    'Asia/Makassar': { countryCode: 'ID', countryName: 'Indonesia', city: 'Makassar', lat: -5.1477, lon: 119.4327 },
+    'Asia/Jayapura': { countryCode: 'ID', countryName: 'Indonesia', city: 'Jayapura', lat: -2.5916, lon: 140.669 },
+    'Asia/Pontianak': { countryCode: 'ID', countryName: 'Indonesia', city: 'Pontianak', lat: -0.0263, lon: 109.3425 },
+    'Asia/Hong_Kong': { countryCode: 'HK', countryName: 'Hong Kong', city: 'Hong Kong', lat: 22.3193, lon: 114.1694 },
+    'Asia/Singapore': { countryCode: 'SG', countryName: 'Singapore', city: 'Singapore', lat: 1.3521, lon: 103.8198 },
+    'Asia/Kuala_Lumpur': { countryCode: 'MY', countryName: 'Malaysia', city: 'Kuala Lumpur', lat: 3.139, lon: 101.6869 },
+    'Asia/Shanghai': { countryCode: 'CN', countryName: 'China', city: 'Shanghai', lat: 31.2304, lon: 121.4737 },
+    'Asia/Taipei': { countryCode: 'TW', countryName: 'Taiwan', city: 'Taipei', lat: 25.033, lon: 121.5654 },
+    'Asia/Tokyo': { countryCode: 'JP', countryName: 'Japan', city: 'Tokyo', lat: 35.6762, lon: 139.6503 },
+    'Asia/Seoul': { countryCode: 'KR', countryName: 'South Korea', city: 'Seoul', lat: 37.5665, lon: 126.978 },
+    'Asia/Bangkok': { countryCode: 'TH', countryName: 'Thailand', city: 'Bangkok', lat: 13.7563, lon: 100.5018 },
+    'Asia/Ho_Chi_Minh': { countryCode: 'VN', countryName: 'Vietnam', city: 'Ho Chi Minh City', lat: 10.8231, lon: 106.6297 },
+    'Asia/Manila': { countryCode: 'PH', countryName: 'Philippines', city: 'Manila', lat: 14.5995, lon: 120.9842 },
+    'Asia/Kolkata': { countryCode: 'IN', countryName: 'India', city: 'Bengaluru', lat: 12.9716, lon: 77.5946 },
+    'Asia/Dubai': { countryCode: 'AE', countryName: 'United Arab Emirates', city: 'Dubai', lat: 25.2048, lon: 55.2708 },
+    'Australia/Sydney': { countryCode: 'AU', countryName: 'Australia', city: 'Sydney', lat: -33.8688, lon: 151.2093 },
+    'Australia/Melbourne': { countryCode: 'AU', countryName: 'Australia', city: 'Melbourne', lat: -37.8136, lon: 144.9631 },
+    'Pacific/Auckland': { countryCode: 'NZ', countryName: 'New Zealand', city: 'Auckland', lat: -36.8485, lon: 174.7633 },
+    'America/New_York': { countryCode: 'US', countryName: 'United States', city: 'New York', lat: 40.7128, lon: -74.006 },
+    'America/Chicago': { countryCode: 'US', countryName: 'United States', city: 'Chicago', lat: 41.8781, lon: -87.6298 },
+    'America/Denver': { countryCode: 'US', countryName: 'United States', city: 'Denver', lat: 39.7392, lon: -104.9903 },
+    'America/Los_Angeles': { countryCode: 'US', countryName: 'United States', city: 'Los Angeles', lat: 34.0522, lon: -118.2437 },
+    'America/Toronto': { countryCode: 'CA', countryName: 'Canada', city: 'Toronto', lat: 43.6532, lon: -79.3832 },
+    'America/Vancouver': { countryCode: 'CA', countryName: 'Canada', city: 'Vancouver', lat: 49.2827, lon: -123.1207 },
+    'America/Mexico_City': { countryCode: 'MX', countryName: 'Mexico', city: 'Mexico City', lat: 19.4326, lon: -99.1332 },
+    'America/Sao_Paulo': { countryCode: 'BR', countryName: 'Brazil', city: 'Sao Paulo', lat: -23.5505, lon: -46.6333 },
+    'Europe/London': { countryCode: 'GB', countryName: 'United Kingdom', city: 'London', lat: 51.5072, lon: -0.1276 },
+    'Europe/Berlin': { countryCode: 'DE', countryName: 'Germany', city: 'Berlin', lat: 52.52, lon: 13.405 },
+    'Europe/Paris': { countryCode: 'FR', countryName: 'France', city: 'Paris', lat: 48.8566, lon: 2.3522 },
+    'Europe/Amsterdam': { countryCode: 'NL', countryName: 'Netherlands', city: 'Amsterdam', lat: 52.3676, lon: 4.9041 },
+    'Europe/Zurich': { countryCode: 'CH', countryName: 'Switzerland', city: 'Zurich', lat: 47.3769, lon: 8.5417 },
+    'Europe/Rome': { countryCode: 'IT', countryName: 'Italy', city: 'Rome', lat: 41.9028, lon: 12.4964 },
+    'Europe/Madrid': { countryCode: 'ES', countryName: 'Spain', city: 'Madrid', lat: 40.4168, lon: -3.7038 },
+    'Europe/Stockholm': { countryCode: 'SE', countryName: 'Sweden', city: 'Stockholm', lat: 59.3293, lon: 18.0686 },
+    'Europe/Moscow': { countryCode: 'RU', countryName: 'Russia', city: 'Moscow', lat: 55.7558, lon: 37.6173 },
+    'Europe/Istanbul': { countryCode: 'TR', countryName: 'Turkey', city: 'Istanbul', lat: 41.0082, lon: 28.9784 },
+    'Africa/Johannesburg': { countryCode: 'ZA', countryName: 'South Africa', city: 'Johannesburg', lat: -26.2041, lon: 28.0473 },
+    'Africa/Cairo': { countryCode: 'EG', countryName: 'Egypt', city: 'Cairo', lat: 30.0444, lon: 31.2357 },
+  };
+
+  const regionDisplayNames =
+    typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function'
+      ? new Intl.DisplayNames(['en'], { type: 'region' })
+      : null;
+
+  function resolveCountryName(code: string, fallbackName?: string): string {
+    const cleanFallback = typeof fallbackName === 'string' ? fallbackName.trim() : '';
+    if (cleanFallback.length >= 2 && cleanFallback.length <= 64) {
+      return cleanFallback;
+    }
+    if (COUNTRY_CENTROIDS[code]?.name) return COUNTRY_CENTROIDS[code].name;
+    try {
+      const fromIntl = regionDisplayNames?.of(code);
+      if (fromIntl && fromIntl !== code) return fromIntl;
+    } catch {
+    }
+    return code;
+  }
+
+  function sanitizeGeoText(raw: string, maxLen = 64): string {
+    let decoded = raw;
+    try {
+      decoded = decodeURIComponent(raw);
+    } catch {
+      decoded = raw;
+    }
+    return decoded
+      .replace(/[\u0000-\u001f\u007f<>`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  function isPrivateOrReservedIp(ip: string): boolean {
+    const version = net.isIP(ip);
+    if (version === 4) {
+      const parts = ip.split('.').map(Number);
+      if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
+        return true;
+      }
+      const [a, b] = parts;
+      if (a === 0 || a === 10 || a === 127) return true;
+      if (a === 169 && b === 254) return true;
+      if (a === 172 && b >= 16 && b <= 31) return true;
+      if (a === 192 && b === 168) return true;
+      if (a === 100 && b >= 64 && b <= 127) return true;
+      if (a >= 224) return true;
+      return false;
+    }
+    if (version === 6) {
+      const lower = ip.toLowerCase();
+      if (
+        lower === '::1' ||
+        lower === '::' ||
+        lower.startsWith('fc') ||
+        lower.startsWith('fd') ||
+        lower.startsWith('fe8') ||
+        lower.startsWith('fe9') ||
+        lower.startsWith('fea') ||
+        lower.startsWith('feb') ||
+        lower.startsWith('ff')
+      ) {
+        return true;
+      }
+      return false;
+    }
+    return true;
+  }
+
+  function extractPublicClientIp(req: Request): string | null {
+    const candidates: string[] = [];
+    if (typeof req.ip === 'string') candidates.push(req.ip.trim());
+    if (typeof req.socket?.remoteAddress === 'string') {
+      candidates.push(req.socket.remoteAddress.trim());
+    }
+    const xff = req.headers['x-forwarded-for'];
+    if (typeof xff === 'string') {
+      const parts = xff.split(',').map((p) => p.trim()).reverse();
+      for (const part of parts) {
+        candidates.push(part);
+      }
+    }
+    for (const raw of candidates) {
+      const cleaned = raw.startsWith('::ffff:') ? raw.slice(7) : raw;
+      if (net.isIP(cleaned) !== 0 && !isPrivateOrReservedIp(cleaned)) {
+        return cleaned;
+      }
+    }
+    return null;
+  }
+
+  function resolveGeoFromHeaders(req: Request): ResolvedGeo | null {
+    const headerVal = (name: string): string => {
+      const v = req.headers[name];
+      return typeof v === 'string' ? v.trim() : '';
+    };
+
+    const rawCountry = (
+      headerVal('x-vercel-ip-country') ||
+      headerVal('cf-ipcountry') ||
+      headerVal('x-appengine-country')
+    ).toUpperCase();
+
+    if (!/^[A-Z]{2}$/.test(rawCountry) || rawCountry === 'XX' || rawCountry === 'T1' || rawCountry === 'ZZ') {
+      return null;
+    }
+
+    const rawCity =
+      headerVal('x-vercel-ip-city') ||
+      headerVal('cf-ipcity') ||
+      headerVal('x-appengine-city');
+
+    let lat = Number.NaN;
+    let lon = Number.NaN;
+    const vLat = headerVal('x-vercel-ip-latitude') || headerVal('cf-iplatitude');
+    const vLon = headerVal('x-vercel-ip-longitude') || headerVal('cf-iplongitude');
+    if (vLat && vLon) {
+      lat = Number(vLat);
+      lon = Number(vLon);
+    } else {
+      const appLatLon = headerVal('x-appengine-citylatlong');
+      if (appLatLon.includes(',')) {
+        const [a, b] = appLatLon.split(',');
+        lat = Number(a);
+        lon = Number(b);
+      }
+    }
+
+    const fallback = COUNTRY_CENTROIDS[rawCountry];
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+      if (!fallback) return null;
+      lat = fallback.lat;
+      lon = fallback.lon;
+    }
+
+    const city = sanitizeGeoText(rawCity) || resolveCountryName(rawCountry);
+    return {
+      countryCode: rawCountry,
+      countryName: resolveCountryName(rawCountry),
+      city,
+      lat: Number(lat.toFixed(4)),
+      lon: Number(lon.toFixed(4)),
+    };
+  }
+
+  const geoIpCache = new Map<string, { geo: ResolvedGeo | null; expiresAt: number }>();
+  const GEO_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+
+  async function resolveGeoFromPublicIp(ip: string, hashedKey: string): Promise<ResolvedGeo | null> {
+    const now = Date.now();
+    const cached = geoIpCache.get(hashedKey);
+    if (cached && cached.expiresAt > now) {
+      return cached.geo;
+    }
+
+    try {
+      const url = `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,country_code,city,latitude,longitude`;
+      const response = await fetch(url, {
+        method: 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(2500),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) return null;
+      const data = (await response.json()) as {
+        success?: unknown;
+        country?: unknown;
+        country_code?: unknown;
+        city?: unknown;
+        latitude?: unknown;
+        longitude?: unknown;
+      };
+      if (data.success !== true) return null;
+      const code = typeof data.country_code === 'string' ? data.country_code.trim().toUpperCase() : '';
+      const lat = typeof data.latitude === 'number' ? data.latitude : Number.NaN;
+      const lon = typeof data.longitude === 'number' ? data.longitude : Number.NaN;
+      if (!/^[A-Z]{2}$/.test(code) || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+        return null;
+      }
+      const countryName = resolveCountryName(
+        code,
+        typeof data.country === 'string' ? sanitizeGeoText(data.country) : undefined
+      );
+      const city =
+        typeof data.city === 'string' && sanitizeGeoText(data.city)
+          ? sanitizeGeoText(data.city)
+          : countryName;
+      const resolved: ResolvedGeo = {
+        countryCode: code,
+        countryName,
+        city,
+        lat: Number(lat.toFixed(4)),
+        lon: Number(lon.toFixed(4)),
+      };
+      if (geoIpCache.size >= 2000) {
+        const firstKey = geoIpCache.keys().next().value;
+        if (firstKey) geoIpCache.delete(firstKey);
+      }
+      geoIpCache.set(hashedKey, { geo: resolved, expiresAt: now + GEO_CACHE_TTL_MS });
+      return resolved;
+    } catch {
+      return null;
+    }
+  }
+
+  function resolveGeoFromTimezone(rawTimezone: unknown): ResolvedGeo | null {
+    if (typeof rawTimezone !== 'string') return null;
+    const tz = rawTimezone.trim();
+    if (!/^[A-Za-z0-9_/+.-]{1,64}$/.test(tz)) return null;
+    return TIMEZONE_LOCATIONS[tz] ?? null;
+  }
+
+  const recentVisitorHits = new Map<string, number>();
+  const VISIT_DEDUP_MS = 30 * 60 * 1000;
+
+  function hashVisitorIdentity(raw: string): string {
+    return crypto
+      .createHmac('sha256', EPHEMERAL_FALLBACK_SECRET)
+      .update(raw)
+      .digest('hex')
+      .slice(0, 32);
+  }
+
+  function isLikelyBot(req: Request): boolean {
+    const ua = typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'].toLowerCase() : '';
+    if (!ua) return true;
+    return /(bot|crawler|spider|slurp|headless|lighthouse|wget|curl|python-requests|go-http-client)/i.test(ua);
+  }
+
+  async function loadVisitorLocations(): Promise<VisitorLocationRecord[]> {
+    const sql = getSql();
+    if (sql) {
+      await ensureSchema(sql);
+      const rows = await sql`
+        SELECT location_key, country_code, country_name, city, lat, lon, visits, last_visit_at
+        FROM visitor_locations
+        ORDER BY visits DESC, last_visit_at DESC
+        LIMIT 500
+      `;
+      return rows.map((row) => ({
+        locationKey: String(row.location_key),
+        countryCode: String(row.country_code),
+        countryName: String(row.country_name),
+        city: String(row.city),
+        lat: Number(row.lat),
+        lon: Number(row.lon),
+        visits: Number(row.visits),
+        lastVisitAt: String(row.last_visit_at),
+      }));
+    }
+
+    try {
+      ensureDataDir();
+      if (!fs.existsSync(VISITORS_FILE)) {
+        return [];
+      }
+      const raw = fs.readFileSync(VISITORS_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return (parsed as VisitorLocationRecord[])
+        .filter(
+          (item) =>
+            item &&
+            typeof item.locationKey === 'string' &&
+            typeof item.countryCode === 'string' &&
+            typeof item.city === 'string' &&
+            Number.isFinite(item.lat) &&
+            Number.isFinite(item.lon) &&
+            Number.isFinite(item.visits)
+        )
+        .sort((a, b) => b.visits - a.visits || b.lastVisitAt.localeCompare(a.lastVisitAt));
+    } catch {
+      return [];
+    }
+  }
+
+  async function recordVisitorLocation(geo: ResolvedGeo): Promise<void> {
+    const normalizedCityKey = geo.city
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || 'region';
+    const locationKey = `${geo.countryCode}::${normalizedCityKey}`;
+    const nowIso = new Date().toISOString();
+
+    const sql = getSql();
+    if (sql) {
+      await ensureSchema(sql);
+      await sql`
+        INSERT INTO visitor_locations (
+          location_key, country_code, country_name, city, lat, lon, visits, last_visit_at
+        ) VALUES (
+          ${locationKey}, ${geo.countryCode}, ${geo.countryName}, ${geo.city},
+          ${geo.lat}, ${geo.lon}, 1, ${nowIso}
+        )
+        ON CONFLICT (location_key) DO UPDATE SET
+          country_name = EXCLUDED.country_name,
+          city = EXCLUDED.city,
+          lat = EXCLUDED.lat,
+          lon = EXCLUDED.lon,
+          visits = visitor_locations.visits + 1,
+          last_visit_at = EXCLUDED.last_visit_at
+      `;
+      return;
+    }
+
+    const existing = await loadVisitorLocations();
+    const idx = existing.findIndex((item) => item.locationKey === locationKey);
+    if (idx >= 0) {
+      existing[idx] = {
+        ...existing[idx],
+        countryName: geo.countryName,
+        city: geo.city,
+        lat: geo.lat,
+        lon: geo.lon,
+        visits: existing[idx].visits + 1,
+        lastVisitAt: nowIso,
+      };
+    } else if (existing.length < 2500) {
+      existing.push({
+        locationKey,
+        countryCode: geo.countryCode,
+        countryName: geo.countryName,
+        city: geo.city,
+        lat: geo.lat,
+        lon: geo.lon,
+        visits: 1,
+        lastVisitAt: nowIso,
+      });
+    }
+    atomicWriteJson(VISITORS_FILE, existing);
+  }
+
+  function buildVisitorSummary(locations: VisitorLocationRecord[]) {
+    let totalVisits = 0;
+    const countryMap = new Map<string, { countryCode: string; countryName: string; visits: number }>();
+    for (const loc of locations) {
+      totalVisits += loc.visits;
+      const prev = countryMap.get(loc.countryCode);
+      if (prev) {
+        prev.visits += loc.visits;
+      } else {
+        countryMap.set(loc.countryCode, {
+          countryCode: loc.countryCode,
+          countryName: loc.countryName,
+          visits: loc.visits,
+        });
+      }
+    }
+    const countries = Array.from(countryMap.values()).sort((a, b) => b.visits - a.visits);
+    return {
+      totalVisits,
+      uniqueCountries: countries.length,
+      uniqueCities: locations.length,
+      countries,
+      locations,
+    };
+  }
+
+  app.get(
+    '/api/visitors',
+    asyncRoute(async (_req: Request, res: Response) => {
+      const locations = await loadVisitorLocations();
+      res.json(buildVisitorSummary(locations));
+    })
+  );
+
+  app.post(
+    '/api/visitors/track',
+    asyncRoute(async (req: Request, res: Response) => {
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const publicIp = extractPublicClientIp(req);
+      const rawIdentity = publicIp || `${getClientKey(req)}|${typeof body.timezone === 'string' ? body.timezone.slice(0, 64) : ''}`;
+      const visitorHash = hashVisitorIdentity(rawIdentity);
+
+      let resolvedGeo: ResolvedGeo | null = null;
+      const now = Date.now();
+      const lastHit = recentVisitorHits.get(visitorHash) ?? 0;
+      const shouldCount = !isLikelyBot(req) && now - lastHit >= VISIT_DEDUP_MS;
+
+      if (shouldCount) {
+        resolvedGeo = resolveGeoFromHeaders(req);
+        if (!resolvedGeo && publicIp) {
+          resolvedGeo = await resolveGeoFromPublicIp(publicIp, visitorHash);
+        }
+        if (!resolvedGeo) {
+          resolvedGeo = resolveGeoFromTimezone(body.timezone);
+        }
+        if (resolvedGeo) {
+          if (recentVisitorHits.size >= 5000) {
+            const oldestKey = recentVisitorHits.keys().next().value;
+            if (oldestKey) recentVisitorHits.delete(oldestKey);
+          }
+          recentVisitorHits.set(visitorHash, now);
+          await recordVisitorLocation(resolvedGeo);
+        }
+      }
+
+      const locations = await loadVisitorLocations();
+      res.json({
+        ...buildVisitorSummary(locations),
+        counted: Boolean(shouldCount && resolvedGeo),
+        currentLocation: resolvedGeo
+          ? {
+              countryCode: resolvedGeo.countryCode,
+              countryName: resolvedGeo.countryName,
+              city: resolvedGeo.city,
+            }
+          : null,
+      });
     })
   );
 
