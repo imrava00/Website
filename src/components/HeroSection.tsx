@@ -56,14 +56,14 @@ export function HeroSection() {
   const currentSlide = HERO_SLIDES[activeIndex];
 
   return (
-    <section id="overview" className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <section id="overview" className="border-b border-slate-200/90 bg-paper dark:border-slate-800 dark:bg-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
-            <h1 className="font-latex text-4xl font-bold tracking-[-0.015em] text-slate-900 dark:text-slate-100 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+            <h1 className="font-latex text-4xl font-bold tracking-[-0.018em] text-slate-900 dark:text-slate-100 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
               Structure, Bonding, and Mechanism.
             </h1>
-            <p className="mt-4 max-w-xl font-latex text-base leading-[1.68] text-slate-600 dark:text-slate-300 sm:text-[18.5px]">
+            <p className="mt-4 max-w-xl font-latex text-[17px] leading-[1.72] text-slate-600 dark:text-slate-300 sm:text-[18.5px]">
               Investigating molecular architecture, electronic structure and chemical bonding through
               conceptual DFT, and elementary pathways in organometallic catalysis.
             </p>

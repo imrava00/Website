@@ -15,7 +15,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: 'mentorship', label: 'Mentorship' },
   { id: 'problem-sets', label: 'Problem Sets' },
   { id: 'lectures', label: 'Lectures' },
-  { id: 'chemistry-tools', label: 'Chemistry Tools' },
+  { id: 'simulation', label: 'Simulation' },
 ];
 
 export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarProps) {
@@ -41,7 +41,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden"
+      className="sticky top-0 z-40 border-b border-slate-200/90 bg-paper/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden"
     >
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:flex-nowrap lg:px-8">
         <a
@@ -50,14 +50,14 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
             e.preventDefault();
             onNavigate('about');
           }}
-          className="font-latex text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          className="font-latex text-[21px] font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
           Imanuel Rava
         </a>
 
         <nav
           aria-label="Primary pages"
-          className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-slate-100 pt-2 dark:border-slate-800 sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0 lg:flex-nowrap"
+          className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-slate-200/70 pt-2 dark:border-slate-800 sm:order-2 sm:w-auto sm:gap-2 sm:border-t-0 sm:pt-0 lg:flex-nowrap"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -87,10 +87,10 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
                   e.preventDefault();
                   onNavigate(item.id);
                 }}
-                className={`rounded-md px-2.5 py-1.5 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                className={`relative rounded-md px-2.5 py-1.5 font-sans text-[13.5px] xl:px-3 xl:text-[14px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'font-semibold text-slate-900 after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-blue-700 dark:text-slate-100 dark:after:bg-blue-400'
+                    : 'font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
                 }`}
               >
                 {item.label}
@@ -105,12 +105,12 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-paper text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {isDark ? (
               <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
             ) : (
-              <Moon className="h-4 w-4 text-slate-700" aria-hidden="true" />
+              <Moon className="h-4 w-4 text-slate-600" aria-hidden="true" />
             )}
           </button>
 

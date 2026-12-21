@@ -15,49 +15,49 @@ const EXPERIENCE = [
     role: 'Operational Manager · Star Generation',
     year: 'Present',
     summary:
-      'Oversee daily operations, program coordination, and academic scheduling at Star Generation.',
+      'Direct day-to-day institutional operations, academic scheduling, and cross-departmental coordination across teaching, competition, and student support teams at Star Generation. Manage instructional logistics, tutor allocation, and program workflows to ensure consistent delivery across regular enrichment classes and intensive academic tracks. Partner with academic leadership, tutors, and families to refine operational standards, streamline enrollment and communication processes, and sustain high instructional quality as programs expand.',
   },
   {
     role: 'Head of Competition Department · Star Generation',
     year: '2026',
     summary:
-      'Led competition strategy, curriculum planning, and student Olympiad training within the Competition Department at Star Generation.',
+      'Directed competition strategy, Olympiad curriculum architecture, and training roadmaps for the Competition Department at Star Generation, preparing students for national and international mathematics and science contests. Oversaw the design of progressive problem sets, diagnostic mock examinations, and targeted review sessions aligned with each competition syllabus. Coordinated tutors and mentors to track student progress, maintain teaching standards across cohorts, and guide students from foundational problem solving to medal-level performance.',
   },
   {
-    role: 'Mathematics & Chemistry Olympiad Tutor',
+    role: 'Mathematics Olympiad Tutor · Star Generation',
     year: '2025–Present',
     summary:
-      'Mentor Olympiad students across international competitions: 1 Gold at IAChO 2025; 1 Absolute Winner and 1 Silver at SEAMO X 2026; 1 Gold, 4 Silver, and 8 Bronze at SEAMO 2026; and 1 Gold and 6 Bronze at AMO 2026.',
+      'Coach students in Olympiad mathematics through Star Generation, building strong analytical foundations across algebra, combinatorics, number theory, geometry, and non-routine problem solving. Design structured training modules, curated contest problem sets, and timed mock sessions tailored to the format and rigor of international mathematics competitions. Mentored students to medal-winning results, including 1 Absolute Winner and 1 Silver at SEAMO X 2026; 1 Gold, 4 Silver, and 8 Bronze at SEAMO 2026; and 1 Gold and 6 Bronze at AMO 2026.',
   },
   {
-    role: 'Chemistry IB Tutor',
+    role: 'Chemistry IB Tutor · Star Generation',
     year: '2023–Present',
     summary:
-      'Provide individualized tutoring for International Baccalaureate (IB) Chemistry students, focusing on conceptual understanding and exam readiness across standard and higher-level courses.',
+      'Provide individualized and small-group tutoring for International Baccalaureate (IB) Diploma Programme Chemistry students across Standard Level (SL) and Higher Level (HL) through Star Generation. Strengthen conceptual mastery across physical, organic, and analytical chemistry through structured topic reviews, quantitative problem solving, and past-paper analysis. Support students with Internal Assessment (IA) planning and systematic exam strategies to build lasting understanding and assessment readiness.',
   },
   {
-    role: 'Education Counselor (Hong Kong-Based Universities)',
+    role: 'Education Counselor (Hong Kong-Based Universities) · Wardaya College',
     year: '2021',
     summary:
-      'Worked with Wardaya Education Agency as a specialist counselor advising students applying to Hong Kong-based universities, supporting academic pathway selection and application preparation.',
+      'Served as a specialist education counselor affiliated with Wardaya College, advising prospective students pursuing undergraduate admission to leading Hong Kong-based universities. Guided applicants through academic pathway planning, major selection, personal statement refinement, and interview preparation tailored to Hong Kong institutional standards. Coordinated with students and families throughout the application cycle to align academic profiles with competitive admissions expectations.',
   },
   {
-    role: 'Singaporean A Level (H2) Mathematics & Chemistry Teacher',
+    role: 'Singaporean A Level (H2) Mathematics & Chemistry Tutor · Wardaya College',
     year: '2021',
     summary:
-      'Engaged by Wardaya College as a Top University Class teacher. Developed comprehensive daily problem sets and tailored curricula for Nanyang Technological University (NTU) and National University of Singapore (NUS) entrance exam preparation.',
+      'Taught in the Top University Class program at Wardaya College, preparing secondary students for Singapore-Cambridge GCE A-Level (H2) Mathematics and Chemistry as well as university entrance examinations. Developed comprehensive daily problem sets, structured lecture notes, and progressive mock tests aligned with Nanyang Technological University (NTU) and National University of Singapore (NUS) admission requirements. Mentored cohorts to sharpen analytical rigor, multi-step synthesis, and problem-solving speed under timed conditions.',
   },
   {
-    role: 'Head Tutor, International Olympiad of Metropolises',
+    role: 'Head Coach, International Olympiad of Metropolises · DKI Jakarta & Indonesia',
     year: '2019',
     summary:
-      'Provided specialized organic chemistry tutoring for the International Olympiad in Metropolises (IoM) in Moscow, Russia. Both students secured medals (one silver and one bronze).',
+      'Served as Head Coach representing DKI Jakarta and Indonesia for the International Olympiad of Metropolises (IoM) in Moscow, Russia, leading specialized organic chemistry preparation for the competing delegation. Structured intensive training sessions covering mechanistic organic chemistry, multistep synthesis, and Olympiad-level theoretical analysis ahead of the competition. Guided students through final readiness and post-session debriefs, with both coached students earning medals (one Silver and one Bronze).',
   },
   {
-    role: 'OSN Kimia & IChO Chemistry Olympiad Teacher',
+    role: 'OSN Kimia & IChO Chemistry Olympiad Tutor · SMAK 1 BPK Penabur',
     year: '2018–2020',
     summary:
-      'Guided high school students for national and international chemistry competitions, achieving 2 Silver medals at OSN Kimia 2018, 1 Gold and 1 Silver at OSN Kimia 2019, and 1 Silver medal at IChO 2020.',
+      'Led chemistry Olympiad tutoring at SMAK 1 BPK Penabur, training high school students for the National Science Olympiad (OSN Kimia) and the International Chemistry Olympiad (IChO) selection pipeline. Designed structured training curricula spanning physical, inorganic, analytical, and organic chemistry alongside intensive problem-solving workshops and diagnostic assessments. Mentored students to national and international honors, including 2 Silver medals at OSN Kimia 2018, 1 Gold and 1 Silver at OSN Kimia 2019, and 1 Silver medal at IChO 2020.',
   },
 ];
 
@@ -69,7 +69,7 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <section id="research-cv" className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
+    <section id="research-cv" className="border-b border-slate-200/90 bg-paper py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-slate-200 pb-10 dark:border-slate-800 lg:grid-cols-12 lg:items-center">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center lg:col-span-7">
@@ -263,12 +263,12 @@ export function AboutCvSection({ onNavigate }: AboutCvSectionProps) {
                     </span>
                     {onNavigate && (
                       <a
-                        href="#chemistry-tools"
+                        href="#simulation"
                         onClick={(e) => {
                           e.preventDefault();
-                          onNavigate('chemistry-tools');
+                          onNavigate('simulation');
                         }}
-                        aria-label="Open Chemistry Tools"
+                        aria-label="Open Simulation"
                         className="text-blue-700 hover:text-blue-800 dark:text-blue-400"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

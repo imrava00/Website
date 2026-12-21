@@ -270,7 +270,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div className="my-4 flex max-w-full items-center gap-2 overflow-x-hidden rounded-lg bg-slate-50/80 px-2.5 py-3.5 sm:gap-3 sm:px-5 sm:py-4 dark:bg-slate-800/70">
+    <div className="my-4.5 flex max-w-full items-center gap-2 overflow-x-hidden rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-4 sm:gap-3 sm:px-5 sm:py-4.5 dark:border-slate-800 dark:bg-slate-800/55">
       <div ref={ref} className="min-w-0 flex-1 text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
@@ -1271,7 +1271,7 @@ function ProblemClusterView({
   };
 
   return (
-    <div className="my-5 rounded-lg border border-slate-200 bg-white first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
+    <div className="my-5 rounded-lg border border-slate-200 bg-paper first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
       <div className="flex flex-wrap items-baseline gap-2 rounded-t-lg border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
         <span className="text-[13.5px] font-bold text-blue-700 dark:text-blue-400">
           Problem {problem.number ?? ''}
@@ -1283,7 +1283,7 @@ function ProblemClusterView({
         )}
       </div>
 
-      <div className="px-4 py-4 text-base leading-[1.75] text-slate-700 sm:px-6 sm:py-5 sm:text-[16.5px] dark:text-slate-300">
+      <div className="px-4 py-4 text-[16.5px] leading-[1.82] text-slate-700 sm:px-6 sm:py-5 sm:text-[17px] dark:text-slate-300">
         <BlockList nodes={problem.children} defaultRevealSolutions={defaultRevealSolutions} />
       </div>
 
@@ -1305,7 +1305,7 @@ function ProblemClusterView({
                       ? isHint
                         ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200'
                         : 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/60 dark:text-emerald-200'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                      : 'border-slate-200 bg-paper text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
                   }`}
                 >
                   {isHint ? (
@@ -1318,7 +1318,7 @@ function ProblemClusterView({
                   )}
                   <span>
                     {isOpen ? `Hide ${label}` : `Show ${label}`}
-                    {att.title ? ` — ${att.title}` : ''}
+                    {att.title ? ` · ${att.title}` : ''}
                   </span>
                   {isOpen ? (
                     <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
@@ -1336,7 +1336,7 @@ function ProblemClusterView({
             return (
               <div
                 key={`body-${idx}`}
-                className={`border-t px-4 py-4 text-base leading-[1.75] text-slate-700 last:rounded-b-lg sm:px-6 sm:py-5 sm:text-[16.5px] dark:text-slate-300 ${
+                className={`border-t px-4 py-4 text-[16.5px] leading-[1.82] text-slate-700 last:rounded-b-lg sm:px-6 sm:py-5 sm:text-[17px] dark:text-slate-300 ${
                   isHint
                     ? 'border-amber-200/70 bg-amber-50/30 dark:border-amber-800/60 dark:bg-amber-950/30'
                     : 'border-emerald-200/70 bg-emerald-50/25 dark:border-emerald-800/60 dark:bg-emerald-950/30'
@@ -1414,7 +1414,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
               {open ? `Hide ${baseLabel}` : `Show ${baseLabel}`}
               {node.title && (
                 <>
-                  {' — '}
+                  {' · '}
                   {renderInlineRichText(node.title)}
                 </>
               )}
@@ -1428,7 +1428,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
         </button>
 
         {open && (
-          <div className="border-t border-slate-200/70 px-4 py-4 text-base leading-[1.75] text-slate-700 sm:px-6 sm:py-5 sm:text-[16.5px] dark:border-slate-800 dark:text-slate-300">
+          <div className="border-t border-slate-200/70 px-4 py-4 text-[16.5px] leading-[1.82] text-slate-700 sm:px-6 sm:py-5 sm:text-[17px] dark:border-slate-800 dark:text-slate-300">
             <BlockList nodes={node.children} defaultRevealSolutions={defaultRevealSolutions} />
           </div>
         )}
@@ -1585,7 +1585,7 @@ function BlockList({
           );
         }
         if (node.type === 'list') {
-          const listClass = `${nested ? 'my-1.5 space-y-1.5' : 'my-3 space-y-2.5'} pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300 ${
+          const listClass = `${nested ? 'my-1.5 space-y-1.5' : 'my-3.5 space-y-2.5'} pl-6 text-[16.5px] leading-[1.82] text-slate-700 sm:text-[17px] dark:text-slate-300 ${
             node.ordered ? 'list-decimal' : nested ? 'list-[circle]' : 'list-disc'
           }`;
           const listChildren = node.items.map((item, itemIdx) => {
@@ -1643,7 +1643,7 @@ function BlockList({
           return (
             <div
               key={idx}
-              className="my-4 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/40"
+              className="my-4 overflow-x-auto rounded-lg border border-slate-200 bg-paper dark:border-slate-800 dark:bg-slate-900/40"
             >
               <table className="w-full min-w-[520px] border-collapse text-left text-[14px] leading-[1.6] sm:text-[14.5px]">
                 <thead>
@@ -1691,7 +1691,7 @@ function BlockList({
           );
         }
         return (
-          <p key={idx} className="my-3 text-base leading-[1.75] text-slate-700 first:mt-0 last:mb-0 sm:text-[16.5px] dark:text-slate-300">
+          <p key={idx} className="my-3.5 text-[16.5px] leading-[1.82] text-slate-700 first:mt-0 last:mb-0 sm:text-[17px] dark:text-slate-300">
             {renderInlineRichText(node.text)}
           </p>
         );

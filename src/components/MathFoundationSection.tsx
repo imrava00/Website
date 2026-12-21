@@ -437,7 +437,7 @@ export function MathFoundationSection({
           />
           <aside
             aria-label="Course syllabus navigation"
-            className="relative z-10 flex h-full w-[340px] max-w-[88vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            className="relative z-10 flex h-full w-[340px] max-w-[88vw] flex-col border-r border-slate-200 bg-paper shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="shrink-0 border-b border-slate-200 p-4 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2 pb-3">
@@ -489,7 +489,7 @@ export function MathFoundationSection({
                   onChange={(e) => setSyllabusQuery(e.target.value)}
                   placeholder="Search theorems, formulas, sections..."
                   aria-label="Filter syllabus by topic, formula, or theorem"
-                  className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+                  className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-paper focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
                 {syllabusQuery && (
                   <button
@@ -641,7 +641,7 @@ export function MathFoundationSection({
               title={stripLatex(
                 `Ch. ${activeChapterMeta.number} · § ${activeSectionMeta.sectionCode} ${activeSectionMeta.title}`
               )}
-              className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+              className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-paper px-3.5 py-2 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
             >
               <PanelLeft className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
               <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
@@ -666,7 +666,7 @@ export function MathFoundationSection({
                   onJump={jumpToElement}
                 />
               )}
-              <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <div className="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-paper dark:border-slate-800 dark:bg-slate-900">
                 <button
                   type="button"
                   disabled={!prevSection}
@@ -718,7 +718,7 @@ export function MathFoundationSection({
               : ''
           }
         >
-        <article className="w-full min-w-0 rounded-xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10 xl:px-12 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:p-0">
+        <article className="w-full min-w-0 rounded-xl border border-slate-200/90 bg-paper p-6 shadow-[0_1px_3px_rgba(30,27,24,0.04)] sm:p-9 lg:p-10 xl:px-12 dark:border-slate-800 dark:bg-slate-900 print:border-0 print:bg-white print:p-0 print:shadow-none">
             <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -2067,7 +2067,7 @@ export function MathFoundationSection({
                   type="button"
                   onClick={() => selectSection(prevSection.id)}
                   title={stripLatex(`Previous section: § ${prevSection.sectionCode} ${prevSection.title}`)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Previous (§ {prevSection.sectionCode})</span>
@@ -2081,7 +2081,7 @@ export function MathFoundationSection({
                   type="button"
                   onClick={() => selectSection(nextSection.id)}
                   title={stripLatex(`Next section: § ${nextSection.sectionCode} ${nextSection.title}`)}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <span>Next (§ {nextSection.sectionCode})</span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />

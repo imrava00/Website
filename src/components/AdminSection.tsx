@@ -17,7 +17,6 @@ import {
 import type { PageId } from '../App';
 import type {
   AdminStatusResponse,
-  ProblemSetDifficulty,
   ProblemSetDiscipline,
   ProblemSetEntry,
   ProblemSetPayload,
@@ -32,18 +31,9 @@ interface AdminSectionProps {
 }
 
 const DISCIPLINES: ProblemSetDiscipline[] = [
-  'Chemistry Olympiad',
-  'Mathematics Olympiad',
-  'Physical & Quantum',
-  'Organic & Inorganic',
-  'Theoretical Physics',
-];
-
-const DIFFICULTIES: ProblemSetDifficulty[] = [
-  'Introductory',
-  'Intermediate',
-  'Olympiad',
-  'Research',
+  'Advanced Chemistry',
+  'Advanced Physics',
+  'Advanced Mathematics',
 ];
 
 const DEFAULT_MANUSCRIPT = `\\section{Overview}
@@ -76,7 +66,7 @@ function createBlankDraft(nextCount: number): ProblemSetPayload {
     setCode: `PS-${codeNum}`,
     title: '',
     date: today,
-    discipline: 'Chemistry Olympiad',
+    discipline: 'Advanced Chemistry',
     difficulty: 'Olympiad',
     sourceNote: '',
     summary: '',
@@ -796,7 +786,7 @@ export function AdminSection({
               />
             </div>
 
-            <div className="sm:col-span-4">
+            <div className="sm:col-span-6">
               <label htmlFor="ps-discipline" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Discipline
               </label>
@@ -816,27 +806,7 @@ export function AdminSection({
               </select>
             </div>
 
-            <div className="sm:col-span-4">
-              <label htmlFor="ps-difficulty" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Difficulty
-              </label>
-              <select
-                id="ps-difficulty"
-                value={draft.difficulty}
-                onChange={(e) =>
-                  setDraft((p) => ({ ...p, difficulty: e.target.value as ProblemSetDifficulty }))
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
-              >
-                {DIFFICULTIES.map((lvl) => (
-                  <option key={lvl} value={lvl}>
-                    {lvl}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="sm:col-span-4">
+            <div className="sm:col-span-6">
               <label htmlFor="ps-status" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Visibility
               </label>

@@ -128,26 +128,18 @@ interface ChemistryToolsSectionProps {
   onNavigate: (page: PageId) => void;
 }
 
-const FEATURED_TOOL_IDS: Array<EnrichedToolEntry['id']> = [
-  'atomic-orbitals',
-  'molecular-orbitals',
-  'cyclic-voltammetry',
-];
-
 function ToolCard({
   tool,
   showChapterInKicker,
   onNavigate,
-  featured = false,
 }: {
   tool: EnrichedToolEntry;
   showChapterInKicker: boolean;
   onNavigate: (page: PageId) => void;
-  featured?: boolean;
 }) {
   const isLab = tool.category === 'lab';
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-paper transition-all duration-150 hover:border-slate-300 hover:shadow-[0_4px_14px_rgba(30,27,24,0.06)] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
       <div>
         <a
           href={`#${tool.id}`}
@@ -156,11 +148,9 @@ function ToolCard({
             onNavigate(tool.id);
           }}
           aria-label={`Open ${stripLatex(tool.title)}`}
-          className={`block overflow-hidden border-b border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/70 ${
-            featured ? 'h-36' : 'h-28'
-          }`}
+          className="block h-32 overflow-hidden border-b border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/70"
         >
-          <div className="h-full w-full transition-transform duration-200 ease-out group-hover:scale-[1.03]">
+          <div className="h-full w-full transition-transform duration-200 ease-out group-hover:scale-[1.02]">
             <ChemistryToolThumbnail toolId={tool.id} />
           </div>
         </a>
@@ -362,7 +352,7 @@ export function ChemistryToolsSection({
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const isOverview = activePage === 'chemistry-tools';
+  const isOverview = activePage === 'simulation';
   const activeIndex = CHEMISTRY_TOOLS.findIndex((t) => t.id === activePage);
   const activeTool = activeIndex >= 0 ? CHEMISTRY_TOOLS[activeIndex] : undefined;
   const prevTool =
@@ -448,15 +438,15 @@ export function ChemistryToolsSection({
           <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
               <a
-                href="#chemistry-tools"
+                href="#simulation"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('chemistry-tools');
+                  onNavigate('simulation');
                 }}
                 className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Chemistry Tools
+                Simulation
               </a>
               <span aria-hidden="true" className="hidden lg:inline shrink-0 text-slate-300 dark:text-slate-600">
                 /
@@ -483,7 +473,7 @@ export function ChemistryToolsSection({
             </div>
 
             <nav
-              aria-label="Chemistry tools switcher"
+              aria-label="Simulation switcher"
               className="flex items-center gap-1.5 self-start sm:self-auto shrink-0"
             >
               {prevTool && (
@@ -753,7 +743,7 @@ export function ChemistryToolsSection({
         <>
           <PageHeader
             kicker="Interactive Reference Suite"
-            title="Chemistry Tools"
+            title="Simulation"
             description="Interactive 3D laboratory experiments and theoretical chemistry models organized by chapter across atomic structure, bonding, and equilibria."
           />
 
@@ -762,20 +752,20 @@ export function ChemistryToolsSection({
               <div className="flex flex-wrap items-end gap-3">
                 <div className="flex w-full flex-col gap-1 sm:w-56">
                   <label
-                    htmlFor="chemistry-tools-category"
+                    htmlFor="simulation-category"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Category View
                   </label>
                   <select
-                    id="chemistry-tools-category"
+                    id="simulation-category"
                     value={categoryFilter}
                     onChange={(e) =>
                       handleCategoryChange(e.target.value as 'all' | ToolCategory)
                     }
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
-                    <option value="all">All Tools ({CHEMISTRY_TOOLS.length})</option>
+                    <option value="all">All Simulations ({CHEMISTRY_TOOLS.length})</option>
                     <option value="lab">Lab Simulation ({LAB_TOOLS.length})</option>
                     <option value="theoretical">
                       Theoretical Simulation ({THEORETICAL_TOOLS.length})
@@ -785,13 +775,13 @@ export function ChemistryToolsSection({
 
                 <div className="flex w-full flex-col gap-1 sm:w-80">
                   <label
-                    htmlFor="chemistry-tools-chapter"
+                    htmlFor="simulation-chapter"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Chapter
                   </label>
                   <select
-                    id="chemistry-tools-chapter"
+                    id="simulation-chapter"
                     value={chapterFilter}
                     onChange={(e) => setChapterFilter(e.target.value)}
                     className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
@@ -826,13 +816,13 @@ export function ChemistryToolsSection({
 
                 <div className="flex w-full flex-col gap-1 sm:w-48">
                   <label
-                    htmlFor="chemistry-tools-sort"
+                    htmlFor="simulation-sort"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
                     Sort Order
                   </label>
                   <select
-                    id="chemistry-tools-sort"
+                    id="simulation-sort"
                     value={sortOrder}
                     onChange={(e) =>
                       setSortOrder(e.target.value as 'curriculum' | 'alphabetical')
@@ -844,42 +834,6 @@ export function ChemistryToolsSection({
                   </select>
                 </div>
               </div>
-
-              {categoryFilter === 'all' &&
-                chapterFilter === 'all' &&
-                sortOrder === 'curriculum' && (
-                  <div className="mt-10 border-b border-slate-200 pb-12 dark:border-slate-800">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div>
-                        <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
-                          Featured Interactive Visualizers
-                        </p>
-                        <h2 className="mt-1 font-latex text-2xl font-bold text-slate-900 dark:text-slate-100">
-                          Flagship 3D &amp; Analytical Modules
-                        </h2>
-                      </div>
-                      <span className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
-                        {CHEMISTRY_TOOLS.length} total simulations
-                      </span>
-                    </div>
-
-                    <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
-                      {FEATURED_TOOL_IDS.map((fid) => {
-                        const tool = CHEMISTRY_TOOLS.find((t) => t.id === fid);
-                        if (!tool) return null;
-                        return (
-                          <ToolCard
-                            key={`featured-${tool.id}`}
-                            tool={tool}
-                            showChapterInKicker={false}
-                            onNavigate={onNavigate}
-                            featured
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
 
               <div className="mt-10 space-y-14">
                 {showLabSection && (

@@ -51,7 +51,7 @@ export type PageId =
   | 'math-lectures'
   | 'chemistry-lectures'
   | 'admin'
-  | 'chemistry-tools'
+  | 'simulation'
   | 'periodic-table'
   | 'atomic-orbitals'
   | 'molecular-orbitals'
@@ -91,7 +91,7 @@ const VALID_PAGES = new Set<PageId>([
   'math-lectures',
   'chemistry-lectures',
   'admin',
-  'chemistry-tools',
+  'simulation',
   'periodic-table',
   'atomic-orbitals',
   'molecular-orbitals',
@@ -193,6 +193,8 @@ function getPageFromHash(): PageId {
   const hash = (
     normalized === 'competitions'
       ? 'mentorship'
+      : normalized === 'chemistry-tools'
+      ? 'simulation'
       : normalized === 'math-foundation' ||
         normalized === 'math-lectures' ||
         normalized === 'chemistry-lectures'
@@ -222,6 +224,8 @@ export default function App() {
       const normalized = pagePart.toLowerCase();
       if (normalized === 'competitions') {
         window.history.replaceState(null, '', '#mentorship');
+      } else if (normalized === 'chemistry-tools') {
+        window.history.replaceState(null, '', '#simulation');
       } else if (normalized === 'math-foundation' || normalized === 'math-lectures') {
         const params = new URLSearchParams(query ?? '');
         params.set('subject', 'math');

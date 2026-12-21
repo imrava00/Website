@@ -9,7 +9,7 @@ export type ChemistryToolId = Exclude<
   | 'math-lectures'
   | 'chemistry-lectures'
   | 'admin'
-  | 'chemistry-tools'
+  | 'simulation'
 >;
 export type ToolCategory = 'lab' | 'theoretical';
 

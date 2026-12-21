@@ -248,7 +248,7 @@ export function CompetitionsSection() {
                     onClick={() => setDisciplineFilter(opt)}
                     className={`rounded-md px-3 py-1.5 font-sans text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white'
+                        ? 'bg-paper text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                     }`}
                   >
@@ -259,7 +259,7 @@ export function CompetitionsSection() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="mt-5 rounded-xl border border-slate-200/90 bg-paper p-5 shadow-[0_1px_3px_rgba(30,27,24,0.04)] sm:p-6 dark:border-slate-800 dark:bg-slate-900">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
               <div>
                 <p className="font-sans text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -391,7 +391,7 @@ export function CompetitionsSection() {
             </div>
           </div>
 
-          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200/90 bg-paper shadow-[0_1px_3px_rgba(30,27,24,0.04)] dark:border-slate-800 dark:bg-slate-900">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 font-sans text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
@@ -492,7 +492,7 @@ export function CompetitionsSection() {
                 id="comp-track-filter"
                 value={selectedTrack}
                 onChange={(e) => setSelectedTrack(e.target.value as TrackFilterId)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-sans text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
+                className="w-full rounded-lg border border-slate-300 bg-paper px-3 py-2 font-sans text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
               >
                 {FILTER_TABS.map((tab) => (
                   <option key={tab.id} value={tab.id}>
@@ -507,7 +507,7 @@ export function CompetitionsSection() {
             {filteredPrograms.map((program) => (
               <article
                 key={program.id}
-                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl border border-slate-200/90 bg-paper p-5 shadow-[0_1px_3px_rgba(30,27,24,0.04)] dark:border-slate-800 dark:bg-slate-900"
               >
                 <p className="font-sans text-xs font-medium text-blue-700 dark:text-blue-400">
                   {program.trackLabel}
@@ -534,7 +534,7 @@ export function CompetitionsSection() {
             {MENTORSHIP_PILLARS.map((pillar) => (
               <div
                 key={pillar.index}
-                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl border border-slate-200/90 bg-paper p-5 shadow-[0_1px_3px_rgba(30,27,24,0.04)] dark:border-slate-800 dark:bg-slate-900"
               >
                 <p className="font-mono text-xs font-semibold text-blue-700 tabular-nums dark:text-blue-400">
                   {pillar.index}

@@ -7,11 +7,9 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { SEED_PROBLEM_SETS } from '../src/data/seedProblemSets.js';
 
 type ProblemSetDiscipline =
-  | 'Chemistry Olympiad'
-  | 'Mathematics Olympiad'
-  | 'Physical & Quantum'
-  | 'Organic & Inorganic'
-  | 'Theoretical Physics';
+  | 'Advanced Chemistry'
+  | 'Advanced Physics'
+  | 'Advanced Mathematics';
 
 type ProblemSetDifficulty = 'Introductory' | 'Intermediate' | 'Olympiad' | 'Research';
 type ProblemSetStatus = 'draft' | 'published';
@@ -39,12 +37,24 @@ interface StoredAdminCredential {
 }
 
 const VALID_DISCIPLINES = new Set<ProblemSetDiscipline>([
-  'Chemistry Olympiad',
-  'Mathematics Olympiad',
-  'Physical & Quantum',
-  'Organic & Inorganic',
-  'Theoretical Physics',
+  'Advanced Chemistry',
+  'Advanced Physics',
+  'Advanced Mathematics',
 ]);
+
+function normalizeDiscipline(raw: unknown): ProblemSetDiscipline {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (value === 'Advanced Chemistry' || value === 'Advanced Physics' || value === 'Advanced Mathematics') {
+    return value;
+  }
+  if (value === 'Theoretical Physics' || value === 'Physics') {
+    return 'Advanced Physics';
+  }
+  if (value === 'Mathematics Olympiad' || value === 'Mathematics') {
+    return 'Advanced Mathematics';
+  }
+  return 'Advanced Chemistry';
+}
 
 const VALID_DIFFICULTIES = new Set<ProblemSetDifficulty>([
   'Introductory',
@@ -178,7 +188,7 @@ function rowToProblemSet(row: Record<string, unknown>): ProblemSetRecord {
     setCode: String(row.set_code),
     title: String(row.title),
     date: String(row.set_date),
-    discipline: String(row.discipline) as ProblemSetDiscipline,
+    discipline: normalizeDiscipline(row.discipline),
     difficulty: String(row.difficulty) as ProblemSetDifficulty,
     sourceNote: String(row.source_note ?? ''),
     summary: String(row.summary),
@@ -620,6 +630,34 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
       ON CONFLICT (key) DO NOTHING
     `;
   }
+
+  const metaV14 = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v14'`;
+  if (metaV14.length === 0) {
+    const nowIso = new Date().toISOString();
+    await sql`
+      UPDATE problem_sets
+      SET discipline = 'Advanced Chemistry',
+          updated_at = ${nowIso}
+      WHERE discipline IN ('Chemistry Olympiad', 'Physical & Quantum', 'Organic & Inorganic')
+    `;
+    await sql`
+      UPDATE problem_sets
+      SET discipline = 'Advanced Physics',
+          updated_at = ${nowIso}
+      WHERE discipline IN ('Theoretical Physics', 'Physics')
+    `;
+    await sql`
+      UPDATE problem_sets
+      SET discipline = 'Advanced Mathematics',
+          updated_at = ${nowIso}
+      WHERE discipline IN ('Mathematics Olympiad', 'Mathematics')
+    `;
+    await sql`
+      INSERT INTO app_settings (key, value, updated_at)
+      VALUES ('problem_sets_seeded_v14', '{"seeded":true}'::jsonb, ${nowIso})
+      ON CONFLICT (key) DO NOTHING
+    `;
+  }
 }
 
 async function loadProblemSets(): Promise<ProblemSetRecord[]> {
@@ -644,7 +682,11 @@ async function loadProblemSets(): Promise<ProblemSetRecord[]> {
     }
     const raw = fs.readFileSync(PROBLEM_SETS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as ProblemSetRecord[]) : [...SEED_PROBLEM_SETS];
+    if (!Array.isArray(parsed)) return [...SEED_PROBLEM_SETS];
+    return (parsed as ProblemSetRecord[]).map((item) => ({
+      ...item,
+      discipline: normalizeDiscipline(item.discipline),
+    }));
   } catch {
     return [...SEED_PROBLEM_SETS];
   }

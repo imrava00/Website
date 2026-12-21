@@ -1,9 +1,7 @@
 export type ProblemSetDiscipline =
-  | 'Chemistry Olympiad'
-  | 'Mathematics Olympiad'
-  | 'Physical & Quantum'
-  | 'Organic & Inorganic'
-  | 'Theoretical Physics';
+  | 'Advanced Chemistry'
+  | 'Advanced Physics'
+  | 'Advanced Mathematics';
 
 export type ProblemSetDifficulty = 'Introductory' | 'Intermediate' | 'Olympiad' | 'Research';
 

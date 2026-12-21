@@ -106,47 +106,87 @@
 }
 
 @theme {
-  --font-serif: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Source Serif 4", "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "CMU Typewriter Text", "KaTeX_Typewriter", ui-monospace, SFMono-Regular, monospace;
-  --font-latex: "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-latex: "Source Serif 4", "CMU Serif", "KaTeX_Main", Georgia, Cambria, "Times New Roman", serif;
   --font-latex-math: "KaTeX_Math", "CMU Serif", "KaTeX_Main", Georgia, serif;
-  --font-latex-tt: "JetBrains Mono", "CMU Typewriter Text", "KaTeX_Typewriter", ui-monospace, SFMono-Regular, monospace;
+  --font-latex-tt: "CMU Typewriter Text", "KaTeX_Typewriter", ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm Archival Paper & Stone Charcoal Neutrals (<4% warm tint, zero harsh glare) */
+  --color-paper: #fdfbf7;
+  --color-slate-50: #f7f4ee;
+  --color-slate-100: #efeae0;
+  --color-slate-200: #e2dbd0;
+  --color-slate-300: #cfc6b8;
+  --color-slate-400: #998f82;
+  --color-slate-500: #6b6359;
+  --color-slate-600: #524b43;
+  --color-slate-700: #3d3731;
+  --color-slate-800: #2b2723;
+  --color-slate-900: #1e1b18;
+  --color-slate-950: #141210;
+
+  /* Calmer Academic Sapphire & Botanical Forest Accents */
+  --color-blue-50: #f0f4fa;
+  --color-blue-100: #dfe8f5;
+  --color-blue-200: #c1d3ec;
+  --color-blue-300: #95b5df;
+  --color-blue-400: #6c98d4;
+  --color-blue-500: #3d72bd;
+  --color-blue-600: #265ca8;
+  --color-blue-700: #1e4b8f;
+  --color-blue-800: #193e75;
+  --color-blue-900: #17335c;
+  --color-blue-950: #10213d;
+
+  --color-emerald-50: #eef7f3;
+  --color-emerald-100: #d6ede4;
+  --color-emerald-200: #b0dccb;
+  --color-emerald-300: #7dc4ab;
+  --color-emerald-400: #4ba989;
+  --color-emerald-500: #2a8c6d;
+  --color-emerald-600: #1e785c;
+  --color-emerald-700: #17624b;
+  --color-emerald-800: #134e3c;
+  --color-emerald-900: #114032;
+  --color-emerald-950: #09261d;
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --diagram-ink: #0f172a;
-    --diagram-ink-soft: #334155;
-    --diagram-muted: #64748b;
-    --diagram-faint: #94a3b8;
-    --diagram-border: #cbd5e1;
-    --diagram-grid: rgba(148, 163, 184, 0.25);
-    --diagram-surface: #ffffff;
-    --diagram-surface-alt: #f8fafc;
-    --diagram-blue: #1d4ed8;
-    --diagram-rose: #be123c;
-    --diagram-emerald: #047857;
-    --diagram-amber: #b45309;
-    --diagram-violet: #6d28d9;
+    --navbar-height: 4rem;
+    --diagram-ink: #1e1b18;
+    --diagram-ink-soft: #3d3731;
+    --diagram-muted: #6b6359;
+    --diagram-faint: #998f82;
+    --diagram-border: #cfc6b8;
+    --diagram-grid: rgba(153, 143, 130, 0.24);
+    --diagram-surface: #fdfbf7;
+    --diagram-surface-alt: #f7f4ee;
+    --diagram-blue: #1e4b8f;
+    --diagram-rose: #b8334a;
+    --diagram-emerald: #17624b;
+    --diagram-amber: #a85513;
+    --diagram-violet: #663c9e;
   }
 
   .dark {
     color-scheme: dark;
-    --diagram-ink: #e2e8f0;
-    --diagram-ink-soft: #cbd5e1;
-    --diagram-muted: #94a3b8;
-    --diagram-faint: #64748b;
-    --diagram-border: #334155;
-    --diagram-grid: rgba(148, 163, 184, 0.16);
-    --diagram-surface: #0f172a;
-    --diagram-surface-alt: #1e293b;
-    --diagram-blue: #60a5fa;
-    --diagram-rose: #fb7185;
-    --diagram-emerald: #34d399;
-    --diagram-amber: #fbbf24;
-    --diagram-violet: #a78bfa;
+    --diagram-ink: #efeae0;
+    --diagram-ink-soft: #d5cdc0;
+    --diagram-muted: #998f82;
+    --diagram-faint: #6b6359;
+    --diagram-border: #3d3731;
+    --diagram-grid: rgba(153, 143, 130, 0.16);
+    --diagram-surface: #1e1b18;
+    --diagram-surface-alt: #2b2723;
+    --diagram-blue: #7ca8e6;
+    --diagram-rose: #f08497;
+    --diagram-emerald: #5ac49e;
+    --diagram-amber: #eab364;
+    --diagram-violet: #b69ae0;
   }
 
   html {
@@ -177,6 +217,7 @@
   h3,
   h4 {
     font-family: var(--font-latex);
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
 
@@ -184,15 +225,22 @@
   pre,
   kbd,
   samp {
-    font-family: var(--font-mono);
+    font-family: var(--font-latex-tt);
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
   }
 
   .font-latex {
     font-family: var(--font-latex);
+    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
   }
 
@@ -208,24 +256,25 @@
 
   .academic-prose {
     font-family: var(--font-latex);
+    font-optical-sizing: auto;
   }
 
   .dark body {
-    letter-spacing: 0.005em;
+    letter-spacing: 0.006em;
   }
 
   .katex {
-    font-size: 1.03em;
+    font-size: 1.01em;
   }
 
   .katex-display {
-    margin: 0.2rem 0;
+    margin: 0.25rem 0;
     overflow: visible;
     max-width: 100%;
   }
 
   .katex-display > .katex {
-    font-size: 1.08em;
+    font-size: 1.07em;
     white-space: normal;
     max-width: 100%;
   }
@@ -254,7 +303,7 @@
 
   @media (max-width: 640px) {
     .katex-display > .katex {
-      font-size: clamp(0.86em, 3.6vw, 1.05em);
+      font-size: clamp(0.86em, 3.6vw, 1.04em);
     }
   }
 }

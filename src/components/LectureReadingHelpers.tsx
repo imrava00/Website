@@ -145,7 +145,7 @@ export function LectureOutlineRail({
       aria-label="On this page"
       className="hidden xl:block xl:sticky xl:top-[calc(var(--navbar-height,4rem)+4.5rem)] xl:self-start print:hidden"
     >
-      <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-slate-200/90 bg-paper p-4 shadow-[0_1px_3px_rgba(30,27,24,0.04)] dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
           <p className="font-sans text-xs font-semibold text-slate-900 dark:text-slate-100">
             On This Page
@@ -265,7 +265,7 @@ export function StickyOutlineDropdown({
         className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-sans text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           open
             ? activeBtn
-            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800'
+            : 'border-slate-200 bg-paper text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800'
         }`}
       >
         <List className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -279,7 +279,7 @@ export function StickyOutlineDropdown({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-3.5 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+          className="absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-paper p-3.5 shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
             <p className="font-sans text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -395,7 +395,7 @@ export function ExpandableVisualFrame({
           if (e.target === e.currentTarget) setExpanded(false);
         }}
       >
-        <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-paper shadow-2xl dark:border-slate-700 dark:bg-slate-900">
           <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
             <div className="min-w-0">
               <p className={`font-mono text-[11px] font-semibold ${accentText}`}>
@@ -452,7 +452,7 @@ export function ExpandableVisualFrame({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 font-sans text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700 print:hidden"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-2.5 font-sans text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700 print:hidden"
         >
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
           Expand View

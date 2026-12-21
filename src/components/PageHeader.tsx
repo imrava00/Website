@@ -13,7 +13,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section
-      className={`border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900${
+      className={`border-b border-slate-200/90 bg-paper dark:border-slate-800 dark:bg-slate-900${
         printHidden ? ' print:hidden' : ''
       }`}
     >
@@ -25,7 +25,7 @@ export function PageHeader({
           <h1 className="mt-1.5 font-latex text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
             {title}
           </h1>
-          <p className="mt-3 font-latex text-[15.5px] leading-[1.65] text-slate-600 sm:min-h-[3.5rem] sm:text-[17px] dark:text-slate-300">
+          <p className="mt-3 font-latex text-[16px] leading-[1.72] text-slate-600 sm:min-h-[3.5rem] sm:text-[17.5px] dark:text-slate-300">
             {description}
           </p>
         </div>
