@@ -420,11 +420,17 @@ export function PeriodicTableSection() {
                       } ${!isMatch ? 'opacity-20' : 'opacity-100'}`}
                     >
                       <div className="flex items-baseline justify-between gap-0.5">
-                        <span className="font-latex text-[11px] leading-none font-medium tabular-nums opacity-85">
+                        <span
+                          translate="no"
+                          className="notranslate font-latex text-[11px] leading-none font-medium tabular-nums opacity-85"
+                        >
                           {el.number}
                         </span>
                       </div>
-                      <div className="font-sans text-sm font-bold leading-tight tracking-tight sm:text-[15px]">
+                      <div
+                        translate="no"
+                        className="notranslate font-sans text-sm font-bold leading-tight tracking-tight sm:text-[15px]"
+                      >
                         {el.symbol}
                       </div>
                       <div
@@ -497,7 +503,8 @@ export function PeriodicTableSection() {
           <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center dark:border-slate-800">
             <div className="flex items-center gap-5">
               <div
-                className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl border ${
+                translate="no"
+                className={`notranslate flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl border ${
                   CATEGORY_META[selectedElement.category].bgClass
                 } ${CATEGORY_META[selectedElement.category].borderClass} ${
                   CATEGORY_META[selectedElement.category].textClass

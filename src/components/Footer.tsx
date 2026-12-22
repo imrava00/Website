@@ -1,17 +1,31 @@
 import { KatexInline } from './KatexInline';
 import { VisitorWorldMap } from './VisitorWorldMap';
+import { useLanguage } from '../utils/language';
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950 print:hidden">
+    <footer
+      translate="no"
+      className="notranslate border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950 print:hidden"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <VisitorWorldMap />
 
         <div className="mt-8 flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 dark:border-slate-800 md:flex-row md:items-center">
           <div>
-            <p className="font-latex text-xl font-bold text-slate-900 dark:text-slate-100">Imanuel Rava</p>
+            <p className="inline-flex items-center gap-2 font-latex text-xl font-bold text-slate-900 dark:text-slate-100">
+              <img
+                src="/assets/aistudio/image_cf234f6f.png"
+                alt=""
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 object-contain"
+              />
+              <span>Imanuel Rava</span>
+            </p>
             <p className="mt-1 text-[15px] text-slate-600 dark:text-slate-400">
-              North Jakarta, Indonesia ·{' '}
+              {t('North Jakarta, Indonesia', 'Jakarta Utara, Indonesia')} ·{' '}
               <a
                 href="mailto:imanuelrava790@gmail.com"
                 className="text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"

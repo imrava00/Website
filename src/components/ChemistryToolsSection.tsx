@@ -28,6 +28,11 @@ import {
 } from '../data/chemistryCurriculum';
 import { KatexProse } from './KatexInline';
 import { ChemistryToolThumbnail } from './ChemistryToolThumbnail';
+import { useLanguage } from '../utils/language';
+import {
+  SIMULATION_CHAPTERS_ID,
+  SIMULATION_TOOLS_ID,
+} from '../data/idCatalogTranslations';
 
 const AtomicOrbitalsSection = lazy(() =>
   import('./AtomicOrbitalsSection').then((m) => ({ default: m.AtomicOrbitalsSection }))
@@ -137,6 +142,7 @@ function ToolCard({
   showChapterInKicker: boolean;
   onNavigate: (page: PageId) => void;
 }) {
+  const { t } = useLanguage();
   const isLab = tool.category === 'lab';
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-paper transition-all duration-150 hover:border-slate-300 hover:shadow-[0_4px_14px_rgba(30,27,24,0.06)] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
@@ -147,7 +153,7 @@ function ToolCard({
             e.preventDefault();
             onNavigate(tool.id);
           }}
-          aria-label={`Open ${stripLatex(tool.title)}`}
+          aria-label={t(`Open ${stripLatex(tool.title)}`, `Buka ${stripLatex(tool.title)}`)}
           className="block h-32 overflow-hidden border-b border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/70"
         >
           <div className="h-full w-full transition-transform duration-200 ease-out group-hover:scale-[1.02]">
@@ -167,7 +173,7 @@ function ToolCard({
             </span>
             {showChapterInKicker ? (
               <span>
-                Chapter {tool.chapterNumber}: {tool.chapterTitle}
+                {t('Chapter', 'Bab')} {tool.chapterNumber}: {tool.chapterTitle}
               </span>
             ) : (
               <KatexProse text={tool.sublabel} />
@@ -230,6 +236,7 @@ function CategoryOverviewSection({
   sortOrder: 'curriculum' | 'alphabetical';
   onNavigate: (page: PageId) => void;
 }) {
+  const { isId, t } = useLanguage();
   const isLab = category === 'lab';
   const filteredTools = useMemo(() => {
     const base =
@@ -274,7 +281,8 @@ function CategoryOverviewSection({
             isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
           }`}
         >
-          {filteredTools.length} {filteredTools.length === 1 ? 'Module' : 'Modules'}
+          {filteredTools.length}{' '}
+          {isId ? 'Modul' : filteredTools.length === 1 ? 'Module' : 'Modules'}
         </span>
       </div>
 
@@ -293,7 +301,7 @@ function CategoryOverviewSection({
                           isLab ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
                         }`}
                       >
-                        Chapter {chapter.chapterNumber}
+                        {t('Chapter', 'Bab')} {chapter.chapterNumber}
                       </span>
                       <span aria-hidden="true" className="mr-2 text-slate-300 dark:text-slate-600">
                         ·
@@ -305,7 +313,8 @@ function CategoryOverviewSection({
                     </p>
                   </div>
                   <span className="font-mono text-[11px] font-medium text-slate-500 tabular-nums shrink-0 dark:text-slate-400">
-                    {chapterTools.length} {chapterTools.length === 1 ? 'Module' : 'Modules'}
+                    {chapterTools.length}{' '}
+                    {isId ? 'Modul' : chapterTools.length === 1 ? 'Module' : 'Modules'}
                   </span>
                 </div>
 
@@ -343,6 +352,7 @@ export function ChemistryToolsSection({
   activePage,
   onNavigate,
 }: ChemistryToolsSectionProps) {
+  const { isId, t } = useLanguage();
   const [categoryFilter, setCategoryFilter] = useState<'all' | ToolCategory>('all');
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [sortOrder, setSortOrder] = useState<'curriculum' | 'alphabetical'>('curriculum');
@@ -352,15 +362,55 @@ export function ChemistryToolsSection({
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
+  const localizeChapter = (ch: ChapterDefinition): ChapterDefinition => {
+    if (!isId) return ch;
+    const idMeta = SIMULATION_CHAPTERS_ID[ch.id];
+    return idMeta ? { ...ch, title: idMeta.title, learningFocus: idMeta.learningFocus } : ch;
+  };
+
+  const localizeTool = (tool: EnrichedToolEntry): EnrichedToolEntry => {
+    if (!isId) return tool;
+    const idTool = SIMULATION_TOOLS_ID[tool.id];
+    const idCh = SIMULATION_CHAPTERS_ID[tool.chapterId];
+    const moduleCode = tool.moduleCode.replace(/^Theory\b/, 'Teori');
+    return {
+      ...tool,
+      moduleCode,
+      sublabel: idTool?.sublabel ?? tool.sublabel,
+      title: idTool?.title ?? tool.title,
+      scopeMeta: idTool?.scopeMeta ?? tool.scopeMeta,
+      description: idTool?.description ?? tool.description,
+      ctaLabel: idTool?.ctaLabel ?? tool.ctaLabel,
+      chapterTitle: idCh?.title ?? tool.chapterTitle,
+      chapterLearningFocus: idCh?.learningFocus ?? tool.chapterLearningFocus,
+    };
+  };
+
+  const localizedLabChapters = useMemo(() => LAB_CHAPTERS.map(localizeChapter), [isId]);
+  const localizedTheoreticalChapters = useMemo(
+    () => THEORETICAL_CHAPTERS.map(localizeChapter),
+    [isId]
+  );
+  const localizedAllChapters = useMemo(
+    () => [...localizedLabChapters, ...localizedTheoreticalChapters],
+    [localizedLabChapters, localizedTheoreticalChapters]
+  );
+  const localizedLabTools = useMemo(() => LAB_TOOLS.map(localizeTool), [isId]);
+  const localizedTheoreticalTools = useMemo(() => THEORETICAL_TOOLS.map(localizeTool), [isId]);
+  const localizedAllTools = useMemo(
+    () => [...localizedLabTools, ...localizedTheoreticalTools],
+    [localizedLabTools, localizedTheoreticalTools]
+  );
+
   const isOverview = activePage === 'simulation';
-  const activeIndex = CHEMISTRY_TOOLS.findIndex((t) => t.id === activePage);
-  const activeTool = activeIndex >= 0 ? CHEMISTRY_TOOLS[activeIndex] : undefined;
+  const activeIndex = localizedAllTools.findIndex((tool) => tool.id === activePage);
+  const activeTool = activeIndex >= 0 ? localizedAllTools[activeIndex] : undefined;
   const prevTool =
     activeIndex >= 0
-      ? CHEMISTRY_TOOLS[(activeIndex - 1 + CHEMISTRY_TOOLS.length) % CHEMISTRY_TOOLS.length]
+      ? localizedAllTools[(activeIndex - 1 + localizedAllTools.length) % localizedAllTools.length]
       : undefined;
   const nextTool =
-    activeIndex >= 0 ? CHEMISTRY_TOOLS[(activeIndex + 1) % CHEMISTRY_TOOLS.length] : undefined;
+    activeIndex >= 0 ? localizedAllTools[(activeIndex + 1) % localizedAllTools.length] : undefined;
 
   useEffect(() => {
     setSwitcherOpen(false);
@@ -391,10 +441,10 @@ export function ChemistryToolsSection({
   }, [switcherOpen]);
 
   const availableChapters = useMemo(() => {
-    if (categoryFilter === 'lab') return LAB_CHAPTERS;
-    if (categoryFilter === 'theoretical') return THEORETICAL_CHAPTERS;
-    return ALL_CHAPTERS;
-  }, [categoryFilter]);
+    if (categoryFilter === 'lab') return localizedLabChapters;
+    if (categoryFilter === 'theoretical') return localizedTheoreticalChapters;
+    return localizedAllChapters;
+  }, [categoryFilter, localizedLabChapters, localizedTheoreticalChapters, localizedAllChapters]);
 
   const handleCategoryChange = (nextCategory: 'all' | ToolCategory) => {
     setCategoryFilter(nextCategory);
@@ -434,7 +484,10 @@ export function ChemistryToolsSection({
   return (
     <div className="bg-slate-50 dark:bg-slate-950">
       {!isOverview && activeTool && (
-        <div className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div
+          translate="no"
+          className="notranslate border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+        >
           <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
               <a
@@ -446,7 +499,7 @@ export function ChemistryToolsSection({
                 className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Simulation
+                {t('Simulation', 'Simulasi')}
               </a>
               <span aria-hidden="true" className="hidden lg:inline shrink-0 text-slate-300 dark:text-slate-600">
                 /
@@ -456,13 +509,15 @@ export function ChemistryToolsSection({
                   activeTool.category === 'lab' ? 'text-emerald-700 dark:text-emerald-400' : 'text-blue-700 dark:text-blue-400'
                 }`}
               >
-                {activeTool.category === 'lab' ? 'Lab Simulation' : 'Theoretical Simulation'}
+                {activeTool.category === 'lab'
+                  ? t('Lab Simulation', 'Simulasi Laboratorium')
+                  : t('Theoretical Simulation', 'Simulasi Teoretis')}
               </span>
               <span aria-hidden="true" className="hidden md:inline shrink-0 text-slate-300 dark:text-slate-600">
                 /
               </span>
               <span className="hidden md:inline truncate max-w-[240px] text-slate-500 dark:text-slate-400">
-                Chapter {activeTool.chapterNumber}: {activeTool.chapterTitle}
+                {t('Chapter', 'Bab')} {activeTool.chapterNumber}: {activeTool.chapterTitle}
               </span>
               <span aria-hidden="true" className="shrink-0 text-slate-300 dark:text-slate-600">
                 /
@@ -473,15 +528,21 @@ export function ChemistryToolsSection({
             </div>
 
             <nav
-              aria-label="Simulation switcher"
+              aria-label={t('Simulation switcher', 'Pengalih simulasi')}
               className="flex items-center gap-1.5 self-start sm:self-auto shrink-0"
             >
               {prevTool && (
                 <button
                   type="button"
                   onClick={() => onNavigate(prevTool.id)}
-                  aria-label={`Previous tool: ${stripLatex(prevTool.title)}`}
-                  title={`Previous: ${stripLatex(prevTool.title)}`}
+                  aria-label={t(
+                    `Previous tool: ${stripLatex(prevTool.title)}`,
+                    `Simulasi sebelumnya: ${stripLatex(prevTool.title)}`
+                  )}
+                  title={t(
+                    `Previous: ${stripLatex(prevTool.title)}`,
+                    `Sebelumnya: ${stripLatex(prevTool.title)}`
+                  )}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -544,14 +605,17 @@ export function ChemistryToolsSection({
                           type="text"
                           value={switcherQuery}
                           onChange={(e) => setSwitcherQuery(e.target.value)}
-                          placeholder="Filter experiments, chapters, or topics..."
+                          placeholder={t(
+                            'Filter experiments, chapters, or topics...',
+                            'Cari eksperimen, bab, atau topik...'
+                          )}
                           className="h-8 w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-7 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-950"
                         />
                         {switcherQuery && (
                           <button
                             type="button"
                             onClick={() => setSwitcherQuery('')}
-                            aria-label="Clear filter"
+                            aria-label={t('Clear filter', 'Hapus pencarian')}
                             className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
                           >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -560,13 +624,13 @@ export function ChemistryToolsSection({
                       </div>
 
                       <select
-                        aria-label="Filter mobile tool directory group"
+                        aria-label={t('Filter mobile tool directory group', 'Saring kategori simulasi')}
                         value={mobileGroupTab}
                         onChange={(e) => setMobileGroupTab(e.target.value as ToolCategory)}
                         className="h-8 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:bg-white focus:outline-none cursor-pointer sm:hidden dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       >
-                        <option value="lab">Labs ({LAB_TOOLS.length})</option>
-                        <option value="theoretical">Theory ({THEORETICAL_TOOLS.length})</option>
+                        <option value="lab">{t('Labs', 'Lab')} ({LAB_TOOLS.length})</option>
+                        <option value="theoretical">{t('Theory', 'Teori')} ({THEORETICAL_TOOLS.length})</option>
                       </select>
                     </div>
 
@@ -579,20 +643,20 @@ export function ChemistryToolsSection({
                         <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                           <span className="inline-flex items-center gap-1.5">
                             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                            Lab Simulation
+                            {t('Lab Simulation', 'Simulasi Laboratorium')}
                           </span>
                           <span className="font-mono tabular-nums">{LAB_TOOLS.length}</span>
                         </div>
                         <div className="space-y-2.5">
-                          {LAB_CHAPTERS.map((chapter) => {
-                            const chapterTools = LAB_TOOLS.filter(
-                              (t) => t.chapterId === chapter.id && matchesQuery(t)
+                          {localizedLabChapters.map((chapter) => {
+                            const chapterTools = localizedLabTools.filter(
+                              (tool) => tool.chapterId === chapter.id && matchesQuery(tool)
                             );
                             if (chapterTools.length === 0) return null;
                             return (
                               <div key={chapter.id}>
                                 <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                                  Ch. {chapter.chapterNumber} · {chapter.title}
+                                  {t('Ch.', 'Bab')} {chapter.chapterNumber} · {chapter.title}
                                 </p>
                                 <div className="space-y-0.5">
                                   {chapterTools.map((tool) => {
@@ -649,22 +713,22 @@ export function ChemistryToolsSection({
                         <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-blue-700 dark:text-blue-400">
                           <span className="inline-flex items-center gap-1.5">
                             <Atom className="h-3.5 w-3.5" aria-hidden="true" />
-                            Theoretical Simulation
+                            {t('Theoretical Simulation', 'Simulasi Teoretis')}
                           </span>
                           <span className="font-mono tabular-nums">
                             {THEORETICAL_TOOLS.length}
                           </span>
                         </div>
                         <div className="space-y-2.5">
-                          {THEORETICAL_CHAPTERS.map((chapter) => {
-                            const chapterTools = THEORETICAL_TOOLS.filter(
-                              (t) => t.chapterId === chapter.id && matchesQuery(t)
+                          {localizedTheoreticalChapters.map((chapter) => {
+                            const chapterTools = localizedTheoreticalTools.filter(
+                              (tool) => tool.chapterId === chapter.id && matchesQuery(tool)
                             );
                             if (chapterTools.length === 0) return null;
                             return (
                               <div key={chapter.id}>
                                 <p className="px-2 pb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                                  Ch. {chapter.chapterNumber} · {chapter.title}
+                                  {t('Ch.', 'Bab')} {chapter.chapterNumber} · {chapter.title}
                                 </p>
                                 <div className="space-y-0.5">
                                   {chapterTools.map((tool) => {
@@ -713,10 +777,13 @@ export function ChemistryToolsSection({
                     </div>
 
                     {normalizedQuery &&
-                      !LAB_TOOLS.some(matchesQuery) &&
-                      !THEORETICAL_TOOLS.some(matchesQuery) && (
+                      !localizedLabTools.some(matchesQuery) &&
+                      !localizedTheoreticalTools.some(matchesQuery) && (
                         <p className="py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-                          No experiments match &ldquo;{switcherQuery}&rdquo;.
+                          {t(
+                            `No experiments match "${switcherQuery}".`,
+                            `Tidak ada simulasi yang cocok dengan "${switcherQuery}".`
+                          )}
                         </p>
                       )}
                   </div>
@@ -727,8 +794,14 @@ export function ChemistryToolsSection({
                 <button
                   type="button"
                   onClick={() => onNavigate(nextTool.id)}
-                  aria-label={`Next tool: ${stripLatex(nextTool.title)}`}
-                  title={`Next: ${stripLatex(nextTool.title)}`}
+                  aria-label={t(
+                    `Next tool: ${stripLatex(nextTool.title)}`,
+                    `Simulasi berikutnya: ${stripLatex(nextTool.title)}`
+                  )}
+                  title={t(
+                    `Next: ${stripLatex(nextTool.title)}`,
+                    `Berikutnya: ${stripLatex(nextTool.title)}`
+                  )}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -740,11 +813,14 @@ export function ChemistryToolsSection({
       )}
 
       {isOverview ? (
-        <>
+        <div translate="no" className="notranslate">
           <PageHeader
-            kicker="Interactive Reference Suite"
-            title="Simulation"
-            description="Interactive 3D laboratory experiments and theoretical chemistry models organized by chapter across atomic structure, bonding, and equilibria."
+            kicker={t('Interactive Reference Suite', 'Koleksi Referensi Interaktif')}
+            title={t('Simulation', 'Simulasi')}
+            description={t(
+              'Interactive 3D laboratory experiments and theoretical chemistry models organized by chapter across atomic structure, bonding, and equilibria.',
+              'Eksperimen laboratorium 3D interaktif dan model kimia teoretis yang disusun per bab, mencakup struktur atom, ikatan kimia, hingga kesetimbangan.'
+            )}
           />
 
           <section className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12 dark:border-slate-800 dark:bg-slate-950">
@@ -755,7 +831,7 @@ export function ChemistryToolsSection({
                     htmlFor="simulation-category"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
-                    Category View
+                    {t('Category View', 'Kategori')}
                   </label>
                   <select
                     id="simulation-category"
@@ -765,10 +841,14 @@ export function ChemistryToolsSection({
                     }
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
-                    <option value="all">All Simulations ({CHEMISTRY_TOOLS.length})</option>
-                    <option value="lab">Lab Simulation ({LAB_TOOLS.length})</option>
+                    <option value="all">
+                      {t('All Simulations', 'Semua Simulasi')} ({CHEMISTRY_TOOLS.length})
+                    </option>
+                    <option value="lab">
+                      {t('Lab Simulation', 'Simulasi Laboratorium')} ({LAB_TOOLS.length})
+                    </option>
                     <option value="theoretical">
-                      Theoretical Simulation ({THEORETICAL_TOOLS.length})
+                      {t('Theoretical Simulation', 'Simulasi Teoretis')} ({THEORETICAL_TOOLS.length})
                     </option>
                   </select>
                 </div>
@@ -778,7 +858,7 @@ export function ChemistryToolsSection({
                     htmlFor="simulation-chapter"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
-                    Chapter
+                    {t('Chapter', 'Bab')}
                   </label>
                   <select
                     id="simulation-chapter"
@@ -786,20 +866,20 @@ export function ChemistryToolsSection({
                     onChange={(e) => setChapterFilter(e.target.value)}
                     className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
-                    <option value="all">All Chapters</option>
+                    <option value="all">{t('All Chapters', 'Semua Bab')}</option>
                     {categoryFilter === 'all' ? (
                       <>
-                        <optgroup label="Lab Simulation">
-                          {LAB_CHAPTERS.map((ch) => (
+                        <optgroup label={t('Lab Simulation', 'Simulasi Laboratorium')}>
+                          {localizedLabChapters.map((ch) => (
                             <option key={ch.id} value={ch.id}>
-                              Ch. {ch.chapterNumber} · {ch.title}
+                              {t('Ch.', 'Bab')} {ch.chapterNumber} · {ch.title}
                             </option>
                           ))}
                         </optgroup>
-                        <optgroup label="Theoretical Simulation">
-                          {THEORETICAL_CHAPTERS.map((ch) => (
+                        <optgroup label={t('Theoretical Simulation', 'Simulasi Teoretis')}>
+                          {localizedTheoreticalChapters.map((ch) => (
                             <option key={ch.id} value={ch.id}>
-                              Ch. {ch.chapterNumber} · {ch.title}
+                              {t('Ch.', 'Bab')} {ch.chapterNumber} · {ch.title}
                             </option>
                           ))}
                         </optgroup>
@@ -807,7 +887,7 @@ export function ChemistryToolsSection({
                     ) : (
                       availableChapters.map((ch) => (
                         <option key={ch.id} value={ch.id}>
-                          Ch. {ch.chapterNumber} · {ch.title}
+                          {t('Ch.', 'Bab')} {ch.chapterNumber} · {ch.title}
                         </option>
                       ))
                     )}
@@ -819,7 +899,7 @@ export function ChemistryToolsSection({
                     htmlFor="simulation-sort"
                     className="text-[11px] font-semibold text-slate-500 dark:text-slate-400"
                   >
-                    Sort Order
+                    {t('Sort Order', 'Urutan')}
                   </label>
                   <select
                     id="simulation-sort"
@@ -829,8 +909,8 @@ export function ChemistryToolsSection({
                     }
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
                   >
-                    <option value="curriculum">By Chapter &amp; Topic</option>
-                    <option value="alphabetical">Alphabetical (A–Z)</option>
+                    <option value="curriculum">{t('By Chapter & Topic', 'Berdasarkan Bab & Topik')}</option>
+                    <option value="alphabetical">{t('Alphabetical (A–Z)', 'Alfabetis (A–Z)')}</option>
                   </select>
                 </div>
               </div>
@@ -839,10 +919,13 @@ export function ChemistryToolsSection({
                 {showLabSection && (
                   <CategoryOverviewSection
                     category="lab"
-                    title="Lab Simulation"
-                    subtitle="3D laboratory apparatus, particle experiments, spectroscopy, and analytical benchtop simulations."
-                    chapters={LAB_CHAPTERS}
-                    tools={LAB_TOOLS}
+                    title={t('Lab Simulation', 'Simulasi Laboratorium')}
+                    subtitle={t(
+                      '3D laboratory apparatus, particle experiments, spectroscopy, and analytical benchtop simulations.',
+                      'Peralatan laboratorium 3D, eksperimen partikel, spektroskopi, dan simulasi analisis kimia.'
+                    )}
+                    chapters={localizedLabChapters}
+                    tools={localizedLabTools}
                     chapterFilter={chapterFilter}
                     sortOrder={sortOrder}
                     onNavigate={onNavigate}
@@ -852,10 +935,13 @@ export function ChemistryToolsSection({
                 {showTheoreticalSection && (
                   <CategoryOverviewSection
                     category="theoretical"
-                    title="Theoretical Simulation"
-                    subtitle="Quantum mechanics, molecular structure, bonding theory, and equilibrium computational models."
-                    chapters={THEORETICAL_CHAPTERS}
-                    tools={THEORETICAL_TOOLS}
+                    title={t('Theoretical Simulation', 'Simulasi Teoretis')}
+                    subtitle={t(
+                      'Quantum mechanics, molecular structure, bonding theory, and equilibrium computational models.',
+                      'Mekanika kuantum, struktur molekul, teori ikatan, dan model komputasi kesetimbangan.'
+                    )}
+                    chapters={localizedTheoreticalChapters}
+                    tools={localizedTheoreticalTools}
                     chapterFilter={chapterFilter}
                     sortOrder={sortOrder}
                     onNavigate={onNavigate}
@@ -864,13 +950,16 @@ export function ChemistryToolsSection({
               </div>
             </div>
           </section>
-        </>
+        </div>
       ) : (
         <ErrorBoundary
           resetKey={activePage}
-          title="Simulation Viewport Interrupted"
-          description="This simulation encountered an error while rendering. Use the tool switcher above to open another module or retry."
-          retryLabel="Retry Module"
+          title={t('Simulation Viewport Interrupted', 'Tampilan Simulasi Terganggu')}
+          description={t(
+            'This simulation encountered an error while rendering. Use the tool switcher above to open another module or retry.',
+            'Simulasi ini mengalami gangguan saat ditampilkan. Gunakan pengalih di atas untuk membuka modul lain atau coba lagi.'
+          )}
+          retryLabel={t('Retry Module', 'Muat Ulang Modul')}
         >
           <Suspense
             fallback={

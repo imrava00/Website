@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Imanuel Rava</title>
+    <link rel="icon" type="image/png" href="/assets/aistudio/image_cf234f6f.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/image_cf234f6f.png" />
     <meta
       name="description"
       content="Personal chemistry website of Imanuel Rava (Ph.D. in Chemistry, HKUST) featuring an interactive 118-element periodic table with Bohr shell models, research publications, and teaching curriculum vitae."
@@ -27,6 +29,10 @@
           var t = localStorage.getItem('theme-preference');
           var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
+          var lang = localStorage.getItem('language-preference');
+          if (lang === 'id' || lang === 'en') {
+            document.documentElement.dataset.lang = lang;
+          }
         } catch (e) {}
       })();
     </script>

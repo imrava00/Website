@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import type { PageId } from '../App';
+import { useLanguage } from '../utils/language';
 import type { ThemeMode } from '../utils/theme';
 
 interface NavbarProps {
@@ -10,16 +11,17 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
-  { id: 'about', label: 'About' },
-  { id: 'mentorship', label: 'Mentorship' },
-  { id: 'problem-sets', label: 'Problem Sets' },
-  { id: 'lectures', label: 'Lectures' },
-  { id: 'simulation', label: 'Simulation' },
+const NAV_ITEMS: Array<{ id: PageId; en: string; idLabel: string }> = [
+  { id: 'about', en: 'About', idLabel: 'Tentang' },
+  { id: 'mentorship', en: 'Mentorship', idLabel: 'Bimbingan' },
+  { id: 'problem-sets', en: 'Problem Sets', idLabel: 'Kumpulan Soal' },
+  { id: 'lectures', en: 'Learning Materials', idLabel: 'Materi Belajar' },
+  { id: 'simulation', en: 'Simulation', idLabel: 'Simulasi' },
 ];
 
 export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarProps) {
   const isDark = theme === 'dark';
+  const { lang, setLang, t } = useLanguage();
   const headerRef = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
@@ -41,7 +43,8 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-slate-200/90 bg-paper/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden"
+      translate="no"
+      className="notranslate sticky top-0 z-40 border-b border-slate-200/90 bg-paper/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95 print:hidden"
     >
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:flex-nowrap lg:px-8">
         <a
@@ -50,13 +53,19 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
             e.preventDefault();
             onNavigate('about');
           }}
-          className="font-latex text-[21px] font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          className="inline-flex items-center gap-2 font-latex text-[21px] font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
-          Imanuel Rava
+          <img
+            src="/assets/aistudio/image_cf234f6f.png"
+            alt=""
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
+          <span>Imanuel Rava</span>
         </a>
 
         <nav
-          aria-label="Primary pages"
+          aria-label={t('Primary pages', 'Navigasi utama')}
           className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-slate-200/70 pt-2 dark:border-slate-800 sm:order-2 sm:w-auto sm:gap-2 sm:border-t-0 sm:pt-0 lg:flex-nowrap"
         >
           {NAV_ITEMS.map((item) => {
@@ -93,18 +102,59 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
                     : 'font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
                 }`}
               >
-                {item.label}
+                {t(item.en, item.idLabel)}
               </a>
             );
           })}
         </nav>
 
         <div className="order-2 flex items-center gap-2 shrink-0 sm:order-3">
+          <div
+            role="group"
+            aria-label={t('Language selection', 'Pilihan bahasa')}
+            className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-paper p-0.5 font-sans text-xs font-semibold dark:border-slate-700 dark:bg-slate-900"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              title="English"
+              className={`h-full rounded-md px-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${
+                lang === 'en'
+                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              aria-pressed={lang === 'id'}
+              title="Bahasa Indonesia"
+              className={`h-full rounded-md px-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${
+                lang === 'id'
+                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              ID
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={
+              isDark
+                ? t('Switch to light theme', 'Beralih ke tema terang')
+                : t('Switch to dark theme', 'Beralih ke tema gelap')
+            }
+            title={
+              isDark
+                ? t('Switch to light theme', 'Beralih ke tema terang')
+                : t('Switch to dark theme', 'Beralih ke tema gelap')
+            }
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-paper text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {isDark ? (
@@ -118,7 +168,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
             href="mailto:imanuelrava790@gmail.com"
             className="inline-flex min-h-9 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
-            Contact
+            {t('Contact', 'Kontak')}
           </a>
         </div>
       </div>

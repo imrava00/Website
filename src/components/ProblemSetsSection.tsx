@@ -13,17 +13,19 @@ import {
 import type { ProblemSetDiscipline, ProblemSetEntry } from '../types/problemSets';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { PageHeader } from './PageHeader';
+import { useLanguage } from '../utils/language';
 
 type DisciplineFilter = 'all' | ProblemSetDiscipline;
 
-const DISCIPLINE_OPTIONS: Array<{ id: DisciplineFilter; label: string }> = [
-  { id: 'all', label: 'All Disciplines' },
-  { id: 'Advanced Chemistry', label: 'Advanced Chemistry' },
-  { id: 'Advanced Physics', label: 'Advanced Physics' },
-  { id: 'Advanced Mathematics', label: 'Advanced Mathematics' },
+const DISCIPLINE_OPTIONS: Array<{ id: DisciplineFilter; label: string; labelId: string }> = [
+  { id: 'all', label: 'All Disciplines', labelId: 'Semua Bidang' },
+  { id: 'Advanced Chemistry', label: 'Advanced Chemistry', labelId: 'Kimia Lanjutan' },
+  { id: 'Advanced Physics', label: 'Advanced Physics', labelId: 'Fisika Lanjutan' },
+  { id: 'Advanced Mathematics', label: 'Advanced Mathematics', labelId: 'Matematika Lanjutan' },
 ];
 
 export function ProblemSetsSection() {
+  const { isId, t } = useLanguage();
   const [problemSets, setProblemSets] = useState<ProblemSetEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -36,6 +38,11 @@ export function ProblemSetsSection() {
   const [activeProblemNumber, setActiveProblemNumber] = useState<number | null>(null);
   const [showArchive, setShowArchive] = useState(true);
   const [mobileArchiveOpen, setMobileArchiveOpen] = useState(false);
+
+  const translateDiscipline = (d: ProblemSetDiscipline) => {
+    const found = DISCIPLINE_OPTIONS.find((opt) => opt.id === d);
+    return found ? (isId ? found.labelId : found.label) : d;
+  };
 
   const loadFallbackSeeds = useCallback(async () => {
     const { SEED_PROBLEM_SETS } = await import('../data/seedProblemSets');
@@ -111,25 +118,33 @@ export function ProblemSetsSection() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
-      <PageHeader
-        kicker="Curated Practice & Solutions"
-        title="Problem Sets"
-        description="Curated problem sets in advanced chemistry, physics, and mathematics, complete with step-by-step solutions."
-        printHidden
-      />
+      <div translate="no" className="notranslate">
+        <PageHeader
+          kicker={t('Curated Practice & Solutions', 'Latihan Terkurasi & Solusi')}
+          title={t('Problem Sets', 'Kumpulan Soal')}
+          description={t(
+            'Curated problem sets in advanced chemistry, physics, and mathematics, complete with step-by-step solutions.',
+            'Kumpulan soal pilihan dalam kimia, fisika, dan matematika tingkat lanjut, lengkap dengan solusi langkah demi langkah.'
+          )}
+          printHidden
+        />
+      </div>
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-6 sm:py-9 lg:px-8 print:py-2">
-        <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
+        <div
+          translate="no"
+          className="notranslate flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden"
+        >
           <select
             id="problem-sets-discipline"
-            aria-label="Filter by discipline"
+            aria-label={t('Filter by discipline', 'Saring berdasarkan bidang')}
             value={disciplineFilter}
             onChange={(e) => setDisciplineFilter(e.target.value as DisciplineFilter)}
             className="h-9 w-full shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:w-52"
           >
             {DISCIPLINE_OPTIONS.map((option) => (
               <option key={option.id} value={option.id}>
-                {option.label}
+                {isId ? option.labelId : option.label}
               </option>
             ))}
           </select>
@@ -143,8 +158,8 @@ export function ProblemSetsSection() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search problem sets..."
-              aria-label="Search problem sets"
+              placeholder={t('Search problem sets...', 'Cari kumpulan soal...')}
+              aria-label={t('Search problem sets', 'Cari kumpulan soal')}
               className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
@@ -156,7 +171,7 @@ export function ProblemSetsSection() {
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowDownUp className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-              {sortOrder === 'newest' ? 'Newest First' : 'Oldest First'}
+              {sortOrder === 'newest' ? t('Newest First', 'Terbaru') : t('Oldest First', 'Terlama')}
             </button>
 
             <button
@@ -167,12 +182,12 @@ export function ProblemSetsSection() {
               {expandAllSolutions ? (
                 <>
                   <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  Collapse Solutions
+                  {t('Collapse Solutions', 'Tutup Solusi')}
                 </>
               ) : (
                 <>
                   <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                  Expand Solutions
+                  {t('Expand Solutions', 'Buka Solusi')}
                 </>
               )}
             </button>
@@ -185,17 +200,26 @@ export function ProblemSetsSection() {
               {showArchive ? (
                 <>
                   <PanelLeftClose className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  Hide Index
+                  {t('Hide Index', 'Sembunyikan Indeks')}
                 </>
               ) : (
                 <>
                   <PanelLeftOpen className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                  Show Index
+                  {t('Show Index', 'Tampilkan Indeks')}
                 </>
               )}
             </button>
           </div>
         </div>
+
+        {isId && (
+          <p
+            translate="no"
+            className="notranslate mt-3 font-sans text-xs text-slate-500 dark:text-slate-400 print:hidden"
+          >
+            Naskah soal dan solusi diterjemahkan melalui Google Translate dengan rumus matematika dan kimia tetap utuh.
+          </p>
+        )}
 
         {loading ? (
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
@@ -213,18 +237,20 @@ export function ProblemSetsSection() {
               onClick={() => void fetchProblemSets()}
               className="mt-4 inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer"
             >
-              Retry Loading
+              {t('Retry Loading', 'Muat Ulang')}
             </button>
           </div>
         ) : filteredSets.length === 0 ? (
           <div className="mt-8 rounded-xl border border-slate-200 bg-paper p-10 text-center dark:border-slate-800 dark:bg-slate-900">
             <BookOpen className="mx-auto h-7 w-7 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
-              No matching problem sets
+              {t('No matching problem sets', 'Tidak ada kumpulan soal yang cocok')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Adjust your discipline filter or search query, or publish a new entry from the Admin
-              Studio.
+              {t(
+                'Adjust your discipline filter or search query, or publish a new entry from the Admin Studio.',
+                'Ubah filter bidang atau kata kunci pencarian, atau terbitkan entri baru melalui Admin Studio.'
+              )}
             </p>
           </div>
         ) : (
@@ -245,7 +271,10 @@ export function ProblemSetsSection() {
                 <span className="flex min-w-0 items-center gap-2">
                   <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                   <span className="truncate">
-                    {activeSet ? `${activeSet.setCode} · ${activeSet.discipline}` : 'Problem Set Archive'} ({filteredSets.length})
+                    {activeSet
+                      ? `${activeSet.setCode} · ${translateDiscipline(activeSet.discipline)}`
+                      : t('Problem Set Archive', 'Arsip Kumpulan Soal')}{' '}
+                    ({filteredSets.length})
                   </span>
                 </span>
                 <ChevronDown
@@ -258,15 +287,16 @@ export function ProblemSetsSection() {
             </div>
 
             <aside
-              aria-label="Published problem sets archive"
+              aria-label={t('Published problem sets archive', 'Arsip kumpulan soal terbit')}
               className={`space-y-2.5 lg:sticky lg:top-20 print:hidden ${
                 mobileArchiveOpen ? 'block' : 'hidden'
               } ${showArchive ? 'lg:block' : 'lg:hidden'}`}
             >
               <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                <span>Published Archive</span>
+                <span>{t('Published Archive', 'Arsip Terbit')}</span>
                 <span>
-                  {filteredSets.length} {filteredSets.length === 1 ? 'set' : 'sets'}
+                  {filteredSets.length}{' '}
+                  {isId ? 'paket' : filteredSets.length === 1 ? 'set' : 'sets'}
                 </span>
               </div>
 
@@ -296,7 +326,7 @@ export function ProblemSetsSection() {
                         <LatexInlineText text={item.title} />
                       </h2>
                       <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                        {item.discipline}
+                        {translateDiscipline(item.discipline)}
                       </p>
                     </button>
                   );
@@ -313,7 +343,7 @@ export function ProblemSetsSection() {
                       <span aria-hidden="true">·</span>
                       <span>{activeSet.date}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{activeSet.discipline}</span>
+                      <span>{translateDiscipline(activeSet.discipline)}</span>
                     </div>
                     <h2 className="mt-1.5 font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-[1.65rem]">
                       <LatexInlineText text={activeSet.title} />
@@ -334,7 +364,7 @@ export function ProblemSetsSection() {
                       className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Printer className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                      Print
+                      {t('Print', 'Cetak')}
                     </button>
                   </div>
                 </div>
@@ -350,7 +380,7 @@ export function ProblemSetsSection() {
                           : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
-                      All ({problemCount})
+                      {t(`All (${problemCount})`, `Semua (${problemCount})`)}
                     </button>
                     {Array.from({ length: problemCount }, (_, i) => i + 1).map((num) => (
                       <button
@@ -363,7 +393,7 @@ export function ProblemSetsSection() {
                             : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                         }`}
                       >
-                        Problem {num}
+                        {t(`Problem ${num}`, `Soal ${num}`)}
                       </button>
                     ))}
                   </div>

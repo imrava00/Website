@@ -45,6 +45,8 @@ import {
   type OutlineItem,
 } from './LectureReadingHelpers';
 import { stripLatex } from '../utils/latexText';
+import { useLanguage } from '../utils/language';
+import { MATH_CHAPTER_TITLES_ID, translateDifficultyLabel } from '../data/idCatalogTranslations';
 
 interface MathFoundationSectionProps {
   onNavigate: (page: PageId) => void;
@@ -85,6 +87,7 @@ export function MathFoundationSection({
   onNavigate,
   embedded = false,
 }: MathFoundationSectionProps) {
+  const { isId, t } = useLanguage();
   const [activeSectionId, setActiveSectionId] = useState<string>(() => {
     if (typeof window === 'undefined') return '1-1';
     const fromHash = getMathSectionFromHash();
@@ -154,6 +157,9 @@ export function MathFoundationSection({
     }
     return loadedChapter.sections.find((s) => s.id === activeSectionMeta.id) ?? null;
   }, [loadedChapter, activeSectionMeta.chapterNumber, activeSectionMeta.id]);
+
+  const getMathChapterTitle = (num: number, fallback: string) =>
+    isId ? (MATH_CHAPTER_TITLES_ID[num] ?? fallback) : fallback;
 
   const activeLinearIndex = useMemo(
     () => ALL_MATH_SECTION_SUMMARIES.findIndex((s) => s.id === activeSectionMeta.id),
@@ -299,6 +305,10 @@ export function MathFoundationSection({
     }).filter((chapter) => chapter.sections.length > 0);
   }, [normalizedQuery]);
 
+  const activeSectionDisplayTitle = activeSection?.title ?? activeSectionMeta.title;
+  const activeChemConnections =
+    activeSection?.chemistryConnections ?? activeSectionMeta.chemistryConnections;
+
   const workedExamples = activeSection?.workedExamples ?? [];
   const practiceProblems = activeSection?.practiceProblems ?? [];
 
@@ -387,19 +397,22 @@ export function MathFoundationSection({
     if (!activeSection || activeSection.status !== 'published') return [];
     const items: OutlineItem[] = [];
     if (activeSection.overviewTex || activeSection.learningObjectives.length > 0) {
-      items.push({ id: 'lecture-overview', label: 'Overview' });
+      items.push({ id: 'lecture-overview', label: t('Overview', 'Ringkasan') });
     }
     for (const block of activeSection.lectureBlocks ?? []) {
       items.push({ id: block.id, label: block.heading, useLatex: true });
     }
     if (activeSection.visualId) {
-      items.push({ id: 'lecture-visual', label: 'Visual Intuition' });
+      items.push({ id: 'lecture-visual', label: t('Visual Intuition', 'Intuisi Visual') });
     }
     if (workedExamples.length > 0) {
-      items.push({ id: 'lecture-examples', label: `Worked Examples (${workedExamples.length})` });
+      items.push({
+        id: 'lecture-examples',
+        label: t(`Worked Examples (${workedExamples.length})`, `Contoh Soal (${workedExamples.length})`),
+      });
     }
     return items;
-  }, [activeSection, workedExamples.length]);
+  }, [activeSection, workedExamples.length, t]);
 
   const readingMinutes = useMemo(() => {
     if (!activeSection || activeSection.status !== 'published') return 0;
@@ -416,9 +429,12 @@ export function MathFoundationSection({
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {!embedded && (
         <PageHeader
-          kicker="Undergraduate Mathematics Curriculum"
-          title="Math Lectures"
-          description="Step-by-step undergraduate mathematical methods organized by chapter and section, moving from foundational proofs to worked examples and practice sets."
+          kicker={t('Undergraduate & Olympiad Mathematics Curriculum', 'Kurikulum Matematika Sarjana & Olimpiade')}
+          title={t('Math Learning Materials', 'Materi Belajar Matematika')}
+          description={t(
+            'Step-by-step mathematical methods for undergraduate students and Olympiad preparation, organized by chapter and section from foundational proofs to worked examples and practice sets.',
+            'Metode matematika langkah demi langkah untuk mahasiswa sarjana dan persiapan Olimpiade, disusun per bab dan subbab mulai dari pembuktian dasar hingga contoh soal dan latihan.'
+          )}
           printHidden
         />
       )}
@@ -428,7 +444,7 @@ export function MathFoundationSection({
           className="fixed inset-0 z-50 flex print:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Math course chapters and sections"
+          aria-label={t('Math chapters and sections', 'Daftar bab dan subbab materi matematika')}
         >
           <div
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity"
@@ -436,7 +452,7 @@ export function MathFoundationSection({
             aria-hidden="true"
           />
           <aside
-            aria-label="Course syllabus navigation"
+            aria-label={t('Math syllabus navigation', 'Navigasi silabus materi matematika')}
             className="relative z-10 flex h-full w-[340px] max-w-[88vw] flex-col border-r border-slate-200 bg-paper shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="shrink-0 border-b border-slate-200 p-4 dark:border-slate-800">
@@ -447,7 +463,7 @@ export function MathFoundationSection({
                     aria-hidden="true"
                   />
                   <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Course Contents
+                    {t('Table of Contents', 'Daftar Isi Materi')}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -457,13 +473,13 @@ export function MathFoundationSection({
                       onClick={collapseAllChapters}
                       className="text-xs font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                     >
-                      Collapse all
+                      {t('Collapse all', 'Tutup semua')}
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(false)}
-                    aria-label="Close chapters sidebar"
+                    aria-label={t('Close chapters sidebar', 'Tutup daftar bab')}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -472,9 +488,11 @@ export function MathFoundationSection({
               </div>
 
               <div className="mb-3 flex items-center justify-between text-xs text-slate-500 tabular-nums dark:text-slate-400">
-                <span>{MATH_CHAPTER_INDEX.length} chapters</span>
                 <span>
-                  {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
+                  {MATH_CHAPTER_INDEX.length} {t('chapters', 'bab')}
+                </span>
+                <span>
+                  {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} {t('completed', 'selesai')}
                 </span>
               </div>
 
@@ -487,15 +505,21 @@ export function MathFoundationSection({
                   type="text"
                   value={syllabusQuery}
                   onChange={(e) => setSyllabusQuery(e.target.value)}
-                  placeholder="Search theorems, formulas, sections..."
-                  aria-label="Filter syllabus by topic, formula, or theorem"
+                  placeholder={t(
+                    'Search theorems, formulas, sections...',
+                    'Cari teorema, rumus, atau subbab...'
+                  )}
+                  aria-label={t(
+                    'Filter syllabus by topic, formula, or theorem',
+                    'Saring silabus berdasarkan topik, rumus, atau teorema'
+                  )}
                   className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-paper focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
                 {syllabusQuery && (
                   <button
                     type="button"
                     onClick={() => setSyllabusQuery('')}
-                    aria-label="Clear syllabus search"
+                    aria-label={t('Clear syllabus search', 'Hapus pencarian silabus')}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -507,7 +531,7 @@ export function MathFoundationSection({
             <nav className="flex-1 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800/80">
               {filteredChapters.length === 0 ? (
                 <p className="p-4 text-center text-[13px] text-slate-500 dark:text-slate-400">
-                  No matching sections found.
+                  {t('No matching sections found.', 'Tidak ada subbab yang cocok.')}
                 </p>
               ) : (
                 filteredChapters.map((chapter) => {
@@ -527,12 +551,14 @@ export function MathFoundationSection({
                       >
                         <div className="min-w-0">
                           <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
-                            <span>Chapter {chapter.number}</span>
+                            <span>
+                              {t('Chapter', 'Bab')} {chapter.number}
+                            </span>
                             <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                               ·
                             </span>
                             <span className="font-normal text-slate-500 dark:text-slate-400">
-                              {chapter.sections.length} sections
+                              {chapter.sections.length} {t('sections', 'subbab')}
                             </span>
                             {containsActive && !isOpen && (
                               <>
@@ -540,13 +566,13 @@ export function MathFoundationSection({
                                   ·
                                 </span>
                                 <span className="font-semibold text-blue-700 dark:text-blue-400">
-                                  Current
+                                  {t('Current', 'Aktif')}
                                 </span>
                               </>
                             )}
                           </p>
                           <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
-                            <LatexInlineText text={chapter.title} />
+                            <LatexInlineText text={getMathChapterTitle(chapter.number, chapter.title)} />
                           </p>
                         </div>
                         {isOpen ? (
@@ -612,7 +638,7 @@ export function MathFoundationSection({
                                   ) : isPublished ? (
                                     <span
                                       className="block h-1.5 w-1.5 translate-y-1 rounded-full bg-blue-700 dark:bg-blue-400"
-                                      title="Full lecture available"
+                                      title={t('Full material available', 'Materi lengkap tersedia')}
                                     />
                                   ) : null}
                                 </span>
@@ -644,19 +670,19 @@ export function MathFoundationSection({
               className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-paper px-3.5 py-2 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
             >
               <PanelLeft className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-              <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
+              <span className="shrink-0 whitespace-nowrap">{t('Chapters & Sections', 'Bab & Subbab')}</span>
               <span aria-hidden="true" className="hidden shrink-0 text-slate-300 sm:inline dark:text-slate-600">
                 |
               </span>
               <span className="hidden min-w-0 flex-1 truncate font-normal text-slate-600 sm:block dark:text-slate-300">
-                Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
-                <LatexInlineText text={activeSectionMeta.title} />
+                {t('Ch.', 'Bab')} {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
+                <LatexInlineText text={activeSectionDisplayTitle} />
               </span>
             </button>
 
             <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums dark:text-slate-400">
               <span className="hidden lg:inline">
-                {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} completed
+                {completedIds.size}/{ALL_MATH_SECTION_SUMMARIES.length} {t('completed', 'selesai')}
               </span>
               {showOutlineRail && (
                 <StickyOutlineDropdown
@@ -673,15 +699,17 @@ export function MathFoundationSection({
                   onClick={() => prevSection && selectSection(prevSection.id)}
                   title={
                     prevSection
-                      ? stripLatex(`Previous: § ${prevSection.sectionCode} ${prevSection.title}`)
-                      : 'No previous section'
+                      ? stripLatex(
+                          `${t('Previous', 'Sebelumnya')}: § ${prevSection.sectionCode} ${prevSection.title}`
+                        )
+                      : t('No previous section', 'Tidak ada subbab sebelumnya')
                   }
-                  aria-label="Previous section"
+                  aria-label={t('Previous section', 'Subbab sebelumnya')}
                   className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden md:inline">
-                    {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
+                    {prevSection ? `§${prevSection.sectionCode}` : t('Prev', 'Sblm')}
                   </span>
                 </button>
                 <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
@@ -691,14 +719,16 @@ export function MathFoundationSection({
                   onClick={() => nextSection && selectSection(nextSection.id)}
                   title={
                     nextSection
-                      ? stripLatex(`Next: § ${nextSection.sectionCode} ${nextSection.title}`)
-                      : 'No next section'
+                      ? stripLatex(
+                          `${t('Next', 'Berikutnya')}: § ${nextSection.sectionCode} ${nextSection.title}`
+                        )
+                      : t('No next section', 'Tidak ada subbab berikutnya')
                   }
-                  aria-label="Next section"
+                  aria-label={t('Next section', 'Subbab berikutnya')}
                   className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <span className="hidden md:inline">
-                    {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
+                    {nextSection ? `§${nextSection.sectionCode}` : t('Next', 'Lanjut')}
                   </span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
@@ -723,24 +753,25 @@ export function MathFoundationSection({
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   <span className="font-semibold text-blue-700 dark:text-blue-400">
-                    Chapter {activeChapterMeta.number}: <LatexInlineText text={activeChapterMeta.title} />
+                    {t('Chapter', 'Bab')} {activeChapterMeta.number}:{' '}
+                    <LatexInlineText text={getMathChapterTitle(activeChapterMeta.number, activeChapterMeta.title)} />
                   </span>
                   <span aria-hidden="true">/</span>
                   <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    Section {activeSectionMeta.sectionCode}
+                    {t('Section', 'Subbab')} {activeSectionMeta.sectionCode}
                   </span>
                   {readingMinutes > 0 && (
                     <>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        {readingMinutes} min read
+                        {readingMinutes} {t('min read', 'mnt baca')}
                       </span>
                     </>
                   )}
                 </div>
 
                 <h2 className="mt-2 font-latex text-xl font-bold tracking-tight text-slate-900 sm:text-[1.45rem] sm:leading-snug dark:text-slate-100">
-                  § {activeSectionMeta.sectionCode} <LatexInlineText text={activeSectionMeta.title} />
+                  § {activeSectionMeta.sectionCode} <LatexInlineText text={activeSectionDisplayTitle} />
                 </h2>
 
                 {(activeSectionMeta.prerequisites.length > 0 ||
@@ -750,7 +781,7 @@ export function MathFoundationSection({
                     {activeSectionMeta.prerequisites.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
-                          Prerequisites:
+                          {t('Prerequisites:', 'Prasyarat:')}
                         </span>
                         {activeSectionMeta.prerequisites.map((preId, idx) => {
                           const pre = getMathSectionSummaryById(preId);
@@ -775,13 +806,13 @@ export function MathFoundationSection({
                       </div>
                     )}
 
-                    {activeSectionMeta.chemistryConnections &&
-                      activeSectionMeta.chemistryConnections.length > 0 && (
+                    {activeChemConnections &&
+                      activeChemConnections.length > 0 && (
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium text-slate-500 dark:text-slate-400">
-                            Applied in:
+                            {t('Applied in:', 'Diterapkan pada:')}
                           </span>
-                          {activeSectionMeta.chemistryConnections.map((conn, idx) => (
+                          {activeChemConnections.map((conn, idx) => (
                             <span key={conn.pageId} className="inline-flex items-center gap-1">
                               {idx > 0 && (
                                 <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
@@ -816,14 +847,16 @@ export function MathFoundationSection({
                   }`}
                 >
                   <Check className="h-4 w-4" aria-hidden="true" />
-                  {isCompleted ? 'Completed' : 'Mark Completed'}
+                  {isCompleted ? t('Completed', 'Selesai') : t('Mark Completed', 'Tandai Selesai')}
                 </button>
               </div>
             </div>
 
             {chapterLoadError ? (
               <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50/50 p-6 text-center dark:border-rose-900 dark:bg-rose-950/30">
-                <p className="text-sm font-medium text-rose-800 dark:text-rose-200">{chapterLoadError}</p>
+                <p className="text-sm font-medium text-rose-800 dark:text-rose-200">
+                  {t(chapterLoadError, 'Gagal memuat isi bab. Silakan coba lagi.')}
+                </p>
               </div>
             ) : !activeSection ? (
               <div className="mt-6 space-y-4">
@@ -836,7 +869,7 @@ export function MathFoundationSection({
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5 dark:border-slate-800 print:hidden">
                   <div
                     role="tablist"
-                    aria-label="Section study mode"
+                    aria-label={t('Section study mode', 'Mode belajar subbab')}
                     className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-slate-800"
                   >
                     <button
@@ -851,7 +884,7 @@ export function MathFoundationSection({
                       }`}
                     >
                       <BookOpen className="h-4 w-4" aria-hidden="true" />
-                      Lecture Notes
+                      {t('Study Notes', 'Catatan Materi')}
                     </button>
                     <button
                       type="button"
@@ -865,7 +898,7 @@ export function MathFoundationSection({
                       }`}
                     >
                       <ListChecks className="h-4 w-4" aria-hidden="true" />
-                      Practice Problems ({activeSection.practiceProblems?.length ?? 0})
+                      {t('Practice Problems', 'Latihan Soal')} ({activeSection.practiceProblems?.length ?? 0})
                     </button>
                     <button
                       type="button"
@@ -879,7 +912,7 @@ export function MathFoundationSection({
                       }`}
                     >
                       <FileText className="h-4 w-4" aria-hidden="true" />
-                      Formulas &amp; Pitfalls
+                      {t('Formulas & Pitfalls', 'Rumus & Kesalahan Umum')}
                     </button>
                   </div>
 
@@ -893,12 +926,12 @@ export function MathFoundationSection({
                         {allSectionSolutionsOpen ? (
                           <>
                             <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                            Collapse All Solutions
+                            {t('Collapse All Solutions', 'Tutup Semua Solusi')}
                           </>
                         ) : (
                           <>
                             <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                            Expand All Solutions
+                            {t('Expand All Solutions', 'Buka Semua Solusi')}
                           </>
                         )}
                       </button>
@@ -912,7 +945,7 @@ export function MathFoundationSection({
                       {activeSection.overviewTex && (
                         <div>
                           <h3 className="mb-3 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                            Overview
+                            {t('Overview', 'Ringkasan')}
                           </h3>
                           <LatexDocument
                             source={activeSection.overviewTex}
@@ -936,7 +969,8 @@ export function MathFoundationSection({
                               <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                             )}
                             <span>
-                              Learning Objectives ({activeSection.learningObjectives.length})
+                              {t('Learning Objectives', 'Tujuan Pembelajaran')} (
+                              {activeSection.learningObjectives.length})
                             </span>
                           </button>
 
@@ -946,7 +980,7 @@ export function MathFoundationSection({
                             } mt-2.5 rounded-lg bg-slate-50/75 px-4 py-3.5 dark:bg-slate-800/40`}
                           >
                             <p className="mb-2 hidden text-[13px] font-semibold text-slate-800 dark:text-slate-200 print:block">
-                              Learning Objectives
+                              {t('Learning Objectives', 'Tujuan Pembelajaran')}
                             </p>
                             <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                               {activeSection.learningObjectives.map((obj, idx) => (
@@ -983,7 +1017,7 @@ export function MathFoundationSection({
                         className="mt-9 scroll-mt-36 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <ExpandableVisualFrame
-                          figureLabel={`Figure ${activeSection.sectionCode}`}
+                          figureLabel={`${t('Figure', 'Gambar')} ${activeSection.sectionCode}`}
                           accent="blue"
                           titleNode={
                             <>
@@ -1662,11 +1696,13 @@ export function MathFoundationSection({
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                                Worked Examples
+                                {t('Worked Examples', 'Contoh Soal')}
                               </h3>
                               <p className="mt-1 text-[15.5px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                Attempt each problem on paper first, then open the step-by-step
-                                derivation to verify every algebraic transition.
+                                {t(
+                                  'Attempt each problem on paper first, then open the step-by-step derivation to verify every algebraic transition.',
+                                  'Coba kerjakan setiap soal di kertas terlebih dahulu, lalu buka penurunan langkah demi langkah untuk memeriksa setiap transisi aljabar.'
+                                )}
                               </p>
                             </div>
                             <button
@@ -1677,12 +1713,12 @@ export function MathFoundationSection({
                               {allExamplesOpen ? (
                                 <>
                                   <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                                  Collapse Worked Solutions
+                                  {t('Collapse Worked Solutions', 'Tutup Solusi Contoh')}
                                 </>
                               ) : (
                                 <>
                                   <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                                  Expand Worked Solutions
+                                  {t('Expand Worked Solutions', 'Buka Solusi Contoh')}
                                 </>
                               )}
                             </button>
@@ -1696,7 +1732,9 @@ export function MathFoundationSection({
                                 <div key={example.id} className="py-6">
                                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                                     <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400 tabular-nums">
-                                      {example.number}
+                                      {isId
+                                        ? `Contoh ${example.number.replace(/^Example\s*/i, '')}`
+                                        : example.number}
                                     </span>
                                     <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
                                       <LatexInlineText text={example.title} />
@@ -1713,7 +1751,8 @@ export function MathFoundationSection({
 
                                   {example.stepsNote && (
                                     <p className="mt-2.5 text-[13.5px] italic text-slate-500 dark:text-slate-400">
-                                      Study note: <LatexInlineText text={example.stepsNote} />
+                                      {t('Study note:', 'Catatan belajar:')}{' '}
+                                      <LatexInlineText text={example.stepsNote} />
                                     </p>
                                   )}
 
@@ -1736,12 +1775,12 @@ export function MathFoundationSection({
                                       {isOpen ? (
                                         <>
                                           <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                                          Hide Solution
+                                          {t('Hide Solution', 'Sembunyikan Solusi')}
                                         </>
                                       ) : (
                                         <>
                                           <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                                          Show Step-by-Step Solution
+                                          {t('Show Step-by-Step Solution', 'Tampilkan Solusi Bertahap')}
                                         </>
                                       )}
                                     </button>
@@ -1750,7 +1789,7 @@ export function MathFoundationSection({
                                   {isOpen && (
                                     <div className="mt-4 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
                                       <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
-                                        Step-by-Step Solution
+                                        {t('Step-by-Step Solution', 'Solusi Bertahap')}
                                       </p>
                                       <LatexDocument
                                         source={example.solutionTex}
@@ -1768,8 +1807,10 @@ export function MathFoundationSection({
 
                     <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50 px-5 py-4 dark:bg-slate-800/60 print:hidden">
                       <p className="text-[14.5px] text-slate-600 dark:text-slate-300">
-                        Ready to test your mastery of § {activeSection.sectionCode} without looking
-                        at worked notes?
+                        {t(
+                          `Ready to test your mastery of § ${activeSection.sectionCode} without looking at worked notes?`,
+                          `Siap menguji pemahaman Anda pada § ${activeSection.sectionCode} tanpa melihat catatan contoh?`
+                        )}
                       </p>
                       <button
                         type="button"
@@ -1779,7 +1820,7 @@ export function MathFoundationSection({
                         }}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
                       >
-                        Go to Practice Problems ({activeSection.practiceProblems?.length ?? 0})
+                        {t('Go to Practice Problems', 'Buka Latihan Soal')} ({activeSection.practiceProblems?.length ?? 0})
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
@@ -1791,11 +1832,13 @@ export function MathFoundationSection({
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          Practice Problems: § {activeSection.sectionCode}
+                          {t('Practice Problems:', 'Latihan Soal:')} § {activeSection.sectionCode}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                          Work through each problem completely before opening the hint or solution.
-                          Every problem corresponds directly to the techniques in the lecture notes.
+                          {t(
+                            'Work through each problem completely before opening the hint or solution. Every problem corresponds directly to the techniques in the study notes.',
+                            'Kerjakan setiap soal secara tuntas terlebih dahulu sebelum membuka petunjuk atau solusi. Setiap soal berkaitan langsung dengan teknik pada catatan materi.'
+                          )}
                         </p>
                       </div>
                       {practiceProblems.length > 0 && (
@@ -1807,7 +1850,9 @@ export function MathFoundationSection({
                               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <Lightbulb className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                              {allPracticeHintsOpen ? 'Hide All Hints' : 'Show All Hints'}
+                              {allPracticeHintsOpen
+                                ? t('Hide All Hints', 'Sembunyikan Semua Petunjuk')
+                                : t('Show All Hints', 'Tampilkan Semua Petunjuk')}
                             </button>
                           )}
                           <button
@@ -1818,12 +1863,12 @@ export function MathFoundationSection({
                             {allPracticeSolutionsOpen ? (
                               <>
                                 <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                                Collapse Solutions
+                                {t('Collapse Solutions', 'Tutup Solusi')}
                               </>
                             ) : (
                               <>
                                 <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                                Expand Solutions
+                                {t('Expand Solutions', 'Buka Solusi')}
                               </>
                             )}
                           </button>
@@ -1842,14 +1887,14 @@ export function MathFoundationSection({
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
                               <div className="flex flex-wrap items-baseline gap-2.5">
                                 <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400 tabular-nums">
-                                  Problem {problem.number}
+                                  {t('Problem', 'Soal')} {problem.number}
                                 </span>
                                 <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
                                   <LatexInlineText text={problem.title} />
                                 </h4>
                               </div>
                               <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
-                                {problem.difficulty}
+                                {translateDifficultyLabel(problem.difficulty, isId)}
                               </span>
                             </div>
 
@@ -1879,7 +1924,7 @@ export function MathFoundationSection({
                                   }`}
                                 >
                                   <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                                  {hintOpen ? 'Hide Hint' : 'Show Hint'}
+                                  {hintOpen ? t('Hide Hint', 'Sembunyikan Petunjuk') : t('Show Hint', 'Tampilkan Petunjuk')}
                                 </button>
                               )}
 
@@ -1899,14 +1944,14 @@ export function MathFoundationSection({
                                 }`}
                               >
                                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                                {solOpen ? 'Hide Solution' : 'Show Solution'}
+                                {solOpen ? t('Hide Solution', 'Sembunyikan Solusi') : t('Show Solution', 'Tampilkan Solusi')}
                               </button>
                             </div>
 
                             {hintOpen && problem.hintTex && (
                               <div className="mt-3.5 rounded-lg border border-amber-200/80 bg-amber-50/40 p-4 dark:border-amber-900/70 dark:bg-amber-950/30">
                                 <p className="mb-1.5 text-[13px] font-bold text-amber-800 dark:text-amber-400">
-                                  Hint
+                                  {t('Hint', 'Petunjuk')}
                                 </p>
                                 <LatexDocument
                                   source={problem.hintTex}
@@ -1919,7 +1964,7 @@ export function MathFoundationSection({
                             {solOpen && (
                               <div className="mt-3.5 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
                                 <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
-                                  Full Solution
+                                  {t('Full Solution', 'Solusi Lengkap')}
                                 </p>
                                 <LatexDocument
                                   source={problem.solutionTex}
@@ -1943,7 +1988,10 @@ export function MathFoundationSection({
                         className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                        Back to § {activeSection.sectionCode} Lecture Notes
+                        {t(
+                          `Back to § ${activeSection.sectionCode} Study Notes`,
+                          `Kembali ke Catatan Materi § ${activeSection.sectionCode}`
+                        )}
                       </button>
                     </div>
                   </div>
@@ -1953,15 +2001,15 @@ export function MathFoundationSection({
                   <div className="mt-6 space-y-8">
                     <div>
                       <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                        Key Identities &amp; Convergence Criteria
+                        {t('Key Identities & Convergence Criteria', 'Identitas Utama & Kriteria Konvergensi')}
                       </h3>
                       <div className="mt-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
                         <table className="w-full min-w-[540px] border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                              <th className="px-3 py-3.5 sm:px-4">Rule / Identity</th>
-                              <th className="px-3 py-3.5 sm:px-4">Mathematical Statement</th>
-                              <th className="px-3 py-3.5 sm:px-4">Validity &amp; Scope</th>
+                              <th className="px-3 py-3.5 sm:px-4">{t('Rule / Identity', 'Aturan / Identitas')}</th>
+                              <th className="px-3 py-3.5 sm:px-4">{t('Mathematical Statement', 'Pernyataan Matematis')}</th>
+                              <th className="px-3 py-3.5 sm:px-4">{t('Validity & Scope', 'Syarat & Batas Berlaku')}</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -1986,7 +2034,7 @@ export function MathFoundationSection({
                     {activeSection.commonMistakes && activeSection.commonMistakes.length > 0 && (
                       <div className="border-t border-slate-200 pt-7 dark:border-slate-800">
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          Common Pitfalls to Watch Out For
+                          {t('Common Pitfalls to Watch Out For', 'Kesalahan Umum yang Perlu Diwaspadai')}
                         </h3>
                         <ul className="mt-3.5 list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
                           {activeSection.commonMistakes.map((mistake, idx) => (
@@ -2010,12 +2058,16 @@ export function MathFoundationSection({
                     />
                     <div className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
                       <p className="font-semibold text-slate-900 dark:text-slate-100">
-                        Section Syllabus Outline · Manuscript In Progress
+                        {t(
+                          'Section Syllabus Outline · Manuscript In Progress',
+                          'Garis Besar Silabus Subbab · Naskah Sedang Disusun'
+                        )}
                       </p>
                       <p className="mt-1">
-                        The complete step-by-step progressive lecture notes, derivations, and
-                        practice sets for § {activeSection.sectionCode} will be authored next once
-                        the lecture layout is finalized. Meanwhile, inspect{' '}
+                        {t(
+                          `The complete step-by-step study notes, derivations, and practice sets for § ${activeSection.sectionCode} are currently being authored. Meanwhile, inspect `,
+                          `Catatan materi bertahap, penurunan rumus, dan latihan soal lengkap untuk § ${activeSection.sectionCode} sedang disusun. Sementara itu, silakan lihat `
+                        )}
                         <button
                           type="button"
                           onClick={() => selectSection('1-1')}
@@ -2023,7 +2075,7 @@ export function MathFoundationSection({
                         >
                           § 1.1 Partial Sums &amp; Geometric Series
                         </button>{' '}
-                        or{' '}
+                        {t('or', 'atau')}{' '}
                         <button
                           type="button"
                           onClick={() => selectSection('1-2')}
@@ -2031,7 +2083,7 @@ export function MathFoundationSection({
                         >
                           § 1.2 Convergence Tests
                         </button>{' '}
-                        for live authored examples.
+                        {t('for live authored examples.', 'sebagai contoh materi yang telah terbit.')}
                       </p>
                     </div>
                   </div>
@@ -2039,7 +2091,7 @@ export function MathFoundationSection({
 
                 <div>
                   <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                    Chapter Context
+                    {t('Chapter Context', 'Konteks Bab')}
                   </h3>
                   <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
                     <LatexInlineText text={activeChapterMeta.subtitle} />
@@ -2048,7 +2100,7 @@ export function MathFoundationSection({
 
                 <div className="border-t border-slate-100 pt-6 dark:border-slate-800">
                   <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                    Planned Learning Objectives
+                    {t('Planned Learning Objectives', 'Rencana Tujuan Pembelajaran')}
                   </h3>
                   <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
                     {activeSection.learningObjectives.map((obj, idx) => (
@@ -2066,11 +2118,13 @@ export function MathFoundationSection({
                 <button
                   type="button"
                   onClick={() => selectSection(prevSection.id)}
-                  title={stripLatex(`Previous section: § ${prevSection.sectionCode} ${prevSection.title}`)}
+                  title={stripLatex(
+                    `${t('Previous section', 'Subbab sebelumnya')}: § ${prevSection.sectionCode} ${prevSection.title}`
+                  )}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Previous (§ {prevSection.sectionCode})</span>
+                  <span>{t('Previous', 'Sebelumnya')} (§ {prevSection.sectionCode})</span>
                 </button>
               ) : (
                 <div />
@@ -2080,10 +2134,12 @@ export function MathFoundationSection({
                 <button
                   type="button"
                   onClick={() => selectSection(nextSection.id)}
-                  title={stripLatex(`Next section: § ${nextSection.sectionCode} ${nextSection.title}`)}
+                  title={stripLatex(
+                    `${t('Next section', 'Subbab berikutnya')}: § ${nextSection.sectionCode} ${nextSection.title}`
+                  )}
                   className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
-                  <span>Next (§ {nextSection.sectionCode})</span>
+                  <span>{t('Next', 'Berikutnya')} (§ {nextSection.sectionCode})</span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               )}

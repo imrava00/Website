@@ -2,10 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createApiApp } from './api/index.js';
+import apiApp from './api/index.js';
 
 async function startServer() {
-  const app = createApiApp();
+  const app = apiApp;
 
   const distDir = path.resolve(process.cwd(), 'dist');
   const distIndex = path.resolve(distDir, 'index.html');

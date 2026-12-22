@@ -22,7 +22,13 @@ export const KatexInline = memo(function KatexInline({
     });
   }, [tex]);
 
-  return <span ref={ref} className={`[&_.katex]:text-[1.03em] ${className}`} />;
+  return (
+    <span
+      ref={ref}
+      translate="no"
+      className={`katex-inline notranslate [&_.katex]:text-[1.03em] ${className}`}
+    />
+  );
 });
 
 interface KatexProseProps {
