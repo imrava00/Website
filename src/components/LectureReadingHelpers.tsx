@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowUp, ChevronDown, Clock, List, Maximize2, Minimize2, X } from 'lucide-react';
 import { LatexInlineText } from './LatexDocument';
-import { useLanguage } from '../utils/language';
 
 interface ReadingProgressBarProps {
   accent?: 'emerald' | 'blue';
@@ -127,7 +126,6 @@ export function LectureOutlineRail({
   readingMinutes,
   onJump,
 }: LectureOutlineRailProps) {
-  const { t } = useLanguage();
   const [activeId, setActiveId] = useActiveOutlineId(items);
 
   if (items.length < 2) return null;
@@ -144,13 +142,13 @@ export function LectureOutlineRail({
 
   return (
     <aside
-      aria-label={t('On this page', 'Pada halaman ini')}
+      aria-label="On this page"
       className="hidden xl:block xl:sticky xl:top-[calc(var(--navbar-height,4rem)+4.5rem)] xl:self-start print:hidden"
     >
       <div className="rounded-xl border border-slate-200/90 bg-paper p-4 shadow-[0_1px_3px_rgba(30,27,24,0.04)] dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
           <p className="font-sans text-xs font-semibold text-slate-900 dark:text-slate-100">
-            {t('On This Page', 'Pada Halaman Ini')}
+            On This Page
           </p>
           {typeof readingMinutes === 'number' && readingMinutes > 0 && (
             <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
@@ -199,7 +197,7 @@ export function LectureOutlineRail({
             className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:text-slate-100"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            {t('Back to top', 'Kembali ke atas')}
+            Back to top
           </button>
         </div>
       </div>
@@ -213,7 +211,6 @@ export function StickyOutlineDropdown({
   readingMinutes,
   onJump,
 }: LectureOutlineRailProps) {
-  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useActiveOutlineId(items);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -264,7 +261,7 @@ export function StickyOutlineDropdown({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label={t('On this page', 'Pada halaman ini')}
+        aria-label="On this page"
         className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-sans text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           open
             ? activeBtn
@@ -272,7 +269,7 @@ export function StickyOutlineDropdown({
         }`}
       >
         <List className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">{t('On This Page', 'Pada Halaman Ini')}</span>
+        <span className="hidden sm:inline">On This Page</span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
@@ -286,7 +283,7 @@ export function StickyOutlineDropdown({
         >
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
             <p className="font-sans text-xs font-semibold text-slate-900 dark:text-slate-100">
-              {t('On This Page', 'Pada Halaman Ini')}
+              On This Page
             </p>
             {typeof readingMinutes === 'number' && readingMinutes > 0 && (
               <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
@@ -340,7 +337,7 @@ export function StickyOutlineDropdown({
               className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:text-slate-100"
             >
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-              {t('Back to top', 'Kembali ke atas')}
+              Back to top
             </button>
           </div>
         </div>
@@ -364,7 +361,6 @@ export function ExpandableVisualFrame({
   accent = 'emerald',
   children,
 }: ExpandableVisualFrameProps) {
-  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
@@ -393,7 +389,7 @@ export function ExpandableVisualFrame({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={t(`${figureLabel} expanded view`, `Tampilan penuh ${figureLabel}`)}
+        aria-label={`${figureLabel} expanded view`}
         className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-xs sm:p-6 print:hidden"
         onClick={(e) => {
           if (e.target === e.currentTarget) setExpanded(false);
@@ -403,7 +399,7 @@ export function ExpandableVisualFrame({
           <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
             <div className="min-w-0">
               <p className={`font-mono text-[11px] font-semibold ${accentText}`}>
-                {figureLabel} · {t('Interactive Visualization', 'Visualisasi Interaktif')}
+                {figureLabel} · Interactive Visualization
               </p>
               <div className="mt-0.5 truncate font-latex text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
                 {titleNode}
@@ -416,12 +412,12 @@ export function ExpandableVisualFrame({
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 font-sans text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('Exit Fullscreen', 'Keluar Layar Penuh')}
+                Exit Fullscreen
               </button>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                aria-label={t('Close expanded visualization', 'Tutup visualisasi penuh')}
+                aria-label="Close expanded visualization"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -447,7 +443,7 @@ export function ExpandableVisualFrame({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <p className={`font-mono text-[11px] font-semibold ${accentText}`}>
-            {figureLabel} · {t('Interactive Visualization', 'Visualisasi Interaktif')}
+            {figureLabel} · Interactive Visualization
           </p>
           <h3 className="mt-1 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
             {titleNode}
@@ -459,7 +455,7 @@ export function ExpandableVisualFrame({
           className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-2.5 font-sans text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700 print:hidden"
         >
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {t('Expand View', 'Perluas Tampilan')}
+          Expand View
         </button>
       </div>
       {subtitleNode && (

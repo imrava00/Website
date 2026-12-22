@@ -1,41 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react';
-import { useLanguage } from '../utils/language';
 
 interface HeroSlide {
   src: string;
-  altEn: string;
-  altId: string;
-  captionEn: string;
-  captionId: string;
+  alt: string;
+  caption: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
   {
     src: '/assets/aistudio/HKUST__1__52a28e97.jpeg',
-    altEn: 'The red sundial sculpture on the Entrance Piazza at the Hong Kong University of Science and Technology',
-    altId: 'Patung jam matahari merah di Plaza Utama Hong Kong University of Science and Technology',
-    captionEn: 'HKUST Entrance Piazza · Clear Water Bay',
-    captionId: 'Plaza Utama HKUST · Clear Water Bay',
+    alt: 'The red sundial sculpture on the Entrance Piazza at the Hong Kong University of Science and Technology',
+    caption: 'HKUST Entrance Piazza · Clear Water Bay',
   },
   {
     src: '/assets/aistudio/HKUST__2__47d29ada.jpeg',
-    altEn: 'Tree-shaded campus walkway leading toward academic buildings at the Hong Kong University of Science and Technology',
-    altId: 'Jalur pejalan kaki rindang menuju gedung akademik di Hong Kong University of Science and Technology',
-    captionEn: 'Campus Walkway · Clear Water Bay',
-    captionId: 'Jalur Kampus · Clear Water Bay',
+    alt: 'Tree-shaded campus walkway leading toward academic buildings at the Hong Kong University of Science and Technology',
+    caption: 'Campus Walkway · Clear Water Bay',
   },
   {
     src: '/assets/aistudio/HKUST__3__e2cb99fa.png',
-    altEn: 'View of Clear Water Bay and campus buildings at the Hong Kong University of Science and Technology under a clear blue sky',
-    altId: 'Pemandangan Clear Water Bay dan gedung kampus Hong Kong University of Science and Technology di bawah langit biru cerah',
-    captionEn: 'Clear Water Bay Panorama · HKUST',
-    captionId: 'Panorama Clear Water Bay · HKUST',
+    alt: 'View of Clear Water Bay and campus buildings at the Hong Kong University of Science and Technology under a clear blue sky',
+    caption: 'Clear Water Bay Panorama · HKUST',
   },
 ];
 
 export function HeroSection() {
-  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
@@ -71,13 +61,10 @@ export function HeroSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
             <h1 className="font-latex text-4xl font-bold tracking-[-0.018em] text-slate-900 dark:text-slate-100 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
-              {t('Structure, Bonding, and Mechanism.', 'Struktur, Ikatan, dan Mekanisme.')}
+              Structure, Bonding, and Mechanism.
             </h1>
             <p className="mt-4 max-w-xl font-latex text-[17px] leading-[1.72] text-slate-600 dark:text-slate-300 sm:text-[18.5px]">
-              {t(
-                'Investigating molecular architecture, electronic structure and chemical bonding through conceptual DFT, and elementary pathways in organometallic catalysis.',
-                'Meneliti arsitektur molekul, struktur elektronik dan ikatan kimia melalui DFT konseptual, serta jalur elementer dalam katalisis organologam.'
-              )}
+              Investigating molecular architecture, electronic structure and chemical bonding through conceptual DFT, and elementary pathways in organometallic catalysis.
             </p>
           </div>
 
@@ -85,7 +72,7 @@ export function HeroSection() {
             <div
               role="region"
               aria-roledescription="carousel"
-              aria-label={t('HKUST campus gallery', 'Galeri kampus HKUST')}
+              aria-label="HKUST campus gallery"
               tabIndex={0}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -115,7 +102,7 @@ export function HeroSection() {
                     {!failedSlides[idx] ? (
                       <img
                         src={slide.src}
-                        alt={t(slide.altEn, slide.altId)}
+                        alt={slide.alt}
                         referrerPolicy="no-referrer"
                         onError={() => markFailed(idx)}
                         className="h-full w-full object-cover"
@@ -124,7 +111,7 @@ export function HeroSection() {
                       <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-100 to-slate-200 p-6 text-center dark:from-slate-900 dark:to-slate-800">
                         <FlaskConical className="h-10 w-10 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                         <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                          {t(slide.captionEn, slide.captionId)}
+                          {slide.caption}
                         </p>
                       </div>
                     )}
@@ -135,7 +122,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={goToPrev}
-                aria-label={t('Previous campus photo', 'Foto kampus sebelumnya')}
+                aria-label="Previous campus photo"
                 className="absolute left-3 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur-xs transition-colors hover:bg-slate-950/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -144,7 +131,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={goToNext}
-                aria-label={t('Next campus photo', 'Foto kampus berikutnya')}
+                aria-label="Next campus photo"
                 className="absolute right-3 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur-xs transition-colors hover:bg-slate-950/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -152,7 +139,7 @@ export function HeroSection() {
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3.5 pt-10">
                 <p className="text-xs font-medium text-white/95 sm:text-[13px]">
-                  <span>{t(currentSlide.captionEn, currentSlide.captionId)}</span>
+                  <span>{currentSlide.caption}</span>
                   <span aria-hidden="true" className="mx-1.5 text-white/50">
                     ·
                   </span>
@@ -164,7 +151,7 @@ export function HeroSection() {
                 <div
                   className="pointer-events-auto flex items-center gap-1.5"
                   role="tablist"
-                  aria-label={t('Select campus photo', 'Pilih foto kampus')}
+                  aria-label="Select campus photo"
                 >
                   {HERO_SLIDES.map((slide, idx) => {
                     const isSelected = idx === activeIndex;
@@ -174,7 +161,7 @@ export function HeroSection() {
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
-                        aria-label={`${t('Show slide', 'Tampilkan slide')} ${idx + 1}: ${t(slide.captionEn, slide.captionId)}`}
+                        aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
                         onClick={() => setActiveIndex(idx)}
                         className="inline-flex h-7 items-center justify-center px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-white rounded"
                       >

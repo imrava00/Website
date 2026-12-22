@@ -25,8 +25,7 @@ export function ElectronConfigLatex({ config, className = '' }: ElectronConfigLa
 
   return (
     <span
-      translate="no"
-      className={`notranslate font-latex inline-flex flex-wrap items-baseline gap-x-1.5 ${className}`}
+      className={`font-latex inline-flex flex-wrap items-baseline gap-x-1.5 ${className}`}
     >
       {tokens.map((token, idx) => {
         if (token.startsWith('[') && token.endsWith(']')) {

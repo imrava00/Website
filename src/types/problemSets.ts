@@ -26,7 +26,6 @@ export interface ProblemSetEntry {
 export interface ProblemSetPayload {
   setCode: string;
   title: string;
-  date: string;
   discipline: ProblemSetDiscipline;
   difficulty: ProblemSetDifficulty;
   sourceNote: string;

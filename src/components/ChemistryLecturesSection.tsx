@@ -44,8 +44,6 @@ import {
   type OutlineItem,
 } from './LectureReadingHelpers';
 import { stripLatex } from '../utils/latexText';
-import { useLanguage } from '../utils/language';
-import { CHEM_CHAPTER_TITLES_ID, translateDifficultyLabel } from '../data/idCatalogTranslations';
 
 interface ChemistryLecturesSectionProps {
   onNavigate: (page: PageId) => void;
@@ -82,7 +80,6 @@ export function ChemistryLecturesSection({
   onNavigate,
   embedded = false,
 }: ChemistryLecturesSectionProps) {
-  const { isId, t } = useLanguage();
   const [activeSectionId, setActiveSectionId] = useState<string>(() => {
     if (typeof window === 'undefined') return 'chem-1-1';
     const fromHash = getChemistrySectionFromHash();
@@ -150,9 +147,6 @@ export function ChemistryLecturesSection({
     }
     return loadedChapter.sections.find((s) => s.id === activeSectionMeta.id) ?? null;
   }, [loadedChapter, activeSectionMeta.chapterNumber, activeSectionMeta.id]);
-
-  const getChemChapterTitle = (num: number, fallback: string) =>
-    isId ? (CHEM_CHAPTER_TITLES_ID[num] ?? fallback) : fallback;
 
   const activeLinearIndex = useMemo(
     () => ALL_CHEM_SECTION_SUMMARIES.findIndex((s) => s.id === activeSectionMeta.id),
@@ -379,22 +373,22 @@ export function ChemistryLecturesSection({
     if (!activeSection) return [];
     const items: OutlineItem[] = [];
     if (activeSection.overviewTex || activeSection.learningObjectives.length > 0) {
-      items.push({ id: 'chem-overview', label: t('Overview', 'Ringkasan') });
+      items.push({ id: 'chem-overview', label: 'Overview' });
     }
     for (const block of activeSection.lectureBlocks ?? []) {
       items.push({ id: block.id, label: block.heading, useLatex: true });
     }
     if (activeSection.visualId) {
-      items.push({ id: 'chem-visual', label: t('Visual Intuition', 'Intuisi Visual') });
+      items.push({ id: 'chem-visual', label: 'Visual Intuition' });
     }
     if (workedExamples.length > 0) {
       items.push({
         id: 'chem-examples',
-        label: t(`Worked Examples (${workedExamples.length})`, `Contoh Soal (${workedExamples.length})`),
+        label: `Worked Examples (${workedExamples.length})`,
       });
     }
     return items;
-  }, [activeSection, workedExamples.length, t]);
+  }, [activeSection, workedExamples.length]);
 
   const readingMinutes = useMemo(() => {
     if (!activeSection) return 0;
@@ -411,12 +405,9 @@ export function ChemistryLecturesSection({
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
       {!embedded && (
         <PageHeader
-          kicker={t('Undergraduate & Olympiad Chemistry Curriculum', 'Kurikulum Kimia Sarjana & Olimpiade')}
-          title={t('Chemistry Learning Materials', 'Materi Belajar Kimia')}
-          description={t(
-            'Structured 27-chapter chemistry curriculum for undergraduate students and Olympiad preparation, moving from stoichiometry, thermochemistry, and quantum structure to electrochemistry and organic chemistry.',
-            'Kurikulum kimia terstruktur sebanyak 27 bab untuk mahasiswa sarjana dan persiapan Olimpiade, mulai dari stoikiometri, termokimia, dan struktur kuantum hingga elektrokimia dan kimia organik.'
-          )}
+          kicker="Undergraduate & Olympiad Chemistry Curriculum"
+          title="Chemistry Learning Materials"
+          description="Structured 27-chapter chemistry curriculum for undergraduate students and Olympiad preparation, moving from stoichiometry, thermochemistry, and quantum structure to electrochemistry and organic chemistry."
           printHidden
         />
       )}
@@ -426,7 +417,7 @@ export function ChemistryLecturesSection({
           className="fixed inset-0 z-50 flex print:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label={t('Chemistry chapters and sections', 'Daftar bab dan subbab materi kimia')}
+          aria-label="Chemistry chapters and sections"
         >
           <div
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity"
@@ -434,7 +425,7 @@ export function ChemistryLecturesSection({
             aria-hidden="true"
           />
           <aside
-            aria-label={t('Chemistry syllabus navigation', 'Navigasi silabus materi kimia')}
+            aria-label="Chemistry syllabus navigation"
             className="relative z-10 flex h-full w-[340px] max-w-[88vw] flex-col border-r border-slate-200 bg-paper shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="shrink-0 border-b border-slate-200 p-4 dark:border-slate-800">
@@ -445,7 +436,7 @@ export function ChemistryLecturesSection({
                     aria-hidden="true"
                   />
                   <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    {t('Table of Contents', 'Daftar Isi Materi')}
+                    Table of Contents
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -455,13 +446,13 @@ export function ChemistryLecturesSection({
                       onClick={collapseAllChapters}
                       className="text-xs font-medium text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                     >
-                      {t('Collapse all', 'Tutup semua')}
+                      Collapse all
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(false)}
-                    aria-label={t('Close chapters sidebar', 'Tutup daftar bab')}
+                    aria-label="Close chapters sidebar"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -471,10 +462,10 @@ export function ChemistryLecturesSection({
 
               <div className="mb-3 flex items-center justify-between text-xs text-slate-500 tabular-nums dark:text-slate-400">
                 <span>
-                  {CHEM_CHAPTER_INDEX.length} {t('chapters', 'bab')}
+                  {CHEM_CHAPTER_INDEX.length} chapters
                 </span>
                 <span>
-                  {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} {t('completed', 'selesai')}
+                  {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} completed
                 </span>
               </div>
 
@@ -487,21 +478,15 @@ export function ChemistryLecturesSection({
                   type="text"
                   value={syllabusQuery}
                   onChange={(e) => setSyllabusQuery(e.target.value)}
-                  placeholder={t(
-                    'Search stoichiometry, Born-Haber, Nernst, CFT...',
-                    'Cari stoikiometri, Born-Haber, Nernst, CFT...'
-                  )}
-                  aria-label={t(
-                    'Filter chemistry syllabus by topic, law, or section',
-                    'Saring silabus kimia berdasarkan topik, hukum, atau subbab'
-                  )}
+                  placeholder="Search stoichiometry, Born-Haber, Nernst, CFT..."
+                  aria-label="Filter chemistry syllabus by topic, law, or section"
                   className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-8 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-paper focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
                 {syllabusQuery && (
                   <button
                     type="button"
                     onClick={() => setSyllabusQuery('')}
-                    aria-label={t('Clear syllabus search', 'Hapus pencarian silabus')}
+                    aria-label="Clear syllabus search"
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer dark:text-slate-500 dark:hover:text-slate-200"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -513,7 +498,7 @@ export function ChemistryLecturesSection({
             <nav className="flex-1 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800/80">
               {filteredChapters.length === 0 ? (
                 <p className="p-4 text-center text-[13px] text-slate-500 dark:text-slate-400">
-                  {t('No matching sections found.', 'Tidak ada subbab yang cocok.')}
+                  No matching sections found.
                 </p>
               ) : (
                 filteredChapters.map((chapter) => {
@@ -534,13 +519,13 @@ export function ChemistryLecturesSection({
                         <div className="min-w-0">
                           <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                             <span>
-                              {t('Chapter', 'Bab')} {chapter.number}
+                              Chapter {chapter.number}
                             </span>
                             <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                               ·
                             </span>
                             <span className="font-normal text-slate-500 dark:text-slate-400">
-                              {chapter.sections.length} {t('sections', 'subbab')}
+                              {chapter.sections.length} sections
                             </span>
                             {containsActive && !isOpen && (
                               <>
@@ -548,13 +533,13 @@ export function ChemistryLecturesSection({
                                   ·
                                 </span>
                                 <span className="font-semibold text-blue-700 dark:text-blue-400">
-                                  {t('Current', 'Aktif')}
+                                  Current
                                 </span>
                               </>
                             )}
                           </p>
                           <p className="mt-0.5 font-latex text-[14px] font-bold leading-snug">
-                            <LatexInlineText text={getChemChapterTitle(chapter.number, chapter.title)} />
+                            <LatexInlineText text={chapter.title} />
                           </p>
                         </div>
                         {isOpen ? (
@@ -614,7 +599,7 @@ export function ChemistryLecturesSection({
                                   ) : isPublished ? (
                                     <span
                                       className="block h-1.5 w-1.5 translate-y-1 rounded-full bg-blue-700 dark:bg-blue-400"
-                                      title={t('Full material available', 'Materi lengkap tersedia')}
+                                      title="Full material available"
                                     />
                                   ) : null}
                                 </span>
@@ -646,19 +631,19 @@ export function ChemistryLecturesSection({
               className="flex min-w-0 flex-initial items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-paper px-3.5 py-2 text-left text-sm font-semibold text-slate-900 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800"
             >
               <PanelLeft className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-              <span className="shrink-0 whitespace-nowrap">{t('Chapters & Sections', 'Bab & Subbab')}</span>
+              <span className="shrink-0 whitespace-nowrap">Chapters &amp; Sections</span>
               <span aria-hidden="true" className="hidden shrink-0 text-slate-300 sm:inline dark:text-slate-600">
                 |
               </span>
               <span className="hidden min-w-0 flex-1 truncate font-normal text-slate-600 sm:block dark:text-slate-300">
-                {t('Ch.', 'Bab')} {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
+                Ch. {activeChapterMeta.number} · § {activeSectionMeta.sectionCode}{' '}
                 <LatexInlineText text={activeSectionDisplayTitle} />
               </span>
             </button>
 
             <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums dark:text-slate-400">
               <span className="hidden lg:inline">
-                {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} {t('completed', 'selesai')}
+                {completedIds.size}/{ALL_CHEM_SECTION_SUMMARIES.length} completed
               </span>
               {showOutlineRail && (
                 <StickyOutlineDropdown
@@ -676,16 +661,16 @@ export function ChemistryLecturesSection({
                   title={
                     prevSection
                       ? stripLatex(
-                          `${t('Previous', 'Sebelumnya')}: § ${prevSection.sectionCode} ${prevSection.title}`
+                          `Previous: § ${prevSection.sectionCode} ${prevSection.title}`
                         )
-                      : t('No previous section', 'Tidak ada subbab sebelumnya')
+                      : 'No previous section'
                   }
-                  aria-label={t('Previous section', 'Subbab sebelumnya')}
+                  aria-label="Previous section"
                   className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden md:inline">
-                    {prevSection ? `§${prevSection.sectionCode}` : t('Prev', 'Sblm')}
+                    {prevSection ? `§${prevSection.sectionCode}` : 'Prev'}
                   </span>
                 </button>
                 <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
@@ -696,15 +681,15 @@ export function ChemistryLecturesSection({
                   title={
                     nextSection
                       ? stripLatex(
-                          `${t('Next', 'Berikutnya')}: § ${nextSection.sectionCode} ${nextSection.title}`
+                          `Next: § ${nextSection.sectionCode} ${nextSection.title}`
                         )
-                      : t('No next section', 'Tidak ada subbab berikutnya')
+                      : 'No next section'
                   }
-                  aria-label={t('Next section', 'Subbab berikutnya')}
+                  aria-label="Next section"
                   className="inline-flex h-8 items-center gap-1 whitespace-nowrap px-2.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <span className="hidden md:inline">
-                    {nextSection ? `§${nextSection.sectionCode}` : t('Next', 'Lanjut')}
+                    {nextSection ? `§${nextSection.sectionCode}` : 'Next'}
                   </span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
@@ -729,18 +714,18 @@ export function ChemistryLecturesSection({
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                    {t('Chapter', 'Bab')} {activeChapterMeta.number}:{' '}
-                    <LatexInlineText text={getChemChapterTitle(activeChapterMeta.number, activeChapterMeta.title)} />
+                    Chapter {activeChapterMeta.number}:{' '}
+                    <LatexInlineText text={activeChapterMeta.title} />
                   </span>
                   <span aria-hidden="true">/</span>
                   <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    {t('Section', 'Subbab')} {activeSectionMeta.sectionCode}
+                    Section {activeSectionMeta.sectionCode}
                   </span>
                   {readingMinutes > 0 && (
                     <>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        {readingMinutes} {t('min read', 'mnt baca')}
+                        {readingMinutes} min read
                       </span>
                     </>
                   )}
@@ -757,7 +742,7 @@ export function ChemistryLecturesSection({
                     {activeSectionMeta.prerequisites.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
-                          {t('Prerequisites:', 'Prasyarat:')}
+                          Prerequisites:
                         </span>
                         {activeSectionMeta.prerequisites.map((preId, idx) => {
                           const pre = getChemSectionSummaryById(preId);
@@ -786,7 +771,7 @@ export function ChemistryLecturesSection({
                     {activeToolConnections && activeToolConnections.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
-                          {t('Interactive Lab / Tool:', 'Simulasi Interaktif:')}
+                          Interactive Lab / Tool:
                         </span>
                         {activeToolConnections.map((conn, idx) => (
                           <span key={conn.pageId} className="inline-flex items-center gap-1">
@@ -812,7 +797,7 @@ export function ChemistryLecturesSection({
                     {activeMathConnections && activeMathConnections.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium text-slate-500 dark:text-slate-400">
-                          {t('Math Background:', 'Dasar Matematika:')}
+                          Math Background:
                         </span>
                         {activeMathConnections.map((mc, idx) => (
                           <span key={mc.sectionId} className="inline-flex items-center gap-1">
@@ -848,7 +833,7 @@ export function ChemistryLecturesSection({
                   }`}
                 >
                   <Check className="h-4 w-4" aria-hidden="true" />
-                  {isCompleted ? t('Completed', 'Selesai') : t('Mark Completed', 'Tandai Selesai')}
+                  {isCompleted ? 'Completed' : 'Mark Completed'}
                 </button>
               </div>
             </div>
@@ -856,7 +841,7 @@ export function ChemistryLecturesSection({
             {chapterLoadError ? (
               <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50/50 p-6 text-center dark:border-rose-900 dark:bg-rose-950/30">
                 <p className="text-sm font-medium text-rose-800 dark:text-rose-200">
-                  {t(chapterLoadError, 'Gagal memuat isi bab. Silakan coba lagi.')}
+                  {chapterLoadError}
                 </p>
               </div>
             ) : !activeSection ? (
@@ -870,7 +855,7 @@ export function ChemistryLecturesSection({
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5 dark:border-slate-800 print:hidden">
                   <div
                     role="tablist"
-                    aria-label={t('Chemistry study mode', 'Mode belajar materi kimia')}
+                    aria-label="Chemistry study mode"
                     className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-slate-800"
                   >
                     <button
@@ -885,7 +870,7 @@ export function ChemistryLecturesSection({
                       }`}
                     >
                       <BookOpen className="h-4 w-4" aria-hidden="true" />
-                      {t('Study Notes', 'Catatan Materi')}
+                      Study Notes
                     </button>
                     <button
                       type="button"
@@ -899,7 +884,7 @@ export function ChemistryLecturesSection({
                       }`}
                     >
                       <ListChecks className="h-4 w-4" aria-hidden="true" />
-                      {t('Practice Problems', 'Latihan Soal')} ({practiceProblems.length})
+                      Practice Problems ({practiceProblems.length})
                     </button>
                     <button
                       type="button"
@@ -913,7 +898,7 @@ export function ChemistryLecturesSection({
                       }`}
                     >
                       <FileText className="h-4 w-4" aria-hidden="true" />
-                      {t('Formulas & Pitfalls', 'Rumus & Kesalahan Umum')}
+                      Formulas &amp; Pitfalls
                     </button>
                   </div>
 
@@ -927,12 +912,12 @@ export function ChemistryLecturesSection({
                         {allSectionSolutionsOpen ? (
                           <>
                             <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                            {t('Collapse All Solutions', 'Tutup Semua Solusi')}
+                            Collapse All Solutions
                           </>
                         ) : (
                           <>
                             <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                            {t('Expand All Solutions', 'Buka Semua Solusi')}
+                            Expand All Solutions
                           </>
                         )}
                       </button>
@@ -946,7 +931,7 @@ export function ChemistryLecturesSection({
                       {activeSection.overviewTex && (
                         <div>
                           <h3 className="mb-3 font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                            {t('Overview', 'Ringkasan')}
+                            Overview
                           </h3>
                           <LatexDocument
                             source={activeSection.overviewTex}
@@ -970,8 +955,7 @@ export function ChemistryLecturesSection({
                               <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                             )}
                             <span>
-                              {t('Learning Objectives', 'Tujuan Pembelajaran')} (
-                              {activeSection.learningObjectives.length})
+                              Learning Objectives ({activeSection.learningObjectives.length})
                             </span>
                           </button>
 
@@ -981,7 +965,7 @@ export function ChemistryLecturesSection({
                             } mt-2.5 rounded-lg bg-slate-50/75 px-4 py-3.5 dark:bg-slate-800/40`}
                           >
                             <p className="mb-2 hidden text-[13px] font-semibold text-slate-800 dark:text-slate-200 print:block">
-                              {t('Learning Objectives', 'Tujuan Pembelajaran')}
+                              Learning Objectives
                             </p>
                             <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
                               {activeSection.learningObjectives.map((obj, idx) => (
@@ -1018,7 +1002,7 @@ export function ChemistryLecturesSection({
                         className="mt-9 scroll-mt-36 border-t border-slate-100 pt-7 dark:border-slate-800"
                       >
                         <ExpandableVisualFrame
-                          figureLabel={`${t('Figure', 'Gambar')} ${activeSection.sectionCode}`}
+                          figureLabel={`Figure ${activeSection.sectionCode}`}
                           titleNode={
                             <LatexInlineText text={CHEM_VISUAL_TITLES[activeSection.visualId]} />
                           }
@@ -1036,7 +1020,7 @@ export function ChemistryLecturesSection({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                            {t('Worked Examples', 'Contoh Soal')}
+                            Worked Examples
                           </h3>
                         </div>
 
@@ -1048,9 +1032,7 @@ export function ChemistryLecturesSection({
                               <div key={example.id} className="py-6">
                                 <div className="flex flex-wrap items-baseline gap-2.5">
                                   <span className="text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                                    {isId
-                                      ? `Contoh ${example.number.replace(/^Example\s*/i, '')}`
-                                      : example.number.startsWith('Example')
+                                    {example.number.startsWith('Example')
                                       ? example.number
                                       : `Example ${example.number}`}
                                   </span>
@@ -1069,7 +1051,7 @@ export function ChemistryLecturesSection({
 
                                 {example.stepsNote && (
                                   <p className="mt-2.5 text-[13.5px] italic text-slate-500 dark:text-slate-400">
-                                    {t('Study note:', 'Catatan belajar:')}{' '}
+                                    Study note:{' '}
                                     <LatexInlineText text={example.stepsNote} />
                                   </p>
                                 )}
@@ -1093,12 +1075,12 @@ export function ChemistryLecturesSection({
                                     {isOpen ? (
                                       <>
                                         <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                                        {t('Hide Solution', 'Sembunyikan Solusi')}
+                                        Hide Solution
                                       </>
                                     ) : (
                                       <>
                                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                                        {t('Show Step-by-Step Solution', 'Tampilkan Solusi Bertahap')}
+                                        Show Step-by-Step Solution
                                       </>
                                     )}
                                   </button>
@@ -1107,7 +1089,7 @@ export function ChemistryLecturesSection({
                                 {isOpen && (
                                   <div className="mt-4 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
                                     <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
-                                      {t('Step-by-Step Solution', 'Solusi Bertahap')}
+                                      Step-by-Step Solution
                                     </p>
                                     <LatexDocument
                                       source={example.solutionTex}
@@ -1125,10 +1107,7 @@ export function ChemistryLecturesSection({
 
                     <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50 px-5 py-4 dark:bg-slate-800/60 print:hidden">
                       <p className="text-[14.5px] text-slate-600 dark:text-slate-300">
-                        {t(
-                          `Ready to test your mastery of § ${activeSection.sectionCode} without looking at worked notes?`,
-                          `Siap menguji pemahaman Anda pada § ${activeSection.sectionCode} tanpa melihat catatan contoh?`
-                        )}
+                        Ready to test your mastery of § {activeSection.sectionCode} without looking at worked notes?
                       </p>
                       <button
                         type="button"
@@ -1138,7 +1117,7 @@ export function ChemistryLecturesSection({
                         }}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
                       >
-                        {t('Go to Practice Problems', 'Buka Latihan Soal')} ({practiceProblems.length})
+                        Go to Practice Problems ({practiceProblems.length})
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
@@ -1150,13 +1129,10 @@ export function ChemistryLecturesSection({
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          {t('Practice Problems:', 'Latihan Soal:')} § {activeSection.sectionCode}
+                          Practice Problems: § {activeSection.sectionCode}
                         </h3>
                         <p className="mt-1.5 text-base leading-[1.75] text-slate-600 sm:text-[16.5px] dark:text-slate-300">
-                          {t(
-                            'Work through each problem completely before opening the hint or solution.',
-                            'Kerjakan setiap soal secara tuntas terlebih dahulu sebelum membuka petunjuk atau solusi.'
-                          )}
+                          Work through each problem completely before opening the hint or solution.
                         </p>
                       </div>
                       {practiceProblems.length > 0 && (
@@ -1169,8 +1145,8 @@ export function ChemistryLecturesSection({
                             >
                               <Lightbulb className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                               {allPracticeHintsOpen
-                                ? t('Hide All Hints', 'Sembunyikan Semua Petunjuk')
-                                : t('Show All Hints', 'Tampilkan Semua Petunjuk')}
+                                ? 'Hide All Hints'
+                                : 'Show All Hints'}
                             </button>
                           )}
                           <button
@@ -1181,12 +1157,12 @@ export function ChemistryLecturesSection({
                             {allPracticeSolutionsOpen ? (
                               <>
                                 <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                                {t('Collapse Solutions', 'Tutup Solusi')}
+                                Collapse Solutions
                               </>
                             ) : (
                               <>
                                 <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                                {t('Expand Solutions', 'Buka Solusi')}
+                                Expand Solutions
                               </>
                             )}
                           </button>
@@ -1205,14 +1181,14 @@ export function ChemistryLecturesSection({
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
                               <div className="flex flex-wrap items-baseline gap-2.5">
                                 <span className="text-[13px] font-bold text-blue-700 dark:text-blue-400 tabular-nums">
-                                  {t('Problem', 'Soal')} {problem.number}
+                                  Problem {problem.number}
                                 </span>
                                 <h4 className="font-latex text-base font-bold text-slate-900 sm:text-[16.5px] dark:text-slate-100">
                                   <LatexInlineText text={problem.title} />
                                 </h4>
                               </div>
                               <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
-                                {translateDifficultyLabel(problem.difficulty, isId)}
+                                {problem.difficulty}
                               </span>
                             </div>
 
@@ -1242,7 +1218,7 @@ export function ChemistryLecturesSection({
                                   }`}
                                 >
                                   <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                                  {hintOpen ? t('Hide Hint', 'Sembunyikan Petunjuk') : t('Show Hint', 'Tampilkan Petunjuk')}
+                                  {hintOpen ? 'Hide Hint' : 'Show Hint'}
                                 </button>
                               )}
 
@@ -1262,14 +1238,14 @@ export function ChemistryLecturesSection({
                                 }`}
                               >
                                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                                {solOpen ? t('Hide Solution', 'Sembunyikan Solusi') : t('Show Solution', 'Tampilkan Solusi')}
+                                {solOpen ? 'Hide Solution' : 'Show Solution'}
                               </button>
                             </div>
 
                             {hintOpen && problem.hintTex && (
                               <div className="mt-3.5 rounded-lg border border-amber-200/80 bg-amber-50/40 p-4 dark:border-amber-900/70 dark:bg-amber-950/30">
                                 <p className="mb-1.5 text-[13px] font-bold text-amber-800 dark:text-amber-400">
-                                  {t('Hint', 'Petunjuk')}
+                                  Hint
                                 </p>
                                 <LatexDocument
                                   source={problem.hintTex}
@@ -1282,7 +1258,7 @@ export function ChemistryLecturesSection({
                             {solOpen && (
                               <div className="mt-3.5 rounded-lg border border-emerald-200/80 bg-emerald-50/25 p-5 dark:border-emerald-900/70 dark:bg-emerald-950/25">
                                 <p className="mb-2.5 text-[13px] font-bold text-emerald-800 dark:text-emerald-400">
-                                  {t('Full Solution', 'Solusi Lengkap')}
+                                  Full Solution
                                 </p>
                                 <LatexDocument
                                   source={problem.solutionTex}
@@ -1306,10 +1282,7 @@ export function ChemistryLecturesSection({
                         className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-700 hover:underline underline-offset-4 cursor-pointer dark:text-blue-400"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                        {t(
-                          `Back to § ${activeSection.sectionCode} Study Notes`,
-                          `Kembali ke Catatan Materi § ${activeSection.sectionCode}`
-                        )}
+                        Back to § {activeSection.sectionCode} Study Notes
                       </button>
                     </div>
                   </div>
@@ -1319,15 +1292,15 @@ export function ChemistryLecturesSection({
                   <div className="mt-6 space-y-8">
                     <div>
                       <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                        {t('Key Laws, Equations & Scope', 'Hukum Utama, Persamaan & Batas Berlaku')}
+                        Key Laws, Equations &amp; Scope
                       </h3>
                       <div className="mt-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
                         <table className="w-full min-w-[540px] border-collapse text-left text-[14.5px] sm:text-[15px]">
                           <thead>
                             <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
-                              <th className="px-3 py-3.5 sm:px-4">{t('Law / Expression', 'Hukum / Persamaan')}</th>
-                              <th className="px-3 py-3.5 sm:px-4">{t('Quantitative Formula', 'Rumus Kuantitatif')}</th>
-                              <th className="px-3 py-3.5 sm:px-4">{t('Validity & Conditions', 'Syarat & Batas Berlaku')}</th>
+                              <th className="px-3 py-3.5 sm:px-4">Law / Expression</th>
+                              <th className="px-3 py-3.5 sm:px-4">Quantitative Formula</th>
+                              <th className="px-3 py-3.5 sm:px-4">Validity &amp; Conditions</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -1352,7 +1325,7 @@ export function ChemistryLecturesSection({
                     {activeSection.commonMistakes && activeSection.commonMistakes.length > 0 && (
                       <div className="border-t border-slate-200 pt-7 dark:border-slate-800">
                         <h3 className="font-latex text-[17px] font-bold text-slate-900 sm:text-[18.5px] dark:text-slate-100">
-                          {t('Common Pitfalls', 'Kesalahan Umum')}
+                          Common Pitfalls
                         </h3>
                         <ul className="mt-3.5 list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-slate-700 sm:text-[16.5px] dark:text-slate-300">
                           {activeSection.commonMistakes.map((mistake, idx) => (
@@ -1374,12 +1347,12 @@ export function ChemistryLecturesSection({
                   type="button"
                   onClick={() => selectSection(prevSection.id)}
                   title={stripLatex(
-                    `${t('Previous section', 'Subbab sebelumnya')}: § ${prevSection.sectionCode} ${prevSection.title}`
+                    `Previous section: § ${prevSection.sectionCode} ${prevSection.title}`
                   )}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{t('Previous', 'Sebelumnya')} (§ {prevSection.sectionCode})</span>
+                  <span>Previous (§ {prevSection.sectionCode})</span>
                 </button>
               ) : (
                 <div />
@@ -1390,11 +1363,11 @@ export function ChemistryLecturesSection({
                   type="button"
                   onClick={() => selectSection(nextSection.id)}
                   title={stripLatex(
-                    `${t('Next section', 'Subbab berikutnya')}: § ${nextSection.sectionCode} ${nextSection.title}`
+                    `Next section: § ${nextSection.sectionCode} ${nextSection.title}`
                   )}
                   className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
-                  <span>{t('Next', 'Berikutnya')} (§ {nextSection.sectionCode})</span>
+                  <span>Next (§ {nextSection.sectionCode})</span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               )}

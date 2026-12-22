@@ -61,11 +61,9 @@ Starting from the chemical potential expansion:
 
 function createBlankDraft(nextCount: number): ProblemSetPayload {
   const codeNum = String(nextCount + 1).padStart(3, '0');
-  const today = new Date().toISOString().slice(0, 10);
   return {
     setCode: `PS-${codeNum}`,
     title: '',
-    date: today,
     discipline: 'Advanced Chemistry',
     difficulty: 'Olympiad',
     sourceNote: '',
@@ -193,7 +191,6 @@ export function AdminSection({
           setDraft({
             setCode: first.setCode,
             title: first.title,
-            date: first.date,
             discipline: first.discipline,
             difficulty: first.difficulty,
             sourceNote: first.sourceNote,
@@ -268,7 +265,6 @@ export function AdminSection({
     setDraft({
       setCode: entry.setCode,
       title: entry.title,
-      date: entry.date,
       discipline: entry.discipline,
       difficulty: entry.difficulty,
       sourceNote: entry.sourceNote,
@@ -299,7 +295,6 @@ export function AdminSection({
     setDraft({
       setCode: `PS-${codeNum}`,
       title: `${entry.title} (Copy)`,
-      date: new Date().toISOString().slice(0, 10),
       discipline: entry.discipline,
       difficulty: entry.difficulty,
       sourceNote: entry.sourceNote,
@@ -363,7 +358,10 @@ export function AdminSection({
           const updated = exists
             ? prev.map((p) => (p.id === saved.id ? saved : p))
             : [saved, ...prev];
-          return [...updated].sort((a, b) => b.date.localeCompare(a.date));
+          return [...updated].sort((a, b) => {
+            const codeCmp = b.setCode.localeCompare(a.setCode, undefined, { numeric: true });
+            return codeCmp !== 0 ? codeCmp : b.updatedAt.localeCompare(a.updatedAt);
+          });
         });
         const timeStr = new Date().toLocaleTimeString([], {
           hour: '2-digit',
@@ -681,7 +679,7 @@ export function AdminSection({
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
                         <span className="font-semibold text-blue-700 dark:text-blue-400">
-                          {item.setCode} · {item.date}
+                          {item.setCode}
                         </span>
                         <span
                           className={
@@ -759,7 +757,7 @@ export function AdminSection({
               />
             </div>
 
-            <div className="sm:col-span-6">
+            <div className="sm:col-span-9">
               <label htmlFor="ps-title" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Title
               </label>
@@ -769,19 +767,6 @@ export function AdminSection({
                 value={draft.title}
                 onChange={(e) => setDraft((p) => ({ ...p, title: e.target.value }))}
                 placeholder="e.g., Partition Functions & Statistical Entropy"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
-              />
-            </div>
-
-            <div className="sm:col-span-3">
-              <label htmlFor="ps-date" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Date
-              </label>
-              <input
-                id="ps-date"
-                type="date"
-                value={draft.date}
-                onChange={(e) => setDraft((p) => ({ ...p, date: e.target.value }))}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-500"
               />
             </div>

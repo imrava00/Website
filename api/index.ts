@@ -70,8 +70,10 @@ const DATA_DIR = process.env.VERCEL
   ? path.join('/tmp', 'imanuel-website-data')
   : path.resolve(process.cwd(), 'data');
 const PROBLEM_SETS_FILE = resolveDataPath('problem-sets.json');
+const SEED_META_FILE = resolveDataPath('seed-meta.json');
 const ADMIN_AUTH_FILE = resolveDataPath('admin-auth.json');
 const VISITORS_FILE = resolveDataPath('visitors.json');
+const PROBLEM_SETS_SEED_KEY = 'problem_sets_seeded_v17';
 
 type StorageMode = 'postgres' | 'local-file' | 'ephemeral-tmp';
 
@@ -219,7 +221,7 @@ function rowToProblemSet(row: Record<string, unknown>): ProblemSetRecord {
 async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Promise<void> {
   if (!problemSetsSeededPromise) {
     problemSetsSeededPromise = (async () => {
-      const meta = await sql`SELECT value FROM app_settings WHERE key = 'problem_sets_seeded_v14'`;
+      const meta = await sql`SELECT value FROM app_settings WHERE key = ${PROBLEM_SETS_SEED_KEY}`;
       if (meta.length > 0) return;
 
       for (const item of SEED_PROBLEM_SETS) {
@@ -258,7 +260,7 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
       `;
       await sql`
         INSERT INTO app_settings (key, value, updated_at)
-        VALUES ('problem_sets_seeded_v14', '{"seeded":true}'::jsonb, ${nowIso})
+        VALUES (${PROBLEM_SETS_SEED_KEY}, '{"seeded":true}'::jsonb, ${nowIso})
         ON CONFLICT (key) DO NOTHING
       `;
     })().catch((err) => {
@@ -287,15 +289,36 @@ async function loadProblemSets(): Promise<ProblemSetRecord[]> {
     ensureDataDir();
     if (!fs.existsSync(PROBLEM_SETS_FILE)) {
       atomicWriteJson(PROBLEM_SETS_FILE, SEED_PROBLEM_SETS);
+      atomicWriteJson(SEED_META_FILE, { [PROBLEM_SETS_SEED_KEY]: true });
       return [...SEED_PROBLEM_SETS];
     }
     const raw = fs.readFileSync(PROBLEM_SETS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [...SEED_PROBLEM_SETS];
-    return (parsed as ProblemSetRecord[]).map((item) => ({
+    let records = (parsed as ProblemSetRecord[]).map((item) => ({
       ...item,
       discipline: normalizeDiscipline(item.discipline),
     }));
+
+    let seedMeta: Record<string, boolean> = {};
+    if (fs.existsSync(SEED_META_FILE)) {
+      try {
+        seedMeta = JSON.parse(fs.readFileSync(SEED_META_FILE, 'utf8')) as Record<string, boolean>;
+      } catch {
+        seedMeta = {};
+      }
+    }
+    if (!seedMeta[PROBLEM_SETS_SEED_KEY]) {
+      const existingIds = new Set(records.map((item) => item.id));
+      const missingSeeds = SEED_PROBLEM_SETS.filter((item) => !existingIds.has(item.id));
+      if (missingSeeds.length > 0) {
+        records = [...records, ...missingSeeds];
+        atomicWriteJson(PROBLEM_SETS_FILE, records);
+      }
+      atomicWriteJson(SEED_META_FILE, { ...seedMeta, [PROBLEM_SETS_SEED_KEY]: true });
+    }
+
+    return records;
   } catch {
     return [...SEED_PROBLEM_SETS];
   }
@@ -496,7 +519,8 @@ function sanitizeId(raw: string): string {
 }
 
 function validateProblemPayload(
-  body: unknown
+  body: unknown,
+  fallbackDate?: string
 ): { ok: true; data: Omit<ProblemSetRecord, 'id' | 'createdAt' | 'updatedAt'> } | { ok: false; error: string } {
   if (!body || typeof body !== 'object') {
     return { ok: false, error: 'Request body must be a JSON object.' };
@@ -505,7 +529,12 @@ function validateProblemPayload(
 
   const title = typeof b.title === 'string' ? b.title.trim() : '';
   const setCode = typeof b.setCode === 'string' ? b.setCode.trim() : '';
-  const date = typeof b.date === 'string' ? b.date.trim() : '';
+  const rawDate = typeof b.date === 'string' ? b.date.trim() : '';
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+    ? rawDate
+    : fallbackDate && /^\d{4}-\d{2}-\d{2}$/.test(fallbackDate)
+      ? fallbackDate
+      : new Date().toISOString().slice(0, 10);
   const discipline = typeof b.discipline === 'string' ? (b.discipline as ProblemSetDiscipline) : null;
   const difficulty = typeof b.difficulty === 'string' ? (b.difficulty as ProblemSetDifficulty) : null;
   const sourceNote = typeof b.sourceNote === 'string' ? b.sourceNote.trim() : '';
@@ -518,9 +547,6 @@ function validateProblemPayload(
   }
   if (setCode.length < 1 || setCode.length > 32) {
     return { ok: false, error: 'Set code must be between 1 and 32 characters.' };
-  }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return { ok: false, error: 'Date must use YYYY-MM-DD format.' };
   }
   if (!discipline || !VALID_DISCIPLINES.has(discipline)) {
     return { ok: false, error: 'Invalid discipline selected.' };
@@ -569,8 +595,8 @@ function validateProblemPayload(
 
 function sortProblemSets(items: ProblemSetRecord[]): ProblemSetRecord[] {
   return [...items].sort((a, b) => {
-    const dCmp = b.date.localeCompare(a.date);
-    if (dCmp !== 0) return dCmp;
+    const codeCmp = b.setCode.localeCompare(a.setCode, undefined, { numeric: true });
+    if (codeCmp !== 0) return codeCmp;
     return b.updatedAt.localeCompare(a.updatedAt);
   });
 }
@@ -1253,15 +1279,15 @@ function createApiApp() {
         res.status(400).json({ error: 'Invalid problem set ID.' });
         return;
       }
-      const check = validateProblemPayload(req.body);
-      if (!check.ok) {
-        res.status(400).json({ error: check.error });
-        return;
-      }
       const all = await loadProblemSets();
       const idx = all.findIndex((item) => item.id === rawId);
       if (idx === -1) {
         res.status(404).json({ error: 'Problem set not found.' });
+        return;
+      }
+      const check = validateProblemPayload(req.body, all[idx].date);
+      if (!check.ok) {
+        res.status(400).json({ error: check.error });
         return;
       }
       const updated: ProblemSetRecord = {

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
+  Atom,
   BookOpen,
   ChevronDown,
   Eye,
   EyeOff,
+  FlaskConical,
   PanelLeftClose,
   PanelLeftOpen,
   Printer,
@@ -13,24 +15,20 @@ import {
 import type { ProblemSetDiscipline, ProblemSetEntry } from '../types/problemSets';
 import { LatexDocument, LatexInlineText } from './LatexDocument';
 import { PageHeader } from './PageHeader';
-import { useLanguage } from '../utils/language';
 
-type DisciplineFilter = 'all' | ProblemSetDiscipline;
-
-const DISCIPLINE_OPTIONS: Array<{ id: DisciplineFilter; label: string; labelId: string }> = [
-  { id: 'all', label: 'All Disciplines', labelId: 'Semua Bidang' },
-  { id: 'Advanced Chemistry', label: 'Advanced Chemistry', labelId: 'Kimia Lanjutan' },
-  { id: 'Advanced Physics', label: 'Advanced Physics', labelId: 'Fisika Lanjutan' },
-  { id: 'Advanced Mathematics', label: 'Advanced Mathematics', labelId: 'Matematika Lanjutan' },
-];
+const DISCIPLINE_CAPTION: Record<ProblemSetDiscipline, string> = {
+  'Advanced Chemistry': 'Advanced Chemistry · Olympiad, Physical & Conceptual DFT Sets',
+  'Advanced Physics': 'Advanced Physics · Quantum Mechanics & Quantum Field Theory',
+  'Advanced Mathematics': 'Advanced Mathematics · Real Analysis, Calculus & Olympiad Proofs',
+};
 
 export function ProblemSetsSection() {
-  const { isId, t } = useLanguage();
   const [problemSets, setProblemSets] = useState<ProblemSetEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [disciplineFilter, setDisciplineFilter] = useState<DisciplineFilter>('all');
+  const [disciplineFilter, setDisciplineFilter] =
+    useState<ProblemSetDiscipline>('Advanced Chemistry');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [expandAllSolutions, setExpandAllSolutions] = useState(false);
@@ -38,11 +36,6 @@ export function ProblemSetsSection() {
   const [activeProblemNumber, setActiveProblemNumber] = useState<number | null>(null);
   const [showArchive, setShowArchive] = useState(true);
   const [mobileArchiveOpen, setMobileArchiveOpen] = useState(false);
-
-  const translateDiscipline = (d: ProblemSetDiscipline) => {
-    const found = DISCIPLINE_OPTIONS.find((opt) => opt.id === d);
-    return found ? (isId ? found.labelId : found.label) : d;
-  };
 
   const loadFallbackSeeds = useCallback(async () => {
     const { SEED_PROBLEM_SETS } = await import('../data/seedProblemSets');
@@ -85,7 +78,7 @@ export function ProblemSetsSection() {
   const filteredSets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = problemSets.filter((item) => {
-      if (disciplineFilter !== 'all' && item.discipline !== disciplineFilter) {
+      if (item.discipline !== disciplineFilter) {
         return false;
       }
       if (!q) return true;
@@ -102,9 +95,11 @@ export function ProblemSetsSection() {
       return hay.includes(q);
     });
 
-    return [...list].sort((a, b) =>
-      sortOrder === 'newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)
-    );
+    return [...list].sort((a, b) => {
+      const codeCmp = b.setCode.localeCompare(a.setCode, undefined, { numeric: true });
+      const cmp = codeCmp !== 0 ? codeCmp : b.createdAt.localeCompare(a.createdAt);
+      return sortOrder === 'newest' ? cmp : -cmp;
+    });
   }, [problemSets, disciplineFilter, searchQuery, sortOrder]);
 
   const activeSet = useMemo(() => {
@@ -118,37 +113,105 @@ export function ProblemSetsSection() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 print:bg-white">
-      <div translate="no" className="notranslate">
-        <PageHeader
-          kicker={t('Curated Practice & Solutions', 'Latihan Terkurasi & Solusi')}
-          title={t('Problem Sets', 'Kumpulan Soal')}
-          description={t(
-            'Curated problem sets in advanced chemistry, physics, and mathematics, complete with step-by-step solutions.',
-            'Kumpulan soal pilihan dalam kimia, fisika, dan matematika tingkat lanjut, lengkap dengan solusi langkah demi langkah.'
-          )}
-          printHidden
-        />
-      </div>
+      <PageHeader
+        kicker="Advanced Topics & Curated Problems · Worked Solutions"
+        title="Problem Sets"
+        description={
+          <>
+            A curated collection of{' '}
+            <strong className="font-semibold text-slate-900 dark:text-slate-100">
+              advanced problems and specialized topics
+            </strong>{' '}
+            across Chemistry, Physics, and Mathematics, featuring Olympiad-style challenges,
+            rigorous derivations, and multi-step proofs with complete step-by-step solutions.
+          </>
+        }
+        aside={
+          <>
+            <span className="font-sans text-xs font-medium text-slate-500 dark:text-slate-400">
+              Select Discipline
+            </span>
+            <div
+              role="tablist"
+              aria-label="Problem set discipline"
+              className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/90 p-1 dark:border-slate-800 dark:bg-slate-950/80"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={disciplineFilter === 'Advanced Chemistry'}
+                onClick={() => setDisciplineFilter('Advanced Chemistry')}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-sans text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+                  disciplineFilter === 'Advanced Chemistry'
+                    ? 'bg-paper text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                }`}
+              >
+                <FlaskConical
+                  className={`h-4 w-4 shrink-0 ${
+                    disciplineFilter === 'Advanced Chemistry'
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-slate-400 dark:text-slate-500'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Chemistry</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={disciplineFilter === 'Advanced Physics'}
+                onClick={() => setDisciplineFilter('Advanced Physics')}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-sans text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
+                  disciplineFilter === 'Advanced Physics'
+                    ? 'bg-paper text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                }`}
+              >
+                <Atom
+                  className={`h-4 w-4 shrink-0 ${
+                    disciplineFilter === 'Advanced Physics'
+                      ? 'text-indigo-700 dark:text-indigo-400'
+                      : 'text-slate-400 dark:text-slate-500'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Physics</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={disciplineFilter === 'Advanced Mathematics'}
+                onClick={() => setDisciplineFilter('Advanced Mathematics')}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-sans text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                  disciplineFilter === 'Advanced Mathematics'
+                    ? 'bg-paper text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                }`}
+              >
+                <BookOpen
+                  className={`h-4 w-4 shrink-0 ${
+                    disciplineFilter === 'Advanced Mathematics'
+                      ? 'text-blue-700 dark:text-blue-400'
+                      : 'text-slate-400 dark:text-slate-500'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Mathematics</span>
+              </button>
+            </div>
+            <p className="font-sans text-xs text-slate-500 dark:text-slate-400">
+              {DISCIPLINE_CAPTION[disciplineFilter]}
+            </p>
+          </>
+        }
+        printHidden
+      />
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-6 sm:py-9 lg:px-8 print:py-2">
-        <div
-          translate="no"
-          className="notranslate flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden"
-        >
-          <select
-            id="problem-sets-discipline"
-            aria-label={t('Filter by discipline', 'Saring berdasarkan bidang')}
-            value={disciplineFilter}
-            onChange={(e) => setDisciplineFilter(e.target.value as DisciplineFilter)}
-            className="h-9 w-full shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 shadow-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:w-52"
-          >
-            {DISCIPLINE_OPTIONS.map((option) => (
-              <option key={option.id} value={option.id}>
-                {isId ? option.labelId : option.label}
-              </option>
-            ))}
-          </select>
-
+        <div className="flex flex-col gap-2.5 border-b border-slate-200 pb-5 dark:border-slate-800 md:flex-row md:items-center print:hidden">
           <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
@@ -158,8 +221,8 @@ export function ProblemSetsSection() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('Search problem sets...', 'Cari kumpulan soal...')}
-              aria-label={t('Search problem sets', 'Cari kumpulan soal')}
+              placeholder="Search problem sets..."
+              aria-label="Search problem sets"
               className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
@@ -171,7 +234,7 @@ export function ProblemSetsSection() {
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowDownUp className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-              {sortOrder === 'newest' ? t('Newest First', 'Terbaru') : t('Oldest First', 'Terlama')}
+              {sortOrder === 'newest' ? 'Newest First' : 'Oldest First'}
             </button>
 
             <button
@@ -182,12 +245,12 @@ export function ProblemSetsSection() {
               {expandAllSolutions ? (
                 <>
                   <EyeOff className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  {t('Collapse Solutions', 'Tutup Solusi')}
+                  Collapse Solutions
                 </>
               ) : (
                 <>
                   <Eye className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                  {t('Expand Solutions', 'Buka Solusi')}
+                  Expand Solutions
                 </>
               )}
             </button>
@@ -200,12 +263,12 @@ export function ProblemSetsSection() {
               {showArchive ? (
                 <>
                   <PanelLeftClose className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  {t('Hide Index', 'Sembunyikan Indeks')}
+                  Hide Index
                 </>
               ) : (
                 <>
                   <PanelLeftOpen className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                  {t('Show Index', 'Tampilkan Indeks')}
+                  Show Index
                 </>
               )}
             </button>
@@ -228,20 +291,17 @@ export function ProblemSetsSection() {
               onClick={() => void fetchProblemSets()}
               className="mt-4 inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer"
             >
-              {t('Retry Loading', 'Muat Ulang')}
+              Retry Loading
             </button>
           </div>
         ) : filteredSets.length === 0 ? (
           <div className="mt-8 rounded-xl border border-slate-200 bg-paper p-10 text-center dark:border-slate-800 dark:bg-slate-900">
             <BookOpen className="mx-auto h-7 w-7 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <h2 className="mt-3 font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
-              {t('No matching problem sets', 'Tidak ada kumpulan soal yang cocok')}
+              No matching problem sets
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {t(
-                'Adjust your discipline filter or search query, or publish a new entry from the Admin Studio.',
-                'Ubah filter bidang atau kata kunci pencarian, atau terbitkan entri baru melalui Admin Studio.'
-              )}
+              Adjust your search query or switch disciplines, or publish a new entry from the Admin Studio.
             </p>
           </div>
         ) : (
@@ -263,8 +323,8 @@ export function ProblemSetsSection() {
                   <BookOpen className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                   <span className="truncate">
                     {activeSet
-                      ? `${activeSet.setCode} · ${translateDiscipline(activeSet.discipline)}`
-                      : t('Problem Set Archive', 'Arsip Kumpulan Soal')}{' '}
+                      ? `${activeSet.setCode} · ${activeSet.discipline}`
+                      : 'Problem Set Archive'}{' '}
                     ({filteredSets.length})
                   </span>
                 </span>
@@ -278,16 +338,15 @@ export function ProblemSetsSection() {
             </div>
 
             <aside
-              aria-label={t('Published problem sets archive', 'Arsip kumpulan soal terbit')}
+              aria-label="Published problem sets archive"
               className={`space-y-2.5 lg:sticky lg:top-20 print:hidden ${
                 mobileArchiveOpen ? 'block' : 'hidden'
               } ${showArchive ? 'lg:block' : 'lg:hidden'}`}
             >
               <div className="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                <span>{t('Published Archive', 'Arsip Terbit')}</span>
+                <span>Published Archive</span>
                 <span>
-                  {filteredSets.length}{' '}
-                  {isId ? 'paket' : filteredSets.length === 1 ? 'set' : 'sets'}
+                  {filteredSets.length} {filteredSets.length === 1 ? 'set' : 'sets'}
                 </span>
               </div>
 
@@ -310,14 +369,14 @@ export function ProblemSetsSection() {
                     >
                       <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         <span className={isSelected ? 'font-semibold text-blue-700 dark:text-blue-400' : 'font-medium'}>
-                          {item.setCode} · {item.date}
+                          {item.setCode}
                         </span>
                       </div>
                       <h2 className="mt-1 line-clamp-2 font-latex text-[14px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
                         <LatexInlineText text={item.title} />
                       </h2>
                       <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                        {translateDiscipline(item.discipline)}
+                        {item.discipline}
                       </p>
                     </button>
                   );
@@ -332,9 +391,7 @@ export function ProblemSetsSection() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                       <span className="font-semibold text-blue-700 dark:text-blue-400">{activeSet.setCode}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{activeSet.date}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{translateDiscipline(activeSet.discipline)}</span>
+                      <span>{activeSet.discipline}</span>
                     </div>
                     <h2 className="mt-1.5 font-latex text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-[1.65rem]">
                       <LatexInlineText text={activeSet.title} />
@@ -355,7 +412,7 @@ export function ProblemSetsSection() {
                       className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Printer className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                      {t('Print', 'Cetak')}
+                      Print
                     </button>
                   </div>
                 </div>
@@ -371,7 +428,7 @@ export function ProblemSetsSection() {
                           : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
-                      {t(`All (${problemCount})`, `Semua (${problemCount})`)}
+                      All ({problemCount})
                     </button>
                     {Array.from({ length: problemCount }, (_, i) => i + 1).map((num) => (
                       <button
@@ -384,7 +441,7 @@ export function ProblemSetsSection() {
                             : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                         }`}
                       >
-                        {t(`Problem ${num}`, `Soal ${num}`)}
+                        Problem {num}
                       </button>
                     ))}
                   </div>

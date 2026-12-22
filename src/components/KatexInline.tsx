@@ -25,8 +25,7 @@ export const KatexInline = memo(function KatexInline({
   return (
     <span
       ref={ref}
-      translate="no"
-      className={`katex-inline notranslate [&_.katex]:text-[1.03em] ${className}`}
+      className={`katex-inline [&_.katex]:text-[1.03em] ${className}`}
     />
   );
 });

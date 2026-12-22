@@ -5,8 +5,6 @@ import {
   getToolMathBackground,
   type ChemistryToolId,
 } from '../data/chemistryCurriculum';
-import { SIMULATION_CHAPTERS_ID, SIMULATION_TOOLS_ID } from '../data/idCatalogTranslations';
-import { useLanguage } from '../utils/language';
 import { stripLatex } from '../utils/latexText';
 import { KatexProse } from './KatexInline';
 
@@ -15,13 +13,7 @@ interface ToolChapterKickerProps {
 }
 
 export function ToolChapterKicker({ toolId }: ToolChapterKickerProps) {
-  const { isId, t } = useLanguage();
   const tool = getToolCurriculum(toolId);
-  const idTool = isId ? SIMULATION_TOOLS_ID[tool.id] : undefined;
-  const idCh = isId ? SIMULATION_CHAPTERS_ID[tool.chapterId] : undefined;
-  const moduleCode = isId ? tool.moduleCode.replace(/^Theory\b/, 'Teori') : tool.moduleCode;
-  const chapterTitle = idCh?.title ?? tool.chapterTitle;
-  const sublabel = idTool?.sublabel ?? tool.sublabel;
 
   const accentClass =
     tool.category === 'lab'
@@ -30,25 +22,22 @@ export function ToolChapterKicker({ toolId }: ToolChapterKickerProps) {
 
   return (
     <p className={`text-[13px] font-semibold ${accentClass}`}>
-      <span translate="no" className="notranslate">{moduleCode}</span>
+      <span>{tool.moduleCode}</span>
       <span aria-hidden="true" className="mx-1.5 text-slate-400 dark:text-slate-600">
         ·
       </span>
-      <span translate="no" className="notranslate">
-        {t('Chapter', 'Bab')} {tool.chapterNumber}: {chapterTitle}
+      <span>
+        Chapter {tool.chapterNumber}: {tool.chapterTitle}
       </span>
       <span aria-hidden="true" className="mx-1.5 text-slate-400 dark:text-slate-600">
         ·
       </span>
-      <span translate="no" className="notranslate">
-        <KatexProse text={sublabel} className="text-slate-600 dark:text-slate-400" />
-      </span>
+      <KatexProse text={tool.sublabel} className="text-slate-600 dark:text-slate-400" />
     </p>
   );
 }
 
 export function ToolLectureLinks({ toolId }: ToolChapterKickerProps) {
-  const { t } = useLanguage();
   const mathLinks = getToolMathBackground(toolId);
   const chemLinks = getToolChemistryLectures(toolId);
 
@@ -58,12 +47,9 @@ export function ToolLectureLinks({ toolId }: ToolChapterKickerProps) {
     <div className="mt-3 flex flex-col gap-1.5 text-[12.5px] text-slate-600 dark:text-slate-400">
       {chemLinks.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span
-            translate="no"
-            className="notranslate inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400"
-          >
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400">
             <FlaskConical className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-            {t('Chemistry Material:', 'Materi Kimia:')}
+            Chemistry Material:
           </span>
           {chemLinks.map((link, idx) => (
             <span key={link.sectionId} className="inline-flex items-center gap-2">
@@ -86,12 +72,9 @@ export function ToolLectureLinks({ toolId }: ToolChapterKickerProps) {
 
       {mathLinks.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span
-            translate="no"
-            className="notranslate inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400"
-          >
+          <span className="inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-slate-400">
             <BookOpen className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-            {t('Math Background:', 'Dasar Matematika:')}
+            Math Background:
           </span>
           {mathLinks.map((link, idx) => (
             <span key={link.sectionId} className="inline-flex items-center gap-2">

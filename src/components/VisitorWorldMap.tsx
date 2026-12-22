@@ -4,7 +4,6 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import worldAtlas from 'world-atlas/countries-110m.json';
-import { useLanguage } from '../utils/language';
 
 interface VisitorLocation {
   locationKey: string;
@@ -122,7 +121,6 @@ type HoveredTarget =
   | null;
 
 export function VisitorWorldMap() {
-  const { isId, t } = useLanguage();
   const [data, setData] = useState<VisitorSummaryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -256,7 +254,7 @@ export function VisitorWorldMap() {
           <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-paper dark:border-slate-800 dark:bg-slate-900/70">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-2.5 dark:border-slate-800">
               <p className="font-sans text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300">
-                {t('Visitor World Map', 'Peta Pengunjung Dunia')}
+                Visitor World Map
               </p>
               <div className="min-h-[18px] font-sans text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 {activeSelection ? (
@@ -270,11 +268,7 @@ export function VisitorWorldMap() {
                         : ''}
                       {' · '}
                       {activeSelection.location.visits.toLocaleString()}{' '}
-                      {isId
-                        ? 'kunjungan'
-                        : activeSelection.location.visits === 1
-                        ? 'visit'
-                        : 'visits'}
+                      {activeSelection.location.visits === 1 ? 'visit' : 'visits'}
                     </span>
                   ) : (
                     <span>
@@ -283,20 +277,11 @@ export function VisitorWorldMap() {
                       </strong>
                       {' · '}
                       {activeSelection.visits.toLocaleString()}{' '}
-                      {isId
-                        ? 'kunjungan'
-                        : activeSelection.visits === 1
-                        ? 'visit'
-                        : 'visits'}
+                      {activeSelection.visits === 1 ? 'visit' : 'visits'}
                     </span>
                   )
                 ) : (
-                  <span>
-                    {t(
-                      'Hover a region or marker to inspect readership',
-                      'Arahkan kursor ke wilayah atau penanda untuk melihat data pembaca'
-                    )}
-                  </span>
+                  <span>Hover a region or marker to inspect readership</span>
                 )}
               </div>
             </div>
@@ -305,10 +290,7 @@ export function VisitorWorldMap() {
               <svg
                 viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
                 role="img"
-                aria-label={t(
-                  'World map showing aggregated website visitor locations',
-                  'Peta dunia yang menampilkan sebaran wilayah pengunjung situs'
-                )}
+                aria-label="World map showing aggregated website visitor locations"
                 className="h-auto w-full select-none"
               >
                 {/* Latitude / longitude graticule */}
@@ -415,16 +397,16 @@ export function VisitorWorldMap() {
         <div className="flex flex-col justify-between gap-5 lg:col-span-4">
           <div>
             <p className="font-sans text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-400">
-              {t('Global Readership', 'Pembaca Global')}
+              Global Readership
             </p>
             <h3 className="mt-1 font-latex text-xl font-bold text-slate-900 dark:text-slate-100">
-              {t('Website Visitors', 'Pengunjung Situs')}
+              Website Visitors
             </h3>
 
             <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-slate-200 py-3.5 dark:border-slate-800">
               <div>
                 <dt className="font-sans text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  {t('Visits', 'Kunjungan')}
+                  Visits
                 </dt>
                 <dd className="mt-0.5 font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {loading ? '--' : (data?.totalVisits ?? 0).toLocaleString()}
@@ -432,7 +414,7 @@ export function VisitorWorldMap() {
               </div>
               <div>
                 <dt className="font-sans text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  {t('Countries', 'Negara')}
+                  Countries
                 </dt>
                 <dd className="mt-0.5 font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {loading ? '--' : (data?.uniqueCountries ?? 0).toLocaleString()}
@@ -440,7 +422,7 @@ export function VisitorWorldMap() {
               </div>
               <div>
                 <dt className="font-sans text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  {t('Cities', 'Kota')}
+                  Cities
                 </dt>
                 <dd className="mt-0.5 font-mono text-lg font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                   {loading ? '--' : (data?.uniqueCities ?? 0).toLocaleString()}
@@ -451,7 +433,7 @@ export function VisitorWorldMap() {
 
           <div className="space-y-2.5">
             <p className="font-sans text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-              {t('Top Locations', 'Lokasi Teratas')}
+              Top Locations
             </p>
             {loading ? (
               <div className="space-y-2" aria-busy="true">
@@ -464,14 +446,11 @@ export function VisitorWorldMap() {
               </div>
             ) : error ? (
               <p className="font-sans text-xs text-slate-500 dark:text-slate-400">
-                {t(
-                  'Visitor statistics are temporarily unavailable.',
-                  'Data pengunjung sementara tidak tersedia.'
-                )}
+                Visitor statistics are temporarily unavailable.
               </p>
             ) : topLocations.length === 0 ? (
               <p className="font-sans text-xs text-slate-500 dark:text-slate-400">
-                {t('No visitor regions recorded yet.', 'Belum ada wilayah pengunjung yang tercatat.')}
+                No visitor regions recorded yet.
               </p>
             ) : (
               <ul className="space-y-2">
@@ -549,10 +528,7 @@ export function VisitorWorldMap() {
           </div>
 
           <p className="font-sans text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-            {t(
-              'Aggregated by region across sessions. No personal IP addresses are stored.',
-              'Diagregasi menurut wilayah antar sesi. Tidak ada alamat IP pribadi yang disimpan.'
-            )}
+            Aggregated by region across sessions. No personal IP addresses are stored.
           </p>
         </div>
       </div>

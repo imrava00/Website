@@ -1,15 +1,9 @@
 import { KatexInline } from './KatexInline';
 import { VisitorWorldMap } from './VisitorWorldMap';
-import { useLanguage } from '../utils/language';
 
 export function Footer() {
-  const { t } = useLanguage();
-
   return (
-    <footer
-      translate="no"
-      className="notranslate border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950 print:hidden"
-    >
+    <footer className="border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-950 print:hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <VisitorWorldMap />
 
@@ -25,7 +19,7 @@ export function Footer() {
               <span>Imanuel Rava</span>
             </p>
             <p className="mt-1 text-[15px] text-slate-600 dark:text-slate-400">
-              {t('North Jakarta, Indonesia', 'Jakarta Utara, Indonesia')} ·{' '}
+              North Jakarta, Indonesia ·{' '}
               <a
                 href="mailto:imanuelrava790@gmail.com"
                 className="text-blue-700 hover:underline underline-offset-4 dark:text-blue-400"

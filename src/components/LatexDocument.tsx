@@ -2,7 +2,6 @@ import { Fragment, lazy, memo, Suspense, useEffect, useLayoutEffect, useMemo, us
 import katex from 'katex';
 import { ChevronDown, ChevronRight, Lightbulb, CheckCircle2 } from 'lucide-react';
 import { KatexInline } from './KatexInline';
-import { useLanguage } from '../utils/language';
 
 const ChemDiagram = lazy(() =>
   import('./ChemDiagram').then((m) => ({ default: m.ChemDiagram }))
@@ -271,10 +270,7 @@ const KatexDisplayBlock = memo(function KatexDisplayBlock({
   }, [cleanTex]);
 
   return (
-    <div
-      translate="no"
-      className="notranslate my-4.5 flex max-w-full items-center gap-2 overflow-x-hidden rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-4 sm:gap-3 sm:px-5 sm:py-4.5 dark:border-slate-800 dark:bg-slate-800/55"
-    >
+    <div className="my-4.5 flex max-w-full items-center gap-2 overflow-x-hidden rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-4 sm:gap-3 sm:px-5 sm:py-4.5 dark:border-slate-800 dark:bg-slate-800/55">
       <div ref={ref} className="min-w-0 flex-1 text-center text-slate-900 dark:text-slate-100" />
       {equationNumber !== undefined && (
         <span className="shrink-0 font-latex text-xs text-slate-500 tabular-nums dark:text-slate-400">
@@ -1248,7 +1244,6 @@ function ProblemClusterView({
   attachments: Array<Extract<BlockNode, { type: 'env' }>>;
   defaultRevealSolutions: boolean;
 }) {
-  const { t } = useLanguage();
   const [openIndices, setOpenIndices] = useState<Record<number, boolean>>(() => {
     const init: Record<number, boolean> = {};
     attachments.forEach((att, idx) => {
@@ -1279,7 +1274,7 @@ function ProblemClusterView({
     <div className="my-5 rounded-lg border border-slate-200 bg-paper first:mt-0 dark:border-slate-800 dark:bg-slate-900/80">
       <div className="flex flex-wrap items-baseline gap-2 rounded-t-lg border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
         <span className="text-[13.5px] font-bold text-blue-700 dark:text-blue-400">
-          {t('Problem', 'Soal')} {problem.number ?? ''}
+          Problem {problem.number ?? ''}
         </span>
         {problem.title && (
           <span className="font-latex text-base font-bold text-slate-900 dark:text-slate-100">
@@ -1298,7 +1293,7 @@ function ProblemClusterView({
             {attachments.map((att, idx) => {
               const isHint = att.kind === 'hint';
               const isOpen = !!openIndices[idx];
-              const label = isHint ? t('Hint', 'Petunjuk') : t('Solution', 'Solusi');
+              const label = isHint ? 'Hint' : 'Solution';
               return (
                 <button
                   key={idx}
@@ -1322,7 +1317,7 @@ function ProblemClusterView({
                     />
                   )}
                   <span>
-                    {isOpen ? t(`Hide ${label}`, `Sembunyikan ${label}`) : t(`Show ${label}`, `Tampilkan ${label}`)}
+                    {isOpen ? `Hide ${label}` : `Show ${label}`}
                     {att.title ? ` · ${att.title}` : ''}
                   </span>
                   {isOpen ? (
@@ -1352,7 +1347,7 @@ function ProblemClusterView({
                     isHint ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
-                  {isHint ? t('Hint', 'Petunjuk') : t('Solution', 'Solusi')}
+                  {isHint ? 'Hint' : 'Solution'}
                 </p>
                 <BlockList nodes={att.children} defaultRevealSolutions={defaultRevealSolutions} />
               </div>
@@ -1365,7 +1360,6 @@ function ProblemClusterView({
 }
 
 function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
-  const { t } = useLanguage();
   const isCollapsible = node.kind === 'solution' || node.kind === 'hint';
   const [open, setOpen] = useState(
     node.kind === 'solution' ? defaultRevealSolutions : false
@@ -1378,18 +1372,18 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
   }, [defaultRevealSolutions, node.kind]);
 
   const labelMap: Record<EnvKind, string> = {
-    problem: `${t('Problem', 'Soal')} ${node.number ?? ''}`.trim(),
-    solution: t('Solution', 'Solusi'),
-    hint: t('Hint', 'Petunjuk'),
-    theorem: `${t('Theorem', 'Teorema')} ${node.number ?? ''}`.trim(),
-    lemma: `${t('Lemma', 'Lema')} ${node.number ?? ''}`.trim(),
-    proposition: `${t('Proposition', 'Proposisi')} ${node.number ?? ''}`.trim(),
-    corollary: `${t('Corollary', 'Akibat')} ${node.number ?? ''}`.trim(),
-    definition: `${t('Definition', 'Definisi')} ${node.number ?? ''}`.trim(),
-    proof: t('Proof', 'Bukti'),
-    remark: t('Remark', 'Catatan'),
-    note: t('Note', 'Catatan'),
-    example: t('Example', 'Contoh'),
+    problem: `Problem ${node.number ?? ''}`.trim(),
+    solution: 'Solution',
+    hint: 'Hint',
+    theorem: `Theorem ${node.number ?? ''}`.trim(),
+    lemma: `Lemma ${node.number ?? ''}`.trim(),
+    proposition: `Proposition ${node.number ?? ''}`.trim(),
+    corollary: `Corollary ${node.number ?? ''}`.trim(),
+    definition: `Definition ${node.number ?? ''}`.trim(),
+    proof: 'Proof',
+    remark: 'Remark',
+    note: 'Note',
+    example: 'Example',
   };
 
   const baseLabel = labelMap[node.kind];
@@ -1417,7 +1411,7 @@ function EnvBlockView({ node, defaultRevealSolutions }: EnvBlockViewProps) {
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             )}
             <span>
-              {open ? t(`Hide ${baseLabel}`, `Sembunyikan ${baseLabel}`) : t(`Show ${baseLabel}`, `Tampilkan ${baseLabel}`)}
+              {open ? `Hide ${baseLabel}` : `Show ${baseLabel}`}
               {node.title && (
                 <>
                   {' · '}

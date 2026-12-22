@@ -9,7 +9,6 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { AboutCvSection } from './components/AboutCvSection';
 import { Navbar } from './components/Navbar';
-import { LanguageProvider } from './utils/language';
 import { useTheme } from './utils/theme';
 
 const CompetitionsSection = lazy(() =>
@@ -262,8 +261,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <LanguageProvider>
-        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <Navbar
           activePage={activePage}
           onNavigate={handleNavigate}
@@ -272,16 +270,14 @@ export default function App() {
         />
         <main className="flex-1">
           {activePage === 'about' ? (
-            <div translate="no" className="notranslate">
+            <>
               <HeroSection />
               <AboutCvSection onNavigate={handleNavigate} />
-            </div>
+            </>
           ) : (
             <Suspense fallback={<SectionFallback />}>
               {activePage === 'mentorship' ? (
-                <div translate="no" className="notranslate">
-                  <CompetitionsSection />
-                </div>
+                <CompetitionsSection />
               ) : activePage === 'problem-sets' ? (
                 <ProblemSetsSection />
               ) : activePage === 'lectures' ||
@@ -289,13 +285,11 @@ export default function App() {
                 activePage === 'chemistry-lectures' ? (
                 <LecturesSection onNavigate={handleNavigate} />
               ) : activePage === 'admin' ? (
-                <div translate="no" className="notranslate">
-                  <AdminSection
-                    adminToken={adminToken}
-                    onAdminTokenChange={setAdminToken}
-                    onNavigate={handleNavigate}
-                  />
-                </div>
+                <AdminSection
+                  adminToken={adminToken}
+                  onAdminTokenChange={setAdminToken}
+                  onNavigate={handleNavigate}
+                />
               ) : (
                 <ChemistryToolsSection
                   activePage={activePage}
@@ -306,8 +300,7 @@ export default function App() {
           )}
         </main>
         <Footer />
-        </div>
-      </LanguageProvider>
+      </div>
     </ErrorBoundary>
   );
 }
