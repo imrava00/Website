@@ -212,15 +212,6 @@ export function ProblemSetsSection() {
           </div>
         </div>
 
-        {isId && (
-          <p
-            translate="no"
-            className="notranslate mt-3 font-sans text-xs text-slate-500 dark:text-slate-400 print:hidden"
-          >
-            Naskah soal dan solusi diterjemahkan melalui Google Translate dengan rumus matematika dan kimia tetap utuh.
-          </p>
-        )}
-
         {loading ? (
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
             <div className="space-y-3">

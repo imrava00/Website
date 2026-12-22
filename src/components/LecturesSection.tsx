@@ -112,11 +112,6 @@ export function LecturesSection({ onNavigate }: LecturesSectionProps) {
                   </>
                 )}
               </p>
-              {isId && (
-                <p className="mt-2 font-sans text-xs text-slate-500 dark:text-slate-400">
-                  Isi materi belajar diterjemahkan melalui Google Translate dengan rumus matematika dan kimia tetap utuh.
-                </p>
-              )}
             </div>
 
             <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
