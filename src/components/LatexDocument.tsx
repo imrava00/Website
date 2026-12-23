@@ -1,10 +1,12 @@
-import { Fragment, lazy, memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import { ChevronDown, ChevronRight, Lightbulb, CheckCircle2 } from 'lucide-react';
 import { KatexInline } from './KatexInline';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
 
-const ChemDiagram = lazy(() =>
-  import('./ChemDiagram').then((m) => ({ default: m.ChemDiagram }))
+const ChemDiagram = lazyWithRetry(
+  () => import('./ChemDiagram').then((m) => ({ default: m.ChemDiagram })),
+  'chem-diagram'
 );
 
 function enhanceLatexArrayTables(tex: string): string {
@@ -1586,7 +1588,7 @@ function BlockList({
         }
         if (node.type === 'list') {
           const listClass = `${nested ? 'my-1.5 space-y-1.5' : 'my-3.5 space-y-2.5'} pl-6 text-[16.5px] leading-[1.82] text-slate-700 sm:text-[17px] dark:text-slate-300 ${
-            node.ordered ? 'list-decimal' : nested ? 'list-[circle]' : 'list-disc'
+            node.ordered ? (nested ? 'list-[lower-alpha]' : 'list-decimal') : nested ? 'list-[circle]' : 'list-disc'
           }`;
           const listChildren = node.items.map((item, itemIdx) => {
             if (item.blocks.length === 1 && item.blocks[0].type === 'paragraph') {

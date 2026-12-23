@@ -1260,6 +1260,137 @@ function Ps055CellobioseDiagram() {
   );
 }
 
+function Ps084RobinsonScheme() {
+  return (
+    <div className="flex flex-col gap-4 py-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <OclMolecule
+          smiles="CC1C(=O)CCCC1=O"
+          scale={0.84}
+          label={String.raw`\mathbf{A}`}
+          sub={String.raw`2\text{-methylcyclohexane-}1,3\text{-dione}`}
+        />
+        <PlusOperator />
+        <OclMolecule
+          smiles="CC(=O)C=C"
+          scale={0.84}
+          label={String.raw`\text{MVK}`}
+          sub={String.raw`\text{methyl vinyl ketone}`}
+        />
+        <ReactionArrowBlock
+          above={[String.raw`(1)\;\text{cat. base}`]}
+          below={[String.raw`\text{Michael addition}`]}
+          minWidthClass="min-w-[96px]"
+        />
+        <UnknownProduct label="B" sub={String.raw`\text{triketone}`} />
+        <ReactionArrowBlock
+          above={[String.raw`(2)\;\Delta,\;\text{base or acid}`]}
+          below={[String.raw`\text{aldol }-\;\ce{H2O}`]}
+          minWidthClass="min-w-[104px]"
+        />
+        <UnknownProduct label="C" sub={String.raw`\text{WMK}`} />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+        <UnknownProduct label="C" />
+        <ReactionArrowBlock
+          above={[String.raw`(3)\;\ce{HOCH2CH2OH}\;(1\;\text{equiv})`]}
+          below={[String.raw`p\text{-TsOH},\;\text{Dean-Stark}`]}
+          minWidthClass="min-w-[138px]"
+        />
+        <UnknownProduct label="D" sub={String.raw`\text{monoketal}`} />
+        <ReactionArrowBlock
+          above={[String.raw`(4)\;\ce{Li/NH3(l)},\;t\text{-BuOH}`]}
+          below={[String.raw`\text{then }\ce{NH4Cl}`]}
+          minWidthClass="min-w-[126px]"
+        />
+        <UnknownProduct label="E" sub={String.raw`\mathit{trans}\text{-decalone}`} />
+      </div>
+    </div>
+  );
+}
+
+function Ps084RobinsonSolution() {
+  return (
+    <div className="grid grid-cols-1 gap-3 py-1.5 md:grid-cols-2">
+      <MoleculeCard>
+        <OclMolecule
+          smiles="CC(=O)CCC1(C)C(=O)CCCC1=O"
+          scale={0.82}
+          label={String.raw`\mathbf{B}\;\;\text{Prochiral Triketone}`}
+          sub={String.raw`2\text{-methyl-}2\text{-(}3\text{-oxobutyl)cyclohexane-}1,3\text{-dione}`}
+        />
+      </MoleculeCard>
+      <MoleculeCard>
+        <OclMolecule
+          smiles="C[C@]12CCC(=O)C=C1CCCC2=O"
+          scale={0.84}
+          label={String.raw`\mathbf{C}\;\;\text{Wieland-Miescher Ketone}`}
+          sub={String.raw`\text{conjugated C6 enone + saturated C1 ketone}`}
+        />
+      </MoleculeCard>
+      <MoleculeCard>
+        <OclMolecule
+          smiles="C[C@]12CCC(=O)C=C1CCCC23OCCO3"
+          scale={0.84}
+          label={String.raw`\mathbf{D}\;\;\text{C1 Monoketal}`}
+          sub={String.raw`\text{chemoselective protection of saturated C1}`}
+        />
+      </MoleculeCard>
+      <MoleculeCard>
+        <OclMolecule
+          smiles="C[C@]12CCC(=O)C[C@@]([2H])1CCCC23OCCO3"
+          atomReplacements={[{ atomicNo: 1, label: 'H', clearMass: true }]}
+          scale={0.84}
+          label={String.raw`\mathbf{E}\;\;\mathit{trans}\text{-Fused Decalone}`}
+          sub={String.raw`\text{C8a-Me and C4a-H }\mathit{trans}\text{-diaxial}`}
+        />
+      </MoleculeCard>
+    </div>
+  );
+}
+
+function Ps085ElucidationSolution() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3 py-2">
+      <MoleculeCard>
+        <OclMolecule
+          smiles="CCOC(=O)c1ccc(Br)cc1"
+          scale={0.86}
+          label={String.raw`\mathbf{X}\;\;\text{Ethyl 4-bromobenzoate}`}
+          sub={String.raw`\ce{C9H9BrO2}\;(\mathrm{IHD} = 5)`}
+        />
+      </MoleculeCard>
+      <div className="flex flex-col gap-3 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <ReactionArrowBlock
+            above={[String.raw`(i)\;2.5\;\text{equiv }\ce{PhMgBr},\;\mathrm{THF}`]}
+            below={[String.raw`\text{then }\ce{H3O+}`]}
+            minWidthClass="min-w-[132px]"
+          />
+          <OclMolecule
+            smiles="OC(c1ccccc1)(c1ccccc1)c1ccc(Br)cc1"
+            scale={0.78}
+            label={String.raw`\text{(4-Bromophenyl)diphenylmethanol}`}
+          />
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <ReactionArrowBlock
+            above={[String.raw`(ii)\;\ce{PhB(OH)2},\;\ce{Pd(PPh3)4}`]}
+            below={[String.raw`\ce{K2CO3(aq)},\;\mathrm{THF},\;\Delta`]}
+            minWidthClass="min-w-[132px]"
+          />
+          <OclMolecule
+            smiles="CCOC(=O)c1ccc(-c2ccccc2)cc1"
+            scale={0.82}
+            label={String.raw`\text{Ethyl [1,1'-biphenyl]-4-carboxylate}`}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type CubicLatticeKind = 'SC' | 'BCC' | 'FCC';
 
 interface LatticeAtom {
@@ -3628,6 +3759,21 @@ const DIAGRAM_REGISTRY: Record<
     render: () => <Ps055CellobioseDiagram />,
     defaultCaption:
       'Structure of reducing disaccharide $\\beta$-D-cellobiose confirmed by permethylation and periodate stoichiometry.',
+  },
+  'ps084-robinson-scheme': {
+    render: () => <Ps084RobinsonScheme />,
+    defaultCaption:
+      'Four-step Robinson annulation, chemoselective C1 ketalization, and dissolving-metal reduction sequence from $2$-methylcyclohexane-$1,3$-dione ($\\mathbf{A}$) and methyl vinyl ketone (MVK).',
+  },
+  'ps084-robinson-solution': {
+    render: () => <Ps084RobinsonSolution />,
+    defaultCaption:
+      'Structures of triketone $\\mathbf{B}$, the Wieland-Miescher ketone ($\\mathbf{C}$), C1 monoketal $\\mathbf{D}$, and the $\\mathit{trans}$-fused decalone $\\mathbf{E}$ obtained after stereoelectronically controlled axial protonation.',
+  },
+  'ps085-elucidation-solution': {
+    render: () => <Ps085ElucidationSolution />,
+    defaultCaption:
+      'Deduced structure of ethyl $4$-bromobenzoate ($\\mathbf{X}$) and its chemoselective Grignard acyl addition and Suzuki-Miyaura cross-coupling products.',
   },
   'cubic-unit-cells-diagram': {
     render: () => <CubicUnitCellsDiagram />,

@@ -6173,7 +6173,7 @@ For part (1), remember the solvent $\ce{S}$ is always present in constant excess
 
 \begin{solution}
 \begin{enumerate}
-\item Square-planar $16$-electron $\ce{Pt(II)}$ complexes react predominantly via an associative ($A$ or $I_a$) mechanism passing through a $5$-coordinate, $18$-electron trigonal bipyramidal (TBP) intermediate/transition state in which the entering ligand ($\ce{Y}$), leaving ligand ($\ce{X}$), and trans-directing ligand ($\ce{T}$) occupy the three equatorial positions:
+\item Square-planar $16$-electron $\ce{Pt(II)}$ complexes react predominantly via an associative ($A$ or $I_a$) mechanism passing through a $5$-coordinate, $18$-electron trigonal bipyramidal (TBP) intermediate/transition state in which the entering ligand ($\ce{Y}$), leaving ligand ($\ce{X}$), and trans-directing ligand ($\ce{T}$) occupy the three equatorial positions. The two terms in the rate law arise from parallel associative pathways:
 \begin{itemize}
 \item The $k_2[\ce{Y}]$ pathway corresponds to direct associative attack of $\ce{Y}$ on $\ce{[PtL3X]}$.
 \item The $[\ce{Y}]$-independent $k_1$ pathway corresponds to rate-determining associative attack of a coordinating solvent molecule $\ce{S}$ to form $\ce{[PtL3S]}$ (displacing $\ce{X}$), followed by rapid displacement of $\ce{S}$ by $\ce{Y}$. Because $[\ce{S}]$ is constant, $k_1 = k_S[\ce{S}]$.
@@ -6181,10 +6181,10 @@ For part (1), remember the solvent $\ce{S}$ is always present in constant excess
 Because two separate species combine into a more compact, ordered $5$-coordinate TBP transition state, both the entropy and molar volume decrease along the reaction coordinate, giving $\Delta S^\ddagger < 0$ and $\Delta V^\ddagger < 0$.
 \item Because $\ce{Cl-}$ exerts a stronger kinetic trans effect than $\ce{NH3}$, the ligand positioned \emph{trans} to $\ce{Cl-}$ is labilized selectively:
 \begin{itemize}
-\item \textbf{Synthesis of cisplatin} (from $\ce{[PtCl4]^{2-}}$): First substitution of any $\ce{Cl-}$ by $\ce{NH3}$ gives $\ce{[Pt(NH3)Cl3]-}$. In this intermediate, two $\ce{Cl-}$ ligands are trans to each other while one $\ce{Cl-}$ is trans to $\ce{NH3}$. Because $\ce{Cl-} > \ce{NH3}$ in trans-directing power, the second $\ce{NH3}$ displaces one of the mutually trans $\ce{Cl-}$ ligands, affording \emph{cis}-$\ce{[Pt(NH3)2Cl2]}$ selectively.
-\item \textbf{Synthesis of transplatin} (from $\ce{[Pt(NH3)4]^{2+}}$): First substitution by $\ce{Cl-}$ gives $\ce{[Pt(NH3)3Cl]+}$. The $\ce{NH3}$ ligand trans to $\ce{Cl-}$ is now strongly labilized relative to the two cis $\ce{NH3}$ ligands, so the second $\ce{Cl-}$ enters trans to the first, yielding \emph{trans}-$\ce{[Pt(NH3)2Cl2]}$.
+\item \textbf{Synthesis of cisplatin} (from $\ce{[PtCl4]^{2-}}$): First substitution of any $\ce{Cl-}$ by $\ce{NH3}$ gives $\ce{[Pt(NH3)Cl3]-}$. In this intermediate, two $\ce{Cl-}$ ligands are \emph{trans} to each other while one $\ce{Cl-}$ is \emph{trans} to $\ce{NH3}$. Because $\ce{Cl-} > \ce{NH3}$ in trans-directing power, the second $\ce{NH3}$ displaces one of the mutually \emph{trans} $\ce{Cl-}$ ligands, affording \emph{cis}-$\ce{[Pt(NH3)2Cl2]}$ selectively.
+\item \textbf{Synthesis of transplatin} (from $\ce{[Pt(NH3)4]^{2+}}$): First substitution by $\ce{Cl-}$ gives $\ce{[Pt(NH3)3Cl]+}$. The $\ce{NH3}$ ligand \emph{trans} to $\ce{Cl-}$ is now strongly labilized relative to the two \emph{cis} $\ce{NH3}$ ligands, so the second $\ce{Cl-}$ enters \emph{trans} to the first, yielding \emph{trans}-$\ce{[Pt(NH3)2Cl2]}$.
 \end{itemize}
-The kinetic trans effect has two distinct origins: (i) the \textbf{ground-state trans influence}, where strong $\sigma$-donors ($\ce{H-}, \ce{CH3-}, \ce{PR3}$) share the same metal $p_x$ / $d_{x^2-y^2}$ orbital as the trans leaving group $\ce{X}$, weakening the $\ce{Pt-X}$ bond; and (ii) \textbf{transition-state stabilization}, where strong $\pi$-acceptors ($\ce{CO}, \ce{C2H4}, \ce{CN-}$) sit in the equatorial plane of the electron-rich $5$-coordinate TBP transition state and withdraw excess electron density via $d_\pi \to \pi^*$ backbonding, dramatically lowering $\Delta G^\ddagger$.
+The kinetic trans effect has two distinct origins: (i) the \textbf{ground-state trans influence}, where strong $\sigma$-donors ($\ce{H-}, \ce{CH3-}, \ce{PR3}$) share the same metal $p_x$ / $d_{x^2-y^2}$ orbital as the \emph{trans} leaving group $\ce{X}$, weakening the $\ce{Pt-X}$ bond; and (ii) \textbf{transition-state stabilization}, where strong $\pi$-acceptors ($\ce{CO}, \ce{C2H4}, \ce{CN-}$) sit in the equatorial plane of the electron-rich $5$-coordinate TBP transition state and withdraw excess electron density via $d_\pi \to \pi^*$ backbonding, dramatically lowering $\Delta G^\ddagger$.
 \item Let $C_0 = [\ce{Ni(H2O)6^{2+}}] + [\text{OS}]$ be the total unreacted $\ce{Ni(II)}$ concentration, where $[\text{OS}] = K_{\mathrm{os}}[\ce{Ni(H2O)6^{2+}}][\ce{L-}]$. Solving for $[\text{OS}]$ gives
 \begin{equation}
 [\text{OS}] = \dfrac{K_{\mathrm{os}}[\ce{L-}]}{1 + K_{\mathrm{os}}[\ce{L-}]}\,C_0.
@@ -6230,15 +6230,15 @@ Because $k_i = 1.20 \times 10^4\;\mathrm{s^{-1}}$ is slightly smaller than (and 
     bodyTex: r`\section{Bicyclic Terpene Synthesis & Stereoelectronic Control}
 
 \begin{problem}[Wieland-Miescher Ketone Synthesis & Dissolving-Metal Stereochemistry]
-A classic route to the trans-decalin AB-ring core of steroids and terpenoids begins with $2$-methylcyclohexane-$1,3$-dione ($\mathbf{A}$) and methyl vinyl ketone ($\ce{CH2=CH-COCH3}$, MVK):
-\begin{equation}
-\mathbf{A} \xrightarrow[\text{(1) }\mathrm{MVK},\;\mathrm{cat.\;base}]{\text{Michael}} \mathbf{B} \xrightarrow[\text{(2) }\Delta,\;\text{base or acid}]{\text{aldol}-\ce{H2O}} \mathbf{C} \xrightarrow[\text{(3) }\ce{HOCH2CH2OH}\;(1\;\text{equiv})]{p\text{-TsOH},\;\text{Dean-Stark}} \mathbf{D} \xrightarrow[\text{(4) }\ce{Li/NH3(l)},\;t\text{-BuOH}]{\text{then }\ce{NH4Cl}} \mathbf{E}.
-\end{equation}
+A classic route to the \emph{trans}-decalin AB-ring core of steroids and terpenoids begins with $2$-methylcyclohexane-$1,3$-dione ($\mathbf{A}$) and methyl vinyl ketone (MVK):
+
+\chemdiagram{ps084-robinson-scheme}
+
 \begin{enumerate}
-\item Draw/identify the structures of triketone $\mathbf{B}$ and the bicyclic enone $\mathbf{C}$ (the Wieland-Miescher ketone, $8\mathrm{a}$-methyl-$3,4,8,8\mathrm{a}$-tetrahydronaphthalene-$1,6(2\mathrm{H},7\mathrm{H})$-dione). In Step (2), the side-chain methyl ketone of $\mathbf{B}$ can form two distinct enolates (internal $\ce{-CH2-}$ vs terminal $\ce{-CH3}$). Classify both possible intramolecular aldol closures under Baldwin's rules and explain why only $\mathbf{C}$ forms.
+\item Draw and identify the structures of triketone $\mathbf{B}$ and the bicyclic enone $\mathbf{C}$ (the Wieland-Miescher ketone, $8\mathrm{a}$-methyl-$3,4,8,8\mathrm{a}$-tetrahydronaphthalene-$1,6(2\mathrm{H},7\mathrm{H})$-dione). In Step (2), the side-chain methyl ketone of $\mathbf{B}$ can form two distinct enolates (internal $\ce{-CH2-}$ vs terminal $\ce{-CH3}$). Classify both possible intramolecular aldol closures under Baldwin's rules and explain why only $\mathbf{C}$ forms.
 \item In Step (3), $\mathbf{C}$ contains two carbonyl groups (a saturated C1 ketone and an $\alpha,\beta$-unsaturated C6 enone). Explain why $1\;\mathrm{equiv}$ of ethylene glycol reacts chemoselectively at the C1 saturated ketone to give monoketal $\mathbf{D}$.
 \item Step (4) reduces the $\alpha,\beta$-unsaturated ketone of $\mathbf{D}$ with $\ce{Li/NH3(l)}$ to furnish exclusively the \emph{trans}-fused decalone $\mathbf{E}$. Write the stepwise single-electron transfer mechanism and explain, using the Stork-Darling stereoelectronic principle, why protonation at the $\beta$-ring-junction carbon delivers the \emph{trans} ring fusion rather than the \emph{cis} isomer.
-\item Explain how replacing the achiral base in Step (1)-(2) with catalytic $(S)$-proline (the Hajos-Parrish-Eder-Sauer-Wiechert reaction) breaks the enantiotopic symmetry of the two carbonyl groups in prochiral triketone $\mathbf{B}$ to deliver enantioenriched $\mathbf{C}$.
+\item Explain how replacing the achiral base in Steps (1)--(2) with catalytic $(S)$-proline (the Hajos-Parrish-Eder-Sauer-Wiechert reaction) breaks the enantiotopic symmetry of the two carbonyl groups in prochiral triketone $\mathbf{B}$ to deliver enantioenriched $\mathbf{C}$.
 \end{enumerate}
 \end{problem}
 
@@ -6247,6 +6247,8 @@ Count the ring size formed when each side-chain enolate attacks one of the ring 
 \end{hint}
 
 \begin{solution}
+\chemdiagram{ps084-robinson-solution}
+
 \begin{enumerate}
 \item Deprotonation of the doubly activated C2 methine ($\mathrm{p}K_a \approx 5$) of $2$-methylcyclohexane-$1,3$-dione ($\mathbf{A}$) followed by conjugate (Michael) addition to MVK produces the symmetrical triketone $\mathbf{B}$: $2$-methyl-$2$-($3$-oxobutyl)cyclohexane-$1,3$-dione.
 
@@ -6255,15 +6257,15 @@ In Step (2), intramolecular aldol attack on one of the two ring carbonyls can pr
 \item The internal $\ce{-CH2-}$ enolate would close via a \textbf{$4$-exo-trig} cyclization (technically allowed by Baldwin's rules for trigonal centers, yet severely disfavored thermodynamically and kinetically by cyclobutane angle and eclipsing strain, especially in reversible aldol equilibria).
 \item The terminal $\ce{-CH3}$ enolate closes via an unstrained, highly favorable \textbf{$6$-exo-trig} cyclization onto one of the ring carbonyls to give a $\beta$-hydroxy ketone, which undergoes rapid $E1\mathrm{cb}$ dehydration to the conjugated bicyclic enone $\mathbf{C}$ (Wieland-Miescher ketone).
 \end{itemize}
-\item In $\mathbf{C}$, the C6 carbonyl is conjugated with the C4a=C5 double bond: resonance donation $\ce{C=C-C=O <-> +C-C=C-O-}$ lowers the electrophilicity of the C6 carbonyl carbon and stabilizes the starting enone relative to its tetrahedral ketal (which breaks conjugation). By contrast, the saturated C1 ketone has no stabilizing conjugation, is more electrophilic, and releases relief of steric compression cleanly upon reversible acetalization, so $1\;\mathrm{equiv}$ of ethylene glycol selectively protects C1 to form monoketal $\mathbf{D}$.
+\item In $\mathbf{C}$, the C6 carbonyl is conjugated with the $\mathrm{C4a{=}C5}$ double bond: resonance donation $\ce{C=C-C=O <-> +C-C=C-O-}$ lowers the electrophilicity of the C6 carbonyl carbon and stabilizes the starting enone relative to its tetrahedral ketal (which breaks conjugation). By contrast, the saturated C1 ketone has no stabilizing conjugation, is more electrophilic, and relieves steric compression cleanly upon reversible acetalization, so $1\;\mathrm{equiv}$ of ethylene glycol selectively protects C1 to form monoketal $\mathbf{D}$.
 \item Dissolving-metal reduction of the $\alpha,\beta$-unsaturated ketone in $\mathbf{D}$ proceeds by two sequential one-electron transfers from solvated electrons in $\ce{Li/NH3(l)}$:
 \begin{align}
 &\text{1. } \ce{C=C-C=O} + e^- \longrightarrow \text{radical anion } \bigl[\ce{^{\bullet}C-C=C-O^{-}}\bigr], \\
-&\text{2. Protonation at }\beta\text{-C (by }t\text{-BuOH/NH3)}\text{ or second }e^-\text{ transfer to form the dianion }\bigl[\ce{^{-}C-C=C-O^{-}}\bigr], \\
+&\text{2. Protonation at }\beta\text{-C (by }t\text{-BuOH}/\ce{NH3}\text{) or second }e^-\text{ transfer to form the dianion }\bigl[\ce{^{-}C-C=C-O^{-}}\bigr], \\
 &\text{3. Stereoselective }\beta\text{-protonation to give the }\Delta^{5,6}\text{-enolate, then }\alpha\text{-protonation upon }\ce{NH4Cl}\text{ quench.}
 \end{align}
 By the \textbf{Stork-Darling stereoelectronic rule}, the $\beta$-carbanion (or radical anion) must maintain continuous orbital overlap between its lone pair / singly occupied orbital and the adjacent enolate $\pi$-system in the transition state for protonation. Consequently, protonation occurs strictly \textbf{axially} with respect to the half-chair cyclohexenone ring. Two half-chair conformations exist: the \emph{trans}-like conformer (giving the chair-chair \emph{trans}-decalin upon axial protonation, with the angular C8a methyl group axial to both rings and minimal steric clashes) is lower in energy than the \emph{cis}-like conformer (which suffers severe $1,3$-diaxial and flagpole interactions in the transition state). Axial protonation of the lower-energy \emph{trans}-like conformer therefore yields the \emph{trans}-decalone $\mathbf{E}$ exclusively.
-\item Triketone $\mathbf{B}$ possesses an internal mirror plane bisecting C2 and C5, making its two ring carbonyl carbons \textbf{enantiotopic}. Catalytic $(S)$-proline reacts with the side-chain methyl ketone to form a chiral enamine, while its carboxylic acid group forms a rigid intramolecular hydrogen bond to one specific enantiotopic ring carbonyl in a compact, chair-like Zimmerman-Traxler/Houk-List transition state. The two diastereomeric transition states (attacking the \emph{pro-R} vs \emph{pro-S} ring carbonyl) differ substantially in energy due to steric clash between the angular methyl group and the pyrrolidine ring, producing enantioenriched $(S)$-Wieland-Miescher ketone in high ee (desymmetrization).
+\item Triketone $\mathbf{B}$ possesses an internal mirror plane bisecting C2 and C5, making its two ring carbonyl carbons \textbf{enantiotopic}. Catalytic $(S)$-proline reacts with the side-chain methyl ketone to form a chiral enamine, while its carboxylic acid group forms a rigid intramolecular hydrogen bond to one specific enantiotopic ring carbonyl in a compact, chair-like Zimmerman-Traxler/Houk-List transition state. The two diastereomeric transition states (attacking the \emph{pro-R} vs \emph{pro-S} ring carbonyl) differ substantially in energy due to steric clash between the angular methyl group and the pyrrolidine ring, producing enantioenriched $(S)$-Wieland-Miescher ketone in high enantiomeric excess ($\mathrm{ee}$) via desymmetrization.
 \end{enumerate}
 \end{solution}`,
     tags: ['Organic Synthesis', 'Robinson Annulation', 'IChO'],
@@ -6302,6 +6304,8 @@ A $1:1$ doublet separated by $2\;\mathrm{Da}$ is the unmistakable signature of a
 \end{hint}
 
 \begin{solution}
+\chemdiagram{ps085-elucidation-solution}
+
 \begin{enumerate}
 \item \textbf{Molecular formula & IHD}:
 \begin{itemize}
@@ -6316,18 +6320,18 @@ Hence the molecular formula is $\ce{C9H9BrO2}$, with index of hydrogen deficienc
 \end{equation}
 ($4$ from a benzene ring plus $1$ from the ester carbonyl).
 
-\textbf{Structure}: The quartet at $\delta\;4.37$ ($2\mathrm{H}$, $J = 7.1\;\mathrm{Hz}$) coupled to the triplet at $\delta\;1.39$ ($3\mathrm{H}$, $J = 7.1\;\mathrm{Hz}$) identifies an ethoxy group ($\ce{-OCH2CH3}$ attached to $\ce{-C(=O)-}$). The $7$ $^{13}\mathrm{C}$ signals ($4$ aromatic, $1$ carbonyl, $2$ ethyl), the two $2\mathrm{H}$ aromatic signals with ortho coupling $J = 8.6\;\mathrm{Hz}$, and the IR band at $848\;\mathrm{cm^{-1}}$ uniquely establish a $1,4$-disubstituted benzene ring. Thus $\mathbf{X}$ is \textbf{ethyl $4$-bromobenzoate} ($\ce{4-BrC6H4CO2CH2CH3}$).
+\textbf{Structure}: The quartet at $\delta\;4.37$ ($2\mathrm{H}$, $J = 7.1\;\mathrm{Hz}$) coupled to the triplet at $\delta\;1.39$ ($3\mathrm{H}$, $J = 7.1\;\mathrm{Hz}$) identifies an ethoxy group ($\ce{-OCH2CH3}$ attached to $\ce{-C(=O)-}$). The $7$ $^{13}\mathrm{C}$ signals ($4$ aromatic, $1$ carbonyl, $2$ ethyl), the two $2\mathrm{H}$ aromatic signals with \emph{ortho} coupling $J = 8.6\;\mathrm{Hz}$, and the IR band at $848\;\mathrm{cm^{-1}}$ uniquely establish a $1,4$-disubstituted benzene ring. Thus $\mathbf{X}$ is \textbf{ethyl $4$-bromobenzoate} ($\ce{4-BrC6H4CO2CH2CH3}$).
 \item \textbf{MS fragmentation assignments} (all retaining $^{79}\mathrm{Br}/^{81}\mathrm{Br}$ as $1:1$ doublets):
 \begin{itemize}
 \item $m/z = 200/202$ ($\Delta m = -28$): McLafferty-type elimination of neutral ethylene ($\ce{C2H4}$) from the ethyl ester to form the $4$-bromobenzoic acid radical cation $\ce{[BrC6H4CO2H]^{+\bullet}}$.
 \item $m/z = 183/185$ ($\Delta m = -45$, base peak): $\alpha$-cleavage losing the ethoxy radical ($\ce{C2H5O^{\bullet}}$) to form the resonance-stabilized $4$-bromobenzoyl acylium cation $\ce{[BrC6H4-C#O]+}$.
 \item $m/z = 155/157$ ($\Delta m = -28$ from $183/185$): decarbonylation ($-\ce{CO}$) of the acylium ion to give the $4$-bromophenyl cation $\ce{[BrC6H4]+}$.
 \end{itemize}
-\textbf{NMR spin system & chemical shift}: Although the two protons ortho to $\ce{-CO2Et}$ are chemically equivalent (and the two ortho to $\ce{-Br}$ are chemically equivalent), they are \emph{magnetically inequivalent} because a given proton $\mathrm{H}_A$ has different coupling constants to $\mathrm{H}_B$ (ortho, $\sim 8.6\;\mathrm{Hz}$) and $\mathrm{H}_{B'}$ (para, $\sim 0.4\;\mathrm{Hz}$). Thus it is a second-order $\mathrm{AA'BB'}$ spin system showing symmetrical inner-leaning "roofing" and weak fine satellites around the apparent doublets. The signal at $\delta\;7.90$ belongs to the two protons \textbf{ortho to the $\ce{-CO2Et}$ group}, which are strongly deshielded by both the $-\mathrm{M}$ resonance electron withdrawal and the magnetic anisotropy of the conjugated ester carbonyl; the protons ortho to $\ce{-Br}$ appear further upfield at $\delta\;7.58$ due to weaker net deshielding ($-\mathrm{I}$ partially offset by $+\mathrm{M}$ lone-pair donation).
+\textbf{NMR spin system & chemical shift}: Although the two protons \emph{ortho} to $\ce{-CO2Et}$ are chemically equivalent (and the two \emph{ortho} to $\ce{-Br}$ are chemically equivalent), they are \emph{magnetically inequivalent} because a given proton $\mathrm{H}_A$ has different coupling constants to $\mathrm{H}_B$ (\emph{ortho}, $\sim 8.6\;\mathrm{Hz}$) and $\mathrm{H}_{B'}$ (\emph{para}, $\sim 0.4\;\mathrm{Hz}$). Thus it is a second-order $\mathrm{AA'BB'}$ spin system showing symmetrical inner-leaning “roofing” and weak fine satellites around the apparent doublets. The signal at $\delta\;7.90$ belongs to the two protons \textbf{\emph{ortho} to the $\ce{-CO2Et}$ group}, which are strongly deshielded by both the $-\mathrm{M}$ resonance electron withdrawal and the magnetic anisotropy of the conjugated ester carbonyl; the protons \emph{ortho} to $\ce{-Br}$ appear further upfield at $\delta\;7.58$ due to weaker net deshielding ($-\mathrm{I}$ partially offset by $+\mathrm{M}$ lone-pair donation).
 \item \textbf{Chemoselective reactions}:
 \begin{enumerate}
-\item Excess $\ce{PhMgBr}$ undergoes two sequential nucleophilic acyl additions to the ester carbonyl (without affecting the unactivated aryl bromide) to yield, after acidic workup, the tertiary alcohol \textbf{$(4\text{-bromophenyl})\text{diphenylmethanol}$}, $\ce{4-BrC6H4-C(OH)Ph2}$.
-\item Under Suzuki-Miyaura conditions, $\ce{Pd(0)}$ undergoes selective oxidative addition into the $\ce{C(sp^2)-Br}$ bond, followed by base-assisted transmetalation with $\ce{PhB(OH)2}$ and reductive elimination, leaving the ester intact to furnish \textbf{ethyl $[1,1'\text{-biphenyl}]\text{-4-carboxylate}$}, $\ce{4-PhC6H4CO2CH2CH3}$.
+\item Excess $\ce{PhMgBr}$ undergoes two sequential nucleophilic acyl additions to the ester carbonyl (without affecting the unactivated aryl bromide) to yield, after acidic workup, the tertiary alcohol \textbf{($4$-bromophenyl)diphenylmethanol}, $\ce{4-BrC6H4-C(OH)Ph2}$.
+\item Under Suzuki-Miyaura conditions, $\ce{Pd(0)}$ undergoes selective oxidative addition into the $\ce{C(sp^2)-Br}$ bond, followed by base-assisted transmetalation with $\ce{PhB(OH)2}$ and reductive elimination, leaving the ester intact to furnish \textbf{ethyl [$1,1'$-biphenyl]-$4$-carboxylate}, $\ce{4-PhC6H4CO2CH2CH3}$.
 \end{enumerate}
 \end{enumerate}
 \end{solution}`,
@@ -6623,10 +6627,11 @@ For part (2), recall $\sum_k f_k^+ = 1$ regardless of how strongly electrophilic
 \begin{enumerate}
 \item The five terms of $\Delta E_A$ decompose chemical interaction into distinct physical channels:
 \begin{enumerate}
-\item $\mu_A\Delta N + \tfrac{1}{2}\eta_A(\Delta N)^2$: global charge-transfer energy (driving force minus electronic resistance).
-\item $\int \rho_A(\mathbf{r})\Delta v(\mathbf{r})\,d^3r$: first-order classical \textbf{electrostatic} interaction between the unperturbed charge distribution of $A$ and the electrostatic potential of $B$.
-\item $\Delta N\int f_A(\mathbf{r})\Delta v(\mathbf{r})\,d^3r$: \textbf{charge-transfer / external-potential coupling}, favoring attack where the Fukui function $f_A(\mathbf{r})$ overlaps maximally with $\Delta v(\mathbf{r})$.
-\item $\tfrac{1}{2}\iint \chi_A(\mathbf{r},\mathbf{r}')\Delta v(\mathbf{r})\Delta v(\mathbf{r}')\,d^3r\,d^3r'$: second-order \textbf{induction/polarization} at constant $N$.
+\item $\mu_A\,\Delta N$: first-order global \textbf{charge-transfer driving force} governed by the electronic chemical potential $\mu_A$.
+\item $\tfrac{1}{2}\eta_A\,(\Delta N)^2$: second-order global \textbf{electronic hardness resistance} opposing charge accumulation or depletion.
+\item $\int \rho_A(\mathbf{r})\,\Delta v(\mathbf{r})\,d^3r$: first-order classical \textbf{electrostatic} interaction between the unperturbed charge distribution of $A$ and the electrostatic potential of $B$.
+\item $\Delta N\int f_A(\mathbf{r})\,\Delta v(\mathbf{r})\,d^3r$: \textbf{charge-transfer / external-potential coupling}, favoring attack where the Fukui function $f_A(\mathbf{r})$ overlaps maximally with $\Delta v(\mathbf{r})$.
+\item $\tfrac{1}{2}\iint \chi_A(\mathbf{r},\mathbf{r}')\,\Delta v(\mathbf{r})\,\Delta v(\mathbf{r}')\,d^3r\,d^3r'$: second-order \textbf{induction and polarization} at constant $N$.
 \end{enumerate}
 When both partners are \textbf{hard} (large $\eta_A + \eta_B$, small $\Delta N$), charge transfer is suppressed and $\Delta E_A$ is governed by the electrostatic term $\int \rho_A\Delta v\,d^3r$ (Klopman-Salem charge control, preferring the site with largest opposite partial charge $q_k$). When both partners are \textbf{soft} (small $\eta_A + \eta_B$, large $\Delta N$), charge transfer and covalent frontier-orbital overlap dominate, steering attack toward the site with largest $f_k^+$ and local softness $s_k^+$ (Klopman-Salem orbital control).
 \item Because $\omega$ is a global scalar constant independent of $\mathbf{r}$ and $\int f^\alpha(\mathbf{r})\,d^3r = 1$,
@@ -6737,6 +6742,7 @@ In ground-state triplet $\ce{O2}$, both the highest occupied (SOMO) and lowest u
 \item Upon \textbf{reduction} ($\ce{O2 -> O2-}$, $\Delta N = +1$), $\Delta R \approx +\Phi_R^+/k > 0$: the bond stretches ($121 \to 135\;\mathrm{pm}$).
 \item Upon \textbf{oxidation} ($\ce{O2 -> O2+}$, $\Delta N = -1$), $\Delta R \approx -\Phi_R^-/k < 0$: the bond contracts ($121 \to 112\;\mathrm{pm}$).
 \end{itemize}
+\end{enumerate}
 \end{solution}`,
     tags: ['Conceptual DFT', 'Nuclear Fukui Function', 'Berlin Binding'],
     status: 'published',

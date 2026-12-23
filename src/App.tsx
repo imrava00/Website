@@ -3,42 +3,53 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { AboutCvSection } from './components/AboutCvSection';
 import { Navbar } from './components/Navbar';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 import { useTheme } from './utils/theme';
 
-const CompetitionsSection = lazy(() =>
-  import('./components/CompetitionsSection').then((m) => ({
-    default: m.CompetitionsSection,
-  }))
+const CompetitionsSection = lazyWithRetry(
+  () =>
+    import('./components/CompetitionsSection').then((m) => ({
+      default: m.CompetitionsSection,
+    })),
+  'competitions-section'
 );
 
-const ChemistryToolsSection = lazy(() =>
-  import('./components/ChemistryToolsSection').then((m) => ({
-    default: m.ChemistryToolsSection,
-  }))
+const ChemistryToolsSection = lazyWithRetry(
+  () =>
+    import('./components/ChemistryToolsSection').then((m) => ({
+      default: m.ChemistryToolsSection,
+    })),
+  'chemistry-tools-section'
 );
 
-const ProblemSetsSection = lazy(() =>
-  import('./components/ProblemSetsSection').then((m) => ({
-    default: m.ProblemSetsSection,
-  }))
+const ProblemSetsSection = lazyWithRetry(
+  () =>
+    import('./components/ProblemSetsSection').then((m) => ({
+      default: m.ProblemSetsSection,
+    })),
+  'problem-sets-section'
 );
 
-const LecturesSection = lazy(() =>
-  import('./components/LecturesSection').then((m) => ({
-    default: m.LecturesSection,
-  }))
+const LecturesSection = lazyWithRetry(
+  () =>
+    import('./components/LecturesSection').then((m) => ({
+      default: m.LecturesSection,
+    })),
+  'lectures-section'
 );
 
-const AdminSection = lazy(() =>
-  import('./components/AdminSection').then((m) => ({
-    default: m.AdminSection,
-  }))
+const AdminSection = lazyWithRetry(
+  () =>
+    import('./components/AdminSection').then((m) => ({
+      default: m.AdminSection,
+    })),
+  'admin-section'
 );
 
 export type LectureSubject = 'chemistry' | 'math';
@@ -275,28 +286,30 @@ export default function App() {
               <AboutCvSection onNavigate={handleNavigate} />
             </>
           ) : (
-            <Suspense fallback={<SectionFallback />}>
-              {activePage === 'mentorship' ? (
-                <CompetitionsSection />
-              ) : activePage === 'problem-sets' ? (
-                <ProblemSetsSection />
-              ) : activePage === 'lectures' ||
-                activePage === 'math-lectures' ||
-                activePage === 'chemistry-lectures' ? (
-                <LecturesSection onNavigate={handleNavigate} />
-              ) : activePage === 'admin' ? (
-                <AdminSection
-                  adminToken={adminToken}
-                  onAdminTokenChange={setAdminToken}
-                  onNavigate={handleNavigate}
-                />
-              ) : (
-                <ChemistryToolsSection
-                  activePage={activePage}
-                  onNavigate={handleNavigate}
-                />
-              )}
-            </Suspense>
+            <ErrorBoundary resetKey={activePage}>
+              <Suspense fallback={<SectionFallback />}>
+                {activePage === 'mentorship' ? (
+                  <CompetitionsSection />
+                ) : activePage === 'problem-sets' ? (
+                  <ProblemSetsSection />
+                ) : activePage === 'lectures' ||
+                  activePage === 'math-lectures' ||
+                  activePage === 'chemistry-lectures' ? (
+                  <LecturesSection onNavigate={handleNavigate} />
+                ) : activePage === 'admin' ? (
+                  <AdminSection
+                    adminToken={adminToken}
+                    onAdminTokenChange={setAdminToken}
+                    onNavigate={handleNavigate}
+                  />
+                ) : (
+                  <ChemistryToolsSection
+                    activePage={activePage}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+              </Suspense>
+            </ErrorBoundary>
           )}
         </main>
         <Footer />

@@ -33,6 +33,19 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'lucide-react',
+        'katex',
+        'katex/contrib/mhchem',
+        'openchemlib',
+        'three',
+        'd3-geo',
+        'topojson-client',
+      ],
+    },
     build: {
       rolldownOptions: {
         output: {

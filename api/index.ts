@@ -73,7 +73,14 @@ const PROBLEM_SETS_FILE = resolveDataPath('problem-sets.json');
 const SEED_META_FILE = resolveDataPath('seed-meta.json');
 const ADMIN_AUTH_FILE = resolveDataPath('admin-auth.json');
 const VISITORS_FILE = resolveDataPath('visitors.json');
-const PROBLEM_SETS_SEED_KEY = 'problem_sets_seeded_v17';
+const PROBLEM_SETS_SEED_KEY = 'problem_sets_seeded_v18';
+const UPDATED_SEED_IDS_V18 = new Set([
+  'ps-083-coordination-substitution-trans-effect-eigen-wilkins',
+  'ps-084-robinson-annulation-wieland-miescher-stork-reduction',
+  'ps-085-integrated-spectroscopy-ms-ir-nmr-elucidation',
+  'ps-089-cdft-klopman-salem-philicity-acrolein',
+  'ps-090-cdft-nuclear-fukui-berlin-binding',
+]);
 
 type StorageMode = 'postgres' | 'local-file' | 'ephemeral-tmp';
 
@@ -225,18 +232,37 @@ async function ensureProblemSetsSeeded(sql: NeonQueryFunction<false, false>): Pr
       if (meta.length > 0) return;
 
       for (const item of SEED_PROBLEM_SETS) {
-        await sql`
-          INSERT INTO problem_sets (
-            id, set_code, title, set_date, discipline, difficulty,
-            source_note, summary, body_tex, tags, status, created_at, updated_at
-          ) VALUES (
-            ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
-            ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
-            ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
-            ${item.status}, ${item.createdAt}, ${item.updatedAt}
-          )
-          ON CONFLICT (id) DO NOTHING
-        `;
+        if (UPDATED_SEED_IDS_V18.has(item.id)) {
+          await sql`
+            INSERT INTO problem_sets (
+              id, set_code, title, set_date, discipline, difficulty,
+              source_note, summary, body_tex, tags, status, created_at, updated_at
+            ) VALUES (
+              ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+              ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+              ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+              ${item.status}, ${item.createdAt}, ${item.updatedAt}
+            )
+            ON CONFLICT (id) DO UPDATE SET
+              title = EXCLUDED.title,
+              summary = EXCLUDED.summary,
+              body_tex = EXCLUDED.body_tex,
+              updated_at = EXCLUDED.updated_at
+          `;
+        } else {
+          await sql`
+            INSERT INTO problem_sets (
+              id, set_code, title, set_date, discipline, difficulty,
+              source_note, summary, body_tex, tags, status, created_at, updated_at
+            ) VALUES (
+              ${item.id}, ${item.setCode}, ${item.title}, ${item.date},
+              ${item.discipline}, ${item.difficulty}, ${item.sourceNote},
+              ${item.summary}, ${item.bodyTex}, CAST(${JSON.stringify(item.tags)} AS jsonb),
+              ${item.status}, ${item.createdAt}, ${item.updatedAt}
+            )
+            ON CONFLICT (id) DO NOTHING
+          `;
+        }
       }
 
       const nowIso = new Date().toISOString();
@@ -309,10 +335,27 @@ async function loadProblemSets(): Promise<ProblemSetRecord[]> {
       }
     }
     if (!seedMeta[PROBLEM_SETS_SEED_KEY]) {
+      const seedById = new Map(SEED_PROBLEM_SETS.map((item) => [item.id, item]));
       const existingIds = new Set(records.map((item) => item.id));
+      let changed = false;
+
+      records = records.map((rec) => {
+        if (UPDATED_SEED_IDS_V18.has(rec.id)) {
+          const fresh = seedById.get(rec.id);
+          if (fresh) {
+            changed = true;
+            return fresh;
+          }
+        }
+        return rec;
+      });
+
       const missingSeeds = SEED_PROBLEM_SETS.filter((item) => !existingIds.has(item.id));
       if (missingSeeds.length > 0) {
         records = [...records, ...missingSeeds];
+        changed = true;
+      }
+      if (changed) {
         atomicWriteJson(PROBLEM_SETS_FILE, records);
       }
       atomicWriteJson(SEED_META_FILE, { ...seedMeta, [PROBLEM_SETS_SEED_KEY]: true });
